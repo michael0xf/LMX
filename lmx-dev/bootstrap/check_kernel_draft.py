@@ -93,6 +93,7 @@ CASES = {
     "name_identity": "NameIdentityCheck\\run",
     "data_contract": "DataContractCheck\\run",
     "names_index": "NamesIndexCheck\\run",
+    "registry_check": "RegistryCheck\\run",
     "child": "ChildCheck\\run",
     "callback": "CallbackCheck\\check\\run",
     "running_message": "RunningMessageCheck\\run",

@@ -599,6 +599,48 @@ Builder:
                 return: 1
             return: bytes[1] != ':' && bytes[1] != '='
     ---
+    # whether the name is a word made only of `@` signs, of any count (`@`, `@@`, `@@@`): one pointer mark, and a TYPE made only of them is a pointer
+    # of that depth (the L2 spec: pointer depth is unrestricted). Every reader of a pointer-only TYPE asks this question; a depth cap is the writer's
+    arena_pointer_marks_to_int:
+        arena :@KernelArena
+        name :@KernelLmx
+        return: int
+        only:
+            if: name = 0 || length(name) = 0U || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            bytes :@char (cast: (@char) name\storage)
+            at :size_t 0U
+            while: at < length(name)
+                if: bytes[at] != '@'
+                    return: 0
+                at := at + 1U
+            return: 1
+    ---
+    # whether the cell is the Structure of the parts `:` and then pointer marks only (`@`, `@@`): the TYPE of an untyped pointer written after a
+    # name (`name :@`, `name :@@`), which L1Graph pointer_head reads as the complete TYPE. Its parts have no name of their own, so the reader
+    # takes the Structure as the head it is (arena_place_declared_to_ref_lmx)
+    arena_pointer_colon_to_int:
+        arena :@KernelArena
+        cell :@KernelLmx
+        return: int
+        marks:
+            if: cell = 0 || length(cell) < 2U || Records\value\type_of((cast: (@byte) cell)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            parts :@@ (cast: (@@) cell\storage)
+            colon :@KernelLmx Names\arena_slot\lookup(arena parts)
+            if: colon = 0 || length(colon) != 1U
+                return: 0
+            colon_bytes :@char (cast: (@char) colon\storage)
+            if: colon_bytes[0] != ':'
+                return: 0
+            at :size_t 1U
+            while: at < length(cell)
+                word :@KernelLmx Names\arena_slot\lookup(arena parts + at)
+                if: Builder\arena_pointer_marks_to_int\only(arena word) = 0
+                    return: 0
+                at := at + 1U
+            return: 1
+    ---
     arena_name_to_ref_lmx:
         arena :@KernelArena
         name :@KernelLmx
@@ -680,6 +722,9 @@ Builder:
             if: Records\value\type_of((cast: (@byte) cells[0])) != Types\arena_to_ref_lmx\name(arena) && Records\value\type_of((cast: (@byte) cells[0])) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
             written :@KernelLmx Names\arena_slot\lookup(arena @cells[0])
+            # a pointer-only TYPE after the colon has no name for its head: the Structure of its parts is the head written (the contract above)
+            if: written = 0 && Builder\arena_pointer_colon_to_int\marks(arena cells[0]) != 0
+                written := cells[0]
             if: written = 0 || length(written) < 2U
                 return: 0
             if: Builder\arena_name_to_int\coloned(arena written) = 0

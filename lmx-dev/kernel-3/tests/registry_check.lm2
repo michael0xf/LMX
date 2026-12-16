@@ -1,0 +1,356 @@
+include: "<stddef.h>"
+
+# The operator graph is the one the service hands over; the kernel never looks sys up by name. Each case is a source whose probe is
+# bound with the graph its mode names: 0 with none, 1 with the graph of Registry, 2 only prepared. The lines printed for a case are the
+# observed category: operator, plain, refused with its rule, or setup failed. They are read by hand on the first run; nothing is
+# asserted here, and the expectations are written into the reference only after that review.
+RegistryCheck:
+    return: int
+    run:
+        RegistryCheck\print_case\show("first: the registration groups the operator", 1, "Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nRegistry:\n    item:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nprobe:\n    return: int\n    run:\n        return: 8 Ops\\plus 3\n")
+        RegistryCheck\print_case\show("no graph: the same source is plain", 0, "Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nprobe:\n    return: int\n    run:\n        return: 8 Ops\\plus 3\n")
+        RegistryCheck\print_case\show("user sys: operators: does not register", 0, "sys:\n    operators:\n        item:\n            operation :@ @(Ops\\plus)\n            template :lmx @(Forms\\binary)\nForms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nprobe:\n    return: int\n    run:\n        return: 8 Ops\\plus 3\n")
+        RegistryCheck\print_case\show("real storage next to a user sys: not shadowed", 1, "sys:\n    operators:\n        item:\n            operation :@ @(Ops\\plus)\n            template :lmx @(Forms\\binary)\nForms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nRegistry:\n    item:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nprobe:\n    return: int\n    run:\n        return: 8 Ops\\plus 3\n")
+        RegistryCheck\print_case\show("same method name, owner A registered: B is plain", 1, "A:\n    plus:\n        int: a\n        int: b\n        return: int\nB:\n    plus:\n        int: a\n        int: b\n        return: int\nForms:\n    binary:\n        left :int 1\n        right :int 1\nRegistry:\n    item:\n        operation :@ @(A\\plus)\n        template :lmx @(Forms\\binary)\nprobe:\n    return: int\n    run:\n        return: 8 B\\plus 3\n")
+        RegistryCheck\print_case\show("same method name, owner A registered: A is operator", 1, "A:\n    plus:\n        int: a\n        int: b\n        return: int\nB:\n    plus:\n        int: a\n        int: b\n        return: int\nForms:\n    binary:\n        left :int 1\n        right :int 1\nRegistry:\n    item:\n        operation :@ @(A\\plus)\n        template :lmx @(Forms\\binary)\nprobe:\n    return: int\n    run:\n        return: 8 A\\plus 3\n")
+        RegistryCheck\print_case\show("operatorPriority in DATA is no source", 1, "Forms:\n    binary:\n        left :int 1\n        right :int 1\nActions:\n    operatorPriority: \"*\"\n    accelerate:\n        return: int\nprobe:\n    return: int\n    run:\n        return: 8 Actions\\accelerate 3\n")
+        RegistryCheck\print_case\show("DATA value uses the operator", 1, "Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nRegistry:\n    item:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nprobe:\n    x :int 8 Ops\\plus 3\n    return: int\n    run:\n        return: x\n")
+        RegistryCheck\print_case\show("malformed: a template with left 0 and right 0 is E23", 2, "Forms:\n    zero:\n        left :int 0\n        right :int 0\nRegistry:\n    item:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\zero)\nprobe:\n    return: int\n    run:\n        return: 0\n")
+        RegistryCheck\print_case\show("user operator inside a TYPE extent, registry installed: admitted, obtained when the declaration runs (E20)", 1, "Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nRegistry:\n    item:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nprobe:\n    [8 Ops\\plus 3]int: z\n    return: int\n    run:\n        return: 0\n")
+        RegistryCheck\print_case\show("user operator inside a TYPE extent, no registry (baseline)", 0, "Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nprobe:\n    [8 Ops\\plus 3]int: z\n    return: int\n    run:\n        return: 0\n")
+        RegistryCheck\print_roots\show("two modules: module 1 has no table, module 2 declares one; each method uses its own module's table", "Ops:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nprobe:\n    return: int\n    run:\n        return: 8 Ops\\plus 3\n", "Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nsys.operators:\n    item_1:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nprobe:\n    return: int\n    run:\n        return: 8 Ops\\plus 3\n")
+        Platform\text\line("job S1: module 1 has no table and calls module 2, which declares one: module 2 grouped with its table")
+        RegistryCheck\print_job\show("Ops:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nprobe:\n    return: int\n    run:\n        return: Other\\run()\n", "Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nsys.operators:\n    item_1:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nOther:\n    return: int\n    run:\n        return: 8 Ops\\plus 3\n", 0)
+        Platform\text\line("job S2: module 1 declares a table, module 2 has none and uses the same name: module 2 refused, plain")
+        RegistryCheck\print_job\show("Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nsys.operators:\n    item_1:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nprobe:\n    return: int\n    run:\n        return: Other\\run()\n", "Ops:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nOther:\n    return: int\n    run:\n        return: 8 Ops\\plus 3\n", 0)
+        Platform\text\line("job S3: module 1 has no table and uses its name, module 2 declares one: module 1 refused, plain")
+        RegistryCheck\print_job\show("Ops:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nprobe:\n    return: int\n    run:\n        return: 8 Ops\\plus 3\n", "Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nsys.operators:\n    item_1:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nOther:\n    run:\n        return: 8 Ops\\plus 3\n", 0)
+        Platform\text\line("job S4: explicit input names module 2 and carries module 1 table: module 2 refused")
+        RegistryCheck\print_job\show("Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nsys.operators:\n    item_1:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nprobe:\n    return: int\n    run:\n        return: Other\\run()\n", "Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nsys.operators:\n    item_1:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nOther:\n    return: int\n    run:\n        return: 8 Ops\\plus 3\n", 4)
+        Platform\text\line("job S5 (control): explicit input names a module outside the job's roots: status 3 with the exact message")
+        RegistryCheck\print_job\show("Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nsys.operators:\n    item_1:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nprobe:\n    return: int\n    run:\n        return: Other\\run\n", "Forms:\n    binary:\n        left :int 1\n        right :int 1\nOps:\n    int: a\n    int: b\n    return: int\n    plus:\n        return: a + b\nsys.operators:\n    item_1:\n        operation :@ @(Ops\\plus)\n        template :lmx @(Forms\\binary)\nOther:\n    return: int\n    run:\n        return: 8 Ops\\plus 3\n", 5)
+        Platform\text\line("kernel registry_check: run complete, expectations pending review")
+        return: 0
+    ---
+    print_case:
+        name :@char
+        mode :int
+        source :@char
+        return: int
+        show:
+            Platform\text\line(name)
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                Platform\text\line("   setup failed")
+                return: 1
+            bytes :size_t Memory\text\measure(source)
+            document :@P0Document Parser\arena_source_count\parse(arena source bytes)
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
+                Platform\text\line("   setup failed")
+                return: 1
+            root :@KernelLmx (cast: (@KernelLmx) document\root)
+            @KernelLmx: word := Names\arena_bytes_count\intern(arena "Registry" 8U), graph := 0
+            if: mode != 0
+                member :@@ Names\arena_structure_name_index\field(arena root word 0U)
+                if: member != 0
+                    graph := (cast: (@KernelLmx) member@)
+            refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: refusal = 0
+                Platform\text\line("   setup failed")
+                return: 1
+            refusal\rule := 0
+            if: mode = 2
+                prepared_roots :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                if: prepared_roots = 0
+                    Platform\text\line("   setup failed")
+                    return: 1
+                prepared_held :@@ (cast: (@@) prepared_roots\storage)
+                prepared_held[0] := (cast: (@) document\root)
+                prepare_walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena prepared_roots document\root)
+                if: prepare_walk = 0
+                    Platform\text\line("   setup failed")
+                    return: 1
+                prepared_table :@RegistryTable OperatorRegistry\arena_registry_prepare_to_ref\ready(prepare_walk graph refusal)
+                Binding\walk_to_int\release(prepare_walk)
+                if: prepared_table = 0 && refusal\rule != 0
+                    Platform\text\line("   refused")
+                    Platform\text\line(refusal\rule)
+                else:
+                    Platform\text\line("   prepared")
+                Memory\address\free(refusal\path)
+                Memory\address\free(refusal)
+                Parser\document\close(document)
+                Arena\arena\release(arena)
+                return: 0
+            group :@KernelLmx BindingCheck\arena_root_to_lmx\probe(arena document\root)
+            code :@KernelLmx 0
+            if: group != 0
+                code := BindingCheck\arena_group\method(arena group)
+            if: code = 0
+                Platform\text\line("   setup failed")
+                return: 1
+            roots :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            if: roots = 0
+                Platform\text\line("   setup failed")
+                return: 1
+            held :@@ (cast: (@@) roots\storage)
+            held[0] := (cast: (@) document\root)
+            context :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            if: context = 0
+                Platform\text\line("   setup failed")
+                return: 1
+            if: mode = 1
+                graph_walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+                if: graph_walk = 0
+                    Platform\text\line("   setup failed")
+                    return: 1
+                graph_table :@RegistryTable 0
+                if: graph != 0
+                    graph_table := OperatorRegistry\arena_registry_prepare_to_ref\ready(graph_walk graph refusal)
+                Binding\walk_to_int\release(graph_walk)
+                if: graph != 0 && graph_table = 0
+                    Platform\text\line("   refused")
+                    Platform\text\line(refusal\rule)
+                    Binding\walk_to_int\release(context)
+                    Memory\address\free(refusal\path)
+                    Memory\address\free(refusal)
+                    Parser\document\close(document)
+                    Arena\arena\release(arena)
+                    return: 0
+                Binding\walk_root_registry_to_int\install(context OperatorRegistry\arena_module_top_to_ref_lmx\top(code) graph_table)
+            bound :int Binding\walk_group_code_refusal_work_to_int\bind(context group code refusal 0)
+            found :int 0
+            i :size_t 0U
+            while: i < context\result_count
+                result :@BindingResult (context\results + i)
+                if: result\kind = Binding\denotes\operator
+                    found := 1
+                i += 1U
+            if: bound != 0 || refusal\rule != 0
+                Platform\text\line("   refused")
+                if: refusal\rule != 0
+                    Platform\text\line(refusal\rule)
+            else:
+                if: found != 0
+                    Platform\text\line("   operator")
+                else:
+                    Platform\text\line("   plain")
+            Binding\walk_to_int\release(context)
+            Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            return: 0
+    ---
+    print_roots:
+        name :@char
+        first_source :@char
+        second_source :@char
+        return: int
+        show:
+            Platform\text\line(name)
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                Platform\text\line("   setup failed")
+                return: 1
+            first_document :@P0Document Parser\arena_source_count\parse(arena first_source Memory\text\measure(first_source))
+            second_document :@P0Document Parser\arena_source_count\parse(arena second_source Memory\text\measure(second_source))
+            if: first_document = 0 || second_document = 0 || first_document\code != 0 || second_document\code != 0
+                Platform\text\line("   setup failed")
+                return: 1
+            if: Builder\arena_root\graph(arena first_document\root) != 0 || Builder\arena_root\graph(arena second_document\root) != 0
+                Platform\text\line("   setup failed")
+                return: 1
+            first_group :@KernelLmx BindingCheck\arena_root_to_lmx\probe(arena first_document\root)
+            second_group :@KernelLmx BindingCheck\arena_root_to_lmx\probe(arena second_document\root)
+            first_code :@KernelLmx 0
+            second_code :@KernelLmx 0
+            if: first_group != 0
+                first_code := BindingCheck\arena_group\method(arena first_group)
+            if: second_group != 0
+                second_code := BindingCheck\arena_group\method(arena second_group)
+            if: first_code = 0 || second_code = 0
+                Platform\text\line("   setup failed")
+                return: 1
+            roots :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+            if: roots = 0
+                Platform\text\line("   setup failed")
+                return: 1
+            held :@@ (cast: (@@) roots\storage)
+            held[0] := (cast: (@) first_document\root)
+            held[1] := (cast: (@) second_document\root)
+            word :@KernelLmx Names\arena_bytes_count\intern(arena "sys.operators" 13U)
+            refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: word = 0 || refusal = 0
+                Platform\text\line("   setup failed")
+                return: 1
+            refusal\rule := 0
+            if: OperatorRegistry\arena_roots_tables_check_to_int\check(arena roots word refusal) != 0
+                Platform\text\line("roots check: refused")
+                Platform\text\line(refusal\rule)
+            else:
+                Platform\text\line("roots check: ready")
+            first_table :@KernelLmx OperatorRegistry\arena_method_module_table_to_ref_lmx\table(arena roots first_code word)
+            second_table :@KernelLmx OperatorRegistry\arena_method_module_table_to_ref_lmx\table(arena roots second_code word)
+            if: first_table = 0
+                Platform\text\line("module 1 table: none")
+            else:
+                Platform\text\line("module 1 table: found")
+            RegistryCheck\print_bind\show(arena, roots, first_group, first_code, first_table, "module 1 probe")
+            if: second_table = 0
+                Platform\text\line("module 2 table: none")
+            else:
+                Platform\text\line("module 2 table: found")
+            RegistryCheck\print_bind\show(arena, roots, second_group, second_code, second_table, "module 2 probe")
+            Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            Parser\document\close(first_document)
+            Parser\document\close(second_document)
+            Arena\arena\release(arena)
+            return: 0
+    ---
+    print_bind:
+        arena :@KernelArena
+        roots :@KernelLmx
+        group :@KernelLmx
+        code :@KernelLmx
+        table :@KernelLmx
+        name :@char
+        return: int
+        show:
+            Platform\text\line(name)
+            context :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            if: context = 0
+                Platform\text\line("   setup failed")
+                return: 1
+            refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: refusal = 0
+                Binding\walk_to_int\release(context)
+                Platform\text\line("   setup failed")
+                return: 1
+            refusal\rule := 0
+            prepare_walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            if: prepare_walk = 0
+                Binding\walk_to_int\release(context)
+                Platform\text\line("   setup failed")
+                return: 1
+            prepared :@RegistryTable 0
+            if: table != 0
+                prepared := OperatorRegistry\arena_registry_prepare_to_ref\ready(prepare_walk table refusal)
+            Binding\walk_to_int\release(prepare_walk)
+            if: table != 0 && prepared = 0
+                Platform\text\line("   refused")
+                Platform\text\line(refusal\rule)
+                Binding\walk_to_int\release(context)
+                Memory\address\free(refusal\path)
+                Memory\address\free(refusal)
+                return: 0
+            Binding\walk_root_registry_to_int\install(context OperatorRegistry\arena_module_top_to_ref_lmx\top(code) prepared)
+            bound :int Binding\walk_group_code_refusal_work_to_int\bind(context group code refusal 0)
+            found :int 0
+            i :size_t 0U
+            while: i < context\result_count
+                result :@BindingResult (context\results + i)
+                if: result\kind = Binding\denotes\operator
+                    found := 1
+                i += 1U
+            if: bound != 0 || refusal\rule != 0
+                Platform\text\line("   refused")
+                if: refusal\rule != 0
+                    Platform\text\line(refusal\rule)
+            else:
+                if: found != 0
+                    Platform\text\line("   operator")
+                else:
+                    Platform\text\line("   plain")
+            Binding\walk_to_int\release(context)
+            Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            return: 0
+    ---
+    print_job:
+        first_source :@char
+        second_source :@char
+        mode :int
+        return: int
+        show:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                Platform\text\line("   setup failed")
+                return: 1
+            first_document :@P0Document Parser\arena_source_count\parse(arena first_source Memory\text\measure(first_source))
+            second_document :@P0Document Parser\arena_source_count\parse(arena second_source Memory\text\measure(second_source))
+            if: first_document = 0 || second_document = 0 || first_document\code != 0 || second_document\code != 0
+                Platform\text\line("   setup failed")
+                return: 1
+            if: Builder\arena_root\graph(arena first_document\root) != 0 || Builder\arena_root\graph(arena second_document\root) != 0
+                Platform\text\line("   setup failed")
+                return: 1
+            first_group :@KernelLmx BindingCheck\arena_root_to_lmx\probe(arena first_document\root)
+            first_code :@KernelLmx 0
+            if: first_group != 0
+                first_code := BindingCheck\arena_group\method(arena first_group)
+            if: first_code = 0
+                Platform\text\line("   setup failed")
+                return: 1
+            roots :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+            if: roots = 0
+                Platform\text\line("   setup failed")
+                return: 1
+            held :@@ (cast: (@@) roots\storage)
+            held[0] := (cast: (@) first_document\root)
+            held[1] := (cast: (@) second_document\root)
+            word :@KernelLmx Names\arena_bytes_count\intern(arena "sys.operators" 13U)
+            entries :@@ (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
+            if: entries = 0 || word = 0
+                Platform\text\line("   setup failed")
+                return: 1
+            entries[0] := (cast: (@) first_code)
+            job :@TranslationJob Translation\arena_roots_target_entries_count_to_ref_job\open(arena roots 0 entries 1U)
+            if: job = 0
+                Platform\text\line("   setup failed")
+                return: 1
+            if: mode = 4
+                explicit :@KernelLmx OperatorRegistry\arena_method_module_table_to_ref_lmx\table(arena roots first_code word)
+                job\operators_module := (cast: (@KernelLmx) second_document\root)
+                job\operators := explicit
+            # control: the explicit table is named with a module root that is not one of the job's roots (the table itself)
+            if: mode = 5
+                explicit :@KernelLmx OperatorRegistry\arena_method_module_table_to_ref_lmx\table(arena roots first_code word)
+                job\operators_module := (cast: (@KernelLmx) explicit)
+                job\operators := explicit
+            outcome :int Translation\job_to_int\calls(job)
+            if: outcome = 0
+                Platform\text\line("   outcome: ok")
+            if: outcome = 1
+                Platform\text\line("   outcome: refused")
+                if: job\refusal\rule != 0
+                    Platform\text\line(job\refusal\rule)
+            if: outcome = 2
+                Platform\text\line("   outcome: allocation")
+            if: outcome = 3
+                Platform\text\line("   outcome: setup failed")
+                Platform\text\line(job\setup_message)
+            # the control asserts the new status and its exact message, and prints pass or FAIL
+            if: mode = 5
+                expected :@char 0
+                expected := "the registration input names a module that is not among the job's roots"
+                size_t: expected_size := Memory\text\measure(expected)
+                if: outcome = 3 && job\setup_message != 0 && Memory\text\measure(job\setup_message) = expected_size && Memory\left_right_count\compare(job\setup_message expected expected_size) = 0
+                    Platform\text\line("   control status 3 with the exact message: pass")
+                if: outcome != 3 || job\setup_message = 0 || Memory\text\measure(job\setup_message) != expected_size || Memory\left_right_count\compare(job\setup_message expected expected_size) != 0
+                    Platform\text\line("   control status 3 with the exact message: FAIL")
+            if: job\cursor = 1U
+                Platform\text\line("   cursor: 1")
+            if: job\cursor = 2U
+                Platform\text\line("   cursor: 2")
+            if: job\work\count = 1U
+                Platform\text\line("   methods: 1")
+            if: job\work\count = 2U
+                Platform\text\line("   methods: 2")
+            Translation\job\release(job)
+            Memory\address\free(entries)
+            Parser\document\close(first_document)
+            Parser\document\close(second_document)
+            Arena\arena\release(arena)
+            return: 0

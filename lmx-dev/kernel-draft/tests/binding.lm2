@@ -328,6 +328,9 @@ BindingCheck:
         # its item
         text:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            # a name line names the NAME of the node it records: a Frame's head, without its colon or body
+            if: noun = Binding\nouns\name && name != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena)
+                return: name
             framed :int (cast: (int) (noun != Binding\nouns\name && noun != Binding\nouns\alias && name != 0 && Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena)))
             if: framed != 0
                 frame :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)

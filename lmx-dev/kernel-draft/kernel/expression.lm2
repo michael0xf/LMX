@@ -283,8 +283,19 @@ Expression:
                     continue
                 row :@ExpressionSign (walk\words + walk\word_count)
                 row\bound := result
-                if: Operand\walk_operation_row_to_int\read(binding (result\target)@ row) != 1
-                    return: Expression\walk_rule_slot_to_int\refused(walk "E19" result\key)
+                # the table is the one prepared for the root of the unit in whose body the word stands (section 11, R1): derived here, not stored
+                table :@RegistryTable 0
+                if: result\unit != 0
+                    unit_root :@KernelLmx OperatorRegistry\arena_module_top_to_ref_lmx\top(result\unit)
+                    unit_mark :@KernelRootMark OperatorRegistry\arena_root_to_ref_mark\find(binding\arena unit_root)
+                    if: unit_mark != 0
+                        table := unit_mark\registry
+                read_status :int Operand\walk_operation_row_to_int\read(binding table (result\target)@ row)
+                # 0: the registry does not hold the operation, so it is no operator here; -1: a malformed registration, refused at preparation
+                if: read_status < 0
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E23" result\key)
+                if: read_status = 0
+                    continue
                 walk\word_count += 1U
             return: 0
     ---
@@ -636,20 +647,42 @@ Expression:
         # only one or two source operands; no special compulsory TYPE slot.
         inputs:
             known :int Expression\walk_result_to_int\prepare(walk sign\bound)
+            # -1: the operation names no method, a malformed registration (E23); -2: memory is short
+            if: known = -1
+                return: Expression\walk_rule_slot_to_int\refused(walk "E23" slot)
             if: known < 0
-                return: Expression\walk_rule_slot_to_int\refused(walk "E19" slot)
+                return: -1
             total :size_t (cast: (size_t) known)
-            needed :size_t 1U
-            if: usage = Operand\uses\infix
-                needed := 2U
+            arena :@KernelArena walk\binding\arena
+            # the operand positions are the formals in order, without the depth input, which is named and is no side of the operation (section 11)
+            size_t: operands := 0U, first_operand := total, second_operand := total
             at :size_t 0U
-            while: needed != 0U && at < total
-                if: walk\formals[at]\filled = 0
-                    walk\formals[at]\filled := 1
-                    needed -= 1U
+            while: at < total
+                if: walk\formals[at]\name = 0 || Printer\arena_name_word\equals(arena walk\formals[at]\name "depth") = 0
+                    if: operands = 0U
+                        first_operand := at
+                    if: operands = 1U
+                        second_operand := at
+                    operands := operands + 1U
                 at += 1U
-            if: needed != 0U
-                return: Expression\walk_rule_slot_to_int\refused(walk "E12" slot)
+            # two sides take both operand positions; a prefix use fills the right side and a suffix use the left side, so the place of the
+            # missing side is kept and the right side is not moved to the left; with one operand position that single side fills it
+            if: usage = Operand\uses\infix
+                if: operands < 2U
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E12" slot)
+                if: walk\formals[first_operand]\filled != 0 || walk\formals[second_operand]\filled != 0
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E11" slot)
+                walk\formals[first_operand]\filled := 1
+                walk\formals[second_operand]\filled := 1
+            if: usage != Operand\uses\infix
+                if: operands = 0U
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E12" slot)
+                target :size_t first_operand
+                if: usage = Operand\uses\prefix && operands = 2U
+                    target := second_operand
+                if: walk\formals[target]\filled != 0
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E11" slot)
+                walk\formals[target]\filled := 1
             return: Expression\walk_result_total_slot_depth_to_int\finish(walk sign\bound total slot walk\depth)
     ---
     walk_index_to_int:

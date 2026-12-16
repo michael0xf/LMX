@@ -1103,15 +1103,15 @@ Printer:
             @KernelLmx: name := Names\arena_slot\lookup(arena place), type := Records\value\type_of(value)
             if: type = Types\arena_to_ref_lmx\name(arena)
                 return: Printer\field\atom
-            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
-            if: fields\family != Types\arena_to_ref_lmx\structure(arena)
+            family :@KernelLmx Types\value_to_ref_lmx\family(value)
+            if: family != Types\arena_to_ref_lmx\structure(arena)
                 if: type = Types\arena_to_ref_lmx\literal_spelling(arena) || Admission\arena_value\number(arena value) != 0
                     return: Printer\field\literal
                 if: name = 0
-                    if: fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                    if: family = Types\arena_to_ref_lmx\absent_size(arena)
                         return: Printer\field\skip
                     return: Printer\field\literal
-                if: fields\family = Types\arena_to_ref_lmx\characters(arena) && Printer\arena_name_word\equals(arena name "#") != 0
+                if: family = Types\arena_to_ref_lmx\characters(arena) && Printer\arena_name_word\equals(arena name "#") != 0
                     return: Printer\field\comment
                 return: Printer\field\record
             if: name = 0

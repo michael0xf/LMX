@@ -46,13 +46,61 @@ Translation:
             LowerPlan\unit_to_int\release(job\unit)
             Memory\address\free(job)
     ---
+    # the explicit registration input names a module: 1 where that module is one of the roots of the job's unit (an owner of its roots), 0 otherwise
+    root_among:
+        roots :@KernelLmx
+        owner_wanted :@KernelLmx
+        return: int
+        of:
+            if: roots = 0 || owner_wanted = 0
+                return: 0
+            owners :@@ (cast: (@@) roots\storage)
+            m :size_t 0U
+            while: m < length(roots)
+                if: (cast: (@KernelLmx) owners[m]) = owner_wanted
+                    return: 1
+                m += 1U
+            return: 0
+    ---
     job_to_int:
         job :@TranslationJob
         return: int
         calls:
             if: job\finished != 0
                 return: 0
-            outcome :int Translation\arena_unit_work_cursor_refusal_to_int\calls(job\arena job\unit job\work @(job\cursor) job\refusal)
+            # the graph the service hands over is checked once, after the entries are resolved and before any method is bound
+            if: job\operators_ready = 0
+                service :@KernelLmx Names\arena_bytes_count\intern(job\arena "sys.operators" 13U)
+                if: service = 0
+                    job\failed := 1
+                    return: 2
+                # CHECK once: the table of every root that declares one; the explicit input of the job is checked too
+                checked :int OperatorRegistry\arena_roots_tables_check_to_int\check(job\arena job\unit\roots service job\refusal)
+                # the explicit input is a pair, the table and the module root it belongs to: the root must be one of the job's roots, or the table would never apply
+                if: checked = 0 && job\operators != 0 && Translation\root_among\of(job\unit\roots job\operators_module) = 0
+                    job\failed := 1
+                    job\setup_message := "the registration input names a module that is not among the job's roots"
+                    return: 3
+                if: checked = 0 && job\operators != 0
+                    job_walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(job\arena job\unit\roots job\operators_module)
+                    if: job_walk = 0
+                        checked := 2
+                    else:
+                        prepared :@RegistryTable OperatorRegistry\arena_registry_prepare_to_ref\ready(job_walk job\operators job\refusal)
+                        Binding\walk_to_int\release(job_walk)
+                        if: prepared = 0
+                            checked := 1
+                        else:
+                            explicit_mark :@KernelRootMark OperatorRegistry\arena_root_to_ref_mark\make(job\arena job\operators_module)
+                            if: explicit_mark = 0
+                                checked := 2
+                            else:
+                                explicit_mark\registry := prepared
+                if: checked != 0
+                    job\failed := 1
+                    return: checked
+                job\operators_ready := 1
+            outcome :int Translation\arena_unit_work_cursor_refusal_operators_to_int\calls(job\arena job\unit job\work @(job\cursor) job\refusal job\operators job\operators_module)
             if: outcome != 0
                 job\failed := 1
             return: outcome
@@ -74,6 +122,19 @@ Translation:
         work :@BindingWork
         cursor :@size_t
         refusal :@BindingRefusal
+        return: int
+        # a queue whose unit names no user operation: the same calls with no registry, see the next function
+        calls:
+            return: Translation\arena_unit_work_cursor_refusal_operators_to_int\calls(arena unit work cursor refusal 0 0)
+    ---
+    arena_unit_work_cursor_refusal_operators_to_int:
+        arena :@KernelArena
+        unit :@LowerUnit
+        work :@BindingWork
+        cursor :@size_t
+        refusal :@BindingRefusal
+        operators :@KernelLmx
+        operators_module :@KernelLmx
         return: int
         # 0 when the queue is exhausted, 1 at the first refused method, 2 on allocation failure.
         # On refusal the last consumed address identifies the method, and refusal holds its rule and slot.

@@ -2322,11 +2322,18 @@ list code
   (:= v (index a))
 list square
   1
-== word_bilateral 247 48
+== word_bilateral 380 48
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Wrap\plus)
+        template :lmx @(Forms\binary)
 Wrap:
     lmx: K
     @int: left
-    operatorPriority: "+"
     @int: right
     plus:
         return: 0
@@ -2341,10 +2348,17 @@ Wrap:
 list code
   (plus a (* b c))
   (plus (* c a) b)
-== word_prefix 202 42
+== word_prefix 334 42
+Forms:
+    prefix:
+        left :int 0
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Wrap\neg)
+        template :lmx @(Forms\prefix)
 Wrap:
     lmx: K
-    operatorPriority: "+"
     @int: right
     neg:
         return: 0
@@ -2359,11 +2373,18 @@ list code
   (pre neg a)
   a
   (pre neg b)
-== word_suffix 201 44
+== word_suffix 333 44
+Forms:
+    suffix:
+        left :int 1
+        right :int 0
+sys.operators:
+    item_1:
+        operation :@ @(Wrap\inc)
+        template :lmx @(Forms\suffix)
 Wrap:
     lmx: K
     @int: left
-    operatorPriority: "+"
     inc:
         return: 0
     probe:
@@ -2377,11 +2398,18 @@ list code
   (post inc a)
   (post inc a)
   b
-== path_operation_doc 231 65
+== path_operation_doc 373 65
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Percent\addPercent)
+        template :lmx @(Forms\binary)
 Percent:
     lmx: K
     @int: left
-    operatorPriority: "+"
     @int: right
     return: int
     addPercent:
@@ -2394,10 +2422,17 @@ list code
   return:
 list frame return
   (addPercent 200 (* 5 2))
-== path_operation_prefix 158 24
+== path_operation_prefix 294 24
+Forms:
+    prefix:
+        left :int 0
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Prefixed\neg)
+        template :lmx @(Forms\prefix)
 Prefixed:
     lmx: K
-    operatorPriority: "+"
     @int: right
     neg:
         return: 0
@@ -2408,11 +2443,18 @@ probe:
         Prefixed\neg x
 list code
   (pre neg x)
-== path_operation_suffix 157 25
+== path_operation_suffix 293 25
+Forms:
+    suffix:
+        left :int 1
+        right :int 0
+sys.operators:
+    item_1:
+        operation :@ @(Suffixed\inc)
+        template :lmx @(Forms\suffix)
 Suffixed:
     lmx: K
     @int: left
-    operatorPriority: "+"
     inc:
         return: 0
 probe:
@@ -2422,12 +2464,19 @@ probe:
         x Suffixed\inc
 list code
   (post inc x)
-== path_operation_deep 216 29
+== path_operation_deep 352 29
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Outer\Inner\plus)
+        template :lmx @(Forms\binary)
 Outer:
     Inner:
         lmx: K
         @int: left
-        operatorPriority: "+"
         @int: right
         plus:
             return: 0
@@ -7184,11 +7233,18 @@ list code
   (:= x (index a))
 list square
   (pre - b)
-== matrix_word 243 79
+== matrix_word 375 79
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Wrap\max)
+        template :lmx @(Forms\binary)
 Wrap:
     lmx: K
     @int: left
-    operatorPriority: "+"
     @int: right
     @int: args
     max:
@@ -7296,11 +7352,18 @@ probe:
     run:
         [*: 1:0]int: z a
 refused E14 0 18 0
-== one_data_prefix 199 31
+== one_data_prefix 341 31
+Forms:
+    prefix:
+        left :int 0
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\prefix)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     return: Kind
     accelerate:
@@ -7311,11 +7374,18 @@ probe:
         Actions\accelerate 8
 list code
   (pre accelerate 8)
-== one_data_suffix 199 32
+== one_data_suffix 341 32
+Forms:
+    suffix:
+        left :int 1
+        right :int 0
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\suffix)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     return: Kind
     accelerate:
@@ -7326,11 +7396,18 @@ probe:
         8 Actions\accelerate
 list code
   (post accelerate 8)
-== one_data_infix 201 29
+== one_data_infix 343 29
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\binary)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     return: Kind
     accelerate:
@@ -7341,11 +7418,18 @@ probe:
         8 Actions\accelerate 3
 list code
   (accelerate 8 3)
-== one_data_zero 201 29
+== one_data_zero 343 29
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\binary)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     return: Kind
     accelerate:
@@ -7356,11 +7440,18 @@ probe:
         0 Actions\accelerate 8
 list code
   (accelerate 0 8)
-== required_both 228 29
+== required_both 370 29
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\binary)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     required: origin limit
     return: Kind
@@ -7372,11 +7463,18 @@ probe:
         0 Actions\accelerate 8
 list code
   (accelerate 0 8)
-== required_left_absent 220 18
+== required_left_absent 362 18
+Forms:
+    prefix:
+        left :int 0
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\prefix)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     required: origin
     return: Kind
@@ -7387,11 +7485,18 @@ probe:
     run:
         Actions\accelerate 8
 refused E22 1 1 2
-== required_right_absent 219 18
+== required_right_absent 361 18
+Forms:
+    suffix:
+        left :int 1
+        right :int 0
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\suffix)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     required: limit
     return: Kind
@@ -7402,11 +7507,18 @@ probe:
     run:
         8 Actions\accelerate
 refused E22 1 1 3
-== required_left_suffix 220 32
+== required_left_suffix 362 32
+Forms:
+    suffix:
+        left :int 1
+        right :int 0
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\suffix)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     required: origin
     return: Kind
@@ -7418,11 +7530,18 @@ probe:
         8 Actions\accelerate
 list code
   (post accelerate 8)
-== required_right_prefix 219 31
+== required_right_prefix 361 31
+Forms:
+    prefix:
+        left :int 0
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\prefix)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     required: limit
     return: Kind
@@ -7434,11 +7553,24 @@ probe:
         Actions\accelerate 8
 list code
   (pre accelerate 8)
-== both_inputs_same_method 247 20
+== both_inputs_same_method 535 20
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+    prefix:
+        left :int 0
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\binary)
+    item_2:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\prefix)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     required: origin
     return: Kind
@@ -7449,40 +7581,17 @@ probe:
     run:
         (8 Actions\accelerate 3) (Actions\accelerate 8)
 refused E22 1 1 1 2
-== malformed_third_input 216 18
+== one_data_concrete_type 322 31
+Forms:
+    prefix:
+        left :int 0
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\prefix)
 Actions:
     lmx: Kind
-    Kind: origin
-    operatorPriority: "*"
-    Kind: limit
-    int: extra
-    return: Kind
-    accelerate:
-        return: origin
-probe:
-    return: int
-    run:
-        8 Actions\accelerate 3
-refused E19 1 1 3
-== malformed_second_marker 225 18
-Actions:
-    lmx: Kind
-    Kind: origin
-    operatorPriority: "*"
-    Kind: limit
-    operatorPriority: 2
-    return: Kind
-    accelerate:
-        return: origin
-probe:
-    return: int
-    run:
-        8 Actions\accelerate 3
-refused E19 1 1 3
-== one_data_concrete_type 180 31
-Actions:
-    lmx: Kind
-    operatorPriority: "+"
     int: value
     return: Kind
     accelerate:
@@ -7493,10 +7602,17 @@ probe:
         Actions\accelerate 8
 list code
   (pre accelerate 8)
-== word_generic_args 178 31
+== word_generic_args 320 31
+Forms:
+    prefix:
+        left :int 0
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\prefix)
 Actions:
     lmx: Kind
-    operatorPriority: "+"
     int: args
     return: Kind
     accelerate:
@@ -7507,11 +7623,18 @@ probe:
         Actions\accelerate 8
 list code
   (pre accelerate 8)
-== word_with_depth 220 50
+== word_with_depth 362 50
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\binary)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     int: depth
     return: Kind
@@ -7525,11 +7648,18 @@ list code
   (accelerate 8 3 depth)
 list depth
   2
-== word_without_depth 205 18
+== word_without_depth 347 18
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\binary)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     return: Kind
     accelerate:

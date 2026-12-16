@@ -106,7 +106,7 @@ Reparent:
                     return: 0
                 return: context
             ---
-        context:
+        env:
             context :@KernelLmx
             return: int
             context_subject:
@@ -333,7 +333,7 @@ Reparent:
                         if: GraphTransfer\context_value\copy(transfer, (cast: (@byte) (branch\branch)@)) = 0
                             return: status\invalid
                         index += 1U
-                    if: GraphTransfer\context\pointers(transfer) != 0
+                    if: GraphTransfer\env\pointers(transfer) != 0
                         return: status\invalid
                     index := 0U
                     while: index < length(branches)
@@ -409,7 +409,7 @@ Reparent:
             # queued (HANDOFF.md#external-copy): an external preparation copies from an arena whose Thread may run; the source
             # owner will copy, and the result will come by message
             perform:
-                result :int Reparent\home_moved_view_proposed_external_prepare\context\subjects(context)
+                result :int Reparent\home_moved_view_proposed_external_prepare\env\subjects(context)
                 if: result != status\owner_refused
                     return: result
                 state :@ReparentFields (cast: (@ReparentFields) context\storage)
@@ -453,9 +453,9 @@ Reparent:
             result :int status\invalid
             if: owner != 0 && context != 0
                 if: prepare != 0
-                    result := Reparent\home_moved_view_proposed_external_prepare\context\perform(context)
+                    result := Reparent\home_moved_view_proposed_external_prepare\env\perform(context)
                 else:
-                    result := Reparent\home_moved_view_proposed_external_prepare\context\subjects(context)
+                    result := Reparent\home_moved_view_proposed_external_prepare\env\subjects(context)
                 ---
             Ownership\arena\release(scratch)
             return: result

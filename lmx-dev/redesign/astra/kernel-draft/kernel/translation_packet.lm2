@@ -51,7 +51,7 @@ TranslationPacket:
                 TranslationPacket\packet\close(packet)
                 return: 0
             copied_roots :@KernelLmx (cast: (@KernelLmx) GraphTransfer\context_value\copy(context, (cast: (@byte) roots)))
-            if: copied_roots = 0 || GraphTransfer\context\pointers(context) != 0
+            if: copied_roots = 0 || GraphTransfer\env\pointers(context) != 0
                 TranslationPacket\packet\close(packet)
                 return: 0
             transfer :@TransferFields (cast: (@TransferFields) context\storage)

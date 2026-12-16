@@ -38,8 +38,8 @@ The author spoke about this mechanism on 23 November
 
 - "…a failed boundary discards unpublished staging" (§15.8.2). A child that failed would lose its letter.
 - A stuck child sends nothing.
-- "Delivery success means admission" (§15.8.2). A letter shows that it was admitted. It does not show that the sender has
-  left its arena.
+- "Delivery success means admission" (§15.8.2). A letter shows that it was admitted. It does not show that the sender
+  has left its arena.
 
 A letter is right for a **result**: "Ordinary result/progress Messages remain available when they carry data"
 (l1.txt:13512). The reply of `RunningWork` with its ticket is such a letter.
@@ -49,17 +49,17 @@ it says nothing about a child.
 
 ## No conflict with the rule on mail
 
-A control cell is not a lock. The same source has the author's rule on locks next to the cells: «Там не должно быть общих
-блокировок. У очереди писем только своя внутренняя блокировка коллекции, всё» (l1.txt:11676). It also names the only write
-from the other side: "the parent writes a child's running=0 and closing (stop)" (l1.txt:11661–11663).
+A control cell is not a lock. The same source has the author's rule on locks next to the cells: «Там не должно быть
+общих блокировок. У очереди писем только своя внутренняя блокировка коллекции, всё» (l1.txt:11676). It also names the
+only write from the other side: "the parent writes a child's running=0 and closing (stop)" (l1.txt:11661–11663).
 
-CORE §7 says "Mail is the only synchronization" and does not mention the cells. One sentence there with a link to §15.5.1
-would keep them from being replaced by letters.
+CORE §7 says "Mail is the only synchronization" and does not mention the cells. One sentence there with a link to
+§15.5.1 would keep them from being replaced by letters.
 
 ## Which cell, and when it is written
 
-`running` and `success` do not prove the end. §15.9: "one flag does not prove that storage is safe to hand off", and "Stop
-request, actual exit, safe transfer, and release are separate stages."
+`running` and `success` do not prove the end. §15.9: "one flag does not prove that storage is safe to hand off", and
+"Stop request, actual exit, safe transfer, and release are separate stages."
 
 The source defines the cell for settling, then named `handoff_safe` (l1.txt:1055): "1 is written by the Message itself
 when it has left its last turn and nothing native uses its arena".
@@ -76,13 +76,13 @@ Settling is safe today because it also asks `lane_ended` and `thread_done`. If t
 
 What the documents ask for:
 
-- The lane that ran the last turn writes `handoff_ready` as its last action on the child, after the boundary. No one else
-  writes it.
+- The lane that ran the last turn writes `handoff_ready` as its last action on the child, after the boundary. No one
+  else writes it.
 - The write has release order, and the parent reads it with acquire order. `finished` of `RunningWork` already works so.
 - The parent asks in its own step. A child that is not ready is left for the next step.
 
 ## The join
 
-`Platform\carrier\join` is not how the parent learns of the end. In `Settle` it runs after `thread_done` and returns the
-handle of the OS thread. My suggestion, which no document states: the platform detaches the OS thread when it creates it.
-Then no kernel path can wait in a join.
+`Platform\carrier\join` is not how the parent learns of the end. In `Settle` it runs after `thread_done` and returns
+the handle of the OS thread. My suggestion, which no document states: the platform detaches the OS thread when it
+creates it. Then no kernel path can wait in a join.

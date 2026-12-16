@@ -499,8 +499,8 @@ Source: §§4.1, 4.2.1–4.2.1.1, 15.
 
 | Notation | What `f` receives |
 | --- | --- |
-| `f(a -b)` | One expression, the difference between `a` and `b` |
-| `f(a, -b)` | Two arguments, `a` and `(-b)` |
+| `f(a - b)` | One expression, the difference between `a` and `b` |
+| `f(a -b)`, `f(a, -b)` | Two arguments, `a` and `(-b)`: a unary minus adjoins its operand |
 | `f(a + 1, b)` | Two arguments, `(a + 1)` and `b` |
 | `f(a b - c, d)` | Three arguments, `a`, `(b - c)` and `d` |
 | `f(a b, c)` | Three separate values |

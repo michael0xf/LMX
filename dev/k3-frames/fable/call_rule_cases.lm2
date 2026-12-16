@@ -1,0 +1,117 @@
+include: "<stdio.h>"
+Calls:
+    tick:
+        int: value
+        int: calls
+        return: int
+        ask:
+            calls := calls + 1
+            return: value
+        or_stops:
+            r :int 0
+            if: ask(1) != 0 || ask(1) != 0
+                r := 1
+            return: r * 10 + calls
+        or_goes_on:
+            r :int 0
+            if: ask(0) != 0 || ask(1) != 0
+                r := 1
+            return: r * 10 + calls
+        and_stops:
+            r :int 0
+            if: ask(0) != 0 && ask(1) != 0
+                r := 1
+            return: r * 10 + calls
+        and_goes_on:
+            r :int 0
+            if: ask(1) != 0 && ask(1) != 0
+                r := 1
+            return: r * 10 + calls
+    outer:
+        int: calls
+        return: int
+        asked:
+            int: value
+            return: int
+            ask:
+                calls := calls + 1
+                return: value
+        or_stops:
+            r :int 0
+            if: asked\ask(1) != 0 || asked\ask(1) != 0
+                r := 1
+            return: r * 10 + calls
+        or_goes_on:
+            r :int 0
+            if: asked\ask(0) != 0 || asked\ask(1) != 0
+                r := 1
+            return: r * 10 + calls
+        and_stops:
+            r :int 0
+            if: asked\ask(0) != 0 && asked\ask(1) != 0
+                r := 1
+            return: r * 10 + calls
+        and_goes_on:
+            r :int 0
+            if: asked\ask(1) != 0 && asked\ask(1) != 0
+                r := 1
+            return: r * 10 + calls
+    Target:
+        int: x
+        int: y
+        return: int
+        run:
+            return: x * 10 + y
+    Counter:
+        int: calls
+        return: int
+        next:
+            calls := calls + 1
+            return: calls
+        run:
+            return: Target\run(y := next(), x := next())
+    Stepper:
+        int: calls
+        return: int
+        step:
+            return: int
+            next:
+                calls := calls + 1
+                return: calls
+        run:
+            return: Target\run(y := step\next(), x := step\next())
+    n:
+        int: n
+        return: int
+        kept:
+            mine :int n
+            if: mine <= 1
+                return: 1
+            product :int kept(mine - 1)
+            return: mine * product
+        shared:
+            if: n <= 1
+                return: 1
+            product :int shared(n - 1)
+            return: product * n
+        check:
+            product :int kept(5)
+            return: product * 10 + n
+    a:
+        int: a
+        return: int
+        read:
+            return: a
+        fill:
+            a := 1
+            first :int read()
+            read(7)
+            return: first * 10 + read()
+    probe:
+        return: int
+        run:
+            c.printf("stored form, calls := 0: %d %d %d %d\n" tick\or_stops(0 0) tick\or_goes_on(0 0) tick\and_stops(0 0) tick\and_goes_on(0 0))
+            c.printf("counter in the outer owner: %d %d %d %d\n" outer\or_stops(0) outer\or_goes_on(0) outer\and_stops(0) outer\and_goes_on(0))
+            c.printf("effect order, own counter: %d, outer counter: %d\n" Counter\run(0) Stepper\run(0))
+            c.printf("recursion: check(1) %d, shared(5) %d, fill %d\n" n\check(1) n\shared(5) a\fill(0))
+            return: 0

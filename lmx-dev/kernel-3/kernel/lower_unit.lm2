@@ -627,7 +627,8 @@ LowerPlan:
             return: 0
         # the groups LmEntry_<cname> of the methods that the calls of the unit name, each once: the Entry of a target takes the context and the signature record of the call,
         # publishes the record as the active instance of its owner where the owner has a cell, calls the body, stores the result in the record and gives the cell back; 0
-        # written, 1 where memory is short or a rule refuses
+        # written, 1 where memory is short or a rule refuses. The publication in the cell of the context (e\cells) is the old lexical mechanism, kept TEMPORARILY so that the lexical
+        # places keep working until slice S2 replaces it by the chain of the active activations (Opus's ruling of 16 December 2026): no new mechanism is added here
         entries:
             out :@LowerText unit\methods_text
             at :size_t 0U

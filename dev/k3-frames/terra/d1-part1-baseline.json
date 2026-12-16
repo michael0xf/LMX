@@ -40,7 +40,7 @@
       ]
     },
     "lower_run": {
-      "exit": 18,
+      "exit": 17,
       "failures": [
         "or_stops_at_a_true_left",
         "or_goes_on_at_a_false_left",
@@ -58,9 +58,9 @@
         "ref_bare_method",
         "named_actual_effect_order",
         "ref_call_through_a_reference",
-        "ref_assignment_and_actual",
-        "lexical_place_without_a_frame"
-      ]
+        "ref_assignment_and_actual"
+      ],
+      "note": "C8, 16 December 2026: lexical_place_without_a_frame now lowers (pointer-only head, run 20261215-235702-0a06809c807c). Strict comparer rule: disappeared lexical_place_without_a_frame, added none; exit 18 to 17."
     },
     "lower_case": {
       "exit": 0,

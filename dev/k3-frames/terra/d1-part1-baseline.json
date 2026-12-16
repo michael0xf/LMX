@@ -1,12 +1,13 @@
 {
-  "main": "0f087036ff9fe53d809fc82a0d8461cb1750ed89",
-  "kernelBaseline": "1095a65d37d2d01a94a9f32a0101f6463cd12d61",
+  "main": "0a944dc87beb402237539da74be99d94317b0252",
+  "kernelBaseline": "ca01a0c0a89509e13c15914a85a37f7eaf628992",
   "evidence": [
-    "20261216-082022-838dec07f871"
+    "20261216-103101-5b3d9d4f387a",
+    "20261216-103454-f4af1156c311"
   ],
   "lowerRunReference": {
     "path": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
-    "sha256": "b891ad9b4e30bb2156b27ddd05708f511df30525008b25828dd185550a98a764"
+    "sha256": "3b390f7157c5c3c0b3e67961a1ab78fcc28ba99b71b385daabcf83dd49a5de33"
   },
   "cases": {
     "binding": {
@@ -40,24 +41,25 @@
       "note": "exit 3: the marker line; the stages that print «translation check failed at stage: N» (stage 4 and the owner packet lines) are the stale item, not read by the comparer."
     },
     "lower_run": {
-      "exit": 4,
+      "exit": 5,
       "failures": [
         "ref_call_through_a_reference",
         "ref_default_address",
         "ref_assignment_and_actual",
-        "ref_bare_method"
+        "ref_bare_method",
+        "address_of_formal_returned"
       ],
-      "note": "D1 part 2 S4-A, 16 December 2026 (tree 1095a65d3 on main 0f087036f, run 20261216-082022-838dec07f871 for the translation): 48 cases, 44 lowered and right (the printed C compiled and run, every value as the case says; of S4-A, group_item_address 1, group_first_item_address 1 and group_middle_item_address 3, which S7 refused, are now lowered and right, and group_pointer_walk 3 reads the third item through a pointer from the first and group_address_to_callee 21 writes an item through its address in a callee: a typed declaration group of two or more names is one C record local), 4 refused with their exact rule: ref_call_through_a_reference and ref_bare_method kernel3_reference_call_pending, ref_assignment_and_actual and ref_default_address target_shape_unknown:formal_head_signature (slice S4-C and S4-E). Strict comparer rule: a name that leaves this list is a case that turned green, and is told."
+      "note": "D1 part 2 S4-B, S4-B2, D3-e and S4-C, 16 December 2026 (tree ca01a0c0a on main 0a944dc87, translation runs 20261216-103101-5b3d9d4f387a and 20261216-103454-f4af1156c311): 57 cases, 52 lowered and right (the printed C compiled and run, every value as the case says; S4-B: the address of a place of the DATA in every position, address_of_formal_to_callee 20, address_of_indexed_formal 20, address_of_indexed_group_item 2, address_of_pointer_element_returned 2; S4-B2: address_of_local_pointer_element_returned 2; S4-C: reference_formal_omitted 7, reference_formal_passed_along 7, reference_formals_of_two_signatures 9, the place of a named signature is a fact @KernelLmx with its alias), 5 refused with their exact rule: ref_call_through_a_reference, ref_default_address, ref_assignment_and_actual and ref_bare_method kernel3_reference_call_pending (S4-E; ref_default_address and ref_assignment_and_actual stood at target_shape_unknown:formal_head_signature before S4-C), address_of_formal_returned kernel3_return_address_pending (the storage of a returned address must be the caller's). Strict comparer rule: a name that leaves this list is a case that turned green, and is told."
     },
     "lower_case": {
       "exit": 0,
       "failures": [],
-      "note": "D1 part 2 S1: rec_text, rec_number and rec_refuse_reserved_prefix; exit 0 on the tree of S4-A as well."
+      "note": "D1 part 2 S1: rec_text, rec_number and rec_refuse_reserved_prefix; exit 0 on the tree of S4-B2, D3-e and S4-C as well."
     },
     "collision": {
       "exit": 0,
       "failures": [],
-      "note": "D1 part 2 S1b: CollisionAssertions (Terra's four control programs and the Entry-against-door case); exit 0, text «kernel l1_emit_fn: PASS», run on the tree of S4-A as well (translation of the same run)."
+      "note": "D1 part 2 S1b: CollisionAssertions (Terra's four control programs and the Entry-against-door case); exit 0, text «kernel l1_emit_fn: PASS», run on the tree of S4-B2, D3-e and S4-C as well (translation of the same run)."
     }
   }
 }

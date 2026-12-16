@@ -894,6 +894,25 @@ layout:
         have :int, held :int
         depth :@@
         separators :size_t
+    # the reading of ONE list of expressions as it goes (kernel/operations.lm2, dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md 2.2): the table of the signs and the names the
+    # rules ask for, the absent pointer TYPE that tells an empty position and the Structure TYPE, the roots read so far (each the root of an expression: an operand or the
+    # operation that grew to hold it), the last operand and where it hangs (the operation that holds it and the position in it, or, where it is a root, none and its place among
+    # the roots), and the one empty operand that waits (the operation and the position in it), none where no operand waits
+    OperationList:
+        arena :@KernelArena
+        signs :@ExpressionSign
+        sign_count :size_t
+        absent :@KernelLmx, structure :@KernelLmx, question :@KernelLmx, step :@KernelLmx
+        # the signs that have a head of their own for each unary use (increment, decrement, address) and those heads: `++var`, `var++`, `--var`, `var--`, `var@`
+        increment :@KernelLmx, decrement :@KernelLmx, address :@KernelLmx
+        pre_increment :@KernelLmx, post_increment :@KernelLmx, pre_decrement :@KernelLmx, post_decrement :@KernelLmx, post_address :@KernelLmx
+        roots :@@
+        root_count :size_t, root_room :size_t
+        last :@
+        holder :@KernelLmx
+        index :size_t
+        waiting :@KernelLmx
+        slot :size_t
     # the text a lowering writes (P5, kernel/lower_text.lm2): its bytes, how many are used and how much room there is, and whether memory ran
     # short once
     LowerText:

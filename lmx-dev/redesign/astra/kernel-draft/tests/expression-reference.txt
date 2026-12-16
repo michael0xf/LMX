@@ -8290,3 +8290,170 @@ list group
   (:= y (post @ (p)))
 list group
   p
+== postfix_call_items_end 626 178
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        f((p)@, (p)@)
+list code
+  f:
+list frame f
+  ((p) @) => a value (post @ (p))
+  ((p) @) => b value (post @ (p))
+list group
+  (post @ (p))
+list group
+  p
+list group
+  (post @ (p))
+list group
+  p
+== postfix_item_alone_then_assignment 633 94
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        (p)@,
+        y := 2
+list code
+  ((p) @)
+  (y := 2)
+list group
+  (post @ (p))
+list group
+  p
+list group
+  (:= y 2)
+== postfix_group_item_nested 640 129
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := ((p)@),
+        y := 1
+list code
+  (x := ((p) @))
+  (y := 1)
+list group
+  (:= x ((p) @))
+list group
+  (post @ (p))
+list group
+  p
+list group
+  (:= y 1)

@@ -550,6 +550,8 @@ layout:
         member :int
         path_first :size_t
         ended :int, operating :int, rowed :int
+        # 1 where the field read last is a postfix operation, a dereference written behind its operand: the field is an operation to its neighbours, and leaves a value, as the operand it took
+        suffixed :int
         # where a square is glued to a variable, items[i], what the variable is bound to (its kind, its slot and the Structure that holds the slot) is kept while the square is read and put back as
         # what stands before the next field where it is closed, so that a \ after it steps from the element; elements counts the squares that took a pointer level off the variable since
         held_kind :int

@@ -280,7 +280,7 @@ The power priority is 131. The depth form `.(depth)**` and Array form `[**]` ret
 <a id="operand-raw"></a>
 ### 3.3 Registered forms of one operator
 
-A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. An `operatorPriority` field in DATA no longer makes a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
+A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. An `operatorPriority` field in DATA does not make a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
 
 A storage record in `sys.operators` contains `operation :@`, the ordinary method’s address, and `template :lmx`, a reference to its form Structure. Template fields `left :int` and `right :int` describe the sides: 0/1 is prefix, 1/0 suffix, and 1/1 two-sided; 0/0 is not an operator. One method may have several registrations. Automatic type and depth arguments are not operand sides. The translator obtains registration addresses before execution; native L2 does not look them up by string names.
 

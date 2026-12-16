@@ -583,7 +583,7 @@ A declaration executed inside an expression follows ordinary declaration and typ
 <a id="operand-receiver"></a>
 ### 6.2. User operations and grouping
 
-A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. An `operatorPriority` field in DATA no longer makes a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
+A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. An `operatorPriority` field in DATA does not make a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
 
 A storage record in `sys.operators` contains `operation :@`, the ordinary method’s address, and `template :lmx`, a reference to its form Structure. Template fields `left :int` and `right :int` describe the sides: 0/1 is prefix, 1/0 suffix, and 1/1 two-sided; 0/0 is not an operator. One method may have several registrations. Automatic type and depth arguments are not operand sides. The translator obtains registration addresses before execution; native L2 does not look them up by string names.
 
@@ -615,9 +615,13 @@ Every group is an LMX Array, whether named or anonymous; parentheses mark its bo
 
 1. Resolve visible names and paths in their context. An lmx denoting an operator uses its admitted template, priority and argument roles.
 2. The internal operations of an lmx Array used as a value are grouped within their own region. They do not capture adjacent occurrences of the outer expression.
-3. When S1 and S2 denote data, the space between them in `1 + 2 + S1 S2 + 4` separates two expressions; the other spaces in this spelling remain inside those expressions. For `S1: 3` and `S2: 5`, their results form two elements of the same LMX group, `(6 9)`. Operators inside S1 or S2 do not join the expressions.
+3. When S1 and S2 denote data, the space between them in `1 + 2 + S1 S2 + 4` separates two expressions; the other spaces in this spelling remain inside those expressions.
+
+   For `S1: 3` and `S2: 5`, their results form two elements of the same LMX group, `(6 9)`. Operators inside S1 or S2 do not join the expressions.
 4. A computed lmx is obtained once and follows the same grouping rule. Retain completed effects; returning the reference does not itself consume its contents.
-5. Single-element wrappers are removed until an atom or an empty or multi-field group is reached: `(((1)))` yields `1`, while `(((1 2 3)))` yields `(1 2 3)`. The remaining group's elements do not become separate outer arguments. The selected method determines whether to obtain a value, select a place, read fields or retain an expression; TYPE, DATA, WHOLE and whole-source contracts still apply.
+5. Single-element wrappers are removed until an atom or an empty or multi-field group is reached: `(((1)))` yields `1`, while `(((1 2 3)))` yields `(1 2 3)`. The remaining group's elements do not become separate outer arguments.
+
+   The selected method determines whether to obtain a value, select a place, read fields or retain an expression; TYPE, DATA, WHOLE and whole-source contracts still apply.
 
 For `S: 2 + 3`, `10 * S` groups as `10 * (2 + 3)` and yields 50. Likewise, `1 + 2 + S + 4` yields 12. The boundary of S protects the internal addition from the outer multiplication's priority.
 
@@ -1825,7 +1829,9 @@ Assignment to a typed Array checks the type, shape and length and saves the requ
 
 The declaration `held :@ (group)`, including `held :@ ()`, creates a pointer to the written anonymous Structure. To redirect another pointer to a newly constructed group, first write `replacement :@ (copy(@Source))`, then `p := replacement`. The second line has an ordinary pointer value on the right, so pointer assignment applies.
 
-An Array instance arises under the common place-filling rules. A supplied actual replaces its own default; an unused default is not evaluated. A computed type first receives a description in the frame’s local type descriptor. A missing required value source gives the ordinary argument error. An explicitly empty Array is a value; a materialized Array has its own descriptor in `value`, not an `uninit:Array` payload. Declaring a pointer creates its place and required type descriptions, not a target Array instance. Ready static primitive, pointer and Array descriptions are shared across the process. A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the frame’s local type descriptor. It is itself a Structure checked through `satisfies`; equal computed extents do not require equal local-description addresses. A user Structure is its own type description.
+An Array instance arises under the common place-filling rules. A supplied actual replaces its own default; an unused default is not evaluated. A computed type first receives a description in the frame’s local type descriptor. A missing required value source gives the ordinary argument error. An explicitly empty Array is a value; a materialized Array has its own descriptor in `value`, not an `uninit:Array` payload.
+
+Declaring a pointer creates its place and required type descriptions, not a target Array instance. Ready static primitive, pointer and Array descriptions are shared across the process. A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the frame’s local type descriptor. It is itself a Structure checked through `satisfies`; equal computed extents do not require equal local-description addresses. A user Structure is its own type description.
 
 <a id="array-copy-reference-example"></a>
 #### Example. Copying elements and passing a pointer
@@ -3718,7 +3724,9 @@ Types and access restrictions belong to the selected places and elements. Changi
 <a id="system-receivers"></a>
 ### 17.4. Inspecting and preparing a graph
 
-The system package is written `sys.*`, and its fields are `sys.check`, `sys.c\layout`, and so on. Every kernel package separates its first field with one dot and retains `\` for later steps: `math.cephes\sqrt`. Import a package with `import: math.*`. The name `sys` and its member names remain available for ordinary declarations. `length` is globally available, and `parent` is ordinary structural navigation. In the following examples S names an available Structure; `@S` passes a reference to the whole object. One dot between an initial identifier and its first member is accepted for any identifier root: `library.member`, `library.member\child`, `import: library.*`. The known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and what it denotes.
+The system package is written `sys.*`, and its fields are `sys.check`, `sys.c\layout`, and so on. Package spelling, `import` and `include` are described with [path steps](LMX_grammar.en.md#field-paths-and-updates).
+
+`length` is globally available, and `parent` is ordinary structural navigation. In the following examples S names an available Structure; `@S` passes a reference to the whole object.
 
 | Operation | Purpose |
 | --- | --- |

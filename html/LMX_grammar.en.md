@@ -793,7 +793,7 @@ Example:
         return: 200 Percent\addPercent 5 * 2
 ```
 
-The common type `T` is supplied automatically in operator notation and in an ordinary `Percent\addPercent(200 5)` call. `operatorPriority` no longer separates DATA. The user operation has the highest precedence: `200 Percent\addPercent 5` first yields `210`, and multiplication then gives **420**. To apply ten percent, group the right operand explicitly: `200 Percent\addPercent (5 * 2)`.
+The common type `T` is supplied automatically in operator notation and in an ordinary `Percent\addPercent(200 5)` call. Registration sets the sides and priority; a field named `operatorPriority` does not. The user operation has the highest precedence: `200 Percent\addPercent 5` first yields `210`, and multiplication then gives **420**. To apply ten percent, group the right operand explicitly: `200 Percent\addPercent (5 * 2)`.
 
 Unary forms are registered explicitly too, including their attachment side. A backtick exact name permits an attached unary spelling. `required` uses the common admission rules. Named `depth` is supplied only when an explicit depth modifier is present. [User operators](LMX_semantics.en.md#operand-receiver).
 
@@ -1071,7 +1071,15 @@ Exact `` `[*: 1:0]` `` is one identifier, including its backticks; its square ch
 
 `S\field\method(args)` is retained as one LMX Structure headed `\`. Ordinary slots of its `storage` contain pointers. A computation Structure in a slot is evaluated to obtain the pointer for the next transition.
 
-The entire path is attached. Leading `\` selects lexical scope, as in `\state`. Standalone `\` denotes that scope and `@\` takes its address; former `node\` and `up.` no longer serve that role. Every kernel package separates its first field with one dot and later steps with `\`: `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock`. Import a package with `import: math.*`. Use `math.*`, `sys.*`, and likewise for other packages without a continuation. An ordinary user Structure with the same name retains its own paths, such as `net\layers`. One dot between an initial identifier and its first member is accepted for any identifier root: `library.member`, `library.member\child`, `import: library.*`. The known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and what it denotes.
+The entire path is attached. Leading `\` selects lexical scope, as in `\state`. Standalone `\` denotes that scope and `@\` takes its address.
+
+Every kernel package separates its first field with one dot and later steps with `\`: `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock`. Import a package with `import: math.*`. Use `math.*`, `sys.*`, and likewise for other packages without a continuation.
+
+An ordinary user Structure with the same name retains its own paths, such as `net\layers`.
+
+One dot between an initial identifier and its first member is accepted for any identifier root: `library.member`, `library.member\child`, `import: library.*`. The known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and what it denotes.
+
+`include` inserts the named file into the current source. When that file declares a kernel package, the name is a Structure of this text and its fields stay structural: `include: "../math.lm2"` is followed by `math\transform\pffft\pffft_transform_t`. The same holds for every kernel package. Documentation and examples that do not include the package source write the first step with a dot, as in `math.sdl\case\double\x\sqrt`.
 
 A repeated name is selected by a zero-based occurrence: `S\(number)field`. The whole `(number)field` head is retained, with the number expression and name or call inside. Count all same-named fields of the owner before testing type or callability. `S\ (number)field` and `S\(number) field` violate adjacency.
 
@@ -1094,7 +1102,7 @@ light\(choose(type(pixel)))\white()
 
 `choose` resolves in the current frame; the current path Structure is supplied implicitly. It considers only direct `case` branches and returns a pointer to the first match: `satisfies` for Structures, base-type agreement for primitives. `switch` selects by names. Both accept a value or an array of values. `dispatch(methods, code, args)` returns the result of invoking the selected method.
 
-`@p` addresses the variable place; `p@` dereferences. `@p@` restores the value of `p`. To dereference the whole selected path, use `(S\p)@`; to address its place, use `@(S\p)`. Extra backslashes no longer dereference.
+`@p` addresses the variable place; `p@` dereferences. `@p@` restores the value of `p`. To dereference the whole selected path, use `(S\p)@`; to address its place, use `@(S\p)`.
 
 #### Path notation
 

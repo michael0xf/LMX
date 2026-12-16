@@ -62,7 +62,13 @@ The expression `light\(choose(type(pixel)))\white()` returns `255` for `pixel :i
 
 The runtime can switch on the fly between two execution modes for the same code: a **sandbox**, which uses strictly controlled interpretation, and **native execution**, which runs compiled machine code.
 
-LMX combines the expressiveness of dynamic languages with the rigor of systems languages. The comparison uses **GoF** (Gang of Four), the classic collection of 23 design patterns: recurring solutions to software-design problems. With explicit contracts, a type system, and pervasive low-level operations — such as taking an address (@) — the LMX implementations use 15% fewer non-whitespace characters in total than the Python implementations without optional type annotations (5,817 versus 6,870). The example above shows an [Observer](../docs/spec/patterns/05_observer_comparison.en.md), which reacts to events sent by another part of a program. Here, `remember` keeps the last event and `accumulate` adds each event to the total. After `3` and `8` the two values are `8` and `11`. The call `observer\demo()` returns `11`.
+LMX combines the expressiveness of dynamic languages with the rigor of systems languages.
+
+The comparison uses **GoF** (Gang of Four), the classic collection of 23 design patterns: recurring solutions to software-design problems.
+
+With explicit contracts, a type system, and pervasive low-level operations — such as taking an address (@) — the LMX implementations use 15% fewer non-whitespace characters in total than the Python implementations without optional type annotations (5,817 versus 6,870).
+
+The example above shows an [Observer](../docs/spec/patterns/05_observer_comparison.en.md), which reacts to events sent by another part of a program. Here, `remember` keeps the last event and `accumulate` adds each event to the total. After `3` and `8` the two values are `8` and `11`. The call `observer\demo()` returns `11`.
 
 1. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
 2. [Grammar](read.html?doc=grammar&lang=en) — how to write data, expressions and Mix markup.

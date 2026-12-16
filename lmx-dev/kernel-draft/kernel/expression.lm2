@@ -94,10 +94,10 @@ Expression:
             refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "!" Operand\uses\prefix 0 0 140 Expression\kinds\logical)
             # the address binds before the dereference, which binds before the step (LMX_semantics 3.x: @x@ is (@x)@): the prefix @ waits for its argument with the strength 160 (its threshold),
             # the suffix @ is an operation of priority 155, and the step is 150, as the suffixes ++ and -- are
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "@" Operand\uses\prefix | Operand\uses\suffix 155 0 160 Expression\kinds\address)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "@" Operand\uses\prefix 155 0 160 Expression\kinds\address)
             # the step of a path, and the dereference of what follows it, bind as the suffixes do, and tighter than every prefix
             refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "\\" Operand\uses\infix | Operand\uses\prefix 150 0 140 Expression\kinds\step)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "++ --" Operand\uses\prefix | Operand\uses\suffix 150 0 140 Expression\kinds\increment)
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "++ --" Operand\uses\prefix 150 0 140 Expression\kinds\increment)
             if: refused != 0
                 Expression\walk_to_int\release(walk)
                 return: 0
@@ -123,6 +123,9 @@ Expression:
                 row :@ExpressionSign (walk\signs + walk\sign_count)
                 row\name := name
                 row\uses := uses
+                # the suffix use of a built-in sign is told by the one list of the postfix signs (Operand), which Binding reads too
+                if: Operand\arena_name_to_int\suffix(arena name) != 0
+                    row\uses := row\uses | Operand\uses\suffix
                 row\priority := priority
                 row\rightward := rightward
                 row\threshold := threshold

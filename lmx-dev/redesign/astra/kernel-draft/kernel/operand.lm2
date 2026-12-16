@@ -76,6 +76,17 @@ Operand:
                 return: 0
             return: row\uses
     ---
+    arena_name_to_int:
+        arena :@KernelArena
+        name :@KernelLmx
+        return: int
+        # whether a built-in sign is registered with the suffix use (Operand uses): it takes its argument from the left and has no right one, a postfix operation, which leaves a value as the operand it took did.
+        # The one list of them: the rows of the table of signs of Expression take the suffix bit from it, and Binding asks it for what a sign leaves
+        suffix:
+            if: name = 0
+                return: 0
+            return: (cast: (int) (Printer\arena_name_word\equals(arena name "@") != 0 || Printer\arena_name_word\equals(arena name "++") != 0 || Printer\arena_name_word\equals(arena name "--") != 0))
+    ---
     left_right_allowed_to_int:
         int: left right allowed
         return: int

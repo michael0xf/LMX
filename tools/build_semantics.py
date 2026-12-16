@@ -1,4 +1,10 @@
-"""Render paired semantic chapters and retain an auditable copy of both sources."""
+"""Render paired semantic chapters from the book and the snapshots kept in this repository.
+
+Historical excerpts marked `{{l1:…}}` and `{{older:…}}` come from
+`provenance/semantics-sources/`. The current wording comes from
+`provenance/semantics-book.md`. A Lingvamyxa_spec.txt outside this repository
+is not an input.
+"""
 from pathlib import Path
 import hashlib
 import json
@@ -8,8 +14,8 @@ import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_PATHS = {
-    'l1': ROOT.parent / 'L1' / 'Lingvamyxa_spec.txt',
-    'older': ROOT.parent / 'lingvamyxa' / 'Lingvamyxa_spec.txt',
+    'l1': ROOT / 'provenance' / 'semantics-sources' / 'l1.txt',
+    'older': ROOT / 'provenance' / 'semantics-sources' / 'older.txt',
 }
 ALIASES = {'fields': ('references',), 'callables': ('execution',),
            'context': ('publication', 'dynamic'), 'delivery': ('addressing',)}
@@ -17,27 +23,19 @@ ALIASES = {'fields': ('references',), 'callables': ('execution',),
 def build(check=False):
     sources = {}
     inventory = {}
-    archive = ROOT / 'provenance' / 'semantics-sources'
-    if not check:
-        archive.mkdir(exist_ok=True)
     inventory_path = ROOT / 'provenance' / 'semantics-inventory.json'
     saved = json.loads(inventory_path.read_text(encoding='utf-8')) if check or inventory_path.is_file() else {}
     for key, path in SOURCE_PATHS.items():
-        snapshot = archive / f'{key}.txt'
-        raw = path.read_bytes() if path.is_file() else snapshot.read_bytes()
-        if snapshot.exists() and snapshot.read_bytes() != raw:
-            raise RuntimeError(f'Source changed; review before replacing snapshot: {path}')
+        if not path.is_file() or not path.resolve().is_relative_to(ROOT):
+            raise RuntimeError(f'Missing source snapshot inside the repository: {path}')
+        raw = path.read_bytes()
         if check:
-            assert snapshot.is_file(), f'Missing source snapshot: {snapshot}'
             assert hashlib.sha256(raw).hexdigest() == saved[key]['sha256'], key
-        elif not snapshot.exists():
-            snapshot.write_bytes(raw)
         sources[key] = raw.decode('utf-8-sig').splitlines()
-        # Rebuilding from an archived copy must retain the original source path.
-        origin = saved.get(key, {}).get('path', str(path))
-        inventory[key] = {'path': origin,
+        relative = path.resolve().relative_to(ROOT).as_posix()
+        inventory[key] = {'path': relative,
                           'sha256': hashlib.sha256(raw).hexdigest(),
-                          'lines': len(sources[key]), 'snapshot': snapshot.relative_to(ROOT).as_posix()}
+                          'lines': len(sources[key]), 'snapshot': relative}
 
     text = (ROOT / 'provenance' / 'semantics-book.md').read_text(encoding='utf-8')
     parts = re.split(r'^@@ (.+)$', text, flags=re.M)

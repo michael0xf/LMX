@@ -155,6 +155,9 @@ LowerPlan:
                 return: named
             if: LowerOut\text_char_to_int\put(out '\n') != 0
                 return: 1
+            # The formals first, in the order of the DATA, then their cells: the places of a typed declaration group are consecutive in the DATA and of one TYPE, so they stand adjacent in the
+            # record, at the stride of the TYPE, which is the dense [n]T of the semantics (LMX_semantics.en.md 3.5) for every use that is admitted: the forms that would observe the layout
+            # of a group (the address of a place, the group as an Array) are refused (kernel3_place_address_pending, kernel3_group_array_pending), so nothing depends on it by accident
             i :size_t 0U
             while: i < owner\count
                 if: LowerOut\text_word_to_int\add(out "    formal_") != 0 || LowerOut\text_number_to_int\write(out i) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
@@ -164,6 +167,9 @@ LowerPlan:
                     return: formal_written
                 if: LowerOut\text_word_to_int\add(out " 0\n") != 0
                     return: 1
+                i := i + 1U
+            i := 0U
+            while: i < owner\count
                 if: LowerOut\text_word_to_int\add(out "    fcell_") != 0 || LowerOut\text_number_to_int\write(out i) != 0 || LowerOut\text_word_to_int\add(out " :@LmFCellHead 0\n") != 0
                     return: 1
                 i := i + 1U

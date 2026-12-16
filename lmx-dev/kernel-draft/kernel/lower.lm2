@@ -920,6 +920,40 @@ Lower:
                 return: Lower\job_slot_rule_to_int\refuse(job slot "expression_form")
             return: 0
     ---
+    # the places of the items of a typed declaration group of two or more names, kept by the slot of the NAME: the writer of the group keeps each (kept), the operand writer asks
+    # whether the place a word is bound to is one of them (grouped), because the address of such an item observes the layout of the dense place the semantics gives the group. 0, or 1 where
+    # memory is short (kept); 1 where the slot is kept, else 0 (grouped)
+    job_slot_to_int:
+        job :@LowerJob
+        slot :@@
+        return: int
+        kept:
+            at :size_t 0U
+            while: at < job\group_count
+                if: job\group_slots[at] = (cast: (size_t) slot)
+                    return: 0
+                at := at + 1U
+            if: job\group_count >= job\group_room
+                room :size_t (2U * job\group_room + 4U)
+                grown :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                if: grown = 0
+                    return: 1
+                if: job\group_count != 0U
+                    Memory\destination_source_count\copy(grown job\group_slots job\group_count * sizeof(size_t))
+                Memory\address\free(job\group_slots)
+                job\group_slots := grown
+                job\group_room := room
+            job\group_slots[job\group_count] := (cast: (size_t) slot)
+            job\group_count := job\group_count + 1U
+            return: 0
+        grouped:
+            at :size_t 0U
+            while: at < job\group_count
+                if: job\group_slots[at] = (cast: (size_t) slot)
+                    return: 1
+                at := at + 1U
+            return: 0
+    ---
     # the access to a place of a DATA, from the row Binding gave the word. A place of the DATA of the method being lowered is s\formal_<i>; a place of a group above it is
     # lm_x<N>\formal_<i>, the signature record the context holds for that group, or the one the function makes for it (LowerCall job_number_to_int_lexical frame); i is the
     # position of the declaration among the places of its owner. 0 written, 1 where it is refused (the rule is in the refusal), 2 where memory is short
@@ -1062,16 +1096,30 @@ Lower:
                         return: 2
                     if: array_pointer != 0 && LowerOut\text_word_to_int\add(out "(") != 0
                         return: 2
+                # a place of the DATA of the method (its own, a group above it, a module) is no C name: the access to it is written where the word would stand, as the plain operand writes it,
+                # and the square follows it; a local or a field is written by its word
+                data_place :int 0
                 if: indexed != 0
                     if: indexed\place = Binding\stands\input || indexed\place = Binding\stands\group || indexed\place = Binding\stands\module
-                        return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_place_array_pending")
-                    if: indexed\place != Binding\stands\local && indexed\place != Binding\stands\field
-                        return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
+                        data_place := 1
+                    else:
+                        if: indexed\place != Binding\stands\local && indexed\place != Binding\stands\field
+                            return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
                 glued :@KernelLmx Names\arena_slot\lookup(arena slot)
                 if: glued = 0 || length(glued) < 2U
                     return: Lower\job_slot_rule_to_int\refuse(job slot "operand_word")
-                if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) glued\storage) length(glued) - 1U) != 0
-                    return: 2
+                if: data_place != 0
+                    if: (cast: (@char) glued\storage)[0] = '@'
+                        return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_place_address_pending")
+                    square_holder :@KernelLmx binding\group
+                    if: indexed\place != Binding\stands\input
+                        square_holder := Binding\walk_result_to_lmx\owner(binding indexed)
+                    square_place :int Lower\job_slot_result_holder_to_int\place(job slot indexed square_holder)
+                    if: square_place != 0
+                        return: square_place
+                else:
+                    if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) glued\storage) length(glued) - 1U) != 0
+                        return: 2
                 if: indexed_array != 0
                     if: array_pointer != 0 && LowerOut\text_word_to_int\add(out ")@") != 0
                         return: 2
@@ -1113,6 +1161,10 @@ Lower:
                     return: Lower\job_slot_result_holder_to_int\place(job slot result holder)
                 if: result\place != Binding\stands\local && result\place != Binding\stands\field
                     return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
+                # the address of an item of a typed declaration group of several names observes the layout of the dense place the semantics gives the group, which the writer
+                # keeps as separate locals (declaration_items): refused with the others of its kind until the Array is written
+                if: addressed != 0 && result\target != 0 && Lower\job_slot_to_int\grouped(job result\target) != 0
+                    return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_group_array_pending")
             if: LowerOut\text_lmx_to_int\add(out spelled) != 0
                 return: 2
             return: 0
@@ -1554,13 +1606,12 @@ Lower:
             size_t:
                 list := Expression\walk_node_to_size_t\opened(grouping root) - 1U
                 count := Expression\walk_index_to_size_t\roots(grouping list)
-            if: count < 1U || count > 2U
-                return: Lower\job_slot_rule_to_int\refuse(job slot "declaration_form")
-            # a TYPE Frame is a declaration group, and its list is read as its items, not as a NAME and an initializer: the one local this writer knows is a single
-            # bare NAME (`int: a`); a group of several names or one with a value (`int: a := 1`) is written when the lowerer reads declarations from the graph (D2),
-            # and until then is refused rather than written as `a :int b`. Only the declaration whose TYPE is written as a path, NAME and one initializer, has two roots
+            # a TYPE Frame is a declaration group, and its list is read as its items, not as a NAME and an initializer: the group writer writes one local for each
+            # item. The declaration whose TYPE is written as a path, NAME and one initializer, has two roots and is written here
             row :@BindingList (grouping\binding\lists + list)
-            if: row\class = Binding\classes\grouped && (count != 1U || Expression\walk_node_to_int\form(grouping Expression\walk_index_number_to_size_t\root(grouping list 0U)) != Expression\forms\operand)
+            if: row\class = Binding\classes\grouped
+                return: Lower\job_root_indent_to_int\declaration_items(job root indent)
+            if: count < 1U || count > 2U
                 return: Lower\job_slot_rule_to_int\refuse(job slot "declaration_form")
             if: count = 2U
                 prepared :int LowerCall\job_root_indent_discard_to_int\prelude(job Expression\walk_index_number_to_size_t\root(grouping list 1U) indent 0)
@@ -1593,6 +1644,77 @@ Lower:
                     return: value
             if: LowerOut\text_char_to_int\put(out '\n') != 0
                 return: 2
+            return: 0
+        # a typed declaration group, `T: a b := 1, c`: the Frame of a TYPE whose list is read as its items, written as one local for each item, in the order written, of the TYPE of the
+        # group: a bare NAME `a :T`; a NAME and a value `a := value`, the lines of the calls of the value first, then `a :T value`, so that a later item may use an earlier one. This is a
+        # TEMPORARY representation of the dense [n]T place that the semantics gives a group (LMX_semantics.en.md 3.5; design note D2-GROUPS-DESIGN-1216, the lead's ruling of 16 December): it
+        # stays invisible only while every form that observes the layout is refused, which is the address of an item of a group of several names (kernel3_group_array_pending, the operand
+        # writer), and the dense Array follows the synthetic call writer. A word that stands twice in one group is the occurrence the lowered C has no name for: declaration_name:occurrence.
+        # 0 written, 1 where it is refused, 2 where memory is short
+        declaration_items:
+            grouping :@ExpressionWalk job\grouping
+            arena :@KernelArena grouping\binding\arena
+            out :@LowerText job\body
+            slot :@@ Expression\walk_node_to_ref\slot(grouping root)
+            size_t:
+                list := Expression\walk_node_to_size_t\opened(grouping root) - 1U
+                count := Expression\walk_index_to_size_t\roots(grouping list)
+                at := 0U
+            head :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
+                return: Lower\job_slot_rule_to_int\refuse(job slot "declaration_form:head")
+            if: count < 1U
+                return: Lower\job_slot_rule_to_int\refuse(job slot "declaration_form")
+            while: at < count
+                # a comma wraps the expression it ends in a group of its own
+                item :size_t Expression\walk_node_to_size_t\unwrapped(grouping Expression\walk_index_number_to_size_t\root(grouping list at))
+                sign :@@ Expression\walk_node_to_ref\slot(grouping item)
+                name_node :size_t item
+                value_node :size_t 0U
+                if: Expression\walk_node_to_int\form(grouping item) = Expression\forms\infix
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena sign) ":=") = 0
+                        return: Lower\job_slot_rule_to_int\refuse(job sign "declaration_form:item_form")
+                    name_node := Expression\walk_node_to_size_t\left(grouping item)
+                    value_node := Expression\walk_node_to_size_t\right(grouping item)
+                name_slot :@@ Expression\walk_node_to_ref\slot(grouping name_node)
+                if: Expression\walk_node_to_int\form(grouping name_node) != Expression\forms\operand || Printer\arena_place\field(arena name_slot) != Printer\field\atom
+                    return: Lower\job_slot_rule_to_int\refuse(job name_slot "declaration_form:item_name")
+                word :@KernelLmx Names\arena_slot\lookup(arena name_slot)
+                if: count > 1U && Lower\job_slot_to_int\kept(job name_slot) != 0
+                    return: 2
+                before :size_t 0U
+                while: before < at
+                    prior :size_t Expression\walk_node_to_size_t\unwrapped(grouping Expression\walk_index_number_to_size_t\root(grouping list before))
+                    if: Expression\walk_node_to_int\form(grouping prior) = Expression\forms\infix
+                        prior := Expression\walk_node_to_size_t\left(grouping prior)
+                    if: Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping prior)) = word
+                        return: Lower\job_slot_rule_to_int\refuse(job name_slot "declaration_name:occurrence")
+                    before := before + 1U
+                if: value_node != 0U
+                    prepared :int LowerCall\job_root_indent_discard_to_int\prelude(job value_node indent 0)
+                    if: prepared != 0
+                        return: prepared
+                    admitted :int LowerRef\job_slot_node_to_int\admit(job slot value_node)
+                    if: admitted != 0
+                        return: admitted
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_lmx_to_int\add(out word) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
+                    return: 2
+                # A native graph-record pointer is @KernelLmx, distinct from lmx.
+                if: LowerRef\job_slot_to_ref_lmx\description(job slot) != 0
+                    if: LowerOut\text_word_to_int\add(out "@KernelLmx") != 0
+                        return: 2
+                else:
+                    if: LowerOut\text_lmx_to_int\add(out head) != 0
+                        return: 2
+                if: value_node != 0U
+                    if: LowerOut\text_char_to_int\put(out ' ') != 0
+                        return: 2
+                    written :int Lower\job_node_to_int\expression(job value_node)
+                    if: written != 0
+                        return: written
+                if: LowerOut\text_char_to_int\put(out '\n') != 0
+                    return: 2
+                at := at + 1U
             return: 0
     ---
     # the lowering of a method the walk of Binding bound and Expression grouped, into the unit: 0 written, 1 refused (the refusal of the walk
@@ -1629,6 +1751,7 @@ Lower:
             Memory\address\free(job\stack)
             Memory\address\free(job\blocks)
             Memory\address\free(job\lex)
+            Memory\address\free(job\group_slots)
             Memory\address\free(job\subs)
             Memory\address\free(job\sites)
             Memory\address\free(job\flags)

@@ -1403,6 +1403,7 @@ LowerRef:
             LowerOut\text_to_int\release(job\body)
             LowerOut\text_to_int\release(job\prefix)
             Memory\address\free(job\lex)
+            Memory\address\free(job\group_slots)
             Memory\address\free(job)
             return: 0
     ---

@@ -919,6 +919,9 @@ layout:
         scope_stride :size_t
         path :@size_t
         call_count :size_t
+        # the slots of the NAMEs of the typed declaration groups of two or more names that the method declares (Lower job_slot_to_int kept), the address of one of which is refused
+        group_slots :@size_t
+        group_count :size_t, group_room :size_t
         # the owner of the method being lowered: the places of its DATA are the formals of its signature record, s\formal_<i>
         own :size_t
 end: layout

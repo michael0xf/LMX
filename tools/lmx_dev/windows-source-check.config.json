@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "runs": "C:\\Nyasha_Planet\\LMX\\build\\lmx_dev\\coordinated-windows-runs",
+  "lock": "C:\\Nyasha_Planet\\LMX\\build\\lmx_dev\\machine.lock.d",
+  "busy_markers": [],
+  "memory_start_mb": 0,
+  "memory_floor_mb": 0,
+  "bootstrapSourceChecks": {
+    "enabled": true,
+    "timeout": 3600,
+    "keepRuns": 20
+  }
+}

@@ -2257,7 +2257,7 @@
       "target": "lmx-dev/kernel-3/kernel/layout.lm2",
       "sourceSha256": "a118de825850361900521b57519743b5bb2c5b9148e281d781c7751ad55fc079",
       "action": "copied_for_migration",
-      "activeSha256": "f2a6e19b493ef7bad5113efbf1575d78c8d7f3d314ee0e492bf18c009133df64",
+      "activeSha256": "2a582e51b1bdffe5f9e5672bee810bdb565aff338e98544d3f7785f9a8592221",
       "activeDiffersFromArchive": true
     },
     {
@@ -2305,7 +2305,7 @@
       "target": "lmx-dev/kernel-3/kernel/lower_ref.lm2",
       "sourceSha256": "f11e5f47b1196854e668bc69d444d981d813e2facfb4bf193867a039394bf82c",
       "action": "copied_for_migration",
-      "activeSha256": "6a77e5475f855f5d0bf1b1e0692bdff21bbe9870fca70a3082cc0d4948542de5",
+      "activeSha256": "05f35fb61f5471390a6710b7694d96288b49412db11ff25003613af3b147c28c",
       "activeDiffersFromArchive": true
     },
     {
@@ -3097,7 +3097,7 @@
       "target": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
       "sourceSha256": "3a983c4a70de2effc50069194a7cdb59006eef6d9df868e3380459d527994fe2",
       "action": "copied_for_migration",
-      "activeSha256": "34b4b69b7a18c1f820f1801727157e97e0b63043e061a4a2f27f725898edcacd",
+      "activeSha256": "3b390f7157c5c3c0b3e67961a1ab78fcc28ba99b71b385daabcf83dd49a5de33",
       "activeDiffersFromArchive": true
     },
     {
@@ -3945,7 +3945,7 @@
       "target": "lmx-dev/kernel-draft/kernel/layout.lm2",
       "sourceSha256": "759f70f3af23735032d644b050b685c0a1be00f0d684d32a9bfa186087510523",
       "action": "copied_for_migration",
-      "activeSha256": "f2a6e19b493ef7bad5113efbf1575d78c8d7f3d314ee0e492bf18c009133df64",
+      "activeSha256": "2a582e51b1bdffe5f9e5672bee810bdb565aff338e98544d3f7785f9a8592221",
       "activeDiffersFromArchive": true
     },
     {
@@ -3993,7 +3993,7 @@
       "target": "lmx-dev/kernel-draft/kernel/lower_ref.lm2",
       "sourceSha256": "1ae4c58ec4fdb088eb529831610bd96d935c629f4576be06b8df17127b4b6afe",
       "action": "copied_for_migration",
-      "activeSha256": "6a77e5475f855f5d0bf1b1e0692bdff21bbe9870fca70a3082cc0d4948542de5",
+      "activeSha256": "05f35fb61f5471390a6710b7694d96288b49412db11ff25003613af3b147c28c",
       "activeDiffersFromArchive": true
     },
     {
@@ -4785,7 +4785,7 @@
       "target": "lmx-dev/kernel-draft/tests/lower-run-reference.txt",
       "sourceSha256": "3a983c4a70de2effc50069194a7cdb59006eef6d9df868e3380459d527994fe2",
       "action": "copied_for_migration",
-      "activeSha256": "34b4b69b7a18c1f820f1801727157e97e0b63043e061a4a2f27f725898edcacd",
+      "activeSha256": "3b390f7157c5c3c0b3e67961a1ab78fcc28ba99b71b385daabcf83dd49a5de33",
       "activeDiffersFromArchive": true
     },
     {
@@ -5737,7 +5737,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2",
       "sourceSha256": "a118de825850361900521b57519743b5bb2c5b9148e281d781c7751ad55fc079",
       "action": "copied_for_migration",
-      "activeSha256": "f2a6e19b493ef7bad5113efbf1575d78c8d7f3d314ee0e492bf18c009133df64",
+      "activeSha256": "2a582e51b1bdffe5f9e5672bee810bdb565aff338e98544d3f7785f9a8592221",
       "activeDiffersFromArchive": true
     },
     {
@@ -5785,7 +5785,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_ref.lm2",
       "sourceSha256": "f11e5f47b1196854e668bc69d444d981d813e2facfb4bf193867a039394bf82c",
       "action": "copied_for_migration",
-      "activeSha256": "6a77e5475f855f5d0bf1b1e0692bdff21bbe9870fca70a3082cc0d4948542de5",
+      "activeSha256": "05f35fb61f5471390a6710b7694d96288b49412db11ff25003613af3b147c28c",
       "activeDiffersFromArchive": true
     },
     {
@@ -6577,7 +6577,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/lower-run-reference.txt",
       "sourceSha256": "3a983c4a70de2effc50069194a7cdb59006eef6d9df868e3380459d527994fe2",
       "action": "copied_for_migration",
-      "activeSha256": "34b4b69b7a18c1f820f1801727157e97e0b63043e061a4a2f27f725898edcacd",
+      "activeSha256": "3b390f7157c5c3c0b3e67961a1ab78fcc28ba99b71b385daabcf83dd49a5de33",
       "activeDiffersFromArchive": true
     },
     {

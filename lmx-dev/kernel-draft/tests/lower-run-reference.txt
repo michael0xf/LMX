@@ -820,3 +820,74 @@ probe:
         int: a := 1, b := 2
         p :@int Holder\get(@a)
         return: p[0]
+== reference_formal_omitted 7 254
+probe:
+    return: int
+    run:
+        return: Holder\keep()
+layout:
+    KernelLmx:
+        int: value
+end: layout
+sys\c\layout:
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Holder:
+    chosen :@S
+    return: int
+    keep:
+        return: 7
+== reference_formal_passed_along 7 333
+probe:
+    return: int
+    run:
+        return: Outer\keep()
+layout:
+    KernelLmx:
+        int: value
+end: layout
+sys\c\layout:
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Holder:
+    chosen :@S
+    return: int
+    keep:
+        return: 7
+Outer:
+    held :@S
+    return: int
+    keep:
+        return: Holder\keep(held)
+== reference_formals_of_two_signatures 9 347
+probe:
+    return: int
+    run:
+        return: Holder\keep() + Other\keep()
+layout:
+    KernelLmx:
+        int: value
+end: layout
+sys\c\layout:
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+T :: @Shape
+Holder:
+    chosen :@S
+    return: int
+    keep:
+        return: 7
+Other:
+    chosen :@T
+    return: int
+    keep:
+        return: 2

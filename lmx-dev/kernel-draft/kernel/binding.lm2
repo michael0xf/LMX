@@ -789,12 +789,7 @@ Binding:
             # or after a postfix ++ or --, (p)@ (a word takes a glued @ into its own atom, x@); in a TYPE position (the TYPE of a cast, of a sizeof) and everywhere else it is the TYPE, which an operation refuses (E7) or an actual list counts
             if: walk\typing = 0 && Printer\arena_name_word\equals(arena name "@") != 0
                 if: Binding\arena_list_at_to_int\suffix(arena top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
-                    outcome :int sign()
-                    # a postfix operation leaves a value: what stands before the next field, and the class of the group that this field ends, is a value (an item that a comma ended, (p)@, is a value of
-                    # its list), while the field itself is the operation it is (logged)
-                    top\prev := Operand\class\value
-                    top\suffixed := 1
-                    return: outcome
+                    return: sign()
             # a word written with a prefix of its own (@(N)x, [3]int) is read by what it is a TYPE of: nothing in it is a reference
             if: Printer\arena_name\composite(arena name) != 0
                 value()
@@ -804,10 +799,12 @@ Binding:
             return: word()
         # a sign: the \ that stands between a value and a word joins a step to what the path before it denotes, any other \ is the
         # dereference of what follows it (Operand: an argument that is no value makes the operation unary), and every other sign
-        # an operation
+        # an operation; a sign registered with the suffix use (Operand arena_name_to_int suffix), @, ++ and -- among them, that stands where a value stands before it is a postfix operation: an operation to the fields around it,
+        # which leaves a value as the operand it took (a group that it ends, an item that a comma ended, (p)@ or i++, is a value of its list)
         sign:
             arena :@KernelArena walk\arena
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            standing :int top\prev
             top\step := 0
             if: Printer\arena_name_word\equals(arena name "\\") != 0
                 # a \ between two words is always a step of their path, whatever the class of the word before it (a TYPE, a Structure or a value)
@@ -826,6 +823,9 @@ Binding:
             # a sign that is the first field of a free square may name an operation: the only field, or one with a group after it
             if: top\squared = 1 && top\count = 1U && Binding\arena_name_to_int\operation_sign(arena name) != 0
                 top\operating := 1
+            if: standing = Operand\class\value && Operand\arena_name_to_int\suffix(arena name) != 0
+                top\prev := Operand\class\value
+                top\suffixed := 1
             return: 0
         # a word that stands in an expression: the NAME a TYPE declares, the label of an actual, the name an alias declares, or a
         # reference bound to what it denotes

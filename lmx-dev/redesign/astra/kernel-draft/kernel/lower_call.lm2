@@ -220,12 +220,12 @@ LowerCall:
             Memory\address\free(names)
             return: outcome
     ---
-    # whether the actuals of the call of the node at held give every place of the owner at owner_at once, and no actual fills none: 1, or 0
+    # whether the actuals of the call of the node at held fill each place of the owner at owner_at at most once, and every actual fills a place: 1, or 0
     job_size_t_size_t_to_int:
         job :@LowerJob
         size_t: owner_at held
         return: int
-        complete:
+        valid:
             grouping :@ExpressionWalk job\grouping
             made :@LowerOwner (job\unit\owners + owner_at)
             actuals :size_t Expression\walk_node_to_size_t\actuals(grouping held)
@@ -238,7 +238,7 @@ LowerCall:
                     if: LowerCall\job_node_which_to_int\place(job owner_at held which) = (cast: (int) place)
                         given := given + 1U
                     which := which + 1U
-                if: given != 1U
+                if: given > 1U
                     return: 0
                 place := place + 1U
             which := 0U
@@ -247,6 +247,21 @@ LowerCall:
                     return: 0
                 which := which + 1U
             return: 1
+    ---
+    # whether an actual of the call of the node at held fills the place at position bound of the owner at owner_at: 1, or 0
+    job_size_t_size_t_size_t_to_int:
+        job :@LowerJob
+        size_t: owner_at held bound
+        return: int
+        supplied:
+            grouping :@ExpressionWalk job\grouping
+            actuals :size_t Expression\walk_node_to_size_t\actuals(grouping held)
+            which :size_t 0U
+            while: which < actuals
+                if: LowerCall\job_node_which_to_int\place(job owner_at held which) = (cast: (int) bound)
+                    return: 1
+                which := which + 1U
+            return: 0
     ---
     # the place of an owner that an actual fills: the position, among the places of the owner, of the declaration the actual written at at
     # in the call of a node fills; -1 where it fills none
@@ -353,8 +368,8 @@ LowerCall:
             at :size_t (cast: (size_t) found)
             if: result\kind = Binding\denotes\variable
                 return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_reference_call_pending")
-            if: LowerCall\job_size_t_size_t_to_int\complete(job at held) = 0
-                return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_incomplete_call_pending")
+            if: LowerCall\job_size_t_size_t_to_int\valid(job at held) = 0
+                return: Lower\job_slot_rule_to_int\refuse(job slot "actual_place")
             shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit at)
             if: shape_owner = 0
                 return: Lower\job_slot_rule_to_int\refuse(job slot "target_shape_unknown")
@@ -427,6 +442,62 @@ LowerCall:
                             return: 2
                     which := which + 1U
                 bound := bound + 1U
+            # the places the actuals do not give (the rule of an omitted input): the active instance of the owner, the record its Entry published in the cell of the context, gives its
+            # current value; where none is active the declared value of the place is its source; a place with neither stays as the record was made. The record of the call is made
+            # before the actuals are evaluated and the Entry is called after this, so the active instance read here is still the caller's
+            omitted :int 0
+            bound := 0U
+            while: bound < unit\owners[at]\count
+                if: LowerCall\job_size_t_size_t_size_t_to_int\supplied(job at held bound) = 0
+                    omitted := 1
+                bound := bound + 1U
+            if: omitted != 0
+                shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit at)
+                if: shape_owner = 0
+                    return: Lower\job_slot_rule_to_int\refuse(job slot "target_shape_unknown")
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'a' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :@") != 0
+                    return: 2
+                shaped :int LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_")
+                if: shaped = 1
+                    return: 2
+                if: shaped != 0
+                    return: Lower\job_slot_rule_to_int\refuse(job slot "owner_shape_name")
+                if: LowerOut\text_word_to_int\add(out " lm_e\\cells[") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number - 1U) != 0 || LowerOut\text_word_to_int\add(out "]\n") != 0
+                    return: 2
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "if: ") != 0 || LowerCall\lm_name_text_to_int\write(out 'a' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " != 0\n") != 0
+                    return: 2
+                bound := 0U
+                while: bound < unit\owners[at]\count
+                    if: LowerCall\job_size_t_size_t_size_t_to_int\supplied(job at held bound) = 0
+                        if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\lm_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0 || LowerOut\text_number_to_int\write(out bound) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0 || LowerCall\lm_name_text_to_int\write(out 'a' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0 || LowerOut\text_number_to_int\write(out bound) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                            return: 2
+                    bound := bound + 1U
+                # no instance is active: the declared value of a place is its source
+                before_else :size_t out\used
+                written_any :int 0
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "else:\n") != 0
+                    return: 2
+                bound := 0U
+                while: bound < unit\owners[at]\count
+                    if: LowerCall\job_size_t_size_t_size_t_to_int\supplied(job at held bound) = 0
+                        given_slot :@@ (cast: (@@) unit\owners[at]\places[bound])
+                        if: LowerRef\job_slot_to_ref_lmx\referred(job given_slot) != 0
+                            return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_default_reference_pending")
+                        line_start :size_t out\used
+                        if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\lm_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0 || LowerOut\text_number_to_int\write(out bound) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
+                            return: 2
+                        value_start :size_t out\used
+                        if: Lower\arena_slot_to_int\value_text(arena given_slot out) != 0
+                            return: 2
+                        if: out\used = value_start
+                            out\used := line_start
+                        else:
+                            if: LowerOut\text_word_to_int\add(out ",\n") != 0
+                                return: 2
+                            written_any := 1
+                    bound := bound + 1U
+                if: written_any = 0
+                    out\used := before_else
             # the call: the Entry of the target takes the context and the record; the result it stores in the record is read into a variable of the TYPE the method gives, unless
             # it gives none or the statement gives it away
             data :@BindingData Binding\walk_result_to_ref_data\target(binding result)

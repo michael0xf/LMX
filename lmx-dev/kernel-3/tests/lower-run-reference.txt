@@ -59,7 +59,7 @@ probe:
     return: int
     run:
         return: pair\sum(5 doubled\sum(1 2))
-== fill_shares_the_frame 17 218
+== fill_shares_the_frame 11 218
 a:
     int: a
     return: int
@@ -468,3 +468,16 @@ probe:
     return: int
     run:
         return: x
+== omitted_input_takes_the_active_value 120 174
+probe:
+    return: int
+    run:
+        return: g\f(6) + g\f2()
+g:
+    i :int 5
+    return: int
+    f:
+        i := i + 1
+        return: f2()
+    f2:
+        return: i * 10

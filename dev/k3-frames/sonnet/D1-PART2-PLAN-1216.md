@@ -1,6 +1,6 @@
 # D1 part 2: connecting the shape writers to the lowerer (Sonnet, 16 December 2026)
 
-Status: a plan for Opus. Nothing of it is written yet. It is made from the code on main `d14c349b7` (D1 part 1 included), from Terra's design (`K3-D1-DESIGN.md`)
+Status: a plan, with Opus's four rulings of 16 December recorded in section 3. Nothing of it is written yet. It is made from the code on main `d14c349b7` (D1 part 1 included), from Terra's design (`K3-D1-DESIGN.md`)
 and from his connected WIP series (`3fb85de02` .. `e56911378`, in the repository, not on main). Every line number below is of main.
 
 ## 1. What is on main and what the lowerer still emits
@@ -29,43 +29,60 @@ calls `capture_bound` for the owner of the method being lowered (`lower.lm2` +8)
 owner are spelled from its captured facts, so `place_type` disappears for owners whose contract is known; an unknown contract is the exact refusal `target_shape_unknown`.
 Result: the failure texts of the nine C6 cases move from `place_type` to the frame refusal. No case turns green. Expected: lower_run 18 as before (names), nothing new.
 
-**S1, complete direct calls.** A call whose actuals give every place of the target owner once (and a target with a known shape) is lowered as:
-the caller writes `prepare` at the call opening (a record `v<k>` of the shape, zeroed, its pointer `s<k>`), evaluates the actuals into `t<k>_<w>` in the order written
-(as today), assigns `s<k>\formal_<i> := t<k>_<w>`, calls `Target\method(e, s<k>)`, keeps the value of the call in `r<k>`. The callee is `e :@Ctx`, `s :@S_<name>`, `return: T`;
-every place of its own DATA is `s\formal_<i>` (the index is the position in the places of the owner, which is the index of the contract); the unit declares the shapes
-(`unit_arena_text_to_int_shapes write`) instead of `struct: Frame_N` for the owners that use them; the exported entry (`unit_arena_lmx_char_to_int entry`) builds a zeroed
-record of the shape of the exported method's owner where it has places. Any other call to such an owner (unsupplied place, named place twice, lexical place, call through a reference,
-a typed or dynamic target, a synthetic call, a callback) keeps an EXACT refusal with its own text (`kernel3_incomplete_call_pending` for the first, the old text for the others).
-No Prepare/Entry group yet: with no deferred place and nothing to publish, a direct call is the call of the method.
-Cases turned green (expected values): `sum_literals` 3, `sum_nested_actual` 31, `sum_through_doubled` 11, `recursion_on_the_shared_place` **120** (its stored 1 is the value of
-the shared record; by the call rule of Terra's design each call has its own `n`, which gives 5*4*3*2*1; the expectation is changed in the same commit with that sentence), and
-two new cases of the design: P01 `fact(5)` 120 with the caller's `n` kept after the return, P03 `bump(5)` leaves the caller's place alone (106). 4 of the 18 failing names go; 2 new pass.
+**S1, complete calls through the ONE protocol (Opus ruling 1: prepare, actuals, Entry, body, restore, from the first slice; two call forms would be a special case).**
+A call whose actuals give every place of the target owner once (and a target with a known shape) is lowered as: the caller writes `prepare` at the call opening (a record `v<k>` of the
+shape, zeroed by the aggregate zero, its pointer `s<k>`), evaluates the actuals into `t<k>_<w>` in the order written (as today), assigns `s<k>\formal_<i> := t<k>_<w>`, calls
+`LmEntry_<cname(target)>\run(e, s<k>)` and keeps the value in `r<k>`. For every target method that is called, the unit prints two ordinary L1 groups with the method `run`:
+`LmPrepare_<cname(target)>` (fills one formal by its index; with every place supplied it has nothing to do and is not called yet) and `LmEntry_<cname(target)>` (enters the
+body, restores what it saved on every exit; the publication of the activation into the context chain is empty in S1 and is filled in S2). The C names of the generated groups are
+checked before the unit is published: a repeated definition of one C name or two paths of one C name is an exact refusal that names the C name and both paths (Terra's controls:
+user TYPEs `Frame_1`, `FrameMeta_1`, `Storage_1`, `Frame`, `Storage`, fields `lm_ready_0`, `lm_fact_0`, `meta`, `frame`, `base`, a literal clash with a generated full name).
+The callee body is `e :@Ctx`, `s :@S_<name>`, `return: T`; every place of its own DATA is `s\formal_<i>` (the index is the position in the places of the owner, which is the index
+of the contract); the unit declares the shapes (`unit_arena_text_to_int_shapes write`) instead of `struct: Frame_N` for the owners that use them; the exported entry
+(`unit_arena_lmx_char_to_int entry`) builds a zeroed record of the shape of the exported method's owner where it has places. Any other call to such an owner (unsupplied place,
+a place named twice, lexical place, call through a reference, a typed or dynamic target, a synthetic call, a callback) keeps an EXACT refusal with its own text
+(`kernel3_incomplete_call_pending` for the first, the old text for the others).
+Cases turned green (expected values): `sum_literals` 3, `sum_nested_actual` 31, `sum_through_doubled` 11, `recursion_on_the_shared_place` **120**, and two new cases of the design,
+added to `tests/lower-run-reference.txt` (three copies; Opus ruling 4): P01 `fact(5)` 120 with the caller's `n` kept after the return, P03 `bump(5)` leaves the caller's place alone (106).
+4 of the 18 failing names go and 2 new cases pass; the strict comparer of part 1 (`compare_part1_six.py`: the set of `lower_run` ids and its baseline `d1-part1-baseline.json`) is
+updated in the same commit.
 
-**S2, lexical places and publication.** `lm_x<N>` and `e\cells` are replaced by the publication of the active activation of an owner in the context chain at ENTRY and its
-restoration at every exit (`LmPrepare_<cname>\run` / `LmEntry_<cname>\run`, one pair per target, used by the direct call and the typed descriptor alike, Terra's
-section "Контракт выдачи L1"); `FrameMeta` links the previous activation, the record and the Storage of the method. Cases: `lexical_place_without_a_frame`
+**S2, lexical places and publication.** `lm_x<N>` and `e\cells` are replaced by the publication of the active activation of an owner in the context chain, which the Entry of S1
+now does (empty until here), and its restoration at every exit (the pair `LmPrepare_<cname>\run` / `LmEntry_<cname>\run` is the one of S1, used by the direct call and the typed
+descriptor alike, Terra's section "Контракт выдачи L1"); `FrameMeta` links the previous activation, the record and the Storage of the method. Cases: `lexical_place_without_a_frame`
 (its refusal today is C8 of the L1 header, independent), P04 (the helper writes the free place of the active lexical owner: 21).
 
 **S3, unsupplied places: inheritance, F cells, demand.** An unsupplied place takes the state of the SAME place of the active activation of the same owner (ready value or the
-shared F), else its declared value in the graph, else it is absent (a refusal only at demand); the first read evaluates the F once, a write before a read disconnects the place,
+shared F), else its declared value in the graph, else it is ABSENT, which reads the zeroed place (Opus ruling 3, section 3: native L2 checks nothing); the first read evaluates the F once, a write before a read disconnects the place,
 an address of an unready place is a demand, branches and loops keep ready / waits for F / maybe ready with the same F (`LmFCellHead` states of part 1); early demand from the
 Binding rows (Terra's analysis `grouping_data_call_to_int early` in the WIP). Cases: `or_stops_at_a_true_left` and its three siblings, `lexical_place_with_the_frame` 7,
-`fill_shares_the_frame` (stored 17, the call rule gives **11**), `recursion_with_a_copy` (its read of `n` of `check` without a source needs your ruling, see 3.3), P02.
+`fill_shares_the_frame` (stored 17, the call rule gives **11**), `recursion_with_a_copy` (its stored 1201 stands: the read of `n` of `check` without a source is the zeroed place, 1200 + 1 from the shared
+place under the old rule is the only difference to re-read, see section 3), P02.
 
 **S4, the other paths:** a call through a reference (`bridge`, `Bridge_N`, `lm_values :Frame_N`), `LowerSynth`, `LowerCallback`, typed descriptors with the call-stack storage
 (Terra's TYPED-STORAGE decision), C7's one-cell statement writer (already written, `k3-c7`), the nine C6 and three C7 cases that meet a call.
 
-## 3. What I need from you before S0
+## 3. Rulings of Opus, 16 December 2026 (recorded here as the project's rule for a test that disagrees with an approved rule requires)
 
-1. The order S0, S1, S2, S3, S4, with Prepare/Entry first appearing in S2 (S1 calls the method directly). If you want the pair already in S1, the call line is `LmEntry_<cname>\run(e s<k>)`
-   and the group is printed once per target; the cost is one more generated group per method and the collision check of the C names (Terra's controls) in S1.
-2. The changed expectations of the reference: `recursion_on_the_shared_place` 1 → 120 (S1), `fill_shares_the_frame` 17 → 11 (S3). Both follow the author's rule that an ordinary call fills only its own frame.
-3. A ruling for a read of an unsupplied place that has no source (`int: n` called without `n`, as `check` in `recursion_with_a_copy` and `calls` in the `or_*` cases): the stored expectations
-   read it as 0 (zero bytes of the old frame), Terra's design says an absent place is a refusal at demand and that old zero bytes do not prove a value. Which is it for a place of a system TYPE?
-4. Where the new probes live: new cases in `tests/lower-run-reference.txt` (the file is tiled by sizes and has 22 cases; three copies), or a separate `tests/lower_run_d1.lm2` entry that I add to the batch.
+1. **One protocol from S1.** Every call goes prepare, actuals, Entry, body, restore; the per-method groups `LmPrepare_`/`LmEntry_` and the C-name collision check are in S1; S2 fills the
+   publication of Entry. The order is S0, S1, S2, S3, S4, after the names batch and the timed drafts.
+2. **Expectation changes, approved by rule 01 §11** («вложенный вызов имеет собственный кадр и собственные объявленные аргументы»; the author's rule that an ordinary call fills only its own frame).
+   The stored values came from the old design of one frame per group. Each change is also recorded in the commit message of its slice:
+
+   | case | rule | old | new | why |
+   | --- | --- | --- | --- | --- |
+   | `recursion_on_the_shared_place` (S1) | 01 §11, own frame per call | 1 | 120 | the old frame is shared by the recursion: `shared(5)` ends with `n` = 1 and gives `product * n` = 1; with an own `n` per call it is 5*4*3*2*1 |
+   | `fill_shares_the_frame` (S3) | 01 §11, own frame per call | 17 | 11 | `read(7)` fills only the frame of that call, so the place `a` of `fill` stays 1 and `first * 10 + read()` is 1*10 + 1 |
+
+3. **A read of an unsupplied place with no source: native L2 does NOT check.** The author, 14 December, verbatim: «нативный L2 пишет что хочет, это язык низкого уровня. Проверки по максимум в L3 и в
+   интерпертаторе L2-L3»; asked whether this covers ALL protections, including initialization: «да, ничего не проверяет, это язык низкого уровня». So no runtime refusal for «absent» in native
+   code. The frame is zeroed by the aggregate zero at prepare, so the read gives the zeroed value deterministically, and the zero expectations stay (`calls` of the `or_*` cases, `n` of `check`).
+   Inheritance from an active activation and default F cells keep their sources; «absent» means only «no inherited or default source» and reads the zeroed place. **This corrects Terra's
+   design point «absent refuses at a reached demand» for native code**; refusals of that kind belong to L3 and the interpreter.
+4. **The new probes are new cases of `tests/lower-run-reference.txt`** (three copies, the file tiled by sizes), the same harness. The strict comparer's `lower_run` id set and its baseline are updated in the same commit.
 
 ## 4. Gates and what I expect to see
 
 S0: binding/typing/static/s3a_machine/expression/data_contract unchanged (byte-equal to the published run), lower 3, lower_run 18 with the nine C6 names showing the frame refusal.
-S1: lower_run 14 (the 18 minus four) plus the two new cases PASS; the lower entry still exit 3. Each slice also needs a static check (names, copies, manifests, call graph) and the translation
+S1: lower_run 14 failing (the 18 minus four) with the two new cases (24 in the file) passing; the lower entry still exit 3. Each slice also needs a static check (names, copies, manifests, call graph) and the translation
 of `lower`, `lower_run`, `lower_case` in the batch, which is where a nested-run flow cycle showed up last time (the printer, `891178ffe`).

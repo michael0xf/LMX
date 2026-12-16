@@ -1,0 +1,66 @@
+# An uncalled, unexported user definition is outside the emitted unit.  Its
+# spelling may equal the generated path without creating a C collision.
+DefinitionUnreachedCheck:
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 101
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            Ownership\arena\release(canonical)
+            return: 102
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 103
+        if: ParserService\arena_thread\start(arena thread) != 0
+            ThreadMail\arena_item\close(arena thread)
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 104
+        previous :@KernelLmx Thread\ref_lmx\current()
+        Thread\item\make_current(thread)
+        result :int DefinitionUnreachedCheck\arena_to_int\check(arena)
+        Thread\item\make_current(previous)
+        if: Settle\item_arena_deadline\one_level(thread arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 105
+        return: result
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        check:
+            body :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "LmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\nLmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\n"))
+            if: body = 0
+                return: 3
+            group_cell :@@ L1Graph\slot_at\address(body 0U)
+            if: group_cell = 0 || group_cell@ = 0
+                return: 4
+            group :@KernelLmx group_cell@
+            first_cell :@@ L1Graph\slot_at\address(group 0U)
+            if: first_cell = 0 || first_cell@ = 0
+                return: 5
+            first :@KernelLmx first_cell@
+            work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: work = 0
+                return: 6
+            result :int 0
+            if: Binding\work_method\add(work first) < 0
+                result := 7
+            detail :@char 0
+            culprit :@KernelLmx 0
+            if: result = 0
+                emitted :@char L1EmitFn\unit_text(arena := arena, unit_body := body, work := work, refused_rule := @detail, refused_node := @culprit)
+                if: emitted = 0 || detail != 0 || culprit != 0
+                    result := 8
+                else:
+                    if: Memory\left_right\compare(emitted "static void l_LmPrepare_l_T_f_6cd5dc19e1f7c6b1_run_328d54a145eb289e(void)\n{\n    return;\n}\n") != 0
+                        result := 9
+                if: emitted != 0
+                    Memory\address\free(emitted)
+            if: work\items != 0
+                Memory\address\free(work\items)
+            Memory\address\free(work)
+            return: result

@@ -488,6 +488,10 @@ Binding:
             frame\path_first := 0U
             frame\ended := 0
             frame\operating := 0
+            frame\held_kind := 0
+            frame\held_slot := 0
+            frame\held_container := 0
+            frame\elements := 0
             return: 0
     ---
     walk_row_to_int:
@@ -606,6 +610,16 @@ Binding:
             parent\before_slot := 0
             parent\before_container := 0
             parent\pathats := 0
+            # a square glued to a variable, items[i], is the element of what the variable is: a \ after it steps from that element as it would from the variable, whose TYPE less the pointer levels the squares
+            # took off tells where the step goes (member)
+            if: popped\squared = 2 && parent\held_slot != 0 && class = Operand\class\value
+                parent\before_kind := parent\held_kind
+                parent\before_slot := parent\held_slot
+                parent\before_container := parent\held_container
+                parent\elements := 1
+            parent\held_kind := 0
+            parent\held_slot := 0
+            parent\held_container := 0
             # a closed group is an operand of its parent, complete once its content is popped: it is a value, or a TYPE where its position is a TYPE
             # argument (the typing of its list, or the first argument of cast or sizeof); a \ after a value group steps from it, after a TYPE group it begins an operand
             if: popped\opening = Binding\openings\group && parent\typing = 0 && (parent\class != Binding\classes\typed || parent\count != 1U)
@@ -880,6 +894,7 @@ Binding:
             top\before_kind := walk\kind
             top\before_slot := walk\slot
             top\before_container := walk\container
+            top\elements := 0
             top\pathats := (cast: (int) (Builder\word\ats(name) != 0U))
             # the address of a Structure is taken by a word written with @ that no step follows
             if: steps = 0 && top\pathats != 0 && walk\typing = 0
@@ -905,6 +920,7 @@ Binding:
                 top\before_kind := walk\kind
                 top\before_slot := walk\slot
                 top\before_container := walk\container
+                top\elements := 0
                 # the last step of a path whose first word is written with @ takes the address of what it names
                 ahead :size_t Binding\arena_list_at_to_size_t\after(arena top\list top\next)
                 if: top\pathats != 0 && walk\typing = 0 && (ahead >= length(top\list) || Binding\arena_place_to_int\backslash(arena (cast: (@@) top\list\storage) + ahead) = 0)
@@ -970,7 +986,12 @@ Binding:
                 word := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
                 if: word = 0
                     return: -1
+            # a step after a square, items[i]\count, goes through the pointers that the variable has less the one that the square took off
+            walk\indexed := 0
+            if: top\before_slot != 0
+                walk\indexed := top\elements
             selects :int Binding\walk_before_to_int\owner(walk top\before_kind top\before_slot top\before_container)
+            walk\indexed := 0
             if: selects < 0
                 return: -1
             # a member declared with the TYPE lmx is dynamic: the steps through it are not checked at bind, and they bind no name
@@ -1009,6 +1030,13 @@ Binding:
             # a step glued to a square names the member, and what is taken of it is for the operator that reads the square; a
             # step written with an occurrence is bound as the member it names, the selection said in the result
             if: indexed != 0 && square = 0
+                # the member of keys[i] is bound to nothing here: the square reads what is taken of it. What the steps after the square go from is the element of it, so what the member is (its kind, its
+                # slot and the Structure that holds it) is kept for the end of the square (closed)
+                Binding\walk_slot_to_int\found(walk walk\slot)
+                if: walk\kind = Binding\denotes\variable
+                    top\held_kind := walk\kind
+                    top\held_slot := walk\slot
+                    top\held_container := walk\container
                 return: 2
             if: square != 0
                 walk\selection := Binding\selections\static
@@ -1206,6 +1234,9 @@ Binding:
             word :@KernelLmx
             word := Names\arena_slot\lookup(arena slot)
             int: outcome := 0, selected := 0
+            top\held_kind := 0
+            top\held_slot := 0
+            top\held_container := 0
             # a selected occurrence after a known path, S\[N]f, is a member that the number in the square selects: member binds
             # it at the step, and the body of the square is still read as the list it is, the terminal excluded from it, so that
             # the one grouper sees the number (the occurrence graph of the bracket contract, section 7)
@@ -1223,6 +1254,11 @@ Binding:
                     outcome := Binding\walk_slot_word_to_int\resolve(walk top\list slot word 2 Binding\nouns\index)
                     if: outcome != 0
                         return: outcome
+                    # a variable that a square is glued to: what it is bound to is what the steps after the square go from
+                    if: walk\kind = Binding\denotes\variable && walk\slot != 0
+                        top\held_kind := walk\kind
+                        top\held_slot := walk\slot
+                        top\held_container := walk\container
             Binding\walk_top_list_to_int\push(walk top (cast: (@KernelLmx) slot@) Binding\classes\plain 0 Binding\openings\frame)
             walk\push_squared := 1
             # a member that a step selects leaves a value where the list it opens is closed (walk_popped_to_int\closed), whether
@@ -2650,7 +2686,8 @@ Binding:
             if: Binding\walk_slot_to_int\shape(walk slot) < 0
                 return: -1
             if: walk\shape = Binding\shapes\record || walk\shape = Binding\shapes\link || walk\shape = Binding\shapes\model
-                if: walk\pointers > 1U
+                # a step goes through one pointer level at most, after the levels that squares took off (items[i]\count)
+                if: walk\pointers > 1U + (cast: (size_t) walk\indexed)
                     return: 2
                 return: 1
             if: walk\shape = Binding\shapes\number || walk\shape = Binding\shapes\nothing

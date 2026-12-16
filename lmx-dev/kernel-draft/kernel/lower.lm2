@@ -208,8 +208,7 @@ Lower:
         # the name of a member of a record Structure as the C spells it - the declaration of a Structure the unit writes for its
         # literal fields (LowerUnit): the name of the field, and where the record holds that name more than once, the name with
         # the number of this one among them after it, from zero (K50: a name met once keeps its name, a repeated one carries its
-        # number in each occurrence, so that the record and every access agree). The fields of a record are records; the frame of a
-        # group names its places by the count of Binding (binding_data_place_to_lmx named). 0 where the field has no name or memory is short
+        # number in each occurrence, so that the record and every access agree). The fields of a record are records. 0 where the field has no name or memory is short
         member:
             word :@KernelLmx Lower\arena_slot_to_lmx\place_name(arena slot)
             if: word = 0 || structure = 0
@@ -246,8 +245,7 @@ Lower:
                 return: 1
             return: LowerOut\text_number_to_int\write(out occurrence)
     ---
-    # the same spelling, interned as a name: for the record of a frame (binding_data_place_to_lmx named) and for the
-    # literal fields of a record (arena_structure_slot_to_lmx member). 0 where memory is short
+    # the same spelling, interned as a name: for the literal fields of a record (arena_structure_slot_to_lmx member). 0 where memory is short
     arena_lmx_size_t_to_lmx:
         arena :@KernelArena
         name :@KernelLmx
@@ -421,16 +419,6 @@ Lower:
                 if: Binding\walk_level_word_occurrence\count(binding data 0 filled 0) = (cast: (size_t) -1)
                     return: -1
                 places[filled] := (cast: (size_t) binding\slot)
-                # the C names of the places must differ: a repeated name is written with its number, and that spelling is the name
-                # of no other place of the DATA (field_0 beside two field would be one place in the record)
-                place :@@ (cast: (@@) places[filled])
-                clash :int Lower\binding_data_place_to_int\clashes(binding data place)
-                if: clash = 1
-                    Memory\address\free(places)
-                    return: 0 - Lower\job_slot_rule_to_int\refuse(job place "member_name_clash") - 1
-                if: clash != 0
-                    Memory\address\free(places)
-                    return: -1
                 filled := filled + 1U
             made_at :size_t unit\owner_count
             unit\owners[made_at]\data := data
@@ -441,41 +429,42 @@ Lower:
                 return: (cast: (int) made_at)
             unit\frame_count := unit\frame_count + 1U
             unit\owners[made_at]\number := unit\frame_count
-            out :@LowerText unit\bodies
-            # Native L1 record fields use name :TYPE 0. This describes the generated
-            # backend record, not allocation of an ordinary LMX Structure value.
-            unit\owners[made_at]\fields_start := out\used
+            # a place without a name is refused by its form; the record of the places is the signature record of the shape of the owner (the shapes of the unit declare it
+            # from the facts of the contract), and a place is its formal_<i>, i its position here, so that no name of a place is written
             place :size_t 0U
             while: place < count
                 slot :@@ (cast: (@@) places[place])
-                # a place without a name is refused by its form; a name that could not be made is memory is short
                 if: Lower\arena_slot_to_lmx\place_name(arena slot) = 0
                     return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "place_form") - 1
-                place_name :@KernelLmx Lower\binding_data_place_to_lmx\named(binding data slot)
-                if: place_name = 0
-                    return: -1
-                if: LowerOut\text_word_to_int\add(out "    ") != 0 || LowerOut\text_lmx_to_int\add(out place_name) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
-                    return: -1
-                spelled :int LowerRef\job_slot_to_int\spelled(job slot out)
-                if: spelled = 1
-                    return: -1
-                if: spelled != 0
-                    return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "place_type") - 1
-                if: LowerOut\text_word_to_int\add(out " 0\n") != 0
-                    return: -1
                 place := place + 1U
-            unit\owners[made_at]\fields_bytes := out\used - unit\owners[made_at]\fields_start
-            # the lines of the defaults: each place written with a value gets it, the rest are the zero bytes of the function
-            unit\owners[made_at]\init_start := out\used
-            place := 0U
+            return: (cast: (int) made_at)
+    ---
+    # the lines that give the places of an owner their declared values, written once into the bodies of the unit: s\formal_<i> := value for each place that is written with
+    # one; the rest keep the zero of the record. They are the body of the function LmInit_<N> that gives a record its defaults: the exported entry, and a group above the
+    # method that no instance of is active. 0, 1 where a rule refuses, 2 where memory is short
+    job_owner_to_int:
+        job :@LowerJob
+        at :size_t
+        return: int
+        defaults:
+            unit :@LowerUnit job\unit
+            binding :@BindingWalk job\grouping\binding
+            arena :@KernelArena binding\arena
+            if: unit\owners[at]\init_made != 0 || unit\owners[at]\count = 0U
+                return: 0
+            out :@LowerText unit\bodies
+            places :@size_t unit\owners[at]\places
+            count :size_t unit\owners[at]\count
+            unit\owners[at]\init_start := out\used
+            place :size_t 0U
             while: place < count
                 given :@@ (cast: (@@) places[place])
                 before :size_t out\used
-                if: LowerOut\text_word_to_int\add(out "f\\") != 0 || LowerOut\text_lmx_to_int\add(out Lower\binding_data_place_to_lmx\named(binding data given)) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
-                    return: -1
+                if: LowerOut\text_word_to_int\add(out "s\\formal_") != 0 || LowerOut\text_number_to_int\write(out place) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
+                    return: 2
                 valued :size_t out\used
                 if: Lower\arena_slot_to_int\value_text(arena given out) != 0
-                    return: -1
+                    return: 2
                 if: out\used = valued
                     out\used := before
                     # a place whose default is the address of a method is its record in the context (section 7.1): the function of defaults takes the context for it
@@ -483,89 +472,21 @@ Lower:
                     if: method_value != 0
                         admitted :int LowerRef\job_slot_method_to_int\admit(job given method_value)
                         if: admitted = 2
-                            return: -1
+                            return: 2
                         if: admitted != 0
-                            return: -2
+                            return: 1
                         reference_at :int LowerRef\job_lmx_to_int\index(job method_value)
                         if: reference_at < 0
-                            return: -1
-                        if: LowerOut\text_word_to_int\add(out "f\\") != 0 || LowerOut\text_lmx_to_int\add(out Lower\binding_data_place_to_lmx\named(binding data given)) != 0 || LowerOut\text_word_to_int\add(out " := e\\methods[") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) reference_at)) != 0 || LowerOut\text_word_to_int\add(out "],\n") != 0
-                            return: -1
-                        unit\owners[made_at]\context_init := 1
+                            return: 2
+                        if: LowerOut\text_word_to_int\add(out "s\\formal_") != 0 || LowerOut\text_number_to_int\write(out place) != 0 || LowerOut\text_word_to_int\add(out " := e\\methods[") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) reference_at)) != 0 || LowerOut\text_word_to_int\add(out "],\n") != 0
+                            return: 2
+                        unit\owners[at]\context_init := 1
                 else:
                     if: LowerOut\text_word_to_int\add(out ",\n") != 0
-                        return: -1
+                        return: 2
                 place := place + 1U
-            unit\owners[made_at]\init_bytes := out\used - unit\owners[made_at]\init_start
-            return: (cast: (int) made_at)
-    ---
-    # the name of a place of the DATA of a group as the C writes it: its name and, where the DATA holds that name more than once,
-    # the name with the number of this place among them, from zero (K50: a name met once keeps its name, a repeated one carries
-    # its number in each occurrence, so that the record and every access agree). The number is read by the count the occurrence
-    # of a step is read by (walk_level_word_occurrence count), at the level of the DATA, where every member declares: the
-    # record and the step number the occurrences alike. 0 where the place has no name, the count fails or memory is short
-    binding_data_place_to_lmx:
-        binding :@BindingWalk
-        data :@KernelLmx
-        place :@@
-        return: @KernelLmx
-        named:
-            arena :@KernelArena binding\arena
-            word :@KernelLmx Lower\arena_slot_to_lmx\place_name(arena place)
-            if: word = 0
-                return: 0
-            # what the walk holds is kept while the count runs
-            kept :@@ binding\slot
-            total :size_t Binding\walk_level_word_occurrence\count(binding data word (cast: (size_t) -1) 0)
-            found :int -1
-            at :size_t 0U
-            while: found < 0 && at < total
-                counted :size_t Binding\walk_level_word_occurrence\count(binding data word at 0)
-                if: counted = (cast: (size_t) -1)
-                    # the count failed: memory is short, and nothing found here is kept
-                    total := counted
-                    break
-                else:
-                    if: binding\slot = place
-                        found := (cast: (int) at)
-                    at := at + 1U
-            binding\slot := kept
-            if: total = (cast: (size_t) -1) || found < 0
-                return: 0
-            if: total <= 1U
-                return: word
-            return: Lower\arena_lmx_size_t_to_lmx\numbered(arena word (cast: (size_t) found))
-    ---
-    # whether the C name of a place of the DATA is a name another place of the DATA holds: a name the DATA keeps more than once
-    # is written with the number of its occurrence after it (binding_data_place_to_lmx named), and another place may be written
-    # with just that name, field_0 beside two field; the two would be one place in the frame record. 1 where they meet, 0 where
-    # they do not and where the place has no name, -1 where the count fails
-    binding_data_place_to_int:
-        binding :@BindingWalk
-        data :@KernelLmx
-        place :@@
-        return: int
-        clashes:
-            arena :@KernelArena binding\arena
-            written :@KernelLmx Lower\binding_data_place_to_lmx\named(binding data place)
-            if: written = 0
-                return: 0
-            literal :@KernelLmx Lower\arena_slot_to_lmx\place_name(arena place)
-            if: written = literal
-                return: 0
-            count :size_t Binding\walk_level_word_occurrence\count(binding data 0 (cast: (size_t) -1) 0)
-            if: count = (cast: (size_t) -1)
-                return: -1
-            other :size_t 0U
-            while: other < count
-                if: Binding\walk_level_word_occurrence\count(binding data 0 other 0) = (cast: (size_t) -1)
-                    return: -1
-                other_place :@@ (cast: (@@) binding\slot)
-                if: other_place != place
-                    name :@KernelLmx Lower\arena_slot_to_lmx\place_name(arena other_place)
-                    if: name != 0 && length(name) = length(written) && Memory\left_right_count\compare(name\storage written\storage length(written)) = 0
-                        return: 1
-                other := other + 1U
+            unit\owners[at]\init_bytes := out\used - unit\owners[at]\init_start
+            unit\owners[at]\init_made := 1
             return: 0
     ---
     # a method the walk of Binding bound and Expression grouped, lowered into the unit: its group is met (the header of the group is
@@ -597,6 +518,11 @@ Lower:
                 return: 2
             if: shaped != 0 && shape_was_known = 1
                 return: Lower\job_slot_rule_to_int\refuse(job 0 "owner_shape_revalidation_failed")
+            job\own := made
+            if: unit\owners[made]\number != 0U
+                defaulted :int Lower\job_owner_to_int\defaults(job made)
+                if: defaulted != 0
+                    return: defaulted
             if: unit\owners[made]\header_bytes = 0U
                 headed :int Lower\job_to_int\header(job made)
                 if: headed != 0
@@ -636,8 +562,8 @@ Lower:
             if: grouped != 0
                 return: grouped
             return: LowerCallback\job_to_int\release(job)
-        # the header of a group, the parameters its methods take and the result they give, once for the group: the context, the frame
-        # where the group has places, then the TYPE of the result written after return
+        # the header of a group, the parameters its methods take and the result they give, once for the group: the context, the signature record
+        # of the shape of its owner, then the TYPE of the result written after return
         header:
             unit :@LowerUnit job\unit
             binding :@BindingWalk job\grouping\binding
@@ -646,9 +572,19 @@ Lower:
             unit\owners[owner]\header_start := out\used
             if: LowerOut\text_word_to_int\add(out "e :@Ctx\n") != 0
                 return: 2
-            if: unit\owners[owner]\number != 0U
-                if: LowerOut\text_word_to_int\add(out "f :@Frame_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[owner]\number) != 0 || LowerOut\text_word_to_int\add(out "\n") != 0
-                    return: 2
+            # the signature record of the shape of the owner: its formals are the places of the DATA, its result the value the method gives
+            shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit owner)
+            if: shape_owner = 0
+                return: Lower\job_slot_rule_to_int\refuse(job 0 "owner_shape_unknown")
+            if: LowerOut\text_word_to_int\add(out "s :@") != 0
+                return: 2
+            named :int LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_")
+            if: named = 1
+                return: 2
+            if: named != 0
+                return: Lower\job_slot_rule_to_int\refuse(job 0 "owner_shape_name")
+            if: LowerOut\text_char_to_int\put(out '\n') != 0
+                return: 2
             result :@KernelLmx Lower\arena_data_to_lmx\returned(arena binding\group)
             if: result != 0
                 if: LowerOut\text_word_to_int\add(out "return: ") != 0 || LowerOut\text_lmx_to_int\add(out result) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
@@ -837,6 +773,8 @@ Lower:
                     # sys\alignof(@), a method, a TYPE), is written as it is
                     binding :@BindingWalk job\grouping\binding
                     owned :@BindingResult 0
+                    step_row :@BindingResult 0
+                    step_slot :@@ 0
                     framed :int 0
                     left_slot :@@ Expression\walk_node_to_ref\slot(grouping stepped)
                     if: Expression\walk_node_to_int\form(grouping stepped) = Expression\forms\operand && Printer\arena_place\field(arena left_slot) = Printer\field\atom
@@ -853,22 +791,18 @@ Lower:
                             place :@BindingResult Binding\walk_slot_to_ref_result\result(binding right_slot)
                             if: place != 0 && place\kind = Binding\denotes\variable
                                 framed := 1
+                                step_row := place
+                                step_slot := right_slot
                     if: framed != 0
                         left_name :@KernelLmx Names\arena_slot\lookup(arena left_slot)
                         if: left_name != 0 && length(left_name) > 1U && (cast: (@char) left_name\storage)[0] = '@'
-                            if: LowerOut\text_char_to_int\put(out '@') != 0
-                                return: 2
-                        # the target of a result is the slot of the Structure; the Structure is what the slot holds
+                            return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_place_address_pending")
+                        # the target of a result is the slot of the Structure; the Structure is what the slot holds. The place the step selects is written whole, the word of
+                        # the right side included
                         holder :@KernelLmx (cast: (@KernelLmx) (owned\target)@)
-                        if: (cast: (@byte) holder) = (cast: (@byte) binding\group)
-                            if: LowerOut\text_word_to_int\add(out "f\\") != 0
-                                return: 2
-                        else:
-                            lexical :int Lower\job_to_int_lexical\word(job holder slot)
-                            if: lexical != 0
-                                return: lexical
-                        if: Lower\job_item_to_int\push(job Expression\walk_node_to_size_t\right(grouping item)) != 0
-                            return: 2
+                        stepped_place :int Lower\job_slot_result_holder_to_int\place(job step_slot step_row holder)
+                        if: stepped_place != 0
+                            return: stepped_place
                         continue
                     # the pushes are made backwards: the right side, the step between them, and the left side in its brackets
                     if: Lower\job_item_to_int\push(job Expression\walk_node_to_size_t\right(grouping item)) != 0 || Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) '\\')) != 0
@@ -962,27 +896,47 @@ Lower:
                 return: Lower\job_slot_rule_to_int\refuse(job slot "expression_form")
             return: 0
     ---
-    # the word of a variable that a group above the method holds: the frame of that group, taken from the context when the function starts (written at the
-    # top of the function once), then a step to the place; 0 written, 1 where it is refused, 2 where memory is short
-    job_to_int_lexical:
+    # the access to a place of a DATA, from the row Binding gave the word. A place of the DATA of the method being lowered is s\formal_<i>; a place of a group above it is
+    # lm_x<N>\formal_<i>, the signature record the context holds for that group, or the one the function makes for it (LowerCall job_number_to_int_lexical frame); i is the
+    # position of the declaration among the places of its owner. 0 written, 1 where it is refused (the rule is in the refusal), 2 where memory is short
+    job_slot_result_holder_to_int:
         job :@LowerJob
-        container :@KernelLmx
         slot :@@
+        result :@BindingResult
+        holder :@KernelLmx
         return: int
-        word:
+        place:
             unit :@LowerUnit job\unit
-            found :int Lower\job_data_to_int\owner(job container)
-            if: found = -1
-                return: 2
-            if: found < 0
-                return: 1
-            number :size_t unit\owners[found]\number
-            if: number = 0U
-                return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
-            if: LowerCall\job_number_to_int_lexical\frame(job number) != 0
-                return: 2
+            binding :@BindingWalk job\grouping\binding
             out :@LowerText job\body
-            if: LowerOut\text_word_to_int\add(out "lm_x") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_char_to_int\put(out '\\') != 0
+            if: result = 0 || result\target = 0 || holder = 0
+                return: Lower\job_slot_rule_to_int\refuse(job slot "place_form")
+            at :size_t job\own
+            lexical :int 0
+            if: (cast: (@byte) holder) != (cast: (@byte) binding\group)
+                lexical := 1
+                found :int LowerRef\job_group_to_int\owner(job holder slot)
+                if: found = -1
+                    return: 2
+                if: found < 0
+                    return: 1
+                at := (cast: (size_t) found)
+                if: unit\owners[at]\number = 0U
+                    return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
+            index :size_t 0U
+            while: index < unit\owners[at]\count && unit\owners[at]\places[index] != (cast: (size_t) result\target)
+                index := index + 1U
+            if: index >= unit\owners[at]\count
+                return: Lower\job_slot_rule_to_int\refuse(job slot "place_form")
+            if: lexical = 0
+                if: LowerOut\text_word_to_int\add(out "s\\formal_") != 0
+                    return: 2
+            else:
+                if: LowerCall\job_number_to_int_lexical\frame(job at) != 0
+                    return: 2
+                if: LowerOut\text_word_to_int\add(out "lm_x") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0
+                    return: 2
+            if: LowerOut\text_number_to_int\write(out index) != 0
                 return: 2
             return: 0
     ---
@@ -1084,17 +1038,10 @@ Lower:
                     if: array_pointer != 0 && LowerOut\text_word_to_int\add(out "(") != 0
                         return: 2
                 if: indexed != 0
-                    if: indexed\place = Binding\stands\input
-                        if: LowerOut\text_word_to_int\add(out "f\\") != 0
-                            return: 2
-                    else:
-                        if: indexed\place = Binding\stands\group || indexed\place = Binding\stands\module
-                            above_square :int Lower\job_to_int_lexical\word(job indexed\container slot)
-                            if: above_square != 0
-                                return: above_square
-                        else:
-                            if: indexed\place != Binding\stands\local && indexed\place != Binding\stands\field
-                                return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
+                    if: indexed\place = Binding\stands\input || indexed\place = Binding\stands\group || indexed\place = Binding\stands\module
+                        return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_place_array_pending")
+                    if: indexed\place != Binding\stands\local && indexed\place != Binding\stands\field
+                        return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
                 glued :@KernelLmx Names\arena_slot\lookup(arena slot)
                 if: glued = 0 || length(glued) < 2U
                     return: Lower\job_slot_rule_to_int\refuse(job slot "operand_word")
@@ -1131,29 +1078,16 @@ Lower:
             addressed :int 0
             if: spelled != 0 && length(spelled) > 1U && (cast: (@char) spelled\storage)[0] = '@'
                 addressed := 1
-            prefixed :int 0
             if: result != 0 && result\kind = Binding\denotes\variable
-                if: result\place = Binding\stands\input
-                    if: addressed != 0 && LowerOut\text_word_to_int\add(out "@(") != 0
-                        return: 2
-                    if: LowerOut\text_word_to_int\add(out "f\\") != 0
-                        return: 2
-                    prefixed := 1
-                else:
-                    if: result\place = Binding\stands\group || result\place = Binding\stands\module
-                        if: addressed != 0 && LowerOut\text_word_to_int\add(out "@(") != 0
-                            return: 2
-                        above :int Lower\job_to_int_lexical\word(job result\container slot)
-                        if: above != 0
-                            return: above
-                        prefixed := 1
-                    else:
-                        if: result\place != Binding\stands\local && result\place != Binding\stands\field
-                            return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
-            if: prefixed != 0 && addressed != 0
-                if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) spelled\storage) + 1U length(spelled) - 1U) != 0 || LowerOut\text_char_to_int\put(out ')') != 0
-                    return: 2
-                return: 0
+                if: result\place = Binding\stands\input || result\place = Binding\stands\group || result\place = Binding\stands\module
+                    if: addressed != 0
+                        return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_place_address_pending")
+                    holder :@KernelLmx binding\group
+                    if: result\place != Binding\stands\input
+                        holder := result\container
+                    return: Lower\job_slot_result_holder_to_int\place(job slot result holder)
+                if: result\place != Binding\stands\local && result\place != Binding\stands\field
+                    return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
             if: LowerOut\text_lmx_to_int\add(out spelled) != 0
                 return: 2
             return: 0
@@ -1611,7 +1545,6 @@ Lower:
             LowerOut\text_to_int\release(job\prefix)
             Memory\address\free(job\stack)
             Memory\address\free(job\blocks)
-            Memory\address\free(job\used)
             Memory\address\free(job\lex)
             Memory\address\free(job\subs)
             Memory\address\free(job\sites)

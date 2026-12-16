@@ -1151,6 +1151,23 @@ LowerRef:
                 return: registered_shape
             return: (cast: (int) at)
     ---
+    # the owner of a group that stands above the method being lowered, from the contract Binding makes of its DATA (its places are the formals, its shape is captured, no frame
+    # text is written for it); -1 where memory is short, below it a refusal
+    job_group_to_int:
+        job :@LowerJob
+        group :@KernelLmx
+        slot :@@
+        return: int
+        owner:
+            if: job = 0 || job\grouping = 0 || job\grouping\binding = 0 || group = 0
+                return: -2
+            data :@BindingData Binding\walk_data_to_ref_data\facts(job\grouping\binding group)
+            if: data = 0
+                return: -1
+            found :int LowerRef\job_target_data_slot_to_int\owner(job group data slot)
+            Binding\data_to_int\free(data)
+            return: found
+    ---
     # The accessors below borrow Binding's contract only until walk release.
     # A known empty DATA is distinct from an unknown or failed contract.
     call_count_status_to_size_t:
@@ -1206,7 +1223,6 @@ LowerRef:
                 return: 0
             LowerOut\text_to_int\release(job\body)
             LowerOut\text_to_int\release(job\prefix)
-            Memory\address\free(job\used)
             Memory\address\free(job\lex)
             Memory\address\free(job)
             return: 0
@@ -1240,6 +1256,9 @@ LowerRef:
             binding :@BindingWalk job\grouping\binding
             arena :@KernelArena binding\arena
             synthetic :@LowerText unit\synthetic
+            # the bridge and the row call the method with the record of its places: they are written with the signature record of the shape, like every call, and until then refused
+            if: unit\reference_count != 0U
+                return: Lower\job_slot_rule_to_int\refuse(job 0 "kernel3_reference_bridge_pending")
             # the method and the library that makes its record and its row are part of the work of the unit
             if: Binding\work_method\add(binding\work method) < 0
                 return: 2
@@ -1375,8 +1394,8 @@ LowerRef:
             LowerRef\job_to_int\release(made)
             return: 0
     ---
-    # the text of a variable that holds a reference, as the lowered text writes it where it is read: f\name for a place of the DATA, the frame of the group it stands in
-    # for a place of a group above the method, the name for a local; written into out. 0 written, 1 where it is refused, 2 where memory is short
+    # the text of a variable that holds a reference, as the lowered text writes it where it is read: s\formal_<i> for a place of the DATA, lm_x<N>\formal_<i> for a place of a
+    # group above the method, the name for a local; written into out. 0 written, 1 where it is refused, 2 where memory is short
     job_slot_result_to_int:
         job :@LowerJob
         slot :@@
@@ -1388,17 +1407,16 @@ LowerRef:
             spelled :@KernelLmx Names\arena_slot\lookup(job\grouping\binding\arena slot)
             failed :int 0
             job\body := out
-            if: result\place = Binding\stands\input
-                if: LowerOut\text_word_to_int\add(out "f\\") != 0
-                    failed := 2
+            if: result\place = Binding\stands\input || result\place = Binding\stands\group || result\place = Binding\stands\module
+                holder :@KernelLmx job\grouping\binding\group
+                if: result\place != Binding\stands\input
+                    holder := result\container
+                failed := Lower\job_slot_result_holder_to_int\place(job slot result holder)
             else:
-                if: result\place = Binding\stands\group || result\place = Binding\stands\module
-                    failed := Lower\job_to_int_lexical\word(job result\container slot)
-                else:
-                    if: result\place != Binding\stands\local && result\place != Binding\stands\field
-                        failed := Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
-            if: failed = 0 && LowerOut\text_lmx_to_int\add(out spelled) != 0
-                failed := 2
+                if: result\place != Binding\stands\local && result\place != Binding\stands\field
+                    failed := Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
+                if: failed = 0 && LowerOut\text_lmx_to_int\add(out spelled) != 0
+                    failed := 2
             job\body := held
             return: failed
     ---

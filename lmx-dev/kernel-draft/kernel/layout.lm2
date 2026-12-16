@@ -837,8 +837,8 @@ layout:
     LowerOwner:
         data :@KernelLmx
         places :@size_t
-        count :size_t, number :size_t, header_start :size_t, header_bytes :size_t, fields_start :size_t, fields_bytes :size_t, init_start :size_t, init_bytes :size_t
-        bridged :int, context_init :int
+        count :size_t, number :size_t, header_start :size_t, header_bytes :size_t, init_start :size_t, init_bytes :size_t
+        bridged :int, context_init :int, init_made :int
         # Fact count is count + shape_has_result: DATA-order formals, then
         # the result if present. shape_known = 0 is unknown, not empty.
         # The representative is the index of the first captured equal shape;
@@ -866,6 +866,9 @@ layout:
         reference_count :size_t, reference_room :size_t, reference_done :size_t
         synthetic :@LowerText
         natives :int, callback_release :int
+        # the methods that a call of the unit names, each once: the unit ends with the group LmEntry_<cname> of each (LowerPlan unit_arena_to_int entries)
+        entries :@@
+        entry_count :size_t, entry_room :size_t
     TranslationJob:
         arena :@KernelArena
         unit :@LowerUnit
@@ -905,8 +908,6 @@ layout:
         top :size_t, room :size_t
         blocks :@size_t
         block_top :size_t, block_room :size_t
-        used :@size_t
-        used_count :size_t, used_room :size_t
         lex :@size_t
         lex_count :size_t, lex_room :size_t
         subs :@size_t, sites :@size_t, flags :@size_t, units :@size_t
@@ -915,5 +916,7 @@ layout:
         scope_stride :size_t
         path :@size_t
         call_count :size_t
+        # the owner of the method being lowered: the places of its DATA are the formals of its signature record, s\formal_<i>
+        own :size_t
 end: layout
 sys.c\layout:

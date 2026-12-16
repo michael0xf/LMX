@@ -777,10 +777,11 @@ Expression:
             # the expressions of the list of a declaration group are its items: each is a NAME, or a := whose left side is one (E17)
             if: row\class = Binding\classes\grouped
                 return: items()
+            # the list of a return holds one value at most (E17)
+            if: row\class = Binding\classes\valued && count > 1U
+                return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
             if: row\class = Binding\classes\plain
                 if: Printer\arena_name_word\equals(arena head "length") != 0 && count != 1U
-                    return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
-                if: Printer\arena_name_word\equals(arena head "return") != 0 && count > 1U
                     return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
             return: 0
         # the items of a declaration group, the roots of its list: an operand that is an atom, a NAME declared bare, or an assignment := whose left operand is one;

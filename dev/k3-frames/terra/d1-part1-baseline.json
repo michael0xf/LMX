@@ -1,13 +1,13 @@
 {
-  "main": "9f5e5e771ae6d5fc4a45b45c8b76471b2ccd353a",
-  "kernelBaseline": "3087423c2aca66a3fc1a0a94a51a2b156eeac44c",
+  "main": "c0f91fdbdb6e2d6e7168d6cefeb9d233084f4466",
+  "kernelBaseline": "cb5e9a9fa633ceb5c94237f6d75e289537b768ec",
   "evidence": [
-    "20261216-023524-7276bacca8c7",
-    "20261216-022816-b8efe4b74923"
+    "20261216-032459-4543f495a7f7",
+    "20261216-033506-e0a88a751999"
   ],
   "lowerRunReference": {
     "path": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
-    "sha256": "2e2bafec11433758637f496675c9ae57e865574bde1150947a11157974703107"
+    "sha256": "73ff594e0e44a38561dff129742bb2018cb6059c24496aaaac44ce3d5b3a65c2"
   },
   "cases": {
     "binding": {
@@ -40,33 +40,24 @@
       ]
     },
     "lower_run": {
-      "exit": 13,
+      "exit": 4,
       "failures": [
-        "named_actual_effect_order",
-        "fill_shares_the_frame",
-        "recursion_with_a_copy",
-        "recursion_on_the_shared_place",
-        "or_stops_at_a_true_left",
-        "or_goes_on_at_a_false_left",
-        "and_stops_at_a_false_left",
-        "and_goes_on_at_a_true_left",
-        "lexical_place_with_the_frame",
         "ref_call_through_a_reference",
         "ref_default_address",
         "ref_assignment_and_actual",
         "ref_bare_method"
       ],
-      "note": "D1 part 2 S1, 16 December 2026 (tree 3087423c2): 25 cases, 12 lowered and right (value checked by compiling and running the C), 13 refused with their exact rule. Lowered by the call protocol: sum_literals, sum_nested_actual, sum_through_doubled, fact_keeps_the_caller_place, bump_leaves_the_caller_place; by the entry: declared_value_in_the_entry, ref_default_in_the_entry; unchanged: string_literal, char_literals, hex_and_octal, float_literal, lexical_place_without_a_frame. Refused by statement_field (a CODE declaration whose value is a call, slice S1c): recursion_on_the_shared_place (stored 120), recursion_with_a_copy (n\\check(1), 1201), named_actual_effect_order, ref_call_through_a_reference, ref_assignment_and_actual, ref_bare_method; by kernel3_incomplete_call_pending (slice S3): fill_shares_the_frame (stored 11), the four or/and cases, lexical_place_with_the_frame; ref_default_address by target_shape_unknown (S4). Strict comparer rule: a name that leaves this list is a case that turned green, and is told."
+      "note": "D1 part 2 S3a + S1c + S2, 16 December 2026 (tree cb5e9a9fa; the natives of lower_run and lower_case ran on f068bd644, which differs from it only in tests/translation.lm2): 28 cases, 24 lowered and right (the printed C compiled and run, every value as the case says), 4 refused with their exact rule: ref_call_through_a_reference and ref_bare_method kernel3_reference_call_pending, ref_assignment_and_actual and ref_default_address target_shape_unknown (slice S4). Strict comparer rule: a name that leaves this list is a case that turned green, and is told."
     },
     "lower_case": {
       "exit": 0,
       "failures": [],
-      "note": "D1 part 2 S1: two rec_ cases of lower-reference.txt moved to the signature record (rec_text, rec_number), one refusal case added (rec_refuse_reserved_prefix); exit 0."
+      "note": "D1 part 2 S1: rec_text, rec_number and rec_refuse_reserved_prefix; exit 0 on the tree of S3a, S1c and S2 as well."
     },
     "collision": {
       "exit": 0,
       "failures": [],
-      "note": "D1 part 2 S1b: CollisionAssertions (Terra's four control programs and the Entry-against-door case); exit 0, text «kernel l1_emit_fn: PASS»."
+      "note": "D1 part 2 S1b: CollisionAssertions (Terra's four control programs and the Entry-against-door case); exit 0, text «kernel l1_emit_fn: PASS», run on the S1 tree; not run again for S3a, S1c and S2, whose changes are in methods that its files do not call."
     }
   }
 }

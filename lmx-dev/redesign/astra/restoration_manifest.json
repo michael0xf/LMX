@@ -1817,7 +1817,7 @@
       "target": "lmx-dev/js-parser/highlight.mjs",
       "sourceSha256": "54b873a3bbf19bf929b582de14aff2fb5bfebe6cf5ff4dc1e7d5c36701cb2814",
       "action": "preserved_current",
-      "activeSha256": "2754170565a30e6f63209427e434d629d46a9c40374e8288daae84831f46ee26",
+      "activeSha256": "0ead09444be0c6086a96eb891075e0218cf5a14d031f52bf006a8d199ef25694",
       "activeDiffersFromArchive": true
     },
     {
@@ -1865,7 +1865,7 @@
       "target": "lmx-dev/js-parser/tests/highlight.test.mjs",
       "sourceSha256": "6145310545ff7fd104c6fbf617ff06bde94e1c2459622a60ae9ff80b1c654211",
       "action": "copied_for_migration",
-      "activeSha256": "6145310545ff7fd104c6fbf617ff06bde94e1c2459622a60ae9ff80b1c654211",
+      "activeSha256": "1ecd16f7fd9282416746cc3755e51a0a3132f2877d67d9c5abf44aa15ded86e5",
       "activeDiffersFromArchive": false
     },
     {

@@ -102,3 +102,18 @@ lowerer refuses it on purpose (`kernel3_legacy_prefix_dereference`). So D3 has a
   is `p` (the semantics: `@ptr@` is the pointer, `@int_value@` the integer);
 - its cases in the emitter test (`x: (p)@`, `x: p@`, `x: @p@`, `x: p@ := 3`), and so the gate of D3 runs the entries `l1_emit_expr` and `l1_unit` as well (the lesson of S4-A: a new expectation that never ran is
   unverified).
+
+### 7.1 What `[0]` is not: the pointer to a function (the lead's caveat, 16 December)
+
+`x[0]` is `*x` for a pointer to an object, and for a word, a path, a group or a call result alike, because the index binds as a suffix to all that is already written (`a\b@` is `a -> b[0]`, the
+dereference of the member, as the Binding strips the mark and selects the whole path first). It is **not** `*x` for a pointer to a FUNCTION: C forbids indexing one, while the language documents
+`(b@)(args)` for a stored callable pointer (semantics 11.4: «`(b@)(args)` dereferences first and then calls the obtained target»). The printer has no TYPE of a local, so what it can know it refuses
+exactly, and the rest is left to the front and to the C compiler:
+- a call or an index whose HEAD carries the glued mark, `b@(a)` and `p@[i]`, is refused with the rules of the prefix dereference, `deref_call` and `deref_step` (cases 69 to 71);
+- the form `(b@)(args)` is, to the printer, a group after an operand: refused as `operator_missing` at the top of an expression; inside the actuals of a call a group after an operand is
+  the next actual (a comma) and the graph keeps no adjacency to tell it from the call of a group, so there the printer cannot see the form: the front is to write it as one node;
+- the LOWERER, which holds the head kind of the declaration the place was made by, refuses the dereference of a place that is a reference to a method (the head kind `signature`) with
+  `kernel3_reference_deref_pending`: calls through references go through the bridge (S4-E), never through an index;
+- what stays open, for the lead: a WORD of a C function pointer TYPE that is dereferenced without a call. Its `[0]` is rejected by the C compiler (a visible failure, no silent miscompile) and it can
+  only come from hand-written L1 text, since the lowered text of the kernel names its references by `@KernelLmx`; the TYPE of such a word is Typing's to refuse (a `suffix` of kind address over a
+  function pointer TYPE has no target TYPE), which is a change of Haiku's file and is not made here.

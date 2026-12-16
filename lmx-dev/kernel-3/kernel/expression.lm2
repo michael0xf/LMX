@@ -566,7 +566,7 @@ Expression:
                 i := i + 1U
             return: 0
     ---
-    walk_slot_to_int:
+    walk_declared_to_int:
         arena :@KernelArena
         slot :@@
         return: int
@@ -604,7 +604,7 @@ Expression:
                 row\automatic := 0
                 if: declared != 0
                     row\name := Binding\walk_container_at_to_lmx\declared(binding binding\container Binding\arena_list_slot_to_size_t\index(arena binding\container declared))
-                    row\automatic := Expression\walk_slot_to_int\automatic(arena declared)
+                    row\automatic := Expression\walk_declared_to_int\automatic(arena declared)
                 row\position := 0U
                 if: row\automatic = 0
                     row\position := ordinal

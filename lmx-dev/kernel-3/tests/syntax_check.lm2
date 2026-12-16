@@ -28,7 +28,7 @@ SyntaxCheck:
             Parser\document\close(document)
             Memory\address\free(text)
             return: 0
-        SyntaxCheck\refusal\print(document)
+        SyntaxCheck\refusal\print(arena document)
         Parser\document\close(document)
         Memory\address\free(text)
         return: 2
@@ -64,47 +64,32 @@ SyntaxCheck:
             out_count@ := bytes
             return: buffer
     refusal:
+        arena :@KernelArena
         @P0Document: document
         return: int
         print:
-            out :@char (cast: (@char) Memory\count_size\allocate(512U 1U))
-            if: out = 0
+            state :@PrinterState (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
+            if: state = 0
                 return: 1
-            at :size_t 0U
-            at := SyntaxCheck\decimal\write(out at document\line)
-            out[at] := ':'
-            at := at + 1U
-            at := SyntaxCheck\decimal\write(out at document\column)
-            out[at] := ':'
-            out[at + 1U] := ' '
-            at := at + 2U
+            state\arena := arena
+            state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
+            if: state\digits = 0
+                Memory\address\free(state)
+                return: 1
+            Printer\state_number\decimal(state (cast: (ulonglong) document\line))
+            Printer\state_bytes_count\write(state ":" 1U)
+            Printer\state_number\decimal(state (cast: (ulonglong) document\column))
+            Printer\state_bytes_count\write(state ": " 2U)
             message :@char document\message
             if: message != 0
                 size_t: size := Memory\text\measure(message)
                 if: size > 255U
                     size := 255U
-                Memory\destination_source_count\copy(out + at message size)
-                at := at + size
-            out[at] := 0
-            Platform\text\line(out)
-            Memory\address\free(out)
+                Printer\state_bytes_count\write(state message size)
+            if: state\failed = 0 && state\used != 0U
+                Platform\text_count\line(state\out state\used)
+            Memory\address\free(state\digits)
+            if: state\out != 0
+                Memory\address\free(state\out)
+            Memory\address\free(state)
             return: 0
-    decimal:
-        @char: out
-        at :size_t
-        value :size_t
-        return: size_t
-        write:
-            digits :@char "0123456789"
-            count :size_t 1U
-            rest :size_t value
-            while: rest >= 10U
-                rest := rest / 10U
-                count := count + 1U
-            position :size_t at + count
-            rest := value
-            while: position > at
-                position := position - 1U
-                out[position] := digits[rest % 10U]
-                rest := rest / 10U
-            return: at + count

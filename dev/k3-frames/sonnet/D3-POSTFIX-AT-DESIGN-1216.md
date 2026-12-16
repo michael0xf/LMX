@@ -15,8 +15,13 @@ three parts are one change. Nothing is coded. Everything below was read in the t
 | | **469** | **= 79.6% of the 589 refused, 94% of the upstream front (497)** | |
 
 The census of the sources (counted by a script over `kernel/*.lm2` and `tests/*.lm2`, strings and comments left out): **1543** postfix `@` after a group, `(x\y)@`; **798** after a word, `x@`; **0** doubled
-(`x@@`), **0** before a step (`x@\y`). The prefix `@` before a group, ` @(`, stands 129 times and **never right after a value** (no occurrence of the pattern «value, space, `@(`»), so it cannot be taken for
-a suffix of what stands before it.
+(`x@@`), **0** before a step (`x@\y`). **The prefix `@` before a group, `@(`, is NOT an atom `@` followed by a group: it is a Frame whose head is `@`** (a head glued to its parenthesis, like any call head;
+the reference case `address_of_method_expr` of `tests/expression-reference.txt` has `list frame @` for `r :@ @(f)`), so the sign table never sees it and the new suffix use cannot touch it. It stands 168
+times in the sources (a bare `@` followed by a group, strings and comments left out), and **78 of those stand right after a value or a TYPE** in the text: 47 are declarations `name :@Type @(path)` and
+31 are actuals such as `put(arena graph @(arena_lexical_result\run))` and `select(... (cast: (@KernelLmx) fields\ticket) @(RunningWork\ticket_admission\same) (cast: (@@) @taken))`. An earlier version of this
+note said that no `@(` follows a value; that was wrong as a text pattern (found 16 December by re-scanning), and the conclusion holds for the reason above: these are Frames. A standalone atom `@` exists
+only where the written `@` is not glued to a following base: after a group (`(x)@`, 1543 times), after a quoted text or a square. After a WORD the glued `@` is part of the word's own atom (`original_axis@`,
+the word of the B1 refusal), so a separate atom `@` is never a postfix of a word.
 
 ## 2. What exists
 

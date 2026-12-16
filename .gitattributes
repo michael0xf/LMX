@@ -9,6 +9,10 @@ provenance/semantics-sources/** -text
 # Probes of the strings task hold the bytes under test: code 0 inside a literal and CRLF line ends are their
 # content, and the rule rewrites neither (helper and coder, 5 December 2026).
 dev/pointer_forms/helper/p2911/strings2-cases/** -text
+# archived branch patches: byte-exact copies whose content carries lone CRs and control bytes (probe strings); never normalized
+dev/archive/branches/** -text
+# a census run record kept byte-exact: line 1071 holds a raw 0x10 byte printed by the native (a printer defect under study)
+dev/k3-frames/sonnet/census-1216-2a3ed814b.txt -text
 # Binaries, named, so that check_docs exempts them by attribute and never by git's guess (REVIEW 0b60c45).
 *.exe -text
 *.pdf -text

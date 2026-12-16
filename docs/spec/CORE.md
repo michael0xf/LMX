@@ -689,6 +689,15 @@ target and donor arena together. Taking it attaches the donor under the existing
 ownership contract; refusal preserves the pair. Owner-local staging/outbox and
 the successful publication boundary remain distinct from the inbox monitor.
 
+<a id="mail-only-synchronization"></a>
+**Mail is the only synchronization.** No lock exists anywhere in the kernel except in the mail. Kernel code
+does not use C multithreading: it is written directly with Message, the layer over the chosen C
+implementations. Threads share data only for reading: several Threads may read the same arrays, and none
+writes them. Mail costs little against the work it carries, because asynchrony is appropriate only for
+fairly large Structures that are actors themselves. When mail seems to slow execution down, the cause is
+investigated; a lock or a C thread primitive is never a substitute
+([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-mail-only-synchronization.md)).
+
 Collection follows the live graph, Message/Thread state, mail targets, and the
 single children collection. Its ownership unit is an arena chunk. Retained
 `independent: immutable` branches stay in their owner's arena. Adoption must

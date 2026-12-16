@@ -8,6 +8,42 @@ import re
 from pathlib import Path
 
 
+REPO_ROOT = Path(__file__).resolve().parents[3]
+REFERENCE_HEADER = re.compile(rb"== ([^\s]+) (\d+) (\d+)\n")
+
+
+def lower_run_sections(text: str) -> list[str]:
+    """Case names of the `=== run` sections of a native lower_run log, in order."""
+    parts = re.split(r"(?m)^=== run[ \t]*\r?\n", text)
+    names = []
+    for part in parts[1:]:
+        lines = part.splitlines()
+        if not lines or not lines[0].strip():
+            raise ValueError("lower_run section has no case name")
+        names.append(lines[0].strip())
+    return names
+
+
+def lower_run_reference(path: Path) -> tuple[list[str], str]:
+    """Case names of the lower_run reference, tiled by byte counts, and the SHA-256 of the file.
+
+    Each case is `== NAME A B` followed by a newline and B bytes of body; the next case begins right after.
+    """
+    raw = path.read_bytes()
+    pos, names = 0, []
+    while pos < len(raw):
+        match = REFERENCE_HEADER.match(raw, pos)
+        if match is None:
+            raise ValueError(f"lower_run reference does not tile at byte {pos}")
+        names.append(match.group(1).decode("ascii"))
+        pos = match.end() + int(match.group(3))
+    if pos != len(raw):
+        raise ValueError("lower_run reference ends inside a body")
+    if len(set(names)) != len(names):
+        raise ValueError("lower_run reference has a duplicate case name")
+    return names, hashlib.sha256(raw).hexdigest()
+
+
 def failures(case: str, text: str) -> list[str]:
     if case == "lower_run":
         parts = re.split(r"(?m)^=== run[ \t]*\r?\n", text)
@@ -53,6 +89,7 @@ def compare(report: dict, baseline: dict, expected_head: str) -> dict:
     if len(by_name) != len(cases) or set(by_name) != set(expected):
         raise ValueError("report must contain exactly the six distinct requested entries")
     result = {}
+    lower_reference = None
     for name, want in expected.items():
         case = by_name[name]
         if case.get("stale") is True:
@@ -67,9 +104,23 @@ def compare(report: dict, baseline: dict, expected_head: str) -> dict:
         digest = hashlib.sha256(raw).hexdigest()
         if execution.get("logSha256") != digest:
             raise ValueError(f"{name}: native execution log is missing or changed")
-        got = failures(name, raw.decode("utf-8", errors="replace"))
+        text = raw.decode("utf-8", errors="replace")
+        got = failures(name, text)
         if len(got) != len(set(got)):
             raise ValueError(f"{name}: duplicate failure name in native log")
+        if name == "lower_run":
+            reference_names, reference_sha = lower_run_reference(REPO_ROOT / baseline["lowerRunReference"]["path"])
+            if reference_sha != baseline["lowerRunReference"]["sha256"]:
+                raise ValueError("lower_run: reference SHA-256 differs from the pinned baseline")
+            lines = text.rstrip().splitlines()
+            if not lines or lines[-1].strip() != "=== end":
+                raise ValueError("lower_run: native log has no end marker, so the run did not complete")
+            ran = lower_run_sections(text)
+            if len(ran) != len(set(ran)) or sorted(ran) != sorted(reference_names):
+                raise ValueError("lower_run: the executed sections are not exactly the reference cases")
+            if not set(got) <= set(reference_names):
+                raise ValueError("lower_run: a failure name is not a reference case")
+            lower_reference = {"cases": len(reference_names), "sha256": reference_sha}
         extra = sorted(set(got) - set(want["failures"]))
         missing = sorted(set(want["failures"]) - set(got))
         code = execution.get("exitCode")
@@ -78,7 +129,7 @@ def compare(report: dict, baseline: dict, expected_head: str) -> dict:
                         "logSha256": digest,
                         "same": code == want["exit"] and not extra and not missing}
     return {"baselineMain": baseline["main"], "candidateHead": expected_head.lower(),
-            "runId": report.get("runId"), "cases": result,
+            "runId": report.get("runId"), "cases": result, "lowerRunReference": lower_reference,
             "same": all(case["same"] for case in result.values())}
 
 

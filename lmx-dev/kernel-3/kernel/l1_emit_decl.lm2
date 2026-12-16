@@ -26,7 +26,7 @@ L1EmitDecl:
     rule:
         return: @char
         array:
-            return: "a language Array ([]: or []T, [N]T) has no C header form (L1_spec section 20)"
+            return: "a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)"
         ---
         spelling:
             return: "a type has no C header spelling"
@@ -234,7 +234,7 @@ L1EmitDecl:
             head :@KernelLmx L1Graph\declaration_head\of(arena current)
             if: head = 0
                 return: refusal\refuse(rule\name(), owner\of(arena current name))
-            # a head that is no word is a language Array ([]: or []T, [N]T; L1_spec section 20): a header has no form for it
+            # a head that is no word, a group or a language Array ([]: or []T, [N]T; L1_spec section 20), has no header form; a pointer-only TYPE is a word (L1Graph pointer_head)
             if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
                 return: refusal\refuse(rule\array(), owner\of(arena current name))
             base :@char 0

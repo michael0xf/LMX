@@ -142,8 +142,41 @@ L1Graph:
             declared :@KernelLmx 0
             head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cell @declared)
             if: head != 0
-                return: head
+                return: L1Graph\pointer_head\of(arena head)
             return: L1Graph\cell_name\lookup(arena cell)
+    ---
+    # a head of parts that is only leading @ signs is a complete TYPE, the untyped pointer (`@` is void *, `@@` is void **): the group after it is the
+    # VALUE, because a count group `@(P)T` needs its base word T after it. Any other head is given back as it is, and the writers refuse it.
+    pointer_head:
+        arena :@KernelArena
+        head :@KernelLmx
+        return: @KernelLmx
+        of:
+            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
+                return: head
+            parts :@@ (cast: (@@) head\storage)
+            size_t: at := 0U, levels := 0U
+            int: ended := 0
+            while: at < length(head) && ended = 0
+                word :@KernelLmx 0
+                if: Printer\arena_place\field(arena @parts[at]) != Printer\field\atom
+                    ended := 1
+                if: ended = 0
+                    word := Names\arena_slot\lookup(arena @parts[at])
+                    if: word = 0 || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
+                        ended := 1
+                if: ended = 0 && Printer\arena_name_word\equals(arena word "@") = 0 && Printer\arena_name_word\equals(arena word "@@") = 0
+                    ended := 1
+                if: ended = 0
+                    levels := levels + length(word)
+                    at := at + 1U
+            if: levels = 0U || levels > 8U
+                return: head
+            if: at = length(head)
+                return: Names\arena_bytes_count\intern(arena, "@@@@@@@@", levels)
+            if: at + 1U = length(head) && Printer\arena_place\field(arena @parts[at]) = Printer\field\group
+                return: Names\arena_bytes_count\intern(arena, "@@@@@@@@", levels)
+            return: head
     ---
     # 1 where the cell is a single declaration of ONE cell of the clean graph: the Structure named by the variable it declares, whose first cell is the
     # head of its TYPE, `:T`, and the cells after it what it is given (the shared reader of the Builder says so); 0 for any other cell

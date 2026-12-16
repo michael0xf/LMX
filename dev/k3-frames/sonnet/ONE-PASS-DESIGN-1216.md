@@ -441,15 +441,15 @@ Reader                                           # one per read: where the pass 
                                                    # the columns that made the levels: one run, a bracket's levels after its base
     code :int, fault :size_t, message :@char       # the refusal: its code, its position, its words (line and column are counted from the position once, when reported)
 
-ReadList                                         # one per open list: a level, a bracket, a head's body, a run (14 fields)
+ReadList                                         # one per open list: a level, a bracket, a head's body, a run (about 15 fields when every form is written; form (1) has 10)
     below :@ReadList                               # the list under it
     kind :int, closer :char                        # root, body, declaration, bracket or run; the sign a bracket waits for
     head :@KernelLmx                               # the name its Structure takes (a Frame's head, or the parts of a composite), 0 for a group
     level :size_t                                  # its first level: an index into `columns`
-    values :@@, names :@@KernelLmx, count :size_t, room :size_t      # the roots read so far, each with its name
+    values :@@, count :size_t, room :size_t        # the roots read so far (a name is bound to its value when the value is made: Names keys its relation by the address of the value)
     last :@, holder :@KernelLmx, waiting :@KernelLmx                  # the append rules (2.3): the last operand, the operation that holds it, the one that waits for an operand
     segment :size_t, mark :int                     # the first root of the segment a `;` has not wrapped; something stands since the last separator
-    line :size_t                                   # the line it was opened on
+    slot :size_t, line :size_t                     # the place kept for its Structure in the list below; the line it was opened on
 ```
 
 Why each field, and what is **not** kept (a reason is asked for every further field):
@@ -457,19 +457,19 @@ Why each field, and what is **not** kept (a reason is asked for every further fi
 | Field | Reason |
 | --- | --- |
 | `text`, `end`, `at` | the whole text is in hand; every look-ahead (the next line's level, the end of a quote) is a position in it, and a nested document is a range of the same text |
+| `slot` | a list takes its place in the list below **when it opens** (a field with no value yet), as the old `P0Level.slot` does, so that a comment at a shallower level, which goes to the list below at once, stands after the Frame it follows in the written order, and the Structure is written into its place when the list closes |
 | `line` (reader and list) | a colon Frame opened on the line being read is a **short form**, the one `;` closes; on a later line it is a vertical body, where `;` parts segments (grammar 2.3). One number each, no flag to clear |
 | `columns`, `column_count`, `column_room` | a deeper indent opens one level whatever its width, a dedent must come back to a column that made a level (code 17); a bracket's first indented line gives its level 0, so a bracket starts a fresh run after its base and truncates back at its closer |
 | `open`, `below` | the stack of open lists; "up" in CORE §8 |
 | `kind`, `closer` | `closer` tells a bracket from a level and what closes it; `kind` tells how a list ends: a body by a dedent, a fence, a blank line, `;` (short) or the end; a **declaration** body (`name :T value`) also by a comma; a **run** by the first space or sign |
 | `head` | a Frame's name, or the composite name (the Structure of the parts) of a run |
 | `level` | which line starts close the list (a level above it) and where a bracket's columns begin |
-| `values`, `names`, `count`, `room` | the roots of the open list: a Structure has its length at its close, so they wait in scratch, as `P0Body` does (the only part of the old state this keeps) |
+| `values`, `count`, `room` | the roots of the open list: a Structure has its length at its close, so they wait in scratch, as `P0Body` does (the only part of the old state this keeps); no name is kept beside them, because `Names` keys the relation by the address of the value (`arena_slot` is "compatibility at the caller boundary only; no slot-keyed storage"), so an atom is named when it is made and a Frame when its Structure is written |
 | `last`, `holder`, `waiting` | the append rules; the position of `last` in `holder`, and the empty position of `waiting`, are found by looking at its two or three slots, so the old `index` and `slot` go |
 | `segment`, `mark` | `;` wraps the roots since `segment` into one anonymous Structure; a separator with nothing since the last one (`mark` = 0) writes a skipped position; one number and one bit replace the field flags (`separated`, `semicolon`, `closed`, `skipped`, `comma`, `colon`, `prefix`, `blank`, `inactive`) that existed because the grouping came later |
 | `code`, `fault`, `message` | one `refuse(reader, code, at, message)`; the codes of the old reader (1, 4, 5, 6, 8, 13, 17, 18, 19, 20, 23 to 27, 29 to 31, 33) arrive for the same texts at the same places |
 
-**Not kept**: the layout line pass (`P0Layout`, 24 fields), the events and the pending delimiter (the next line's level is **peeked**), the queue of comments (`P0Comment`: a
-comment line goes where the peeked level of the next content line says), the stream in a stream (`P0Stream.under`), the fence and quote states (`P0Fence`, `P0Quoted`: a block
+**Not kept**: the layout line pass (`P0Layout`, 24 fields), the events and the pending delimiter, the queue of comments (`P0Comment`): **no look-ahead to the structure of a later line** (Opus, from the author: the reader sees back and up, not forward; FABLE-READER-LEVELS-1216): the comment lines of a run are passed over, the line after them gives the level they stand at no shallower than, and they are placed at once by looking back at the lists that stand open; a marker acts at the line it stands on, the stream in a stream (`P0Stream.under`), the fence and quote states (`P0Fence`, `P0Quoted`: a block
 text, a raw comment and a quoted token are **one scan** from start to end in a local function), the soft and hard levels (`hard` is read only by `join`, whose loop closes the same
 levels either way), the contexts' flags (`expect_field`, `headless`, `closed`, `returned`, `prefix_chain`, `after_count`, `implicit`, `depth_end`, `suffix`, `prefixing`, `disabled`, `leading`, `first`):
 each answered a question the old reader had to ask because it read without looking back.
@@ -487,11 +487,11 @@ read(reader):                                    # the whole text, from `at` to 
 line_start(reader):                              # the only place that reads columns and dots (grammar 2.4 to 2.7)
     a blank line            close the lists to the root (an open ( or [ : refuse 5), restart `columns`; a `;` segment ends
     `***` / `===` at col 0  one scan to the closing fence: a raw comment (a `#` field) or a block text (one field)
-    a comment-only line     placed in the list that the next content line's level, peeked, says
+    a comment-only line     passed over with the others of its run; the line after them gives the level `level` they stand at no shallower than (a blank line and the end: 0); each stands at its own level `own` (the columns read, none pushed or popped): `own > level` closes the lists deeper than `own` and goes into the one on top, any other enters `level` as the line itself will; it opens no level that the line after it does not (FABLE-READER-1216: one loop, `place`)
     level := the dots, or the place of the indent in `columns` (a deeper indent pushes, a dedent pops; no match: refuse 17)
     close the lists whose level is above `level`;  a jump of more than one level: refuse 13
     a deeper line after a scalar opens an anonymous body; a body that had a tail on its opening line gets one anonymous body for its later lines
-    `---` or dots alone     close down to its level; opens an anonymous body where the next line, peeked, is one level deeper
+    `---` or dots alone     the marker acts at once, at level K: it closes the lists deeper than K and opens its anonymous list for the lines at K + 1; an anonymous list that a line opened and that got no field writes no Structure, and comments in it go to the list below (FABLE-READER-LEVELS-1216; grammar 2.6.1: a marker written after a scalar opens the anonymous Structure itself)
 element(reader):                                 # whatever stands at the position
     skip spaces and tabs
     end of line   at := past it; line += 1       (a short form stays open: the next line_start decides)
@@ -518,7 +518,7 @@ A bracket the closer of which is missing is found at the end of the input or at 
 | Form (grammar) | Where | State it uses |
 | --- | --- | --- |
 | levels by dots or indent, blank line, `---`, a line of dots (2.4, 2.6) | `line_start` | `columns`, `level`, `below` |
-| comment lines, `#name` disabled (2.7) | `line_start` peek; `element` | none |
+| comment lines, `#name` disabled (2.7) | `line_start`; `element` | none |
 | `head:` with a tail, vertical body, the wrap of the later lines (2.1, 2.4) | `element` colon, `line_start` | a `body` list, `line` |
 | `;` and `,`, skipped positions, trailing separators (2.3) | `separator` | `segment`, `mark`, `line` |
 | `( [ {`, calls, indexes, the adjacency of `a[i]` and `a [i]` (2.5) | `element` bracket | `closer`, `level`, `columns` base |
@@ -541,7 +541,8 @@ The reader is written **by forms**, and a form it does not yet write is **refuse
 
 ### 10.6 What I have not verified, and what is open
 
-* **The behaviour that is the old reader's, not the grammar's** (the author: «берите поведение старого парсера за эталон»): the placement of comment lines among levels (the old rule: "those indented deeper than the event go into the deeper bodies still open, in order, until one that does not"), the time a `---` or a line of dots acts, the width of a Mix mark as part of an indent, the first indented line of a bracket as its level 0. I read these in `parser.lm2` and reproduce them by peeking instead of queueing; whether each comes out the same is what the gates test, form by form.
+* **The behaviour that is the old reader's, not the grammar's** (the author: «берите поведение старого парсера за эталон»): the width of a Mix mark as part of an indent, the first indented line of a bracket as its level 0, the wrap of the later lines of a body that had a tail. I read these in `parser.lm2` and reproduce them; whether each comes out the same is what the gates test, form by form.
+* **Where the old reader looked forward, the new one looks back** (Opus, 16 December: "NO LOOKAHEAD. The author's reader sees back and up, not forward"; fable_pc, FABLE-READER-LEVELS-1216 and FABLE-READER-1216). (a) The old reader queued the comment lines and placed them when the next event's level was known. The new one passes over the run of comment lines, reads the level of the line after them, and places them by looking back: a comment line stands at its own level, but no shallower than the line after it. The one tree that differs from the old reader's is this: for comments at the levels 3, 2, 3 before a line at level 1 the third stays in the list of the second, not in the deeper list again (their order is kept). The references print without comments (`fields=N` counts none), so no count changes; a record that prints comments and pins the old place is rewritten from the rule, with its quote. (b) `---` and a line of dots at level K act at once (close what is deeper, open the anonymous list for K + 1; an empty one writes nothing), where the old reader let them wait for the next line's level. The records that depended on the wait are rewritten the same way. The one byte of look-ahead that reading a unit needs (what follows a word: `:`, `(`, `[`) is not a look-ahead to a later line and stays.
 * **The run** (composite heads): the old reader decides the pieces of a head with five scans (`compact_piece`, `base_follows`, `counter_after`, `head_base`, `explicit_frame`). I have read their callers, not yet all their bodies; the run here is the same decisions taken by looking back and at the next byte, and form (5) of R0 is where it is proved or not.
 * **A composite head against an operation**: `@Model` after `:` is a TYPE head (a composite name), and `@x` in an expression is the prefix operation. The reader cannot tell `return: @P0Document` (a type) from `p := @x` (an address) by position alone; R0 writes the composite as the old reader does, and R1 writes the operation and lets `Flatten` rebuild the composite, so the walk decides by the role, as 2.4 says of a forward TYPE.
 * **Size**: about 1 500 lines for the reader and 420 for the rules, an estimate from the forms above, not a count.

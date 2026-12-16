@@ -140,8 +140,12 @@ def main(argv=None, *, graph_evidence_callback=None) -> int:
     parser.add_argument("--batch", type=Path, metavar="FILE",
                         help="instead of --entry/-o/--manifest: a JSON list of {case, entry, output, manifest}; the sources are "
                              "analysed once and each entry is translated in turn (batch.py), one JSON line per event on stdout")
+    parser.add_argument("--check-flow", action="store_true",
+                        help="run the flow analysis of each entry before it is translated, the presence pass of flow.py that refuses a read "
+                             "of a place that provably has no value. A translation does not: native L2 checks nothing (the author, 14 "
+                             "December 2026), the entry is typed and taken as proven, and the C is the same byte for byte")
     parser.add_argument("--flow-memory", choices=("on", "off"),
-                        help="with --batch: whether the flow analysis keeps its callee regions from entry to entry (default on); "
+                        help="with --batch --check-flow: whether the flow analysis keeps its callee regions from entry to entry (default on); "
                              "off gives each entry the analysis of a single-entry run. The report names the one used")
     parser.add_argument("--verify-single", type=int, default=0, metavar="N",
                         help="with --batch: translate the first N items again the single-entry way and require equal C and manifest")
@@ -159,6 +163,8 @@ def main(argv=None, *, graph_evidence_callback=None) -> int:
     args = parser.parse_args(argv)
     if args.flow_memory is not None and args.batch is None:
         parser.error("--flow-memory belongs to --batch")
+    if args.flow_memory is not None and not args.check_flow:
+        parser.error("--flow-memory belongs to --check-flow: a translation keeps no flow analysis")
     if args.batch is not None:
         args.flow_memory = args.flow_memory or "on"
         if args.entry or args.output or args.manifest or args.catalogue_output or args.timings or args.observe:
@@ -209,8 +215,13 @@ def main(argv=None, *, graph_evidence_callback=None) -> int:
             raise ValueError(f"entry is ambiguous; name its package explicitly: {args.entry}")
         entry = entries[0]
         phases.lap("resolve")
-        from flow import validate_entry
-        validate_entry(program, entry)
+        if args.check_flow:
+            from flow import validate_entry
+            validate_entry(program, entry)
+        else:
+            from compiler import ensure_typed
+            ensure_typed(program)
+            program.frame_proof_entries.add(entry)
         phases.lap("validateEntry")
         backend = Backend(program, abi)
         result = backend.compile(entry, args.observe, capture_graph=bool(args.catalogue_output))

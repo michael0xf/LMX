@@ -119,6 +119,20 @@ class BatchTests(unittest.TestCase):
             self.assertEqual({"\\".join(m.path) for m in program.code_only},
                              {"\\".join(m.path) for m in expected_program.code_only}, entry)
 
+    def test_a_translation_does_not_run_the_flow_pass(self):
+        # native L2 checks nothing (the author, 14 December 2026): an entry that reads an uninitialized place is translated, and the C of
+        # an entry the flow pass accepts is the same byte for byte with and without the pass
+        given = sources(SHARED)
+        program = batch.analyse_once(given, ABI, "linux")
+        batch.prepare(program)
+        for entry in ("Probe\\runBad", "Probe\\runBoth"):
+            batch.translate(program, ABI, "linux", [], entry, [])
+            with self.assertRaises(BootstrapError):
+                batch.translate(program, ABI, "linux", [], entry, [], None, True)
+        for entry in ("Probe\\runGood", "Probe\\runOther"):
+            self.assertEqual(batch.translate(program, ABI, "linux", [], entry, [])[1],
+                             batch.translate(program, ABI, "linux", [], entry, [], None, True)[1], entry)
+
     def test_the_methods_an_entry_does_not_reach_are_not_compiled(self):
         given = sources(COUNTER, HELPER)
         program = batch.analyse_once(given, ABI, "linux")
@@ -155,7 +169,7 @@ class BatchTests(unittest.TestCase):
             batch.prepare(program)
             for entry in order:
                 try:
-                    batch.translate(program, ABI, "linux", [], entry, [])
+                    batch.translate(program, ABI, "linux", [], entry, [], None, True)
                     got = None
                 except BootstrapError as error:
                     got = error.message
@@ -169,7 +183,7 @@ class BatchTests(unittest.TestCase):
         batch.prepare(program)
         outputs = []
         for entry in ("Probe\\runGood", "Probe\\runOther", "Probe\\runGood"):
-            outputs.append(batch.translate(program, ABI, "linux", [], entry, [])[1])
+            outputs.append(batch.translate(program, ABI, "linux", [], entry, [], None, True)[1])
             self.assertIs(program.flow_memory, False)
         self.assertEqual(outputs[0], outputs[2])
         self.assertEqual(outputs[0], single(given, "Probe\\runGood")[1])

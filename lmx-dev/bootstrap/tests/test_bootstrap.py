@@ -140,8 +140,10 @@ class BootstrapTests(unittest.TestCase):
             timeout=timeout, check=False, env=env,
         )
 
-    def translate(self, inputs, output, *, entry=ENTRY, observe=(), data_model=DATA_MODEL):
+    def translate(self, inputs, output, *, entry=ENTRY, observe=(), data_model=DATA_MODEL, check_flow=True):
         argv = [sys.executable, "-B", BOOTSTRAP, *inputs, "--entry", entry, "--data-model", data_model, "-o", output]
+        if check_flow:
+            argv.append("--check-flow")   # these tests are about what the flow pass refuses and the C it leaves; a translation does not run it
         for path in observe:
             argv.extend(["--observe", path])
         return self.run_process(argv)
@@ -376,6 +378,22 @@ int main(void) {
         arguments = {name.startswith("invoke_complete_"): values.split(",") for name, values in calls}
         self.assertEqual(len(arguments[True]), 72)   # context, 70 values, prepared frame
         self.assertEqual(len(arguments[False]), 142)  # context, 70 presence/value pairs, frame
+
+    def test_a_translation_does_not_run_the_flow_pass_and_the_c_is_the_same(self):
+        # native L2 checks nothing (the author, 14 December 2026): the entry is typed and taken as proven; --check-flow is the separate check
+        for fixture in ("native_callback_sync.lm2", "recursive_mutual.lm2", "recursive_self_branching.lm2"):
+            checked, unchecked = self.work / "checked.c", self.work / "unchecked.c"
+            self.require_success(self.translate([FIXTURES / fixture], checked), fixture + " with the check")
+            self.require_success(self.translate([FIXTURES / fixture], unchecked, check_flow=False), fixture + " without it")
+            self.assertEqual(unchecked.read_bytes(), checked.read_bytes(), fixture)
+
+    def test_a_translation_does_not_refuse_a_read_of_an_uninitialized_place(self):
+        output = self.work / "unchecked.c"
+        self.require_success(self.translate([FIXTURES / "helper_tree_active_owner.lm2"], output, check_flow=False), "translation")
+        self.assertTrue(output.exists())
+        refused = self.translate([FIXTURES / "helper_tree_active_owner.lm2"], self.work / "refused.c")   # --check-flow
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("read of uninitialized place 'x'", refused.stderr)
 
     def test_helper_tree_active_owner(self):
         # An earlier sibling call no longer initializes a later call's own x.
@@ -629,7 +647,7 @@ int main(void) {
         observed = self.work / "observed.c"
         self.require_success(self.translate([source], plain), "plain translation")
         environment = dict(os.environ, LMX_BOOTSTRAP_FLOW_DIAGNOSTICS="1")
-        argv = [sys.executable, "-B", BOOTSTRAP, source, "--entry", ENTRY, "--data-model", DATA_MODEL, "-o", observed]
+        argv = [sys.executable, "-B", BOOTSTRAP, source, "--entry", ENTRY, "--data-model", DATA_MODEL, "-o", observed, "--check-flow"]
         diagnostic = self.run_process(argv, env=environment)
         self.require_success(diagnostic, "observed translation")
         self.assertEqual(observed.read_bytes(), plain.read_bytes())
@@ -639,7 +657,7 @@ int main(void) {
         self.assertGreater(events[-1]["callbackComplete"], 0)
         refused = self.work / "refused.c"
         argv = [sys.executable, "-B", BOOTSTRAP, FIXTURES / "branch_uninitialized.lm2",
-                "--entry", ENTRY, "--data-model", DATA_MODEL, "-o", refused]
+                "--entry", ENTRY, "--data-model", DATA_MODEL, "-o", refused, "--check-flow"]
         failure = self.run_process(argv, env=environment)
         self.assertNotEqual(failure.returncode, 0)
         self.assertIn("uninitialized place", failure.stderr)

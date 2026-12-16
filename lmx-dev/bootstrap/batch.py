@@ -6,7 +6,7 @@ methods into `program.methods` (reached from the entry, the ones that are compil
 other fact of the analysed program is the same for every entry. Here the analysis runs once without an entry and records, for
 each block, what the call-tree rule follows (the targets it marks and the DATA it consumes). For an entry, `reached` is the
 closure of that record, which is what the call-tree rule marks for that entry; `select` gives the program that split, and
-validate_entry and the Backend then run on it as they run after a single-entry analysis. The output of every entry is byte for
+the entry is typed and proven (validate_entry, with --check-flow) and the Backend runs on it as they run after a single-entry analysis. The output of every entry is byte for
 byte the output of the single-entry run (tests/test_batch.py, and --verify-single on a real run).
 
 A program that needs a role that depends on the entry (a block without CODE that a caller gives the method role) is not
@@ -143,25 +143,30 @@ def closure_manifest(program: Program, abi: NumericABI, target_os: str | None, s
 
 
 def translate(program: Program, abi: NumericABI, target_os: str | None, source_hashes: list[dict], name: str,
-              observe: list[str], seconds: dict | None = None) -> tuple[Scope, str, dict]:
+              observe: list[str], seconds: dict | None = None, check_flow: bool = False) -> tuple[Scope, str, dict]:
     """One entry of the analysed program: the entry, its C and its closure manifest. `seconds`, where given, receives the seconds of
-    each phase under the keys of bootstrap.py --timings (resolve, validateEntry, compile, manifest). The flow analysis keeps its callee
+    each phase under the keys of bootstrap.py --timings (resolve, validateEntry, compile, manifest). The entry is typed and taken as
+    proven (what validate_entry ends with); the flow analysis runs first only with `check_flow` (--check-flow): it keeps its callee
     facts from entry to entry (flow.FlowMemory) unless `program.flow_memory` is False (--flow-memory off): then each entry starts
     with none, as a single-entry run does."""
-    from flow import FlowMemory, validate_entry
     phases = Laps(seconds)
     entry = find_entry(program, name)
     select(program, entry)
     phases.lap("resolve")
-    if program.flow_memory is None:
-        program.flow_memory = FlowMemory()
-    try:
-        validate_entry(program, entry, program.flow_memory or None)
-    except BaseException:
-        # a refusal leaves facts of a region half walked (a leaf proof in progress): the next entry starts with none
-        if program.flow_memory:
+    if check_flow:
+        from flow import FlowMemory, validate_entry
+        if program.flow_memory is None:
             program.flow_memory = FlowMemory()
-        raise
+        try:
+            validate_entry(program, entry, program.flow_memory or None)
+        except BaseException:
+            # a refusal leaves facts of a region half walked (a leaf proof in progress): the next entry starts with none
+            if program.flow_memory:
+                program.flow_memory = FlowMemory()
+            raise
+    else:
+        ensure_typed(program)
+        program.frame_proof_entries.add(entry)
     phases.lap("validateEntry")
     result = Backend(program, abi).compile(entry, observe)
     phases.lap("compile")
@@ -228,7 +233,7 @@ def run_batch(args, input_files, publish, Phases, peak_rss) -> int:
         line = {"event": "case", "case": case, "entry": item["entry"], "flowMemory": args.flow_memory}
         try:
             entry, result, manifest = translate(program, abi, args.target_os, source_hashes, item["entry"], item.get("observe", []),
-                                                seconds)
+                                                seconds, getattr(args, "check_flow", False))
             written = time.perf_counter()
             publish(Path(item["output"]), result)
             if item.get("manifest"):
@@ -236,7 +241,7 @@ def run_batch(args, input_files, publish, Phases, peak_rss) -> int:
             seconds["write"] = time.perf_counter() - written
             line.update(ok=True, outputBytes=len(result.encode("utf-8")))
             if args.verify_single and number < args.verify_single:
-                line["verified"] = verify_single(sources, abi, args.target_os, source_hashes, item, result, manifest)
+                line["verified"] = verify_single(sources, abi, args.target_os, source_hashes, item, result, manifest, getattr(args, "check_flow", False))
         except (BootstrapError, ValueError, OSError) as error:
             failed += 1
             line.update(ok=False, message=str(error))
@@ -253,11 +258,15 @@ def run_batch(args, input_files, publish, Phases, peak_rss) -> int:
     return 1 if failed else 0
 
 
-def verify_single(sources, abi, target_os, source_hashes, item: dict, result: str, manifest: dict) -> bool:
+def verify_single(sources, abi, target_os, source_hashes, item: dict, result: str, manifest: dict, check_flow: bool = False) -> bool:
     """The check against the single-entry way: analyse with the entry and compile; the C and the manifest must be equal."""
-    from flow import validate_entry
     program = analyze(sources, abi=abi, entry=item["entry"], target_os=target_os)
     entry = find_entry(program, item["entry"])
-    validate_entry(program, entry)
+    if check_flow:
+        from flow import validate_entry
+        validate_entry(program, entry)
+    else:
+        ensure_typed(program)
+        program.frame_proof_entries.add(entry)
     single = Backend(program, abi).compile(entry, item.get("observe", []))
     return single == result and closure_manifest(program, abi, target_os, source_hashes, entry, single) == manifest

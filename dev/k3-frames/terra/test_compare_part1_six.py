@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from compare_part1_six import compare
+from compare_part1_six import REPO_ROOT, compare, lower_run_reference
 
 
 HERE = Path(__file__).parent
@@ -22,7 +22,9 @@ class ComparePart1SixTest(unittest.TestCase):
                        "gitBefore": state(), "gitAfter": state()}
         for name, expected in self.baseline["cases"].items():
             if name == "lower_run":
-                text = "".join(f"=== run\n{item}\nexpected 0\nnot lowered\n" for item in expected["failures"])
+                names, _ = lower_run_reference(REPO_ROOT / self.baseline["lowerRunReference"]["path"])
+                text = "".join(f"=== run\n{item}\n" + ("not lowered\n" if item in expected["failures"] else "expected 0\n")
+                               for item in names) + "=== end\n"
             elif name == "lower":
                 text = expected["failures"][0] + "\n"
             else:
@@ -66,6 +68,40 @@ class ComparePart1SixTest(unittest.TestCase):
         self.report["gitAfter"]["changes"]["stdout"] = "M\tkernel.lm2"
         with self.assertRaises(ValueError):
             compare(self.report, self.baseline, self.head)
+
+    def set_log(self, name, text):
+        case = next(item for item in self.report["cases"] if item["case"] == name)
+        log = Path(case["execution"]["log"])
+        log.write_text(text, encoding="utf-8")
+        case["execution"]["logSha256"] = hashlib.sha256(log.read_bytes()).hexdigest()
+
+    def lower_run_text(self):
+        case = next(item for item in self.report["cases"] if item["case"] == "lower_run")
+        return Path(case["execution"]["log"]).read_text(encoding="utf-8")
+
+    def test_lower_run_without_end_marker_is_rejected(self):
+        self.set_log("lower_run", self.lower_run_text().replace("=== end\n", ""))
+        with self.assertRaises(ValueError):
+            compare(self.report, self.baseline, self.head)
+
+    def test_lower_run_missing_passing_section_is_rejected(self):
+        self.set_log("lower_run", self.lower_run_text().replace("=== run\nchar_literals\nexpected 0\n", ""))
+        with self.assertRaises(ValueError):
+            compare(self.report, self.baseline, self.head)
+
+    def test_lower_run_reference_sha_change_is_rejected(self):
+        self.baseline["lowerRunReference"]["sha256"] = "0" * 64
+        with self.assertRaises(ValueError):
+            compare(self.report, self.baseline, self.head)
+
+    def test_lower_run_reference_is_tiled_to_its_22_cases(self):
+        names, sha = lower_run_reference(REPO_ROOT / self.baseline["lowerRunReference"]["path"])
+        self.assertEqual(len(names), 22)
+        self.assertEqual(sha, self.baseline["lowerRunReference"]["sha256"])
+        passing = sorted(set(names) - set(self.baseline["cases"]["lower_run"]["failures"]))
+        self.assertEqual(passing, ["char_literals", "float_literal", "hex_and_octal", "string_literal"])
+        result = compare(self.report, self.baseline, self.head)
+        self.assertEqual(result["lowerRunReference"], {"cases": 22, "sha256": sha})
 
 
 if __name__ == "__main__":

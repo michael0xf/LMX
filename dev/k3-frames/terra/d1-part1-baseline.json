@@ -5,6 +5,10 @@
     "20261215-193726-53672aad135e",
     "20261215-191822-12cdf1778d3d"
   ],
+  "lowerRunReference": {
+    "path": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
+    "sha256": "dc29d84231a6d88f80786d37cc4ae331e84126b941036be2c6bdf555af96f653"
+  },
   "cases": {
     "binding": {
       "exit": 3,

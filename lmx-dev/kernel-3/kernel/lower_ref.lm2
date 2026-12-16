@@ -765,6 +765,12 @@ LowerRef:
                     job\grouping\refusal\slot := formal\slot
                     return: 2
                 if: node\type = 0
+                    # a head that is no system TYPE: a record of a layout is a fact of its owner and the levels of pointers over it, which Binding tells with the head (BindingHead)
+                    if: formal\kind = Binding\kinds\record && formal\owner != 0
+                        node\owner := formal\owner
+                        node\levels := formal\levels
+                        node\kind := formal\kind
+                        return: 0
                     return: 3
                 return: 0
             written :@KernelLmx formal\type
@@ -840,6 +846,12 @@ LowerRef:
                 job\grouping\refusal\slot := data\result_slot
                 return: 2
             if: node\type = 0
+                # the result written as a record of a layout: its owner, its levels and its kind, as Binding tells them (BindingData result_owner, result_levels, result_kind)
+                if: data\result_kind = Binding\kinds\record && data\result_owner != 0
+                    node\owner := data\result_owner
+                    node\levels := data\result_levels
+                    node\kind := data\result_kind
+                    return: 0
                 return: 3
             return: 0
         preflight:
@@ -944,6 +956,7 @@ LowerRef:
                     facts[count]\type := result_node\type
                     facts[count]\owner := result_node\owner
                     facts[count]\levels := result_node\levels
+                    facts[count]\kind := result_node\kind
             Memory\address\free(node)
             if: outcome != 0
                 Memory\address\free(facts)

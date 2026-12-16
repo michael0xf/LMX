@@ -61,8 +61,23 @@ LowerPlan:
                 return: 2
             if: out\failed != 0
                 return: 1
-            if: fact\kind = Binding\kinds\record || fact\kind = Binding\kinds\model
+            if: fact\kind = Binding\kinds\model
                 return: 2
+            # a record of a layout: the levels of @ over its name, the name of its struct in the declarations of the layout (LowerPlan unit_arena_lmx_text_to_int records)
+            if: fact\kind = Binding\kinds\record
+                if: fact\type != 0 || fact\owner = 0
+                    return: 2
+                record_name :@KernelLmx Lower\arena_structure_to_lmx\named(arena fact\owner)
+                if: record_name = 0
+                    return: 2
+                size_t: pointers := 0U
+                while: pointers < fact\levels
+                    if: LowerOut\text_char_to_int\put(out '@') != 0
+                        return: 1
+                    pointers := pointers + 1U
+                if: LowerOut\text_lmx_to_int\add(out record_name) != 0
+                    return: 1
+                return: 0
             if: fact\kind = Binding\kinds\signature
                 if: (fact\type = 0 && fact\owner = 0) || (fact\type != 0 && fact\owner != 0)
                     return: 2

@@ -602,7 +602,7 @@ operators:
 
 This is one ordinary body with the common argument and result rules. Ordinary calls and explicitly registered operator forms may use it. Registration associates operand sides with inputs; argument names are unrestricted. Operator notation alone requires no duplicate body or signature.
 
-The grouper selects occurrences without executing them. The common type is determined from available operands by the ordinary rules, including contextual literal conversion. Its descriptor is automatically substituted into the corresponding generic-method input for ordinary call notation as well. An explicit depth is passed as the ordinary final `depth := val` argument; its expression is evaluated once in the original frame.
+The grouper selects occurrences without executing them. The common type is determined from available operands by the ordinary rules, including contextual literal conversion. Its descriptor is automatically substituted into the corresponding generic-method input for ordinary call notation as well. Such an input is an `lmx` input whose name another input of the same DATA uses as its type, in any type spelling: `left :T`, `T: left right`, `items :[]T`, `p :@T`. `return: T` alone does not make it automatic: no operand then has the type `T`, so `T` stays an ordinary input. Only the arguments that fill inputs of the type `T` determine it; an input with its own type converts its argument to that type and takes no part. An omitted input gives no type: if no argument fills an input of the type `T`, the call names it, `T := type(x)`. The automatic input takes no position in an ordinary call. An explicit depth is passed as the ordinary final `depth := val` argument; its expression is evaluated once in the original frame.
 
 In an admitted registered form, an omitted side receives `nil` and remains unsupplied for `required`; an old value does not replace the missing side. A written numeric `0` is a supplied value. `required` retains its call-time check and its executable CODE check. No separate `isArgument` is introduced.
 
@@ -1594,7 +1594,7 @@ A control method decides which parts of its argument Structure to execute and wh
 
 | Method | Order of work |
 | --- | --- |
-| `if` | Evaluate the condition once; execute the body when true. |
+| `if` | Evaluate the condition once; execute the body when true. The condition is the first complete expression of the arguments, as for `while` and `until`; it is a value position, also inside a round group: in `if: (@(x) = p)`, `@(x)` is an address. |
 | `else` | Belongs to the immediately preceding sibling `if` and executes when its condition was false. An intervening statement breaks the pair. |
 | `match` | Select a branch under the expressed pattern contract. Admitted pair/group forms, `default`, union, and coverage follow the selected pattern family. There is no implicit fallthrough. |
 | `while` | Check before each iteration; the body may execute zero times. |
@@ -2478,7 +2478,7 @@ The tables collect the contracts defined here. [The full core inventory](../docs
 | `permute` | Reorder any finite interface and its actual positions together. |
 | `compose` | Construct a callable whose inner accepts arbitrary arity and whose outer consumes its one result; preserve final R. |
 | `pipe` | Pass one whole typed value through the selected stages and return the exact final result. |
-| `identity(T arg)` | Return `arg` with declared type `T`. The first input supplies the type, as in `identity(type(x) x)`. |
+| `identity(T arg)` | Return `arg` with declared type `T`. `T` is supplied automatically from `arg`, as in `identity(x)`; a call may name it: `identity(T := type(x), x)`. |
 | `fix` | Turn F(self, T0..Tn)→R into T0..Tn→R. |
 | `adapter` | Relate arbitrary external/internal arities under an explicitly supplied new exact contract. |
 | `overload` | Use explicit pure predicates to select exactly one branch under the full external signature. |

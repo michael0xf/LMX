@@ -126,7 +126,7 @@ R0 holds a local pointer to its graph. Generated C contains methods and `include
 
 The grammar determines what can be recorded in the graph. Identical structures and values can occupy distinct positions. The translator and interpreter check selected calls and the data those calls use.
 
-The parser recognizes `:=` and `**` as whole atoms and preserves structural boundaries. The graph builder uses the common expression grouper. Throughout the tree, including CODE, it computes [fully determined primitive values](#primitive-graph-values) and stores them as `{type value}` records.
+The parser recognizes `:=` and `**` as whole atoms and preserves structural boundaries. The graph builder uses the common expression grouper. Throughout the tree, including CODE, it computes [fully determined primitive values](#primitive-graph-values) and stores them as `{type value}` records. The builder refuses only what prevents it from grouping expressions and writing finished primitive values; it places no other restriction on names or forms, and compilation alone, along the call tree, judges a name.
 
 Modifiers, calls and the remaining parts of expressions, including those inside `[]`, stay in the graph. The method that consumes a record as DATA or CODE determines its action. Access through `\` and `[]` reads and changes the graph under the ordinary structure, array, address and bounds rules.
 

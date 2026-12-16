@@ -55,7 +55,7 @@ The program consists of its complete LMX graph and compiled methods. The graph r
 
 The parser first identifies names, numbers, signs and groups. It reads each operator in the grammar as one **atom**, an indivisible part of the notation. This includes compound signs such as `:=`, `**` and `<<=`. The parser does not evaluate expressions.
 
-The graph builder uses the parse result to construct the **pure graph**. The common grouper determines operand boundaries and operation order. The builder knows the kernel operators and stores [finished primitive values](#primitive-graph-values) throughout the tree, including call arguments and assignment operands. If the calculation needs a method call, the graph retains a [description of the computation](#primitive-declaration-is-the-element).
+The graph builder uses the parse result to construct the **pure graph**. The common grouper determines operand boundaries and operation order. The builder knows the kernel operators and stores [finished primitive values](#primitive-graph-values) throughout the tree, including call arguments and assignment operands. If the calculation needs a method call, the graph retains a [description of the computation](#primitive-declaration-is-the-element). The builder refuses only what prevents it from grouping expressions and writing finished primitive values; it places no other restriction on names or forms, and compilation alone, along the call tree, judges a name.
 
 The interpreter and compiler work with this graph. The interpreter starts first because [admission](#admission) may require running a `test`. Semantic checks cover the selected bodies and the data they use. Other grammatically valid fragments can remain in the graph even if no method uses them.
 

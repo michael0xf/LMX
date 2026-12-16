@@ -1,0 +1,82 @@
+include: "<stddef.h>"
+
+# Prints the tree that the kernel-3 parser makes of each one-line source below, or the code of its refusal.
+# `fields` is the number of slots of the root in the graph; the tree under it writes a composite name as its parts.
+AtFormsProbe:
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        if: Types\arena_to_int\start(arena) != 0
+            return: 2
+        failed :int 0
+        # after a closing parenthesis
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "(x)@")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "(x) @")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "(x)@@")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "f(x)@")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "f(x) @")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "g(f(x), @)")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "g(f(x)@)")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "g(f(x) (@))")
+        # after a square
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "a[i]@")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "a[i] @")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "(x)[i]@")
+        # after a quoted token
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "`a b`@")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "`a b` @")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "\"s\"@")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "'c'@")
+        # after a word, a number and a sign
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "x@")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "x @")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "5@")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "5 @")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "x++@")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "x++ @")
+        # before an operand
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "@ x")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "@`a b`")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "@\"s\"")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "@\\")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "@\\f")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "@ \\f")
+        # a mark between, a following index and a following group
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "x{m}@")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "(x)@[i]")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "(x)@(y)")
+        # a user operator attached to its operand
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "`op`8")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "8`op`")
+        # the same Frame from two spellings
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "if: @(x) y")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "if: @: x; y")
+        Arena\arena\release(arena)
+        return: failed
+    ---
+    arena_source_to_int:
+        arena :@KernelArena
+        source :@char
+        return: int
+        show:
+            Platform\text\line("== source")
+            Platform\text\line(source)
+            document :@P0Document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: document = 0
+                Platform\text\line("no document")
+                return: 1
+            if: document\code != 0 || document\root = 0
+                Platform\text_code\line("refused, code" (cast: (int) document\code))
+            else:
+                Platform\text_code\line("fields" (cast: (int) length(document\root)))
+                dump :@char GraphDump\arena_structure\print(arena document\root)
+                if: dump = 0
+                    Parser\document\close(document)
+                    return: 1
+                Platform\text\line(dump)
+                Memory\address\free(dump)
+            ---
+            Parser\document\close(document)
+            return: 0

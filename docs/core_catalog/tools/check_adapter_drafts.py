@@ -272,7 +272,8 @@ def main():
                          if row[path_key] == row["alias_path"] else row["signature_path"])
             reference_value = path_key == "public_path" and target == row.get("prefixed_path")
             value = target if reference_value else "@(" + target + ")"
-            if line != single(name, "@" + signature, value):
+            from package_notation import published_text
+            if published_text(line) != published_text(single(name, "@" + signature, value)):
                 errors.append(eid + ": alias does not reference its exact native body")
         if row["body_path"] not in row["old_routes"]:
             errors.append(eid + ": current native route would change the next index projection")

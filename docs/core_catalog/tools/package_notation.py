@@ -65,6 +65,16 @@ def package_path(path):
     return root + "." + rest if separator and is_public_package_root(root) else path
 
 
+def published_text(text):
+    """Spell kernel-package references in one line the way adapter text does.
+
+    Index coordinates stay ``archive\\lzma_sdk\\case\\...``. The same reference
+    written in a source line is ``archive.lzma_sdk\\case\\...``. A path step
+    named ``c`` is left alone.
+    """
+    return _REFERENCE.sub(lambda match: match.group(0)[:-1] + ".", text)
+
+
 def source_path(path):
     """Resolve a public package spelling to the index's physical tree path."""
     root, separator, rest = path.partition(".")

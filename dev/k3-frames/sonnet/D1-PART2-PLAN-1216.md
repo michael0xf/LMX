@@ -32,9 +32,10 @@ Result: the failure texts of the nine C6 cases move from `place_type` to the fra
 **S1, complete calls through the ONE protocol (Opus ruling 1: prepare, actuals, Entry, body, restore, from the first slice; two call forms would be a special case).**
 A call whose actuals give every place of the target owner once (and a target with a known shape) is lowered as: the caller writes `prepare` at the call opening (a record `v<k>` of the
 shape, zeroed by the aggregate zero, its pointer `s<k>`), evaluates the actuals into `t<k>_<w>` in the order written (as today), assigns `s<k>\formal_<i> := t<k>_<w>`, calls
-`LmEntry_<cname(target)>\run(e, s<k>)` and keeps the value in `r<k>`. For every target method that is called, the unit prints two ordinary L1 groups with the method `run`:
-`LmPrepare_<cname(target)>` (fills one formal by its index; with every place supplied it has nothing to do and is not called yet) and `LmEntry_<cname(target)>` (enters the
-body, restores what it saved on every exit; the publication of the activation into the context chain is empty in S1 and is filled in S2). The C names of the generated groups are
+`LmEntry_<cname(target)>\run(e, s<k>)` and keeps the value in `r<k>`. For every target method that is called, the unit prints the ordinary L1 group `LmEntry_<cname(target)>` with
+the method `run` (it enters the body and restores what it saved on every exit; the publication of the activation into the context chain is empty in S1 and is filled in S2); the second
+group of the design, `LmPrepare_<cname(target)>\run` (fills one formal by its index at its first demand), is printed only when a call needs it, that is from S3: with every place supplied
+nothing calls it, and an unused generated function in every unit would be dead text. The call form is final from S1. The C names of the generated groups are
 checked before the unit is published: a repeated definition of one C name or two paths of one C name is an exact refusal that names the C name and both paths (Terra's controls:
 user TYPEs `Frame_1`, `FrameMeta_1`, `Storage_1`, `Frame`, `Storage`, fields `lm_ready_0`, `lm_fact_0`, `meta`, `frame`, `base`, a literal clash with a generated full name).
 The callee body is `e :@Ctx`, `s :@S_<name>`, `return: T`; every place of its own DATA is `s\formal_<i>` (the index is the position in the places of the owner, which is the index
@@ -50,14 +51,16 @@ updated in the same commit.
 **S2, lexical places and publication.** `lm_x<N>` and `e\cells` are replaced by the publication of the active activation of an owner in the context chain, which the Entry of S1
 now does (empty until here), and its restoration at every exit (the pair `LmPrepare_<cname>\run` / `LmEntry_<cname>\run` is the one of S1, used by the direct call and the typed
 descriptor alike, Terra's section "Контракт выдачи L1"); `FrameMeta` links the previous activation, the record and the Storage of the method. Cases: `lexical_place_without_a_frame`
-(its refusal today is C8 of the L1 header, independent), P04 (the helper writes the free place of the active lexical owner: 21).
+(its refusal today is C8 of the L1 header, independent), P04 (the helper writes the free place of the active lexical owner: 21), and the SIX repaired cases of the lexical family
+(section 3, ruling 3): `or_stops_at_a_true_left` 11, `or_goes_on_at_a_false_left` 12, `and_stops_at_a_false_left` 1, `and_goes_on_at_a_true_left` 12, `named_actual_effect_order` 0
+and `recursion_with_a_copy` 1201 (the last one needs only `n\check(1)`; the others need the free name).
 
 **S3, unsupplied places: inheritance, F cells, demand.** An unsupplied place takes the state of the SAME place of the active activation of the same owner (ready value or the
-shared F), else its declared value in the graph, else it is ABSENT, which reads the zeroed place (Opus ruling 3, section 3: native L2 checks nothing); the first read evaluates the F once, a write before a read disconnects the place,
-an address of an unready place is a demand, branches and loops keep ready / waits for F / maybe ready with the same F (`LmFCellHead` states of part 1); early demand from the
-Binding rows (Terra's analysis `grouping_data_call_to_int early` in the WIP). Cases: `or_stops_at_a_true_left` and its three siblings, `lexical_place_with_the_frame` 7,
-`fill_shares_the_frame` (stored 17, the call rule gives **11**), `recursion_with_a_copy` (its stored 1201 stands: the read of `n` of `check` without a source is the zeroed place, 1200 + 1 from the shared
-place under the old rule is the only difference to re-read, see section 3), P02.
+shared F), else its declared value in the graph; when it has neither, and the translator can know it, the read is refused STATICALLY with the text the bootstrap uses
+(«read of uninitialized place '<name>'», Opus's refinement of ruling 3, section 3); the first read evaluates the F once, a write before a read disconnects the place, an address of an
+unready place is a demand, branches and loops keep ready / waits for F / maybe ready with the same F (`LmFCellHead` states of part 1); early demand from the Binding rows (Terra's analysis
+`grouping_data_call_to_int early` in the WIP). Cases: `lexical_place_with_the_frame` 7, `fill_shares_the_frame` (stored 17, the call rule gives **11**: `read()` omits `a` and takes the
+value of the active `fill`), P02, and the static refusals of an unsupplied read without a source (new controls). The six cases of the lexical family (below) are S2, not S3.
 
 **S4, the other paths:** a call through a reference (`bridge`, `Bridge_N`, `lm_values :Frame_N`), `LowerSynth`, `LowerCallback`, typed descriptors with the call-stack storage
 (Terra's TYPED-STORAGE decision), C7's one-cell statement writer (already written, `k3-c7`), the nine C6 and three C7 cases that meet a call.
@@ -74,11 +77,20 @@ place under the old rule is the only difference to re-read, see section 3), P02.
    | `recursion_on_the_shared_place` (S1) | 01 §11, own frame per call | 1 | 120 | the old frame is shared by the recursion: `shared(5)` ends with `n` = 1 and gives `product * n` = 1; with an own `n` per call it is 5*4*3*2*1 |
    | `fill_shares_the_frame` (S3) | 01 §11, own frame per call | 17 | 11 | `read(7)` fills only the frame of that call, so the place `a` of `fill` stays 1 and `first * 10 + read()` is 1*10 + 1 |
 
-3. **A read of an unsupplied place with no source: native L2 does NOT check.** The author, 14 December, verbatim: «нативный L2 пишет что хочет, это язык низкого уровня. Проверки по максимум в L3 и в
-   интерпертаторе L2-L3»; asked whether this covers ALL protections, including initialization: «да, ничего не проверяет, это язык низкого уровня». So no runtime refusal for «absent» in native
-   code. The frame is zeroed by the aggregate zero at prepare, so the read gives the zeroed value deterministically, and the zero expectations stay (`calls` of the `or_*` cases, `n` of `check`).
-   Inheritance from an active activation and default F cells keep their sources; «absent» means only «no inherited or default source» and reads the zeroed place. **This corrects Terra's
-   design point «absent refuses at a reached demand» for native code**; refusals of that kind belong to L3 and the interpreter.
+3. **A read of an unsupplied place with no source** (ruling of 16 December, refined the same day after fable_pc's review, checked against the norms). The author, 14 December, verbatim:
+   «нативный L2 пишет что хочет, это язык низкого уровня. Проверки по максимум в L3 и в интерпертаторе L2-L3»; asked whether this covers ALL protections, including initialization: «да, ничего не
+   проверяет, это язык низкого уровня». So (b) the native runtime checks nothing. But the translator «checks known requirements before emitting code» (LMX_semantics.en.md:84), «without a source
+   `uninit:T` remains … explicit 0 and nil differ from omission» (:2124), consuming `uninit:T` where T is required is rejected by ordinary type checking with no runtime channel (:2406), and each
+   invocation owns its formals, an omitted input takes the active lexical instance's value, a FREE lexical name with no declaration in the callee's DATA writes the outer owner's place
+   (L2_spec_en.md:554). Hence (a) a read of an unsupplied place with no source is refused STATICALLY when the translator can know it (the bootstrap already says «read of uninitialized place
+   'calls'»), and (c) **NO test may expect a number that comes from zeroed bytes.** This corrects Terra's design point «absent refuses at a reached demand» (the refusal is static, at the
+   translator) and my own first reading of the ruling («absent reads the zeroed place»), which is withdrawn: the aggregate zero at prepare is an implementation detail, never an expectation.
+   **Consequence for the stored expectations** (they came from the old one-frame-per-group design, in which `ask` and `run` shared `calls`): in `or_stops_at_a_true_left`, `or_goes_on_at_a_false_left`,
+   `and_stops_at_a_false_left`, `and_goes_on_at_a_true_left` the place `calls` is a formal of BOTH `ask` and `run` (same parent `tick`), so by the call rule `run` never sees the count of `ask`;
+   `named_actual_effect_order` has the same problem with `next`. They are NOT refrozen (10 and 0 would let `or_stops` and `and_stops` pass even if the right side were always evaluated). The SOURCES are
+   repaired, as fable_pc proposes: the counter lives in an outer Structure that `ask` does not declare, so a free name writes the active outer owner's place and the write is visible at once; the
+   caller supplies 0. That keeps the stored numbers 11, 12, 1, 12 and 0. `recursion_with_a_copy` calls `n\check(1)` instead of `n\check()`, which gives the place a source and keeps 1201. All six
+   depend on the lexical places of S2, not on S3. fable_pc's probe of these forms is committed under `dev/k3-frames/fable/` and is the reference for the repaired sources (read it before writing them).
 4. **The new probes are new cases of `tests/lower-run-reference.txt`** (three copies, the file tiled by sizes), the same harness. The strict comparer's `lower_run` id set and its baseline are updated in the same commit.
 
 ## 4. Gates and what I expect to see

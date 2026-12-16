@@ -644,12 +644,37 @@ L1EmitExpr:
                 last_kind := 1
                 deref_state := 1
                 return: 0
-            # the address of a name, written as one word or as @ and the name
+            # the address of a name, written as one word or as @ and the name; behind an operand the @ is its dereference (L1_spec section 19), which is written as the index 0 of what is already
+            # written, (x)[0], so that it applies to the whole operand, a path included; a step, an index, a call or ++ that follows needs the grouping, as after the prefix dereference
             if: n = 1U && chars[0] = '@'
                 if: last_kind = 0
-                    return: refusal\refuse(rule\operator_missing(), name)
+                    if: word\add("[0]") != 0
+                        return: 1
+                    deref_state := 2
+                    return: 0
                 word\add("&")
                 last_kind := 1
+                return: 0
+            # a word with dereference marks glued behind it, p@, is the operand p and then its dereference once for each mark, p[0]; with the address in front, @p@, the two cancel and the word is p.
+            # C indexes a pointer to an object and calls a pointer to a function, so a callee that carries a mark is refused where it is a head (the Frame branches below)
+            if: n > 1U && chars[n - 1U] = '@'
+                size_t: lead := 0U, trail := 0U
+                while: lead < n && chars[lead] = '@'
+                    lead := lead + 1U
+                while: trail < n && chars[n - 1U - trail] = '@'
+                    trail := trail + 1U
+                if: lead + trail >= n || lead > 1U
+                    return: refusal\refuse(rule\operator_missing(), name)
+                glued :int ident_operand\write(chars + lead n - lead - trail was_deref)
+                if: glued != 0
+                    return: glued
+                marks :size_t (trail - lead)
+                if: marks > 0U
+                    deref_state := 2
+                while: marks > 0U
+                    if: word\add("[0]") != 0
+                        return: 1
+                    marks := marks - 1U
                 return: 0
             # @b is one word, an operand, never a sign: after an operand it is an actual of a call, which takes its comma (operand_begin)
             if: n > 1U && chars[0] = '@'
@@ -761,6 +786,9 @@ L1EmitExpr:
                 if: n >= 1U && chars[n - 1U] = '['
                     if: was_deref != 0
                         return: refusal\refuse(rule\deref_step(), name)
+                    # a base with a dereference glued behind it, p@[i], needs the grouping: the base of this Frame is its head, not the operand p@
+                    if: n > 2U && chars[n - 2U] = '@'
+                        return: refusal\refuse(rule\deref_step(), name)
                     if: n > 1U
                         if: operand_begin\check(name) != 0
                             return: 1
@@ -846,6 +874,10 @@ L1EmitExpr:
                     word\add("&(")
                     return: push\body(3 value 0)
                 if: was_deref != 0
+                    return: refusal\refuse(rule\deref_call(), name)
+                # a callee with a dereference glued behind its name, b@(a), is a dereferenced callable pointer: C calls a pointer to a function as it is and never indexes it, so the call is
+                # refused with the grouping of P4 (the documented form is (b@)(a), semantics 11.4)
+                if: n > 1U && chars[n - 1U] = '@'
                     return: refusal\refuse(rule\deref_call(), name)
                 if: operand_begin\check(name) != 0
                     return: 1

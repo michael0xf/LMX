@@ -220,6 +220,33 @@ LowerCall:
             Memory\address\free(names)
             return: outcome
     ---
+    # whether the actuals of the call of the node at held give every place of the owner at owner_at once, and no actual fills none: 1, or 0
+    job_size_t_size_t_to_int:
+        job :@LowerJob
+        size_t: owner_at held
+        return: int
+        complete:
+            grouping :@ExpressionWalk job\grouping
+            made :@LowerOwner (job\unit\owners + owner_at)
+            actuals :size_t Expression\walk_node_to_size_t\actuals(grouping held)
+            place :size_t 0U
+            while: place < made\count
+                given :size_t 0U
+                which :size_t 0U
+                while: which < actuals
+                    if: LowerCall\job_node_which_to_int\place(job owner_at held which) = (cast: (int) place)
+                        given := given + 1U
+                    which := which + 1U
+                if: given != 1U
+                    return: 0
+                place := place + 1U
+            which := 0U
+            while: which < actuals
+                if: LowerCall\job_node_which_to_int\place(job owner_at held which) < 0
+                    return: 0
+                which := which + 1U
+            return: 1
+    ---
     # the place of an owner that an actual fills: the position, among the places of the owner, of the declaration the actual written at at
     # in the call of a node fills; -1 where it fills none
     job_node_which_to_int:
@@ -239,50 +266,28 @@ LowerCall:
                 place := place + 1U
             return: -1
     ---
-    # a frame whose local record the function declares at its top, added once to those it declares: the number of the frame; 0, 1 where
-    # memory is short
-    job_number_to_int:
-        job :@LowerJob
-        number :size_t
-        return: int
-        frame:
-            at :size_t 0U
-            while: at < job\used_count
-                if: job\used[at] = number
-                    return: 0
-                at := at + 1U
-            if: job\used_count >= job\used_room
-                room :size_t (2U * job\used_room + 4U)
-                grown :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
-                if: grown = 0
-                    return: 1
-                if: job\used_count != 0U
-                    Memory\destination_source_count\copy(grown job\used job\used_count * sizeof(size_t))
-                Memory\address\free(job\used)
-                job\used := grown
-                job\used_room := room
-            job\used[job\used_count] := number
-            job\used_count := job\used_count + 1U
-            LowerOut\text_word_to_int\add(job\prefix "    lm_local_")
-            LowerOut\text_number_to_int\write(job\prefix number)
-            LowerOut\text_word_to_int\add(job\prefix " :Frame_")
-            LowerOut\text_number_to_int\write(job\prefix number)
-            LowerOut\text_char_to_int\put(job\prefix '\n')
-            return: job\prefix\failed
-    ---
-    # the frame of a group that stands above the method, taken when the function starts: the cell of the context, or where the cell holds none a frame
-    # of its own, given its defaults and not put in the cell, so that what is called does not find it; written once at the top of the function
-    # for each such frame; 0, 1 where memory is short
+    # the signature record of a group that stands above the method, taken when the function starts: the cell of the context, or, where the cell holds none, a record of its
+    # own, zeroed and given its defaults (LmInit_<N>) and not put in the cell, so that what is called does not find it; written once at the top of the function for each such
+    # group; at is the owner of the group. 0, 1 where memory is short or a rule refuses
     job_number_to_int_lexical:
         job :@LowerJob
-        number :size_t
+        at :size_t
         return: int
         frame:
-            at :size_t 0U
-            while: at < job\lex_count
-                if: job\lex[at] = number
+            unit :@LowerUnit job\unit
+            arena :@KernelArena job\grouping\binding\arena
+            number :size_t unit\owners[at]\number
+            index :size_t 0U
+            while: index < job\lex_count
+                if: job\lex[index] = number
                     return: 0
-                at := at + 1U
+                index := index + 1U
+            shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit at)
+            if: shape_owner = 0
+                return: Lower\job_slot_rule_to_int\refuse(job 0 "owner_shape_unknown")
+            defaulted :int Lower\job_owner_to_int\defaults(job at)
+            if: defaulted != 0
+                return: defaulted
             if: job\lex_count >= job\lex_room
                 room :size_t (2U * job\lex_room + 4U)
                 grown :@size_t (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
@@ -296,14 +301,35 @@ LowerCall:
             job\lex[job\lex_count] := number
             job\lex_count := job\lex_count + 1U
             out :@LowerText job\prefix
-            if: LowerOut\text_word_to_int\add(out "    lm_x") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " :@Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "]\n    lm_spare_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " :Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\n    if: lm_x") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " = 0\n        init_Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(") != 0 || LowerRef\unit_number_text_word_to_int\context(job\unit number out "e") != 0 || LowerOut\text_word_to_int\add(out "@lm_spare_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ")\n        lm_x") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " := @lm_spare_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+            if: LowerOut\text_word_to_int\add(out "    lm_x") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " :@") != 0
+                return: 1
+            named :int LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_")
+            if: named != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(out " e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "]\n    lm_spare_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
+                return: 1
+            named := LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_")
+            if: named != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(out "\n    if: lm_x") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " = 0\n        lm_spare_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " := sys\\c\\zero(c.") != 0
+                return: 1
+            named := LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_")
+            if: named != 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(out "),\n") != 0
+                return: 1
+            if: unit\owners[at]\init_bytes != 0U
+                if: LowerOut\text_word_to_int\add(out "        LmInit_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(") != 0 || LowerRef\unit_number_text_word_to_int\context(unit number out "e") != 0 || LowerOut\text_word_to_int\add(out "@lm_spare_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ")\n") != 0
+                    return: 1
+            if: LowerOut\text_word_to_int\add(out "        lm_x") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " := @lm_spare_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
                 return: 1
             return: 0
     ---
-    # a call, written out in two parts: its frame when the walk of the statement reaches it, so that the frame stands before any actual is
-    # evaluated and a call in an actual finds it; the actuals, the binding, the call and the cell given back when the walk leaves it. The
-    # lines are at the indent; the call stands for its result afterwards, unless it is a statement of its own that gives its result away. 0, 1 where
-    # it is refused (the rule is in the refusal of the walk), 2 where memory is short
+    # a call, written out in two parts, through the one protocol (prepare, the actuals, Entry, the body): the record of the signature of its shape when the walk of the statement
+    # reaches it, so that it stands before any actual is evaluated and a call in an actual has its own; the actuals into variables of their own, their binding into the formals
+    # of the record, the call of the Entry of the target, and the result read from the record when the walk leaves it. The lines are at the indent; the call stands for its result
+    # afterwards, unless it is a statement of its own that gives its result away. A call through a reference and a call that leaves a place of its target unsupplied have their own
+    # refusals until their slices. 0, 1 where it is refused (the rule is in the refusal of the walk), 2 where memory is short
     job_node_indent_discard_to_int:
         job :@LowerJob
         size_t: call indent
@@ -323,36 +349,23 @@ LowerCall:
                 return: 2
             if: found < 0
                 return: 1
-            size_t: at := (cast: (size_t) found), number := unit\owners[at]\number
-            # kernel-3: ordinary calls must own a fresh invocation frame. The
-            # old e.cells reuse below is retained as draft code, never emitted.
-            if: number != 0U || unit\owners[at]\count != 0U
-                return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_separate_invocation_frames_pending")
+            at :size_t (cast: (size_t) found)
+            if: result\kind = Binding\denotes\variable
+                return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_reference_call_pending")
+            if: LowerCall\job_size_t_size_t_to_int\complete(job at held) = 0
+                return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_incomplete_call_pending")
+            shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit at)
+            if: shape_owner = 0
+                return: Lower\job_slot_rule_to_int\refuse(job slot "target_shape_unknown")
             job\call_count := job\call_count + 1U
             k :size_t job\call_count
             job\sites[call] := k
-            if: number = 0U
-                return: 0
-            if: LowerCall\job_number_to_int\frame(job number) != 0
+            status :int LowerCall\arena_owner_site_indent_text_to_int\prepare(arena shape_owner k indent out)
+            if: status = 1
                 return: 2
-            # a call through a reference has no cell: the record of the frame is the local of the function, and the unit declares the type of the bridge for it
-            if: result\kind = Binding\denotes\variable
-                unit\owners[at]\bridged := 1
-                return: 0
-            # the frame: the cell of the context, or a new one where the cell holds none, which is given its defaults and the cell
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :@Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "]\n") != 0
-                return: 2
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'm' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :int 0\n") != 0
-                return: 2
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "if: ") != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " = 0\n") != 0
-                return: 2
-            if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerOut\text_word_to_int\add(out "init_Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(") != 0 || LowerRef\unit_number_text_word_to_int\context(unit number out "e") != 0 || LowerOut\text_word_to_int\add(out "@lm_local_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ")\n") != 0
-                return: 2
-            if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " := @lm_local_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
-                return: 2
-            if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerOut\text_word_to_int\add(out "e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := ") != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
-                return: 2
-            if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\lm_name_text_to_int\write(out 'm' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " := 1,\n") != 0
+            if: status != 0
+                return: Lower\job_slot_rule_to_int\refuse(job slot "target_shape_unknown")
+            if: LowerPlan\unit_lmx_to_int\target(unit (cast: (@KernelLmx) (result\target)@)) != 0
                 return: 2
             return: 0
         end:
@@ -372,11 +385,8 @@ LowerCall:
                 return: 1
             size_t:
                 at := (cast: (size_t) found)
-                number := unit\owners[at]\number
                 k := job\sites[call]
-            if: number != 0U || unit\owners[at]\count != 0U
-                return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_separate_invocation_frames_pending")
-            # every actual, in the order it is written, into a variable of its own, of the TYPE of the place it fills
+            # every actual, in the order it is written, into a variable of its own, of the TYPE of the place it fills (the fact of the shape of the owner)
             size_t: actuals := Expression\walk_node_to_size_t\actuals(grouping held), which := 0U
             while: which < actuals
                 place :int LowerCall\job_node_which_to_int\place(job at held which)
@@ -389,7 +399,7 @@ LowerCall:
                     return: admitted
                 if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 't' k which 1) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
                     return: 2
-                spelled :int LowerRef\job_slot_to_int\spelled(job formal out)
+                spelled :int LowerPlan\arena_fact_text_to_int\type(arena unit\owners[at]\shape_facts + (cast: (size_t) place) out)
                 if: spelled = 1
                     return: 2
                 if: spelled != 0
@@ -398,7 +408,7 @@ LowerCall:
                     return: 2
                 # a text as the value of a local: the record of a typed local keeps no length of it, so the local takes it as a cast takes it
                 if: Lower\arena_slot_to_int\text_literal(arena Expression\walk_node_to_ref\slot(grouping actual)) != 0
-                    if: LowerOut\text_word_to_int\add(out "cast: (") != 0 || LowerRef\job_slot_to_int\spelled(job formal out) != 0 || LowerOut\text_word_to_int\add(out ") ") != 0
+                    if: LowerOut\text_word_to_int\add(out "cast: (") != 0 || LowerPlan\arena_fact_text_to_int\type(arena unit\owners[at]\shape_facts + (cast: (size_t) place) out) != 0 || LowerOut\text_word_to_int\add(out ") ") != 0
                         return: 2
                 written :int Lower\job_node_to_int\expression(job actual)
                 if: written != 0
@@ -406,20 +416,18 @@ LowerCall:
                 if: LowerOut\text_char_to_int\put(out '\n') != 0
                     return: 2
                 which := which + 1U
-            # a call through a reference goes by the bridge the table of the arena holds for it
-            if: result\kind = Binding\denotes\variable
-                return: LowerRef\job_call_owner_site_indent_discard_to_int\reference_call(job call at k indent discard)
-            # the places take their values in the order of their declaration
+            # the places take their values in the order of their declaration, in the formals of the record
             bound :size_t 0U
             while: bound < unit\owners[at]\count
                 which := 0U
                 while: which < actuals
                     if: LowerCall\job_node_which_to_int\place(job at held which) = (cast: (int) bound)
-                        if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\") != 0 || LowerOut\text_lmx_to_int\add(out Lower\arena_slot_to_lmx\place_name(arena (cast: (@@) unit\owners[at]\places[bound]))) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0 || LowerCall\lm_name_text_to_int\write(out 't' k which 1) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                        if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0 || LowerOut\text_number_to_int\write(out bound) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0 || LowerCall\lm_name_text_to_int\write(out 't' k which 1) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
                             return: 2
                     which := which + 1U
                 bound := bound + 1U
-            # the call: its result into a variable of the TYPE the method gives, unless it gives none or the statement gives it away
+            # the call: the Entry of the target takes the context and the record; the result it stores in the record is read into a variable of the TYPE the method gives, unless
+            # it gives none or the statement gives it away
             data :@BindingData Binding\walk_result_to_ref_data\target(binding result)
             if: data = 0
                 return: 2
@@ -432,28 +440,17 @@ LowerCall:
                     return: Lower\job_slot_rule_to_int\refuse(job slot "target_shape_unknown")
             if: LowerOut\text_count_to_int\spaces(out indent) != 0
                 return: 2
+            named :int LowerCall\arena_target_text_prefix_to_int\generated(arena callee out "LmEntry_")
+            if: named = 1
+                return: 2
+            if: named != 0
+                return: Lower\job_slot_rule_to_int\refuse(job slot "callee_name")
+            if: LowerOut\text_word_to_int\add(out "\\run(e, ") != 0 || LowerCall\lm_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out ")\n") != 0
+                return: 2
             if: result_type != 0 && discard = 0
-                if: LowerCall\lm_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :") != 0 || LowerOut\text_lmx_to_int\add(out result_type) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :") != 0 || LowerOut\text_lmx_to_int\add(out result_type) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0 || LowerCall\lm_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\result\n") != 0
                     return: 2
                 job\subs[call] := 2U * k
-            pathed :int LowerCall\arena_lmx_to_int\path(arena callee out)
-            if: pathed = 1
-                return: 2
-            if: pathed != 0
-                return: Lower\job_slot_rule_to_int\refuse(job slot "callee_name")
-            if: LowerOut\text_word_to_int\add(out "(e") != 0
-                return: 2
-            if: number != 0U
-                if: LowerOut\text_word_to_int\add(out ", ") != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0
-                    return: 2
-            if: LowerOut\text_word_to_int\add(out ")\n") != 0
-                return: 2
-            # the cell is given back where the call made the frame
-            if: number != 0U
-                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "if: ") != 0 || LowerCall\lm_name_text_to_int\write(out 'm' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " != 0\n") != 0
-                    return: 2
-                if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerOut\text_word_to_int\add(out "e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := 0,\n") != 0
-                    return: 2
             return: 0
     ---
     # whether a node is a && or a || whose right side holds a call: the right side is carried out only where the left side lets it, so it is written

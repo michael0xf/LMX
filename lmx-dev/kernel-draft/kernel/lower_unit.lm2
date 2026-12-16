@@ -39,6 +39,7 @@ LowerPlan:
                 at := at + 1U
             Memory\address\free(unit\owners)
             Memory\address\free(unit\methods)
+            Memory\address\free(unit\entries)
             LowerOut\text_to_int\release(unit\bodies)
             LowerOut\text_to_int\release(unit\declarations)
             LowerOut\text_to_int\release(unit\methods_text)
@@ -282,6 +283,27 @@ LowerPlan:
                     up := up\parent
                 at := at + 1U
             return: 0
+        # the method that a call of the unit names, kept once with a cell that says its group LmEntry_<cname> was written (two cells for each); 0, 1 where memory is short
+        target:
+            at :size_t 0U
+            while: at < unit\entry_count
+                if: (cast: (@KernelLmx) unit\entries[2U * at]) = structure
+                    return: 0
+                at := at + 1U
+            if: unit\entry_count >= unit\entry_room
+                room :size_t (2U * unit\entry_room + 8U)
+                grown :@@ (cast: (@@) Memory\count_size\allocate(2U * room sizeof(@)))
+                if: grown = 0
+                    return: 1
+                if: unit\entry_count != 0U
+                    Memory\destination_source_count\copy(grown unit\entries 2U * unit\entry_count * sizeof(@))
+                Memory\address\free(unit\entries)
+                unit\entries := grown
+                unit\entry_room := room
+            unit\entries[2U * unit\entry_count] := (cast: (@) structure)
+            unit\entries[2U * unit\entry_count + 1U] := 0
+            unit\entry_count := unit\entry_count + 1U
+            return: 0
         # the number, from 1, of the owner whose DATA is the Structure; 0 where none is
         owner_at:
             at :size_t 0U
@@ -480,28 +502,40 @@ LowerPlan:
             if: unit\reference_count != 0U
                 if: LowerOut\text_word_to_int\add(out "        lm_e\\methods := c.calloc(") != 0 || LowerOut\text_number_to_int\write(out unit\reference_count) != 0 || LowerOut\text_word_to_int\add(out " sizeof(@)),\n") != 0
                     return: 1
-            if: number != 0U
-                if: LowerOut\text_word_to_int\add(out "        lm_local :Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\n        lm_p :@Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " @lm_local\n        init_Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(") != 0 || LowerRef\unit_number_text_word_to_int\context(unit number out "lm_e") != 0 || LowerOut\text_word_to_int\add(out "lm_p)\n        lm_e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := lm_p,\n") != 0
+            # the record of the shape of the owner of the exported method, zeroed and given the declared values of its places (an entry gets no actuals: the declared
+            # value is the source of its place), and the call of the method through its Entry
+            if: found = 0
+                return: 1
+            shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit (cast: (size_t) (found - 1)))
+            if: shape_owner = 0
+                return: 1
+            if: LowerOut\text_word_to_int\add(out "        lm_local :") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out "\n        lm_p :@") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out " @lm_local\n        lm_local := sys\\c\\zero(c.") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out "),\n") != 0
+                return: 1
+            if: number != 0U && unit\owners[found - 1]\init_bytes != 0U
+                if: LowerOut\text_word_to_int\add(out "        LmInit_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(") != 0 || LowerRef\unit_number_text_word_to_int\context(unit number out "lm_e") != 0 || LowerOut\text_word_to_int\add(out "lm_p)\n") != 0
                     return: 1
-            if: LowerOut\text_word_to_int\add(out "        lm_r :int ") != 0
+            registered :size_t unit\entry_count
+            if: LowerPlan\unit_lmx_to_int\target(unit method) != 0
                 return: 1
-            written :int LowerCall\arena_lmx_to_int\path(arena method out)
-            if: written != 0
-                return: written
-            if: LowerOut\text_word_to_int\add(out "(lm_e") != 0
+            if: LowerOut\text_word_to_int\add(out "        ") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena method out "LmEntry_") != 0 || LowerOut\text_word_to_int\add(out "\\run(lm_e, lm_p)\n") != 0
                 return: 1
-            if: number != 0U
-                if: LowerOut\text_word_to_int\add(out ", lm_p") != 0
+            if: unit\owners[found - 1]\shape_has_result = 1
+                if: LowerOut\text_word_to_int\add(out "        lm_r :int lm_p\\result\n") != 0
                     return: 1
-            if: LowerOut\text_word_to_int\add(out ")\n") != 0
-                return: 1
+            else:
+                if: LowerOut\text_word_to_int\add(out "        lm_r :int 0\n") != 0
+                    return: 1
             if: unit\reference_count != 0U && LowerOut\text_word_to_int\add(out "        c.free(lm_e\\methods)\n") != 0
                 return: 1
             if: dynamic != 0 && LowerOut\text_word_to_int\add(out "        c.free(lm_e)\n        c.free(lm_cells)\n") != 0
                 return: 1
             if: process_entry != 0 && LowerOut\text_word_to_int\add(out "        c.LMX_TLS_RELEASE()\n") != 0
                 return: 1
-            return: LowerOut\text_word_to_int\add(out "        return: lm_r\n")
+            if: LowerOut\text_word_to_int\add(out "        return: lm_r\n") != 0
+                return: 1
+            if: unit\entry_count > registered
+                return: LowerPlan\unit_arena_to_int\entries(unit arena)
+            return: 0
     ---
     unit_arena_to_int:
         unit :@LowerUnit
@@ -517,6 +551,8 @@ LowerPlan:
             referenced :int LowerPlan\unit_arena_to_int\references(unit arena)
             if: referenced != 0
                 return: referenced
+            if: LowerPlan\unit_arena_to_int\entries(unit arena) != 0
+                return: 1
             return: LowerCallback\unit_to_int\context(unit)
         # the groups the references of the unit write at no node of the source, a bridge and a row for each, and the installer that calls the rows: LmInstall\run(e, arena), which
         # sys\bindNatives(arena) is lowered to; 0 written, 1 where memory is short
@@ -551,14 +587,11 @@ LowerPlan:
                 return: 1
             if: unit\reference_count != 0U && LowerOut\text_word_to_int\add(out "    methods :@@ 0\n") != 0
                 return: 1
+            # the signature record of each shape, with the head and the typed cells of the formals that the records point to
+            shaped :int LowerPlan\unit_arena_text_to_int_shapes\write(unit arena out)
+            if: shaped != 0
+                return: 1
             at :size_t 0U
-            while: at < unit\owner_count
-                if: unit\owners[at]\number != 0U
-                    if: LowerOut\text_word_to_int\add(out "struct: Frame_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
-                        return: 1
-                    if: LowerOut\text_text_start_bytes_indent_to_int\indented(out unit\bodies unit\owners[at]\fields_start unit\owners[at]\fields_bytes 0U) != 0
-                        return: 1
-                at := at + 1U
             # the type of the function that a call through the description of a frame calls, a bridge: the context and the record of the places, the result the description gives
             at := 0U
             while: at < unit\owner_count
@@ -578,15 +611,56 @@ LowerPlan:
             out :@LowerText unit\methods_text
             at :size_t 0U
             while: at < unit\owner_count
-                if: unit\owners[at]\number != 0U
-                    if: LowerOut\text_word_to_int\add(out "init_Frame_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0
+                if: unit\owners[at]\number != 0U && unit\owners[at]\init_bytes != 0U
+                    shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit at)
+                    if: shape_owner = 0
+                        return: 1
+                    if: LowerOut\text_word_to_int\add(out "LmInit_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0
                         return: 1
                     if: unit\owners[at]\context_init != 0 && LowerOut\text_word_to_int\add(out "    e :@Ctx\n") != 0
                         return: 1
-                    if: LowerOut\text_word_to_int\add(out "    f :@Frame_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number) != 0 || LowerOut\text_word_to_int\add(out "\n    init:\n        c.memset(f 0 sizeof(Frame_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number) != 0 || LowerOut\text_word_to_int\add(out "))\n") != 0
+                    if: LowerOut\text_word_to_int\add(out "    s :@") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out "\n    init:\n") != 0
                         return: 1
                     if: LowerOut\text_text_start_bytes_indent_to_int\indented(out unit\bodies unit\owners[at]\init_start unit\owners[at]\init_bytes 8U) != 0
                         return: 1
+                at := at + 1U
+            return: 0
+        # the groups LmEntry_<cname> of the methods that the calls of the unit name, each once: the Entry of a target takes the context and the signature record of the call,
+        # publishes the record as the active instance of its owner where the owner has a cell, calls the body, stores the result in the record and gives the cell back; 0
+        # written, 1 where memory is short or a rule refuses
+        entries:
+            out :@LowerText unit\methods_text
+            at :size_t 0U
+            while: at < unit\entry_count
+                if: unit\entries[2U * at + 1U] = 0
+                    method :@KernelLmx (cast: (@KernelLmx) unit\entries[2U * at])
+                    found :int LowerPlan\unit_lmx_to_int\owner_at(unit method\parent)
+                    if: found = 0
+                        return: 1
+                    holder_at :size_t (cast: (size_t) (found - 1))
+                    shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit holder_at)
+                    if: shape_owner = 0
+                        return: 1
+                    number :size_t unit\owners[holder_at]\number
+                    if: LowerCall\arena_target_text_prefix_to_int\generated(arena method out "LmEntry_") != 0 || LowerOut\text_word_to_int\add(out ":\n    e :@Ctx\n    s :@") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out "\n    run:\n") != 0
+                        return: 1
+                    if: number != 0U
+                        if: LowerOut\text_word_to_int\add(out "        saved :@ e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "]\n        e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := s,\n") != 0
+                            return: 1
+                    if: LowerOut\text_word_to_int\add(out "        ") != 0
+                        return: 1
+                    if: unit\owners[holder_at]\shape_has_result = 1 && LowerOut\text_word_to_int\add(out "s\\result := ") != 0
+                        return: 1
+                    if: LowerCall\arena_lmx_to_int\path(arena method out) != 0 || LowerOut\text_word_to_int\add(out "(e, s)") != 0
+                        return: 1
+                    if: unit\owners[holder_at]\shape_has_result = 1 && LowerOut\text_char_to_int\put(out ',') != 0
+                        return: 1
+                    if: LowerOut\text_char_to_int\put(out '\n') != 0
+                        return: 1
+                    if: number != 0U
+                        if: LowerOut\text_word_to_int\add(out "        e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := saved,\n") != 0
+                            return: 1
+                    unit\entries[2U * at + 1U] := (cast: (@) method)
                 at := at + 1U
             return: 0
         # the groups that stand above a method, in the order of the program, each once: its name, the header where it holds methods, then

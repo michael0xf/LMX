@@ -1646,7 +1646,7 @@ P0 — единственный парсер. Он сохраняет запис
 <a id="operand-receiver"></a>
 ### Пользовательский оператор и формы его применения
 
-Пользовательская операция регистрируется в `sys.operators`. Регистрация задаёт унарную или двустороннюю форму; для унарной формы — сторону примыкания. Транслятор использует зарегистрированные описания. Наличие поля `operatorPriority` в DATA больше не делает метод оператором. Пользовательские операции относятся к старшей группе приоритета выражения; примыкание адреса, разыменования, вызова и пути сохраняет свои структурные правила.
+Пользовательская операция регистрируется в `sys.operators`. Регистрация задаёт унарную или двустороннюю форму; для унарной формы — сторону примыкания. Транслятор использует зарегистрированные описания. Регистрация действует с места, где она записана: читатель использует только уже встреченные регистрации, назад и вверх, как обход использует только уже встреченные объявления; до неё слово — обычное имя, и `a plus b` там — три значения. Наличие поля `operatorPriority` в DATA больше не делает метод оператором. Пользовательские операции относятся к старшей группе приоритета выражения; примыкание адреса, разыменования, вызова и пути сохраняет свои структурные правила.
 
 Запись в storage `sys.operators` содержит `operation :@` — адрес обычного метода — и `template :lmx` — ссылку на структуру формы. Поля шаблона `left :int` и `right :int` задают наличие сторон: 0/1 — префиксная форма, 1/0 — суффиксная, 1/1 — двусторонняя; 0/0 не является оператором. Один метод может иметь несколько регистраций. Автоматические аргументы типа и depth не являются сторонами. Транслятор получает адреса регистраций до исполнения; нативный L2 не ищет их по строковым именам.
 
@@ -2403,7 +2403,7 @@ A declaration *executed inside an expression* retains ordinary declaration/admis
 <a id="operand-receiver"></a>
 ### User operators and their application forms
 
-A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. An `operatorPriority` field in DATA no longer makes a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
+A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. A registration takes effect from its place onward: the reader uses only registrations already encountered, back and up, as the walker uses only declarations already encountered; before it the word is an ordinary name, so `a plus b` there is three values. An `operatorPriority` field in DATA no longer makes a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
 
 A storage record in `sys.operators` contains `operation :@`, the ordinary method’s address, and `template :lmx`, a reference to its form Structure. Template fields `left :int` and `right :int` describe the sides: 0/1 is prefix, 1/0 suffix, and 1/1 two-sided; 0/0 is not an operator. One method may have several registrations. Automatic type and depth arguments are not operand sides. The translator obtains registration addresses before execution; native L2 does not look them up by string names.
 

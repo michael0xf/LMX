@@ -17,10 +17,10 @@ OutboxMessage:
     db :@
     int: accountId cents eventId
     write:
-        db\updateAccount(accountId cents)
-        db\insertOutbox(eventId accountId cents)
+        db.updateAccount(accountId cents)
+        db.insertOutbox(eventId accountId cents)
     execute:
-        db\atomic(@write)
+        db.atomic(@write)
 
 RelayMessage:
     db :@, transport :@

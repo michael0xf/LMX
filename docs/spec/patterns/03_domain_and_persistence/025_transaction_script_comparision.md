@@ -18,14 +18,14 @@ Transfer:
     int: fromId toId amount
     body:
         throws: Funds
-        int: a := db\readLocked(fromId), b := db\readLocked(toId)
+        int: a := db.readLocked(fromId), b := db.readLocked(toId)
         if: amount < 0 || fromId = toId || a < amount
             throw: Funds()
-        db\write(fromId, a - amount)
-        db\write(toId, b + amount)
+        db.write(fromId, a - amount)
+        db.write(toId, b + amount)
     execute:
         throws: Funds
-        db\atomic(@body)
+        db.atomic(@body)
 ```
 
 `atomic` синхронно вызывает `body()`. Пропущенные входы получают значения из активного кадра `execute` с той же шапкой. `readLocked` удерживает блокировки до конца транзакции. Здесь `fromId < toId`, для произвольной пары нужен согласованный порядок блокировок.

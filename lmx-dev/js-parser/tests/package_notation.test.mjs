@@ -23,6 +23,12 @@ test("dotted spelling does not depend on local declarations or package lookup", 
   assert.deepEqual(returned.args.map(item => item.value), ["obj.field", "custom_package.item"]);
 });
 
+test("user-defined package roots share the same first-dot spelling", () => {
+  const source = "archive2.special\\entry(input)";
+  assert.deepEqual(spellings(lex(source)), ["archive2.special", "\\", "entry", "(", "input", ")"], source);
+  assert.equal(expression("import: archive2.*").args[0].value, "archive2.*");
+});
+
 test("any ordinary identifier accepts one opening dot and an explicit import family", () => {
   for (const root of ordinaryRoots) {
     const source = `${root}.library\\field`;

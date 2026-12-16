@@ -7,6 +7,24 @@ function issue(error, phase) {
   return {phase, message: error.message, line: error.line || 1, column: error.column || 1};
 }
 
+function topLevelTokenIndex(tokens, spelling) {
+  let depth = 0;
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index];
+    if (token.text === "(" || token.text === "[" || token.text === "{") depth += 1;
+    else if (token.text === ")" || token.text === "]" || token.text === "}") depth -= 1;
+    else if (depth === 0 && token.text === spelling) return index;
+  }
+  return null;
+}
+
+/** Written ``Name :: DATA`` at statement top level (named signature spelling). */
+function namedSignatureLine(tokens) {
+  const separator = topLevelTokenIndex(tokens, "::");
+  return separator === 1 && tokens.length >= 3
+    && tokens[0].kind === "name" && tokens[1].text === "::";
+}
+
 function inspect(text, source) {
   let statements;
   const unsupported = [], errors = [];
@@ -28,6 +46,10 @@ function inspect(text, source) {
   function walk(nodes) {
     for (const node of nodes) {
       count += 1;
+      if (namedSignatureLine(node.tokens)) {
+        walk(node.children);
+        continue;
+      }
       try { parseStream(node.tokens, {sourceText: text}); }
       catch (error) {
         if (!(error instanceof LMXParseError)) throw error;

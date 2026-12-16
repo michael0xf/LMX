@@ -13,19 +13,19 @@ SqliteRollback:
             readBalanceSql := "SELECT balance FROM account\0"
         connection :@db.sql\sqlite3\sqlite3 0
         query :@db.sql\sqlite3\sqlite3_stmt 0
-        Standard\assert(db.sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
-        Standard\assert(db.sql\exec(connection, @createAccountSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-        Standard\assert(db.sql\exec(connection, @withdrawSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\open(@databasePath[0], @connection) = SqliteNative.SQLITE_OK())
+        Standard\assert(db.sql\exec(connection, @createAccountSql[0], 0, 0, 0) = SqliteNative.SQLITE_OK())
+        Standard\assert(db.sql\exec(connection, @withdrawSql[0], 0, 0, 0) = SqliteNative.SQLITE_OK())
         Standard\assert(db.sql\get_autocommit(connection) = 0)
-        Standard\assert(db.sql\exec(connection, @rollbackSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\exec(connection, @rollbackSql[0], 0, 0, 0) = SqliteNative.SQLITE_OK())
         Standard\assert(db.sql\get_autocommit(connection) != 0)
-        Standard\assert(db.sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
-        Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_ROW())
+        Standard\assert(db.sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = SqliteNative.SQLITE_OK())
+        Standard\assert(db.sql\step(query) = SqliteNative.SQLITE_ROW())
         balance :int db.sql\column_int(query, 0)
         Standard\assert(balance = 50)
-        Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_DONE())
-        Standard\assert(db.sql\finalize(query) = SqliteNative\SQLITE_OK())
-        Standard\assert(db.sql\close(connection) = SqliteNative\SQLITE_OK())
+        Standard\assert(db.sql\step(query) = SqliteNative.SQLITE_DONE())
+        Standard\assert(db.sql\finalize(query) = SqliteNative.SQLITE_OK())
+        Standard\assert(db.sql\close(connection) = SqliteNative.SQLITE_OK())
         Standard\assert(balance = 50)
         Standard\puts("balance after rollback: 50")
         return: 0

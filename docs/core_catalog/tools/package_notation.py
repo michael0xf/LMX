@@ -22,24 +22,53 @@ image io math maybe message ml net number orbit os pattern py random result
 sensor seq sys tensor text ui video
 """.split())
 
-_ROOT = "(?:" + "|".join(sorted(PACKAGE_ROOTS)) + ")"
-_REFERENCE = re.compile(r"(?<![\w.\\/])" + _ROOT + r"\\(?=[A-Za-z_*])")
+# Extension adapters use their own root per file (e.g. ``documents_gumbo.lm2``
+# publishes ``GumboNative:``, not ``document``).
+_EXTENSION_NATIVE_ROOT_RE = re.compile(r"^[A-Z][A-Za-z0-9]*Native$")
+
+# Foreign doors are one lexer atom (`c.sqrt`, `py.math.sqrt`), not ``c\…`` paths.
+CODE_MIGRATION_ROOTS = PACKAGE_ROOTS - frozenset({"c", "py"})
+
+# Names that collide with kernel roots in examples (locals, not package imports).
+STRUCTURAL_LOCAL_ROOTS = frozenset({"result", "message"})
+
+# A bound value, a nested structure, or a top-level structure in an example.
+# ``import: <root>.*`` is only for a root that is itself written with a dot:
+# a kernel package (``math.*``, ``sys.*``, ``crypto.*``, …) or another such
+# root (``GumboNative.*``). An ordinary Structure import is not rewritten.
+# The import opens short names as calls and does not dot later paths.
+# ``copy`` binds a local receiver even when its source is not in this fragment.
+# Kernel operators stay bare calls.
+_HEADER = re.compile(r"^([ \t]*)([A-Za-z_][\w]*)\s*:\s*$")
+_BINDING = re.compile(r"(?<![\w.`\\])([A-Za-z_][\w]*)\s*(?::@|:=|:(?!:))")
+_GROUP_BIND = re.compile(r"\(([^()\n]*)\)\s*:=")
+_PORTS = re.compile(r"(?<![\w])@:\s*([A-Za-z_][\w]*(?:\s+[A-Za-z_][\w]*)*)")
+_QUOTED = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|`(?:\\.|[^`\\])*`')
+
+_ROOT_MIGRATE = "(?:" + "|".join(sorted(CODE_MIGRATION_ROOTS)) + "|[A-Z][A-Za-z0-9]*Native)"
+_REFERENCE = re.compile(r"(?<![\w.\\/])" + _ROOT_MIGRATE + r"\\(?=[A-Za-z_*])")
+# C doors are a leading atom ``c.name``. A path step ``...\c\field`` is not a door.
+_C_DOOR_BACKSLASH = re.compile(r"(?<![\w.`/\\])c\\([A-Za-z_*][\w]*)")
 _CODE = re.compile(
     r'''(?P<literal>"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)'''
     r"|(?P<comment>\#(?:[ \t]|$)[^\n]*)"
     r"|(?P<reference>" + _REFERENCE.pattern + r")", re.MULTILINE)
 
 
+def is_public_package_root(root: str) -> bool:
+    return root in PACKAGE_ROOTS or bool(_EXTENSION_NATIVE_ROOT_RE.match(root))
+
+
 def package_path(path):
     """Format one indexed package path; an already public name is unchanged."""
     root, separator, rest = path.partition("\\")
-    return root + "." + rest if separator and root in PACKAGE_ROOTS else path
+    return root + "." + rest if separator and is_public_package_root(root) else path
 
 
 def source_path(path):
     """Resolve a public package spelling to the index's physical tree path."""
     root, separator, rest = path.partition(".")
-    return root + "\\" + rest if separator and root in PACKAGE_ROOTS else path
+    return root + "\\" + rest if separator and is_public_package_root(root) else path
 
 
 def package_type(requirement):
@@ -47,9 +76,100 @@ def package_type(requirement):
     return _REFERENCE.sub(lambda match: match[0][:-1] + ".", requirement)
 
 
-def package_code(code, *, local_roots=()):
+def _interesting(name: str) -> bool:
+    return name in CODE_MIGRATION_ROOTS or name in STRUCTURAL_LOCAL_ROOTS or name in {"c", "py"} or bool(
+        _EXTENSION_NATIVE_ROOT_RE.match(name)
+    )
+
+
+def _scan_line(line: str) -> str:
+    blanked = _QUOTED.sub('""', line)
+    mark = blanked.find("#")
+    return blanked if mark < 0 else blanked[:mark]
+
+
+def declared_local_roots(code: str, *, shadow_toplevel: bool = True) -> frozenset[str]:
+    """Names this fragment binds, so their paths stay structural."""
+    found: set[str] = set()
+    for raw in code.splitlines():
+        line = _scan_line(raw)
+        header = _HEADER.match(line)
+        if header:
+            indent, name = header.group(1), header.group(2)
+            if _interesting(name) and (shadow_toplevel or indent or name not in PACKAGE_ROOTS):
+                found.add(name)
+        for match in _BINDING.finditer(line):
+            name = match.group(1)
+            if _interesting(name):
+                found.add(name)
+        for match in _GROUP_BIND.finditer(line):
+            for name in re.findall(r"[A-Za-z_][\w]*", match.group(1)):
+                if _interesting(name):
+                    found.add(name)
+        for match in _PORTS.finditer(line):
+            for name in match.group(1).split():
+                if _interesting(name):
+                    found.add(name)
+    return frozenset(found)
+
+
+def _assignment_lhs(code: str, start: int, root: str) -> bool:
+    line_start = code.rfind("\n", 0, start) + 1
+    line_end = code.find("\n", start)
+    if line_end == -1:
+        line_end = len(code)
+    suffix = code[start:line_end]
+    assign = suffix.find(":=")
+    if assign == -1:
+        return False
+    lhs = suffix[:assign].strip()
+    return lhs.startswith(root + "\\") or lhs == root
+
+
+def restore_foreign_door_atoms(code: str, *, local_roots: frozenset[str]) -> str:
+    if "c" in local_roots:
+        return code
+
+    def repl(match: re.Match[str]) -> str:
+        if _assignment_lhs(code, match.start(), "c"):
+            return match.group(0)
+        return "c." + match.group(1)
+
+    return _C_DOOR_BACKSLASH.sub(repl, code)
+
+
+def unpackage_local_roots(code, *, repair_roots: frozenset[str]):
+    """Restore ``local.field`` only for names this fragment actually binds."""
+    for root in repair_roots:
+        if root in {"c", "py"}:
+            continue
+        code = re.sub(
+            r"(?<![\w.`/])" + re.escape(root) + r"\.([A-Za-z_*][\w]*)",
+            root + r"\\\1",
+            code,
+        )
+    return code
+
+
+def package_code(code, *, local_roots=(), shadow_toplevel=True):
     """Format known packages, preserving literals, comments and local roots."""
-    local_roots = frozenset(local_roots)
-    return _CODE.sub(lambda match: match[0][:-1] + "."
-                     if match.lastgroup == "reference" and match[0][:-1] not in local_roots
-                     else match[0], code)
+    declared = declared_local_roots(code, shadow_toplevel=shadow_toplevel)
+    # File-level hints suppress a dot. They do not rewrite ``math.sdl`` in a
+    # fragment that does not itself declare ``math``.
+    keep = frozenset(local_roots) | declared | STRUCTURAL_LOCAL_ROOTS
+    repair = declared | STRUCTURAL_LOCAL_ROOTS
+    code = restore_foreign_door_atoms(code, local_roots=keep)
+    code = unpackage_local_roots(code, repair_roots=repair)
+    roots = keep
+
+    def rewrite(match: re.Match[str]) -> str:
+        if match.lastgroup != "reference":
+            return match[0]
+        root = match[0][:-1]
+        if root in roots:
+            return match[0]
+        if _assignment_lhs(code, match.start(), root):
+            return match[0]
+        return root + "."
+
+    return _CODE.sub(rewrite, code)

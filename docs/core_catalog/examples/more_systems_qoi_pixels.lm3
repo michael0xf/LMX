@@ -10,7 +10,7 @@ MoreSystemsQoiPixels:
         format\width := 3
         format\height := 1
         format\channels := 4
-        format\colorspace := QoiNative\QOI_SRGB()
+        format\colorspace := QoiNative.QOI_SRGB()
         size :int 0
         encoded :@ image.qoi\qoi_encode(@pixels[0] @format @size)
         Standard\assert(encoded != 0 && size > 0)

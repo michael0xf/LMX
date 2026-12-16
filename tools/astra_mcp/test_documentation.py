@@ -57,6 +57,21 @@ class DocumentationTests(unittest.TestCase):
         self.assertFalse(result["results"][0]["errors"])
         self.assertTrue(result["results"][0]["unsupported"])
 
+    def test_named_signatures_accept_without_expression_walk(self):
+        (self.root / "sig.lmx").write_text(
+            "Application:\n"
+            "    AngleInput:\n"
+            "        int: k\n"
+            "        return: int\n"
+            "    Angle :: @AngleInput\n"
+            "    RealFunction :: (double: radians; return: double)\n"
+            "    KeyRule :: @KeyInput\n"
+            "    RealFunction :: double -> double\n"
+        )
+        result = check_file(self.root, "sig.lmx")
+        self.assertEqual(result["result"], "accepted")
+        self.assertFalse(result["results"][0]["unsupported"])
+
     def test_documents_cannot_escape_the_requested_repository(self):
         with self.assertRaises(ValueError):
             local_file(self.root, "../outside.md")

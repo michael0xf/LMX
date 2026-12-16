@@ -4,7 +4,7 @@ import { highlightSource, isLmxLanguage } from '../highlight.mjs';
 import { lex, scanHighlight, sourceComments } from '../lexer.mjs';
 
 const KINDS = new Set([
-  'plain', 'name', 'head', 'call', 'door', 'number', 'string', 'comment', 'operator', 'punctuation',
+  'plain', 'name', 'head', 'signature', 'call', 'door', 'number', 'string', 'comment', 'operator', 'punctuation',
 ]);
 
 function checked(text, highlighter = highlightSource) {
@@ -33,6 +33,12 @@ test('only the requested language tags are selected', () => {
   for (const language of ['', 'c', 'cpp', 'text', 'unparsed', 'lm1', 'l2', 'language-lmx', 'lmx extra', null]) {
     assert.equal(isLmxLanguage(language), false);
   }
+});
+
+test('named signatures highlight the name before ::', () => {
+  const spans = checked('    Angle :: @AngleInput\n');
+  assert.equal(kindOf(spans, 'Angle'), 'signature');
+  assert.equal(kindOf(spans, 'AngleInput'), 'name');
 });
 
 test('heads and calls are hints from written neighbors, with no reserved words', () => {

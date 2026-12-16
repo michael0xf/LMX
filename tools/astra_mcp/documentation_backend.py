@@ -2,6 +2,10 @@
 
 No translation, language execution or global graph catalogue is performed.
 Unsupported syntax is reported separately from definite spelling errors.
+
+HTML and textbook sources use ``lmx-dev/js-parser`` (``check.mjs``), the same
+frontend family as ``html/reader.js`` highlighting — not the Python bootstrap
+translator subset.
 """
 from __future__ import annotations
 

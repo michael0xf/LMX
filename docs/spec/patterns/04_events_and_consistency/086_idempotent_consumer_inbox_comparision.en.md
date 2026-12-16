@@ -17,11 +17,11 @@ InboxMessage:
     @: db broker
     int: subscriber eventId delta
     apply:
-        if: db\tryInsert(subscriber eventId)
-            db\addBalance(delta)
+        if: db.tryInsert(subscriber eventId)
+            db.addBalance(delta)
     ---
     receiveEvent:
-        db\atomic(@apply)
+        db.atomic(@apply)
         broker\ack(eventId)
 ```
 

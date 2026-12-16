@@ -7,7 +7,7 @@ GenannIndependentCopy:
     run:
         original :@ml.genann\genann ml.genann_init(1 0 0 1)
         Standard\assert(original != 0)
-        GenannNative\useLinearOutput(original)
+        GenannNative.useLinearOutput(original)
         original\weight[0] := -1.0
         original\weight[1] := 2.0
         copied :@ml.genann\genann ml.genann_copy(original)

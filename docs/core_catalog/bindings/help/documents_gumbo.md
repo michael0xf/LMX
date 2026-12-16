@@ -246,7 +246,7 @@ GumboHtml:
         Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
         id :@document.markup\gumbo\GumboAttribute document.markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
         Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
-        Standard\assert(text\type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
+        Standard\assert(text.type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text.v\text\text, "A&B") = 0)
         document.markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
         Standard\puts("paragraph notice: A&B")
         return: 0

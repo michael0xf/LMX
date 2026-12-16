@@ -13,7 +13,7 @@ PdfgenPage:
         Standard\assert(document.pdf\pdf_set_font(pdfDocument, "Courier") = 0)
         page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdf_append_page(pdfDocument)
         Standard\assert(page != 0)
-        Standard\assert(document.pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
+        Standard\assert(document.pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative.PDF_BLACK()) = 0)
         Standard\assert(document.pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
         Standard\assert(document.pdf\pdf_save_file(pdfDocument, file) = 0)
         Standard\rewind(file)

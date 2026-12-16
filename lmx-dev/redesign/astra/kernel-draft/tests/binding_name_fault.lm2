@@ -7,13 +7,13 @@ BindingNameFaultCheck:
     run:
         if: Thread\ref_lmx\current() != 0
             return: 1
-        first :int BindingNameFaultCheck\int_to_int\case(1)
+        first :int BindingNameFaultCheck\int_to_int\checks(1)
         if: first != 0
             return: 10 + first
-        second :int BindingNameFaultCheck\int_to_int\case(2)
+        second :int BindingNameFaultCheck\int_to_int\checks(2)
         if: second != 0
             return: 20 + second
-        third :int BindingNameFaultCheck\int_to_int\case(3)
+        third :int BindingNameFaultCheck\int_to_int\checks(3)
         if: third != 0
             return: 30 + third
         Platform\text\line("binding checked name refusal: PASS")
@@ -22,7 +22,7 @@ BindingNameFaultCheck:
     int_to_int:
         which :int
         return: int
-        case:
+        checks:
             @KernelArena: arena := Message\chunk_size\open(8192U)
             if: arena = 0
                 return: 1

@@ -1356,12 +1356,14 @@ Lower:
             if: result != 0 && result\kind = Binding\denotes\door && Printer\arena_name_word\equals(arena head "c.lmx_callback_release") != 0
                 return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_callback_release_pending")
             # length(x) and parent(x) are the steps x\length and x\parent of the record of a Structure
-            if: result != 0 && result\kind = Binding\denotes\system && count = 1U && (Printer\arena_name_word\equals(arena head "length") != 0 || Printer\arena_name_word\equals(arena head "parent") != 0)
+            if: result != 0 && result\kind = Binding\denotes\system && count = 1U && (RecordWords\RecordWord\code(arena head) = RecordWords\length_word || RecordWords\RecordWord\code(arena head) = RecordWords\parent_word || RecordWords\RecordWord\code(arena head) = RecordWords\type_word)
                 under :size_t Expression\walk_index_number_to_size_t\root(grouping list 0U)
                 wrap :int (Lower\job_number_to_int\strength(job under) < 150)
                 step :@char "\\length"
-                if: Printer\arena_name_word\equals(arena head "parent") != 0
+                if: RecordWords\RecordWord\code(arena head) = RecordWords\parent_word
                     step := "\\parent"
+                if: RecordWords\RecordWord\code(arena head) = RecordWords\type_word
+                    step := "\\type"
                 if: Lower\job_word_to_int\push(job step) != 0
                     return: 2
                 if: wrap != 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0

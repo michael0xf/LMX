@@ -1,0 +1,47 @@
+# Lowered case head_occurrence_call (moved from typing-reference.txt on 16 December 2026). The temporary Python
+# bootstrap refuses its forms: a path step to an occurrence square (Mixed\[1]m) and two same-named members of one
+# Structure (the two m: below), so the case stands here, outside kernel and tests, as check_kernel_draft.py lists it
+# in LOWERED_ONLY. Its expectation is kept word for word from the typing case, which read the source and the listing:
+#
+#     Mixed:
+#         lmx: Kind
+#         Kind: a
+#         double: d
+#         return: Kind
+#         m:
+#             return: a
+#         m:
+#             return: a
+#     probe:
+#         return: int
+#         run:
+#             Mixed\[1]m(2 3.5)
+#     list code
+#       (\ Mixed<?> [1]m:<int>)<int>
+#     list head
+#       1<int>
+#     list frame [1]m
+#       2<int> => a
+#       3.5<double> => d
+#
+# On the lowered route the observable part of that expectation is the value: the call returns a, which is 2. The exit
+# code is 0 where the check holds and 1 where it does not. The listing of the head and of the frame are typing facts;
+# the typing check does not read this case any more.
+include: "<stddef.h>"
+
+Mixed:
+    lmx: Kind
+    Kind: a
+    double: d
+    return: Kind
+    m:
+        return: a
+    m:
+        return: a
+
+HeadOccurrenceCheck:
+    return: int
+    run:
+        if: Mixed\[1]m(2 3.5) != 2
+            return: 1
+        return: 0

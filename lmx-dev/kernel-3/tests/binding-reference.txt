@@ -614,6 +614,18 @@ probe:
     run:
         return: pages\nokeys[0]
 refused B2 1 2 0 2
+== path_glued_square_address 128 119 0
+layout:
+    Pages:
+        @uintptr_t: keys
+probe:
+    @Pages: pages
+    return: @int
+    run:
+        return: @(pages\keys[0])
+declaration @Pages: -> variable input 1 0
+declaration pages -> variable input 1 0 0
+name pages -> variable input 1 0 0
 == path_unchecked 286 176 0
 probe:
     plat:
@@ -2322,3 +2334,49 @@ probe:
     run:
         return: r\items[0]\nothere
 refused B2 1 2 0 4
+== sys_dotted_toLmx_call_without_include 84 104 0
+probe:
+    s :int 1
+    return: int
+    run:
+        sys.toLmx(s)
+        return: 0
+declaration s :int 1 -> variable input 0 0
+call sys.toLmx: -> system 0 2 0
+name s -> variable input 0 0
+== sys_dotted_c_path_without_include 92 46 0
+Rec:
+    m :int 1
+probe:
+    return: int
+    run:
+        sys.c\zero(Rec)
+        return: 0
+name sys.c -> system 1 1 0
+name Rec -> type 0
+== case_branch_structures 365 236 0
+probe:
+    case:
+        double:
+            x :double
+            return: double
+        float:
+            x :float
+            return: float
+        lmx:
+            y :int 2
+            return: int
+        type:
+            z :int 3
+            return: int
+        length:
+            w :int 4
+            return: int
+    return: int
+    run:
+        return: 0
+declaration x :double -> variable input 0 0 0 0
+declaration x :float -> variable input 0 0 1 0
+declaration y :int 2 -> variable input 0 0 2 0
+declaration z :int 3 -> variable input 0 0 3 0
+declaration w :int 4 -> variable input 0 0 4 0

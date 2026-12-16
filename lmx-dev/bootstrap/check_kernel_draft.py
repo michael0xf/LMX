@@ -130,6 +130,7 @@ CASES = {
 # names for the execution of access).
 LOWERED_ONLY = {
     "struct_occurrence": "D\\run",
+    "head_occurrence_call": "HeadOccurrenceCheck\\run",
 }
 
 

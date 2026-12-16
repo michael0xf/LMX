@@ -956,3 +956,8 @@ probe:
         p :@int @cell
         p@ := 9
         return: cell
+== sys_dotted_alignof_value_without_include 4 65
+probe:
+    return: int
+    run:
+        return: sys.alignof(int)

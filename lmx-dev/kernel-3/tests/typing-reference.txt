@@ -9989,7 +9989,7 @@ list code
 list frame accelerate
   8<int> => origin
   3<int> => limit
-== generic_mixed_positions 144 84
+== generic_mixed_positions 157 84
 Mixed:
     lmx: Kind
     Kind: a
@@ -9998,13 +9998,14 @@ Mixed:
     m:
         return: a
 probe:
+    x :int 2
     return: int
     run:
-        Mixed\m(2 3.5)
+        Mixed\m(x 3.5)
 list code
   (\ Mixed<?> m:<int>)<int>
 list frame m
-  2<int> => a
+  x<int> => a
   3.5<double> => d
 == deref_word 583 20
 Rec:
@@ -10308,3 +10309,165 @@ probe:
     run:
         a := @ q\m
 refused E7 1 22 1
+        @ q\m
+list code
+  (\ (pre @ q<@Rec>)<@@Rec> m<int>)<int>
+== named_actuals_out_of_order 155 194
+Mixed:
+    lmx: Kind
+    Kind: a
+    double: d
+    return: Kind
+    m:
+        return: a
+probe:
+    return: int
+    run:
+        Mixed\m(d := 3.5, a := 2)
+list code
+  (\ Mixed<?> m:<int>)<int>
+list frame m
+  (d := 3.5)<double> => d value 3.5
+  (a := 2)<int> => a value 2
+list group
+  (:= d<?> 3.5<double>)<double>
+list group
+  (:= a<?> 2<int>)<int>
+== percent_call_common_type 323 108
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Percent\addPercent)
+        template :lmx @(Forms\binary)
+Percent:
+    T :lmx
+    T: left right
+    return: T
+    addPercent:
+        return: left
+probe:
+    return: int
+    run:
+        Percent\addPercent(200 5)
+list code
+  (\ Percent<?> addPercent:<int>)<int>
+list frame addPercent
+  200<int> => left
+  5<int> => right
+== percent_infix_common_type 327 54
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Percent\addPercent)
+        template :lmx @(Forms\binary)
+Percent:
+    T :lmx
+    T: left right
+    return: T
+    addPercent:
+        return: left
+probe:
+    return: double
+    run:
+        200 Percent\addPercent 2.5
+list code
+  (addPercent 200<int> 2.5<double>)<double>
+== named_actuals_in_order 155 194
+Mixed:
+    lmx: Kind
+    Kind: a
+    double: d
+    return: Kind
+    m:
+        return: a
+probe:
+    return: int
+    run:
+        Mixed\m(a := 2, d := 3.5)
+list code
+  (\ Mixed<?> m:<int>)<int>
+list frame m
+  (a := 2)<int> => a value 2
+  (d := 3.5)<double> => d value 3.5
+list group
+  (:= a<?> 2<int>)<int>
+list group
+  (:= d<?> 3.5<double>)<double>
+== named_actual_only_a 145 88
+Mixed:
+    lmx: Kind
+    Kind: a
+    double: d
+    return: Kind
+    m:
+        return: a
+probe:
+    return: int
+    run:
+        Mixed\m(a := 2)
+list code
+  (\ Mixed<?> m:<int>)<int>
+list frame m
+  (:= a<?> 2<int>)<int> => a value 2
+== named_actual_only_d 147 18
+Mixed:
+    lmx: Kind
+    Kind: a
+    double: d
+    return: Kind
+    m:
+        return: a
+probe:
+    return: int
+    run:
+        Mixed\m(d := 3.5)
+refused E24 1 1 2
+== named_actual_by_type 160 214
+Mixed:
+    lmx: Kind
+    Kind: a
+    double: d
+    return: Kind
+    m:
+        return: a
+probe:
+    return: int
+    run:
+        Mixed\m(d := 3.5, Kind := int)
+list code
+  (\ Mixed<?> m:<int>)<int>
+list frame m
+  (d := 3.5)<double> => d value 3.5
+  (Kind := int)<int> => Kind value int
+list group
+  (:= d<?> 3.5<double>)<double>
+list group
+  (:= Kind<?> int<TYPE int>)<int>
+== named_actual_by_type_call 177 228
+Mixed:
+    lmx: Kind
+    Kind: a
+    double: d
+    return: Kind
+    m:
+        return: a
+probe:
+    x :int 2
+    return: int
+    run:
+        Mixed\m(d := 3.5, Kind := type(x))
+list code
+  (\ Mixed<?> m:<int>)<int>
+list frame m
+  (d := 3.5)<double> => d value 3.5
+  (Kind := type(x))<lmx> => Kind value (type x)
+list group
+  (:= d<?> 3.5<double>)<double>
+list group
+  (:= Kind<?> (type x<int>)<lmx>)<lmx>

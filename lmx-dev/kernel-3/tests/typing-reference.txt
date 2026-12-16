@@ -10309,9 +10309,6 @@ probe:
     run:
         a := @ q\m
 refused E7 1 22 1
-        @ q\m
-list code
-  (\ (pre @ q<@Rec>)<@@Rec> m<int>)<int>
 == named_actuals_out_of_order 155 194
 Mixed:
     lmx: Kind

@@ -509,7 +509,7 @@ The `context` modifier requires a typed declaration. In `context: x :int` the ty
 
 In the actual parent's DATA, `x` occupies an input position. In CODE it declares a local place. Signature matching, reflection and `partial` preserve the input position and its type requirement. [Types and binding](LMX_semantics.en.md#context-binding).
 
-Supplying a typed place follows ordinary admission rules. The translator rejects known incompatibility. The L2/L3 interpreter and native L3 check outstanding requirements when the operation is reached. Compiled L2 uses addresses and performs no automatic checks. An explicit call to `satisfies` remains an ordinary program operation.
+Supplying a typed place follows ordinary admission rules. The translator rejects known incompatibility. The L2/L3 interpreter and native L3 check the operands of the operation they reach, within the [limit of automatic checks](LMX_semantics.en.md#automatic-check-limit). Compiled L2 uses addresses and performs no automatic checks. An explicit call to `satisfies` remains an ordinary program operation.
 
 <a id="binding-autofill"></a>
 **Own input or local.** An explicit actual takes precedence. An omitted input takes its current value or description from the active lexical instance of that declaration into a separate place. A source declaration without an initializer also permits this. Next come own data or an initializer, permitted `context` filling from a different namespace and ordinary uninitialized state. A deferred initializer counts as a source before execution.
@@ -808,7 +808,7 @@ Admission follows the same stages as [L3 §7](LMX_semantics.en.md#admission):
 
 - When compiling a call, the translator checks its statically known interfaces without executing candidate bodies,
   computed initializers or `test`.
-- Supplying a typed place follows ordinary admission rules. The translator rejects known incompatibility. The L2/L3 interpreter and native L3 check outstanding requirements when the operation is reached. Compiled L2 uses addresses and performs no automatic checks. An explicit call to `satisfies` remains an ordinary program operation.
+- Supplying a typed place follows ordinary admission rules. The translator rejects known incompatibility. The L2/L3 interpreter and native L3 check the operands of the operation they reach, within the [limit of automatic checks](LMX_semantics.en.md#automatic-check-limit). Compiled L2 uses addresses and performs no automatic checks. An explicit call to `satisfies` remains an ordinary program operation.
 - The interpreter uses the standard `satisfies` automatically at reached calls, checking used fields at every nesting level explicitly accessed by Consumer. Contextual reception uses this same admission
   contract rather than a permanent certificate for all future calls.
 - After clean-graph construction and L1/C generation, required build tests run in interpretation mode on the graph being accepted through ordinary build/receiver contracts, before machine compilation. Required runtime tests run at their reached admission sites. Test, candidate and helper calls made inside that interpreted run follow ordinary dispatch; it is not a bypass of the interpreted mode. Merely storing a `test` form

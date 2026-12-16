@@ -2265,3 +2265,61 @@ declaration x :@int 0 -> variable local 0 1 1
 name x -> variable local 0 1 1
 name y -> variable local 0 1 0
 name y -> variable local 0 1 0
+== path_index_then_step 144 146 0
+layout:
+    Item:
+        int: count
+    Rec:
+        @Item: items
+probe:
+    @Rec: r
+    return: int
+    run:
+        return: r\items[0]\count
+declaration @Rec: -> variable input 1 0
+declaration r -> variable input 1 0 0
+name r -> variable input 1 0 0
+name count -> variable field 0 0 0 0
+== index_then_step 117 158 0
+layout:
+    Item:
+        int: count
+probe:
+    @Item: items
+    return: int
+    run:
+        return: items[1]\count
+declaration @Item: -> variable input 1 0
+declaration items -> variable input 1 0 0
+index items[] -> variable input 1 0 0
+name count -> variable field 0 0 0 0
+== path_index_then_step_two_levels 145 146 0
+layout:
+    Item:
+        int: count
+    Rec:
+        @@Item: items
+probe:
+    @Rec: r
+    return: int
+    run:
+        return: r\items[0]\count
+declaration @Rec: -> variable input 1 0
+declaration r -> variable input 1 0 0
+name r -> variable input 1 0 0
+name count -> variable field 0 0 0 0
+== path_index_then_step_missing 146 128 0
+layout:
+    Item:
+        int: count
+    Rec:
+        @Item: items
+probe:
+    @Rec: r
+    return: int
+    run:
+        return: r\items[0]\nothere
+declaration @Rec: -> variable input 1 0
+declaration r -> variable input 1 0 0
+name r -> variable input 1 0 0
+refused B2 1 2 0 4

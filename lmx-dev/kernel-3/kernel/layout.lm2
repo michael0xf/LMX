@@ -550,6 +550,12 @@ layout:
         member :int
         path_first :size_t
         ended :int, operating :int, rowed :int
+        # where a square is glued to a variable, items[i], what the variable is bound to (its kind, its slot and the Structure that holds the slot) is kept while the square is read and put back as
+        # what stands before the next field where it is closed, so that a \ after it steps from the element; elements counts the squares that took a pointer level off the variable since
+        held_kind :int
+        held_slot :@@
+        held_container :@KernelLmx
+        elements :int
     # what the one classification of the head of a TYPE tells besides its shape (Binding walk_slot_to_int classified), taken in the scope of the list that holds the place and before the walk is
     # put back: the kind (Binding kinds), the levels of pointers written over what the head names, and the owner, the record of a layout or the Structure of the program that the head
     # names (lmx, whose record is that of the layout, among them) or, for a named signature, the Structure or the group of declarations it describes; none for an Array, for a head that tells
@@ -725,6 +731,8 @@ layout:
         target :@KernelLmx
         alias :@@
         alias_container :@KernelLmx
+        # the pointer levels that squares took off the variable a step goes from, items[i]\count: the step goes through the pointers that are left; only member writes it, for the one call of owner
+        indexed :int
         # the RESULT slot of the resolver path, outside the pair: path writes reached (1 where the path applies) and missing (the slot of the first step it does
         # not find, 0 where every step is found) after its restore; only path writes them, and the caller reads them at once and resets both
         reached :int

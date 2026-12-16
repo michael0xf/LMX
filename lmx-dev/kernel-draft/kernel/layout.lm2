@@ -528,6 +528,8 @@ layout:
     BindingScan:
         parent :@KernelLmx
         next :size_t
+        # the index, in the level that is scanned, of the field that holds the fields of this container (the index of the level makes its entries with it)
+        top :size_t
     # a list of fields the walk of Binding has open: the Structure it reads and its next field, how its fields are read (Binding
     # classes), whether they are the members of a DATA, how the list was opened (Binding openings), whether a TYPE is what it holds,
     # whether the Frame that holds it gives a value, the slot of that Frame and the Structure that holds that slot; and what stands in
@@ -665,18 +667,22 @@ layout:
         slot :@@
         container :@KernelLmx
         name :@KernelLmx
-        variable :int, named :int
-    # the declarations of one level of a DATA in the order of the scan that counts them (Binding walk_level_word_occurrence), made once from the graph for the whole translation and kept by the address of
-    # the level and the coded flag of the scan: the fields that declare, the numbers of those that are variables, and the containers the scan read (the level and the bodies of its modifiers), of which none
-    # may be an open list of the walk where the index is made or read
+        variable :int, named :int, found :int
+        # the number of the field of the level that holds this one, itself where it stands in the level
+        top :size_t
+    # the declarations of one level in the order of the scans that find them (Binding walk_level_word_occurrence, walk_level_limit_word_coded_checked), made once from the graph for the whole translation and kept by the
+    # address of the level and the coded flag of the scan: the fields that declare, the numbers of those that are variables, the first of them that a word names (found) in a table of open addressing, and the
+    # containers that hold a bare pointer group, which an open list of the walk may read as an operand (the one thing the scans read of the walk)
     BindingLevelIndex:
         level :@KernelLmx
         coded :int, guarded :int
         target :@KernelLmx
-        count :size_t, variables :size_t, containers :size_t
+        count :size_t, variables :size_t, bars :size_t
         entries :@BindingDeclared
         positions :@size_t
-        opened :@@
+        barred :@@
+        names :@size_t
+        name_mask :size_t
     # the Structures a call tree reaches, and, for the gate of Expression, how many actuals of the calls it grouped were matched with
     # the inputs of what they call, how many nodes it made and how many of them are of a TYPE that is known; the index of the levels
     # of the DATA that the translation counted (a table of BindingLevelIndex, open addressing, a power of two of slots, at most half held), derived from the graph and given back with the work
@@ -742,6 +748,8 @@ layout:
         own :@BindingData
         # what the last classification of a head told (Binding walk_slot_to_int classified), for the caller that makes a row or a place from it; freed with the walk
         head :@BindingHead
+        # set while the index of a level is made: no open list is read, so no bare pointer group is read as an operand (Binding walk_container_to_int open)
+        assume :int
     # a static integer (Static): whether it is one (Static states: none, known or undefined), its sign and its magnitude, and the integer
     # or logical TYPE it is a value of
     StaticValue:

@@ -8,7 +8,8 @@ NAME-reference.txt with that one case only and its expected text emptied (its by
 
   - binding: the test prints, for a case that does not match, the lines that Binding wrote (the noun, the text, `-> kind place path` or the line of the refusal), then `failed case:` and the
     name, then `failed cases: 1`, exit 3. Those lines are the observed rows.
-  - typing and expression: they print `failed case:` and the name; whether the observed text is printed there is the entry's own business (read tests/NAME.lm2).
+  - expression and typing: the same; both tests use one matcher (ExpressionCheck source_count_expected_bytes_typed matches) that prints the text it wrote for a case that does not match, then
+    `failed case:` and the name, `failed cases: 1`, exit 3. The text is the tree (expression) or the tree with its TYPEs (typing).
 
 The header of a binding record is `== name source_bytes expected_bytes target_bytes` and of the others `== name source_bytes expected_bytes`; the bytes follow in that order. Nothing in the tree under test
 is changed: only OUT_ROOT is written.

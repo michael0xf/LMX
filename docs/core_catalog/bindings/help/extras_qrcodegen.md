@@ -188,19 +188,19 @@ include: "../bindings/extensions/qrcodegen.lm2"
 QrBinaryCapacity:
     return: int
     run:
-        data :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t
-        code :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t
+        data :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+        code :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
         i :int 0
         while: i < 40
             data[i] := (i * 7) & 255
             i += 1
-        if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_1() 0) != 0
+        if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_1() 0) != 0
             return: 1
         i := 0
         while: i < 40
             data[i] := (i * 7) & 255
             i += 1
-        if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
+        if: image.code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative.qrcodegen_Mask_1() 0) = 0
             return: 1
         if: image.code\qrcodegen_getSize(@code[0]) != 29
             return: 1
@@ -492,9 +492,9 @@ QrTextGrid:
     return: int
     run:
         payload :[]char "HELLO WORLD\0"
-        work :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t
-        code :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uint8_t
-        if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
+        work :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+        code :[QrcodeNative.qrcodegen_BUFFER_LEN_MAX()]uint8_t
+        if: image.code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_0() 0) = 0
             return: 1
         size :int image.code\qrcodegen_getSize(@code[0])
         if: size != 21 || image.code\qrcodegen_getModule(@code[0] 0 0) = 0

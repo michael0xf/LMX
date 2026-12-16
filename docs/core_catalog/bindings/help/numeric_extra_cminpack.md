@@ -442,7 +442,7 @@ NonlinearSquareRoot:
             x := [1]
             residual
         work :[8]double
-        status :int math.fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+        status :int math.fit\hybrd1(CminpackNative.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
         Standard\assert(status = 1)
         Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
         Standard\assert(math.fabs(residual[0]) < 1e-12)

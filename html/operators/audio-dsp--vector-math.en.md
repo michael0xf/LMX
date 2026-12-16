@@ -670,9 +670,9 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
           result :float
           filter :audio.dsp\liquid_dsp\dotprod_rrrf audio.dsp\dotprod_rrrf_create(@weights[0] 3)
           Standard\assert(filter != 0)
-          Standard\assert(audio.dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
+          Standard\assert(audio.dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative.okay())
           Standard\assert(result = 4)
-          Standard\assert(audio.dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative\okay())
+          Standard\assert(audio.dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative.okay())
           Standard\puts("three-tap smoothed sample = 4")
           return: 0
   ```

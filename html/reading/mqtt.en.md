@@ -303,10 +303,11 @@ A topic names a publication stream. A retained message keeps the latest retained
 
 ### Obtain a packet identifier
 
-context is a connected coreMQTT context; a QoS 1 publish is being prepared.
+context is an MQTTContext_t. GetPacketId takes the next packet id for QoS 1.
 
 ```lmx
-net.mqtt\coremqtt\MQTT_GetPacketId(context)
+context :net.mqtt\coremqtt\MQTTContext_t
+net.mqtt\coremqtt\MQTT_GetPacketId(@context)
 ```
 
 A nonzero packet_id identifies the protocol exchange. It is not an application message ID suitable for indefinitely deduplicating actions.
@@ -321,10 +322,13 @@ A packet identifier is not a permanent name for an application action.
 
 ### Send a prepared publication
 
-info is an MQTTPublishInfo_t with topic moon/temperature, payload and QoS 1; properties is a valid MQTT 5 property builder; packet_id was obtained earlier.
+The fragment takes a packet id and publishes info. The fourth argument is 0: no MQTT 5 properties.
 
 ```lmx
-net.mqtt\coremqtt\MQTT_Publish(context info packet_id properties)
+context :net.mqtt\coremqtt\MQTTContext_t
+info :net.mqtt\coremqtt\MQTTPublishInfo_t
+packetId :uint16_t net.mqtt\coremqtt\MQTT_GetPacketId(@context)
+net.mqtt\coremqtt\MQTT_Publish(@context @info packetId 0)
 ```
 
 Check the status. The fourth argument carries MQTT 5 properties; info contains explicit payload and topic lengths.
@@ -343,10 +347,11 @@ QoS, Quality of Service, defines a protocol delivery agreement. Repeated deliver
 
 ### Continue protocol processing after publishing
 
-context stays live and connected; callbacks are ready for incoming messages and acknowledgements.
+context is an MQTTContext_t whose callbacks receive incoming packets.
 
 ```lmx
-net.mqtt\coremqtt\MQTT_ProcessLoop(context)
+context :net.mqtt\coremqtt\MQTTContext_t
+net.mqtt\coremqtt\MQTT_ProcessLoop(@context)
 ```
 
 Processing services incoming packets. Publishing and later handling its acknowledgement are separate stages; several threads must not modify context without coordination.

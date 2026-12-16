@@ -2533,6 +2533,18 @@
   db.document\mongo_c_driver\mongoc_cursor_error(input_cursor input_error)
   ```
 
+  <a id="worked-capi_509a5949dbd3451c"></a>
+  **Пример на LMX · `mongoc_cursor_error`**
+
+  error — записываемый bson_error_t. cursor уже вернул false из cursor_next.
+
+  ```lm2
+  error :document.bson\mongo_c_driver\bson_error_t
+  db.document\mongo_c_driver\mongoc_cursor_error(cursor @error)
+  ```
+
+  Отсутствие ошибки означает исчерпанный cursor. Наличие ошибки сообщает неполный результат; уже увиденные documents не доказывают, что query завершился полностью.
+
   **Реализация C:** [mongoc-cursor.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1013)
 
   Источник: [mongoc-cursor.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.h&lang=ru#line-50) · [LMX adapter: db.lm2:6025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-6025) · [example-client.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fexamples%2Fexample-client.c&lang=ru#line-63)

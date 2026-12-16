@@ -1270,14 +1270,14 @@ Conversions change the byte representation; the output buffer must hold the enco
           size_t:
               required := 0
               written := 0
-          Standard\assert(crypto.mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative\MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
+          Standard\assert(crypto.mbedtls\mbedtls_base64_encode(0 0 @required @binary[0] 3) = MbedtlsNative.MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL())
           Standard\assert(required = 5)
           Standard\assert(crypto.mbedtls\mbedtls_base64_encode(@encoded[0] 5 @written @binary[0] 3) = 0)
           Standard\assert(written = 4 && Standard\memcmp(@encoded[0] "AP9B" 5) = 0)
           Standard\assert(crypto.mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
           Standard\assert(written = 3 && Standard\memcmp(@restored[0] @binary[0] 3) = 0)
           invalid :[]uchar [65 36 57 66]
-          Standard\assert(crypto.mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative\MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
+          Standard\assert(crypto.mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative.MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
           Standard\puts("Base64: 00 FF 41 -> AP9B -> 00 FF 41")
           return: 0
   ```
@@ -1844,6 +1844,21 @@ Conversions change the byte representation; the output buffer must hold the enco
   crypto.libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len input_ignore input_bin_len input_b64_end input_variant)
   ```
 
+  <a id="worked-capi_c6f8421c3e9b7cc4"></a>
+  **LMX example · `sodium_base642bin`**
+
+  textBytes is TWFu. output holds 3 bytes. The empty string is ignore. 1 is sodium_base64_VARIANT_ORIGINAL.
+
+  ```lm2
+  textBytes :[]char "TWFu"
+  output :[3]uchar
+  decoded :size_t 0
+  endOut :@char
+  crypto.libsodium\base642bin(@output[0] 3 @textBytes[0] 4 "" @decoded @endOut 1)
+  ```
+
+  Check status, decoded_size and the consumed-input end. This example produces the three bytes Man; do not silently accept arbitrary trailing text.
+
   **C implementation:** [codecs.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=en#line-276)
 
   Source: [utils.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-98) · [LMX adapter: crypto.lm2:5762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5762)
@@ -1862,6 +1877,18 @@ Conversions change the byte representation; the output buffer must hold the enco
   crypto.libsodium\base64_encoded_len(input_bin_len input_variant)
   ```
 
+  <a id="worked-capi_877015e106ee25e7"></a>
+  **LMX example · `sodium_base64_encoded_len`**
+
+  3 is the length of the bytes Man. 1 is sodium_base64_VARIANT_ORIGINAL.
+
+  ```lm2
+  input :[]uchar [77 97 110]
+  crypto.libsodium\base64_encoded_len(3 1)
+  ```
+
+  The buffer needs 5 bytes: four Base64 characters and a terminating NUL. This is storage size, not the transmitted string length.
+
   **C implementation:** [codecs.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=en#line-174)
 
   Source: [utils.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=en#line-91) · [LMX adapter: crypto.lm2:2397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2397)
@@ -1879,6 +1906,19 @@ Conversions change the byte representation; the output buffer must hold the enco
   ```lm2
   crypto.libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len input_variant)
   ```
+
+  <a id="worked-capi_81e4990d27c77c73"></a>
+  **LMX example · `sodium_bin2base64`**
+
+  input is the bytes Man. output holds 5 bytes. 1 is sodium_base64_VARIANT_ORIGINAL.
+
+  ```lm2
+  input :[]uchar [77 97 110]
+  output :[5]char
+  crypto.libsodium\bin2base64(@output[0] 5 @input[0] 3 1)
+  ```
+
+  After success, the text is TWFu. It is reversible without a secret key: encoding changes representation without concealing data.
 
   **C implementation:** [codecs.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=en#line-185)
 

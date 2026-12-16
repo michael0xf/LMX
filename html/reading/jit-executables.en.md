@@ -278,9 +278,10 @@ Bytecode contains instructions for a virtual machine; machine code contains inst
 
 ### Check the generator state
 
-compiler is an initialized SLJIT compiler to which instructions for a future function have been emitted.
+The fragment creates an SLJIT compiler and reads its error code.
 
 ```lmx
+compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
 code.jit\sljit\sljit_get_compiler_error(compiler)
 ```
 
@@ -296,9 +297,13 @@ Neither branch alone verifies the program’s mathematical meaning.
 
 ### Measure generated code
 
-Machine-code generation, producing instructions for the selected processor, has already succeeded for compiler.
+The fragment creates a compiler, emits a return, and reads the machine-code size.
 
 ```lmx
+compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
+code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)
+code.jit\sljit\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0)
+code.jit\sljit\sljit_generate_code(compiler 0 0)
 code.jit\sljit\sljit_get_generated_code_size(compiler)
 ```
 

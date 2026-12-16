@@ -240,16 +240,16 @@ GumboHtml:
     return: int
     run:
         output :@document.markup\gumbo\GumboOutput document.markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
-        Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
-        @GumboNative\Node:
-            body := (cast: (@(GumboNative\Node)) output\root\v\element\children\data[1])
-            paragraph := (cast: (@(GumboNative\Node)) body\v\element\children\data[0])
-            text := (cast: (@(GumboNative\Node)) paragraph\v\element\children\data[0])
-        Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
+        Standard\assert(output != 0 && output\root\v\element\tag = GumboNative.GUMBO_TAG_HTML())
+        @GumboNative.Node:
+            body := (cast: (@(GumboNative.Node)) output\root\v\element\children\data[1])
+            paragraph := (cast: (@(GumboNative.Node)) body\v\element\children\data[0])
+            text := (cast: (@(GumboNative.Node)) paragraph\v\element\children\data[0])
+        Standard\assert(body\v\element\tag = GumboNative.GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative.GUMBO_TAG_P())
         id :@document.markup\gumbo\GumboAttribute document.markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
         Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
-        Standard\assert(text.type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text.v\text\text, "A&B") = 0)
-        document.markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
+        Standard\assert(text\type = GumboNative.GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
+        document.markup\gumbo_destroy_output(GumboNative.defaultOptions(), output)
         Standard\puts("paragraph notice: A&B")
         return: 0
 ```
@@ -406,17 +406,14 @@ document.markup\gumbo\gumbo_tag_enum(input_tagname)
 <a id="worked-capi_1e16ec3fea535930"></a>
 **Пример на LMX · `gumbo_tag_enum`**
 
-Соберём входные данные для `gumbo_tag_enum` в одном описании метода.
+name — NUL-terminated C string li.
 
 ```lm2
-ReadGumboTagEnum:
-    const: tagname :@char
-    return: document.markup\gumbo\GumboTag
-    run:
-        return: document.markup\gumbo\gumbo_tag_enum(tagname)
+tagName :[]char "li\0"
+document.markup\gumbo\gumbo_tag_enum(@tagName[0])
 ```
 
-При вызове `run` получим значение типа `GumboTag`. Его можно передать следующему методу с таким же типом входа.
+Результат — enum, именованный код HTML tag. Он распознаёт имя, но не ищет соответствующий element в уже построенном дереве.
 
 **Реализация C:** [tag.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-93)
 

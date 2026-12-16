@@ -3878,6 +3878,18 @@ The following methods operate on the selected family’s state and data.
   net.ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
   ```
 
+  <a id="worked-capi_93a9ba4deae5aca9"></a>
+  **LMX example · `libssh2_sftp_read`**
+
+  buffer holds 1024 bytes. handle is an open SFTP file.
+
+  ```lm2
+  buffer :[1024]char
+  net.ssh\libssh2\sftp_read(handle @buffer[0] 1024)
+  ```
+
+  A positive result is the actual byte count; zero means end of file. LIBSSH2_ERROR_EAGAIN means waiting for readiness and retrying according to the API.
+
   **C implementation:** [sftp.c:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1797)
 
   Source: [sftp.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1793) · [libssh2_sftp.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-255) · [LMX adapter: net.lm2:30760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30760)
@@ -4132,6 +4144,18 @@ The following methods operate on the selected family’s state and data.
   net.ssh\libssh2\sftp_write(input_handle input_buffer input_count)
   ```
 
+  <a id="worked-capi_f73e2d46aa018fb8"></a>
+  **LMX example · `libssh2_sftp_write`**
+
+  payload is the five bytes hello. handle is open for writing.
+
+  ```lm2
+  payload :[]char "hello"
+  net.ssh\libssh2\sftp_write(handle @payload[0] 5)
+  ```
+
+  A positive result may be smaller than size. Continue after the accepted prefix, retaining the buffer for the lifetime required by the API during an unfinished write.
+
   **C implementation:** [sftp.c:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2298)
 
   Source: [sftp.c:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2294) · [libssh2_sftp.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=en#line-267) · [LMX adapter: net.lm2:30702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30702)
@@ -4157,6 +4181,17 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   net.ssh\libssh2\sftp_close_handle(input_handle)
   ```
+
+  <a id="worked-capi_e16496f5ee64722b"></a>
+  **LMX example · `libssh2_sftp_close_handle`**
+
+  All transfers are finished and handle must accept no new work.
+
+  ```lm2
+  net.ssh\libssh2\sftp_close_handle(handle)
+  ```
+
+  Check the result: a nonblocking close may also need continuation after EAGAIN. Only a completed close finishes this protocol stage.
 
   <details>
   <summary>Details from the library documentation</summary>
@@ -4518,14 +4553,14 @@ Settings determine operating mode; error codes and text describe session-operati
               key := "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
               line := "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
           Standard\assert(net.ssh\libssh2\init(0) = 0)
-          session :@net.ssh\libssh2\LIBSSH2_SESSION SshNative\createSession()
+          session :@net.ssh\libssh2\LIBSSH2_SESSION SshNative.createSession()
           Standard\assert(session != 0)
           hosts :@net.ssh\libssh2\LIBSSH2_KNOWNHOSTS net.ssh\libssh2\knownhost_init(session)
           Standard\assert(hosts != 0)
-          Standard\assert(net.ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
-          flags :int (SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519())
-          Standard\assert(net.ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
-          Standard\assert(net.ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
+          Standard\assert(net.ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative.LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
+          flags :int (SshNative.LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative.LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative.LIBSSH2_KNOWNHOST_KEY_ED25519())
+          Standard\assert(net.ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative.LIBSSH2_KNOWNHOST_CHECK_MATCH())
+          Standard\assert(net.ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative.LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
           net.ssh\libssh2\knownhost_free(hosts)
           Standard\assert(net.ssh\libssh2\session_free(session) = 0)
           net.ssh\libssh2\exit()

@@ -26,6 +26,10 @@ ReadHeading:
 
 - [Преобразовать Markdown в HTML](#scenario-more_data_md4c_html)
 
+## Примеры вызовов
+
+[`md_parse`](#worked-capi_30bf1b1fd3228f1f)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -120,9 +124,9 @@ Md4CHtml:
     return: int
     run:
         markdown :[]char "Hello **world** & friends.\n\0"
-        Md4cNative\OutputBuffer: output
+        Md4cNative.OutputBuffer: output
         Standard\memset(@output, 0, sizeof(output))
-        Standard\assert(document.markup\md_html(@markdown[0], (cast: (document.markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)
+        Standard\assert(document.markup\md_html(@markdown[0], (cast: (document.markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative.outputCallback(), @output, 0, 0) = 0)
         Standard\assert(Standard\strcmp(@(output\text[0]), "<p>Hello <strong>world</strong> &amp; friends.</p>\n") = 0)
         Standard\puts("<p>Hello <strong>world</strong> &amp; friends.</p>")
         return: 0
@@ -160,6 +164,19 @@ int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , 
 ```lm2
 document.markup\md4c\md_parse(input_text input_size input_parser input_userdata)
 ```
+
+<a id="worked-capi_30bf1b1fd3228f1f"></a>
+**Пример на LMX · `md_parse`**
+
+Фрагмент передаёт Markdown `*moon*` длиной 6. parser — MD_PARSER с callbacks; userdata здесь 0.
+
+```lm2
+source :[]char "*moon*"
+parser :document.markup\md4c\MD_PARSER
+document.markup\md4c\md_parse(@source[0] 6 @parser 0)
+```
+
+Так можно собрать список headings, не вырезая их regex из HTML. Parser events сообщают структуру; приложение само решает, какой результат построить.
 
 <details>
 <summary>Подробности из документации библиотеки</summary>

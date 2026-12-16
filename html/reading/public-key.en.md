@@ -141,10 +141,18 @@ A detached signature is a separate proof bound to exact bytes. Changing a newlin
 
 ### Derive an Ed25519 keypair from a secret seed
 
-After sodium initialization, seed contains 32 cryptographically random bytes; public_key and secret_key are writable 32- and 64-byte buffers.
+seed is filled with 0..31 so the example repeats. publicKey is 32 bytes and secretKey is 64.
 
 ```lmx
-crypto.libsodium\crypto_sign_seed_keypair(public_key secret_key seed)
+crypto.libsodium\init()
+seed :[32]uchar
+i :size_t 0
+while: i < 32
+    seed[i] := i
+    i += 1
+publicKey :[32]uchar
+secretKey :[64]uchar
+crypto.libsodium\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])
 ```
 
 The same seed reproduces the same keypair. Keep the seed secret; this operation does not add unpredictability to a poor seed.
@@ -159,10 +167,13 @@ These sizes describe libsodium’s Ed25519 API, not every public-key algorithm.
 
 ### Sign bytes without changing the message
 
-signature holds 64 bytes; signature_size points to a writable unsigned long long; message contains length bytes and secret_key is an Ed25519 secret key.
+message is the four bytes Moon. signature holds 64 bytes. secretKey is the Ed25519 secret key.
 
 ```lmx
-crypto.libsodium\crypto_sign_detached(signature signature_size message length secret_key)
+message :[]uchar [77 111 111 110]
+signature :[64]uchar
+signatureSize :ulonglong 0
+crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])
 ```
 
 A detached signature is stored separately. After checking status, transmit the original message and signature; the message has not become encrypted.
@@ -181,10 +192,23 @@ Diffie–Hellman agrees on a shared secret; X25519 applies that idea using Curve
 
 ### Verify with a trusted public key
 
-signature, message and length were received together; an established trust rule already binds public_key to the expected author.
+The fragment builds a keypair from seed 0..31, signs Moon, and checks that signature.
 
 ```lmx
-crypto.libsodium\crypto_sign_verify_detached(signature message length public_key)
+crypto.libsodium\init()
+publicKey :[32]uchar
+secretKey :[64]uchar
+seed :[32]uchar
+i :size_t 0
+while: i < 32
+    seed[i] := i
+    i += 1
+crypto.libsodium\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])
+message :[]uchar [77 111 111 110]
+signature :[64]uchar
+signatureSize :ulonglong 0
+crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])
+crypto.libsodium\crypto_sign_verify_detached(@signature[0] @message[0] 4 @publicKey[0])
 ```
 
 0 means the signature is valid for those bytes and that key. It does not establish that the message’s claims are true or that an unknown key is trustworthy.

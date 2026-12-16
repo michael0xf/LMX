@@ -119,15 +119,15 @@ RetainTinyIncrement:
     run:
         context :number.real\libbf\bf_context_t
         number.real\libbf\bf_t: one epsilon sum difference
-        number.real\context_init(@context LibBfNative\reallocator() 0)
+        number.real\context_init(@context LibBfNative.reallocator() 0)
         number.real\init(@context @one)
         number.real\init(@context @epsilon)
         number.real\init(@context @sum)
         number.real\init(@context @difference)
         Standard\assert(number.real\set_ui(@one 1) = 0 && number.real\set_ui(@epsilon 1) = 0)
-        Standard\assert(number.real\mul_2exp(@epsilon, -100, 256, LibBfNative\roundToNearest()) = 0)
-        Standard\assert(number.real\add(@sum @one @epsilon 256 LibBfNative\roundToNearest()) = 0)
-        Standard\assert(number.real\sub(@difference @sum @one 256 LibBfNative\roundToNearest()) = 0)
+        Standard\assert(number.real\mul_2exp(@epsilon, -100, 256, LibBfNative.roundToNearest()) = 0)
+        Standard\assert(number.real\add(@sum @one @epsilon 256 LibBfNative.roundToNearest()) = 0)
+        Standard\assert(number.real\sub(@difference @sum @one 256 LibBfNative.roundToNearest()) = 0)
         Standard\assert(! number.real\is_zero(@difference) && number.real\cmp_eq(@difference @epsilon))
         number.real\delete(@difference)
         number.real\delete(@sum)

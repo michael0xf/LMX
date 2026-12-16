@@ -95,10 +95,12 @@ Uniform distribution даёт одинаковую вероятность каж
 
 ### Получить secret material
 
-После успешной sodium initialization key — writable native buffer на 32 bytes.
+Фрагмент инициализирует libsodium и заполняет key тридцатью двумя bytes.
 
 ```lmx
-random.libsodium\randombytes_buf(key 32)
+crypto.libsodium\init()
+key :[32]uchar
+random.libsodium\randombytes_buf(@key[0] 32)
 ```
 
 Library заполняет buffer непредсказуемыми bytes. Вводить собственный seed из времени или номера процесса для этой операции не требуется.

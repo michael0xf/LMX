@@ -123,7 +123,15 @@ document.netcdf\nc_inq_varid(file_id @name[0] @variable_out)
 Variable имеет dimensions [time,row,column]. start содержит [2,0,0], count — [1,2,3]; output вмещает шесть double values.
 
 ```lmx
-document.netcdf\netcdf\nc_get_vara_double(file_id variable_id start count output)
+file_id :int
+document.netcdf\netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+name :[]char "temperature\0"
+variable_id :int
+document.netcdf\netcdf\nc_inq_varid(file_id @name[0] @variable_id)
+start :[3]size_t [2 0 0]
+count :[3]size_t [1 2 3]
+output :[6]double
+document.netcdf\netcdf\nc_get_vara_double(file_id variable_id @start[0] @count[0] @output[0])
 ```
 
 Читается только time index 2 и прямоугольник из двух rows, трёх columns. Shape selection не преобразует units и не определяет смысл fill values.

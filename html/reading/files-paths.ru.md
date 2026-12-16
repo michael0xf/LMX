@@ -422,7 +422,8 @@ Lexical path operation работает с characters: соединяет segmen
 Для cwalk выбран UNIX path style; path — C string /sky/moon.txt.
 
 ```lmx
-os.path\cwalk\cwk_path_is_absolute(path)
+path :[]char "/sky/moon.txt\0"
+os.path\cwalk\cwk_path_is_absolute(@path[0])
 ```
 
 Результат истинен по форме path. Операция не утверждает, что файл существует или доступен для чтения.
@@ -437,10 +438,13 @@ is_absolute не открывает файл.
 
 ### Соединить directory и имя
 
-base содержит /sky, name — moon.txt; output — writable buffer вместимостью 64 bytes. Выбран UNIX style.
+base — /sky, leaf — moon.txt, output вмещает 64 bytes.
 
 ```lmx
-os.path\cwalk\cwk_path_join(base name output 64)
+base :[]char "/sky"
+leaf :[]char "moon.txt"
+output :[64]char
+os.path\cwalk\cwk_path_join(@base[0] @leaf[0] @output[0] 64)
 ```
 
 При достаточной вместимости output содержит /sky/moon.txt. Возвращённую требуемую длину используют для проверки возможного усечения.

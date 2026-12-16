@@ -321,7 +321,7 @@ LinearNeuron:
     run:
         sizes :[2]int [1, 1]
         input :[1]double [3]
-        net :@ml.afan_neural_network\NeuralNetwork ml.create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
+        net :@ml.afan_neural_network\NeuralNetwork ml.create_network(2 @sizes[0] AfanNeuralNetworkNative.linearActivation() AfanNeuralNetworkNative.meanSquaredError())
         Standard\assert(net != 0)
         net\layers[1]\neurons[0]\weights[0] := 2
         net\layers[1]\neurons[0]\bias := 1

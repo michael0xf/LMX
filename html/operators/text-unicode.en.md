@@ -234,14 +234,14 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
           output :[4]uint8_t
           codepoint :uint32_t 0
           length :size_t 0
-          Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
+          Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative.PARSERUTILS_OK())
           Standard\assert(codepoint = 0x03bb && length = 2)
           cursor :@uint8_t @output[0]
           length := 4
-          Standard\assert(text.unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
+          Standard\assert(text.unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative.PARSERUTILS_OK())
           Standard\assert(cursor = @output[2])
           Standard\assert(length = 2 && Standard\memcmp(@input[0], @output[0], 2) = 0)
-          Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative\PARSERUTILS_NEEDDATA())
+          Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative.PARSERUTILS_NEEDDATA())
           Standard\puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
           return: 0
   ```
@@ -1255,8 +1255,8 @@ Code-point properties and grapheme, word and line boundaries answer different qu
           marks :[4]char
           text.unicode\init_graphemebreak()
           text.unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
-          Standard\assert(marks[0] = UnibreakNative\GRAPHEMEBREAK_NOBREAK() && marks[1] = UnibreakNative\GRAPHEMEBREAK_INSIDEACHAR())
-          Standard\assert(marks[2] = UnibreakNative\GRAPHEMEBREAK_BREAK() && marks[3] = UnibreakNative\GRAPHEMEBREAK_BREAK())
+          Standard\assert(marks[0] = UnibreakNative.GRAPHEMEBREAK_NOBREAK() && marks[1] = UnibreakNative.GRAPHEMEBREAK_INSIDEACHAR())
+          Standard\assert(marks[2] = UnibreakNative.GRAPHEMEBREAK_BREAK() && marks[3] = UnibreakNative.GRAPHEMEBREAK_BREAK())
           Standard\puts("4 UTF-8 bytes: 2 grapheme clusters")
           return: 0
   ```

@@ -1950,7 +1950,7 @@ PngGrayToRgba:
         uint:
             width := 0
             height := 0
-            error := image.lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative\LCT_GREY() 8)
+            error := image.lodepng_encode_memory(@png @size @gray[0] 4 1 LodepngNative.LCT_GREY() 8)
         if: error != 0
             Standard\free(png)
             return: 1

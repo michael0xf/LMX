@@ -290,10 +290,11 @@ SSH обычно проверяет server через host key, key конкре
 
 ### Прочитать до 1024 bytes
 
-handle — открытый SFTP file после проверки SSH peer и authentication; buffer вмещает 1024 writable bytes.
+buffer вмещает 1024 bytes. handle — открытый SFTP file.
 
 ```lmx
-net.ssh\libssh2\sftp_read(handle buffer 1024)
+buffer :[1024]char
+net.ssh\libssh2\sftp_read(handle @buffer[0] 1024)
 ```
 
 Положительный result — фактическое число bytes; ноль — конец файла. LIBSSH2_ERROR_EAGAIN означает, что нужно дождаться readiness и повторить согласно API.
@@ -308,10 +309,11 @@ net.ssh\libssh2\sftp_read(handle buffer 1024)
 
 ### Передать следующий кусок файла
 
-handle открыт для записи; data содержит size bytes. Это уже согласованная часть file-transfer protocol.
+payload — пять bytes hello. handle открыт для записи.
 
 ```lmx
-net.ssh\libssh2\sftp_write(handle data size)
+payload :[]char "hello"
+net.ssh\libssh2\sftp_write(handle @payload[0] 5)
 ```
 
 Положительный result может быть меньше size. Продолжение учитывает принятый префикс; buffer сохраняют на весь срок, требуемый API при незавершённом write.

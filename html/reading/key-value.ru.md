@@ -324,10 +324,15 @@ Key namespace, система имён keys, помогает понять ср�
 
 ### Передать command как arguments
 
-connection — подключённый blocking Redis context. argv содержит C string pointers GET и moon:name; lengths содержит их byte lengths.
+Фрагмент подключается к 127.0.0.1:6379 и передаёт GET и moon:name отдельными длинами 3 и 9.
 
 ```lmx
-db.redis\hiredis\redisCommandArgv(connection 2 argv lengths)
+connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
+get :[]uchar [71 69 84]
+keyName :[]uchar [109 111 111 110 58 110 97 109 101]
+argv :[2]@uchar [@get[0] @keyName[0]]
+lengths :[2]size_t [3 9]
+db.redis\hiredis\redisCommandArgv(connection 2 @argv[0] @lengths[0])
 ```
 
 Сначала проверяют reply на null, затем его type. Длины отделены от данных, поэтому binary values не обрываются на внутреннем NUL. Полученный reply освобождают после использования.
@@ -342,11 +347,19 @@ Length означает число bytes, а не длину массива argu
 
 ### Поставить два commands подряд
 
-connection — тот же blocking context. first_argv и second_argv — arrays из двух arguments для GET moon:name и GET moon:radius; рядом передаются arrays длин.
+Фрагмент ставит в очередь GET moon:name и GET moon:radius, не ожидая ответа после первой команды.
 
 ```lmx
-db.redis\hiredis\redisAppendCommandArgv(connection 2 first_argv first_lengths)
-db.redis\hiredis\redisAppendCommandArgv(connection 2 second_argv second_lengths)
+connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
+get :[]uchar [71 69 84]
+nameKey :[]uchar [109 111 111 110 58 110 97 109 101]
+radiusKey :[]uchar [109 111 111 110 58 114 97 100 105 117 115]
+firstArgv :[2]@uchar [@get[0] @nameKey[0]]
+secondArgv :[2]@uchar [@get[0] @radiusKey[0]]
+firstLengths :[2]size_t [3 9]
+secondLengths :[2]size_t [3 11]
+db.redis\hiredis\redisAppendCommandArgv(connection 2 @firstArgv[0] @firstLengths[0])
+db.redis\hiredis\redisAppendCommandArgv(connection 2 @secondArgv[0] @secondLengths[0])
 ```
 
 После двух успешных appends ожидаются два replies. Это pipeline — несколько отправляемых запросов без ожидания после каждого, а не одна atomic transaction.
@@ -365,10 +378,18 @@ Round trip — путь запроса к server и ответа обратно.
 
 ### Получить очередной reply
 
-Два commands уже поставлены в pipeline. reply_out указывает на writable reply pointer.
+Фрагмент ставит один GET и забирает первый reply.
 
 ```lmx
-db.redis\hiredis\redisGetReply(connection reply_out)
+connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
+get :[]uchar [71 69 84]
+keyName :[]uchar [109 111 111 110 58 110 97 109 101]
+argv :[2]@uchar [@get[0] @keyName[0]]
+lengths :[2]size_t [3 9]
+
+db.redis\hiredis\redisAppendCommandArgv(connection 2 @argv[0] @lengths[0])
+reply :@
+db.redis\hiredis\redisGetReply(connection @reply)
 ```
 
 При успехе приходит reply первого command. Для второго нужен следующий get; каждый полученный reply освобождают через freeReplyObject после использования.

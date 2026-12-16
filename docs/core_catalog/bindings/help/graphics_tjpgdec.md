@@ -114,12 +114,12 @@ MoreSystemsJpegBlocks:
     run:
         decoder :image.tjpgdec\JDEC
         workspace :[4096]uchar
-        TjpgNative\Transfer: io
+        TjpgNative.Transfer: io
         io\offset := 0
         io\pixels := 0
-        Standard\assert(image.tjpgdec\jd_prepare(@decoder TjpgNative\inputCallback() @workspace[0] 4096 @io) = TjpgNative\JDR_OK())
+        Standard\assert(image.tjpgdec\jd_prepare(@decoder TjpgNative.inputCallback() @workspace[0] 4096 @io) = TjpgNative.JDR_OK())
         Standard\assert(decoder\width = 8 && decoder\height = 8)
-        Standard\assert(image.tjpgdec\jd_decomp(@decoder TjpgNative\outputCallback() 0) = TjpgNative\JDR_OK())
+        Standard\assert(image.tjpgdec\jd_decomp(@decoder TjpgNative.outputCallback() 0) = TjpgNative.JDR_OK())
         Standard\assert(io\pixels = 64)
         Standard\puts("TJpgDec: 64 RGB pixels received")
         return: 0

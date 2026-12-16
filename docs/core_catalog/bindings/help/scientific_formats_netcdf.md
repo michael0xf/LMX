@@ -31,19 +31,19 @@ Code `NC_ENOTVAR` (−49) indicates an absent name. Read the identifier only on 
 
 [`nc_free_string`](#worked-capi_955e3e5d165f1f62) · [`nc_free_vlen`](#worked-capi_74a7071b00924fa1) · [`nc_get_att`](#worked-capi_ec90447970c63479) · [`nc_get_var`](#worked-capi_80ad593fed319566)
 
-[`nc_get_var1`](#worked-capi_a471243a43cccbbb) · [`nc_get_vara`](#worked-capi_3331d2877bd62314) · [`nc_get_varm`](#worked-capi_4458c297146ec4d4) · [`nc_get_vars`](#worked-capi_e8141bdc3075ef89)
+[`nc_get_var1`](#worked-capi_a471243a43cccbbb) · [`nc_get_vara`](#worked-capi_3331d2877bd62314) · [`nc_get_vara_double`](#worked-capi_9303683bf308d7f0) · [`nc_get_varm`](#worked-capi_4458c297146ec4d4)
 
-[`nc_inq_attlen`](#worked-capi_063563c6093871fa) · [`nc_inq_compound_size`](#worked-capi_0ca9c5eb5fd63b37) · [`nc_inq_dimlen`](#worked-capi_23dfbdd1c1a18237) · [`nc_inq_libvers`](#worked-capi_9a20060c44cb1494)
+[`nc_get_vars`](#worked-capi_e8141bdc3075ef89) · [`nc_inq_attlen`](#worked-capi_063563c6093871fa) · [`nc_inq_compound_size`](#worked-capi_0ca9c5eb5fd63b37) · [`nc_inq_dimlen`](#worked-capi_23dfbdd1c1a18237)
 
-[`nc_insert_enum`](#worked-capi_a4d3e31cc08e79af) · [`nc_put_att_text`](#worked-capi_090a6d7088166c4a) · [`nc_put_var`](#worked-capi_fbb74916c051a8c7) · [`nc_put_var1`](#worked-capi_0e65af8e3e8bb5d8)
+[`nc_inq_libvers`](#worked-capi_9a20060c44cb1494) · [`nc_insert_enum`](#worked-capi_a4d3e31cc08e79af) · [`nc_put_att_text`](#worked-capi_090a6d7088166c4a) · [`nc_put_var`](#worked-capi_fbb74916c051a8c7)
 
-[`nc_put_vara`](#worked-capi_c839cd27849faf59) · [`nc_put_vars`](#worked-capi_cbe044c35f1a5049) · [`nc_put_vlen_element`](#worked-capi_d846a8435725ec33) · [`nc_rc_get`](#worked-capi_d543c83e660c4612)
+[`nc_put_var1`](#worked-capi_0e65af8e3e8bb5d8) · [`nc_put_vara`](#worked-capi_c839cd27849faf59) · [`nc_put_vars`](#worked-capi_cbe044c35f1a5049) · [`nc_put_vlen_element`](#worked-capi_d846a8435725ec33)
 
-[`nc_rename_var`](#worked-capi_8ed84bddddd0cca2) · [`nc_set_meta_block_size`](#worked-capi_9d464f50b7e6f1ea) · [`ncabort`](#worked-capi_b335966267a3c2e3) · [`ncaux_parse_provenance`](#worked-capi_efdddc69cc41b8fd)
+[`nc_rc_get`](#worked-capi_d543c83e660c4612) · [`nc_rename_var`](#worked-capi_8ed84bddddd0cca2) · [`nc_set_meta_block_size`](#worked-capi_9d464f50b7e6f1ea) · [`ncabort`](#worked-capi_b335966267a3c2e3)
 
-[`ncaux_plugin_path_stringlen`](#worked-capi_0a93cb48c4b246cc) · [`ncrecget`](#worked-capi_8c40be87d49f1d65) · [`ncrecput`](#worked-capi_ff7c2f6b919d93f9) · [`nctypelen`](#worked-capi_4df8717902fc9622)
+[`ncaux_parse_provenance`](#worked-capi_efdddc69cc41b8fd) · [`ncaux_plugin_path_stringlen`](#worked-capi_0a93cb48c4b246cc) · [`ncrecget`](#worked-capi_8c40be87d49f1d65) · [`ncrecput`](#worked-capi_ff7c2f6b919d93f9)
 
-[`vssetlength`](#worked-capi_b8767810bf7c623a)
+[`nctypelen`](#worked-capi_4df8717902fc9622) · [`vssetlength`](#worked-capi_b8767810bf7c623a)
 
 ## Reading the reference
 
@@ -7763,6 +7763,25 @@ EXTERNL int nc_get_vara_double ( int ncid , int varid , const size_t * startp , 
 document.netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp input_countp input_ip)
 ```
 
+<a id="worked-capi_9303683bf308d7f0"></a>
+**LMX example · `nc_get_vara_double`**
+
+The variable has dimensions [time,row,column]. start contains [2,0,0], count contains [1,2,3], and output holds six double values.
+
+```lm2
+file_id :int
+document.netcdf\netcdf\nc_open("readings.nc" NetcdfNative.NC_NOWRITE() @file_id)
+name :[]char "temperature\0"
+variable_id :int
+document.netcdf\netcdf\nc_inq_varid(file_id @name[0] @variable_id)
+start :[3]size_t [2 0 0]
+count :[3]size_t [1 2 3]
+output :[6]double
+document.netcdf\netcdf\nc_get_vara_double(file_id variable_id @start[0] @count[0] @output[0])
+```
+
+This reads only time index 2 and a rectangle of two rows and three columns. Shape selection neither converts units nor interprets fill values.
+
 **C implementation:** [dvarget.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-808)
 
 Source: [netcdf.h:1439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1439) · [LMX adapter: document.lm2:74006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-74006) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=en#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
@@ -14774,17 +14793,17 @@ NetcdfValues:
         [3]int:
             input := [5, 10, 15]
             output
-        Standard\assert(document.netcdf\nc_create("readings.nc", NetcdfNative\NC_CLOBBER(), @file) = NetcdfNative\NC_NOERR())
-        Standard\assert(document.netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative\NC_NOERR())
-        Standard\assert(document.netcdf\nc_def_var(file, "readings", NetcdfNative\NC_INT(), 1, @dimension, @variable) = NetcdfNative\NC_NOERR())
-        Standard\assert(document.netcdf\nc_enddef(file) = NetcdfNative\NC_NOERR())
-        Standard\assert(document.netcdf\nc_put_var_int(file, variable, @input[0]) = NetcdfNative\NC_NOERR())
-        Standard\assert(document.netcdf\nc_close(file) = NetcdfNative\NC_NOERR())
-        Standard\assert(document.netcdf\nc_open("readings.nc", NetcdfNative\NC_NOWRITE(), @file) = NetcdfNative\NC_NOERR())
-        Standard\assert(document.netcdf\nc_inq_varid(file, "readings", @variable) = NetcdfNative\NC_NOERR())
-        Standard\assert(document.netcdf\nc_get_var_int(file, variable, @output[0]) = NetcdfNative\NC_NOERR())
+        Standard\assert(document.netcdf\nc_create("readings.nc", NetcdfNative.NC_CLOBBER(), @file) = NetcdfNative.NC_NOERR())
+        Standard\assert(document.netcdf\nc_def_dim(file, "sample", 3, @dimension) = NetcdfNative.NC_NOERR())
+        Standard\assert(document.netcdf\nc_def_var(file, "readings", NetcdfNative.NC_INT(), 1, @dimension, @variable) = NetcdfNative.NC_NOERR())
+        Standard\assert(document.netcdf\nc_enddef(file) = NetcdfNative.NC_NOERR())
+        Standard\assert(document.netcdf\nc_put_var_int(file, variable, @input[0]) = NetcdfNative.NC_NOERR())
+        Standard\assert(document.netcdf\nc_close(file) = NetcdfNative.NC_NOERR())
+        Standard\assert(document.netcdf\nc_open("readings.nc", NetcdfNative.NC_NOWRITE(), @file) = NetcdfNative.NC_NOERR())
+        Standard\assert(document.netcdf\nc_inq_varid(file, "readings", @variable) = NetcdfNative.NC_NOERR())
+        Standard\assert(document.netcdf\nc_get_var_int(file, variable, @output[0]) = NetcdfNative.NC_NOERR())
         Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
-        Standard\assert(document.netcdf\nc_close(file) = NetcdfNative\NC_NOERR() && Standard\remove("readings.nc") = 0)
+        Standard\assert(document.netcdf\nc_close(file) = NetcdfNative.NC_NOERR() && Standard\remove("readings.nc") = 0)
         Standard\puts("netCDF readings: 5, 10, 15")
         return: 0
 ```

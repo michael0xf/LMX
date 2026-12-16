@@ -135,10 +135,12 @@ A renderer converts parsed structure to HTML or another format. The same parser 
 
 ### Parse structure without rendering HTML
 
-source contains Markdown and source_size is its length. parser is an MD_PARSER with block, span and text callbacks; userdata holds traversal state.
+The fragment passes the Markdown `*moon*` with length 6. parser is an MD_PARSER with callbacks; userdata here is 0.
 
 ```lmx
-document.markup\md4c\md_parse(source source_size parser userdata)
+source :[]char "*moon*"
+parser :document.markup\md4c\MD_PARSER
+document.markup\md4c\md_parse(@source[0] 6 @parser 0)
 ```
 
 This can collect headings without extracting them from HTML with a regex. Parser events describe structure; the application chooses what result to build.

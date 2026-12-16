@@ -30,11 +30,13 @@ IsNonblocking:
 
 [`libssh2_channel_free`](#worked-capi_f1699f30b1988a24) · [`libssh2_channel_set_blocking`](#worked-capi_076f159eff9774af) · [`libssh2_publickey_shutdown`](#worked-capi_4a312f4dbe0b3300) · [`libssh2_session_banner_get`](#worked-capi_6e6338cbe1ee54d4)
 
-[`libssh2_session_banner_set`](#worked-capi_d49326b6895bfa61) · [`libssh2_session_free`](#worked-capi_b648ae195fcbd073) · [`libssh2_session_handshake`](#worked-capi_0f77e79cdd32c328) · [`libssh2_sftp_get_channel`](#worked-capi_1f9eb3e647267e4f)
+[`libssh2_session_banner_set`](#worked-capi_d49326b6895bfa61) · [`libssh2_session_free`](#worked-capi_b648ae195fcbd073) · [`libssh2_session_handshake`](#worked-capi_0f77e79cdd32c328) · [`libssh2_sftp_close_handle`](#worked-capi_e16496f5ee64722b)
 
-[`libssh2_sftp_init`](#worked-capi_dcb0478dd26d6763) · [`libssh2_sftp_shutdown`](#worked-capi_366f8f706ec4ad61) · [`libssh2_sftp_tell`](#worked-capi_94d3e65703ee3026) · [`libssh2_userauth_authenticated`](#worked-capi_dcbe8b7dab6343f5)
+[`libssh2_sftp_get_channel`](#worked-capi_1f9eb3e647267e4f) · [`libssh2_sftp_init`](#worked-capi_dcb0478dd26d6763) · [`libssh2_sftp_read`](#worked-capi_93a9ba4deae5aca9) · [`libssh2_sftp_shutdown`](#worked-capi_366f8f706ec4ad61)
 
-[`libssh2_version`](#worked-capi_9de08b4af9d25c94) · [`session_init_ex`](#worked-capi_1db83bfcf9a7d16e)
+[`libssh2_sftp_tell`](#worked-capi_94d3e65703ee3026) · [`libssh2_sftp_write`](#worked-capi_f73e2d46aa018fb8) · [`libssh2_userauth_authenticated`](#worked-capi_dcbe8b7dab6343f5) · [`libssh2_version`](#worked-capi_9de08b4af9d25c94)
+
+[`session_init_ex`](#worked-capi_1db83bfcf9a7d16e)
 
 ## Как читать справку
 
@@ -2227,14 +2229,14 @@ MoreSystemsSshKnownHost:
             key := "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
             line := "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
         Standard\assert(net.ssh\libssh2\init(0) = 0)
-        session :@net.ssh\libssh2\LIBSSH2_SESSION SshNative\createSession()
+        session :@net.ssh\libssh2\LIBSSH2_SESSION SshNative.createSession()
         Standard\assert(session != 0)
         hosts :@net.ssh\libssh2\LIBSSH2_KNOWNHOSTS net.ssh\libssh2\knownhost_init(session)
         Standard\assert(hosts != 0)
-        Standard\assert(net.ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
-        flags :int (SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519())
-        Standard\assert(net.ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
-        Standard\assert(net.ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
+        Standard\assert(net.ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative.LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
+        flags :int (SshNative.LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative.LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative.LIBSSH2_KNOWNHOST_KEY_ED25519())
+        Standard\assert(net.ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative.LIBSSH2_KNOWNHOST_CHECK_MATCH())
+        Standard\assert(net.ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative.LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
         net.ssh\libssh2\knownhost_free(hosts)
         Standard\assert(net.ssh\libssh2\session_free(session) = 0)
         net.ssh\libssh2\exit()
@@ -4674,6 +4676,17 @@ LIBSSH2_API int libssh2_sftp_close_handle ( LIBSSH2_SFTP_HANDLE * handle )
 net.ssh\libssh2\sftp_close_handle(input_handle)
 ```
 
+<a id="worked-capi_e16496f5ee64722b"></a>
+**Пример на LMX · `libssh2_sftp_close_handle`**
+
+Все transfers закончены; handle больше не должен принимать новую работу.
+
+```lm2
+net.ssh\libssh2\sftp_close_handle(handle)
+```
+
+Проверяют result: nonblocking close тоже может потребовать продолжения после EAGAIN. Только завершённое закрытие освобождает этот этап protocol.
+
 <details>
 <summary>Подробности из документации библиотеки</summary>
 
@@ -5153,6 +5166,18 @@ LIBSSH2_API ssize_t libssh2_sftp_read ( LIBSSH2_SFTP_HANDLE * handle , char * bu
 ```lm2
 net.ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
 ```
+
+<a id="worked-capi_93a9ba4deae5aca9"></a>
+**Пример на LMX · `libssh2_sftp_read`**
+
+buffer вмещает 1024 bytes. handle — открытый SFTP file.
+
+```lm2
+buffer :[1024]char
+net.ssh\libssh2\sftp_read(handle @buffer[0] 1024)
+```
+
+Положительный result — фактическое число bytes; ноль — конец файла. LIBSSH2_ERROR_EAGAIN означает, что нужно дождаться readiness и повторить согласно API.
 
 **Реализация C:** [sftp.c:1797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1797)
 
@@ -5639,6 +5664,18 @@ LIBSSH2_API ssize_t libssh2_sftp_write ( LIBSSH2_SFTP_HANDLE * handle , const ch
 ```lm2
 net.ssh\libssh2\sftp_write(input_handle input_buffer input_count)
 ```
+
+<a id="worked-capi_f73e2d46aa018fb8"></a>
+**Пример на LMX · `libssh2_sftp_write`**
+
+payload — пять bytes hello. handle открыт для записи.
+
+```lm2
+payload :[]char "hello"
+net.ssh\libssh2\sftp_write(handle @payload[0] 5)
+```
+
+Положительный result может быть меньше size. Продолжение учитывает принятый префикс; buffer сохраняют на весь срок, требуемый API при незавершённом write.
 
 **Реализация C:** [sftp.c:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2298)
 

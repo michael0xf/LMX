@@ -1395,7 +1395,7 @@ AttributeTableRoundtrip:
     run:
         table :geo.shapelib\DBFHandle geo.DBFCreate("attributes.dbf")
         Standard\assert(table != 0)
-        Standard\assert(geo.DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
+        Standard\assert(geo.DBFAddField(table "HEIGHT" ShapelibNative.doubleField() 10 2) = 0)
         Standard\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
         geo.DBFClose(table)
         table := geo.DBFOpen("attributes.dbf" "rb")

@@ -196,10 +196,12 @@ A CAN bus defines shared-medium access and arbitration, selecting a sender when 
 
 ### Read two adjacent registers
 
-device is a configured nanoMODBUS context for a teaching device; registers is a writable two-element uint16_t array. Read protocol addresses 10 and 11.
+registers holds two uint16_t values. Addresses 10 and 11 are read.
 
 ```lmx
-net.modbus\nanomodbus\nmbs_read_holding_registers(device 10 2 registers)
+device :net.modbus\nanomodbus\nmbs_t
+registers :[2]uint16_t
+net.modbus\nanomodbus\nmbs_read_holding_registers(@device 10 2 @registers[0])
 ```
 
 Check the result before reading the array. In this example’s contract, the first register stores count and the second capacity; the protocol does not supply these meanings.
@@ -217,7 +219,8 @@ The call uses protocol addresses, not printed 4xxxx labels from other manuals.
 The same teaching contract permits writing count at register address 10; the new value is 8.
 
 ```lmx
-net.modbus\nanomodbus\nmbs_write_single_register(device 10 8)
+device :net.modbus\nanomodbus\nmbs_t
+net.modbus\nanomodbus\nmbs_write_single_register(@device 10 8)
 ```
 
 Success concerns the Modbus operation. The physical meaning of 8 and whether the state is permitted come from the device’s specification.
@@ -239,7 +242,8 @@ A value spanning registers needs an agreed word and byte order. A measurement ad
 device is initialized; the read timeout uses milliseconds.
 
 ```lmx
-net.modbus\nanomodbus\nmbs_set_read_timeout(device 1000)
+device :net.modbus\nanomodbus\nmbs_t
+net.modbus\nanomodbus\nmbs_set_read_timeout(@device 1000)
 ```
 
 1000 milliseconds is one second. A waiting limit does not turn a missing response into a zero measurement; the application retains a separate status.

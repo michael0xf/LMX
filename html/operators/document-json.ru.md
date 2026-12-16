@@ -208,7 +208,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
           tokens :@document.json\jsmn\jsmntok_t Standard\malloc(8 * sizeof(document.json\jsmn\jsmntok_t))
           Standard\assert(tokens != 0)
           document.json\jsmn_init(@parser)
-          Standard\assert(document.json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative\JSMN_ERROR_PART())
+          Standard\assert(document.json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative.JSMN_ERROR_PART())
           count :int document.json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
           Standard\assert(count = 5)
           Standard\free(tokens)
@@ -347,9 +347,9 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
               validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
               nameKey := "name\0"
               countKey := "count\0"
-          invalid :@document.json\jansson\json_t document.json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+          invalid :@document.json\jansson\json_t document.json\loads(@duplicateKeysJson[0], JanssonNative.JSON_REJECT_DUPLICATES(), 0)
           Standard\assert(invalid = 0)
-          root :@document.json\jansson\json_t document.json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+          root :@document.json\jansson\json_t document.json\loads(@validJson[0], JanssonNative.JSON_REJECT_DUPLICATES(), 0)
           Standard\assert(root != 0)
           const: name :@char document.json\string_value(document.json\object_get(root, @nameKey[0]))
           Standard\assert(name != 0 && Standard\strcmp(name, "α") = 0)

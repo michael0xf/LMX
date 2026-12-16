@@ -142,7 +142,7 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
               x := [1]
               residual
           work :[8]double
-          status :int math.fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+          status :int math.fit\hybrd1(CminpackNative.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
           Standard\assert(status = 1)
           Standard\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)
           Standard\assert(math.fabs(residual[0]) < 1e-12)
@@ -482,8 +482,8 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
           parameters :[2]double [0, 0]
           result :math.fit\cmpfit\mp_result
           Standard\memset(@result 0 sizeof(result))
-          status :int math.fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
-          Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
+          status :int math.fit\mpfit(CmpfitNative.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+          Standard\assert(status >= CmpfitNative.chiConverged() && status <= CmpfitNative.directionConverged())
           Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
           Standard\assert(result\bestnorm < 1e-18)
           Standard\puts("fitted calibration: y = 1 + 2*x")

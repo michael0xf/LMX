@@ -27,7 +27,9 @@ ModbusChecksum:
 
 ## Примеры вызовов
 
-[`nmbs_receive_raw_pdu_response`](#worked-capi_c6ee27c00e06ebbe) · [`nmbs_strerror`](#worked-capi_3ba89788dff69a56) · [`nmbs_write_single_coil`](#worked-capi_429f92611ca5076b)
+[`nmbs_read_holding_registers`](#worked-capi_3c2112b0822b51ca) · [`nmbs_receive_raw_pdu_response`](#worked-capi_c6ee27c00e06ebbe) · [`nmbs_set_read_timeout`](#worked-capi_649c240b0b841837) · [`nmbs_strerror`](#worked-capi_3ba89788dff69a56)
+
+[`nmbs_write_single_coil`](#worked-capi_429f92611ca5076b) · [`nmbs_write_single_register`](#worked-capi_9660b78995c131cb)
 
 ## Как читать справку
 
@@ -467,6 +469,19 @@ nmbs_error nmbs_read_holding_registers ( nmbs_t * nmbs , uint16_t address , uint
 net.modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
 ```
 
+<a id="worked-capi_3c2112b0822b51ca"></a>
+**Пример на LMX · `nmbs_read_holding_registers`**
+
+registers вмещает два uint16_t. Читаются addresses 10 и 11.
+
+```lm2
+device :net.modbus\nanomodbus\nmbs_t
+registers :[2]uint16_t
+net.modbus\nanomodbus\nmbs_read_holding_registers(@device 10 2 @registers[0])
+```
+
+Результат проверяют до чтения array. По договору нашего примера первый register хранит count, второй capacity; protocol сам не сообщает эти meanings.
+
 **Реализация C:** [nanomodbus.c:2021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2021)
 
 Источник: [nanomodbus.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-372) · [LMX adapter: net.lm2:26686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686) · [nanomodbus.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-380) · [LMX adapter: net.lm2:26686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686)
@@ -848,6 +863,18 @@ void nmbs_set_read_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 net.modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
 ```
 
+<a id="worked-capi_649c240b0b841837"></a>
+**Пример на LMX · `nmbs_set_read_timeout`**
+
+device уже создан; read timeout задаётся в milliseconds.
+
+```lm2
+device :net.modbus\nanomodbus\nmbs_t
+net.modbus\nanomodbus\nmbs_set_read_timeout(@device 1000)
+```
+
+1000 milliseconds — одна секунда. Предел ожидания не превращает отсутствующий ответ в нулевое измерение; application сохраняет отдельный status.
+
 **Реализация C:** [nanomodbus.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-252)
 
 Источник: [nanomodbus.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-278) · [LMX adapter: net.lm2:26458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458) · [nanomodbus.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-285) · [LMX adapter: net.lm2:26458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458)
@@ -1082,6 +1109,18 @@ nmbs_error nmbs_write_single_register ( nmbs_t * nmbs , uint16_t address , uint1
 ```lm2
 net.modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
 ```
+
+<a id="worked-capi_9660b78995c131cb"></a>
+**Пример на LMX · `nmbs_write_single_register`**
+
+Тот же учебный contract разрешает записывать count в register address 10; новое значение равно 8.
+
+```lm2
+device :net.modbus\nanomodbus\nmbs_t
+net.modbus\nanomodbus\nmbs_write_single_register(@device 10 8)
+```
+
+Успех относится к Modbus operation. Связь числа 8 с физическим смыслом и допустимостью состояния задаётся документацией устройства.
 
 **Реализация C:** [nanomodbus.c:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2053)
 

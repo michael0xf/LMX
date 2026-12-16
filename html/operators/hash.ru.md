@@ -175,6 +175,18 @@
   hash.xxhash_modern\XXH32_reset(input_statePtr input_seed)
   ```
 
+  <a id="worked-capi_7ed9c99e4054dc25"></a>
+  **Пример на LMX · `XXH32_reset`**
+
+  Фрагмент выделяет XXH32 state через XXH32_createState и начинает hash с seed 0. `seed` — начальное значение hash.
+
+  ```lm2
+  state :@hash.xxhash_modern\XXH32_state_t hash.xxhash_modern\XXH32_createState()
+  hash.xxhash_modern\XXH32_reset(state 0)
+  ```
+
+  Reset начинает новый hash, а не добавляет bytes к предыдущему. Его код возврата проверяют до update.
+
   <details>
   <summary>Подробности из документации библиотеки</summary>
 
@@ -209,6 +221,23 @@
   ```lm2
   hash.xxhash_modern\XXH32_update(input_statePtr input_input input_length)
   ```
+
+  <a id="worked-capi_afd807ac54ad629a"></a>
+  **Пример на LMX · `XXH32_update`**
+
+  state успешно сброшен с seed 0; first содержит a, second — bc.
+
+  ```lm2
+  state :@hash.xxhash_modern\XXH32_state_t hash.xxhash_modern\XXH32_createState()
+  hash.xxhash_modern\XXH32_reset(state 0)
+  first :[]uchar [97]
+  second :[]uchar [98 99]
+  hash.xxhash_modern\XXH32_update(state @first[0] 1)
+  hash.xxhash_modern\XXH32_update(state @second[0] 2)
+  hash.xxhash_modern\XXH32_digest(state)
+  ```
+
+  После успешных updates итог равен one-shot hash bytes abc. Границы кусков не меняют сообщение; другой порядок bytes меняет его.
 
   <details>
   <summary>Подробности из документации библиотеки</summary>
@@ -3996,6 +4025,18 @@
   hash.xxhash_modern\XXH32(input_input input_length input_seed)
   ```
 
+  <a id="worked-capi_327485432ae5d732"></a>
+  **Пример на LMX · `XXH32`**
+
+  data содержит ровно три bytes abc. Seed, начальное значение выбранного hash algorithm, здесь равен нулю.
+
+  ```lm2
+  data :[]uchar [97 98 99]
+  hash.xxhash_modern\XXH32(@data[0] 3 0)
+  ```
+
+  XXH32 выдаёт 32-bit hash. Совпавший hash помогает найти кандидата, но после него keys всё равно сравнивают полностью.
+
   <details>
   <summary>Подробности из документации библиотеки</summary>
 
@@ -4082,17 +4123,19 @@
   <a id="worked-capi_b75898e006e14d91"></a>
   **Пример на LMX · `XXH32_digest`**
 
-  Соберём входные данные для `XXH32_digest` в одном описании метода.
+  state успешно сброшен с seed 0; first содержит a, second — bc.
 
   ```lm2
-  ReadXXH32Digest:
-      const: statePtr :@hash.xxhash_modern\XXH32_state_t
-      return: hash.xxhash_modern\XXH_PUREF_XXH32_hash_t
-      run:
-          return: hash.xxhash_modern\XXH32_digest(statePtr)
+  state :@hash.xxhash_modern\XXH32_state_t hash.xxhash_modern\XXH32_createState()
+  hash.xxhash_modern\XXH32_reset(state 0)
+  first :[]uchar [97]
+  second :[]uchar [98 99]
+  hash.xxhash_modern\XXH32_update(state @first[0] 1)
+  hash.xxhash_modern\XXH32_update(state @second[0] 2)
+  hash.xxhash_modern\XXH32_digest(state)
   ```
 
-  При вызове `run` получим значение типа `XXH_PUREF_XXH32_hash_t`. Его можно передать следующему методу с таким же типом входа.
+  После успешных updates итог равен one-shot hash bytes abc. Границы кусков не меняют сообщение; другой порядок bytes меняет его.
 
   <details>
   <summary>Подробности из документации библиотеки</summary>
@@ -4430,7 +4473,7 @@ TextHash:
       run:
           name :[]char "asset/texture.png"
           value :hash.xxhash_modern\XXH128_hash_t hash.XXH3_128bits(@name[0] 17)
-          XxhashNative\Canonical128: bytes
+          XxhashNative.Canonical128: bytes
           hash.XXH128_canonicalFromHash(@bytes value)
           restored :hash.xxhash_modern\XXH128_hash_t hash.XXH128_hashFromCanonical(@bytes)
           if: restored\low64 != value\low64 || restored\high64 != value\high64

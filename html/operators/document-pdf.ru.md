@@ -98,7 +98,7 @@
           Standard\assert(document.pdf\pdf_set_font(pdfDocument, "Courier") = 0)
           page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdf_append_page(pdfDocument)
           Standard\assert(page != 0)
-          Standard\assert(document.pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
+          Standard\assert(document.pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative.PDF_BLACK()) = 0)
           Standard\assert(document.pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
           Standard\assert(document.pdf\pdf_save_file(pdfDocument, file) = 0)
           Standard\rewind(file)
@@ -166,6 +166,19 @@
   ```lm2
   document.pdf\pdfgen\pdf_save(input_pdf input_filename)
   ```
+
+  <a id="worked-capi_eb75225f4319609c"></a>
+  **Пример на LMX · `pdf_save`**
+
+  Фрагмент создаёт документ и сохраняет его в moon.pdf.
+
+  ```lm2
+  pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdfgen\pdf_create(200 100 0)
+  filename :[]char "moon.pdf\0"
+  document.pdf\pdfgen\pdf_save(pdf @filename[0])
+  ```
+
+  Проверяется код сохранения. Успешная запись файла не заменяет проверки шрифтов, reading order и пробной печати; document затем освобождают отдельной операцией.
 
   **Реализация C:** [pdfgen.c:1130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1130)
 
@@ -3957,6 +3970,19 @@ PdfArraySize:
   ```lm2
   document.pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
   ```
+
+  <a id="worked-capi_02378b6a48c3d7be"></a>
+  **Пример на LMX · `pdf_add_line`**
+
+  Фрагмент создаёт страницу 200×100 и рисует отрезок цветом PDF_BLACK.
+
+  ```lm2
+  pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdfgen\pdf_create(200 100 0)
+  page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdfgen\pdf_append_page(pdf)
+  document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())
+  ```
+
+  Получается горизонтальный отрезок длиной 100 points и толщиной 2 points. Оба конца имеют одинаковый y = 40.
 
   **Реализация C:** [pdfgen.c:1786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-1786)
 

@@ -84,14 +84,14 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
       return: int
       run:
           parser :document.markup\expat\XML_Parser document.markup\XML_ParserCreate(0)
-          ExpatNative\Events: events
+          ExpatNative.Events: events
           Standard\memset(@events, 0, sizeof(events))
           Standard\assert(parser != 0)
           document.markup\XML_SetUserData(parser, @events)
-          document.markup\XML_SetElementHandler(parser, ExpatNative\startCallback(), ExpatNative\endCallback())
-          document.markup\XML_SetCharacterDataHandler(parser, ExpatNative\textCallback())
-          Standard\assert(document.markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative\XML_FALSE()) = ExpatNative\XML_STATUS_OK())
-          Standard\assert(document.markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative\XML_TRUE()) = ExpatNative\XML_STATUS_OK())
+          document.markup\XML_SetElementHandler(parser, ExpatNative.startCallback(), ExpatNative.endCallback())
+          document.markup\XML_SetCharacterDataHandler(parser, ExpatNative.textCallback())
+          Standard\assert(document.markup\XML_Parse(parser, "<root><value>4", 14, ExpatNative.XML_FALSE()) = ExpatNative.XML_STATUS_OK())
+          Standard\assert(document.markup\XML_Parse(parser, "2</value></root>", 16, ExpatNative.XML_TRUE()) = ExpatNative.XML_STATUS_OK())
           Standard\assert(events\starts = 2 && events\depth = 0 && Standard\strcmp(@(events\text[0]), "42") = 0)
           document.markup\XML_ParserFree(parser)
           Standard\puts("Expat: 2 elements, text 42")
@@ -566,16 +566,16 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
       return: int
       run:
           output :@document.markup\gumbo\GumboOutput document.markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
-          Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
-          @GumboNative\Node:
-              body := (cast: (@(GumboNative\Node)) output\root\v\element\children\data[1])
-              paragraph := (cast: (@(GumboNative\Node)) body\v\element\children\data[0])
-              text := (cast: (@(GumboNative\Node)) paragraph\v\element\children\data[0])
-          Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
+          Standard\assert(output != 0 && output\root\v\element\tag = GumboNative.GUMBO_TAG_HTML())
+          @GumboNative.Node:
+              body := (cast: (@(GumboNative.Node)) output\root\v\element\children\data[1])
+              paragraph := (cast: (@(GumboNative.Node)) body\v\element\children\data[0])
+              text := (cast: (@(GumboNative.Node)) paragraph\v\element\children\data[0])
+          Standard\assert(body\v\element\tag = GumboNative.GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative.GUMBO_TAG_P())
           id :@document.markup\gumbo\GumboAttribute document.markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
           Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
-          Standard\assert(text\type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
-          document.markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
+          Standard\assert(text\type = GumboNative.GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
+          document.markup\gumbo_destroy_output(GumboNative.defaultOptions(), output)
           Standard\puts("paragraph notice: A&B")
           return: 0
   ```
@@ -632,6 +632,19 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ```lm2
   document.markup\md4c\md_parse(input_text input_size input_parser input_userdata)
   ```
+
+  <a id="worked-capi_30bf1b1fd3228f1f"></a>
+  **Пример на LMX · `md_parse`**
+
+  Фрагмент передаёт Markdown `*moon*` длиной 6. parser — MD_PARSER с callbacks; userdata здесь 0.
+
+  ```lm2
+  source :[]char "*moon*"
+  parser :document.markup\md4c\MD_PARSER
+  document.markup\md4c\md_parse(@source[0] 6 @parser 0)
+  ```
+
+  Так можно собрать список headings, не вырезая их regex из HTML. Parser events сообщают структуру; приложение само решает, какой результат построить.
 
   <details>
   <summary>Подробности из документации библиотеки</summary>
@@ -702,12 +715,12 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
           while: input[i] != 0
               event := document.markup\yxml_parse(@parser, input[i])
               Standard\assert(event >= 0)
-              if: event = YxmlNative\YXML_ELEMSTART()
+              if: event = YxmlNative.YXML_ELEMSTART()
                   starts := starts + 1
-              if: event = YxmlNative\YXML_ELEMEND()
+              if: event = YxmlNative.YXML_ELEMEND()
                   ends := ends + 1
               i := i + 1
-          Standard\assert(document.markup\yxml_eof(@parser) = YxmlNative\YXML_OK())
+          Standard\assert(document.markup\yxml_eof(@parser) = YxmlNative.YXML_OK())
           Standard\assert(starts = 3 && ends = 3)
           document.markup\yxml_init(@parser, stack, 512)
           i := 0
@@ -2756,9 +2769,9 @@ XmlLine:
       return: int
       run:
           markdown :[]char "Hello **world** & friends.\n\0"
-          Md4cNative\OutputBuffer: output
+          Md4cNative.OutputBuffer: output
           Standard\memset(@output, 0, sizeof(output))
-          Standard\assert(document.markup\md_html(@markdown[0], (cast: (document.markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)
+          Standard\assert(document.markup\md_html(@markdown[0], (cast: (document.markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative.outputCallback(), @output, 0, 0) = 0)
           Standard\assert(Standard\strcmp(@(output\text[0]), "<p>Hello <strong>world</strong> &amp; friends.</p>\n") = 0)
           Standard\puts("<p>Hello <strong>world</strong> &amp; friends.</p>")
           return: 0
@@ -3037,17 +3050,14 @@ Gumbo различает исходное написание тега и нор�
   <a id="worked-capi_1e16ec3fea535930"></a>
   **Пример на LMX · `gumbo_tag_enum`**
 
-  Соберём входные данные для `gumbo_tag_enum` в одном описании метода.
+  name — NUL-terminated C string li.
 
   ```lm2
-  ReadGumboTagEnum:
-      const: tagname :@char
-      return: document.markup\gumbo\GumboTag
-      run:
-          return: document.markup\gumbo\gumbo_tag_enum(tagname)
+  tagName :[]char "li\0"
+  document.markup\gumbo\gumbo_tag_enum(@tagName[0])
   ```
 
-  При вызове `run` получим значение типа `GumboTag`. Его можно передать следующему методу с таким же типом входа.
+  Результат — enum, именованный код HTML tag. Он распознаёт имя, но не ищет соответствующий element в уже построенном дереве.
 
   **Реализация C:** [tag.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-93)
 

@@ -2496,6 +2496,18 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db.document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
   ```
 
+  <a id="worked-capi_a57a185d111ebbbc"></a>
+  **LMX example · `mongoc_cursor_next`**
+
+  documentOut receives the borrowed bson_t. cursor was created by the preceding find.
+
+  ```lm2
+  documentOut :@document.bson\mongo_c_driver\bson_t
+  db.document\mongo_c_driver\mongoc_cursor_next(cursor @documentOut)
+  ```
+
+  True supplies the current document. Borrowed data remain valid until the next next call or cursor destruction; longer retention requires an independent copy.
+
   **C implementation:** [mongoc-cursor.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=en#line-1080)
 
   Source: [mongoc-cursor.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.h&lang=en#line-47) · [LMX adapter: db.lm2:6068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-6068) · [example-client.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fexamples%2Fexample-client.c&lang=en#line-57)

@@ -137,10 +137,18 @@ Detached signature — отдельное свидетельство, связа
 
 ### Получить Ed25519 keypair из secret seed
 
-После sodium initialization seed содержит 32 cryptographically random bytes; public_key и secret_key — writable buffers на 32 и 64 bytes.
+seed заполнен 0..31, чтобы пример повторялся. publicKey — 32 bytes, secretKey — 64.
 
 ```lmx
-crypto.libsodium\crypto_sign_seed_keypair(public_key secret_key seed)
+crypto.libsodium\init()
+seed :[32]uchar
+i :size_t 0
+while: i < 32
+    seed[i] := i
+    i += 1
+publicKey :[32]uchar
+secretKey :[64]uchar
+crypto.libsodium\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])
 ```
 
 Одинаковый seed воспроизводит тот же keypair. Поэтому seed остаётся secret; эта операция не добавляет непредсказуемость плохому исходному seed.
@@ -155,10 +163,13 @@ crypto.libsodium\crypto_sign_seed_keypair(public_key secret_key seed)
 
 ### Подписать bytes без изменения message
 
-signature вмещает 64 bytes; signature_size указывает на writable unsigned-long-long; message содержит length bytes, secret_key — Ed25519 secret key.
+message — четыре bytes Moon. signature вмещает 64 bytes. secretKey — Ed25519 secret key.
 
 ```lmx
-crypto.libsodium\crypto_sign_detached(signature signature_size message length secret_key)
+message :[]uchar [77 111 111 110]
+signature :[64]uchar
+signatureSize :ulonglong 0
+crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])
 ```
 
 Detached signature хранится отдельно. После проверки status передают исходное message и signature; сам message не стал зашифрованным.
@@ -177,10 +188,23 @@ Diffie–Hellman согласует shared secret; X25519 применяет э�
 
 ### Проверить signature доверенным public key
 
-signature, message и length получены вместе; public_key заранее связан с ожидаемым автором через выбранное trust rule.
+Фрагмент строит keypair из seed 0..31, подписывает Moon и проверяет эту signature.
 
 ```lmx
-crypto.libsodium\crypto_sign_verify_detached(signature message length public_key)
+crypto.libsodium\init()
+publicKey :[32]uchar
+secretKey :[64]uchar
+seed :[32]uchar
+i :size_t 0
+while: i < 32
+    seed[i] := i
+    i += 1
+crypto.libsodium\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])
+message :[]uchar [77 111 111 110]
+signature :[64]uchar
+signatureSize :ulonglong 0
+crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])
+crypto.libsodium\crypto_sign_verify_detached(@signature[0] @message[0] 4 @publicKey[0])
 ```
 
 0 означает корректную signature этих bytes для данного key. Это не доказывает истинность утверждений внутри message или благонадёжность неизвестного key.

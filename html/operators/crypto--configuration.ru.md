@@ -1194,21 +1194,21 @@ MbedMajorVersion:
   MoreSystemsSodiumAuthentication:
       return: int
       run:
-          key :[SodiumNative\crypto_auth_hmacsha256_KEYBYTES()]uchar
-          tag :[SodiumNative\crypto_auth_hmacsha256_BYTES()]uchar
+          key :[SodiumNative.crypto_auth_hmacsha256_KEYBYTES()]uchar
+          tag :[SodiumNative.crypto_auth_hmacsha256_BYTES()]uchar
           message :[]uchar [97 109 111 117 110 116 61 49 48 0]
           Standard\assert(crypto.libsodium\init() >= 0)
           i :uint 0
-          while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
+          while: i < SodiumNative.crypto_auth_hmacsha256_KEYBYTES()
               key[i] := i
               i += 1
           Standard\assert(crypto.libsodium\crypto_auth_hmacsha256(@tag[0] @message[0] 9 @key[0]) = 0)
           Standard\assert(crypto.libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) = 0)
           message[8] := 57
           Standard\assert(crypto.libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) != 0)
-          crypto.libsodium\memzero(@key[0] SodiumNative\crypto_auth_hmacsha256_KEYBYTES())
+          crypto.libsodium\memzero(@key[0] SodiumNative.crypto_auth_hmacsha256_KEYBYTES())
           i := 0
-          while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
+          while: i < SodiumNative.crypto_auth_hmacsha256_KEYBYTES()
               Standard\assert(key[i] = 0)
               i += 1
           Standard\puts("HMAC: original accepted, changed amount rejected")

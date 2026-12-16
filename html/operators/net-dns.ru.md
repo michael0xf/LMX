@@ -344,6 +344,21 @@ DNS превращает имя в адрес и возвращает други
   net.dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
   ```
 
+  <a id="worked-capi_15f3c8db47e42d04"></a>
+  **Пример на LMX · `ares_getaddrinfo`**
+
+  Фрагмент инициализирует channel и передаёт node example.org и service 443. hints, callback и context живут до завершения запроса.
+
+  ```lm2
+  channel :@net.dns\cares\ares_channel_t
+  net.dns\cares\ares_init(@channel)
+  node :[]char "example.org\0"
+  service :[]char "443\0"
+  net.dns\cares\ares_getaddrinfo(channel @node[0] @service[0] hints callback context)
+  ```
+
+  Callback может выполниться сразу внутри вызова или позже при обслуживании channel. Он получает несколько addresses либо ошибку; имя не обещает один постоянный address.
+
   **Реализация C:** [ares_getaddrinfo.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_getaddrinfo.c&lang=ru#line-756)
 
   Источник: [ares.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=ru#line-551) · [LMX adapter: net.lm2:6117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6117)
@@ -2097,14 +2112,15 @@ DNS превращает имя в адрес и возвращает други
   <a id="worked-capi_2a1d5121729b5dcd"></a>
   **Пример на LMX · `ares_inet_ntop`**
 
-  Сохраним адрес, возвращённый `ares_inet_ntop`, и проверим его перед обращением к данным.
+  address — 16 bytes адреса ::1. written вмещает 64 bytes. family — AF_INET6.
 
   ```lm2
-  const: address :@char net.dns\cares\ares_inet_ntop(af src dst size)
-  hasAddress :int (address != 0)
+  address :[]uchar [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1]
+  written :[64]char
+  net.dns\cares\ares_inet_ntop(family @address[0] @written[0] 64)
   ```
 
-  Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+  Результат проверяют перед чтением text. Эквивалентные IPv6 spellings могут выглядеть по-разному; текстовая форма не является новым DNS name.
 
   **Реализация C:** [inet_ntop.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_ntop.c&lang=ru#line-64)
 
@@ -2128,6 +2144,19 @@ DNS превращает имя в адрес и возвращает други
   ```lm2
   net.dns\cares\ares_inet_pton(input_af input_src input_dst)
   ```
+
+  <a id="worked-capi_fff5ee4c01044ed1"></a>
+  **Пример на LMX · `ares_inet_pton`**
+
+  literal — C string ::1, address вмещает 16 bytes. family — AF_INET6 выбранной platform.
+
+  ```lm2
+  literal :[]char "::1\0"
+  address :[16]uchar
+  net.dns\cares\ares_inet_pton(family @literal[0] @address[0])
+  ```
+
+  Это parsing literal address, без DNS request. Успех даёт binary representation IPv6 loopback address.
 
   **Реализация C:** [inet_net_pton.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=ru#line-443)
 
@@ -2760,22 +2789,22 @@ Resolver хранит серверы, параметры и активные з�
   MoreSystemsCaresDnsPacket:
       return: int
       run:
-          Standard\assert(net.dns\cares\ares_library_init(CaresNative\ARES_LIB_INIT_ALL()) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net.dns\cares\ares_library_init(CaresNative.ARES_LIB_INIT_ALL()) = CaresNative.ARES_SUCCESS())
           @net.dns\cares\ares_dns_record_t:
               query := 0
               parsed := 0
-          Standard\assert(net.dns\cares\ares_dns_record_create(@query 0x1234 CaresNative\ARES_FLAG_RD() CaresNative\ARES_OPCODE_QUERY() CaresNative\ARES_RCODE_NOERROR()) = CaresNative\ARES_SUCCESS())
-          Standard\assert(net.dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative\ARES_REC_TYPE_A() CaresNative\ARES_CLASS_IN()) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net.dns\cares\ares_dns_record_create(@query 0x1234 CaresNative.ARES_FLAG_RD() CaresNative.ARES_OPCODE_QUERY() CaresNative.ARES_RCODE_NOERROR()) = CaresNative.ARES_SUCCESS())
+          Standard\assert(net.dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative.ARES_REC_TYPE_A() CaresNative.ARES_CLASS_IN()) = CaresNative.ARES_SUCCESS())
           wire :@uchar 0
           size :size_t 0
-          Standard\assert(net.dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
-          Standard\assert(net.dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net.dns\cares\ares_dns_write(query @wire @size) = CaresNative.ARES_SUCCESS() && size > 12)
+          Standard\assert(net.dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative.ARES_SUCCESS())
           Standard\assert(net.dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net.dns\cares\ares_dns_record_query_cnt(parsed) = 1)
           name :@char 0
           type :net.dns\cares\ares_dns_rec_type_t
           category :net.dns\cares\ares_dns_class_t
-          Standard\assert(net.dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
-          Standard\assert(Standard\strcmp(name "sensor.local") = 0 && type = CaresNative\ARES_REC_TYPE_A() && category = CaresNative\ARES_CLASS_IN())
+          Standard\assert(net.dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative.ARES_SUCCESS())
+          Standard\assert(Standard\strcmp(name "sensor.local") = 0 && type = CaresNative.ARES_REC_TYPE_A() && category = CaresNative.ARES_CLASS_IN())
           net.dns\cares\ares_dns_record_destroy(parsed)
           net.dns\cares\ares_free_string(wire)
           net.dns\cares\ares_dns_record_destroy(query)

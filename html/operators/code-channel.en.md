@@ -1024,7 +1024,7 @@ Creation and initialization prepare working state; reset returns it to the start
               i += 1
           encoded :[255]uchar
           restored :[247]uchar
-          codec :@code.channel\libcorrect\correct_reed_solomon code.channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
+          codec :@code.channel\libcorrect\correct_reed_solomon code.channel\libcorrect\correct_reed_solomon_create(CorrectNative.correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
           Standard\assert(codec != 0)
           Standard\assert(code.channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
           encoded[1] := encoded[1] ^ 0x55

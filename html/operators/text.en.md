@@ -1176,14 +1176,14 @@ A string buffer has length and capacity; an owning string releases allocated mem
       run:
           @text.libwapcaplet\lwc_string: first again upper
           equal :native_bool false
-          Standard\assert(text.lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
-          Standard\assert(text.lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
-          Standard\assert(text.lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
+          Standard\assert(text.lwc_intern_string("color", 5, @first) = WapcapletNative.lwc_error_ok())
+          Standard\assert(text.lwc_intern_string("color", 5, @again) = WapcapletNative.lwc_error_ok())
+          Standard\assert(text.lwc_intern_string("COLOR", 5, @upper) = WapcapletNative.lwc_error_ok())
           Standard\assert(first = again)
-          Standard\assert(text.lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
-          WapcapletNative\unref(first)
-          WapcapletNative\unref(again)
-          WapcapletNative\unref(upper)
+          Standard\assert(text.lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative.lwc_error_ok() && equal)
+          WapcapletNative.unref(first)
+          WapcapletNative.unref(again)
+          WapcapletNative.unref(upper)
           Standard\puts("shared name: color; case-insensitive match")
           return: 0
   ```
@@ -3160,6 +3160,19 @@ Comparison determines string order; search locates a character or substring. Len
   text.ea_libc\lmx_ea_strncmp(input_a input_b input_n)
   ```
 
+  <a id="worked-capi_893acb003324ce93"></a>
+  **LMX example · `lmx_ea_strncmp`**
+
+  first and second are the C strings “orbit” and “orbital”. Compare only their first five bytes.
+
+  ```lm2
+  first :[]char "orbit"
+  second :[]char "orbital"
+  text.ea_libc\lmx_ea_strncmp(@first[0] @second[0] 5)
+  ```
+
+  A result of 0 means the selected prefixes agree. The complete strings differ: the limit n is part of the question being asked.
+
   **C implementation:** [strncmp.c:12 (strncmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fstrncmp.c&lang=en#line-12)
 
   Source: [lmx_ea_libc.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-44) · [LMX adapter: text.lm2:1503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1503)
@@ -3257,6 +3270,18 @@ Comparison determines string order; search locates a character or substring. Len
   text.tiny_regex_c\re_compile(input_pattern)
   ```
 
+  <a id="worked-capi_857e86208a906625"></a>
+  **LMX example · `re_compile`**
+
+  digits is the C string [0-9]+. This pattern belongs to the supported tiny-regex-c subset.
+
+  ```lm2
+  digits :[]char "[0-9]+\0"
+  text.tiny_regex_c\re_compile(@digits[0])
+  ```
+
+  The result uses the library’s static storage and must not be freed. The next re_compile or re_match overwrites this compiled pattern; use it with re_matchp beforehand.
+
   **C implementation:** [re.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-109)
 
   Source: [re.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-49) · [LMX adapter: text.lm2:9333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9333) · [re.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.h&lang=en#line-50) · [LMX adapter: text.lm2:9333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9333)
@@ -3276,6 +3301,20 @@ Comparison determines string order; search locates a character or substring. Len
   ```lm2
   text.tiny_regex_c\re_match(input_pattern input_text input_matchlength)
   ```
+
+  <a id="worked-capi_25f09bf8f4ed9160"></a>
+  **LMX example · `re_match`**
+
+  whole is the C string ^[0-9]+$; text is still moon42; length is a writable int pointer.
+
+  ```lm2
+  whole :[]char "^[0-9]+$\0"
+  sourceText :[]char "moon42\0"
+  length :int 0
+  text.tiny_regex_c\re_match(@whole[0] @sourceText[0] @length)
+  ```
+
+  This finds no match: the ^ and $ anchors require the beginning and end. With text = 42 the same question would have a different answer.
 
   <details>
   <summary>Details from the library documentation</summary>
@@ -3333,6 +3372,21 @@ Comparison determines string order; search locates a character or substring. Len
   ```lm2
   text.tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
   ```
+
+  <a id="worked-capi_c96d28a23380a292"></a>
+  **LMX example · `re_matchp`**
+
+  compiled came from [0-9]+, with no intervening re_compile or re_match. text is the C string moon42; length points to a writable int.
+
+  ```lm2
+  digits :[]char "[0-9]+\0"
+  compiled :text.tiny_regex_c\re_t text.tiny_regex_c\re_compile(@digits[0])
+  sourceText :[]char "moon42\0"
+  length :int 0
+  text.tiny_regex_c\re_matchp(compiled @sourceText[0] @length)
+  ```
+
+  The match starts at offset 4 and has length 2. A successful search does not say the entire string consists of digits.
 
   **C implementation:** [re.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-78)
 
@@ -7286,6 +7340,19 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   text.utf8\utf8len(input_str)
   ```
 
+  <a id="worked-capi_4fda53d8fdb7c33c"></a>
+  **LMX example · `utf8len`**
+
+  accent is the same validated e plus combining accent. A grapheme is a whole character as perceived by a reader.
+
+  ```lm2
+  accentBytes :[]char [65 204 129 0]
+  accent :@text.utf8\utf8_int8_t @accentBytes[0]
+  text.utf8\utf8len(accent)
+  ```
+
+  The result is 2 code points. Caret movement, movement of the text cursor, usually needs to respect one grapheme instead of stopping between the letter and accent.
+
   **Implementation in header:** [utf8.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-542) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11815)
 
   Source: [utf8.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-164) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11815) · [utf8.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-166) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11815)
@@ -7680,17 +7747,15 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   <a id="worked-capi_c88f69cfeff3c4d1"></a>
   **LMX example · `utf8size`**
 
-  Collect the inputs of `utf8size` in one method description.
+  accent is the same buffer. utf8size counts bytes including its terminating NUL.
 
   ```lm2
-  ReadUtf8size:
-      const: str :@text.utf8\utf8_int8_t
-      return: text.utf8\utf8_nonnull_utf8_pure_size_t
-      run:
-          return: text.utf8\utf8size(str)
+  accentBytes :[]char [65 204 129 0]
+  accent :@text.utf8\utf8_int8_t @accentBytes[0]
+  text.utf8\utf8size(accent)
   ```
 
-  Calling `run` yields a `utf8_nonnull_utf8_pure_size_t` value that another method of the same input type can receive.
+  The result is 4 bytes: three text bytes and one NUL. This is a third count, different from both two code points and one grapheme.
 
   **Implementation in header:** [utf8.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-892) · [LMX adapter: text.lm2:11815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11815)
 
@@ -7811,6 +7876,19 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   ```lm2
   text.utf8\utf8valid(input_str)
   ```
+
+  <a id="worked-capi_35a450c3f204b811"></a>
+  **LMX example · `utf8valid`**
+
+  accent holds the NUL-terminated bytes 65 CC 81 00: Latin e followed by a combining acute accent.
+
+  ```lm2
+  accentBytes :[]char [65 204 129 0]
+  accent :@text.utf8\utf8_int8_t @accentBytes[0]
+  text.utf8\utf8valid(accent)
+  ```
+
+  This valid UTF-8 string produces null. For invalid input the library returns a pointer to the problem; that is different from a character count.
 
   **Implementation in header:** [utf8.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1043) · [LMX adapter: text.lm2:11795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11795)
 

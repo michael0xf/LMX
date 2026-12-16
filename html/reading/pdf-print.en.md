@@ -530,10 +530,12 @@ Coordinates specify placement; font size determines letter scale.
 
 ### Draw a line of a specified length
 
-The same pdf, page and colour are used.
+The fragment creates a 200×100 page and draws the line in PDF_BLACK.
 
 ```lmx
-document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 colour)
+pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdfgen\pdf_create(200 100 0)
+page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdfgen\pdf_append_page(pdf)
+document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())
 ```
 
 This draws a horizontal line 100 points long and 2 points thick. Both endpoints have y = 40.
@@ -552,10 +554,12 @@ A PDF page stores text and graphics placement operations. Placing individual wor
 
 ### Save the prepared document
 
-The page has been populated; filename is the C string moon.pdf.
+The fragment creates a document and saves it as moon.pdf.
 
 ```lmx
-document.pdf\pdfgen\pdf_save(pdf filename)
+pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdfgen\pdf_create(200 100 0)
+filename :[]char "moon.pdf\0"
+document.pdf\pdfgen\pdf_save(pdf @filename[0])
 ```
 
 Check the save result. Successful file writing does not replace font, reading-order or print checks; release the document separately afterwards.

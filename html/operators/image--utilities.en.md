@@ -1164,7 +1164,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
       return: int
       run:
           image.nanojpeg\njInit()
-          Standard\assert(image.nanojpeg\njDecode(@(SystemsFixtures\jpeg[0]) length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
+          Standard\assert(image.nanojpeg\njDecode(@(SystemsFixtures\jpeg[0]) length(SystemsFixtures\jpeg)) = NanojpegNative.NJ_OK())
           Standard\assert(image.nanojpeg\njGetWidth() = 8 && image.nanojpeg\njGetHeight() = 8 && image.nanojpeg\njIsColor() = 0)
           Standard\assert(image.nanojpeg\njGetImageSize() = 64)
           pixels :@uchar image.nanojpeg\njGetImage()
@@ -1238,10 +1238,10 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
           Standard\assert(context != 0)
           Standard\assert(image.libspng\spng_set_png_buffer(context @(SystemsFixtures\png[0]) length(SystemsFixtures\png)) = 0)
           size :size_t 0
-          Standard\assert(image.libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
+          Standard\assert(image.libspng\spng_decoded_image_size(context SpngNative.SPNG_FMT_RGBA8() @size) = 0 && size = 8)
           pixels :[8]uchar
           expected :[]uchar [255 0 0 255 0 255 0 128]
-          Standard\assert(image.libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
+          Standard\assert(image.libspng\spng_decode_image(context @pixels[0] 8 SpngNative.SPNG_FMT_RGBA8() 0) = 0)
           Standard\assert(Standard\memcmp(@pixels[0] @expected[0] 8) = 0)
           image.libspng\spng_ctx_free(context)
           Standard\puts("libspng: 8 RGBA bytes decoded")

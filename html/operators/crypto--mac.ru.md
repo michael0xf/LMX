@@ -40,6 +40,25 @@ MAC — проверяемый код подлинности сообщения,
   crypto.libsodium\crypto_auth(input_out input_in input_inlen input_k)
   ```
 
+  <a id="worked-capi_c0ba52ce84984f2c"></a>
+  **Пример на LMX · `crypto_auth`**
+
+  authKey заполнен 0..31. message — Moon, tag вмещает 32 bytes. MAC подтверждает key и не скрывает message.
+
+  ```lm2
+  crypto.libsodium\init()
+  authKey :[32]uchar
+  i :size_t 0
+  while: i < 32
+      authKey[i] := i
+      i += 1
+  message :[]uchar [77 111 111 110]
+  tag :[32]uchar
+  crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
+  ```
+
+  Status проверяется перед отправкой tag. Message остаётся открытым: MAC, Message Authentication Code, подтверждает знание secret key, не скрывая содержимое.
+
   **Реализация C:** [crypto_auth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
 
   Источник: [crypto_auth.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [crypto_auth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
@@ -129,6 +148,25 @@ MAC — проверяемый код подлинности сообщения,
   ```lm2
   crypto.libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
   ```
+
+  <a id="worked-capi_7f6a07b9818f271c"></a>
+  **Пример на LMX · `crypto_auth_verify`**
+
+  Фрагмент считает MAC для Moon и сразу проверяет тот же tag тем же authKey.
+
+  ```lm2
+  authKey :[32]uchar
+  i :size_t 0
+  while: i < 32
+      authKey[i] := i
+      i += 1
+  message :[]uchar [77 111 111 110]
+  tag :[32]uchar
+  crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
+  crypto.libsodium\crypto_auth_verify(@tag[0] @message[0] 4 @authKey[0])
+  ```
+
+  0 означает успех, иной result — отказ проверки. Используют специальную verify operation, не заменяя её обычным сравнением strings.
 
   **Реализация C:** [crypto_auth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-31)
 

@@ -98,7 +98,7 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
           Standard\assert(document.pdf\pdf_set_font(pdfDocument, "Courier") = 0)
           page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdf_append_page(pdfDocument)
           Standard\assert(page != 0)
-          Standard\assert(document.pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative\PDF_BLACK()) = 0)
+          Standard\assert(document.pdf\pdf_add_text(pdfDocument, page, "Hello", 10, 20, 50, PdfgenNative.PDF_BLACK()) = 0)
           Standard\assert(document.pdf\pdf_get_font_text_width(pdfDocument, "Courier", "Hello", 10, @width) = 0 && width > 29.95 && width < 29.97)
           Standard\assert(document.pdf\pdf_save_file(pdfDocument, file) = 0)
           Standard\rewind(file)
@@ -166,6 +166,19 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
   ```lm2
   document.pdf\pdfgen\pdf_save(input_pdf input_filename)
   ```
+
+  <a id="worked-capi_eb75225f4319609c"></a>
+  **LMX example · `pdf_save`**
+
+  The fragment creates a document and saves it as moon.pdf.
+
+  ```lm2
+  pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdfgen\pdf_create(200 100 0)
+  filename :[]char "moon.pdf\0"
+  document.pdf\pdfgen\pdf_save(pdf @filename[0])
+  ```
+
+  Check the save result. Successful file writing does not replace font, reading-order or print checks; release the document separately afterwards.
 
   **C implementation:** [pdfgen.c:1130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1130)
 
@@ -3966,6 +3979,19 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
   ```lm2
   document.pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
   ```
+
+  <a id="worked-capi_02378b6a48c3d7be"></a>
+  **LMX example · `pdf_add_line`**
+
+  The fragment creates a 200×100 page and draws the line in PDF_BLACK.
+
+  ```lm2
+  pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdfgen\pdf_create(200 100 0)
+  page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdfgen\pdf_append_page(pdf)
+  document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())
+  ```
+
+  This draws a horizontal line 100 points long and 2 points thick. Both endpoints have y = 40.
 
   **C implementation:** [pdfgen.c:1786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-1786)
 

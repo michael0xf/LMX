@@ -2477,6 +2477,18 @@ BCON строит BSON из последовательности описани�
   db.document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
   ```
 
+  <a id="worked-capi_a57a185d111ebbbc"></a>
+  **Пример на LMX · `mongoc_cursor_next`**
+
+  documentOut принимает borrowed bson_t. cursor уже создан предыдущим find.
+
+  ```lm2
+  documentOut :@document.bson\mongo_c_driver\bson_t
+  db.document\mongo_c_driver\mongoc_cursor_next(cursor @documentOut)
+  ```
+
+  True даёт текущий document. Borrowed data действительны до следующего next или уничтожения cursor; для хранения дольше нужна независимая copy.
+
   **Реализация C:** [mongoc-cursor.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.c&lang=ru#line-1080)
 
   Источник: [mongoc-cursor.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-cursor.h&lang=ru#line-47) · [LMX adapter: db.lm2:6068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-6068) · [example-client.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fexamples%2Fexample-client.c&lang=ru#line-57)

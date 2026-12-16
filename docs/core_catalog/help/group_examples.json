@@ -3383,19 +3383,16 @@
   "capi_1e16ec3fea535930": {
     "method": "capi_1e16ec3fea535930",
     "ru": [
-      "Соберём входные данные для `gumbo_tag_enum` в одном описании метода.",
-      "При вызове `run` получим значение типа `GumboTag`. Его можно передать следующему методу с таким же типом входа."
+      "name — NUL-terminated C string li.",
+      "Результат — enum, именованный код HTML tag. Он распознаёт имя, но не ищет соответствующий element в уже построенном дереве."
     ],
     "en": [
-      "Collect the inputs of `gumbo_tag_enum` in one method description.",
-      "Calling `run` yields a `GumboTag` value that another method of the same input type can receive."
+      "name is the NUL-terminated C string li.",
+      "The result is an enum, a named code for an HTML tag. It recognizes the name without searching for an element in an existing tree."
     ],
     "code": [
-      "ReadGumboTagEnum:",
-      "    const: tagname :@char",
-      "    return: document.markup\\gumbo\\GumboTag",
-      "    run:",
-      "        return: document.markup\\gumbo\\gumbo_tag_enum(tagname)"
+      "tagName :[]char \"li\\0\"",
+      "document.markup\\gumbo\\gumbo_tag_enum(@tagName[0])"
     ]
   },
   "capi_1e5cf3e629de3a08": {
@@ -4760,16 +4757,17 @@
   "capi_2a1d5121729b5dcd": {
     "method": "capi_2a1d5121729b5dcd",
     "ru": [
-      "Сохраним адрес, возвращённый `ares_inet_ntop`, и проверим его перед обращением к данным.",
-      "Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки."
+      "address — 16 bytes адреса ::1. written вмещает 64 bytes. family — AF_INET6.",
+      "Результат проверяют перед чтением text. Эквивалентные IPv6 spellings могут выглядеть по-разному; текстовая форма не является новым DNS name."
     ],
     "en": [
-      "Save the address returned by `ares_inet_ntop` and check it before accessing the data.",
-      "Zero means there is no address. For a nonzero result the library determines how long it is valid."
+      "address is the 16 bytes of ::1. written holds 64 bytes. family is AF_INET6.",
+      "Check the result before reading text. Equivalent IPv6 spellings can differ; formatting does not create a DNS name."
     ],
     "code": [
-      "const: address :@char net.dns\\cares\\ares_inet_ntop(af src dst size)",
-      "hasAddress :int (address != 0)"
+      "address :[]uchar [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1]",
+      "written :[64]char",
+      "net.dns\\cares\\ares_inet_ntop(family @address[0] @written[0] 64)"
     ]
   },
   "capi_2a874837a6573db7": {
@@ -7113,19 +7111,19 @@
   "capi_406080f344b99a1e": {
     "method": "capi_406080f344b99a1e",
     "ru": [
-      "Соберём входные данные для `sljit_get_generated_code_size` в одном описании метода.",
-      "При вызове `run` получим значение типа `sljit_uw`. Его можно передать следующему методу с таким же типом входа."
+      "Фрагмент создаёт compiler, выпускает return и читает размер machine code.",
+      "Результат — размер сгенерированного кода в bytes. Он отличается от размера входного bytecode и от объёма всех временных структур compiler."
     ],
     "en": [
-      "Collect the inputs of `sljit_get_generated_code_size` in one method description.",
-      "Calling `run` yields a `sljit_uw` value that another method of the same input type can receive."
+      "The fragment creates a compiler, emits a return, and reads the machine-code size.",
+      "The result is generated-code size in bytes. It differs from input bytecode size and from the size of all temporary compiler structures."
     ],
     "code": [
-      "ReadSljitGetGeneratedCodeSize:",
-      "    compiler :@code.jit\\sljit\\struct_sljit_compiler",
-      "    return: code.jit\\sljit\\sljit_uw",
-      "    run:",
-      "        return: code.jit\\sljit\\sljit_get_generated_code_size(compiler)"
+      "compiler :@code.jit\\sljit\\struct_sljit_compiler code.jit\\sljit\\sljit_create_compiler(0)",
+      "code.jit\\sljit\\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)",
+      "code.jit\\sljit\\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0)",
+      "code.jit\\sljit\\sljit_generate_code(compiler 0 0)",
+      "code.jit\\sljit\\sljit_get_generated_code_size(compiler)"
     ]
   },
   "capi_406a3d31a2fed39b": {
@@ -9718,18 +9716,16 @@
   "capi_57429dc8c975e83d": {
     "method": "capi_57429dc8c975e83d",
     "ru": [
-      "Сохраним ответ `cwk_path_is_absolute` и отметим его в счётчике истинных ответов.",
-      "После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного."
+      "Для cwalk выбран UNIX path style; path — C string /sky/moon.txt.",
+      "Результат истинен по форме path. Операция не утверждает, что файл существует или доступен для чтения."
     ],
     "en": [
-      "Record the answer from `cwk_path_is_absolute` and count true results.",
-      "After this call the count is 1 for true and 0 for false."
+      "cwalk uses UNIX path style here; path is the C string /sky/moon.txt.",
+      "The path is absolute by its spelling. The operation does not establish that the file exists or can be read."
     ],
     "code": [
-      "matches :int 0",
-      "flag :native_bool os.path\\cwalk\\cwk_path_is_absolute(path)",
-      "if: flag",
-      "    matches += 1"
+      "path :[]char \"/sky/moon.txt\\0\"",
+      "os.path\\cwalk\\cwk_path_is_absolute(@path[0])"
     ]
   },
   "capi_5769a7bbf6a50c23": {
@@ -19484,19 +19480,21 @@
   "capi_b75898e006e14d91": {
     "method": "capi_b75898e006e14d91",
     "ru": [
-      "Соберём входные данные для `XXH32_digest` в одном описании метода.",
-      "При вызове `run` получим значение типа `XXH_PUREF_XXH32_hash_t`. Его можно передать следующему методу с таким же типом входа."
+      "state успешно сброшен с seed 0; first содержит a, second — bc.",
+      "После успешных updates итог равен one-shot hash bytes abc. Границы кусков не меняют сообщение; другой порядок bytes меняет его."
     ],
     "en": [
-      "Collect the inputs of `XXH32_digest` in one method description.",
-      "Calling `run` yields a `XXH_PUREF_XXH32_hash_t` value that another method of the same input type can receive."
+      "state was successfully reset with seed 0; first contains a and second contains bc.",
+      "After successful updates, the result equals the one-shot hash of abc. Chunk boundaries do not change the message; changing byte order does."
     ],
     "code": [
-      "ReadXXH32Digest:",
-      "    const: statePtr :@hash.xxhash_modern\\XXH32_state_t",
-      "    return: hash.xxhash_modern\\XXH_PUREF_XXH32_hash_t",
-      "    run:",
-      "        return: hash.xxhash_modern\\XXH32_digest(statePtr)"
+      "state :@hash.xxhash_modern\\XXH32_state_t hash.xxhash_modern\\XXH32_createState()",
+      "hash.xxhash_modern\\XXH32_reset(state 0)",
+      "first :[]uchar [97]",
+      "second :[]uchar [98 99]",
+      "hash.xxhash_modern\\XXH32_update(state @first[0] 1)",
+      "hash.xxhash_modern\\XXH32_update(state @second[0] 2)",
+      "hash.xxhash_modern\\XXH32_digest(state)"
     ]
   },
   "capi_b76b4c8473298edc": {
@@ -20288,16 +20286,21 @@
   "capi_bdd1c714b8d57024": {
     "method": "capi_bdd1c714b8d57024",
     "ru": [
-      "Сохраним адрес, возвращённый `mongoc_collection_find_with_opts`, и проверим его перед обращением к данным.",
-      "Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки."
+      "Фрагмент открывает client, берёт collection moons и ищет с пустым filter. options и read_preferences здесь 0: дополнительных настроек нет.",
+      "Возвращается cursor, объект последовательного чтения результатов. Получение cursor ещё не означает, что все данные уже загружены или query завершён успешно."
     ],
     "en": [
-      "Save the address returned by `mongoc_collection_find_with_opts` and check it before accessing the data.",
-      "Zero means there is no address. For a nonzero result the library determines how long it is valid."
+      "The fragment opens a client, takes the moons collection, and finds with an empty filter. options and read_preferences are 0: no extra settings.",
+      "The result is a cursor, an object for reading results sequentially. Obtaining it does not mean every document is loaded or the query has completed successfully."
     ],
     "code": [
-      "address :@db.document\\mongo_c_driver\\mongoc_cursor_t db.document\\mongo_c_driver\\mongoc_collection_find_with_opts(collection filter opts read_prefs)",
-      "hasAddress :int (address != 0)"
+      "db.document\\mongo_c_driver\\mongoc_init()",
+      "client := db.document\\mongo_c_driver\\mongoc_client_new(\"mongodb://127.0.0.1\")",
+      "dbName :[]char \"sky\\0\"",
+      "collName :[]char \"moons\\0\"",
+      "collection := db.document\\mongo_c_driver\\mongoc_client_get_collection(client @dbName[0] @collName[0])",
+      "filter := document.bson\\mongo_c_driver\\bson_new()",
+      "db.document\\mongo_c_driver\\mongoc_collection_find_with_opts(collection filter 0 0)"
     ]
   },
   "capi_be0ed761f58da80f": {
@@ -21131,19 +21134,17 @@
   "capi_c88f69cfeff3c4d1": {
     "method": "capi_c88f69cfeff3c4d1",
     "ru": [
-      "Соберём входные данные для `utf8size` в одном описании метода.",
-      "При вызове `run` получим значение типа `utf8_nonnull_utf8_pure_size_t`. Его можно передать следующему методу с таким же типом входа."
+      "accent — тот же buffer. utf8size считает bytes вместе с завершающим NUL.",
+      "Получается 4 bytes: три bytes текста и один NUL. Это третье число, отличное и от двух code points, и от одного grapheme."
     ],
     "en": [
-      "Collect the inputs of `utf8size` in one method description.",
-      "Calling `run` yields a `utf8_nonnull_utf8_pure_size_t` value that another method of the same input type can receive."
+      "accent is the same buffer. utf8size counts bytes including its terminating NUL.",
+      "The result is 4 bytes: three text bytes and one NUL. This is a third count, different from both two code points and one grapheme."
     ],
     "code": [
-      "ReadUtf8size:",
-      "    const: str :@text.utf8\\utf8_int8_t",
-      "    return: text.utf8\\utf8_nonnull_utf8_pure_size_t",
-      "    run:",
-      "        return: text.utf8\\utf8size(str)"
+      "accentBytes :[]char [65 204 129 0]",
+      "accent :@text.utf8\\utf8_int8_t @accentBytes[0]",
+      "text.utf8\\utf8size(accent)"
     ]
   },
   "capi_c894517d45a4f507": {
@@ -26968,6 +26969,883 @@
     "code": [
       "status :net.curl\\CURLcode net.curl\\curl_easy_setopt_sockoptfunction(easy configureSocket)",
       "setupReady :int (status = 0)"
+    ]
+  },
+  "capi_893acb003324ce93": {
+    "method": "capi_893acb003324ce93",
+    "ru": [
+      "first и second — C strings «orbit» и «orbital». Сравним только первые пять bytes.",
+      "Результат 0 означает равенство выбранного префикса. Полные строки различны: ограничение n является частью вопроса, который мы задали."
+    ],
+    "en": [
+      "first and second are the C strings “orbit” and “orbital”. Compare only their first five bytes.",
+      "A result of 0 means the selected prefixes agree. The complete strings differ: the limit n is part of the question being asked."
+    ],
+    "code": [
+      "first :[]char \"orbit\"",
+      "second :[]char \"orbital\"",
+      "text.ea_libc\\lmx_ea_strncmp(@first[0] @second[0] 5)"
+    ]
+  },
+  "capi_b9a63a4225f0c477": {
+    "method": "capi_b9a63a4225f0c477",
+    "ru": [
+      "Фрагмент создаёт SLJIT compiler и читает его код ошибки.",
+      "Возвращаемый код сообщает ошибку генератора. Это ещё не результат выполнения созданной функции и не доказательство правильности её алгоритма."
+    ],
+    "en": [
+      "The fragment creates an SLJIT compiler and reads its error code.",
+      "The return code reports the generator’s error state. It is neither the generated function’s result nor proof that its algorithm is correct."
+    ],
+    "code": [
+      "compiler :@code.jit\\sljit\\struct_sljit_compiler code.jit\\sljit\\sljit_create_compiler(0)",
+      "code.jit\\sljit\\sljit_get_compiler_error(compiler)"
+    ]
+  },
+  "capi_327485432ae5d732": {
+    "method": "capi_327485432ae5d732",
+    "ru": [
+      "data содержит ровно три bytes abc. Seed, начальное значение выбранного hash algorithm, здесь равен нулю.",
+      "XXH32 выдаёт 32-bit hash. Совпавший hash помогает найти кандидата, но после него keys всё равно сравнивают полностью."
+    ],
+    "en": [
+      "data contains exactly three bytes abc. The seed, the chosen hash algorithm’s initial value, is zero here.",
+      "XXH32 produces a 32-bit hash. A matching hash locates a candidate, but complete keys still need comparison."
+    ],
+    "code": [
+      "data :[]uchar [97 98 99]",
+      "hash.xxhash_modern\\XXH32(@data[0] 3 0)"
+    ]
+  },
+  "capi_7ed9c99e4054dc25": {
+    "method": "capi_7ed9c99e4054dc25",
+    "ru": [
+      "Фрагмент выделяет XXH32 state через XXH32_createState и начинает hash с seed 0. `seed` — начальное значение hash.",
+      "Reset начинает новый hash, а не добавляет bytes к предыдущему. Его код возврата проверяют до update."
+    ],
+    "en": [
+      "The fragment allocates an XXH32 state with XXH32_createState and starts the hash at seed 0. `seed` is the hash's starting value.",
+      "Reset starts a new hash instead of appending bytes to the previous one. Check its result before updating."
+    ],
+    "code": [
+      "state :@hash.xxhash_modern\\XXH32_state_t hash.xxhash_modern\\XXH32_createState()",
+      "hash.xxhash_modern\\XXH32_reset(state 0)"
+    ]
+  },
+  "capi_afd807ac54ad629a": {
+    "method": "capi_afd807ac54ad629a",
+    "ru": [
+      "state успешно сброшен с seed 0; first содержит a, second — bc.",
+      "После успешных updates итог равен one-shot hash bytes abc. Границы кусков не меняют сообщение; другой порядок bytes меняет его."
+    ],
+    "en": [
+      "state was successfully reset with seed 0; first contains a and second contains bc.",
+      "After successful updates, the result equals the one-shot hash of abc. Chunk boundaries do not change the message; changing byte order does."
+    ],
+    "code": [
+      "state :@hash.xxhash_modern\\XXH32_state_t hash.xxhash_modern\\XXH32_createState()",
+      "hash.xxhash_modern\\XXH32_reset(state 0)",
+      "first :[]uchar [97]",
+      "second :[]uchar [98 99]",
+      "hash.xxhash_modern\\XXH32_update(state @first[0] 1)",
+      "hash.xxhash_modern\\XXH32_update(state @second[0] 2)",
+      "hash.xxhash_modern\\XXH32_digest(state)"
+    ]
+  },
+  "capi_982ae3c518460d9d": {
+    "method": "capi_982ae3c518460d9d",
+    "ru": [
+      "Фрагмент вызывает dyad_init, создаёт stream и ставит timeout 5 секунд.",
+      "Это правило library для данного stream, а не таймер, прерывающий любой участок программы. Обслуживание loop всё ещё должно продолжаться."
+    ],
+    "en": [
+      "The fragment calls dyad_init, creates a stream, and sets its timeout to 5 seconds.",
+      "This is a library rule for this stream, not a timer that interrupts arbitrary application code. The loop must still continue to run."
+    ],
+    "code": [
+      "net.dyad\\dyad_init()",
+      "stream := net.dyad\\dyad_newStream()",
+      "net.dyad\\dyad_setTimeout(stream 5.0)"
+    ]
+  },
+  "capi_5162133b7573cf20": {
+    "method": "capi_5162133b7573cf20",
+    "ru": [
+      "Фрагмент создаёт stream и просит dyad_end закрыть его после отправки очереди.",
+      "End планирует закрытие после отправки queued data. Объект нельзя считать немедленно уничтоженным: завершение доводится через events."
+    ],
+    "en": [
+      "The fragment creates a stream and asks dyad_end to close it after the send queue drains.",
+      "End schedules closure after queued data is sent. Do not treat the object as immediately destroyed; events carry completion through."
+    ],
+    "code": [
+      "net.dyad\\dyad_init()",
+      "stream := net.dyad\\dyad_newStream()",
+      "net.dyad\\dyad_end(stream)"
+    ]
+  },
+  "capi_35a450c3f204b811": {
+    "method": "capi_35a450c3f204b811",
+    "ru": [
+      "accent — NUL-terminated bytes 65 CC 81 00: латинская e и combining acute accent, добавляемое ударение.",
+      "Для этой корректной UTF-8 строки результат null. При ошибке library возвращает pointer на проблемное место; это не то же самое, что число символов."
+    ],
+    "en": [
+      "accent holds the NUL-terminated bytes 65 CC 81 00: Latin e followed by a combining acute accent.",
+      "This valid UTF-8 string produces null. For invalid input the library returns a pointer to the problem; that is different from a character count."
+    ],
+    "code": [
+      "accentBytes :[]char [65 204 129 0]",
+      "accent :@text.utf8\\utf8_int8_t @accentBytes[0]",
+      "text.utf8\\utf8valid(accent)"
+    ]
+  },
+  "capi_4fda53d8fdb7c33c": {
+    "method": "capi_4fda53d8fdb7c33c",
+    "ru": [
+      "accent — та же проверенная строка e с combining accent. Grapheme — воспринимаемый читателем цельный знак.",
+      "Результат равен 2 code points. Перемещение caret, текстового курсора, обычно должно учитывать один grapheme, а не останавливаться между буквой и accent."
+    ],
+    "en": [
+      "accent is the same validated e plus combining accent. A grapheme is a whole character as perceived by a reader.",
+      "The result is 2 code points. Caret movement, movement of the text cursor, usually needs to respect one grapheme instead of stopping between the letter and accent."
+    ],
+    "code": [
+      "accentBytes :[]char [65 204 129 0]",
+      "accent :@text.utf8\\utf8_int8_t @accentBytes[0]",
+      "text.utf8\\utf8len(accent)"
+    ]
+  },
+  "capi_857e86208a906625": {
+    "method": "capi_857e86208a906625",
+    "ru": [
+      "digits — C string [0-9]+. Этот pattern принадлежит поддерживаемому tiny-regex-c подмножеству.",
+      "Результат использует static storage library: его не освобождают. Следующий re_compile или re_match перезаписывает этот compiled pattern; re_matchp должен использовать его раньше."
+    ],
+    "en": [
+      "digits is the C string [0-9]+. This pattern belongs to the supported tiny-regex-c subset.",
+      "The result uses the library’s static storage and must not be freed. The next re_compile or re_match overwrites this compiled pattern; use it with re_matchp beforehand."
+    ],
+    "code": [
+      "digits :[]char \"[0-9]+\\0\"",
+      "text.tiny_regex_c\\re_compile(@digits[0])"
+    ]
+  },
+  "capi_c96d28a23380a292": {
+    "method": "capi_c96d28a23380a292",
+    "ru": [
+      "compiled получен из [0-9]+; после этого re_compile и re_match ещё не вызывались. text — C string moon42; length указывает на writable int.",
+      "Совпадение начинается с offset 4 и имеет length 2. Успешный search не утверждает, что вся строка состоит из цифр."
+    ],
+    "en": [
+      "compiled came from [0-9]+, with no intervening re_compile or re_match. text is the C string moon42; length points to a writable int.",
+      "The match starts at offset 4 and has length 2. A successful search does not say the entire string consists of digits."
+    ],
+    "code": [
+      "digits :[]char \"[0-9]+\\0\"",
+      "compiled :text.tiny_regex_c\\re_t text.tiny_regex_c\\re_compile(@digits[0])",
+      "sourceText :[]char \"moon42\\0\"",
+      "length :int 0",
+      "text.tiny_regex_c\\re_matchp(compiled @sourceText[0] @length)"
+    ]
+  },
+  "capi_25f09bf8f4ed9160": {
+    "method": "capi_25f09bf8f4ed9160",
+    "ru": [
+      "whole — C string ^[0-9]+$; text по-прежнему moon42; length — writable int pointer.",
+      "Здесь результат — отсутствие совпадения: anchors ^ и $ требуют начала и конца строки. Для text = 42 этот вопрос имел бы другой ответ."
+    ],
+    "en": [
+      "whole is the C string ^[0-9]+$; text is still moon42; length is a writable int pointer.",
+      "This finds no match: the ^ and $ anchors require the beginning and end. With text = 42 the same question would have a different answer."
+    ],
+    "code": [
+      "whole :[]char \"^[0-9]+$\\0\"",
+      "sourceText :[]char \"moon42\\0\"",
+      "length :int 0",
+      "text.tiny_regex_c\\re_match(@whole[0] @sourceText[0] @length)"
+    ]
+  },
+  "capi_59e49fa8ca06d773": {
+    "method": "capi_59e49fa8ca06d773",
+    "ru": [
+      "Фрагмент разбирает `retries = 3` и спрашивает, есть ли key retries.",
+      "Наличие key не сообщает его type или допустимость значения. Это первый вопрос перед выбором default, значения по умолчанию."
+    ],
+    "en": [
+      "The fragment parses `retries = 3` and asks whether the key retries is present.",
+      "Key presence says nothing about its type or validity. This is the first question before choosing a default value."
+    ],
+    "code": [
+      "sourceBytes :[]char \"retries = 3\\n\\0\"",
+      "error :[200]char",
+      "settings :@document.config\\tomlc99\\toml_table_t document.config\\tomlc99\\toml_parse(@sourceBytes[0] @error[0] 200)",
+      "keyName :[]char \"retries\\0\"",
+      "document.config\\tomlc99\\toml_key_exists(settings @keyName[0])"
+    ]
+  },
+  "capi_bb64740d2b42fc09": {
+    "method": "capi_bb64740d2b42fc09",
+    "ru": [
+      "Фрагмент разбирает `retries = 3` и читает это целое.",
+      "Результат toml_datum_t включает признак ok и значение. После ok приложение проверяет диапазон: например, от 0 до 5 включительно."
+    ],
+    "en": [
+      "The fragment parses `retries = 3` and reads that integer.",
+      "The toml_datum_t result includes an ok flag and a value. After ok, the application checks its range, for example 0 through 5 inclusive."
+    ],
+    "code": [
+      "sourceBytes :[]char \"retries = 3\\n\\0\"",
+      "error :[200]char",
+      "settings :@document.config\\tomlc99\\toml_table_t document.config\\tomlc99\\toml_parse(@sourceBytes[0] @error[0] 200)",
+      "keyName :[]char \"retries\\0\"",
+      "document.config\\tomlc99\\toml_int_in(settings @keyName[0])"
+    ]
+  },
+  "capi_0094f31730766ec6": {
+    "method": "capi_0094f31730766ec6",
+    "ru": [
+      "Фрагмент разбирает `retries = \"3\"` и читает эту string.",
+      "Теперь type — string. Успех чтения не делает её integer; выделенную library строку освобождают согласно её договору после использования."
+    ],
+    "en": [
+      "The fragment parses `retries = \"3\"` and reads that string.",
+      "The type is now string. A successful read does not make it an integer; release the library-allocated string according to its contract after use."
+    ],
+    "code": [
+      "sourceBytes :[]char \"retries = \\\"3\\\"\\n\\0\"",
+      "error :[200]char",
+      "settings :@document.config\\tomlc99\\toml_table_t document.config\\tomlc99\\toml_parse(@sourceBytes[0] @error[0] 200)",
+      "keyName :[]char \"retries\\0\"",
+      "document.config\\tomlc99\\toml_string_in(settings @keyName[0])"
+    ]
+  },
+  "capi_30bf1b1fd3228f1f": {
+    "method": "capi_30bf1b1fd3228f1f",
+    "ru": [
+      "Фрагмент передаёт Markdown `*moon*` длиной 6. parser — MD_PARSER с callbacks; userdata здесь 0.",
+      "Так можно собрать список headings, не вырезая их regex из HTML. Parser events сообщают структуру; приложение само решает, какой результат построить."
+    ],
+    "en": [
+      "The fragment passes the Markdown `*moon*` with length 6. parser is an MD_PARSER with callbacks; userdata here is 0.",
+      "This can collect headings without extracting them from HTML with a regex. Parser events describe structure; the application chooses what result to build."
+    ],
+    "code": [
+      "source :[]char \"*moon*\"",
+      "parser :document.markup\\md4c\\MD_PARSER",
+      "document.markup\\md4c\\md_parse(@source[0] 6 @parser 0)"
+    ]
+  },
+  "capi_02378b6a48c3d7be": {
+    "method": "capi_02378b6a48c3d7be",
+    "ru": [
+      "Фрагмент создаёт страницу 200×100 и рисует отрезок цветом PDF_BLACK.",
+      "Получается горизонтальный отрезок длиной 100 points и толщиной 2 points. Оба конца имеют одинаковый y = 40."
+    ],
+    "en": [
+      "The fragment creates a 200×100 page and draws the line in PDF_BLACK.",
+      "This draws a horizontal line 100 points long and 2 points thick. Both endpoints have y = 40."
+    ],
+    "code": [
+      "pdf :@document.pdf\\pdfgen\\struct_pdf_doc document.pdf\\pdfgen\\pdf_create(200 100 0)",
+      "page :@document.pdf\\pdfgen\\struct_pdf_object document.pdf\\pdfgen\\pdf_append_page(pdf)",
+      "document.pdf\\pdfgen\\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())"
+    ]
+  },
+  "capi_eb75225f4319609c": {
+    "method": "capi_eb75225f4319609c",
+    "ru": [
+      "Фрагмент создаёт документ и сохраняет его в moon.pdf.",
+      "Проверяется код сохранения. Успешная запись файла не заменяет проверки шрифтов, reading order и пробной печати; document затем освобождают отдельной операцией."
+    ],
+    "en": [
+      "The fragment creates a document and saves it as moon.pdf.",
+      "Check the save result. Successful file writing does not replace font, reading-order or print checks; release the document separately afterwards."
+    ],
+    "code": [
+      "pdf :@document.pdf\\pdfgen\\struct_pdf_doc document.pdf\\pdfgen\\pdf_create(200 100 0)",
+      "filename :[]char \"moon.pdf\\0\"",
+      "document.pdf\\pdfgen\\pdf_save(pdf @filename[0])"
+    ]
+  },
+  "capi_56b69d2109e12f89": {
+    "method": "capi_56b69d2109e12f89",
+    "ru": [
+      "base — /sky, leaf — moon.txt, output вмещает 64 bytes.",
+      "При достаточной вместимости output содержит /sky/moon.txt. Возвращённую требуемую длину используют для проверки возможного усечения."
+    ],
+    "en": [
+      "base is /sky, leaf is moon.txt, and output holds 64 bytes.",
+      "With sufficient capacity, output contains /sky/moon.txt. Use the returned required length to detect possible truncation."
+    ],
+    "code": [
+      "base :[]char \"/sky\"",
+      "leaf :[]char \"moon.txt\"",
+      "output :[64]char",
+      "os.path\\cwalk\\cwk_path_join(@base[0] @leaf[0] @output[0] 64)"
+    ]
+  },
+  "capi_b917bba49abc7171": {
+    "method": "capi_b917bba49abc7171",
+    "ru": [
+      "Фрагмент подключается к 127.0.0.1:6379 и передаёт GET и moon:name отдельными длинами 3 и 9.",
+      "Сначала проверяют reply на null, затем его type. Длины отделены от данных, поэтому binary values не обрываются на внутреннем NUL. Полученный reply освобождают после использования."
+    ],
+    "en": [
+      "The fragment connects to 127.0.0.1:6379 and passes GET and moon:name with lengths 3 and 9.",
+      "Check the reply for null, then inspect its type. Separate lengths allow binary values containing NUL. Release a received reply after use."
+    ],
+    "code": [
+      "connection := db.redis\\hiredis\\redisConnect(\"127.0.0.1\" 6379)",
+      "get :[]uchar [71 69 84]",
+      "keyName :[]uchar [109 111 111 110 58 110 97 109 101]",
+      "argv :[2]@uchar [@get[0] @keyName[0]]",
+      "lengths :[2]size_t [3 9]",
+      "db.redis\\hiredis\\redisCommandArgv(connection 2 @argv[0] @lengths[0])"
+    ]
+  },
+  "capi_61a4b4b1d14d8b7a": {
+    "method": "capi_61a4b4b1d14d8b7a",
+    "ru": [
+      "Фрагмент ставит в очередь GET moon:name и GET moon:radius, не ожидая ответа после первой команды.",
+      "После двух успешных appends ожидаются два replies. Это pipeline — несколько отправляемых запросов без ожидания после каждого, а не одна atomic transaction."
+    ],
+    "en": [
+      "The fragment queues GET moon:name and GET moon:radius without waiting after the first command.",
+      "After two successful appends, two replies are expected. This is a pipeline, multiple requests without a wait after each, not one atomic transaction."
+    ],
+    "code": [
+      "connection := db.redis\\hiredis\\redisConnect(\"127.0.0.1\" 6379)",
+      "get :[]uchar [71 69 84]",
+      "nameKey :[]uchar [109 111 111 110 58 110 97 109 101]",
+      "radiusKey :[]uchar [109 111 111 110 58 114 97 100 105 117 115]",
+      "firstArgv :[2]@uchar [@get[0] @nameKey[0]]",
+      "secondArgv :[2]@uchar [@get[0] @radiusKey[0]]",
+      "firstLengths :[2]size_t [3 9]",
+      "secondLengths :[2]size_t [3 11]",
+      "db.redis\\hiredis\\redisAppendCommandArgv(connection 2 @firstArgv[0] @firstLengths[0])",
+      "db.redis\\hiredis\\redisAppendCommandArgv(connection 2 @secondArgv[0] @secondLengths[0])"
+    ]
+  },
+  "capi_f7ac7d2f306ce3e6": {
+    "method": "capi_f7ac7d2f306ce3e6",
+    "ru": [
+      "Фрагмент ставит один GET и забирает первый reply.",
+      "При успехе приходит reply первого command. Для второго нужен следующий get; каждый полученный reply освобождают через freeReplyObject после использования."
+    ],
+    "en": [
+      "The fragment queues one GET and takes the first reply.",
+      "On success this obtains the first command’s reply. Another get is needed for the second; release each received reply with freeReplyObject after use."
+    ],
+    "code": [
+      "connection := db.redis\\hiredis\\redisConnect(\"127.0.0.1\" 6379)",
+      "get :[]uchar [71 69 84]",
+      "keyName :[]uchar [109 111 111 110 58 110 97 109 101]",
+      "argv :[2]@uchar [@get[0] @keyName[0]]",
+      "lengths :[2]size_t [3 9]",
+      "",
+      "db.redis\\hiredis\\redisAppendCommandArgv(connection 2 @argv[0] @lengths[0])",
+      "reply :@",
+      "db.redis\\hiredis\\redisGetReply(connection @reply)"
+    ]
+  },
+  "capi_a57a185d111ebbbc": {
+    "method": "capi_a57a185d111ebbbc",
+    "ru": [
+      "documentOut принимает borrowed bson_t. cursor уже создан предыдущим find.",
+      "True даёт текущий document. Borrowed data действительны до следующего next или уничтожения cursor; для хранения дольше нужна независимая copy."
+    ],
+    "en": [
+      "documentOut receives the borrowed bson_t. cursor was created by the preceding find.",
+      "True supplies the current document. Borrowed data remain valid until the next next call or cursor destruction; longer retention requires an independent copy."
+    ],
+    "code": [
+      "documentOut :@document.bson\\mongo_c_driver\\bson_t",
+      "db.document\\mongo_c_driver\\mongoc_cursor_next(cursor @documentOut)"
+    ]
+  },
+  "capi_509a5949dbd3451c": {
+    "method": "capi_509a5949dbd3451c",
+    "ru": [
+      "error — записываемый bson_error_t. cursor уже вернул false из cursor_next.",
+      "Отсутствие ошибки означает исчерпанный cursor. Наличие ошибки сообщает неполный результат; уже увиденные documents не доказывают, что query завершился полностью."
+    ],
+    "en": [
+      "error is a writable bson_error_t. cursor has already returned false from cursor_next.",
+      "No error means the cursor is exhausted. An error means the result is incomplete; previously seen documents do not prove the query completed."
+    ],
+    "code": [
+      "error :document.bson\\mongo_c_driver\\bson_error_t",
+      "db.document\\mongo_c_driver\\mongoc_cursor_error(cursor @error)"
+    ]
+  },
+  "capi_9303683bf308d7f0": {
+    "method": "capi_9303683bf308d7f0",
+    "ru": [
+      "Variable имеет dimensions [time,row,column]. start содержит [2,0,0], count — [1,2,3]; output вмещает шесть double values.",
+      "Читается только time index 2 и прямоугольник из двух rows, трёх columns. Shape selection не преобразует units и не определяет смысл fill values."
+    ],
+    "en": [
+      "The variable has dimensions [time,row,column]. start contains [2,0,0], count contains [1,2,3], and output holds six double values.",
+      "This reads only time index 2 and a rectangle of two rows and three columns. Shape selection neither converts units nor interprets fill values."
+    ],
+    "code": [
+      "file_id :int",
+      "document.netcdf\\netcdf\\nc_open(\"readings.nc\" NetcdfNative.NC_NOWRITE() @file_id)",
+      "name :[]char \"temperature\\0\"",
+      "variable_id :int",
+      "document.netcdf\\netcdf\\nc_inq_varid(file_id @name[0] @variable_id)",
+      "start :[3]size_t [2 0 0]",
+      "count :[3]size_t [1 2 3]",
+      "output :[6]double",
+      "document.netcdf\\netcdf\\nc_get_vara_double(file_id variable_id @start[0] @count[0] @output[0])"
+    ]
+  },
+  "capi_3153064a9e075cfd": {
+    "method": "capi_3153064a9e075cfd",
+    "ru": [
+      "Фрагмент готовит ENetEvent. host — созданный ENetHost; timeout 0 не ждёт новое событие.",
+      "Положительный результат сообщает event, ноль — отсутствие готового event, отрицательный — ошибку. Service также продвигает работу transport."
+    ],
+    "en": [
+      "The fragment prepares an ENetEvent. host is a created ENetHost; timeout 0 does not wait for a new event.",
+      "A positive result reports an event, zero means none is ready, and a negative result means failure. Service also advances transport work."
+    ],
+    "code": [
+      "net.enet\\enet_initialize()",
+      "event :net.enet\\ENetEvent",
+      "net.enet\\enet_host_service(host @event 0)"
+    ]
+  },
+  "capi_f0b12ca441a9b669": {
+    "method": "capi_f0b12ca441a9b669",
+    "ru": [
+      "payload — четыре bytes PING. packet создан с flags 0. peer — connected ENet peer.",
+      "При успехе ENet принимает ownership packet. При ошибке caller всё ещё отвечает за него. Очередь продвигается последующими service calls."
+    ],
+    "en": [
+      "payload is the four bytes PING. The packet is created with flags 0. peer is a connected ENet peer.",
+      "On success ENet takes packet ownership. On failure the caller remains responsible. Subsequent service calls advance the queue."
+    ],
+    "code": [
+      "payload :[]uchar [80 73 78 71]",
+      "packet :@net.enet\\ENetPacket net.enet\\enet_packet_create(@payload[0] 4 0)",
+      "net.enet\\enet_peer_send(peer 0 packet)"
+    ]
+  },
+  "capi_fff5ee4c01044ed1": {
+    "method": "capi_fff5ee4c01044ed1",
+    "ru": [
+      "literal — C string ::1, address вмещает 16 bytes. family — AF_INET6 выбранной platform.",
+      "Это parsing literal address, без DNS request. Успех даёт binary representation IPv6 loopback address."
+    ],
+    "en": [
+      "literal is the C string ::1, and address holds 16 bytes. family is AF_INET6 of the selected platform.",
+      "This parses a literal address without a DNS request. Success gives the binary representation of the IPv6 loopback address."
+    ],
+    "code": [
+      "literal :[]char \"::1\\0\"",
+      "address :[16]uchar",
+      "net.dns\\cares\\ares_inet_pton(family @literal[0] @address[0])"
+    ]
+  },
+  "capi_15f3c8db47e42d04": {
+    "method": "capi_15f3c8db47e42d04",
+    "ru": [
+      "Фрагмент инициализирует channel и передаёт node example.org и service 443. hints, callback и context живут до завершения запроса.",
+      "Callback может выполниться сразу внутри вызова или позже при обслуживании channel. Он получает несколько addresses либо ошибку; имя не обещает один постоянный address."
+    ],
+    "en": [
+      "The fragment initializes channel and passes node example.org and service 443. hints, callback, and context stay alive until the request completes.",
+      "The callback may run immediately inside the call or later as the channel is serviced. It receives addresses or an error; a name does not promise one permanent address."
+    ],
+    "code": [
+      "channel :@net.dns\\cares\\ares_channel_t",
+      "net.dns\\cares\\ares_init(@channel)",
+      "node :[]char \"example.org\\0\"",
+      "service :[]char \"443\\0\"",
+      "net.dns\\cares\\ares_getaddrinfo(channel @node[0] @service[0] hints callback context)"
+    ]
+  },
+  "capi_bb3a1e7def17c747": {
+    "method": "capi_bb3a1e7def17c747",
+    "ru": [
+      "Фрагмент вызывает curl_global_init(0) и создаёт один easy handle. 0 — без дополнительных глобальных flags.",
+      "Ненулевой handle получает URL, callbacks и прочие options перед perform. Сам init ещё ничего не загружает."
+    ],
+    "en": [
+      "The fragment calls curl_global_init(0) and creates one easy handle. 0 adds no extra global flags.",
+      "A non-null handle receives its URL, callbacks and other options before perform. Initialization alone downloads nothing."
+    ],
+    "code": [
+      "net.curl\\curl_global_init(0)",
+      "transfer := net.curl\\curl_easy_init()"
+    ]
+  },
+  "capi_e6f36bbff10761af": {
+    "method": "capi_e6f36bbff10761af",
+    "ru": [
+      "Фрагмент создаёт easy handle и выполняет blocking transfer. URL и callback задают до perform.",
+      "Этот interface блокирует caller до результата. CURLcode описывает transfer status; HTTP status и ожидаемое содержимое response проверяются отдельно."
+    ],
+    "en": [
+      "The fragment creates an easy handle and runs the blocking transfer. The URL and callback are set before perform.",
+      "This interface blocks the caller until it returns. CURLcode describes transfer status; inspect the HTTP status and expected response contents separately."
+    ],
+    "code": [
+      "net.curl\\curl_global_init(0)",
+      "transfer := net.curl\\curl_easy_init()",
+      "net.curl\\curl_easy_perform(transfer)"
+    ]
+  },
+  "capi_225046a52fbf3ea1": {
+    "method": "capi_225046a52fbf3ea1",
+    "ru": [
+      "Фрагмент завершает perform и затем освобождает handle.",
+      "Cleanup освобождает handle. Полученные application data имеют свой ownership: их сохраняют или освобождают согласно write callback contract."
+    ],
+    "en": [
+      "The fragment finishes perform and then releases the handle.",
+      "Cleanup releases the handle. Received application data have their own ownership; keep or release them according to the write callback contract."
+    ],
+    "code": [
+      "net.curl\\curl_global_init(0)",
+      "transfer := net.curl\\curl_easy_init()",
+      "net.curl\\curl_easy_perform(transfer)",
+      "net.curl\\curl_easy_cleanup(transfer)"
+    ]
+  },
+  "capi_93a9ba4deae5aca9": {
+    "method": "capi_93a9ba4deae5aca9",
+    "ru": [
+      "buffer вмещает 1024 bytes. handle — открытый SFTP file.",
+      "Положительный result — фактическое число bytes; ноль — конец файла. LIBSSH2_ERROR_EAGAIN означает, что нужно дождаться readiness и повторить согласно API."
+    ],
+    "en": [
+      "buffer holds 1024 bytes. handle is an open SFTP file.",
+      "A positive result is the actual byte count; zero means end of file. LIBSSH2_ERROR_EAGAIN means waiting for readiness and retrying according to the API."
+    ],
+    "code": [
+      "buffer :[1024]char",
+      "net.ssh\\libssh2\\sftp_read(handle @buffer[0] 1024)"
+    ]
+  },
+  "capi_f73e2d46aa018fb8": {
+    "method": "capi_f73e2d46aa018fb8",
+    "ru": [
+      "payload — пять bytes hello. handle открыт для записи.",
+      "Положительный result может быть меньше size. Продолжение учитывает принятый префикс; buffer сохраняют на весь срок, требуемый API при незавершённом write."
+    ],
+    "en": [
+      "payload is the five bytes hello. handle is open for writing.",
+      "A positive result may be smaller than size. Continue after the accepted prefix, retaining the buffer for the lifetime required by the API during an unfinished write."
+    ],
+    "code": [
+      "payload :[]char \"hello\"",
+      "net.ssh\\libssh2\\sftp_write(handle @payload[0] 5)"
+    ]
+  },
+  "capi_e16496f5ee64722b": {
+    "method": "capi_e16496f5ee64722b",
+    "ru": [
+      "Все transfers закончены; handle больше не должен принимать новую работу.",
+      "Проверяют result: nonblocking close тоже может потребовать продолжения после EAGAIN. Только завершённое закрытие освобождает этот этап protocol."
+    ],
+    "en": [
+      "All transfers are finished and handle must accept no new work.",
+      "Check the result: a nonblocking close may also need continuation after EAGAIN. Only a completed close finishes this protocol stage."
+    ],
+    "code": [
+      "net.ssh\\libssh2\\sftp_close_handle(handle)"
+    ]
+  },
+  "capi_587391547ed397fb": {
+    "method": "capi_587391547ed397fb",
+    "ru": [
+      "context — MQTTContext_t. GetPacketId берёт следующий packet id для QoS 1.",
+      "Ненулевой packet_id нужен protocol exchange. Это не application message ID, который можно использовать для бессрочной дедупликации действий."
+    ],
+    "en": [
+      "context is an MQTTContext_t. GetPacketId takes the next packet id for QoS 1.",
+      "A nonzero packet_id identifies the protocol exchange. It is not an application message ID suitable for indefinitely deduplicating actions."
+    ],
+    "code": [
+      "context :net.mqtt\\coremqtt\\MQTTContext_t",
+      "net.mqtt\\coremqtt\\MQTT_GetPacketId(@context)"
+    ]
+  },
+  "capi_e77f66c41ce981fa": {
+    "method": "capi_e77f66c41ce981fa",
+    "ru": [
+      "Фрагмент берёт packet id и публикует info. Четвёртый аргумент 0: без MQTT 5 properties.",
+      "Проверяется status. Четвёртый аргумент передаёт MQTT 5 properties; payload и topic имеют явные длины внутри info."
+    ],
+    "en": [
+      "The fragment takes a packet id and publishes info. The fourth argument is 0: no MQTT 5 properties.",
+      "Check the status. The fourth argument carries MQTT 5 properties; info contains explicit payload and topic lengths."
+    ],
+    "code": [
+      "context :net.mqtt\\coremqtt\\MQTTContext_t",
+      "info :net.mqtt\\coremqtt\\MQTTPublishInfo_t",
+      "packetId :uint16_t net.mqtt\\coremqtt\\MQTT_GetPacketId(@context)",
+      "net.mqtt\\coremqtt\\MQTT_Publish(@context @info packetId 0)"
+    ]
+  },
+  "capi_1a5922107cc84476": {
+    "method": "capi_1a5922107cc84476",
+    "ru": [
+      "context — MQTTContext_t, чьи callbacks принимают входящие packets.",
+      "Processing обслуживает поступающие packets. Publish call и последующая обработка подтверждения — разные stages; состояние context нельзя менять несогласованно из нескольких threads."
+    ],
+    "en": [
+      "context is an MQTTContext_t whose callbacks receive incoming packets.",
+      "Processing services incoming packets. Publishing and later handling its acknowledgement are separate stages; several threads must not modify context without coordination."
+    ],
+    "code": [
+      "context :net.mqtt\\coremqtt\\MQTTContext_t",
+      "net.mqtt\\coremqtt\\MQTT_ProcessLoop(@context)"
+    ]
+  },
+  "capi_3c2112b0822b51ca": {
+    "method": "capi_3c2112b0822b51ca",
+    "ru": [
+      "registers вмещает два uint16_t. Читаются addresses 10 и 11.",
+      "Результат проверяют до чтения array. По договору нашего примера первый register хранит count, второй capacity; protocol сам не сообщает эти meanings."
+    ],
+    "en": [
+      "registers holds two uint16_t values. Addresses 10 and 11 are read.",
+      "Check the result before reading the array. In this example’s contract, the first register stores count and the second capacity; the protocol does not supply these meanings."
+    ],
+    "code": [
+      "device :net.modbus\\nanomodbus\\nmbs_t",
+      "registers :[2]uint16_t",
+      "net.modbus\\nanomodbus\\nmbs_read_holding_registers(@device 10 2 @registers[0])"
+    ]
+  },
+  "capi_9660b78995c131cb": {
+    "method": "capi_9660b78995c131cb",
+    "ru": [
+      "Тот же учебный contract разрешает записывать count в register address 10; новое значение равно 8.",
+      "Успех относится к Modbus operation. Связь числа 8 с физическим смыслом и допустимостью состояния задаётся документацией устройства."
+    ],
+    "en": [
+      "The same teaching contract permits writing count at register address 10; the new value is 8.",
+      "Success concerns the Modbus operation. The physical meaning of 8 and whether the state is permitted come from the device’s specification."
+    ],
+    "code": [
+      "device :net.modbus\\nanomodbus\\nmbs_t",
+      "net.modbus\\nanomodbus\\nmbs_write_single_register(@device 10 8)"
+    ]
+  },
+  "capi_649c240b0b841837": {
+    "method": "capi_649c240b0b841837",
+    "ru": [
+      "device уже создан; read timeout задаётся в milliseconds.",
+      "1000 milliseconds — одна секунда. Предел ожидания не превращает отсутствующий ответ в нулевое измерение; application сохраняет отдельный status."
+    ],
+    "en": [
+      "device is initialized; the read timeout uses milliseconds.",
+      "1000 milliseconds is one second. A waiting limit does not turn a missing response into a zero measurement; the application retains a separate status."
+    ],
+    "code": [
+      "device :net.modbus\\nanomodbus\\nmbs_t",
+      "net.modbus\\nanomodbus\\nmbs_set_read_timeout(@device 1000)"
+    ]
+  },
+  "capi_8e08f7d33e339091": {
+    "method": "capi_8e08f7d33e339091",
+    "ru": [
+      "seed заполнен 0..31, чтобы пример повторялся. publicKey — 32 bytes, secretKey — 64.",
+      "Одинаковый seed воспроизводит тот же keypair. Поэтому seed остаётся secret; эта операция не добавляет непредсказуемость плохому исходному seed."
+    ],
+    "en": [
+      "seed is filled with 0..31 so the example repeats. publicKey is 32 bytes and secretKey is 64.",
+      "The same seed reproduces the same keypair. Keep the seed secret; this operation does not add unpredictability to a poor seed."
+    ],
+    "code": [
+      "crypto.libsodium\\init()",
+      "seed :[32]uchar",
+      "i :size_t 0",
+      "while: i < 32",
+      "    seed[i] := i",
+      "    i += 1",
+      "publicKey :[32]uchar",
+      "secretKey :[64]uchar",
+      "crypto.libsodium\\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])"
+    ]
+  },
+  "capi_62635e0dd688d303": {
+    "method": "capi_62635e0dd688d303",
+    "ru": [
+      "message — четыре bytes Moon. signature вмещает 64 bytes. secretKey — Ed25519 secret key.",
+      "Detached signature хранится отдельно. После проверки status передают исходное message и signature; сам message не стал зашифрованным."
+    ],
+    "en": [
+      "message is the four bytes Moon. signature holds 64 bytes. secretKey is the Ed25519 secret key.",
+      "A detached signature is stored separately. After checking status, transmit the original message and signature; the message has not become encrypted."
+    ],
+    "code": [
+      "message :[]uchar [77 111 111 110]",
+      "signature :[64]uchar",
+      "signatureSize :ulonglong 0",
+      "crypto.libsodium\\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])"
+    ]
+  },
+  "capi_070adc1cf1742d75": {
+    "method": "capi_070adc1cf1742d75",
+    "ru": [
+      "Фрагмент строит keypair из seed 0..31, подписывает Moon и проверяет эту signature.",
+      "0 означает корректную signature этих bytes для данного key. Это не доказывает истинность утверждений внутри message или благонадёжность неизвестного key."
+    ],
+    "en": [
+      "The fragment builds a keypair from seed 0..31, signs Moon, and checks that signature.",
+      "0 means the signature is valid for those bytes and that key. It does not establish that the message’s claims are true or that an unknown key is trustworthy."
+    ],
+    "code": [
+      "crypto.libsodium\\init()",
+      "publicKey :[32]uchar",
+      "secretKey :[64]uchar",
+      "seed :[32]uchar",
+      "i :size_t 0",
+      "while: i < 32",
+      "    seed[i] := i",
+      "    i += 1",
+      "crypto.libsodium\\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])",
+      "message :[]uchar [77 111 111 110]",
+      "signature :[64]uchar",
+      "signatureSize :ulonglong 0",
+      "crypto.libsodium\\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])",
+      "crypto.libsodium\\crypto_sign_verify_detached(@signature[0] @message[0] 4 @publicKey[0])"
+    ]
+  },
+  "capi_c0ba52ce84984f2c": {
+    "method": "capi_c0ba52ce84984f2c",
+    "ru": [
+      "authKey заполнен 0..31. message — Moon, tag вмещает 32 bytes. MAC подтверждает key и не скрывает message.",
+      "Status проверяется перед отправкой tag. Message остаётся открытым: MAC, Message Authentication Code, подтверждает знание secret key, не скрывая содержимое."
+    ],
+    "en": [
+      "authKey is filled with 0..31. message is Moon, and tag holds 32 bytes. A MAC confirms the key and does not hide the message.",
+      "Check status before transmitting the tag. The message remains public: a MAC, Message Authentication Code, authenticates possession of the secret key without hiding contents."
+    ],
+    "code": [
+      "crypto.libsodium\\init()",
+      "authKey :[32]uchar",
+      "i :size_t 0",
+      "while: i < 32",
+      "    authKey[i] := i",
+      "    i += 1",
+      "message :[]uchar [77 111 111 110]",
+      "tag :[32]uchar",
+      "crypto.libsodium\\crypto_auth(@tag[0] @message[0] 4 @authKey[0])"
+    ]
+  },
+  "capi_7f6a07b9818f271c": {
+    "method": "capi_7f6a07b9818f271c",
+    "ru": [
+      "Фрагмент считает MAC для Moon и сразу проверяет тот же tag тем же authKey.",
+      "0 означает успех, иной result — отказ проверки. Используют специальную verify operation, не заменяя её обычным сравнением strings."
+    ],
+    "en": [
+      "The fragment computes a MAC for Moon and checks that same tag with the same authKey.",
+      "0 means success; another result means verification failed. Use the dedicated verify operation rather than replacing it with ordinary string comparison."
+    ],
+    "code": [
+      "authKey :[32]uchar",
+      "i :size_t 0",
+      "while: i < 32",
+      "    authKey[i] := i",
+      "    i += 1",
+      "message :[]uchar [77 111 111 110]",
+      "tag :[32]uchar",
+      "crypto.libsodium\\crypto_auth(@tag[0] @message[0] 4 @authKey[0])",
+      "crypto.libsodium\\crypto_auth_verify(@tag[0] @message[0] 4 @authKey[0])"
+    ]
+  },
+  "capi_c8a6c632c84db84a": {
+    "method": "capi_c8a6c632c84db84a",
+    "ru": [
+      "hashKey — отдельные 32 bytes, не authKey. digest вмещает 32 bytes.",
+      "Вызов использует keyed BLAKE2b через generic-hash API. Output length и наличие key входят в договор: это не взаимозаменяемая запись любого SHA или HMAC."
+    ],
+    "en": [
+      "hashKey is a separate 32 bytes, not authKey. digest holds 32 bytes.",
+      "The generic-hash API uses keyed BLAKE2b here. Output length and key presence belong to the agreement; it is not interchangeable notation for any SHA or HMAC."
+    ],
+    "code": [
+      "hashKey :[32]uchar",
+      "i :size_t 0",
+      "while: i < 32",
+      "    hashKey[i] := 32 + i",
+      "    i += 1",
+      "message :[]uchar [77 111 111 110]",
+      "digest :[32]uchar",
+      "crypto.libsodium\\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)"
+    ]
+  },
+  "capi_74b85365313baa3d": {
+    "method": "capi_74b85365313baa3d",
+    "ru": [
+      "Фрагмент инициализирует libsodium и заполняет key тридцатью двумя bytes.",
+      "Library заполняет buffer непредсказуемыми bytes. Вводить собственный seed из времени или номера процесса для этой операции не требуется."
+    ],
+    "en": [
+      "The fragment initializes libsodium and fills key with 32 bytes.",
+      "The library fills the buffer with unpredictable bytes. This operation does not require a homemade seed based on time or a process identifier."
+    ],
+    "code": [
+      "crypto.libsodium\\init()",
+      "key :[32]uchar",
+      "random.libsodium\\randombytes_buf(@key[0] 32)"
+    ]
+  },
+  "capi_877015e106ee25e7": {
+    "method": "capi_877015e106ee25e7",
+    "ru": [
+      "3 — длина bytes Man. 1 — sodium_base64_VARIANT_ORIGINAL.",
+      "Требуется 5 bytes: четыре Base64 characters и завершающий NUL. Этот размер предназначен для buffer, а не для длины передаваемой строки."
+    ],
+    "en": [
+      "3 is the length of the bytes Man. 1 is sodium_base64_VARIANT_ORIGINAL.",
+      "The buffer needs 5 bytes: four Base64 characters and a terminating NUL. This is storage size, not the transmitted string length."
+    ],
+    "code": [
+      "input :[]uchar [77 97 110]",
+      "crypto.libsodium\\base64_encoded_len(3 1)"
+    ]
+  },
+  "capi_81e4990d27c77c73": {
+    "method": "capi_81e4990d27c77c73",
+    "ru": [
+      "input — bytes Man. output вмещает 5 bytes. 1 — sodium_base64_VARIANT_ORIGINAL.",
+      "После успешного вызова text равен TWFu. Он обратим без secret key: encoding меняет представление, но не скрывает данные."
+    ],
+    "en": [
+      "input is the bytes Man. output holds 5 bytes. 1 is sodium_base64_VARIANT_ORIGINAL.",
+      "After success, the text is TWFu. It is reversible without a secret key: encoding changes representation without concealing data."
+    ],
+    "code": [
+      "input :[]uchar [77 97 110]",
+      "output :[5]char",
+      "crypto.libsodium\\bin2base64(@output[0] 5 @input[0] 3 1)"
+    ]
+  },
+  "capi_c6f8421c3e9b7cc4": {
+    "method": "capi_c6f8421c3e9b7cc4",
+    "ru": [
+      "textBytes — TWFu. output вмещает 3 bytes. Пустая string — ignore. 1 — sodium_base64_VARIANT_ORIGINAL.",
+      "Проверяют status, decoded_size и конец потреблённого input. Для этого примера получаются три bytes Man; произвольный trailing text не принимают молча."
+    ],
+    "en": [
+      "textBytes is TWFu. output holds 3 bytes. The empty string is ignore. 1 is sodium_base64_VARIANT_ORIGINAL.",
+      "Check status, decoded_size and the consumed-input end. This example produces the three bytes Man; do not silently accept arbitrary trailing text."
+    ],
+    "code": [
+      "textBytes :[]char \"TWFu\"",
+      "output :[3]uchar",
+      "decoded :size_t 0",
+      "endOut :@char",
+      "crypto.libsodium\\base642bin(@output[0] 3 @textBytes[0] 4 \"\" @decoded @endOut 1)"
     ]
   }
 }

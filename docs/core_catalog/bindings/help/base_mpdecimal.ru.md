@@ -7119,7 +7119,7 @@ RoundMoneyToCents:
         status :uint32_t 0
         number.decimal\defaultcontext(@context)
         context\prec := 28
-        context\round := MpDecimalNative\roundHalfEven()
+        context\round := MpDecimalNative.roundHalfEven()
         context\traps := 0
         @number.decimal\mpdecimal\mpd_t:
             amount := number.decimal\qnew()
@@ -7130,11 +7130,11 @@ RoundMoneyToCents:
         number.decimal\qset_string(quantum "0.01" @context @status)
         Standard\assert(status = 0)
         number.decimal\qquantize(rounded amount quantum @context @status)
-        Standard\assert(status = (MpDecimalNative\roundedFlag() | MpDecimalNative\inexactFlag()))
+        Standard\assert(status = (MpDecimalNative.roundedFlag() | MpDecimalNative.inexactFlag()))
         text :@char number.decimal\to_sci(rounded 1)
         Standard\assert(text != 0)
         Standard\assert(Standard\strcmp(text "1.00") = 0)
-        MpDecimalNative\freeText(text)
+        MpDecimalNative.freeText(text)
         number.decimal\del(rounded)
         number.decimal\del(quantum)
         number.decimal\del(amount)

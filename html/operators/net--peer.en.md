@@ -1196,6 +1196,19 @@ Operations transfer the next chunk or report received data; interpret the result
   net.enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
   ```
 
+  <a id="worked-capi_f0b12ca441a9b669"></a>
+  **LMX example · `enet_peer_send`**
+
+  payload is the four bytes PING. The packet is created with flags 0. peer is a connected ENet peer.
+
+  ```lm2
+  payload :[]uchar [80 73 78 71]
+  packet :@net.enet\ENetPacket net.enet\enet_packet_create(@payload[0] 4 0)
+  net.enet\enet_peer_send(peer 0 packet)
+  ```
+
+  On success ENet takes packet ownership. On failure the caller remains responsible. Subsequent service calls advance the queue.
+
   <details>
   <summary>Details from the library documentation</summary>
 
@@ -1364,6 +1377,19 @@ Queues retain pending work and event servicing advances communication.
   ```lm2
   net.enet\enet_host_service(input_arg1 input_arg2 input_arg3)
   ```
+
+  <a id="worked-capi_3153064a9e075cfd"></a>
+  **LMX example · `enet_host_service`**
+
+  The fragment prepares an ENetEvent. host is a created ENetHost; timeout 0 does not wait for a new event.
+
+  ```lm2
+  net.enet\enet_initialize()
+  event :net.enet\ENetEvent
+  net.enet\enet_host_service(host @event 0)
+  ```
+
+  A positive result reports an event, zero means none is ready, and a negative result means failure. Service also advances transport work.
 
   <details>
   <summary>Details from the library documentation</summary>

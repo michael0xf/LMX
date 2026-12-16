@@ -30,11 +30,13 @@ PingLength:
 
 [`dictGenHashFunction`](#worked-capi_b61fc4bffd70b419) · [`ffc_from_chars_float`](#worked-capi_84adb41ef766db8e) · [`ffc_parse_json_number`](#worked-capi_2ad69eaf16e0f6e6) · [`hiredisSetAllocators`](#worked-capi_1deb0c51eaec7ca4)
 
-[`redisAsyncConnectWithOptions`](#worked-capi_6ec48896532c5ceb) · [`redisBufferRead`](#worked-capi_0105c75108213bcd) · [`redisBufferWrite`](#worked-capi_a52bcefafbc2c14e) · [`redisFreeSdsCommand`](#worked-capi_4b805eb7ae50ca2a)
+[`redisAppendCommandArgv`](#worked-capi_61a4b4b1d14d8b7a) · [`redisAsyncConnectWithOptions`](#worked-capi_6ec48896532c5ceb) · [`redisBufferRead`](#worked-capi_0105c75108213bcd) · [`redisBufferWrite`](#worked-capi_a52bcefafbc2c14e)
 
-[`redisLibevAttach`](#worked-capi_d697c81ed25abb1d) · [`redisPollGetNow`](#worked-capi_747b5fe698787578) · [`redisReaderCreateWithFunctions`](#worked-capi_b43120338b695dd9) · [`redisReconnect`](#worked-capi_44152a5735857fa5)
+[`redisCommandArgv`](#worked-capi_b917bba49abc7171) · [`redisFreeSdsCommand`](#worked-capi_4b805eb7ae50ca2a) · [`redisGetReply`](#worked-capi_f7ac7d2f306ce3e6) · [`redisLibevAttach`](#worked-capi_d697c81ed25abb1d)
 
-[`redisSSLContextGetError`](#worked-capi_568167b3f322b8d6) · [`sdsAllocSize`](#worked-capi_c372b436a49df255)
+[`redisPollGetNow`](#worked-capi_747b5fe698787578) · [`redisReaderCreateWithFunctions`](#worked-capi_b43120338b695dd9) · [`redisReconnect`](#worked-capi_44152a5735857fa5) · [`redisSSLContextGetError`](#worked-capi_568167b3f322b8d6)
+
+[`sdsAllocSize`](#worked-capi_c372b436a49df255)
 
 ## Как читать справку
 
@@ -1737,6 +1739,26 @@ int redisAppendCommandArgv ( redisContext * c , int argc , const char * * argv ,
 db.redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
 ```
 
+<a id="worked-capi_61a4b4b1d14d8b7a"></a>
+**Пример на LMX · `redisAppendCommandArgv`**
+
+Фрагмент ставит в очередь GET moon:name и GET moon:radius, не ожидая ответа после первой команды.
+
+```lm2
+connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
+get :[]uchar [71 69 84]
+nameKey :[]uchar [109 111 111 110 58 110 97 109 101]
+radiusKey :[]uchar [109 111 111 110 58 114 97 100 105 117 115]
+firstArgv :[2]@uchar [@get[0] @nameKey[0]]
+secondArgv :[2]@uchar [@get[0] @radiusKey[0]]
+firstLengths :[2]size_t [3 9]
+secondLengths :[2]size_t [3 11]
+db.redis\hiredis\redisAppendCommandArgv(connection 2 @firstArgv[0] @firstLengths[0])
+db.redis\hiredis\redisAppendCommandArgv(connection 2 @secondArgv[0] @secondLengths[0])
+```
+
+После двух успешных appends ожидаются два replies. Это pipeline — несколько отправляемых запросов без ожидания после каждого, а не одна atomic transaction.
+
 **Реализация C:** [hiredis.c:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1170)
 
 Источник: [hiredis.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-348) · [LMX adapter: db.lm2:18065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18065)
@@ -2773,6 +2795,22 @@ if (reply->type == REDIS_REPLY_INTEGER) {
 db.redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
 ```
 
+<a id="worked-capi_b917bba49abc7171"></a>
+**Пример на LMX · `redisCommandArgv`**
+
+Фрагмент подключается к 127.0.0.1:6379 и передаёт GET и moon:name отдельными длинами 3 и 9.
+
+```lm2
+connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
+get :[]uchar [71 69 84]
+keyName :[]uchar [109 111 111 110 58 110 97 109 101]
+argv :[2]@uchar [@get[0] @keyName[0]]
+lengths :[2]size_t [3 9]
+db.redis\hiredis\redisCommandArgv(connection 2 @argv[0] @lengths[0])
+```
+
+Сначала проверяют reply на null, затем его type. Длины отделены от данных, поэтому binary values не обрываются на внутреннем NUL. Полученный reply освобождают после использования.
+
 **Реализация C:** [hiredis.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1225)
 
 Источник: [hiredis.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-357) · [LMX adapter: db.lm2:18080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18080) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=ru#line-36)
@@ -3773,6 +3811,25 @@ int redisGetReply ( redisContext * c , void * * reply )
 ```lm2
 db.redis\hiredis\redisGetReply(input_c input_reply)
 ```
+
+<a id="worked-capi_f7ac7d2f306ce3e6"></a>
+**Пример на LMX · `redisGetReply`**
+
+Фрагмент ставит один GET и забирает первый reply.
+
+```lm2
+connection := db.redis\hiredis\redisConnect("127.0.0.1" 6379)
+get :[]uchar [71 69 84]
+keyName :[]uchar [109 111 111 110 58 110 97 109 101]
+argv :[2]@uchar [@get[0] @keyName[0]]
+lengths :[2]size_t [3 9]
+
+db.redis\hiredis\redisAppendCommandArgv(connection 2 @argv[0] @lengths[0])
+reply :@
+db.redis\hiredis\redisGetReply(connection @reply)
+```
+
+При успехе приходит reply первого command. Для второго нужен следующий get; каждый полученный reply освобождают через freeReplyObject после использования.
 
 **Реализация C:** [hiredis.c:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1073)
 
@@ -6700,14 +6757,14 @@ HiredisResp:
         reader :@db.redis\hiredis\redisReader db.redis\redisReaderCreate()
         decoded :@ 0
         Standard\assert(reader != 0)
-        Standard\assert(db.redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative\REDIS_OK())
-        Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded = 0)
-        Standard\assert(db.redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative\REDIS_OK())
-        Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative\REDIS_OK() && decoded != 0)
-        reply :@HiredisNative\Reply (cast: (@(HiredisNative\Reply)) decoded)
-        Standard\assert(reply\type = HiredisNative\REDIS_REPLY_ARRAY() && reply\elements = 2)
-        Standard\assert(reply\element[0]\type = HiredisNative\REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
-        Standard\assert(reply\element[1]\type = HiredisNative\REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
+        Standard\assert(db.redis\redisReaderFeed(reader, "*2\r\n$4\r\nname\r\n:4", 16) = HiredisNative.REDIS_OK())
+        Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative.REDIS_OK() && decoded = 0)
+        Standard\assert(db.redis\redisReaderFeed(reader, "2\r\n", 3) = HiredisNative.REDIS_OK())
+        Standard\assert(db.redis\redisReaderGetReply(reader, @decoded) = HiredisNative.REDIS_OK() && decoded != 0)
+        reply :@HiredisNative.Reply (cast: (@(HiredisNative.Reply)) decoded)
+        Standard\assert(reply\type = HiredisNative.REDIS_REPLY_ARRAY() && reply\elements = 2)
+        Standard\assert(reply\element[0]\type = HiredisNative.REDIS_REPLY_STRING() && Standard\strcmp(reply\element[0]\str, "name") = 0)
+        Standard\assert(reply\element[1]\type = HiredisNative.REDIS_REPLY_INTEGER() && reply\element[1]\integer = 42)
         db.redis\freeReplyObject(reply)
         db.redis\redisReaderFree(reader)
         Standard\puts("RESP reply: name, 42")

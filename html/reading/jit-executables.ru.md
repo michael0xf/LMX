@@ -274,9 +274,10 @@ Bytecode — компактные инструкции виртуальной м
 
 ### Проверяем состояние генератора
 
-compiler — уже созданный SLJIT compiler, которому переданы инструкции будущей функции.
+Фрагмент создаёт SLJIT compiler и читает его код ошибки.
 
 ```lmx
+compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
 code.jit\sljit\sljit_get_compiler_error(compiler)
 ```
 
@@ -292,9 +293,13 @@ code.jit\sljit\sljit_get_compiler_error(compiler)
 
 ### Измеряем выпущенный код
 
-Для compiler уже успешно выполнен этап генерации machine code — инструкций выбранного processor.
+Фрагмент создаёт compiler, выпускает return и читает размер machine code.
 
 ```lmx
+compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
+code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative.MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0)
+code.jit\sljit\sljit_emit_return(compiler SljitNative.SLJIT_MOV() SljitNative.SLJIT_R0() 0)
+code.jit\sljit\sljit_generate_code(compiler 0 0)
 code.jit\sljit\sljit_get_generated_code_size(compiler)
 ```
 

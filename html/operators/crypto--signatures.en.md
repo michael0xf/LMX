@@ -759,6 +759,20 @@ Key preparation, signing and verification use a matching variant and message for
   crypto.libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mlen input_sk)
   ```
 
+  <a id="worked-capi_62635e0dd688d303"></a>
+  **LMX example · `crypto_sign_detached`**
+
+  message is the four bytes Moon. signature holds 64 bytes. secretKey is the Ed25519 secret key.
+
+  ```lm2
+  message :[]uchar [77 111 111 110]
+  signature :[64]uchar
+  signatureSize :ulonglong 0
+  crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])
+  ```
+
+  A detached signature is stored separately. After checking status, transmit the original message and signature; the message has not become encrypted.
+
   **C implementation:** [crypto_sign.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-76)
 
   Source: [crypto_sign.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=en#line-73) · [LMX adapter: crypto.lm2:5276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5276)
@@ -1355,6 +1369,25 @@ Key preparation, signing and verification use a matching variant and message for
   crypto.libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
   ```
 
+  <a id="worked-capi_8e08f7d33e339091"></a>
+  **LMX example · `crypto_sign_seed_keypair`**
+
+  seed is filled with 0..31 so the example repeats. publicKey is 32 bytes and secretKey is 64.
+
+  ```lm2
+  crypto.libsodium\init()
+  seed :[32]uchar
+  i :size_t 0
+  while: i < 32
+      seed[i] := i
+      i += 1
+  publicKey :[32]uchar
+  secretKey :[64]uchar
+  crypto.libsodium\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])
+  ```
+
+  The same seed reproduces the same keypair. Keep the seed secret; this operation does not add unpredictability to a poor seed.
+
   **C implementation:** [crypto_sign.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-47)
 
   Source: [crypto_sign.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=en#line-53) · [LMX adapter: crypto.lm2:4677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4677)
@@ -1426,6 +1459,30 @@ Key preparation, signing and verification use a matching variant and message for
   ```lm2
   crypto.libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_pk)
   ```
+
+  <a id="worked-capi_070adc1cf1742d75"></a>
+  **LMX example · `crypto_sign_verify_detached`**
+
+  The fragment builds a keypair from seed 0..31, signs Moon, and checks that signature.
+
+  ```lm2
+  crypto.libsodium\init()
+  publicKey :[32]uchar
+  secretKey :[64]uchar
+  seed :[32]uchar
+  i :size_t 0
+  while: i < 32
+      seed[i] := i
+      i += 1
+  crypto.libsodium\crypto_sign_seed_keypair(@publicKey[0] @secretKey[0] @seed[0])
+  message :[]uchar [77 111 111 110]
+  signature :[64]uchar
+  signatureSize :ulonglong 0
+  crypto.libsodium\crypto_sign_detached(@signature[0] @signatureSize @message[0] 4 @secretKey[0])
+  crypto.libsodium\crypto_sign_verify_detached(@signature[0] @message[0] 4 @publicKey[0])
+  ```
+
+  0 means the signature is valid for those bytes and that key. It does not establish that the message’s claims are true or that an unknown key is trustworthy.
 
   **C implementation:** [crypto_sign.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-84)
 

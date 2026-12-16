@@ -526,10 +526,12 @@ Coordinates указывают место; размер font определяе�
 
 ### Начертить отрезок заданной длины
 
-Используются те же pdf, page и colour.
+Фрагмент создаёт страницу 200×100 и рисует отрезок цветом PDF_BLACK.
 
 ```lmx
-document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 colour)
+pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdfgen\pdf_create(200 100 0)
+page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdfgen\pdf_append_page(pdf)
+document.pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 PdfgenNative.PDF_BLACK())
 ```
 
 Получается горизонтальный отрезок длиной 100 points и толщиной 2 points. Оба конца имеют одинаковый y = 40.
@@ -548,10 +550,12 @@ PDF page хранит команды размещения текста и graphi
 
 ### Записать подготовленный document
 
-Страница уже заполнена; filename — C string moon.pdf.
+Фрагмент создаёт документ и сохраняет его в moon.pdf.
 
 ```lmx
-document.pdf\pdfgen\pdf_save(pdf filename)
+pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdfgen\pdf_create(200 100 0)
+filename :[]char "moon.pdf\0"
+document.pdf\pdfgen\pdf_save(pdf @filename[0])
 ```
 
 Проверяется код сохранения. Успешная запись файла не заменяет проверки шрифтов, reading order и пробной печати; document затем освобождают отдельной операцией.

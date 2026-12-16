@@ -175,6 +175,18 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   hash.xxhash_modern\XXH32_reset(input_statePtr input_seed)
   ```
 
+  <a id="worked-capi_7ed9c99e4054dc25"></a>
+  **LMX example · `XXH32_reset`**
+
+  The fragment allocates an XXH32 state with XXH32_createState and starts the hash at seed 0. `seed` is the hash's starting value.
+
+  ```lm2
+  state :@hash.xxhash_modern\XXH32_state_t hash.xxhash_modern\XXH32_createState()
+  hash.xxhash_modern\XXH32_reset(state 0)
+  ```
+
+  Reset starts a new hash instead of appending bytes to the previous one. Check its result before updating.
+
   <details>
   <summary>Details from the library documentation</summary>
 
@@ -209,6 +221,23 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   ```lm2
   hash.xxhash_modern\XXH32_update(input_statePtr input_input input_length)
   ```
+
+  <a id="worked-capi_afd807ac54ad629a"></a>
+  **LMX example · `XXH32_update`**
+
+  state was successfully reset with seed 0; first contains a and second contains bc.
+
+  ```lm2
+  state :@hash.xxhash_modern\XXH32_state_t hash.xxhash_modern\XXH32_createState()
+  hash.xxhash_modern\XXH32_reset(state 0)
+  first :[]uchar [97]
+  second :[]uchar [98 99]
+  hash.xxhash_modern\XXH32_update(state @first[0] 1)
+  hash.xxhash_modern\XXH32_update(state @second[0] 2)
+  hash.xxhash_modern\XXH32_digest(state)
+  ```
+
+  After successful updates, the result equals the one-shot hash of abc. Chunk boundaries do not change the message; changing byte order does.
 
   <details>
   <summary>Details from the library documentation</summary>
@@ -4130,6 +4159,18 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   hash.xxhash_modern\XXH32(input_input input_length input_seed)
   ```
 
+  <a id="worked-capi_327485432ae5d732"></a>
+  **LMX example · `XXH32`**
+
+  data contains exactly three bytes abc. The seed, the chosen hash algorithm’s initial value, is zero here.
+
+  ```lm2
+  data :[]uchar [97 98 99]
+  hash.xxhash_modern\XXH32(@data[0] 3 0)
+  ```
+
+  XXH32 produces a 32-bit hash. A matching hash locates a candidate, but complete keys still need comparison.
+
   <details>
   <summary>Details from the library documentation</summary>
 
@@ -4218,17 +4259,19 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   <a id="worked-capi_b75898e006e14d91"></a>
   **LMX example · `XXH32_digest`**
 
-  Collect the inputs of `XXH32_digest` in one method description.
+  state was successfully reset with seed 0; first contains a and second contains bc.
 
   ```lm2
-  ReadXXH32Digest:
-      const: statePtr :@hash.xxhash_modern\XXH32_state_t
-      return: hash.xxhash_modern\XXH_PUREF_XXH32_hash_t
-      run:
-          return: hash.xxhash_modern\XXH32_digest(statePtr)
+  state :@hash.xxhash_modern\XXH32_state_t hash.xxhash_modern\XXH32_createState()
+  hash.xxhash_modern\XXH32_reset(state 0)
+  first :[]uchar [97]
+  second :[]uchar [98 99]
+  hash.xxhash_modern\XXH32_update(state @first[0] 1)
+  hash.xxhash_modern\XXH32_update(state @second[0] 2)
+  hash.xxhash_modern\XXH32_digest(state)
   ```
 
-  Calling `run` yields a `XXH_PUREF_XXH32_hash_t` value that another method of the same input type can receive.
+  After successful updates, the result equals the one-shot hash of abc. Chunk boundaries do not change the message; changing byte order does.
 
   <details>
   <summary>Details from the library documentation</summary>
@@ -4570,7 +4613,7 @@ An existing hash is converted to a stable byte representation or compared with a
       run:
           name :[]char "asset/texture.png"
           value :hash.xxhash_modern\XXH128_hash_t hash.XXH3_128bits(@name[0] 17)
-          XxhashNative\Canonical128: bytes
+          XxhashNative.Canonical128: bytes
           hash.XXH128_canonicalFromHash(@bytes value)
           restored :hash.xxhash_modern\XXH128_hash_t hash.XXH128_hashFromCanonical(@bytes)
           if: restored\low64 != value\low64 || restored\high64 != value\high64

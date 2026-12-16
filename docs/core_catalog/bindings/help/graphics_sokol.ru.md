@@ -2139,7 +2139,7 @@ MoreSystemsSokolArguments:
             width := "width=640"
             sync := "vsync=true"
         args :[]@char [@program[0] @width[0] @sync[0]]
-        SokolNative\Arguments: config
+        SokolNative.Arguments: config
         Standard\memset(@config 0 sizeof(config))
         config\argc := 3
         config\argv := @args[0]

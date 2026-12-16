@@ -26,6 +26,10 @@ FindRun:
 - [Найти цену в строке](#scenario-data_regex_extract_price)
 - [Проверить несколько кодов одним шаблоном](#scenario-data_regex_reuse_pattern)
 
+## Примеры вызовов
+
+[`re_compile`](#worked-capi_857e86208a906625) · [`re_match`](#worked-capi_25f09bf8f4ed9160) · [`re_matchp`](#worked-capi_c96d28a23380a292)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -58,6 +62,18 @@ re_t re_compile ( const char * pattern )
 ```lm2
 text.tiny_regex_c\re_compile(input_pattern)
 ```
+
+<a id="worked-capi_857e86208a906625"></a>
+**Пример на LMX · `re_compile`**
+
+digits — C string [0-9]+. Этот pattern принадлежит поддерживаемому tiny-regex-c подмножеству.
+
+```lm2
+digits :[]char "[0-9]+\0"
+text.tiny_regex_c\re_compile(@digits[0])
+```
+
+Результат использует static storage library: его не освобождают. Следующий re_compile или re_match перезаписывает этот compiled pattern; re_matchp должен использовать его раньше.
 
 **Реализация C:** [re.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-109)
 
@@ -92,6 +108,20 @@ int re_match ( const char * pattern , const char * text , int * matchlength )
 ```lm2
 text.tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 ```
+
+<a id="worked-capi_25f09bf8f4ed9160"></a>
+**Пример на LMX · `re_match`**
+
+whole — C string ^[0-9]+$; text по-прежнему moon42; length — writable int pointer.
+
+```lm2
+whole :[]char "^[0-9]+$\0"
+sourceText :[]char "moon42\0"
+length :int 0
+text.tiny_regex_c\re_match(@whole[0] @sourceText[0] @length)
+```
+
+Здесь результат — отсутствие совпадения: anchors ^ и $ требуют начала и конца строки. Для text = 42 этот вопрос имел бы другой ответ.
 
 <details>
 <summary>Подробности из документации библиотеки</summary>
@@ -163,6 +193,21 @@ int re_matchp ( re_t pattern , const char * text , int * matchlength )
 ```lm2
 text.tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 ```
+
+<a id="worked-capi_c96d28a23380a292"></a>
+**Пример на LMX · `re_matchp`**
+
+compiled получен из [0-9]+; после этого re_compile и re_match ещё не вызывались. text — C string moon42; length указывает на writable int.
+
+```lm2
+digits :[]char "[0-9]+\0"
+compiled :text.tiny_regex_c\re_t text.tiny_regex_c\re_compile(@digits[0])
+sourceText :[]char "moon42\0"
+length :int 0
+text.tiny_regex_c\re_matchp(compiled @sourceText[0] @length)
+```
+
+Совпадение начинается с offset 4 и имеет length 2. Успешный search не утверждает, что вся строка состоит из цифр.
 
 **Реализация C:** [re.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-78)
 

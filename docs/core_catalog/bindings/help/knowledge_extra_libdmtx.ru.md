@@ -824,7 +824,7 @@ DmtxRoundtrip:
         region :@image.barcode\libdmtx\DmtxRegion image.barcode\dmtxRegionFindNext(decoder, @limit)
         Standard\assert(region != 0)
         message :@image.barcode\libdmtx\DmtxMessage image.barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative.DmtxUndefined())
-        Standard\assert(message != 0 && message.outputIdx = 6 && Standard\memcmp(message.output, @input[0], 6) = 0)
+        Standard\assert(message != 0 && message\outputIdx = 6 && Standard\memcmp(message\output, @input[0], 6) = 0)
         Standard\assert(image.barcode\dmtxMessageDestroy(@message) = DmtxNative.DmtxPass())
         Standard\assert(image.barcode\dmtxRegionDestroy(@region) = DmtxNative.DmtxPass())
         Standard\assert(image.barcode\dmtxDecodeDestroy(@decoder) = DmtxNative.DmtxPass())

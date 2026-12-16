@@ -80,7 +80,7 @@ Arithmetic uses the selected precision and rounding mode. Division, integer divi
           ctx :number.decimal\decnumber\decContext
           number.decimal\decnumber\decDouble: a b total
           text :[25]char
-          number.decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
+          number.decimal\decContextDefault(@ctx DecNumberNative.decimal64Context())
           number.decimal\decDoubleFromString(@a "0.10" @ctx)
           number.decimal\decDoubleFromString(@b "0.20" @ctx)
           number.decimal\decDoubleAdd(@total @a @b @ctx)

@@ -868,19 +868,19 @@ An archive contains named entries with sizes and data. Open the archive, then se
   MinizipEntry:
       return: int
       run:
-          writer :archive.minizip\zipFile archive.zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
+          writer :archive.minizip\zipFile archive.zipOpen("value.zip", MinizipNative.APPEND_STATUS_CREATE())
           text :[3]char
           Standard\memset(@text[0], 0, 3)
           Standard\assert(writer != 0)
-          Standard\assert(archive.zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
-          Standard\assert(archive.zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
-          Standard\assert(archive.zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive.zipClose(writer, 0) = MinizipNative\ZIP_OK())
+          Standard\assert(archive.zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative.Z_DEFLATED(), 6) = MinizipNative.ZIP_OK())
+          Standard\assert(archive.zipWriteInFileInZip(writer, "42", 2) = MinizipNative.ZIP_OK())
+          Standard\assert(archive.zipCloseFileInZip(writer) = MinizipNative.ZIP_OK() && archive.zipClose(writer, 0) = MinizipNative.ZIP_OK())
           reader :archive.minizip\unzFile archive.unzOpen("value.zip")
           Standard\assert(reader != 0)
-          Standard\assert(archive.unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive.unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
+          Standard\assert(archive.unzLocateFile(reader, "value.txt", 1) = MinizipNative.UNZ_OK() && archive.unzOpenCurrentFile(reader) = MinizipNative.UNZ_OK())
           Standard\assert(archive.unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
           Standard\assert(archive.unzReadCurrentFile(reader, @text[2], 1) = 0)
-          Standard\assert(archive.unzCloseCurrentFile(reader) = MinizipNative\UNZ_OK() && archive.unzClose(reader) = MinizipNative\UNZ_OK())
+          Standard\assert(archive.unzCloseCurrentFile(reader) = MinizipNative.UNZ_OK() && archive.unzClose(reader) = MinizipNative.UNZ_OK())
           Standard\assert(Standard\remove("value.zip") = 0)
           Standard\puts("MiniZip value.txt: 42; checksum valid")
           return: 0
@@ -3584,17 +3584,17 @@ The uncompressed size is 3. This is the required capacity even if the entry take
           text :[]char "milk, bread"
           restored :[12]char
           Standard\memset(@restored[0] 0 12)
-          Standard\assert(archive.microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive.microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive.microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive.microtar\mtar_finalize(@tar) = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive.microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive.microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive.microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative.MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative.MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative.MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_finalize(@tar) = MicrotarNative.MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_close(@tar) = MicrotarNative.MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative.MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative.MTAR_ESUCCESS())
           Standard\assert(header\size = 11)
-          Standard\assert(archive.microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative.MTAR_ESUCCESS())
           Standard\assert(Standard\strcmp(@restored[0] @text[0]) = 0)
-          Standard\assert(archive.microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_close(@tar) = MicrotarNative.MTAR_ESUCCESS())
           Standard\assert(Standard\remove("notes.tar") = 0)
           Standard\puts("TAR: notes.txt contains 11 bytes")
           return: 0

@@ -129,10 +129,18 @@ SHA-1 и SHA-2 — разные hash families; SHA-2 включает, напр�
 
 ### Добавить authentication tag
 
-После sodium initialization auth_key содержит 32 secret bytes; tag — writable buffer на 32 bytes; message имеет length bytes.
+authKey заполнен 0..31. message — Moon, tag вмещает 32 bytes. MAC подтверждает key и не скрывает message.
 
 ```lmx
-crypto.libsodium\crypto_auth(tag message length auth_key)
+crypto.libsodium\init()
+authKey :[32]uchar
+i :size_t 0
+while: i < 32
+    authKey[i] := i
+    i += 1
+message :[]uchar [77 111 111 110]
+tag :[32]uchar
+crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
 ```
 
 Status проверяется перед отправкой tag. Message остаётся открытым: MAC, Message Authentication Code, подтверждает знание secret key, не скрывая содержимое.
@@ -147,10 +155,18 @@ Status проверяется перед отправкой tag. Message ост�
 
 ### Проверить tag без ручного сравнения
 
-tag и message получены вместе; auth_key — тот же согласованный secret key.
+Фрагмент считает MAC для Moon и сразу проверяет тот же tag тем же authKey.
 
 ```lmx
-crypto.libsodium\crypto_auth_verify(tag message length auth_key)
+authKey :[32]uchar
+i :size_t 0
+while: i < 32
+    authKey[i] := i
+    i += 1
+message :[]uchar [77 111 111 110]
+tag :[32]uchar
+crypto.libsodium\crypto_auth(@tag[0] @message[0] 4 @authKey[0])
+crypto.libsodium\crypto_auth_verify(@tag[0] @message[0] 4 @authKey[0])
 ```
 
 0 означает успех, иной result — отказ проверки. Используют специальную verify operation, не заменяя её обычным сравнением strings.
@@ -169,10 +185,17 @@ crypto.libsodium\crypto_auth_verify(tag message length auth_key)
 
 ### Получить hash для отдельной задачи
 
-digest вмещает 32 bytes; hash_key — отдельный 32-byte key для этой задачи, не auth_key. Message имеет length bytes.
+hashKey — отдельные 32 bytes, не authKey. digest вмещает 32 bytes.
 
 ```lmx
-crypto.libsodium\crypto_generichash(digest 32 message length hash_key 32)
+hashKey :[32]uchar
+i :size_t 0
+while: i < 32
+    hashKey[i] := 32 + i
+    i += 1
+message :[]uchar [77 111 111 110]
+digest :[32]uchar
+crypto.libsodium\crypto_generichash(@digest[0] 32 @message[0] 4 @hashKey[0] 32)
 ```
 
 Вызов использует keyed BLAKE2b через generic-hash API. Output length и наличие key входят в договор: это не взаимозаменяемая запись любого SHA или HMAC.

@@ -28,7 +28,7 @@ The character occupies 3 bytes. A zero-terminated copy needs 4 bytes.
 
 ## Function examples
 
-[`utf8size`](#worked-capi_c88f69cfeff3c4d1)
+[`utf8len`](#worked-capi_4fda53d8fdb7c33c) · [`utf8size`](#worked-capi_c88f69cfeff3c4d1) · [`utf8valid`](#worked-capi_35a450c3f204b811)
 
 ## Reading the reference
 
@@ -633,6 +633,19 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8len ( const utf8_int8_t * str
 ```lm2
 text.utf8\utf8len(input_str)
 ```
+
+<a id="worked-capi_4fda53d8fdb7c33c"></a>
+**LMX example · `utf8len`**
+
+accent is the same validated e plus combining accent. A grapheme is a whole character as perceived by a reader.
+
+```lm2
+accentBytes :[]char [65 204 129 0]
+accent :@text.utf8\utf8_int8_t @accentBytes[0]
+text.utf8\utf8len(accent)
+```
+
+The result is 2 code points. Caret movement, movement of the text cursor, usually needs to respect one grapheme instead of stopping between the letter and accent.
 
 **Implementation in header:** [utf8.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-542) · [LMX adapter: text.lm2:11815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11815)
 
@@ -1239,17 +1252,15 @@ text.utf8\utf8size(input_str)
 <a id="worked-capi_c88f69cfeff3c4d1"></a>
 **LMX example · `utf8size`**
 
-Collect the inputs of `utf8size` in one method description.
+accent is the same buffer. utf8size counts bytes including its terminating NUL.
 
 ```lm2
-ReadUtf8size:
-    const: str :@text.utf8\utf8_int8_t
-    return: text.utf8\utf8_nonnull_utf8_pure_size_t
-    run:
-        return: text.utf8\utf8size(str)
+accentBytes :[]char [65 204 129 0]
+accent :@text.utf8\utf8_int8_t @accentBytes[0]
+text.utf8\utf8size(accent)
 ```
 
-Calling `run` yields a `utf8_nonnull_utf8_pure_size_t` value that another method of the same input type can receive.
+The result is 4 bytes: three text bytes and one NUL. This is a third count, different from both two code points and one grapheme.
 
 **Implementation in header:** [utf8.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-892) · [LMX adapter: text.lm2:11815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11815)
 
@@ -1444,6 +1455,19 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8valid ( const utf8_int
 ```lm2
 text.utf8\utf8valid(input_str)
 ```
+
+<a id="worked-capi_35a450c3f204b811"></a>
+**LMX example · `utf8valid`**
+
+accent holds the NUL-terminated bytes 65 CC 81 00: Latin e followed by a combining acute accent.
+
+```lm2
+accentBytes :[]char [65 204 129 0]
+accent :@text.utf8\utf8_int8_t @accentBytes[0]
+text.utf8\utf8valid(accent)
+```
+
+This valid UTF-8 string produces null. For invalid input the library returns a pointer to the problem; that is different from a character count.
 
 **Implementation in header:** [utf8.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1043) · [LMX adapter: text.lm2:11795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11795)
 

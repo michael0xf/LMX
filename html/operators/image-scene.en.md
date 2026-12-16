@@ -157,12 +157,12 @@ Parsing creates a scene description; external buffers and geometry data are load
       return: int
       run:
           json :[]char "{\"asset\":{\"version\":\"2.0\"},\"nodes\":[{\"translation\":[2,3,4]}],\"scenes\":[{\"nodes\":[0]}],\"scene\":0}\0"
-          CgltfNative\Options: options
+          CgltfNative.Options: options
           Standard\memset(@options, 0, sizeof(options))
           data :@image.scene\cgltf\cgltf_data 0
           matrix :[16]float
-          Standard\assert(image.scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative\cgltf_result_success())
-          Standard\assert(image.scene\cgltf_validate(data) = CgltfNative\cgltf_result_success() && data\nodes_count = 1)
+          Standard\assert(image.scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative.cgltf_result_success())
+          Standard\assert(image.scene\cgltf_validate(data) = CgltfNative.cgltf_result_success() && data\nodes_count = 1)
           image.scene\cgltf_node_transform_world(@(data\nodes[0]), @matrix[0])
           Standard\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)
           Standard\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)

@@ -130,7 +130,8 @@ A search finds a matching region; validation accepts or rejects the whole input.
 digits is the C string [0-9]+. This pattern belongs to the supported tiny-regex-c subset.
 
 ```lmx
-text.tiny_regex_c\re_compile(digits)
+digits :[]char "[0-9]+\0"
+text.tiny_regex_c\re_compile(@digits[0])
 ```
 
 The result uses the library’s static storage and must not be freed. The next re_compile or re_match overwrites this compiled pattern; use it with re_matchp beforehand.
@@ -148,7 +149,11 @@ The + quantifier requires one or more digits.
 compiled came from [0-9]+, with no intervening re_compile or re_match. text is the C string moon42; length points to a writable int.
 
 ```lmx
-text.tiny_regex_c\re_matchp(compiled text length)
+digits :[]char "[0-9]+\0"
+compiled :text.tiny_regex_c\re_t text.tiny_regex_c\re_compile(@digits[0])
+sourceText :[]char "moon42\0"
+length :int 0
+text.tiny_regex_c\re_matchp(compiled @sourceText[0] @length)
 ```
 
 The match starts at offset 4 and has length 2. A successful search does not say the entire string consists of digits.
@@ -170,7 +175,10 @@ A regex engine implements pattern matching. PCRE2 supports more constructs than 
 whole is the C string ^[0-9]+$; text is still moon42; length is a writable int pointer.
 
 ```lmx
-text.tiny_regex_c\re_match(whole text length)
+whole :[]char "^[0-9]+$\0"
+sourceText :[]char "moon42\0"
+length :int 0
+text.tiny_regex_c\re_match(@whole[0] @sourceText[0] @length)
 ```
 
 This finds no match: the ^ and $ anchors require the beginning and end. With text = 42 the same question would have a different answer.

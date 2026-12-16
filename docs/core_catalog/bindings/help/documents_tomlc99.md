@@ -27,7 +27,7 @@ The length is 3, so indices 0, 1 and 2 are available. Release the table with `to
 
 ## Function examples
 
-[`toml_array_key`](#worked-capi_9f74ed88731bde31)
+[`toml_array_key`](#worked-capi_9f74ed88731bde31) · [`toml_int_in`](#worked-capi_bb64740d2b42fc09) · [`toml_key_exists`](#worked-capi_59e49fa8ca06d773) · [`toml_string_in`](#worked-capi_0094f31730766ec6)
 
 ## Reading the reference
 
@@ -672,6 +672,21 @@ Supply TOML on standard input or name an input file. Example license — MIT.
 document.config\tomlc99\toml_int_in(input_arr input_key)
 ```
 
+<a id="worked-capi_bb64740d2b42fc09"></a>
+**LMX example · `toml_int_in`**
+
+The fragment parses `retries = 3` and reads that integer.
+
+```lm2
+sourceBytes :[]char "retries = 3\n\0"
+error :[200]char
+settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+keyName :[]char "retries\0"
+document.config\tomlc99\toml_int_in(settings @keyName[0])
+```
+
+The toml_datum_t result includes an ok flag and a value. After ok, the application checks its range, for example 0 through 5 inclusive.
+
 **C implementation:** [toml.c:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2340)
 
 Source: [toml.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-115) · [LMX adapter: document.lm2:23853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23853) · [toml_cat.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftomlc99%2Ftoml_cat.c&lang=en#line-177)
@@ -704,6 +719,21 @@ TOML_EXTERN int toml_key_exists ( const toml_table_t * tab , const char * key )
 ```lm2
 document.config\tomlc99\toml_key_exists(input_tab input_key)
 ```
+
+<a id="worked-capi_59e49fa8ca06d773"></a>
+**LMX example · `toml_key_exists`**
+
+The fragment parses `retries = 3` and asks whether the key retries is present.
+
+```lm2
+sourceBytes :[]char "retries = 3\n\0"
+error :[200]char
+settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+keyName :[]char "retries\0"
+document.config\tomlc99\toml_key_exists(settings @keyName[0])
+```
+
+Key presence says nothing about its type or validity. This is the first question before choosing a default value.
 
 **C implementation:** [toml.c:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1880)
 
@@ -1461,6 +1491,21 @@ Supply TOML on standard input or name an input file. Example license — MIT.
 ```lm2
 document.config\tomlc99\toml_string_in(input_arr input_key)
 ```
+
+<a id="worked-capi_0094f31730766ec6"></a>
+**LMX example · `toml_string_in`**
+
+The fragment parses `retries = "3"` and reads that string.
+
+```lm2
+sourceBytes :[]char "retries = \"3\"\n\0"
+error :[200]char
+settings :@document.config\tomlc99\toml_table_t document.config\tomlc99\toml_parse(@sourceBytes[0] @error[0] 200)
+keyName :[]char "retries\0"
+document.config\tomlc99\toml_string_in(settings @keyName[0])
+```
+
+The type is now string. A successful read does not make it an integer; release the library-allocated string according to its contract after use.
 
 **C implementation:** [toml.c:2323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-2323)
 

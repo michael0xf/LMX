@@ -27,9 +27,11 @@ The method returns 1 and advances the session counter. The next call on the same
 
 [`MQTTPropAdd_AuthData`](#worked-capi_9590823e0c0b715a) · [`MQTTPropAdd_MaxPacketSize`](#worked-capi_8ff26d4df14604b6) · [`MQTTPropertyBuilder_Init`](#worked-capi_496dc9102fa575a2) · [`MQTT_CancelCallback`](#worked-capi_199a2d89cd1ea87e)
 
-[`MQTT_CheckConnectStatus`](#worked-capi_df2fdfdc9ff9f04e) · [`MQTT_GetDisconnectPacketSize`](#worked-capi_1c3e6a9551739f29) · [`MQTT_GetPingreqPacketSize`](#worked-capi_f145150c079a04d4) · [`MQTT_GetPublishPacketSize`](#worked-capi_61316868c9086e7e)
+[`MQTT_CheckConnectStatus`](#worked-capi_df2fdfdc9ff9f04e) · [`MQTT_GetDisconnectPacketSize`](#worked-capi_1c3e6a9551739f29) · [`MQTT_GetPacketId`](#worked-capi_587391547ed397fb) · [`MQTT_GetPingreqPacketSize`](#worked-capi_f145150c079a04d4)
 
-[`MQTT_InitConnect`](#worked-capi_113d7732d9142bd0) · [`MQTT_ValidatePublishAckProperties`](#worked-capi_d0381a9f9e922e05) · [`MQTT_ValidateUnsubscribeProperties`](#worked-capi_3e23495357a397c9)
+[`MQTT_GetPublishPacketSize`](#worked-capi_61316868c9086e7e) · [`MQTT_InitConnect`](#worked-capi_113d7732d9142bd0) · [`MQTT_ProcessLoop`](#worked-capi_1a5922107cc84476) · [`MQTT_Publish`](#worked-capi_e77f66c41ce981fa)
+
+[`MQTT_ValidatePublishAckProperties`](#worked-capi_d0381a9f9e922e05) · [`MQTT_ValidateUnsubscribeProperties`](#worked-capi_3e23495357a397c9)
 
 ## Reading the reference
 
@@ -2184,6 +2186,18 @@ uint16_t MQTT_GetPacketId ( MQTTContext_t * pContext )
 net.mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
 ```
 
+<a id="worked-capi_587391547ed397fb"></a>
+**LMX example · `MQTT_GetPacketId`**
+
+context is an MQTTContext_t. GetPacketId takes the next packet id for QoS 1.
+
+```lm2
+context :net.mqtt\coremqtt\MQTTContext_t
+net.mqtt\coremqtt\MQTT_GetPacketId(@context)
+```
+
+A nonzero packet_id identifies the protocol exchange. It is not an application message ID suitable for indefinitely deduplicating actions.
+
 **C implementation:** [core_mqtt.c:5193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5193)
 
 Source: [core_mqtt.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=en#line-1379) · [LMX adapter: net.lm2:28953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-28953) · [core_mqtt.h:1380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=en#line-1380) · [LMX adapter: net.lm2:28953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-28953) · [core_mqtt.h:1375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=en#line-1375) · [LMX adapter: net.lm2:28953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-28953)
@@ -2723,10 +2737,10 @@ MoreSystemsMqttTopicFilter:
     return: int
     run:
         matches :native_bool 0
-        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
-        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
-        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
-        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative.MQTTSuccess() && matches)
+        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative.MQTTSuccess() && matches)
+        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative.MQTTSuccess() && matches = 0)
+        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative.MQTTSuccess() && matches = 0)
         Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
         return: 0
 ```
@@ -2827,6 +2841,18 @@ MQTTStatus_t MQTT_ProcessLoop ( MQTTContext_t * pContext )
 net.mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
 ```
 
+<a id="worked-capi_1a5922107cc84476"></a>
+**LMX example · `MQTT_ProcessLoop`**
+
+context is an MQTTContext_t whose callbacks receive incoming packets.
+
+```lm2
+context :net.mqtt\coremqtt\MQTTContext_t
+net.mqtt\coremqtt\MQTT_ProcessLoop(@context)
+```
+
+Processing services incoming packets. Publishing and later handling its acknowledgement are separate stages; several threads must not modify context without coordination.
+
 **C implementation:** [core_mqtt.c:5140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5140)
 
 Source: [core_mqtt.h:1293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=en#line-1293) · [LMX adapter: net.lm2:28931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-28931) · [core_mqtt.h:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=en#line-1294) · [LMX adapter: net.lm2:28931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-28931) · [core_mqtt.h:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=en#line-1236) · [LMX adapter: net.lm2:28931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-28931)
@@ -2861,6 +2887,20 @@ MQTTStatus_t MQTT_Publish ( MQTTContext_t * pContext , const MQTTPublishInfo_t *
 ```lm2
 net.mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
 ```
+
+<a id="worked-capi_e77f66c41ce981fa"></a>
+**LMX example · `MQTT_Publish`**
+
+The fragment takes a packet id and publishes info. The fourth argument is 0: no MQTT 5 properties.
+
+```lm2
+context :net.mqtt\coremqtt\MQTTContext_t
+info :net.mqtt\coremqtt\MQTTPublishInfo_t
+packetId :uint16_t net.mqtt\coremqtt\MQTT_GetPacketId(@context)
+net.mqtt\coremqtt\MQTT_Publish(@context @info packetId 0)
+```
+
+Check the status. The fourth argument carries MQTT 5 properties; info contains explicit payload and topic lengths.
 
 **C implementation:** [core_mqtt.c:4731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4731)
 

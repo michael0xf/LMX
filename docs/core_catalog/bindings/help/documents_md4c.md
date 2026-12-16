@@ -26,6 +26,10 @@ Result 0 means success. Five events open the document and heading, deliver H and
 
 - [Convert Markdown to HTML](#scenario-more_data_md4c_html)
 
+## Function examples
+
+[`md_parse`](#worked-capi_30bf1b1fd3228f1f)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -123,9 +127,9 @@ Md4CHtml:
     return: int
     run:
         markdown :[]char "Hello **world** & friends.\n\0"
-        Md4cNative\OutputBuffer: output
+        Md4cNative.OutputBuffer: output
         Standard\memset(@output, 0, sizeof(output))
-        Standard\assert(document.markup\md_html(@markdown[0], (cast: (document.markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative\outputCallback(), @output, 0, 0) = 0)
+        Standard\assert(document.markup\md_html(@markdown[0], (cast: (document.markup\md4c\MD_SIZE) Standard\strlen(@markdown[0])), Md4cNative.outputCallback(), @output, 0, 0) = 0)
         Standard\assert(Standard\strcmp(@(output\text[0]), "<p>Hello <strong>world</strong> &amp; friends.</p>\n") = 0)
         Standard\puts("<p>Hello <strong>world</strong> &amp; friends.</p>")
         return: 0
@@ -163,6 +167,19 @@ int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , 
 ```lm2
 document.markup\md4c\md_parse(input_text input_size input_parser input_userdata)
 ```
+
+<a id="worked-capi_30bf1b1fd3228f1f"></a>
+**LMX example · `md_parse`**
+
+The fragment passes the Markdown `*moon*` with length 6. parser is an MD_PARSER with callbacks; userdata here is 0.
+
+```lm2
+source :[]char "*moon*"
+parser :document.markup\md4c\MD_PARSER
+document.markup\md4c\md_parse(@source[0] 6 @parser 0)
+```
+
+This can collect headings without extracting them from HTML with a regex. Parser events describe structure; the application chooses what result to build.
 
 <details>
 <summary>Details from the library documentation</summary>

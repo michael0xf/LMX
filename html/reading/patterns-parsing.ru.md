@@ -126,7 +126,8 @@ Search ищет подходящий участок; validation принимае
 digits — C string [0-9]+. Этот pattern принадлежит поддерживаемому tiny-regex-c подмножеству.
 
 ```lmx
-text.tiny_regex_c\re_compile(digits)
+digits :[]char "[0-9]+\0"
+text.tiny_regex_c\re_compile(@digits[0])
 ```
 
 Результат использует static storage library: его не освобождают. Следующий re_compile или re_match перезаписывает этот compiled pattern; re_matchp должен использовать его раньше.
@@ -144,7 +145,11 @@ text.tiny_regex_c\re_compile(digits)
 compiled получен из [0-9]+; после этого re_compile и re_match ещё не вызывались. text — C string moon42; length указывает на writable int.
 
 ```lmx
-text.tiny_regex_c\re_matchp(compiled text length)
+digits :[]char "[0-9]+\0"
+compiled :text.tiny_regex_c\re_t text.tiny_regex_c\re_compile(@digits[0])
+sourceText :[]char "moon42\0"
+length :int 0
+text.tiny_regex_c\re_matchp(compiled @sourceText[0] @length)
 ```
 
 Совпадение начинается с offset 4 и имеет length 2. Успешный search не утверждает, что вся строка состоит из цифр.
@@ -166,7 +171,10 @@ Regex engine — реализация сопоставления patterns. PCRE2
 whole — C string ^[0-9]+$; text по-прежнему moon42; length — writable int pointer.
 
 ```lmx
-text.tiny_regex_c\re_match(whole text length)
+whole :[]char "^[0-9]+$\0"
+sourceText :[]char "moon42\0"
+length :int 0
+text.tiny_regex_c\re_match(@whole[0] @sourceText[0] @length)
 ```
 
 Здесь результат — отсутствие совпадения: anchors ^ и $ требуют начала и конца строки. Для text = 42 этот вопрос имел бы другой ответ.

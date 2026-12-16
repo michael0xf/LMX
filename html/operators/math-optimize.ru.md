@@ -66,8 +66,8 @@ L-BFGS минимизирует функцию нескольких переме
           x[1] := 0
           parameters :math.optimize\liblbfgs\lbfgs_parameter_t
           math.optimize\lbfgs_parameter_init(@parameters)
-          status :int math.optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
-          Standard\assert(status = LbfgsNative\success())
+          status :int math.optimize\lbfgs(2 x @value LbfgsNative.quadraticObjective() 0 0 @parameters)
+          Standard\assert(status = LbfgsNative.success())
           Standard\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)
           Standard\assert(value < 1e-12)
           math.optimize\lbfgs_free(x)

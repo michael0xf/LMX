@@ -818,7 +818,8 @@ Collision — случай, когда разные keys получили оди
 data содержит ровно три bytes abc. Seed, начальное значение выбранного hash algorithm, здесь равен нулю.
 
 ```lmx
-hash.xxhash_modern\XXH32(data 3 0)
+data :[]uchar [97 98 99]
+hash.xxhash_modern\XXH32(@data[0] 3 0)
 ```
 
 XXH32 выдаёт 32-bit hash. Совпавший hash помогает найти кандидата, но после него keys всё равно сравнивают полностью.
@@ -833,9 +834,10 @@ XXH32 выдаёт 32-bit hash. Совпавший hash помогает най�
 
 ### Начинаем последовательный подсчёт
 
-state — уже выделенный XXH32 state; новый подсчёт использует тот же seed 0.
+Фрагмент выделяет XXH32 state через XXH32_createState и начинает hash с seed 0. `seed` — начальное значение hash.
 
 ```lmx
+state :@hash.xxhash_modern\XXH32_state_t hash.xxhash_modern\XXH32_createState()
 hash.xxhash_modern\XXH32_reset(state 0)
 ```
 
@@ -858,8 +860,12 @@ Streaming hash сохраняет промежуточное состояние 
 state успешно сброшен с seed 0; first содержит a, second — bc.
 
 ```lmx
-hash.xxhash_modern\XXH32_update(state first 1)
-hash.xxhash_modern\XXH32_update(state second 2)
+state :@hash.xxhash_modern\XXH32_state_t hash.xxhash_modern\XXH32_createState()
+hash.xxhash_modern\XXH32_reset(state 0)
+first :[]uchar [97]
+second :[]uchar [98 99]
+hash.xxhash_modern\XXH32_update(state @first[0] 1)
+hash.xxhash_modern\XXH32_update(state @second[0] 2)
 hash.xxhash_modern\XXH32_digest(state)
 ```
 

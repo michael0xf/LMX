@@ -1151,14 +1151,14 @@ ParserutilsUtf8:
         output :[4]uint8_t
         codepoint :uint32_t 0
         length :size_t 0
-        Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
+        Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative.PARSERUTILS_OK())
         Standard\assert(codepoint = 0x03bb && length = 2)
         cursor :@uint8_t @output[0]
         length := 4
-        Standard\assert(text.unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
+        Standard\assert(text.unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative.PARSERUTILS_OK())
         Standard\assert(cursor = @output[2])
         Standard\assert(length = 2 && Standard\memcmp(@input[0], @output[0], 2) = 0)
-        Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative\PARSERUTILS_NEEDDATA())
+        Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative.PARSERUTILS_NEEDDATA())
         Standard\puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
         return: 0
 ```

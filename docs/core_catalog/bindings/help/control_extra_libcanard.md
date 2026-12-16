@@ -304,32 +304,32 @@ include: "../bindings/extensions/control_extra_libcanard.lm2"
 MoreSystemsCanardFrame:
     return: int
     run:
-        CanardNative\Bus: bus
+        CanardNative.Bus: bus
         Standard\memset(@bus 0 sizeof(bus))
-        CanardNative\Allocator: allocator
-        CanardNative\configureAllocator(@allocator)
-        CanardNative\Memory: memory
+        CanardNative.Allocator: allocator
+        CanardNative.configureAllocator(@allocator)
+        CanardNative.Memory: memory
         memory\vtable := @allocator
         memory\context := @bus
-        CanardNative\Resources: resources
+        CanardNative.Resources: resources
         resources\tx_transfer := memory
         resources\tx_frame := memory
         resources\rx_session := memory
         resources\rx_payload := memory
         resources\rx_filters := memory
-        CanardNative\Callbacks: callbacks
-        CanardNative\configureCallbacks(@callbacks)
-        CanardNative\Node: node
+        CanardNative.Callbacks: callbacks
+        CanardNative.configureCallbacks(@callbacks)
+        CanardNative.Node: node
         Standard\assert(net.can\libcanard\canard_new(@node @callbacks resources 1 8 123 0))
         \user_context := @bus
         \tx\fd := 0
         Standard\assert(net.can\libcanard\canard_set_node_id(@node 11))
         payload :[]uchar [10 20 30]
-        CanardNative\Payload: data
+        CanardNative.Payload: data
         data\bytes\size := 3
         data\bytes\data := @payload[0]
         data\next := 0
-        Standard\assert(net.can\libcanard\canard_publish_13b(@node 2000 1 CanardNative\canard_prio_nominal() 123 7 data 0))
+        Standard\assert(net.can\libcanard\canard_publish_13b(@node 2000 1 CanardNative.canard_prio_nominal() 123 7 data 0))
         Standard\assert(net.can\libcanard\canard_pending_ifaces(@node) = 1)
         net.can\libcanard\canard_poll(@node 1)
         Standard\assert(net.can\libcanard\canard_pending_ifaces(@node) = 0 && bus\count = 1 && bus\size = 4)

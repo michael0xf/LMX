@@ -181,10 +181,12 @@ URI, Uniform Resource Identifier, отделяет scheme, authority, path, quer
 
 ### Прочитать literal IPv6 address
 
-family — AF_INET6 выбранной native platform; text — C string ::1; address — writable buffer для 16-byte IPv6 address.
+literal — C string ::1, address вмещает 16 bytes. family — AF_INET6 выбранной platform.
 
 ```lmx
-net.dns\cares\ares_inet_pton(family text address)
+literal :[]char "::1\0"
+address :[16]uchar
+net.dns\cares\ares_inet_pton(family @literal[0] @address[0])
 ```
 
 Это parsing literal address, без DNS request. Успех даёт binary representation IPv6 loopback address.
@@ -199,10 +201,12 @@ IPv6 address имеет фиксированный binary size, хотя дли�
 
 ### Вернуть address в текстовую форму
 
-address содержит корректный IPv6 address; text — writable buffer на 64 bytes; family — AF_INET6.
+address — 16 bytes адреса ::1. written вмещает 64 bytes. family — AF_INET6.
 
 ```lmx
-net.dns\cares\ares_inet_ntop(family address text 64)
+address :[]uchar [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1]
+written :[64]char
+net.dns\cares\ares_inet_ntop(family @address[0] @written[0] 64)
 ```
 
 Результат проверяют перед чтением text. Эквивалентные IPv6 spellings могут выглядеть по-разному; текстовая форма не является новым DNS name.
@@ -221,10 +225,14 @@ DNS распределяет name space по hierarchy и возвращает r
 
 ### Запросить addresses для name
 
-channel — инициализированный c-ares channel; node — example.org; service — 443. hints, callback и context готовы и живут до completion.
+Фрагмент инициализирует channel и передаёт node example.org и service 443. hints, callback и context живут до завершения запроса.
 
 ```lmx
-net.dns\cares\ares_getaddrinfo(channel node service hints callback context)
+channel :@net.dns\cares\ares_channel_t
+net.dns\cares\ares_init(@channel)
+node :[]char "example.org\0"
+service :[]char "443\0"
+net.dns\cares\ares_getaddrinfo(channel @node[0] @service[0] hints callback context)
 ```
 
 Callback может выполниться сразу внутри вызова или позже при обслуживании channel. Он получает несколько addresses либо ошибку; имя не обещает один постоянный address.

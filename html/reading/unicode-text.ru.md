@@ -674,6 +674,8 @@ Segmentation — разбиение текста по границам graphemes
 accent — NUL-terminated bytes 65 CC 81 00: латинская e и combining acute accent, добавляемое ударение.
 
 ```lmx
+accentBytes :[]char [65 204 129 0]
+accent :@text.utf8\utf8_int8_t @accentBytes[0]
 text.utf8\utf8valid(accent)
 ```
 
@@ -692,6 +694,8 @@ text.utf8\utf8valid(accent)
 accent — та же проверенная строка e с combining accent. Grapheme — воспринимаемый читателем цельный знак.
 
 ```lmx
+accentBytes :[]char [65 204 129 0]
+accent :@text.utf8\utf8_int8_t @accentBytes[0]
 text.utf8\utf8len(accent)
 ```
 
@@ -714,6 +718,8 @@ String interning хранит одну общую копию одинаковы�
 accent — тот же buffer. utf8size считает bytes вместе с завершающим NUL.
 
 ```lmx
+accentBytes :[]char [65 204 129 0]
+accent :@text.utf8\utf8_int8_t @accentBytes[0]
 text.utf8\utf8size(accent)
 ```
 

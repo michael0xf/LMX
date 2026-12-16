@@ -398,11 +398,11 @@
           config :image.sprite\cute_spritebatch\spritebatch_config_t
           batch :image.sprite\cute_spritebatch\spritebatch_t
           sprite :image.sprite\cute_spritebatch\spritebatch_sprite_t
-          SpritebatchNative\Counters: state
+          SpritebatchNative.Counters: state
           Standard\memset(@sprite 0 sizeof(sprite))
           Standard\memset(@state 0 sizeof(state))
           image.sprite\cute_spritebatch\spritebatch_set_default_config(@config)
-          SpritebatchNative\configureCallbacks(@config)
+          SpritebatchNative.configureCallbacks(@config)
           Standard\assert(image.sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
           sprite\image_id := 7
           sprite\w := 2

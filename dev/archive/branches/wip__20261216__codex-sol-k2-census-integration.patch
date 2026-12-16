@@ -1,0 +1,794 @@
+# Archive of the worktree codex-sol-k2-census-integration (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/sol-k2-census-integration/LMX
+# HEAD at removal: 9cce3c4b21a2e375677264fae98e0b4afd2ecb0f Merge commit 'c586d263c29bc7de854ca4267ec1b9a6f9bddd67' into HEAD
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 3 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From c257a8c3cfdc88a35172f56664abffd7d2792d32 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 18:36:55 -0300
+Subject: [PATCH 1/3] Use written head fields in frame census
+
+---
+ lmx-dev/redesign/fable/tools/frames_census.py | 54 +++++++++++--
+ .../fable/tools/test_frames_census.py         | 80 +++++++++++++++++++
+ 2 files changed, 126 insertions(+), 8 deletions(-)
+ create mode 100644 lmx-dev/redesign/fable/tools/test_frames_census.py
+
+diff --git a/lmx-dev/redesign/fable/tools/frames_census.py b/lmx-dev/redesign/fable/tools/frames_census.py
+index 3c4a87437..607e9a380 100644
+--- a/lmx-dev/redesign/fable/tools/frames_census.py
++++ b/lmx-dev/redesign/fable/tools/frames_census.py
+@@ -42,9 +42,8 @@ def is_word(text):
+     return bool(text) and not text[0].isdigit() and text.replace("_", "a").isalnum()
+ 
+ 
+-def declared(stmt):
+-    """The names a statement `HEAD: name ...` declares; nothing for a control word or a block head."""
+-    words = texts(stmt)
++def _legacy_field_names(words):
++    """Read the older `HEAD: name value` spelling without treating value as another name."""
+     while len(words) > 2 and words[0] in MODIFIERS and words[1] == ":":
+         words = words[2:]
+     if ":" not in words:
+@@ -63,6 +62,40 @@ def declared(stmt):
+     return names
+ 
+ 
++def written_field_names(stmt, cache=None):
++    """Collect candidate names from syntax HeadFields without deciding their binding role.
++
++    Explicit assignment expressions under one head use the shared syntax API, so comma fields
++    and nested actuals keep their boundaries. Heads with no direct assignment retain the old
++    kernel-draft spelling (`int: x 5`) through the existing lexical fallback. Unsupported
++    expression shapes also fall back to that conservative census heuristic.
++    """
++    words = texts(stmt)
++    head_words = words
++    while len(head_words) > 2 and head_words[0] in MODIFIERS and head_words[1] == ":":
++        head_words = head_words[2:]
++    if ":" not in head_words or head_words[0] in CONTROL:
++        return []
++    try:
++        fields = syntax.written_head_fields(stmt, cache)
++    except syntax.BootstrapError:
++        return _legacy_field_names(words)
++
++    expressions = [syntax.bare(field.expression) for field in fields if field.expression is not None]
++    if not any(syntax.is_assignment(expression) for expression in expressions):
++        return _legacy_field_names(words)
++
++    names = []
++    for expression in expressions:
++        if syntax.is_assignment(expression):
++            target = syntax.bare(expression.args[0])
++            if target.kind == "name":
++                names.append(target.value)
++        elif expression.kind == "name":
++            names.append(expression.value)
++    return names
++
++
+ def walk(stmt):
+     yield stmt
+     for child in stmt.children:
+@@ -74,12 +107,12 @@ def is_block(stmt):
+     return len(words) == 2 and words[1] == ":" and bool(stmt.children)
+ 
+ 
+-def holds_code(block):
++def holds_code(block, cache=None):
+     for child in block.children:
+         words = texts(child)
+         if is_block(child) and words[0] not in CONTROL:
+             continue
+-        if declared(child) and not child.children:
++        if written_field_names(child, cache) and not child.children:
+             continue
+         if words[:2] == ["return", ":"] and not child.children and len(words) <= 6:
+             continue
+@@ -124,6 +157,7 @@ def actuals(words, opening):
+ class Census:
+     def __init__(self):
+         self.groups = self.methods = 0
++        self.expression_cache = syntax.ExprCache()
+         self.writes = []       # (file, group, method, formal, line)
+         self.class_a = []      # (file, group, caller, writer, formal, line, read after)
+         self.class_b = []      # (file, group, caller, callee, formal, line)
+@@ -135,8 +169,10 @@ class Census:
+         here = path + [texts(block)[0]]
+         name = "\\".join(here)
+         methods = [child for child in block.children
+-                   if is_block(child) and texts(child)[0] not in CONTROL and holds_code(child)]
+-        formals = [n for child in block.children if not is_block(child) for n in declared(child)]
++                   if is_block(child) and texts(child)[0] not in CONTROL
++                   and holds_code(child, self.expression_cache)]
++        formals = [n for child in block.children if not is_block(child)
++                   for n in written_field_names(child, self.expression_cache)]
+         if methods:
+             self.groups += 1
+             self.methods += len(methods)
+@@ -148,7 +184,8 @@ class Census:
+         written, local = {}, {}
+         for method in methods:
+             mine = texts(method)[0]
+-            local[mine] = {n for inner in walk(method) if inner is not method for n in declared(inner)}
++            local[mine] = {n for inner in walk(method) if inner is not method
++                           for n in written_field_names(inner, self.expression_cache)}
+             for inner in walk(method):
+                 words = texts(inner)
+                 if len(words) >= 3 and words[1] in ASSIGN and words[0] in formals and words[0] not in local[mine]:
+@@ -194,6 +231,7 @@ def main():
+     census = Census()
+     files = sorted(kernel.glob("*.lm2"))
+     for file in files:
++        census.expression_cache = syntax.ExprCache()
+         for stmt in syntax.parse_source(file.read_text(encoding="utf-8"), file.name):
+             census.group(stmt, [], file.name)
+     a_groups = sorted({(row[0], row[1]) for row in census.class_a})
+diff --git a/lmx-dev/redesign/fable/tools/test_frames_census.py b/lmx-dev/redesign/fable/tools/test_frames_census.py
+new file mode 100644
+index 000000000..875694af3
+--- /dev/null
++++ b/lmx-dev/redesign/fable/tools/test_frames_census.py
+@@ -0,0 +1,80 @@
++"""frames_census consumes syntax HeadFields without claiming binding or native behavior."""
++from pathlib import Path
++import sys
++import unittest
++
++ROOT = Path(__file__).resolve().parents[4]
++sys.path.insert(0, str(ROOT / "lmx-dev/bootstrap"))
++
++import syntax
++from frames_census import Census, written_field_names
++
++
++class FramesCensusHeadFields(unittest.TestCase):
++    def test_comma_assignments_keep_each_written_name_and_ignore_nested_actuals(self):
++        head = syntax.parse_source("int: sys_name := 0, failed := 0, bind(actual := 3)\n")[0]
++        cache = syntax.ExprCache()
++        fields = syntax.written_head_fields(head, cache)
++
++        self.assertEqual([field.ordinal for field in fields], [0, 1, 2])
++        self.assertTrue(all(field.owner is head and field.statement is head for field in fields))
++        self.assertEqual(written_field_names(head, cache), ["sys_name", "failed"])
++        self.assertIs(fields[0].expression, syntax.written_head_fields(head, cache)[0].expression)
++
++    def test_vertical_assignment_fields_are_read_in_written_order(self):
++        head = syntax.parse_source("int:\n    sys_name := 0\n    failed := 0\n")[0]
++        fields = syntax.written_head_fields(head, syntax.ExprCache())
++
++        self.assertEqual([field.ordinal for field in fields], [0, 1])
++        self.assertIs(fields[0].statement, head.children[0])
++        self.assertIs(fields[1].statement, head.children[1])
++        self.assertEqual(written_field_names(head, syntax.ExprCache()), ["sys_name", "failed"])
++
++    def test_legacy_name_value_form_still_names_only_its_field(self):
++        head = syntax.parse_source("int: x 5\n")[0]
++        self.assertEqual(written_field_names(head, syntax.ExprCache()), ["x"])
++
++    def test_known_parent_name_remains_a_written_candidate_not_a_binding_verdict(self):
++        source = (
++            "Group:\n"
++            "    int: known := 1\n"
++            "    method:\n"
++            "        known := 2\n"
++            "        int: known := 3\n"
++        )
++        group = syntax.parse_source(source, "known-place.lm2")[0]
++        method = group.children[1]
++        ordinary_write, repeated_type_head = method.children
++        self.assertEqual(written_field_names(ordinary_write, syntax.ExprCache()), [])
++
++        cache = syntax.ExprCache()
++        fields = syntax.written_head_fields(repeated_type_head, cache)
++        self.assertEqual(written_field_names(repeated_type_head, cache), ["known"])
++        self.assertEqual(len(fields), 1)
++        self.assertIs(fields[0].owner, repeated_type_head)
++        self.assertIs(fields[0].statement, repeated_type_head)
++        self.assertTrue(syntax.is_assignment(syntax.bare(fields[0].expression)))
++        self.assertFalse(hasattr(fields[0], "binding"))
++
++    def test_comma_fields_reach_the_census_candidate_without_binding_claim(self):
++        source = (
++            "Group:\n"
++            "    int: sys_name := 0, failed := 0\n"
++            "    writer:\n"
++            "        failed += 1\n"
++            "    caller:\n"
++            "        writer()\n"
++            "        return: failed\n"
++        )
++        group = syntax.parse_source(source, "fixture.lm2")[0]
++        census = Census()
++        census.group(group, [], "fixture.lm2")
++
++        self.assertIn(("fixture.lm2", "Group", "writer", "failed", 4), census.writes)
++        self.assertIn(("fixture.lm2", "Group", "caller", "writer", "failed", 6, True), census.class_a)
++        self.assertEqual(census.class_b, [])
++        self.assertEqual(census.class_c, [])
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.37.0.windows.1
+
+
+From a630a717da2bb1507af5c6e811606a398cd351e8 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 18:44:13 -0300
+Subject: [PATCH 2/3] Fix frames census written head candidates
+
+---
+ lmx-dev/redesign/fable/tools/frames_census.py | 121 +++++++++++++-----
+ .../fable/tools/test_frames_census.py         |  69 +++++++++-
+ 2 files changed, 149 insertions(+), 41 deletions(-)
+
+diff --git a/lmx-dev/redesign/fable/tools/frames_census.py b/lmx-dev/redesign/fable/tools/frames_census.py
+index 607e9a380..eaf2f4a65 100644
+--- a/lmx-dev/redesign/fable/tools/frames_census.py
++++ b/lmx-dev/redesign/fable/tools/frames_census.py
+@@ -1,6 +1,6 @@
+ """Census of kernel code whose result depends on one shared DATA frame per group.
+ 
+-usage: python -B lmx-dev/redesign/fable/tools/frames_census.py KERNEL_DIR [--list]
++usage: python -B lmx-dev/redesign/fable/tools/frames_census.py KERNEL_DIR [--list] [--legacy-fields]
+ 
+ The rule checked against (LMX_semantics, retained-data-frame): every call has its own formals; an omitted
+ formal takes the current value of the active lexical frame; a write of a formal stays in the call that wrote it.
+@@ -17,9 +17,12 @@ and reports candidates of three classes, for a review by a person:
+   C  a call of a sibling gives an explicit actual for a formal and the caller mentions that formal later:
+      under the rule the caller keeps its own value; the shared frame gave it the actual.
+ 
+-It reads the written form of lmx-dev/kernel-draft (`int: x 5`); a declaration with `:=` is read as well, a
+-group of declarations under one head (`int:` with a body) is not. Calls through a path and calls written with
+-a colon are not followed. A candidate is a place to read, not a proved dependence.
++By default it reads all names in the current written HeadField form. `--legacy-fields` selects the older
++single-name interpretation for ambiguous inline bare groups such as `int: a b`; it does not retry when modern
++parsing fails. Vertical field-shaped heads are syntax candidates only. Calls through a path and calls written
++with a colon are not followed. Head-field names are written candidates only, not new or resolved bindings.
++The actual-list and formal mapping below are separate token-level heuristics; they do not resolve callee
++signatures or known-place binding. A candidate is a place to read, not a proved dependence.
+ """
+ import sys
+ from pathlib import Path
+@@ -62,13 +65,26 @@ def _legacy_field_names(words):
+     return names
+ 
+ 
+-def written_field_names(stmt, cache=None):
++def _names_from_fields(fields):
++    names = []
++    for field in fields:
++        if field.expression is None:
++            continue
++        expression = syntax.bare(field.expression)
++        if syntax.is_assignment(expression) and expression.value == ":=":
++            target = syntax.bare(expression.args[0])
++            if target.kind == "name":
++                names.append(target.value)
++        elif expression.kind == "name":
++            names.append(expression.value)
++    return names
++
++
++def written_field_names(stmt, cache=None, *, legacy_fields=False):
+     """Collect candidate names from syntax HeadFields without deciding their binding role.
+ 
+-    Explicit assignment expressions under one head use the shared syntax API, so comma fields
+-    and nested actuals keep their boundaries. Heads with no direct assignment retain the old
+-    kernel-draft spelling (`int: x 5`) through the existing lexical fallback. Unsupported
+-    expression shapes also fall back to that conservative census heuristic.
++    The default follows every written HeadField. `legacy_fields` only changes the ambiguous
++    inline bare-group form and is an explicit input-corpus choice, never a parser-error fallback.
+     """
+     words = texts(stmt)
+     head_words = words
+@@ -79,21 +95,14 @@ def written_field_names(stmt, cache=None):
+     try:
+         fields = syntax.written_head_fields(stmt, cache)
+     except syntax.BootstrapError:
+-        return _legacy_field_names(words)
++        return _legacy_field_names(words) if legacy_fields else []
+ 
+     expressions = [syntax.bare(field.expression) for field in fields if field.expression is not None]
+-    if not any(syntax.is_assignment(expression) for expression in expressions):
++    has_assignment = any(syntax.is_assignment(expression) and expression.value == ":="
++                         for expression in expressions)
++    if legacy_fields and not has_assignment and not stmt.children:
+         return _legacy_field_names(words)
+-
+-    names = []
+-    for expression in expressions:
+-        if syntax.is_assignment(expression):
+-            target = syntax.bare(expression.args[0])
+-            if target.kind == "name":
+-                names.append(target.value)
+-        elif expression.kind == "name":
+-            names.append(expression.value)
+-    return names
++    return _names_from_fields(fields)
+ 
+ 
+ def walk(stmt):
+@@ -107,7 +116,37 @@ def is_block(stmt):
+     return len(words) == 2 and words[1] == ":" and bool(stmt.children)
+ 
+ 
++def is_field_container(block, cache=None):
++    """Recognize a block whose direct children have only simple field-shaped syntax.
++
++    This is a census heuristic, not name/type resolution. A method whose whole body consists
++    only of bare names or `name := value` can be syntactically ambiguous and is not resolved here.
++    """
++    if not is_block(block) or texts(block)[0] in CONTROL:
++        return False
++    try:
++        fields = syntax.written_head_fields(block, cache)
++    except syntax.BootstrapError:
++        return False
++    if not fields:
++        return False
++    for field in fields:
++        if field.expression is None or field.statement.children:
++            return False
++        expression = syntax.bare(field.expression)
++        if expression.kind == "name":
++            continue
++        if syntax.is_assignment(expression) and expression.value == ":=":
++            target = syntax.bare(expression.args[0])
++            if target.kind == "name":
++                continue
++        return False
++    return True
++
++
+ def holds_code(block, cache=None):
++    if is_field_container(block, cache):
++        return False
+     for child in block.children:
+         words = texts(child)
+         if is_block(child) and words[0] not in CONTROL:
+@@ -121,7 +160,12 @@ def holds_code(block, cache=None):
+ 
+ 
+ def actuals(words, opening):
+-    """The actuals of the call whose `(` stands at `opening`: (label or None, tokens), and the closing index."""
++    """Token-level candidate heuristic, not the language's actual parser.
++
++    It balances `()`/`[]`, splits outer commas, recognizes a leading `name :=`, and treats simple bare words
++    separated by spaces as multiple candidates only in the no-comma form. It does not resolve a callee signature
++    or known-place binding.
++    """
+     depth, at, current, found = 0, opening, [], []
+     while at < len(words):
+         word = words[at]
+@@ -163,7 +207,7 @@ class Census:
+         self.class_b = []      # (file, group, caller, callee, formal, line)
+         self.class_c = []      # (file, group, caller, callee, formal, line)
+ 
+-    def group(self, block, path, source):
++    def group(self, block, path, source, *, legacy_fields=False):
+         if not is_block(block):
+             return
+         here = path + [texts(block)[0]]
+@@ -171,24 +215,24 @@ class Census:
+         methods = [child for child in block.children
+                    if is_block(child) and texts(child)[0] not in CONTROL
+                    and holds_code(child, self.expression_cache)]
+-        formals = [n for child in block.children if not is_block(child)
+-                   for n in written_field_names(child, self.expression_cache)]
++        formals = [n for child in block.children
++                   if not is_block(child) or is_field_container(child, self.expression_cache)
++                   for n in written_field_names(child, self.expression_cache,
++                                                legacy_fields=legacy_fields)]
+         if methods:
+             self.groups += 1
+             self.methods += len(methods)
+             self.calls(methods, formals, name, source)
+         for child in block.children:
+-            self.group(child, here, source)
++            self.group(child, here, source, legacy_fields=legacy_fields)
+ 
+     def calls(self, methods, formals, group, source):
+-        written, local = {}, {}
++        written = {}
+         for method in methods:
+             mine = texts(method)[0]
+-            local[mine] = {n for inner in walk(method) if inner is not method
+-                           for n in written_field_names(inner, self.expression_cache)}
+             for inner in walk(method):
+                 words = texts(inner)
+-                if len(words) >= 3 and words[1] in ASSIGN and words[0] in formals and words[0] not in local[mine]:
++                if len(words) >= 3 and words[1] in ASSIGN and words[0] in formals:
+                     self.writes.append((source, group, mine, words[0], inner.line))
+                     written.setdefault(mine, set()).add(words[0])
+         names = {texts(method)[0] for method in methods}
+@@ -218,22 +262,29 @@ class Census:
+                         else:
+                             target = None
+                         for formal in seen:
+-                            if formal in part and formal not in local[caller]:
++                            if formal in part:
+                                 self.class_b.append((source, group, caller, word, formal, inner.line))
+                         if target is not None:
+                             seen.append(target)
+-                            if target in later and target not in local[caller] and part != [target]:
++                            if target in later and part != [target]:
+                                 self.class_c.append((source, group, caller, word, target, inner.line))
+ 
+ 
+ def main():
+-    kernel = Path(sys.argv[1])
++    import argparse
++    parser = argparse.ArgumentParser(description="Census candidates in bootstrap-parsed kernel source.")
++    parser.add_argument("kernel_dir", type=Path)
++    parser.add_argument("--list", action="store_true")
++    parser.add_argument("--legacy-fields", action="store_true",
++                        help="use the older single-name interpretation of ambiguous inline bare groups")
++    args = parser.parse_args()
++    kernel = args.kernel_dir
+     census = Census()
+     files = sorted(kernel.glob("*.lm2"))
+     for file in files:
+         census.expression_cache = syntax.ExprCache()
+         for stmt in syntax.parse_source(file.read_text(encoding="utf-8"), file.name):
+-            census.group(stmt, [], file.name)
++            census.group(stmt, [], file.name, legacy_fields=args.legacy_fields)
+     a_groups = sorted({(row[0], row[1]) for row in census.class_a})
+     print("files %d | groups with methods %d | methods %d" % (len(files), census.groups, census.methods))
+     print("writes of an own formal: %d in %d methods of %d groups" % (
+@@ -244,7 +295,7 @@ def main():
+     print("B  a later actual reads a formal an earlier actual sets: %d sites" % len(set(census.class_b)))
+     print("C  an explicit actual, then the caller reads its own formal: %d sites, %d callers" % (
+         len(set(census.class_c)), len({row[:3] for row in census.class_c})))
+-    if "--list" in sys.argv:
++    if args.list:
+         for label, rows in (("A", census.class_a), ("B", census.class_b), ("C", census.class_c)):
+             for row in sorted(set(rows)):
+                 print("%s %s:%d %s: %s calls %s, formal %s%s" % (
+diff --git a/lmx-dev/redesign/fable/tools/test_frames_census.py b/lmx-dev/redesign/fable/tools/test_frames_census.py
+index 875694af3..1a8590b85 100644
+--- a/lmx-dev/redesign/fable/tools/test_frames_census.py
++++ b/lmx-dev/redesign/fable/tools/test_frames_census.py
+@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[4]
+ sys.path.insert(0, str(ROOT / "lmx-dev/bootstrap"))
+ 
+ import syntax
+-from frames_census import Census, written_field_names
++from frames_census import Census, is_field_container, written_field_names
+ 
+ 
+ class FramesCensusHeadFields(unittest.TestCase):
+@@ -30,9 +30,14 @@ class FramesCensusHeadFields(unittest.TestCase):
+         self.assertIs(fields[1].statement, head.children[1])
+         self.assertEqual(written_field_names(head, syntax.ExprCache()), ["sys_name", "failed"])
+ 
++    def test_current_bare_group_keeps_each_field_and_legacy_is_explicit(self):
++        head = syntax.parse_source("int: a b\n")[0]
++        self.assertEqual(written_field_names(head, syntax.ExprCache()), ["a", "b"])
++        self.assertEqual(written_field_names(head, syntax.ExprCache(), legacy_fields=True), ["a"])
++
+     def test_legacy_name_value_form_still_names_only_its_field(self):
+         head = syntax.parse_source("int: x 5\n")[0]
+-        self.assertEqual(written_field_names(head, syntax.ExprCache()), ["x"])
++        self.assertEqual(written_field_names(head, syntax.ExprCache(), legacy_fields=True), ["x"])
+ 
+     def test_known_parent_name_remains_a_written_candidate_not_a_binding_verdict(self):
+         source = (
+@@ -56,25 +61,77 @@ class FramesCensusHeadFields(unittest.TestCase):
+         self.assertTrue(syntax.is_assignment(syntax.bare(fields[0].expression)))
+         self.assertFalse(hasattr(fields[0], "binding"))
+ 
+-    def test_comma_fields_reach_the_census_candidate_without_binding_claim(self):
++    def test_comma_and_repeated_type_heads_reach_candidates_without_binding_claim(self):
+         source = (
+             "Group:\n"
+             "    int: sys_name := 0, failed := 0\n"
++            "    int: extra := 0\n"
+             "    writer:\n"
+             "        failed += 1\n"
++            "        extra += 1\n"
+             "    caller:\n"
+             "        writer()\n"
+-            "        return: failed\n"
++            "        return: failed + extra\n"
+         )
+         group = syntax.parse_source(source, "fixture.lm2")[0]
+         census = Census()
+         census.group(group, [], "fixture.lm2")
+ 
+-        self.assertIn(("fixture.lm2", "Group", "writer", "failed", 4), census.writes)
+-        self.assertIn(("fixture.lm2", "Group", "caller", "writer", "failed", 6, True), census.class_a)
++        self.assertIn(("fixture.lm2", "Group", "writer", "failed", 5), census.writes)
++        self.assertIn(("fixture.lm2", "Group", "writer", "extra", 6), census.writes)
++        self.assertIn(("fixture.lm2", "Group", "caller", "writer", "failed", 8, True), census.class_a)
++        self.assertIn(("fixture.lm2", "Group", "caller", "writer", "extra", 8, True), census.class_a)
+         self.assertEqual(census.class_b, [])
+         self.assertEqual(census.class_c, [])
+ 
++    def test_bare_inline_vertical_and_assigned_heads_preserve_same_writer_candidate(self):
++        heads = {
++            "inline bare": "int: a b\n",
++            "vertical bare": "int:\n    a\n    b\n",
++            "comma assigned": "int: a := 0, b := 0\n",
++        }
++        for label, head in heads.items():
++            with self.subTest(label=label):
++                source = (
++                    "Group:\n"
++                    + "    " + head.replace("\n", "\n    ").rstrip() + "\n"
++                    + "    writer:\n"
++                    + "        b += 1\n"
++                    + "    caller:\n"
++                    + "        writer()\n"
++                    + "        return: b\n"
++                )
++                group = syntax.parse_source(source, "paired.lm2")[0]
++                census = Census()
++                census.group(group, [], "paired.lm2")
++
++                names = written_field_names(group.children[0], census.expression_cache)
++                self.assertEqual(names, ["a", "b"])
++                if label == "vertical bare":
++                    self.assertTrue(is_field_container(group.children[0], census.expression_cache))
++                self.assertEqual([(row[2], row[3]) for row in census.writes], [("writer", "b")])
++                self.assertEqual([(row[2], row[3], row[4], row[6]) for row in census.class_a],
++                                 [("caller", "writer", "b", True)])
++
++    def test_unresolved_repeated_head_does_not_suppress_formal_write(self):
++        source = (
++            "Group:\n"
++            "    int: b := 0\n"
++            "    writer:\n"
++            "        b += 1\n"
++            "        int: b := 2\n"
++            "    caller:\n"
++            "        writer()\n"
++            "        return: b\n"
++        )
++        group = syntax.parse_source(source, "candidate-not-binding.lm2")[0]
++        census = Census()
++        census.group(group, [], "candidate-not-binding.lm2")
++
++        self.assertIn(("candidate-not-binding.lm2", "Group", "writer", "b", 4), census.writes)
++        self.assertIn(("candidate-not-binding.lm2", "Group", "caller", "writer", "b", 7, True),
++                      census.class_a)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+-- 
+2.37.0.windows.1
+
+
+From c586d263c29bc7de854ca4267ec1b9a6f9bddd67 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 18:49:17 -0300
+Subject: [PATCH 3/3] Report possible frame census local shadows
+
+---
+ lmx-dev/redesign/fable/tools/frames_census.py | 51 ++++++++++++-------
+ .../fable/tools/test_frames_census.py         | 38 ++++++++++++++
+ 2 files changed, 72 insertions(+), 17 deletions(-)
+
+diff --git a/lmx-dev/redesign/fable/tools/frames_census.py b/lmx-dev/redesign/fable/tools/frames_census.py
+index eaf2f4a65..11dae509d 100644
+--- a/lmx-dev/redesign/fable/tools/frames_census.py
++++ b/lmx-dev/redesign/fable/tools/frames_census.py
+@@ -8,7 +8,7 @@ The temporary Python bootstrap still gives one frame to all active calls of a gr
+ there and change its result when each call gets its own formals.
+ 
+ The tool reads every .lm2 of KERNEL_DIR with the bootstrap parser (syntax only; nothing is analysed or run)
+-and reports candidates of three classes, for a review by a person:
++and reports candidates of three classes plus possible local-shadow occurrences, for a review by a person:
+ 
+   A  a method assigns a formal of its own header, a sibling calls it by its bare name: under the rule the
+      write stays in the callee; `read after` marks callers that mention the formal after the call;
+@@ -22,7 +22,8 @@ single-name interpretation for ambiguous inline bare groups such as `int: a b`;
+ parsing fails. Vertical field-shaped heads are syntax candidates only. Calls through a path and calls written
+ with a colon are not followed. Head-field names are written candidates only, not new or resolved bindings.
+ The actual-list and formal mapping below are separate token-level heuristics; they do not resolve callee
+-signatures or known-place binding. A candidate is a place to read, not a proved dependence.
++signatures or known-place binding. Possible local shadows are reported separately and do not suppress
++formal-write candidates. A candidate is a place to read, not a proved dependence.
+ """
+ import sys
+ from pathlib import Path
+@@ -87,6 +88,10 @@ def written_field_names(stmt, cache=None, *, legacy_fields=False):
+     inline bare-group form and is an explicit input-corpus choice, never a parser-error fallback.
+     """
+     words = texts(stmt)
++    # Select the corpus interpretation before consulting the current HeadField reader.
++    if legacy_fields:
++        return _legacy_field_names(words)
++
+     head_words = words
+     while len(head_words) > 2 and head_words[0] in MODIFIERS and head_words[1] == ":":
+         head_words = head_words[2:]
+@@ -95,13 +100,8 @@ def written_field_names(stmt, cache=None, *, legacy_fields=False):
+     try:
+         fields = syntax.written_head_fields(stmt, cache)
+     except syntax.BootstrapError:
+-        return _legacy_field_names(words) if legacy_fields else []
++        return []
+ 
+-    expressions = [syntax.bare(field.expression) for field in fields if field.expression is not None]
+-    has_assignment = any(syntax.is_assignment(expression) and expression.value == ":="
+-                         for expression in expressions)
+-    if legacy_fields and not has_assignment and not stmt.children:
+-        return _legacy_field_names(words)
+     return _names_from_fields(fields)
+ 
+ 
+@@ -116,13 +116,13 @@ def is_block(stmt):
+     return len(words) == 2 and words[1] == ":" and bool(stmt.children)
+ 
+ 
+-def is_field_container(block, cache=None):
++def is_field_container(block, cache=None, *, legacy_fields=False):
+     """Recognize a block whose direct children have only simple field-shaped syntax.
+ 
+     This is a census heuristic, not name/type resolution. A method whose whole body consists
+     only of bare names or `name := value` can be syntactically ambiguous and is not resolved here.
+     """
+-    if not is_block(block) or texts(block)[0] in CONTROL:
++    if legacy_fields or not is_block(block) or texts(block)[0] in CONTROL:
+         return False
+     try:
+         fields = syntax.written_head_fields(block, cache)
+@@ -144,14 +144,14 @@ def is_field_container(block, cache=None):
+     return True
+ 
+ 
+-def holds_code(block, cache=None):
+-    if is_field_container(block, cache):
++def holds_code(block, cache=None, *, legacy_fields=False):
++    if is_field_container(block, cache, legacy_fields=legacy_fields):
+         return False
+     for child in block.children:
+         words = texts(child)
+         if is_block(child) and words[0] not in CONTROL:
+             continue
+-        if written_field_names(child, cache) and not child.children:
++        if written_field_names(child, cache, legacy_fields=legacy_fields) and not child.children:
+             continue
+         if words[:2] == ["return", ":"] and not child.children and len(words) <= 6:
+             continue
+@@ -206,6 +206,7 @@ class Census:
+         self.class_a = []      # (file, group, caller, writer, formal, line, read after)
+         self.class_b = []      # (file, group, caller, callee, formal, line)
+         self.class_c = []      # (file, group, caller, callee, formal, line)
++        self.possible_local_shadows = []  # (file, group, method, candidate, line, written-head shape)
+ 
+     def group(self, block, path, source, *, legacy_fields=False):
+         if not is_block(block):
+@@ -214,23 +215,34 @@ class Census:
+         name = "\\".join(here)
+         methods = [child for child in block.children
+                    if is_block(child) and texts(child)[0] not in CONTROL
+-                   and holds_code(child, self.expression_cache)]
++                   and holds_code(child, self.expression_cache, legacy_fields=legacy_fields)]
+         formals = [n for child in block.children
+-                   if not is_block(child) or is_field_container(child, self.expression_cache)
++                   if not is_block(child) or is_field_container(
++                       child, self.expression_cache, legacy_fields=legacy_fields)
+                    for n in written_field_names(child, self.expression_cache,
+                                                 legacy_fields=legacy_fields)]
+         if methods:
+             self.groups += 1
+             self.methods += len(methods)
+-            self.calls(methods, formals, name, source)
++            self.calls(methods, formals, name, source, legacy_fields=legacy_fields)
+         for child in block.children:
+             self.group(child, here, source, legacy_fields=legacy_fields)
+ 
+-    def calls(self, methods, formals, group, source):
++    def calls(self, methods, formals, group, source, *, legacy_fields=False):
+         written = {}
++        formal_names = set(formals)
+         for method in methods:
+             mine = texts(method)[0]
+             for inner in walk(method):
++                if inner is not method:
++                    candidates = written_field_names(
++                        inner, self.expression_cache, legacy_fields=legacy_fields)
++                    kind = ("unresolved type-headed := candidate" if ":=" in texts(inner)
++                            else "bare written-head candidate")
++                    for candidate in candidates:
++                        if candidate in formal_names:
++                            self.possible_local_shadows.append(
++                                (source, group, mine, candidate, inner.line, kind))
+                 words = texts(inner)
+                 if len(words) >= 3 and words[1] in ASSIGN and words[0] in formals:
+                     self.writes.append((source, group, mine, words[0], inner.line))
+@@ -295,12 +307,17 @@ def main():
+     print("B  a later actual reads a formal an earlier actual sets: %d sites" % len(set(census.class_b)))
+     print("C  an explicit actual, then the caller reads its own formal: %d sites, %d callers" % (
+         len(set(census.class_c)), len({row[:3] for row in census.class_c})))
++    print("possible local shadows: %d written-head candidates (reported separately; do not suppress writes)" %
++          len(census.possible_local_shadows))
+     if args.list:
+         for label, rows in (("A", census.class_a), ("B", census.class_b), ("C", census.class_c)):
+             for row in sorted(set(rows)):
+                 print("%s %s:%d %s: %s calls %s, formal %s%s" % (
+                     label, row[0], row[5], row[1], row[2], row[3], row[4],
+                     " (read after)" if label == "A" and row[6] else ""))
++        for row in sorted(set(census.possible_local_shadows)):
++            print("possible local shadow %s:%d %s: %s, %s" %
++                  (row[0], row[4], row[1], row[3], row[5]))
+     else:
+         for file, group in a_groups:
+             print("   A group: %s %s" % (file, group))
+diff --git a/lmx-dev/redesign/fable/tools/test_frames_census.py b/lmx-dev/redesign/fable/tools/test_frames_census.py
+index 1a8590b85..483ba014c 100644
+--- a/lmx-dev/redesign/fable/tools/test_frames_census.py
++++ b/lmx-dev/redesign/fable/tools/test_frames_census.py
+@@ -2,6 +2,7 @@
+ from pathlib import Path
+ import sys
+ import unittest
++from unittest.mock import patch
+ 
+ ROOT = Path(__file__).resolve().parents[4]
+ sys.path.insert(0, str(ROOT / "lmx-dev/bootstrap"))
+@@ -39,6 +40,18 @@ class FramesCensusHeadFields(unittest.TestCase):
+         head = syntax.parse_source("int: x 5\n")[0]
+         self.assertEqual(written_field_names(head, syntax.ExprCache(), legacy_fields=True), ["x"])
+ 
++    def test_legacy_dispatch_does_not_consult_modern_head_reader(self):
++        head = syntax.parse_source("int: a b\n")[0]
++        with patch("frames_census.syntax.written_head_fields",
++                   side_effect=AssertionError("modern reader must not run in legacy mode")):
++            self.assertEqual(written_field_names(head, syntax.ExprCache(), legacy_fields=True), ["a"])
++
++    def test_modern_reader_error_does_not_retry_legacy_scan(self):
++        head = syntax.parse_source("int: a b\n")[0]
++        with patch("frames_census.syntax.written_head_fields",
++                   side_effect=syntax.BootstrapError("forced source-only test error")):
++            self.assertEqual(written_field_names(head, syntax.ExprCache()), [])
++
+     def test_known_parent_name_remains_a_written_candidate_not_a_binding_verdict(self):
+         source = (
+             "Group:\n"
+@@ -132,6 +145,31 @@ class FramesCensusHeadFields(unittest.TestCase):
+         self.assertIn(("candidate-not-binding.lm2", "Group", "caller", "writer", "b", 7, True),
+                       census.class_a)
+ 
++    def test_possible_local_shadows_are_visible_without_suppressing_candidates(self):
++        source = (
++            "Group:\n"
++            "    int: b := 0\n"
++            "    writer:\n"
++            "        int: b\n"
++            "        b += 1\n"
++            "        int: b := 2\n"
++            "    caller:\n"
++            "        writer()\n"
++            "        return: b\n"
++        )
++        group = syntax.parse_source(source, "possible-shadow.lm2")[0]
++        census = Census()
++        census.group(group, [], "possible-shadow.lm2")
++
++        self.assertEqual(census.possible_local_shadows, [
++            ("possible-shadow.lm2", "Group", "writer", "b", 4, "bare written-head candidate"),
++            ("possible-shadow.lm2", "Group", "writer", "b", 6,
++             "unresolved type-headed := candidate"),
++        ])
++        self.assertIn(("possible-shadow.lm2", "Group", "writer", "b", 5), census.writes)
++        self.assertIn(("possible-shadow.lm2", "Group", "caller", "writer", "b", 8, True),
++                      census.class_a)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+-- 
+2.37.0.windows.1
+

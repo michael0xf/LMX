@@ -1,0 +1,184 @@
+# Archive of the worktree codex-terra-k2-builder-square-probe (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-k2-builder-square-probe/LMX
+# HEAD at removal: 8ec26e0aacf5e7a77574d2b7e696a700d51e38b1 test: reacquire square graph slots after build
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 2 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From c5b6319f41d3f1d66e0dc4fb841c8106b977ab68 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:13:28 -0300
+Subject: [PATCH 1/2] test: probe named square Builder graph
+
+---
+ .../tests/builder_square_named_probe.lm2      | 115 ++++++++++++++++++
+ 1 file changed, 115 insertions(+)
+ create mode 100644 lmx-dev/kernel-2/tests/builder_square_named_probe.lm2
+
+diff --git a/lmx-dev/kernel-2/tests/builder_square_named_probe.lm2 b/lmx-dev/kernel-2/tests/builder_square_named_probe.lm2
+new file mode 100644
+index 000000000..70a0b3012
+--- /dev/null
++++ b/lmx-dev/kernel-2/tests/builder_square_named_probe.lm2
+@@ -0,0 +1,115 @@
++include: "<stddef.h>"
++
++# Standalone P0 -> Builder probe. It passes the parser's actual root to Builder;
++# it does not edit the root or register an acceptance case on its own.
++BuilderSquareNamedProbe:
++    return: int
++    run:
++        @KernelArena: arena := Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: result := 2
++        if: Types\arena_to_int\start(arena) = 0
++            result := BuilderSquareNamedProbe\arena_source_fixed_to_int\test(arena "[]@char: v := []\n" 0)
++            int: fixed_result := BuilderSquareNamedProbe\arena_source_fixed_to_int\test(arena "[0]@char: v := []\n" 1)
++            if: result = 0 && fixed_result != 0
++                result := fixed_result
++        Arena\arena\release(arena)
++        if: result = 0
++            Platform\text\line("Builder square named probe: PASS")
++        return: result
++    ---
++    arena_source_fixed_to_int:
++        @KernelArena: arena
++        @char: source
++        int: fixed
++        return: int
++        test:
++            @P0Document: document := Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 3
++            int: result := 4
++            if: document\code = 0 && document\root != 0
++                result := BuilderSquareNamedProbe\arena_graph_fixed_to_int\test(arena document\root fixed)
++            Parser\document\close(document)
++            return: result
++    ---
++    arena_graph_fixed_to_int:
++        @KernelArena: arena
++        @lmx: graph
++        int: fixed
++        return: int
++        test:
++            if: Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena) || parent(graph) != 0 || length(graph) != 1U || graph\storage = 0
++                return: 5
++            @@: root_slots := (cast: (@@) graph\storage)
++            if: root_slots[0] = 0 || Records\value\type_of((cast: (@byte) root_slots[0])) != Types\arena_to_ref_lmx\structure(arena)
++                return: 6
++            @lmx: body := (cast: (@lmx) root_slots[0]), head := Names\arena_slot\lookup(arena @root_slots[0])
++            if: parent(body) != graph || length(body) != 3U || body\storage = 0 || head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || length(head) != 1U || head\storage = 0
++                return: 7
++            @@: body_slots := (cast: (@@) body\storage)
++            if: Printer\arena_place\field(arena @body_slots[0]) != Printer\field\atom || Printer\arena_place\field(arena @body_slots[1]) != Printer\field\atom || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @body_slots[0]) "v") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @body_slots[1]) ":=") = 0 || Printer\arena_place\field(arena @body_slots[2]) != Printer\field\square
++                return: 8
++            @lmx: literal := (cast: (@lmx) body_slots[2])
++            if: parent(literal) != body || length(literal) != 0U
++                return: 9
++            @@: head_slots := (cast: (@@) head\storage)
++            if: head_slots[0] = 0 || Records\value\type_of((cast: (@byte) head_slots[0])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @head_slots[0]) "[") = 0
++                return: 10
++            @lmx: square := (cast: (@lmx) head_slots[0])
++            if: parent(square) != head || square\storage = 0
++                return: 11
++            @@: terminal := SquareParts\arena_square_to_ref_slot\terminal(arena square)
++            size_t: index_count := SquareParts\arena_square_to_size_t\index_count(arena square), end := 88U
++            if: terminal = 0 || SquareParts\arena_square_end_to_int\view(arena square @end) != SquareParts\status\present || end != index_count || terminal != (cast: (@@) square\storage) + index_count || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena terminal) "]@char") = 0 || Printer\arena_name_word\equals(arena SquareParts\arena_square_to_ref_lmx\base(arena square) "@char") = 0
++                return: 12
++            if: fixed = 0 && index_count != 0U || fixed != 0 && index_count != 1U
++                return: 13
++            if: fixed != 0 && BuilderSquareNamedProbe\arena_slot_to_int\zero_literal(arena, (cast: (@@) square\storage)) = 0
++                return: 24
++            # Keep the parser's root and its composite NAME. Do not replace a
++            # root slot or prescribe identity for the temporary source body.
++            if: Builder\arena_root\graph(arena graph) != 0
++                return: 14
++            if: length(graph) != 1U || graph\storage != (cast: (@) root_slots) || root_slots[0] = 0 || Names\arena_slot\lookup(arena @root_slots[0]) != head || Records\value\type_of((cast: (@byte) root_slots[0])) != Types\arena_to_ref_lmx\structure(arena)
++                return: 15
++            @lmx: owner := (cast: (@lmx) root_slots[0])
++            if: parent(owner) != graph || length(owner) != 1U || owner\storage = 0 || parent(head) != owner || length(head) != 1U || head\storage != (cast: (@) head_slots) || head_slots[0] != (cast: (@) square) || parent(square) != head
++                return: 16
++            @@: terminal_after := SquareParts\arena_square_to_ref_slot\terminal(arena square)
++            if: terminal_after = 0 || terminal_after != terminal || SquareParts\arena_square_to_size_t\index_count(arena square) != index_count || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena terminal_after) "]@char") = 0
++                return: 17
++            @@: fields := (cast: (@@) owner\storage)
++            if: fields[0] = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @fields[0]) "v") = 0
++                return: 18
++            @lmx: item := (cast: (@lmx) fields[0]), description := Records\value\type_of((cast: (@byte) fields[0]))
++            @KernelTypeFields: type_fields := (cast: (@KernelTypeFields) description\storage)
++            @lmx: expected := Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
++            if: type_fields\family != Types\arena_to_ref_lmx\characters(arena) || Arrays\arena_description\dense(arena description) != expected || parent(item) != owner || length(item) != 0U
++                return: 19
++            @lmx: axes := (cast: (@lmx) \type_fields\axes)
++            if: axes = 0 || length(axes) != 1U || axes\storage = 0
++                return: 20
++            @@: extents := (cast: (@@) axes\storage)
++            if: extents[0] = 0
++                return: 21
++            @lmx: axis_type := Records\value\type_of((cast: (@byte) extents[0]))
++            if: fixed = 0
++                if: axis_type != Types\arena_to_ref_lmx\absent_size(arena)
++                    return: 22
++            else:
++                if: axis_type != Types\arena_to_ref_lmx\size(arena) || \(cast: (@size_t) extents[0]) != 0U
++                    return: 23
++            return: 0
++    ---
++    arena_slot_to_int:
++        @KernelArena: arena
++        @@: slot
++        return: int
++        zero_literal:
++            if: \slot = 0 || Records\value\type_of((cast: (@byte) \slot)) != Types\arena_to_ref_lmx\literal_spelling(arena)
++                return: 0
++            @@: held := (cast: (@@) \slot)
++            @lmx: spelling := (cast: (@lmx) \held)
++            return: spelling != 0 && length(spelling) = 1U && Memory\left_right_count\compare(spelling\storage "0" 1U) = 0
+-- 
+2.37.0.windows.1
+
+
+From 8ec26e0aacf5e7a77574d2b7e696a700d51e38b1 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:14:37 -0300
+Subject: [PATCH 2/2] test: reacquire square graph slots after build
+
+---
+ .../kernel-2/tests/builder_square_named_probe.lm2    | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/lmx-dev/kernel-2/tests/builder_square_named_probe.lm2 b/lmx-dev/kernel-2/tests/builder_square_named_probe.lm2
+index 70a0b3012..25b5385f0 100644
+--- a/lmx-dev/kernel-2/tests/builder_square_named_probe.lm2
++++ b/lmx-dev/kernel-2/tests/builder_square_named_probe.lm2
+@@ -72,13 +72,19 @@ BuilderSquareNamedProbe:
+             # root slot or prescribe identity for the temporary source body.
+             if: Builder\arena_root\graph(arena graph) != 0
+                 return: 14
+-            if: length(graph) != 1U || graph\storage != (cast: (@) root_slots) || root_slots[0] = 0 || Names\arena_slot\lookup(arena @root_slots[0]) != head || Records\value\type_of((cast: (@byte) root_slots[0])) != Types\arena_to_ref_lmx\structure(arena)
++            if: length(graph) != 1U || graph\storage = 0
++                return: 15
++            root_slots := (cast: (@@) graph\storage)
++            if: root_slots[0] = 0 || Names\arena_slot\lookup(arena @root_slots[0]) != head || Records\value\type_of((cast: (@byte) root_slots[0])) != Types\arena_to_ref_lmx\structure(arena)
+                 return: 15
+             @lmx: owner := (cast: (@lmx) root_slots[0])
+-            if: parent(owner) != graph || length(owner) != 1U || owner\storage = 0 || parent(head) != owner || length(head) != 1U || head\storage != (cast: (@) head_slots) || head_slots[0] != (cast: (@) square) || parent(square) != head
++            if: parent(owner) != graph || length(owner) != 1U || owner\storage = 0 || parent(head) != owner || length(head) != 1U || head\storage = 0
++                return: 16
++            head_slots := (cast: (@@) head\storage)
++            if: head_slots[0] != (cast: (@) square) || parent(square) != head || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @head_slots[0]) "[") = 0
+                 return: 16
+             @@: terminal_after := SquareParts\arena_square_to_ref_slot\terminal(arena square)
+-            if: terminal_after = 0 || terminal_after != terminal || SquareParts\arena_square_to_size_t\index_count(arena square) != index_count || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena terminal_after) "]@char") = 0
++            if: terminal_after = 0 || SquareParts\arena_square_to_size_t\index_count(arena square) != index_count || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena terminal_after) "]@char") = 0
+                 return: 17
+             @@: fields := (cast: (@@) owner\storage)
+             if: fields[0] = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @fields[0]) "v") = 0
+-- 
+2.37.0.windows.1
+

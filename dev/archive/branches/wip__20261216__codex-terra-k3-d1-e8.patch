@@ -1,0 +1,1130 @@
+# Archive of the worktree codex-terra-k3-d1-e8 (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-k3-d1-e8/LMX
+# HEAD at removal: 24f34d12205ba85dad766c5831e77b43429e3b07 Prepare owner and method generated frame names
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 8 (their format-patch follows).
+# Tracked uncommitted changes: yes (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From 1efb91628ce491e25ea538ed8e61c8dafc4913ac Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 10:10:33 -0300
+Subject: [PATCH 01/10] Prepare lowerer call-frame probe driver
+
+---
+ dev/k3-frames/terra/lower_d1_probes.py | 114 +++++++++++++++++++++++++
+ 1 file changed, 114 insertions(+)
+ create mode 100644 dev/k3-frames/terra/lower_d1_probes.py
+
+diff --git a/dev/k3-frames/terra/lower_d1_probes.py b/dev/k3-frames/terra/lower_d1_probes.py
+new file mode 100644
+index 000000000..791e97f40
+--- /dev/null
++++ b/dev/k3-frames/terra/lower_d1_probes.py
+@@ -0,0 +1,114 @@
++"""Run the four call-place probes through an already-built kernel LowerCase.
++
++This does not build the kernel or choose a resource window. It invokes the
++supplied LowerCase executable once per original LM2 source, then compiles and
++runs only the C that LowerCase produced. The input source and the lowerer are
++hashed in the receipt; no expected C is fabricated.
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import subprocess
++import time
++
++
++PROBES = (
++    ("p01_own_formal_recursion", 120),
++    ("p02_autofill_active_frame", 75),
++    ("p03_callee_write_keeps_caller", 106),
++    ("p04_free_name_changes_owner", 21),
++)
++ROOT = Path(__file__).resolve().parents[3]
++SOURCES = ROOT / "lmx-dev/review/fable/probes"
++
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def execute(command, *, env, timeout):
++    try:
++        completed = subprocess.run(command, env=env, capture_output=True, text=True,
++                                   encoding="utf-8", errors="replace", timeout=timeout)
++    except subprocess.TimeoutExpired:
++        return {"status": "timeout", "exit": None, "stdout": "", "stderr": ""}
++    except OSError as error:
++        return {"status": "unavailable", "exit": None, "stdout": "", "stderr": str(error)}
++    return {"status": "exited", "exit": completed.returncode,
++            "stdout": completed.stdout, "stderr": completed.stderr}
++
++
++def run_case(name, expected, lowerer, compiler, target, timeout, artifacts):
++    source = SOURCES / (name + ".lm2")
++    raw = source.read_bytes()
++    first = raw.decode("utf-8-sig").splitlines()[0]
++    if not re.fullmatch(r"# expect: " + str(expected), first):
++        raise ValueError(f"{source}: expected value does not match the written probe")
++    item = {"case": name, "entry": r"Demo\run", "expected": expected,
++            "sourceSha256": hashlib.sha256(raw).hexdigest(), "passed": False}
++    directory = artifacts / name
++    directory.mkdir(parents=True, exist_ok=False)
++    try:
++        c_file = directory / "probe.c"
++        binary = directory / ("probe.exe" if target == "win" else "probe")
++        env = os.environ.copy()
++        env.update(LMX_KERNEL_TEST_ROOT=str(SOURCES), LMX_KERNEL_TEST_MODULES=source.name,
++                   LMX_LOWER_ENTRY=r"Demo\run", LMX_LOWER_OUT=str(c_file), LMX_LOWER_TARGET=target)
++        item["lower"] = execute([str(lowerer)], env=env, timeout=timeout)
++        if item["lower"]["status"] != "exited" or item["lower"]["exit"] != 0 or not c_file.is_file():
++            return item
++        item["cSha256"] = sha(c_file)
++        l1 = Path(str(c_file) + ".l1")
++        if l1.is_file():
++            item["l1Sha256"] = sha(l1)
++        command = [compiler, "-std=c99", str(c_file), "-o", str(binary), "-lm"]
++        if target == "linux":
++            command.append("-pthread")
++        item["compile"] = execute(command, env=env, timeout=timeout)
++        if item["compile"]["status"] != "exited" or item["compile"]["exit"] != 0:
++            return item
++        item["native"] = execute([str(binary)], env=env, timeout=timeout)
++        item["passed"] = item["native"]["status"] == "exited" and item["native"]["exit"] == expected
++    finally:
++        item["sourceStale"] = sha(source) != item["sourceSha256"]
++        if item["sourceStale"]:
++            item["passed"] = False
++    return item
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--lower-case", type=Path, required=True, help="already-built LowerCaseCheck binary")
++    parser.add_argument("--cc", required=True, help="C99 compiler")
++    parser.add_argument("--target", choices=("linux", "win"), required=True)
++    parser.add_argument("--receipt", type=Path, required=True)
++    parser.add_argument("--artifacts", type=Path, required=True, help="new directory for the actual L1, C and native outputs")
++    parser.add_argument("--timeout", type=int, default=300)
++    args = parser.parse_args()
++    lowerer = args.lower_case.resolve(strict=True)
++    artifacts = args.artifacts.resolve()
++    if args.timeout <= 0:
++        parser.error("--timeout must be positive")
++    if args.receipt.resolve() == lowerer or args.receipt.resolve() in {(SOURCES / (name + ".lm2")).resolve() for name, _ in PROBES}:
++        parser.error("receipt must not replace the lowerer or an input")
++    artifacts.mkdir(parents=True, exist_ok=False)
++    start = time.monotonic()
++    receipt = {"format": "lmx-d1-probe-receipt-1", "lowerer": str(lowerer), "lowererSha256": sha(lowerer),
++               "compiler": args.cc, "target": args.target, "cases": []}
++    for name, expected in PROBES:
++        item = run_case(name, expected, lowerer, args.cc, args.target, args.timeout, artifacts)
++        receipt["cases"].append(item)
++        print(f"{name}: {'PASS' if item['passed'] else 'NOT PASSED'}", flush=True)
++    receipt["seconds"] = round(time.monotonic() - start, 3)
++    receipt["lowererStale"] = sha(lowerer) != receipt["lowererSha256"]
++    args.receipt.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
++    return 0 if not receipt["lowererStale"] and all(item["passed"] for item in receipt["cases"]) else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+-- 
+2.37.0.windows.1
+
+
+From 9638c1971022604cc547e0b6f17b7f3c512e06e1 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 10:11:56 -0300
+Subject: [PATCH 02/10] Add nested receiving frame probe
+
+---
+ dev/k3-frames/terra/lower_d1_probes.py       | 30 +++++++++++++++-----
+ dev/k3-frames/terra/nested_receiving_300.lm2 | 15 ++++++++++
+ 2 files changed, 38 insertions(+), 7 deletions(-)
+ create mode 100644 dev/k3-frames/terra/nested_receiving_300.lm2
+
+diff --git a/dev/k3-frames/terra/lower_d1_probes.py b/dev/k3-frames/terra/lower_d1_probes.py
+index 791e97f40..994aef03e 100644
+--- a/dev/k3-frames/terra/lower_d1_probes.py
++++ b/dev/k3-frames/terra/lower_d1_probes.py
+@@ -25,6 +25,8 @@ PROBES = (
+ )
+ ROOT = Path(__file__).resolve().parents[3]
+ SOURCES = ROOT / "lmx-dev/review/fable/probes"
++EXTRA = ROOT / "lmx-dev/bootstrap/tests/fixtures"
++NESTED = Path(__file__).resolve().with_name("nested_receiving_300.lm2")
+ 
+ 
+ def sha(path):
+@@ -43,13 +45,13 @@ def execute(command, *, env, timeout):
+             "stdout": completed.stdout, "stderr": completed.stderr}
+ 
+ 
+-def run_case(name, expected, lowerer, compiler, target, timeout, artifacts):
+-    source = SOURCES / (name + ".lm2")
++def run_case(name, expected, lowerer, compiler, target, timeout, artifacts, *, source=None, entry=r"Demo\run", header=True):
++    source = source if source is not None else SOURCES / (name + ".lm2")
+     raw = source.read_bytes()
+     first = raw.decode("utf-8-sig").splitlines()[0]
+-    if not re.fullmatch(r"# expect: " + str(expected), first):
++    if header and not re.fullmatch(r"# expect: " + str(expected), first):
+         raise ValueError(f"{source}: expected value does not match the written probe")
+-    item = {"case": name, "entry": r"Demo\run", "expected": expected,
++    item = {"case": name, "entry": entry, "expected": expected,
+             "sourceSha256": hashlib.sha256(raw).hexdigest(), "passed": False}
+     directory = artifacts / name
+     directory.mkdir(parents=True, exist_ok=False)
+@@ -57,8 +59,8 @@ def run_case(name, expected, lowerer, compiler, target, timeout, artifacts):
+         c_file = directory / "probe.c"
+         binary = directory / ("probe.exe" if target == "win" else "probe")
+         env = os.environ.copy()
+-        env.update(LMX_KERNEL_TEST_ROOT=str(SOURCES), LMX_KERNEL_TEST_MODULES=source.name,
+-                   LMX_LOWER_ENTRY=r"Demo\run", LMX_LOWER_OUT=str(c_file), LMX_LOWER_TARGET=target)
++        env.update(LMX_KERNEL_TEST_ROOT=str(source.parent), LMX_KERNEL_TEST_MODULES=source.name,
++                   LMX_LOWER_ENTRY=entry, LMX_LOWER_OUT=str(c_file), LMX_LOWER_TARGET=target)
+         item["lower"] = execute([str(lowerer)], env=env, timeout=timeout)
+         if item["lower"]["status"] != "exited" or item["lower"]["exit"] != 0 or not c_file.is_file():
+             return item
+@@ -88,13 +90,16 @@ def main():
+     parser.add_argument("--target", choices=("linux", "win"), required=True)
+     parser.add_argument("--receipt", type=Path, required=True)
+     parser.add_argument("--artifacts", type=Path, required=True, help="new directory for the actual L1, C and native outputs")
++    parser.add_argument("--extended", action="store_true", help="also check nested receiving, actual order and inactive owners")
+     parser.add_argument("--timeout", type=int, default=300)
+     args = parser.parse_args()
+     lowerer = args.lower_case.resolve(strict=True)
+     artifacts = args.artifacts.resolve()
+     if args.timeout <= 0:
+         parser.error("--timeout must be positive")
+-    if args.receipt.resolve() == lowerer or args.receipt.resolve() in {(SOURCES / (name + ".lm2")).resolve() for name, _ in PROBES}:
++    inputs = {(SOURCES / (name + ".lm2")).resolve() for name, _ in PROBES}
++    inputs.update({NESTED, *(EXTRA / (name + ".lm2") for name in ("call_frame_receiving", "call_frame_actual_effect", "call_frame_lazy_inactive_owner"))})
++    if args.receipt.resolve() == lowerer or args.receipt.resolve() in inputs:
+         parser.error("receipt must not replace the lowerer or an input")
+     artifacts.mkdir(parents=True, exist_ok=False)
+     start = time.monotonic()
+@@ -104,6 +109,17 @@ def main():
+         item = run_case(name, expected, lowerer, args.cc, args.target, args.timeout, artifacts)
+         receipt["cases"].append(item)
+         print(f"{name}: {'PASS' if item['passed'] else 'NOT PASSED'}", flush=True)
++    if args.extended:
++        for name, expected, source, entry, header in (
++            ("nested_receiving_300", 0, NESTED, r"Demo\run", True),
++            ("call_frame_receiving", 48, EXTRA / "call_frame_receiving.lm2", r"probe\run", False),
++            ("call_frame_actual_effect", 0, EXTRA / "call_frame_actual_effect.lm2", r"probe\run", False),
++            ("call_frame_lazy_inactive_owner", 0, EXTRA / "call_frame_lazy_inactive_owner.lm2", r"probe\run", False),
++        ):
++            item = run_case(name, expected, lowerer, args.cc, args.target, args.timeout, artifacts,
++                            source=source, entry=entry, header=header)
++            receipt["cases"].append(item)
++            print(f"{name}: {'PASS' if item['passed'] else 'NOT PASSED'}", flush=True)
+     receipt["seconds"] = round(time.monotonic() - start, 3)
+     receipt["lowererStale"] = sha(lowerer) != receipt["lowererSha256"]
+     args.receipt.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+diff --git a/dev/k3-frames/terra/nested_receiving_300.lm2 b/dev/k3-frames/terra/nested_receiving_300.lm2
+new file mode 100644
+index 000000000..ab3a9b333
+--- /dev/null
++++ b/dev/k3-frames/terra/nested_receiving_300.lm2
+@@ -0,0 +1,15 @@
++# expect: 0
++# The nested call is evaluated while the outer receiving places are prepared.
++# The two calls must have distinct places: 1 * 100 + (2 * 100 + 0) = 300.
++Demo:
++    Work:
++        int: x y
++        return: int
++        f:
++            return: x * 100 + y
++    return: int
++    run:
++        result :int Work\f(x := 1, y := Work\f(x := 2, y := 0))
++        if: result != 300
++            return: 1
++        return: 0
+-- 
+2.37.0.windows.1
+
+
+From 90cf003d963f7c29daa27d94b40fce47b23cf004 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 10:12:25 -0300
+Subject: [PATCH 03/10] Probe user fields resembling frame metadata
+
+---
+ dev/k3-frames/terra/frame_metadata_names.lm2 | 14 ++++++++++++++
+ dev/k3-frames/terra/lower_d1_probes.py       |  4 +++-
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+ create mode 100644 dev/k3-frames/terra/frame_metadata_names.lm2
+
+diff --git a/dev/k3-frames/terra/frame_metadata_names.lm2 b/dev/k3-frames/terra/frame_metadata_names.lm2
+new file mode 100644
+index 000000000..c400dbcc4
+--- /dev/null
++++ b/dev/k3-frames/terra/frame_metadata_names.lm2
+@@ -0,0 +1,14 @@
++# expect: 0
++# These are user fields, not reserved metadata names; all three keep their places.
++Demo:
++    Work:
++        int: lm_ready_0 lm_ready_0_1 lm_fact_0
++        return: int
++        f:
++            return: lm_ready_0 * 100 + lm_ready_0_1 * 10 + lm_fact_0
++    return: int
++    run:
++        result :int Work\f(lm_ready_0 := 1, lm_ready_0_1 := 2, lm_fact_0 := 3)
++        if: result != 123
++            return: 1
++        return: 0
+diff --git a/dev/k3-frames/terra/lower_d1_probes.py b/dev/k3-frames/terra/lower_d1_probes.py
+index 994aef03e..975760239 100644
+--- a/dev/k3-frames/terra/lower_d1_probes.py
++++ b/dev/k3-frames/terra/lower_d1_probes.py
+@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[3]
+ SOURCES = ROOT / "lmx-dev/review/fable/probes"
+ EXTRA = ROOT / "lmx-dev/bootstrap/tests/fixtures"
+ NESTED = Path(__file__).resolve().with_name("nested_receiving_300.lm2")
++METADATA = Path(__file__).resolve().with_name("frame_metadata_names.lm2")
+ 
+ 
+ def sha(path):
+@@ -98,7 +99,7 @@ def main():
+     if args.timeout <= 0:
+         parser.error("--timeout must be positive")
+     inputs = {(SOURCES / (name + ".lm2")).resolve() for name, _ in PROBES}
+-    inputs.update({NESTED, *(EXTRA / (name + ".lm2") for name in ("call_frame_receiving", "call_frame_actual_effect", "call_frame_lazy_inactive_owner"))})
++    inputs.update({NESTED, METADATA, *(EXTRA / (name + ".lm2") for name in ("call_frame_receiving", "call_frame_actual_effect", "call_frame_lazy_inactive_owner"))})
+     if args.receipt.resolve() == lowerer or args.receipt.resolve() in inputs:
+         parser.error("receipt must not replace the lowerer or an input")
+     artifacts.mkdir(parents=True, exist_ok=False)
+@@ -112,6 +113,7 @@ def main():
+     if args.extended:
+         for name, expected, source, entry, header in (
+             ("nested_receiving_300", 0, NESTED, r"Demo\run", True),
++            ("frame_metadata_names", 0, METADATA, r"Demo\run", True),
+             ("call_frame_receiving", 48, EXTRA / "call_frame_receiving.lm2", r"probe\run", False),
+             ("call_frame_actual_effect", 0, EXTRA / "call_frame_actual_effect.lm2", r"probe\run", False),
+             ("call_frame_lazy_inactive_owner", 0, EXTRA / "call_frame_lazy_inactive_owner.lm2", r"probe\run", False),
+-- 
+2.37.0.windows.1
+
+
+From c3c2d5d0d99311d9761af023329d98572f714343 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 10:12:53 -0300
+Subject: [PATCH 04/10] Extend lowerer frame probes for dynamic calls
+
+---
+ dev/k3-frames/terra/lower_d1_probes.py | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/dev/k3-frames/terra/lower_d1_probes.py b/dev/k3-frames/terra/lower_d1_probes.py
+index 975760239..ca3544597 100644
+--- a/dev/k3-frames/terra/lower_d1_probes.py
++++ b/dev/k3-frames/terra/lower_d1_probes.py
+@@ -28,6 +28,16 @@ SOURCES = ROOT / "lmx-dev/review/fable/probes"
+ EXTRA = ROOT / "lmx-dev/bootstrap/tests/fixtures"
+ NESTED = Path(__file__).resolve().with_name("nested_receiving_300.lm2")
+ METADATA = Path(__file__).resolve().with_name("frame_metadata_names.lm2")
++EXTRA_PROBES = (
++    ("call_frame_receiving", 48),
++    ("call_frame_actual_effect", 0),
++    ("call_frame_lazy_inactive_owner", 0),
++    ("call_frame_lazy", 0),
++    ("call_frame_lazy_array", 0),
++    ("call_frame_dynamic_lexical", 0),
++    ("call_frame_dynamic_other", 0),
++    ("call_frame_callback_lazy", 0),
++)
+ 
+ 
+ def sha(path):
+@@ -99,7 +109,7 @@ def main():
+     if args.timeout <= 0:
+         parser.error("--timeout must be positive")
+     inputs = {(SOURCES / (name + ".lm2")).resolve() for name, _ in PROBES}
+-    inputs.update({NESTED, METADATA, *(EXTRA / (name + ".lm2") for name in ("call_frame_receiving", "call_frame_actual_effect", "call_frame_lazy_inactive_owner"))})
++    inputs.update({NESTED, METADATA, *(EXTRA / (name + ".lm2") for name, _ in EXTRA_PROBES)})
+     if args.receipt.resolve() == lowerer or args.receipt.resolve() in inputs:
+         parser.error("receipt must not replace the lowerer or an input")
+     artifacts.mkdir(parents=True, exist_ok=False)
+@@ -111,13 +121,13 @@ def main():
+         receipt["cases"].append(item)
+         print(f"{name}: {'PASS' if item['passed'] else 'NOT PASSED'}", flush=True)
+     if args.extended:
+-        for name, expected, source, entry, header in (
++        expanded = [
+             ("nested_receiving_300", 0, NESTED, r"Demo\run", True),
+             ("frame_metadata_names", 0, METADATA, r"Demo\run", True),
+-            ("call_frame_receiving", 48, EXTRA / "call_frame_receiving.lm2", r"probe\run", False),
+-            ("call_frame_actual_effect", 0, EXTRA / "call_frame_actual_effect.lm2", r"probe\run", False),
+-            ("call_frame_lazy_inactive_owner", 0, EXTRA / "call_frame_lazy_inactive_owner.lm2", r"probe\run", False),
+-        ):
++        ]
++        expanded.extend((name, expected, EXTRA / (name + ".lm2"), r"probe\run", False)
++                        for name, expected in EXTRA_PROBES)
++        for name, expected, source, entry, header in expanded:
+             item = run_case(name, expected, lowerer, args.cc, args.target, args.timeout, artifacts,
+                             source=source, entry=entry, header=header)
+             receipt["cases"].append(item)
+-- 
+2.37.0.windows.1
+
+
+From c33d9bed26a7129b76f13f8b0cdc62ad91c057eb Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 10:13:40 -0300
+Subject: [PATCH 05/10] Prepare record array lowering control
+
+---
+ dev/k3-frames/terra/lower_d1_probes.py | 4 +++-
+ dev/k3-frames/terra/rec_array.lm2      | 7 +++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+ create mode 100644 dev/k3-frames/terra/rec_array.lm2
+
+diff --git a/dev/k3-frames/terra/lower_d1_probes.py b/dev/k3-frames/terra/lower_d1_probes.py
+index ca3544597..6c78545ba 100644
+--- a/dev/k3-frames/terra/lower_d1_probes.py
++++ b/dev/k3-frames/terra/lower_d1_probes.py
+@@ -28,6 +28,7 @@ SOURCES = ROOT / "lmx-dev/review/fable/probes"
+ EXTRA = ROOT / "lmx-dev/bootstrap/tests/fixtures"
+ NESTED = Path(__file__).resolve().with_name("nested_receiving_300.lm2")
+ METADATA = Path(__file__).resolve().with_name("frame_metadata_names.lm2")
++REC_ARRAY = Path(__file__).resolve().with_name("rec_array.lm2")
+ EXTRA_PROBES = (
+     ("call_frame_receiving", 48),
+     ("call_frame_actual_effect", 0),
+@@ -109,7 +110,7 @@ def main():
+     if args.timeout <= 0:
+         parser.error("--timeout must be positive")
+     inputs = {(SOURCES / (name + ".lm2")).resolve() for name, _ in PROBES}
+-    inputs.update({NESTED, METADATA, *(EXTRA / (name + ".lm2") for name, _ in EXTRA_PROBES)})
++    inputs.update({NESTED, METADATA, REC_ARRAY, *(EXTRA / (name + ".lm2") for name, _ in EXTRA_PROBES)})
+     if args.receipt.resolve() == lowerer or args.receipt.resolve() in inputs:
+         parser.error("receipt must not replace the lowerer or an input")
+     artifacts.mkdir(parents=True, exist_ok=False)
+@@ -124,6 +125,7 @@ def main():
+         expanded = [
+             ("nested_receiving_300", 0, NESTED, r"Demo\run", True),
+             ("frame_metadata_names", 0, METADATA, r"Demo\run", True),
++            ("rec_array", 3, REC_ARRAY, r"Demo\run", True),
+         ]
+         expanded.extend((name, expected, EXTRA / (name + ".lm2"), r"probe\run", False)
+                         for name, expected in EXTRA_PROBES)
+diff --git a/dev/k3-frames/terra/rec_array.lm2 b/dev/k3-frames/terra/rec_array.lm2
+new file mode 100644
+index 000000000..89d714429
+--- /dev/null
++++ b/dev/k3-frames/terra/rec_array.lm2
+@@ -0,0 +1,7 @@
++# expect: 3
++# LowerCase must read this written Array record and then emit C for both elements.
++Demo:
++    return: int
++    run:
++        values :[2]int [1 2]
++        return: values[0] + values[1]
+-- 
+2.37.0.windows.1
+
+
+From 2cb819cf0b3dacd32bda14fec2db1e2246f1fbe8 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 10:18:26 -0300
+Subject: [PATCH 06/10] Cover frame metadata names in user fields
+
+---
+ dev/k3-frames/terra/frame_metadata_names.lm2 | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/dev/k3-frames/terra/frame_metadata_names.lm2 b/dev/k3-frames/terra/frame_metadata_names.lm2
+index c400dbcc4..15e364a2a 100644
+--- a/dev/k3-frames/terra/frame_metadata_names.lm2
++++ b/dev/k3-frames/terra/frame_metadata_names.lm2
+@@ -1,14 +1,17 @@
+ # expect: 0
+-# These are user fields, not reserved metadata names; all three keep their places.
++# These are user fields, not reserved metadata names; all six keep their places.
+ Demo:
+     Work:
+-        int: lm_ready_0 lm_ready_0_1 lm_fact_0
++        int: lm_ready_0 lm_ready_0_1 lm_fact_0 meta frame base
+         return: int
+         f:
+-            return: lm_ready_0 * 100 + lm_ready_0_1 * 10 + lm_fact_0
++            return: lm_ready_0 * 100 + lm_ready_0_1 * 10 + lm_fact_0 + meta + frame + base
+     return: int
+     run:
+-        result :int Work\f(lm_ready_0 := 1, lm_ready_0_1 := 2, lm_fact_0 := 3)
+-        if: result != 123
++        result :int Work\f(lm_ready_0 := 1, lm_ready_0_1 := 2, lm_fact_0 := 3, meta := 4, frame := 5, base := 6)
++        if: result != 138
+             return: 1
++        next :int Work\f(lm_ready_0 := 9, lm_ready_0_1 := 8, lm_fact_0 := 7, meta := 6, frame := 5, base := 4)
++        if: next != 1002
++            return: 2
+         return: 0
+-- 
+2.37.0.windows.1
+
+
+From e46cab1df265bd5bd36a5e8109565d8bf0ba4256 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 10:14:27 -0300
+Subject: [PATCH 07/10] Merge sibling frame reports with coverage gaps
+
+---
+ dev/k3-frames/terra/merge_sibling_reports.py | 74 ++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 dev/k3-frames/terra/merge_sibling_reports.py
+
+diff --git a/dev/k3-frames/terra/merge_sibling_reports.py b/dev/k3-frames/terra/merge_sibling_reports.py
+new file mode 100644
+index 000000000..75019c22d
+--- /dev/null
++++ b/dev/k3-frames/terra/merge_sibling_reports.py
+@@ -0,0 +1,74 @@
++"""Merge per-entry sibling-frame candidate reports without losing coverage gaps.
++
++This reads finished JSON reports; it does not run the reporter, translate, or
++execute a kernel. Candidate and unresolved records are deduplicated by their
++complete source facts while retaining the entries that reached each record.
++"""
++from __future__ import annotations
++
++import argparse
++import ast
++from collections import defaultdict
++import hashlib
++import json
++from pathlib import Path
++
++
++def cases_from(path):
++    module = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
++    for node in module.body:
++        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "CASES" for t in node.targets):
++            value = ast.literal_eval(node.value)
++            if isinstance(value, dict) and all(isinstance(k, str) and isinstance(v, str) for k, v in value.items()):
++                return value
++    raise ValueError("no literal CASES mapping in the given driver")
++
++
++def merge(paths, cases):
++    expected = set(cases.values())
++    entries, candidates, unresolved, incomplete, inputs = {}, {}, {}, {}, []
++    for path in paths:
++        raw = path.read_bytes()
++        data = json.loads(raw)
++        if data.get("format") != "lmx-sibling-frame-candidates-1":
++            raise ValueError(f"{path}: unsupported report format")
++        entry = data.get("entry")
++        if entry not in expected or entry in entries:
++            raise ValueError(f"{path}: unknown or duplicate entry {entry!r}")
++        entries[entry] = {"candidates": len(data["candidates"]), "unresolved": len(data["unresolved"])}
++        inputs.append({"entry": entry, "path": str(path), "sha256": hashlib.sha256(raw).hexdigest()})
++        for category, aggregate in (("candidates", candidates), ("unresolved", unresolved)):
++            for record in data[category]:
++                key = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
++                if key not in aggregate:
++                    aggregate[key] = {"fact": record, "entries": []}
++                if entry not in aggregate[key]["entries"]:
++                    aggregate[key]["entries"].append(entry)
++                if category == "unresolved" and "incomplete" in record.get("reason", ""):
++                    incomplete.setdefault(entry, []).append(record)
++    counts = defaultdict(int)
++    for item in candidates.values():
++        counts[item["fact"]["call"]["file"]] += 1
++    missing = sorted(expected - entries.keys())
++    return {"format": "lmx-sibling-frame-merged-1", "sourceEvidence": "per-entry reports; verify their run receipts separately",
++            "caseCount": len(cases), "expectedEntries": len(expected), "reports": inputs,
++            "entries": entries, "missingEntries": missing, "incompleteEntries": incomplete,
++            "countsByCallFile": dict(sorted(counts.items())),
++            "candidates": list(candidates.values()), "unresolved": list(unresolved.values())}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--cases-file", required=True, type=Path, help="check_kernel_draft.py with the intended CASES")
++    parser.add_argument("--report", action="append", required=True, type=Path, help="finished per-entry JSON; repeat")
++    parser.add_argument("--output", required=True, type=Path)
++    args = parser.parse_args()
++    if args.output.resolve() in {item.resolve() for item in [args.cases_file, *args.report]}:
++        parser.error("output must not replace an input")
++    result = merge(args.report, cases_from(args.cases_file))
++    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    return 1 if result["missingEntries"] or result["incompleteEntries"] else 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+-- 
+2.37.0.windows.1
+
+
+From 32a5046ca1bef95776a63ab051e609720f388935 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 10:24:27 -0300
+Subject: [PATCH 08/10] Record owner and method storage identity
+
+---
+ dev/k3-frames/terra/K3-D1-DESIGN.md | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/dev/k3-frames/terra/K3-D1-DESIGN.md b/dev/k3-frames/terra/K3-D1-DESIGN.md
+index 676c5e4d5..98ded1e19 100644
+--- a/dev/k3-frames/terra/K3-D1-DESIGN.md
++++ b/dev/k3-frames/terra/K3-D1-DESIGN.md
+@@ -43,6 +43,16 @@ restore_saved_owners_in_reverse_order()
+ 
+ При нормальном возврате вызывающая последовательность восстанавливает сохранённые ячейки в обратном порядке после body; `return` внутри body возвращается в эту последовательность. Для отказа на этапе подготовки L1 выходной текст не публикуется как успех. `kernel/platform.lm2:18–23,39–42` явно выводит `c.abort()` или `c.exit(code)`: при завершении всего процесса восстановление возвращающемуся вызывающему не требуется. Это не доказывает, что всякий отказ kernel прекращает процесс: например, `Translation` возвращает статус, и его нужно обрабатывать по реальному пути. `throw/catch` текущий `lower*.lm2` не понижает; D1 сохраняет точный отказ для неподдержанного нелокального выхода через подготовленный вызов. Когда эта форма появится, восстановление ячеек должно войти в её разворачивание, через цепочку восстановления или передачу статуса. L1 spec §22 описывает machine `throw/catch/finally`, но наличие действующего механизма нельзя вывести из обычных `return` или `l1_jump`.
+ 
++### Идентичность владельца, метода и имён C
++
++Решение Opus от 15 декабря: `Frame_<cname(owner)>` и `FrameMeta_<cname(owner)>` определяются по полному пути **владельца**, поэтому все методы одной DATA используют один C TYPE кадра и могут наследовать значения без преобразования между разными `struct`. `Frame` содержит только пользовательские места с их исходными именами; никаких служебных `base`, `frame` или `meta` внутри него нет. `FrameMeta` содержит только служебные места, именуемые по индексу физического поля. Связь с метаданными идёт через запись активации, а не через поле пользовательского `Frame`.
++
++`Storage_<cname(method)>`, `prepare` и вход вызова определяются по полному пути **метода**. Storage содержит служебную часть, собственный Frame своего владельца и FrameMeta; descriptor передаёт размер, alignment и смещение Frame. Поле пользовательского типа `meta`, `frame`, `base` или `lm_ready_0` не пересекается с членом другого C struct. Само имя `cname(path)` соответствует существующему L1CName пути. Текущие пользовательские L1 TYPE сохраняют буквальный C ABI: `L1EmitDecl\struct_name` не переводится на L1CName.
++
++Хешированный путь не доказывает математического отсутствия совпадения: пользователь вправе буквально написать такое же имя TYPE. Совпадение с генерируемым TYPE должно дать точный отказ до публикации C, называющий обе идентичности: пользовательский TYPE и путь owner/метода генерируемого TYPE. Исходное имя не резервируется и не переименовывается. Прежнее `L1Headers` уже диагностирует повтор имени в header unit; наличие в нынешнем отказе **обеих** идентичностей ещё требуется проверить и при необходимости провести через существующие факты, а не объявлять доказанным.
++
++Контроли: пользовательские TYPE `Frame_1`, `FrameMeta_1`, `Storage_1`, `Frame`, `Storage` и буквально совпадающее с генерируемым полное имя; поля `lm_ready_0`, `lm_ready_0_1`, `lm_fact_0`, `meta`, `frame`, `base`; ноль и много полей; два метода одного owner с наследованием и несколько вызовов одного метода. Проверять исходные NAME, корректный C и отказ с обеими идентичностями для совпавшего имени.
++
+ ### Физические формы и открытая граница
+ 
+ L1 spec §§17, 19–22 и текущие emitters дают `struct`, `fnptr`, предварительные объявления, адреса, указатели, обычные переменные и управления. Одну пару typed `Frame_N`/`Fact_N_field` можно представить полями настоящих C-типов с корректным порядком объявлений, без произвольного текста выражения и без runtime поиска имени. `Ctx` должен хранить активную область с понятной идентичностью и временем жизни; direct чтения/записи мест в `Lower` обязаны использовать единый demand/write-путь там, где состояние может быть отложенным. Индекс, разыменование и пользовательские Array сохраняют свои договоры.
+-- 
+2.37.0.windows.1
+
+
+From b80c8ee7b070f310dd2d822029aecba2cc40aed7 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 10:26:33 -0300
+Subject: [PATCH 09/10] Preserve opaque door limits in merged reports
+
+---
+ dev/k3-frames/terra/merge_sibling_reports.py | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/dev/k3-frames/terra/merge_sibling_reports.py b/dev/k3-frames/terra/merge_sibling_reports.py
+index 75019c22d..d312e773f 100644
+--- a/dev/k3-frames/terra/merge_sibling_reports.py
++++ b/dev/k3-frames/terra/merge_sibling_reports.py
+@@ -26,7 +26,7 @@ def cases_from(path):
+ 
+ def merge(paths, cases):
+     expected = set(cases.values())
+-    entries, candidates, unresolved, incomplete, inputs = {}, {}, {}, {}, []
++    entries, candidates, unresolved, incomplete, inputs, opaque, opaque_missing = {}, {}, {}, {}, [], {}, []
+     for path in paths:
+         raw = path.read_bytes()
+         data = json.loads(raw)
+@@ -37,6 +37,19 @@ def merge(paths, cases):
+             raise ValueError(f"{path}: unknown or duplicate entry {entry!r}")
+         entries[entry] = {"candidates": len(data["candidates"]), "unresolved": len(data["unresolved"])}
+         inputs.append({"entry": entry, "path": str(path), "sha256": hashlib.sha256(raw).hexdigest()})
++        opaque_data = data.get("opaqueDoorCalls")
++        if opaque_data is None:
++            opaque_missing.append(entry)
++        elif (not isinstance(opaque_data, dict) or not isinstance(opaque_data.get("sites"), list)
++              or opaque_data.get("count") != len(opaque_data["sites"])):
++            raise ValueError(f"{path}: invalid opaque door coverage")
++        else:
++            for record in opaque_data["sites"]:
++                key = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
++                if key not in opaque:
++                    opaque[key] = {"fact": record, "entries": []}
++                if entry not in opaque[key]["entries"]:
++                    opaque[key]["entries"].append(entry)
+         for category, aggregate in (("candidates", candidates), ("unresolved", unresolved)):
+             for record in data[category]:
+                 key = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+@@ -53,6 +66,8 @@ def merge(paths, cases):
+     return {"format": "lmx-sibling-frame-merged-1", "sourceEvidence": "per-entry reports; verify their run receipts separately",
+             "caseCount": len(cases), "expectedEntries": len(expected), "reports": inputs,
+             "entries": entries, "missingEntries": missing, "incompleteEntries": incomplete,
++            "opaqueDoorCalls": {"count": len(opaque), "sites": list(opaque.values()),
++                                "coverageMissingEntries": sorted(opaque_missing)},
+             "countsByCallFile": dict(sorted(counts.items())),
+             "candidates": list(candidates.values()), "unresolved": list(unresolved.values())}
+ 
+@@ -67,7 +82,8 @@ def main():
+         parser.error("output must not replace an input")
+     result = merge(args.report, cases_from(args.cases_file))
+     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+-    return 1 if result["missingEntries"] or result["incompleteEntries"] else 0
++    return 1 if (result["missingEntries"] or result["incompleteEntries"]
++                 or result["opaqueDoorCalls"]["coverageMissingEntries"]) else 0
+ 
+ 
+ if __name__ == "__main__":
+-- 
+2.37.0.windows.1
+
+
+From 24f34d12205ba85dad766c5831e77b43429e3b07 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 10:27:20 -0300
+Subject: [PATCH 10/10] Prepare owner and method generated frame names
+
+---
+ dev/k3-frames/terra/frame_name_check.lm2      | 62 +++++++++++++++++++
+ lmx-dev/kernel-3/kernel/lower_call.lm2        | 27 ++++++++
+ lmx-dev/kernel-draft/kernel/lower_call.lm2    | 27 ++++++++
+ .../astra/kernel-draft/kernel/lower_call.lm2  | 27 ++++++++
+ .../astra/kernel_draft_alignment.json         |  4 +-
+ .../redesign/astra/restoration_manifest.json  |  6 +-
+ 6 files changed, 148 insertions(+), 5 deletions(-)
+ create mode 100644 dev/k3-frames/terra/frame_name_check.lm2
+
+diff --git a/dev/k3-frames/terra/frame_name_check.lm2 b/dev/k3-frames/terra/frame_name_check.lm2
+new file mode 100644
+index 000000000..afa6eae86
+--- /dev/null
++++ b/dev/k3-frames/terra/frame_name_check.lm2
+@@ -0,0 +1,62 @@
++# The naming step of D1. Build one physical owner with two methods and check
++# owner-derived Frame/FrameMeta and method-derived Storage names independently.
++FrameNameCheck:
++    return: int
++    run:
++        arena :@KernelArena Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        result :int 0
++        if: Types\arena_to_int\start(arena) != 0
++            result := 2
++        else:
++            result := FrameNameCheck\arena_to_int\check(arena)
++        Arena\arena\release(arena)
++        return: result
++    ---
++    arena_to_int:
++        arena :@KernelArena
++        return: int
++        check:
++            @KernelLmx:
++                root := Graph\arena_parent_count\create(arena 0 1U)
++                demo := Graph\arena_parent_count\create(arena root 1U)
++                work := Graph\arena_parent_count\create(arena demo 2U)
++                first := Graph\arena_parent_count\create(arena work 0U)
++                second := Graph\arena_parent_count\create(arena work 0U)
++            if: root = 0 || demo = 0 || work = 0 || first = 0 || second = 0
++                return: 3
++            @@:
++                root_slots := (cast: (@@) root\storage)
++                demo_slots := (cast: (@@) demo\storage)
++                work_slots := (cast: (@@) work\storage)
++            root_slots[0] := demo
++            demo_slots[0] := work
++            work_slots[0] := first
++            work_slots[1] := second
++            if: Names\arena_slot_bytes_count\bind(arena @root_slots[0] "Demo" 4U) != 0 || Names\arena_slot_bytes_count\bind(arena @demo_slots[0] "Work" 4U) != 0 || Names\arena_slot_bytes_count\bind(arena @work_slots[0] "f" 1U) != 0 || Names\arena_slot_bytes_count\bind(arena @work_slots[1] "g" 1U) != 0
++                return: 4
++            out :@LowerText LowerOut\to_ref_text\new()
++            if: out = 0
++                return: 5
++            result :int 0
++            if: LowerCall\arena_target_text_prefix_to_int\generated(arena work out "Frame_") != 0 || Memory\left_right\compare(out\bytes "Frame_l_Demo_Work_0ad7aeee1f3f0623") != 0
++                result := 6
++            out\used := 0U
++            out\bytes[0] := 0
++            if: result = 0 && (LowerCall\arena_target_text_prefix_to_int\generated(arena work out "FrameMeta_") != 0 || Memory\left_right\compare(out\bytes "FrameMeta_l_Demo_Work_0ad7aeee1f3f0623") != 0)
++                result := 7
++            out\used := 0U
++            out\bytes[0] := 0
++            if: result = 0 && (LowerCall\arena_target_text_prefix_to_int\generated(arena first out "Storage_") != 0 || Memory\left_right\compare(out\bytes "Storage_l_Demo_Work_f_8a97e055f0d86d91") != 0)
++                result := 8
++            out\used := 0U
++            out\bytes[0] := 0
++            if: result = 0 && (LowerCall\arena_target_text_prefix_to_int\generated(arena second out "Storage_") != 0 || Memory\left_right\compare(out\bytes "Storage_l_Demo_Work_g_8a97df55f0d86bde") != 0)
++                result := 9
++            out\used := 0U
++            out\bytes[0] := 0
++            if: result = 0 && LowerCall\arena_target_text_prefix_to_int\generated(arena root out "Frame_") != 2
++                result := 10
++            LowerOut\text_to_int\release(out)
++            return: result
+diff --git a/lmx-dev/kernel-3/kernel/lower_call.lm2 b/lmx-dev/kernel-3/kernel/lower_call.lm2
+index b574acc2c..14a63c781 100644
+--- a/lmx-dev/kernel-3/kernel/lower_call.lm2
++++ b/lmx-dev/kernel-3/kernel/lower_call.lm2
+@@ -726,3 +726,30 @@ LowerCall:
+                 at := at + 1U
+             return: 0
+     ---
++    # A generated type name is the fixed role prefix followed by the same C name of the target path used by L1CName.
++    # Frame and FrameMeta use the DATA owner as target; Storage uses the method. This chooses no source name and does
++    # not decide C-name collisions: a duplicate with a literal user TYPE must be refused when the unit is checked.
++    arena_target_text_prefix_to_int:
++        arena :@KernelArena
++        target :@KernelLmx
++        out :@LowerText
++        prefix :@char
++        return: int
++        generated:
++            path :@LowerText LowerOut\to_ref_text\new()
++            if: path = 0
++                return: 1
++            found :int LowerCall\arena_lmx_to_int\path(arena target path)
++            if: found != 0
++                LowerOut\text_to_int\release(path)
++                return: found
++            name :@char L1CName\name(path := path\bytes, path_count := path\used)
++            LowerOut\text_to_int\release(path)
++            if: name = 0
++                return: 1
++            wrote :int LowerOut\text_word_to_int\add(out prefix)
++            if: wrote = 0
++                wrote := LowerOut\text_word_to_int\add(out name)
++            Memory\address\free(name)
++            return: wrote
++    ---
+diff --git a/lmx-dev/kernel-draft/kernel/lower_call.lm2 b/lmx-dev/kernel-draft/kernel/lower_call.lm2
+index b574acc2c..14a63c781 100644
+--- a/lmx-dev/kernel-draft/kernel/lower_call.lm2
++++ b/lmx-dev/kernel-draft/kernel/lower_call.lm2
+@@ -726,3 +726,30 @@ LowerCall:
+                 at := at + 1U
+             return: 0
+     ---
++    # A generated type name is the fixed role prefix followed by the same C name of the target path used by L1CName.
++    # Frame and FrameMeta use the DATA owner as target; Storage uses the method. This chooses no source name and does
++    # not decide C-name collisions: a duplicate with a literal user TYPE must be refused when the unit is checked.
++    arena_target_text_prefix_to_int:
++        arena :@KernelArena
++        target :@KernelLmx
++        out :@LowerText
++        prefix :@char
++        return: int
++        generated:
++            path :@LowerText LowerOut\to_ref_text\new()
++            if: path = 0
++                return: 1
++            found :int LowerCall\arena_lmx_to_int\path(arena target path)
++            if: found != 0
++                LowerOut\text_to_int\release(path)
++                return: found
++            name :@char L1CName\name(path := path\bytes, path_count := path\used)
++            LowerOut\text_to_int\release(path)
++            if: name = 0
++                return: 1
++            wrote :int LowerOut\text_word_to_int\add(out prefix)
++            if: wrote = 0
++                wrote := LowerOut\text_word_to_int\add(out name)
++            Memory\address\free(name)
++            return: wrote
++    ---
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2
+index b574acc2c..14a63c781 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2
+@@ -726,3 +726,30 @@ LowerCall:
+                 at := at + 1U
+             return: 0
+     ---
++    # A generated type name is the fixed role prefix followed by the same C name of the target path used by L1CName.
++    # Frame and FrameMeta use the DATA owner as target; Storage uses the method. This chooses no source name and does
++    # not decide C-name collisions: a duplicate with a literal user TYPE must be refused when the unit is checked.
++    arena_target_text_prefix_to_int:
++        arena :@KernelArena
++        target :@KernelLmx
++        out :@LowerText
++        prefix :@char
++        return: int
++        generated:
++            path :@LowerText LowerOut\to_ref_text\new()
++            if: path = 0
++                return: 1
++            found :int LowerCall\arena_lmx_to_int\path(arena target path)
++            if: found != 0
++                LowerOut\text_to_int\release(path)
++                return: found
++            name :@char L1CName\name(path := path\bytes, path_count := path\used)
++            LowerOut\text_to_int\release(path)
++            if: name = 0
++                return: 1
++            wrote :int LowerOut\text_word_to_int\add(out prefix)
++            if: wrote = 0
++                wrote := LowerOut\text_word_to_int\add(out name)
++            Memory\address\free(name)
++            return: wrote
++    ---
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index be44d190c..c46cfe770 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -288,7 +288,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/lower_call.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/lower_call.lm2",
+       "previousActiveSha256": "d6a2e21f568c9f8c9cdf4abfc4637b3ad518387ab05b3a44bea2b7859df6f4c7",
+-      "sha256": "dd629391a16b95ec86aca942253fa4eea44c6ebfacf6babcf0417efa91f08d25"
++      "sha256": "8ad634b9a806a92710f4e834b4bc65bd98e153713a8e505d9ea4fd035ce3a24b"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/lower_callback.lm2",
+@@ -1571,7 +1571,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/lower_call.lm2",
+       "previousActiveSha256": "0a4992c6a99d132296c2f171c3cfec041be1a142dbd941f8c9b123fb86f4da13",
+-      "sha256": "dd629391a16b95ec86aca942253fa4eea44c6ebfacf6babcf0417efa91f08d25"
++      "sha256": "8ad634b9a806a92710f4e834b4bc65bd98e153713a8e505d9ea4fd035ce3a24b"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_callback.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index 59ef0a135..b03ca84e2 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -2281,7 +2281,7 @@
+       "target": "lmx-dev/kernel-3/kernel/lower_call.lm2",
+       "sourceSha256": "bc75610ed9652c35f1ba8bb7af74a31a973bb2ae72c0ab5aaf00cf2848e39796",
+       "action": "copied_for_migration",
+-      "activeSha256": "dd629391a16b95ec86aca942253fa4eea44c6ebfacf6babcf0417efa91f08d25",
++      "activeSha256": "8ad634b9a806a92710f4e834b4bc65bd98e153713a8e505d9ea4fd035ce3a24b",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -3969,7 +3969,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/lower_call.lm2",
+       "sourceSha256": "0be67350649906e11e56d077d3a1318b0da1bbd097d1d707da0dfc532b7cf0ef",
+       "action": "copied_for_migration",
+-      "activeSha256": "dd629391a16b95ec86aca942253fa4eea44c6ebfacf6babcf0417efa91f08d25",
++      "activeSha256": "8ad634b9a806a92710f4e834b4bc65bd98e153713a8e505d9ea4fd035ce3a24b",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5761,7 +5761,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2",
+       "sourceSha256": "bc75610ed9652c35f1ba8bb7af74a31a973bb2ae72c0ab5aaf00cf2848e39796",
+       "action": "copied_for_migration",
+-      "activeSha256": "dd629391a16b95ec86aca942253fa4eea44c6ebfacf6babcf0417efa91f08d25",
++      "activeSha256": "8ad634b9a806a92710f4e834b4bc65bd98e153713a8e505d9ea4fd035ce3a24b",
+       "activeDiffersFromArchive": true
+     },
+     {
+-- 
+2.37.0.windows.1
+
+
+=== uncommitted tracked changes (git diff HEAD) ===
+diff --git a/dev/k3-frames/terra/K3-D1-DESIGN.md b/dev/k3-frames/terra/K3-D1-DESIGN.md
+index 98ded1e19..ca3f10595 100644
+--- a/dev/k3-frames/terra/K3-D1-DESIGN.md
++++ b/dev/k3-frames/terra/K3-D1-DESIGN.md
+@@ -49,9 +49,9 @@ restore_saved_owners_in_reverse_order()
+ 
+ `Storage_<cname(method)>`, `prepare` и вход вызова определяются по полному пути **метода**. Storage содержит служебную часть, собственный Frame своего владельца и FrameMeta; descriptor передаёт размер, alignment и смещение Frame. Поле пользовательского типа `meta`, `frame`, `base` или `lm_ready_0` не пересекается с членом другого C struct. Само имя `cname(path)` соответствует существующему L1CName пути. Текущие пользовательские L1 TYPE сохраняют буквальный C ABI: `L1EmitDecl\struct_name` не переводится на L1CName.
+ 
+-Хешированный путь не доказывает математического отсутствия совпадения: пользователь вправе буквально написать такое же имя TYPE. Совпадение с генерируемым TYPE должно дать точный отказ до публикации C, называющий обе идентичности: пользовательский TYPE и путь owner/метода генерируемого TYPE. Исходное имя не резервируется и не переименовывается. Прежнее `L1Headers` уже диагностирует повтор имени в header unit; наличие в нынешнем отказе **обеих** идентичностей ещё требуется проверить и при необходимости провести через существующие факты, а не объявлять доказанным.
++Хешированный путь не доказывает математического отсутствия совпадения: пользователь вправе буквально написать такое же имя TYPE. Совпадение с генерируемым TYPE должно дать точный отказ до публикации C с повторившимся C-именем и ролью и путём owner/метода генерируемой стороны; пользовательскую сторону находят по этому точному C-имени. Исходное имя не резервируется и не переименовывается. Прежнее `L1Headers` диагностирует повтор имени в header unit, но само хранит имя и вид, а не обе исходные идентичности. Полное сообщение с отдельным путём пользовательского TYPE остаётся открытой задачей после D1, если для него пришлось бы менять запись `L1Headers` через границу L1.
+ 
+-Контроли: пользовательские TYPE `Frame_1`, `FrameMeta_1`, `Storage_1`, `Frame`, `Storage` и буквально совпадающее с генерируемым полное имя; поля `lm_ready_0`, `lm_ready_0_1`, `lm_fact_0`, `meta`, `frame`, `base`; ноль и много полей; два метода одного owner с наследованием и несколько вызовов одного метода. Проверять исходные NAME, корректный C и отказ с обеими идентичностями для совпавшего имени.
++Контроли: пользовательские TYPE `Frame_1`, `FrameMeta_1`, `Storage_1`, `Frame`, `Storage` и буквально совпадающее с генерируемым полное имя; поля `lm_ready_0`, `lm_ready_0_1`, `lm_fact_0`, `meta`, `frame`, `base`; ноль и много полей; два метода одного owner с наследованием и несколько вызовов одного метода. Проверять исходные NAME, корректный C и отказ с повторившимся C-именем и генерирующим путём для совпавшего имени.
+ 
+ ### Физические формы и открытая граница
+ 
+diff --git a/dev/k3-frames/terra/frame_name_check.lm2 b/dev/k3-frames/terra/frame_name_check.lm2
+index afa6eae86..d250bddbe 100644
+--- a/dev/k3-frames/terra/frame_name_check.lm2
++++ b/dev/k3-frames/terra/frame_name_check.lm2
+@@ -58,5 +58,10 @@ FrameNameCheck:
+             out\bytes[0] := 0
+             if: result = 0 && LowerCall\arena_target_text_prefix_to_int\generated(arena root out "Frame_") != 2
+                 result := 10
++            if: result = 0 && LowerOut\text_word_to_int\add(out "kept") != 0
++                result := 11
++            out\failed := 1
++            if: result = 0 && (LowerCall\arena_target_text_prefix_to_int\generated(arena work out "Frame_") = 0 || out\used != 4U || Memory\left_right\compare(out\bytes "kept") != 0)
++                result := 12
+             LowerOut\text_to_int\release(out)
+             return: result
+diff --git a/lmx-dev/kernel-3/kernel/lower_call.lm2 b/lmx-dev/kernel-3/kernel/lower_call.lm2
+index 14a63c781..5635b6fb1 100644
+--- a/lmx-dev/kernel-3/kernel/lower_call.lm2
++++ b/lmx-dev/kernel-3/kernel/lower_call.lm2
+@@ -729,6 +729,7 @@ LowerCall:
+     # A generated type name is the fixed role prefix followed by the same C name of the target path used by L1CName.
+     # Frame and FrameMeta use the DATA owner as target; Storage uses the method. This chooses no source name and does
+     # not decide C-name collisions: a duplicate with a literal user TYPE must be refused when the unit is checked.
++    # A nonzero result is discarded by the caller; the prefix and name are staged together, so out never holds a partial name.
+     arena_target_text_prefix_to_int:
+         arena :@KernelArena
+         target :@KernelLmx
+@@ -736,6 +737,8 @@ LowerCall:
+         prefix :@char
+         return: int
+         generated:
++            if: out\failed != 0
++                return: 1
+             path :@LowerText LowerOut\to_ref_text\new()
+             if: path = 0
+                 return: 1
+@@ -744,12 +747,17 @@ LowerCall:
+                 LowerOut\text_to_int\release(path)
+                 return: found
+             name :@char L1CName\name(path := path\bytes, path_count := path\used)
+-            LowerOut\text_to_int\release(path)
+             if: name = 0
++                LowerOut\text_to_int\release(path)
+                 return: 1
+-            wrote :int LowerOut\text_word_to_int\add(out prefix)
++            path\used := 0U
++            path\bytes[0] := 0
++            wrote :int LowerOut\text_word_to_int\add(path prefix)
+             if: wrote = 0
+-                wrote := LowerOut\text_word_to_int\add(out name)
++                wrote := LowerOut\text_word_to_int\add(path name)
++            if: wrote = 0
++                wrote := LowerOut\text_bytes_count_to_int\add(out path\bytes path\used)
+             Memory\address\free(name)
++            LowerOut\text_to_int\release(path)
+             return: wrote
+     ---
+diff --git a/lmx-dev/kernel-draft/kernel/lower_call.lm2 b/lmx-dev/kernel-draft/kernel/lower_call.lm2
+index 14a63c781..5635b6fb1 100644
+--- a/lmx-dev/kernel-draft/kernel/lower_call.lm2
++++ b/lmx-dev/kernel-draft/kernel/lower_call.lm2
+@@ -729,6 +729,7 @@ LowerCall:
+     # A generated type name is the fixed role prefix followed by the same C name of the target path used by L1CName.
+     # Frame and FrameMeta use the DATA owner as target; Storage uses the method. This chooses no source name and does
+     # not decide C-name collisions: a duplicate with a literal user TYPE must be refused when the unit is checked.
++    # A nonzero result is discarded by the caller; the prefix and name are staged together, so out never holds a partial name.
+     arena_target_text_prefix_to_int:
+         arena :@KernelArena
+         target :@KernelLmx
+@@ -736,6 +737,8 @@ LowerCall:
+         prefix :@char
+         return: int
+         generated:
++            if: out\failed != 0
++                return: 1
+             path :@LowerText LowerOut\to_ref_text\new()
+             if: path = 0
+                 return: 1
+@@ -744,12 +747,17 @@ LowerCall:
+                 LowerOut\text_to_int\release(path)
+                 return: found
+             name :@char L1CName\name(path := path\bytes, path_count := path\used)
+-            LowerOut\text_to_int\release(path)
+             if: name = 0
++                LowerOut\text_to_int\release(path)
+                 return: 1
+-            wrote :int LowerOut\text_word_to_int\add(out prefix)
++            path\used := 0U
++            path\bytes[0] := 0
++            wrote :int LowerOut\text_word_to_int\add(path prefix)
+             if: wrote = 0
+-                wrote := LowerOut\text_word_to_int\add(out name)
++                wrote := LowerOut\text_word_to_int\add(path name)
++            if: wrote = 0
++                wrote := LowerOut\text_bytes_count_to_int\add(out path\bytes path\used)
+             Memory\address\free(name)
++            LowerOut\text_to_int\release(path)
+             return: wrote
+     ---
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2
+index 14a63c781..5635b6fb1 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2
+@@ -729,6 +729,7 @@ LowerCall:
+     # A generated type name is the fixed role prefix followed by the same C name of the target path used by L1CName.
+     # Frame and FrameMeta use the DATA owner as target; Storage uses the method. This chooses no source name and does
+     # not decide C-name collisions: a duplicate with a literal user TYPE must be refused when the unit is checked.
++    # A nonzero result is discarded by the caller; the prefix and name are staged together, so out never holds a partial name.
+     arena_target_text_prefix_to_int:
+         arena :@KernelArena
+         target :@KernelLmx
+@@ -736,6 +737,8 @@ LowerCall:
+         prefix :@char
+         return: int
+         generated:
++            if: out\failed != 0
++                return: 1
+             path :@LowerText LowerOut\to_ref_text\new()
+             if: path = 0
+                 return: 1
+@@ -744,12 +747,17 @@ LowerCall:
+                 LowerOut\text_to_int\release(path)
+                 return: found
+             name :@char L1CName\name(path := path\bytes, path_count := path\used)
+-            LowerOut\text_to_int\release(path)
+             if: name = 0
++                LowerOut\text_to_int\release(path)
+                 return: 1
+-            wrote :int LowerOut\text_word_to_int\add(out prefix)
++            path\used := 0U
++            path\bytes[0] := 0
++            wrote :int LowerOut\text_word_to_int\add(path prefix)
+             if: wrote = 0
+-                wrote := LowerOut\text_word_to_int\add(out name)
++                wrote := LowerOut\text_word_to_int\add(path name)
++            if: wrote = 0
++                wrote := LowerOut\text_bytes_count_to_int\add(out path\bytes path\used)
+             Memory\address\free(name)
++            LowerOut\text_to_int\release(path)
+             return: wrote
+     ---
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index c46cfe770..d108d1e3d 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -288,7 +288,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/lower_call.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/lower_call.lm2",
+       "previousActiveSha256": "d6a2e21f568c9f8c9cdf4abfc4637b3ad518387ab05b3a44bea2b7859df6f4c7",
+-      "sha256": "8ad634b9a806a92710f4e834b4bc65bd98e153713a8e505d9ea4fd035ce3a24b"
++      "sha256": "4effa66caefada73a3e2ec3e170cd0c89433d13a70e47210e0102d3dc0cb41bf"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/lower_callback.lm2",
+@@ -1571,7 +1571,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/lower_call.lm2",
+       "previousActiveSha256": "0a4992c6a99d132296c2f171c3cfec041be1a142dbd941f8c9b123fb86f4da13",
+-      "sha256": "8ad634b9a806a92710f4e834b4bc65bd98e153713a8e505d9ea4fd035ce3a24b"
++      "sha256": "4effa66caefada73a3e2ec3e170cd0c89433d13a70e47210e0102d3dc0cb41bf"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_callback.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index b03ca84e2..c539cc2a7 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -2281,7 +2281,7 @@
+       "target": "lmx-dev/kernel-3/kernel/lower_call.lm2",
+       "sourceSha256": "bc75610ed9652c35f1ba8bb7af74a31a973bb2ae72c0ab5aaf00cf2848e39796",
+       "action": "copied_for_migration",
+-      "activeSha256": "8ad634b9a806a92710f4e834b4bc65bd98e153713a8e505d9ea4fd035ce3a24b",
++      "activeSha256": "4effa66caefada73a3e2ec3e170cd0c89433d13a70e47210e0102d3dc0cb41bf",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -3969,7 +3969,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/lower_call.lm2",
+       "sourceSha256": "0be67350649906e11e56d077d3a1318b0da1bbd097d1d707da0dfc532b7cf0ef",
+       "action": "copied_for_migration",
+-      "activeSha256": "8ad634b9a806a92710f4e834b4bc65bd98e153713a8e505d9ea4fd035ce3a24b",
++      "activeSha256": "4effa66caefada73a3e2ec3e170cd0c89433d13a70e47210e0102d3dc0cb41bf",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5761,7 +5761,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2",
+       "sourceSha256": "bc75610ed9652c35f1ba8bb7af74a31a973bb2ae72c0ab5aaf00cf2848e39796",
+       "action": "copied_for_migration",
+-      "activeSha256": "8ad634b9a806a92710f4e834b4bc65bd98e153713a8e505d9ea4fd035ce3a24b",
++      "activeSha256": "4effa66caefada73a3e2ec3e170cd0c89433d13a70e47210e0102d3dc0cb41bf",
+       "activeDiffersFromArchive": true
+     },
+     {

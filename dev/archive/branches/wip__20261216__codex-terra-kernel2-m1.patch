@@ -1,0 +1,818 @@
+# Archive of the worktree codex-terra-kernel2-m1 (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-kernel2-m1/LMX
+# HEAD at removal: 2d27c5d49413fc1ac55b21bff19759693f8e03ae wip: distinguish record requirements from creation
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 0 (their format-patch follows).
+# Tracked uncommitted changes: yes (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== uncommitted tracked changes (git diff HEAD) ===
+diff --git a/lmx-dev/bootstrap/catalogue.py b/lmx-dev/bootstrap/catalogue.py
+index bc883440a..f672eebc0 100644
+--- a/lmx-dev/bootstrap/catalogue.py
++++ b/lmx-dev/bootstrap/catalogue.py
+@@ -34,8 +34,9 @@ from typing import Any
+ from arrays import string_record_type
+ from graph import (GraphEmitter, _items, bound_head_layout, bound_head_write, bound_write_item,
+                    deferred_initializer, folded_field_value, simple_head_name, statement_item,
+-                   validate_bound_head_writes, written_body)
+-from model import Field, Scope, Signature, Type, binding_token
++                   validate_bound_head_writes, written_body, statement_shape, nested_roots,
++                   root_cursor, child_cursor, check_nested_cursor)
++from model import Field, Scope, Signature, Type, NestedHeadPlace, binding_token
+ from syntax import BootstrapError, Expr, Statement, Token, bare, parse_source
+ 
+ 
+@@ -103,7 +104,20 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
+     heads_by_start = {}
+     field_nodes = {}
+     probes = {}
++    roots_by_program = {}
++    bound_heads_by_program = {}
+     for item in analyses:
++        # GraphEmitter owns preflight and publication of any nested snapshot.
++        if (any(key not in item.head_occurrence_places and key not in item.nested_head_places
++                for key in item.code_head_writes) or
++            any(field.occurrence is not None and field.scope.is_method and field.physical_place is None
++                and (id(field.occurrence.owner), field.occurrence.ordinal) not in item.nested_head_places
++                for field in item.fields_by_occurrence.values())):
++            from compiler import Backend
++            existing = backend if backend is not None and backend.program is item else None
++            probes[id(item)] = GraphEmitter(item, existing or Backend(item, item.abi))
++        roots_by_program[id(item)] = nested_roots(item)
++        bound_heads_by_program[id(item)] = {key[0] for key in (*item.fields_by_occurrence, *item.data_head_writes, *item.code_head_writes)}
+         validate_bound_head_writes(item)
+         for scope in item.by_node.values():
+             start = start_of(scope.node) if scope.node is not None else None
+@@ -186,7 +200,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
+             for index, child in enumerate(item.children):
+                 item_node(child, nid, index, context)
+             return nid
+-        def statement(stmt, parent, idx, context):
++        def statement(stmt, parent, idx, context, cursor=None):
+             start = start_of(stmt)
+             if start in context_by_start:
+                 context = context_by_start[start]
+@@ -196,7 +210,9 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
+                     raise BootstrapError("catalogue TYPE head does not match bound source", stmt.tokens[0])
+                 place = layout[0][2]
+                 is_scope = start in scopes_by_start
+-                if ((is_scope and (place.owner is not scopes_by_start[start] or place.container_slot is not None))
++                if isinstance(place, NestedHeadPlace):
++                    check_nested_cursor(place, cursor, stmt)
++                elif ((is_scope and (place.owner is not scopes_by_start[start] or place.container_slot is not None))
+                         or (not is_scope and (node_scopes.get(parent) is not place.owner or place.container_slot != idx))):
+                     raise BootstrapError("catalogue TYPE-head physical container mismatch", stmt.tokens[0])
+                 # Use the same terminal admission as the actual graph writer.
+@@ -231,7 +247,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
+                     token = binding_token(field)
+                     deferred = deferred_fields.get(id(field))
+                     if deferred is not None:
+-                        fid = add("structure", nid, field.physical_place.field_slot, head=field.name,
++                        fid = add("structure", nid, place.field_slot, head=field.name,
+                                   type_="Structure", tokens=occurrence.tokens, context=context)
+                         operator, rhs_items = deferred
+                         add("leaf", fid, 0, type_=operator.kind, value=operator.text,
+@@ -252,7 +268,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
+                             value = literal.value
+                         else:
+                             raise BootstrapError("catalogue terminal value projection is not supported", literal.token)
+-                    fid = add("record", nid, field.physical_place.field_slot, head=field.name,
++                    fid = add("record", nid, place.field_slot, head=field.name,
+                               type_=type_text(field.type), value=value, tokens=occurrence.tokens, context=context)
+                     field_nodes[position(token)] = fid
+                 return nid
+@@ -263,10 +279,13 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
+                 node_by_start[start] = nid
+                 node_scopes[nid] = scope
+                 for index, child in enumerate(written_body(stmt)):
+-                    statement(child, nid, index, context)
++                    roots = roots_by_program[id(scope.program)]
++                    statement(child, nid, index, context, root_cursor(roots, scope, index, child))
+                 return nid
+-            fields = _items(stmt.tokens)
+-            if stmt.children:
++            shape = statement_shape(cursor[0].program, stmt) if cursor is not None else None
++            fields = shape.fields if shape is not None else _items(stmt.tokens)
++            children = shape.children if shape is not None else stmt.children
++            if children:
+                 if len(fields) != 1 or fields[0].kind != "Frame":
+                     raise BootstrapError("vertical source fields need a Frame in this bootstrap slice", stmt.tokens[0])
+                 frame = fields[0]
+@@ -275,7 +294,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
+                     for child in children:
+                         all_tokens.extend(child.tokens)
+                         collect(child.children)
+-                collect(stmt.children)
++                collect(children)
+                 nid = add("structure", parent, idx, spelling(frame.children[0]), "Frame", tokens=all_tokens, context=context)
+                 item_node(frame.children[0], nid, 0, context)
+                 body = frame.children[1]
+@@ -284,8 +303,10 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
+                     for index, child in enumerate(body.children):
+                         item_node(child, body_id, index, context)
+                     body_id = add("structure", body_id, len(body.children), type_="Structure", tokens=all_tokens, context=context)
+-                for index, child in enumerate(stmt.children):
+-                    statement(child, body_id, index, context)
++                for index, child in enumerate(children):
++                    child_path = (child_cursor(cursor, shape, index, bound_heads_by_program[id(cursor[0].program)])
++                                  if cursor is not None else None)
++                    statement(child, body_id, index, context, child_path)
+             else:
+                 nid = item_node(statement_item(stmt, fields), parent, idx, context)
+             if start is not None:
+diff --git a/lmx-dev/bootstrap/graph.py b/lmx-dev/bootstrap/graph.py
+index a991c679d..5b780c793 100644
+--- a/lmx-dev/bootstrap/graph.py
++++ b/lmx-dev/bootstrap/graph.py
+@@ -14,8 +14,9 @@ from bisect import bisect_right
+ from dataclasses import dataclass, field
+ from functools import lru_cache
+ import re
++from types import MappingProxyType
+ 
+-from model import Field, Program, Scope, Type
++from model import Field, NestedHeadPlace, Program, Scope, SourceEdge, Type
+ from arrays import extent_count, initializer_elements, string_length, validate_count
+ from numeric import literal_type
+ from graph_fold import FoldState, fold_expr
+@@ -162,6 +163,108 @@ def statement_item(stmt: Statement, fields: list[_Item]) -> _Item:
+     return fields[0] if len(fields) == 1 else _Item('Expression', children=fields)
+ 
+ 
++@dataclass(frozen=True, eq=False)
++class StatementShape:
++    """The one existing Frame/Body projection of a written statement."""
++    statement: Statement
++    tokens: tuple[Token, ...]
++    fields: tuple[_Item, ...]
++    children: tuple[Statement, ...]
++    frame: _Item | None
++    body: _Item | None
++
++
++def statement_shape(program: Program, stmt: Statement) -> StatementShape:
++    """Shared by the construction-plan provider, writer and catalogue."""
++    cached = program.statement_shapes.get(id(stmt))
++    if cached is not None:
++        if (cached.statement is not stmt or len(cached.tokens) != len(stmt.tokens)
++                or any(a is not b for a, b in zip(cached.tokens, stmt.tokens))
++                or len(cached.children) != len(written_body(stmt))
++                or any(a is not b for a, b in zip(cached.children, written_body(stmt)))):
++            raise BootstrapError('source statement changed after layout snapshot', stmt.tokens[0] if stmt.tokens else None)
++        return cached
++    fields = program.statement_items.get(id(stmt))
++    if fields is None:
++        fields = program.statement_items[id(stmt)] = _items(stmt.tokens)
++    children = tuple(written_body(stmt))
++    frame = body = None
++    if children:
++        if len(fields) != 1 or fields[0].kind != 'Frame' or len(fields[0].children) != 2:
++            raise BootstrapError('vertical source fields need a Frame in this bootstrap slice', stmt.tokens[0])
++        frame = fields[0]
++        body = frame.children[1]
++        if frame.children[0].kind != 'Head' or body.kind != 'Body':
++            raise BootstrapError('invalid source Frame shape', stmt.tokens[0])
++    result = StatementShape(stmt, tuple(stmt.tokens), tuple(fields), children, frame, body)
++    program.statement_shapes[id(stmt)] = result
++    return result
++
++
++def _child_edges(shape: StatementShape, index: int, kind: str) -> tuple[SourceEdge, ...]:
++    """Physical edges used by the writer for a vertical Frame's child."""
++    if shape.frame is None or shape.body is None or index < 0 or index >= len(shape.children):
++        raise BootstrapError('invalid source child for graph layout', shape.statement.tokens[0])
++    edges = [SourceEdge('Frame', 1, 'Body', shape.statement)]
++    parent_kind = 'Body'
++    if shape.body.children:
++        edges.append(SourceEdge('Body', len(shape.body.children), 'Structure', shape.statement))
++        parent_kind = 'Structure'
++    edges.append(SourceEdge(parent_kind, index, kind, shape.children[index]))
++    return tuple(edges)
++
++
++def _same_edges(left, right) -> bool:
++    return (len(left) == len(right) and all(a.parent_kind == b.parent_kind and a.slot == b.slot
++            and a.child_kind == b.child_kind and a.source is b.source for a, b in zip(left, right)))
++
++
++def head_place(program: Program, key):
++    direct = program.head_occurrence_places.get(key)
++    nested = program.nested_head_places.get(key)
++    if direct is not None and nested is not None:
++        raise BootstrapError('conflicting direct and nested head places')
++    return direct if direct is not None else nested
++
++
++def nested_roots(program: Program):
++    """Index the already-published snapshot by its actual owner/source slot."""
++    result = {}
++    for place in program.nested_head_places.values():
++        if not place.edges or place.edges[0].parent_kind != 'Structure':
++            raise BootstrapError('nested CODE layout has no source owner')
++        edge = place.edges[0]
++        key = (id(place.owner), edge.slot)
++        previous = result.get(key)
++        if previous is not None and not _same_edges((previous,), (edge,)):
++            raise BootstrapError('nested CODE roots disagree')
++        result[key] = edge
++    return result
++
++
++def root_cursor(roots, scope: Scope, index: int, stmt: Statement):
++    expected = roots.get((id(scope), index))
++    if expected is None:
++        return None
++    edge = SourceEdge('Structure', index, 'Frame', stmt)
++    if not _same_edges((expected,), (edge,)):
++        raise BootstrapError('nested CODE source owner or slot changed', stmt.tokens[0])
++    return scope, (edge,)
++
++
++def child_cursor(cursor, shape: StatementShape, index: int, bound_heads):
++    if cursor is None:
++        return None
++    child = shape.children[index]
++    kind = 'Structure' if id(child) in bound_heads else 'Frame' if written_body(child) else 'Leaf'
++    return cursor[0], cursor[1] + _child_edges(shape, index, kind)
++
++
++def check_nested_cursor(place: NestedHeadPlace, cursor, stmt: Statement):
++    if cursor is None or cursor[0] is not place.owner or not _same_edges(cursor[1], place.edges):
++        raise BootstrapError('nested CODE source path does not match layout snapshot', stmt.tokens[0])
++
++
+ def bound_head_write(program: Program, key):
+     """Return the unique proven DATA or CODE write for an occurrence."""
+     data = program.data_head_writes.get(key)
+@@ -187,11 +290,121 @@ def simple_head_name(stmt: Statement) -> str | None:
+     return ''.join(token.text for token in parts)
+ 
+ 
++def bind_nested_graph_places(program: Program, backend) -> None:
++    """Validate one immutable, build-time plan for nested CODE head slots.
++
++    This walks written Statement identity bottom-up once per method. Parent
++    routes use exactly the cached StatementShape later consumed by the writer
++    and catalogue; no user expression is executed or reparsed. Nothing is
++    published until every candidate and every occurrence has been validated.
++    """
++    pending = {owner for (owner, ordinal) in program.code_head_writes
++               if (owner, ordinal) not in program.head_occurrence_places
++               and (owner, ordinal) not in program.nested_head_places}
++    pending.update(id(item.occurrence.owner) for item in program.fields_by_occurrence.values()
++                   if item.occurrence is not None and item.scope.is_method and item.physical_place is None
++                   and (id(item.occurrence.owner), item.occurrence.ordinal) not in program.nested_head_places)
++    if not pending:
++        return
++    # Use the actual writer/Backend for terminal and item admission before
++    # publishing any place. Operations in this private probe are discarded.
++    probe = GraphEmitter(program, backend, _preflight=True)
++    staged = {}
++    found = set()
++
++    def check_item(item):
++        probe.item(item)
++        probe.operations.clear()
++
++    def visit(stmt):
++        key = id(stmt)
++        if key in pending:
++            return [(stmt, ())]
++        matches = []
++        for index, child in enumerate(written_body(stmt)):
++            nested = visit(child)
++            if nested:
++                if id(child) in program.by_node:
++                    raise BootstrapError('nested CODE layout crosses a source Scope', child.tokens[0])
++                matches.append((index, child, nested))
++        if not matches:
++            return []
++        shape = statement_shape(program, stmt)
++        # Validate the same parent items that the real writer emits before
++        # descending; their unsupported terminals cannot publish a route.
++        check_item(shape.frame.children[0])
++        for parent_item in shape.body.children:
++            check_item(parent_item)
++        result = []
++        for index, child, nested in matches:
++            if index >= len(shape.children) or shape.children[index] is not child:
++                raise BootstrapError('nested CODE child source changed', stmt.tokens[0])
++            kind = 'Structure' if id(child) in pending else 'Frame'
++            for head, suffix in nested:
++                result.append((head, _child_edges(shape, index, kind) + suffix))
++        return result
++
++    for scope in program.scopes:
++        if not scope.is_method:
++            continue
++        for index, stmt in enumerate(written_body(scope.node)):
++            for head, suffix in visit(stmt):
++                if id(head) in found:
++                    raise BootstrapError('nested CODE head has more than one owner', head.tokens[0])
++                if simple_head_name(head) is None:
++                    raise BootstrapError('composite TYPE head graph emission is not supported', head.tokens[0])
++                if head is stmt:
++                    raise BootstrapError('physical CODE-head write place is not bound', head.tokens[0])
++                occurrences = program.head_fields(head)
++                if not occurrences:
++                    raise BootstrapError('nested CODE head has no occurrences', head.tokens[0])
++                root = SourceEdge('Structure', index, 'Frame', stmt)
++                edges = (root,) + suffix
++                if not edges or edges[-1].child_kind != 'Structure' or edges[-1].source is not head:
++                    raise BootstrapError('nested CODE head route is incomplete', head.tokens[0])
++                for slot, occurrence in enumerate(occurrences):
++                    key = (id(head), occurrence.ordinal)
++                    field = program.fields_by_occurrence.get(key)
++                    write = program.code_head_writes.get(key)
++                    if ((field is None) == (write is None) or key in program.data_head_writes
++                            or key in program.head_occurrence_places or key in staged):
++                        raise BootstrapError('nested CODE head occurrence is not uniquely bound', occurrence.tokens[0])
++                    if field is not None:
++                        expr = occurrence.expression
++                        if (field.occurrence is not occurrence or field.scope is not scope
++                                or expr is None or (expr.kind == 'name' and field.init is not None)
++                                or (expr.kind == 'binary' and (expr.value != ':=' or len(expr.args) != 2
++                                    or expr.args[1] is not field.init))
++                                or expr.kind not in ('name', 'binary')):
++                            raise BootstrapError('nested CODE field occurrence is inconsistent', occurrence.tokens[0])
++                    elif not isinstance(write[0], Field) or write[1] is not occurrence.expression:
++                        raise BootstrapError('nested CODE write occurrence is inconsistent', occurrence.tokens[0])
++                    if field is None:
++                        check_item(bound_write_item(program, occurrence))
++                    elif not probe.terminal(field):
++                        deferred = deferred_initializer(field)
++                        if deferred is None:
++                            raise BootstrapError('non-terminal TYPE field graph emission is not supported', occurrence.tokens[0])
++                        operator, rhs_items = deferred
++                        probe.word(operator)
++                        probe.operations.clear()
++                        for rhs_item in rhs_items:
++                            check_item(rhs_item)
++                    probe.operations.clear()
++                    staged[key] = NestedHeadPlace(scope, edges, slot)
++                found.add(id(head))
++    if found != pending:
++        raise BootstrapError('nested CODE head owner is not supported')
++    if program.nested_head_places:
++        raise BootstrapError('nested CODE layout changed after publication')
++    program.nested_head_places = MappingProxyType(staged)
++
++
+ def validate_bound_head_writes(program: Program) -> None:
+     """Check retained write places and CODE steps once, without rescanning heads."""
+     for role, bindings in (('DATA', program.data_head_writes), ('CODE', program.code_head_writes)):
+         for key, (_, expression) in bindings.items():
+-            if key not in program.head_occurrence_places:
++            if head_place(program, key) is None:
+                 raise BootstrapError(f'physical {role}-head write place is not bound', expression.token)
+     by_head = {}
+     for (owner, _), (target, expression) in program.code_head_writes.items():
+@@ -218,15 +431,19 @@ def bound_head_layout(program: Program, stmt: Statement):
+         return None
+     if simple_head_name(stmt) is None:
+         raise BootstrapError('composite TYPE head graph emission is not supported', stmt.tokens[0])
+-    places = [program.head_occurrence_places.get(key) for key in keys]
++    places = [head_place(program, key) for key in keys]
+     if any((field is None) == (write is None) or place is None
+            for field, write, place in zip(fields, writes, places)):
+         raise BootstrapError('mixed or unbound TYPE-head field place is not supported', stmt.tokens[0])
+     first = places[0]
+     for slot, (occurrence, field, write, place) in enumerate(zip(occurrences, fields, writes, places)):
+-        if ((field is not None and (field.occurrence is not occurrence or field.physical_place is not place))
++        nested = isinstance(place, NestedHeadPlace)
++        if ((field is not None and (field.occurrence is not occurrence
++                                    or (field.physical_place is not None if nested else field.physical_place is not place)))
+                 or (write is not None and write[1] is not occurrence.expression)
+-                or place.owner is not first.owner or place.container_slot != first.container_slot
++                or place.owner is not first.owner or isinstance(first, NestedHeadPlace) != nested
++                or (nested and not _same_edges(place.edges, first.edges))
++                or (not nested and place.container_slot != first.container_slot)
+                 or place.field_slot != slot):
+             raise BootstrapError('inconsistent physical TYPE-head field place', occurrence.tokens[0])
+     return tuple(zip(occurrences, fields, places))
+@@ -645,7 +862,7 @@ class GraphEmitter:
+     """The source graph as the data of one loop: a list of operations, the TYPE and name tables they index and the
+     pools of the constants they hold."""
+ 
+-    def __init__(self, program: Program, backend):
++    def __init__(self, program: Program, backend, *, _preflight=False):
+         self.program = program
+         self.backend = backend
+         # Only binding can decide that a written occurrence is a declaration.
+@@ -655,6 +872,9 @@ class GraphEmitter:
+         self.bound_heads = ({owner for owner, _ in self.bound_fields}
+                             | {owner for owner, _ in program.data_head_writes}
+                             | {owner for owner, _ in program.code_head_writes})
++        if not _preflight:
++            bind_nested_graph_places(program, backend)
++        self.nested_roots = nested_roots(program)
+         self.bound_tokens = {id(field.occurrence.owner.tokens[0]) for field in self.bound_fields.values()
+                              if field.occurrence is not None and field.occurrence.owner.tokens}
+         self.operations: list[tuple] = []
+@@ -904,24 +1124,18 @@ class GraphEmitter:
+         self.name(field.name)
+         return True
+ 
+-    def statement(self, stmt: Statement) -> None:
++    def statement(self, stmt: Statement, cursor=None) -> None:
+         """One slot: a written statement, with its comments."""
+         self.statement_comments(stmt)
+         if id(stmt) in self.bound_heads:
+-            self.inline_head(stmt)
++            self.inline_head(stmt, cursor)
+             return
+-        # the items of a statement are read from its tokens alone: once for the program, not for each translation of it
+-        fields = self.program.statement_items.get(id(stmt))
+-        if fields is None:
+-            fields = self.program.statement_items[id(stmt)] = _items(stmt.tokens)
+-        children = written_body(stmt)
++        shape = statement_shape(self.program, stmt)
++        fields, children = shape.fields, shape.children
+         if not children:
+-            self.item(statement_item(stmt, fields))
++            self.item(statement_item(stmt, list(fields)))
+             return
+-        if len(fields) != 1 or fields[0].kind != 'Frame':
+-            raise BootstrapError('vertical source fields need a Frame in this bootstrap slice', stmt.tokens[0])
+-        frame = fields[0]
+-        body = frame.children[1]
++        frame, body = shape.frame, shape.body
+         self.structure(2, 'Frame')
+         self.item(frame.children[0])
+         if body.children:
+@@ -931,8 +1145,8 @@ class GraphEmitter:
+             self.structure(len(children))
+         else:
+             self.structure(len(children), 'Body')
+-        for child in children:
+-            self.statement(child)
++        for index, child in enumerate(children):
++            self.statement(child, child_cursor(cursor, shape, index, self.bound_heads))
+ 
+     def head_occurrences(self, stmt: Statement):
+         """The original occurrences, with roles established by the shared binding pass."""
+@@ -944,7 +1158,7 @@ class GraphEmitter:
+             self.item(bound_write_item(self.program, occurrence))
+             return
+         if field is not None:
+-            if field.physical_place is None:
++            if head_place(self.program, (id(occurrence.owner), occurrence.ordinal)) is None:
+                 raise BootstrapError('physical TYPE-head field place is not bound', occurrence.tokens[0])
+             if not self.terminal(field):
+                 deferred = deferred_initializer(field)
+@@ -964,9 +1178,11 @@ class GraphEmitter:
+             raise BootstrapError('nested TYPE-head occurrence needs source graph emission', occurrence.tokens[0])
+         self.item(statement_item(occurrence.statement, _items(list(occurrence.tokens))))
+ 
+-    def inline_head(self, stmt: Statement) -> None:
++    def inline_head(self, stmt: Statement, cursor=None) -> None:
+         layout = bound_head_layout(self.program, stmt)
+         assert layout is not None
++        if isinstance(layout[0][2], NestedHeadPlace):
++            check_nested_cursor(layout[0][2], cursor, stmt)
+         self.structure(len(layout))
+         self.name(simple_head_name(stmt))
+         commented = set()
+@@ -1013,7 +1229,7 @@ class GraphEmitter:
+                                 raise BootstrapError('physical TYPE-head container does not match source slot',
+                                                      statement.tokens[0])
+                         self.operations.append(('slot', ordinal))
+-                        self.statement(statement)
++                        self.statement(statement, root_cursor(self.nested_roots, scope, ordinal, statement))
+             if self.operations:
+                 fills += [('segment', number + 1), *self.operations]
+         # the source Structures themselves, made before the owners and the requirements
+diff --git a/lmx-dev/bootstrap/model.py b/lmx-dev/bootstrap/model.py
+index 8344f861b..d6d243306 100644
+--- a/lmx-dev/bootstrap/model.py
++++ b/lmx-dev/bootstrap/model.py
+@@ -8,6 +8,7 @@ from __future__ import annotations
+ 
+ from dataclasses import dataclass, field, replace
+ import re
++from types import MappingProxyType
+ from typing import TYPE_CHECKING, Any
+ 
+ from syntax import (SCALARS, BootstrapError, Expr, ExprCache, HeadField, Statement, Token, bare, canonical_declaration, closing,
+@@ -110,6 +111,23 @@ class PhysicalPlace:
+     field_slot: int
+ 
+ 
++@dataclass(frozen=True, eq=False)
++class SourceEdge:
++    """One source-snapshot edge in a graph being built, not a live slot address."""
++    parent_kind: str
++    slot: int
++    child_kind: str
++    source: Statement
++
++
++@dataclass(frozen=True, eq=False)
++class NestedHeadPlace:
++    """A validated construction path; not durable after graph mutation."""
++    owner: Scope
++    edges: tuple[SourceEdge, ...]
++    field_slot: int
++
++
+ def binding_token(target: Scope | Field | Signature) -> Token | None:
+     """The written occurrence which introduces a binding, including inline fields."""
+     if isinstance(target, Field) and target.occurrence is not None:
+@@ -171,6 +189,8 @@ class Program:
+     # Populated only after a complete head has an admitted graph layout.
+     # Keys identify written occurrences; values describe their physical slots.
+     head_occurrence_places: dict[tuple[int, int], PhysicalPlace] = field(default_factory=dict)
++    # Published once after the complete nested construction plan succeeds.
++    nested_head_places: Any = field(default_factory=lambda: MappingProxyType({}), repr=False)
+     head_fields_by_node: dict[int, tuple[HeadField, ...]] = field(default_factory=dict, repr=False)
+     source_statements: dict[str, list[Statement]] = field(default_factory=dict)
+     source_texts: dict[str, str] = field(default_factory=dict)
+@@ -178,6 +198,7 @@ class Program:
+     source_comments: dict[str, list] = field(default_factory=dict)
+     # the items the graph emitter reads from each statement (graph._items), by the statement; kept for the next entry of a batch
+     statement_items: dict[int, list] = field(default_factory=dict, repr=False)
++    statement_shapes: dict[int, Any] = field(default_factory=dict, repr=False)
+     # where the comments stand in the retained statements (graph.GraphEmitter._anchor_comments): (by statement, of the document)
+     comment_anchors: Any = field(default=None, repr=False)
+     c_layouts: dict[str, CLayout] = field(default_factory=dict)
+diff --git a/lmx-dev/bootstrap/tests/test_m1_nested_head_places.py b/lmx-dev/bootstrap/tests/test_m1_nested_head_places.py
+index f232652ef..4af47ad8a 100644
+--- a/lmx-dev/bootstrap/tests/test_m1_nested_head_places.py
++++ b/lmx-dev/bootstrap/tests/test_m1_nested_head_places.py
+@@ -7,6 +7,7 @@ from pathlib import Path
+ import re
+ import sys
+ import unittest
++from unittest.mock import patch
+ 
+ TESTS = Path(__file__).resolve().parent
+ sys.path.insert(0, str(TESTS.parent))
+@@ -14,7 +15,7 @@ sys.path.insert(0, str(TESTS))
+ 
+ from catalogue import export_graph
+ from compiler import Backend
+-from graph import GraphEmitter
++from graph import GraphEmitter, bind_nested_graph_places
+ from model import analyze, resolve
+ from numeric import NumericABI
+ from syntax import BootstrapError
+@@ -38,8 +39,11 @@ def read():
+ def partial_writer(program, statement):
+     backend = Backend(program, ABI)
+     emitter = GraphEmitter(program, backend)
+-    with unittest.TestCase().assertRaisesRegex(BootstrapError, "mixed or unbound TYPE-head field place"):
++    try:
+         emitter.statement(statement)
++    except BootstrapError as error:
++        if "mixed or unbound TYPE-head field place" not in str(error):
++            raise
+     text = statements(emitter, [], emitter.operations)
+     return emitter, text
+ 
+@@ -61,6 +65,148 @@ def child(test, rows, parent, slot, type_, count):
+ 
+ 
+ class M1NestedHeadPlaces(unittest.TestCase):
++    def test_direct_inline_and_vertical_controls_keep_existing_layout(self):
++        forms = ("        int: x := touch(), y := x\n",
++                 "        int:\n            x := touch()\n            y := x\n")
++        for head_text in forms:
++            with self.subTest(head=head_text):
++                source = ("P:\n    int: x := 3\n    return: int\n    touch:\n        return: 9\n"
++                          "    run:\n" + head_text + "        return: y\n")
++                program = analyze([("direct.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
++                run = resolve(program.roots[0], "P\\run", program)
++                head = run.node.children[0]
++                occurrences = program.head_fields(head)
++                self.assertEqual(len(occurrences), 2)
++                places = [program.head_occurrence_places[(id(head), o.ordinal)] for o in occurrences]
++                self.assertTrue(all(place.owner is run and place.container_slot == 0 for place in places))
++                self.assertEqual([place.field_slot for place in places], [0, 1])
++                self.assertIs(program.code_head_writes[(id(head), occurrences[0].ordinal)][0],
++                              program.roots[0].fields["x"])
++                GraphEmitter(program, Backend(program, ABI)).emit()
++                exported = export_graph([("direct.lm2", source)], program=program, phase="static")["files"][0]
++                type_head = next(node for node in exported["nodes"] if node["head"] == "int" and node["line"] == head.line)
++                slots = sorted((node for node in exported["nodes"] if node["parent"] == type_head["id"]),
++                               key=lambda node: node["idx"])
++                self.assertEqual([(node["idx"], node["type"]) for node in slots],
++                                 [(0, "Expression"), (1, "Structure")])
++
++    def test_direct_missing_or_conflicting_write_binding_fails_closed(self):
++        source = ("P:\n    int: x := 3\n    return: int\n    touch:\n        return: 9\n"
++                  "    run:\n        int: x := touch(), y := x\n        return: y\n")
++        for conflict in (False, True):
++            with self.subTest(conflict=conflict):
++                program = analyze([("direct.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
++                run = resolve(program.roots[0], "P\\run", program)
++                head = run.node.children[0]
++                first, second = program.head_fields(head)
++                key = (id(head), first.ordinal)
++                target, expression = program.code_head_writes[key]
++                known_fields = dict(program.fields_by_occurrence)
++                # Establish that the unmodified exact program is admitted by
++                # both consumers; otherwise an unrelated refusal masks this
++                # deliberately damaged binding.
++                GraphEmitter(program, Backend(program, ABI)).emit()
++                export_graph([("direct.lm2", source)], program=program, phase="static")
++                if conflict:
++                    program.fields_by_occurrence[key] = program.fields_by_occurrence[(id(head), second.ordinal)]
++                else:
++                    del program.code_head_writes[key]
++                with self.assertRaises(BootstrapError):
++                    GraphEmitter(program, Backend(program, ABI)).emit()
++                with self.assertRaises(BootstrapError):
++                    export_graph([("direct.lm2", source)], program=program, phase="static")
++                self.assertIs(target, program.roots[0].fields["x"])
++                self.assertIs(expression, first.expression)
++                self.assertIs(first.owner, head)
++                self.assertIs(second.owner, head)
++                self.assertIs(known_fields[(id(head), second.ordinal)].scope, run)
++
++    def test_nested_missing_or_conflicting_binding_fails_closed(self):
++        for conflict in (False, True):
++            with self.subTest(conflict=conflict):
++                program, run, _, branch, untouched = read()
++                head = branch.children[0]
++                first, second = program.head_fields(head)
++                other_head = untouched.children[0]
++                other_occurrences = program.head_fields(other_head)
++                key = (id(head), first.ordinal)
++                target, expression = program.code_head_writes[key]
++                untouched_target, untouched_expr = program.code_head_writes[(id(other_head), other_occurrences[0].ordinal)]
++                # A successful baseline prevents an unrelated existing
++                # refusal from masquerading as the required fail-closed case.
++                GraphEmitter(program, Backend(program, ABI)).emit()
++                export_graph([("nested.lm2", SOURCE)], program=program, phase="static")
++                if conflict:
++                    program.fields_by_occurrence[key] = program.fields_by_occurrence[(id(head), second.ordinal)]
++                else:
++                    del program.code_head_writes[key]
++                with self.assertRaises(BootstrapError):
++                    GraphEmitter(program, Backend(program, ABI)).emit()
++                with self.assertRaises(BootstrapError):
++                    export_graph([("nested.lm2", SOURCE)], program=program, phase="static")
++                self.assertIs(first.owner, head)
++                self.assertIs(first.expression, expression)
++                self.assertIs(target, program.roots[0].fields["x"])
++                self.assertIs(other_occurrences[0].owner, other_head)
++                self.assertIs(other_occurrences[0].expression, untouched_expr)
++                self.assertIs(untouched_target, target)
++                self.assertIs(program.fields_by_occurrence[(id(other_head), other_occurrences[1].ordinal)].scope, run)
++
++    def test_incomplete_nested_snapshot_is_not_partially_published(self):
++        program, run, _, branch, other_branch = read()
++        first_head = branch.children[0]
++        second_head = other_branch.children[0]
++        first = program.head_fields(first_head)
++        second = program.head_fields(second_head)
++        before = program.nested_head_places
++        self.assertEqual(dict(before), {})
++        first_key = (id(first_head), first[0].ordinal)
++        second_key = (id(second_head), second[0].ordinal)
++        original_target, original_expr = program.code_head_writes[first_key]
++        # The first head remains fully bound; damage the later head so the
++        # provider must discard any earlier staged paths on refusal.
++        del program.code_head_writes[second_key]
++        with self.assertRaises(BootstrapError):
++            bind_nested_graph_places(program, Backend(program, ABI))
++        self.assertIs(program.nested_head_places, before)
++        self.assertEqual(dict(program.nested_head_places), {})
++        self.assertIs(program.code_head_writes[first_key][0], original_target)
++        self.assertIs(program.code_head_writes[first_key][1], original_expr)
++        self.assertIs(first[0].owner, first_head)
++        self.assertIs(second[0].owner, second_head)
++        self.assertIs(program.fields_by_occurrence[(id(first_head), first[1].ordinal)].scope, run)
++
++    def test_second_write_preflight_refusal_does_not_publish_snapshot(self):
++        program, run, _, branch, other_branch = read()
++        heads = (branch.children[0], other_branch.children[0])
++        occurrences = [program.head_fields(head) for head in heads]
++        write_tokens = [items[0].tokens[0] for items in occurrences]
++        fields = [program.fields_by_occurrence[(id(head), items[1].ordinal)]
++                  for head, items in zip(heads, occurrences)]
++        before = program.nested_head_places
++        self.assertEqual(dict(before), {})
++        original_item = GraphEmitter.item
++        reached = []
++
++        def contains_token(item, token):
++            return item.value is token or any(contains_token(child, token) for child in item.children)
++
++        def fail_second_write(emitter, item):
++            if item.kind == 'Expression':
++                for index, token in enumerate(write_tokens):
++                    if contains_token(item, token):
++                        reached.append(index)
++                        if index == 1:
++                            raise BootstrapError('injected second write preflight refusal', token)
++            return original_item(emitter, item)
++
++        with patch.object(GraphEmitter, 'item', fail_second_write):
++            with self.assertRaisesRegex(BootstrapError, 'injected second write preflight refusal'):
++                GraphEmitter(program, Backend(program, ABI))
++        self.assertEqual(reached, [0, 1])
++        self.assertIs(program.nested_head_places, before)
++        self.assertEqual(dict(program.nested_head_places), {})
++        self.assertTrue(all(field.scope is run and field.physical_place is None for field in fields))
+     def test_source_binding_retains_selected_and_unselected_occurrences(self):
+         program, run, loop, branch, unselected = read()
+         self.assertIs(loop, run.node.children[0])
+@@ -85,7 +231,30 @@ class M1NestedHeadPlaces(unittest.TestCase):
+         self.assertEqual(len(program.code_head_writes), 2)
+ 
+     def test_existing_writer_prefix_reveals_frame_body_and_block_slots(self):
+-        program, _, loop, _, unselected = read()
++        program, run, loop, _, unselected = read()
++        # Once a full nested layout is available, inspect the actual complete
++        # traversal anchored in its method scope. Before that, inspect the
++        # writer's real prefix up to its explicit physical-place refusal.
++        complete = GraphEmitter(program, Backend(program, ABI))
++        try:
++            with patch.object(GraphEmitter, "render", statements):
++                full_text = complete.emit()
++        except BootstrapError as error:
++            if "physical CODE-head write place is not bound" not in str(error):
++                raise
++        else:
++            rows = made_structures(full_text)
++            frame, head, body = (complete.structure_types[name] for name in ("Frame", "Head", "Body"))
++            scope = f"lm_graph_scopes[{program.scopes.index(run)}]"
++            root = child(self, rows, scope, 0, frame, 2)
++            child(self, rows, root, 0, head, 1)
++            while_body = child(self, rows, root, 1, body, 4)
++            block = child(self, rows, while_body, 3, "e->structure_type", 3)
++            for index, count, block_slot in ((0, 4, 3), (1, 2, 1)):
++                branch = child(self, rows, block, index, frame, 2)
++                branch_body = child(self, rows, branch, 1, body, count)
++                child(self, rows, branch_body, block_slot, "e->structure_type", 1)
++            return
+         emitter, text = partial_writer(program, loop)
+         rows = made_structures(text)
+         frame, head, body = (emitter.structure_types[name] for name in ("Frame", "Head", "Body"))
+@@ -108,15 +277,57 @@ class M1NestedHeadPlaces(unittest.TestCase):
+         if_body = child(self, rows, root, 1, body, 2)
+         child(self, rows, if_body, 1, "e->structure_type", 1)
+ 
+-    @unittest.expectedFailure
+     def test_nested_heads_receive_physical_places_and_full_graph(self):
+         program, run, loop, branch, unselected = read()
+-        for current in (branch, unselected):
+-            head = current.children[0]
+-            for occurrence in program.head_fields(head):
+-                self.assertIn((id(head), occurrence.ordinal), program.head_occurrence_places)
+-        GraphEmitter(program, Backend(program, ABI)).emit()
++        backend = Backend(program, ABI)
++        emitter = GraphEmitter(program, backend)
++        with patch.object(GraphEmitter, "render", statements):
++            writer = emitter.emit()
++        rows = made_structures(writer)
++        frame, head_type, body = (emitter.structure_types[name] for name in ("Frame", "Head", "Body"))
++        run_storage = f"lm_graph_scopes[{program.scopes.index(run)}]"
++        loop_frame = child(self, rows, run_storage, 0, frame, 2)
++        child(self, rows, loop_frame, 0, head_type, 1)
++        loop_body = child(self, rows, loop_frame, 1, body, 4)
++        block = child(self, rows, loop_body, 3, "e->structure_type", 3)
++        for branch_index, body_count, block_slot, name in ((0, 4, 3, "y"), (1, 2, 1, "unused")):
++            branch_frame = child(self, rows, block, branch_index, frame, 2)
++            child(self, rows, branch_frame, 0, head_type, 1)
++            branch_body = child(self, rows, branch_frame, 1, body, body_count)
++            branch_block = child(self, rows, branch_body, block_slot, "e->structure_type", 1)
++            type_head = child(self, rows, branch_block, 0, "e->structure_type", 2)
++            self.assertIn(f"lm_name_at(e, &{branch_block}->storage[0], "
++                          f"lm_names[{backend.static_names['int']}]);", writer)
++            self.assertIn(f"lm_name_at(e, &{type_head}->storage[1], "
++                          f"lm_names[{backend.static_names[name]}]);", writer)
++            self.assertRegex(writer, re.escape(type_head) + r"->storage\[0\] = structure_\d+;")
++            self.assertRegex(writer, re.escape(type_head) + r"->storage\[1\] = structure_\d+;")
+         exported = export_graph([("nested.lm2", SOURCE)], program=program, phase="static")["files"][0]
++        nodes = {node["id"]: node for node in exported["nodes"]}
++        declarations = {row["name"]: row for row in exported["decls"]}
++        def slot(parent, index, type_):
++            found = [node for node in nodes.values() if node["parent"] == parent and node["idx"] == index]
++            self.assertEqual(len(found), 1, (parent, index, found))
++            self.assertEqual(found[0]["type"], type_)
++            return found[0]
++        loop_node = slot(declarations["P\\run"]["node"], 0, "Frame")
++        self.assertEqual(loop_node["head"], "while")
++        loop_body_node = slot(loop_node["id"], 1, "Body")
++        block_node = slot(loop_body_node["id"], 3, "Structure")
++        for branch_index, block_slot, name, source_head in ((0, 3, "y", branch.children[0]),
++                                                            (1, 1, "unused", unselected.children[0])):
++            branch_node = slot(block_node["id"], branch_index, "Frame")
++            self.assertEqual(branch_node["head"], "if")
++            branch_body_node = slot(branch_node["id"], 1, "Body")
++            branch_block_node = slot(branch_body_node["id"], block_slot, "Structure")
++            type_node = slot(branch_block_node["id"], 0, "Structure")
++            self.assertEqual((type_node["head"], type_node["line"]), ("int", source_head.line))
++            write = slot(type_node["id"], 0, "Expression")
++            field = slot(type_node["id"], 1, "Structure")
++            self.assertEqual(field["head"], name)
++            self.assertEqual((write["line"], write["col"]),
++                             (program.head_fields(source_head)[0].tokens[0].line,
++                              program.head_fields(source_head)[0].tokens[0].column))
+         type_heads = [node for node in exported["nodes"] if node["head"] == "int"
+                       and node["line"] in (branch.children[0].line, unselected.children[0].line)]
+         self.assertEqual(len(type_heads), 2)

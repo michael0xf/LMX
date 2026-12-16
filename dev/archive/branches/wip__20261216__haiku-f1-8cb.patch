@@ -1,0 +1,1138 @@
+# Archive of the worktree haiku-f1-8cb (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: C:/Nyasha_Planet/worktrees/haiku-f1-8cb
+# HEAD at removal: dd8f5e4b66cd13acc3b8016a90daa50e08473ca0 binding: a path type's first step that is not found is refused there
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 3 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From ff3b9babb1cb56c746dfee12f556e7a6c8e0bc77 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 22:27:21 -0300
+Subject: [PATCH 1/3] binding-reference: path_two_step_read,
+ path_through_lmx_field and the p\x return come back with the rule's name rows
+
+The three path cases that 5dd081fcc split out return with the rows of the shared locate rule. A group with a TYPE adds a level, so the step rows are name x -> variable field 1 0 0 and name n -> variable field 0 0 0 0 0; path_through_lmx_field takes the printed line of f1eeefbee (name @Outer -> type 0 0).
+
+The rows are the expectation. The native run is pending (after WSL DONE, the gc slot and the queue); if the walk prints another shape, the run reports it and the rows are not changed to match it.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+---
+ lmx-dev/kernel-3/tests/binding-reference.txt  | 29 +++++++++++++++++--
+ .../kernel-draft/tests/binding-reference.txt  | 29 +++++++++++++++++--
+ .../kernel-draft/tests/binding-reference.txt  | 29 +++++++++++++++++--
+ .../astra/kernel_draft_alignment.json         |  4 +--
+ .../redesign/astra/restoration_manifest.json  |  6 ++--
+ 5 files changed, 86 insertions(+), 11 deletions(-)
+
+diff --git a/lmx-dev/kernel-3/tests/binding-reference.txt b/lmx-dev/kernel-3/tests/binding-reference.txt
+index fbf4aa9ba..ba9662d7f 100644
+--- a/lmx-dev/kernel-3/tests/binding-reference.txt
++++ b/lmx-dev/kernel-3/tests/binding-reference.txt
+@@ -337,6 +337,29 @@ declaration child -> variable input 1 0 0
+ name child -> variable input 1 0 0
+ name parent -> variable field 0 0 0 0
+ name length -> variable field 0 0 1 0
++== path_two_step_read 131 92 0
++layout:
++    Calls:
++        Host:
++            int: n
++probe:
++    @Calls\Host: entry
++    return: int
++    run:
++        return: entry\n
++name @Calls -> type 0 0
++name entry -> variable input 1 2
++name n -> variable field 0 0 0 0 0
++== path_through_lmx_field 117 24 0
++layout:
++    Outer:
++        @lmx: holder
++probe:
++    @Outer\holder\Inner: q
++    return: int
++    run:
++        return: 0
++name @Outer -> type 0 0
+ == path_missing 104 19 0
+ layout:
+     Rec:
+@@ -1647,15 +1670,17 @@ probe:
+         p :@int 0
+         return: 0
+ declaration p :@int 0 -> variable local 0 1 0
+-== forward_base_accepted 90 39 0
++== forward_base_accepted 92 101 0
+ probe:
+     return: int
+     run:
+         p :@Later 0
+-        return: 0
++        return: p\x
+ Later:
+     int: x 1
+ declaration p: -> variable local 0 1 0
++name p -> variable local 0 1 0
++name x -> variable field 1 0 0
+ == cycle_base_accepted 83 141 0
+ A:
+     @A: next 0
+diff --git a/lmx-dev/kernel-draft/tests/binding-reference.txt b/lmx-dev/kernel-draft/tests/binding-reference.txt
+index fbf4aa9ba..ba9662d7f 100644
+--- a/lmx-dev/kernel-draft/tests/binding-reference.txt
++++ b/lmx-dev/kernel-draft/tests/binding-reference.txt
+@@ -337,6 +337,29 @@ declaration child -> variable input 1 0 0
+ name child -> variable input 1 0 0
+ name parent -> variable field 0 0 0 0
+ name length -> variable field 0 0 1 0
++== path_two_step_read 131 92 0
++layout:
++    Calls:
++        Host:
++            int: n
++probe:
++    @Calls\Host: entry
++    return: int
++    run:
++        return: entry\n
++name @Calls -> type 0 0
++name entry -> variable input 1 2
++name n -> variable field 0 0 0 0 0
++== path_through_lmx_field 117 24 0
++layout:
++    Outer:
++        @lmx: holder
++probe:
++    @Outer\holder\Inner: q
++    return: int
++    run:
++        return: 0
++name @Outer -> type 0 0
+ == path_missing 104 19 0
+ layout:
+     Rec:
+@@ -1647,15 +1670,17 @@ probe:
+         p :@int 0
+         return: 0
+ declaration p :@int 0 -> variable local 0 1 0
+-== forward_base_accepted 90 39 0
++== forward_base_accepted 92 101 0
+ probe:
+     return: int
+     run:
+         p :@Later 0
+-        return: 0
++        return: p\x
+ Later:
+     int: x 1
+ declaration p: -> variable local 0 1 0
++name p -> variable local 0 1 0
++name x -> variable field 1 0 0
+ == cycle_base_accepted 83 141 0
+ A:
+     @A: next 0
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt b/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
+index fbf4aa9ba..ba9662d7f 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
+@@ -337,6 +337,29 @@ declaration child -> variable input 1 0 0
+ name child -> variable input 1 0 0
+ name parent -> variable field 0 0 0 0
+ name length -> variable field 0 0 1 0
++== path_two_step_read 131 92 0
++layout:
++    Calls:
++        Host:
++            int: n
++probe:
++    @Calls\Host: entry
++    return: int
++    run:
++        return: entry\n
++name @Calls -> type 0 0
++name entry -> variable input 1 2
++name n -> variable field 0 0 0 0 0
++== path_through_lmx_field 117 24 0
++layout:
++    Outer:
++        @lmx: holder
++probe:
++    @Outer\holder\Inner: q
++    return: int
++    run:
++        return: 0
++name @Outer -> type 0 0
+ == path_missing 104 19 0
+ layout:
+     Rec:
+@@ -1647,15 +1670,17 @@ probe:
+         p :@int 0
+         return: 0
+ declaration p :@int 0 -> variable local 0 1 0
+-== forward_base_accepted 90 39 0
++== forward_base_accepted 92 101 0
+ probe:
+     return: int
+     run:
+         p :@Later 0
+-        return: 0
++        return: p\x
+ Later:
+     int: x 1
+ declaration p: -> variable local 0 1 0
++name p -> variable local 0 1 0
++name x -> variable field 1 0 0
+ == cycle_base_accepted 83 141 0
+ A:
+     @A: next 0
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index 96a5dd77d..cbe5c1c07 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -654,7 +654,7 @@
+       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "previousActiveSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
+-      "sha256": "b36990d9371a2204543c3612634952387407bcf48469be6c4e6de732cfef3bf7"
++      "sha256": "b66c7fb72eecd173aac73ca95d646df0fcc2705738d5886aeb5bbb4b34a4bc7d"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/tests/binding.lm2",
+@@ -1937,7 +1937,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "previousActiveSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+-      "sha256": "b36990d9371a2204543c3612634952387407bcf48469be6c4e6de732cfef3bf7"
++      "sha256": "b66c7fb72eecd173aac73ca95d646df0fcc2705738d5886aeb5bbb4b34a4bc7d"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index 60c822719..43e5733a6 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -2745,7 +2745,7 @@
+       "target": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+       "action": "copied_for_migration",
+-      "activeSha256": "b36990d9371a2204543c3612634952387407bcf48469be6c4e6de732cfef3bf7",
++      "activeSha256": "b66c7fb72eecd173aac73ca95d646df0fcc2705738d5886aeb5bbb4b34a4bc7d",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -4433,7 +4433,7 @@
+       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
+       "sourceSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
+       "action": "copied_for_migration",
+-      "activeSha256": "b36990d9371a2204543c3612634952387407bcf48469be6c4e6de732cfef3bf7",
++      "activeSha256": "b66c7fb72eecd173aac73ca95d646df0fcc2705738d5886aeb5bbb4b34a4bc7d",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -6225,7 +6225,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
+       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+       "action": "copied_for_migration",
+-      "activeSha256": "b36990d9371a2204543c3612634952387407bcf48469be6c4e6de732cfef3bf7",
++      "activeSha256": "b66c7fb72eecd173aac73ca95d646df0fcc2705738d5886aeb5bbb4b34a4bc7d",
+       "activeDiffersFromArchive": true
+     },
+     {
+-- 
+2.37.0.windows.1
+
+
+From 0f29f5f500582db9acc1f0d5ebdfb71651a8ed23 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 22:32:40 -0300
+Subject: [PATCH 2/3] binding: a path type's last word is resolved by the path
+ rules before the plain lookup refuses it
+
+Haiku, 15 December 2026, from Sonnet's reading of the walk. A TYPE written as a path, @Outer\holder\Inner: q, has the plain
+word Inner as its head, with the words before the Frame in its container. unknown looked Inner up as a plain word and refused
+B1, although Inner is a member of holder. Now, for a head that stands after a backslash, unknown calls the one resolver,
+path, with the walk's container set to the Frame's container and the walk kept, and reads its result into locals before the
+restore. A path that resolves (its last word found as a member of the Structure before it) decides nothing; a path that does
+not resolve keeps today's plain lookup, which refuses where it must. path now reports the found member through the new walk
+field reached, written after its restore, and, for a Structure member that ends the path, writes the model with that
+Structure as owner and the pointers of the first word, after the restore as the alias is. Not published; the binding runs
+(path_two_step_read, path_through_lmx_field, p\x return) run after Part 1.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+---
+ lmx-dev/kernel-3/kernel/binding.lm2           | 38 +++++++++++++++++--
+ lmx-dev/kernel-3/kernel/layout.lm2            |  2 +
+ lmx-dev/kernel-draft/kernel/binding.lm2       | 38 +++++++++++++++++--
+ lmx-dev/kernel-draft/kernel/layout.lm2        |  2 +
+ .../astra/kernel-draft/kernel/binding.lm2     | 38 +++++++++++++++++--
+ .../astra/kernel-draft/kernel/layout.lm2      |  2 +
+ .../astra/kernel_draft_alignment.json         |  8 ++--
+ .../redesign/astra/restoration_manifest.json  | 12 +++---
+ 8 files changed, 121 insertions(+), 19 deletions(-)
+
+diff --git a/lmx-dev/kernel-3/kernel/binding.lm2 b/lmx-dev/kernel-3/kernel/binding.lm2
+index 255403ab7..43d879952 100644
+--- a/lmx-dev/kernel-3/kernel/binding.lm2
++++ b/lmx-dev/kernel-3/kernel/binding.lm2
+@@ -2510,13 +2510,27 @@ Binding:
+                 i := i + 2U
+             alias :@@ 0
+             alias_container :@KernelLmx 0
++            # the Frame's word is found as a member of the last Structure of the path (whatever it is); an alias, or a Structure that is the model, is written below
++            found_last :int 0
++            model_member :@KernelLmx 0
+             if: current != 0
+                 made_alias :size_t Binding\walk_level_word_occurrence\count(walk current Names\arena_slot\lookup(arena slot) 0U 0)
+-                if: made_alias != 0U && made_alias != (cast: (size_t) -1) && walk\slot != 0 && Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container walk\slot) 0) = 3
+-                    alias := walk\slot
+-                    alias_container := walk\container
++                if: made_alias != 0U && made_alias != (cast: (size_t) -1) && walk\slot != 0
++                    member_kind :int Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container walk\slot) 0)
++                    if: member_kind != 0
++                        found_last := 1
++                    if: member_kind = 3
++                        alias := walk\slot
++                        alias_container := walk\container
++                    if: member_kind = Binding\denotes\structure
++                        model_member := (cast: (@KernelLmx) walk\slot@)
+             Binding\walk_held_to_int\restore(walk held)
++            walk\reached := found_last
+             if: alias = 0
++                if: model_member != 0
++                    walk\shape := Binding\shapes\model
++                    walk\owner := model_member
++                    walk\pointers := pointers
+                 return: 0
+             walk\shape := Binding\shapes\signature
+             walk\pointers := pointers
+@@ -2697,6 +2711,24 @@ Binding:
+                 return: -1
+             if: Builder\arena_word\base(arena base) != 0
+                 return: 0
++            # a head that stands after a \ is the last word of a path: the path rules resolve it before a plain lookup refuses it; path is the one resolver
++            if: Printer\arena_name\composite(arena head) = 0 && container != 0
++                at :size_t Binding\arena_list_slot_to_size_t\index(arena container slot)
++                items :@@ (cast: (@@) container\storage)
++                if: at >= 1U && at < length(container) && Binding\arena_place_to_int\backslash(arena items + (at - 1U)) != 0
++                    path_held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
++                    if: path_held = 0
++                        return: -1
++                    walk\container := container
++                    walk\reached := 0
++                    path_status :int Binding\walk_slot_to_int\path(walk slot)
++                    path_reached :int walk\reached
++                    walk\reached := 0
++                    Binding\walk_held_to_int\restore(walk path_held)
++                    if: path_status < 0
++                        return: -1
++                    if: path_reached != 0
++                        return: 0
+             held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+             if: held = 0
+                 return: -1
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index 144700800..f481ca1c2 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -659,6 +659,8 @@ layout:
+         target :@KernelLmx
+         alias :@@
+         alias_container :@KernelLmx
++        # whether the last word of a path type was found in its Structure: path writes it after its restore, and unknown reads it; not in BindingHeld
++        reached :int
+         typing :int
+         push_list :@KernelLmx
+         push_class :int, push_members :int, push_opening :int, push_typing :int, push_squared :int, push_yields :int, push_member :int
+diff --git a/lmx-dev/kernel-draft/kernel/binding.lm2 b/lmx-dev/kernel-draft/kernel/binding.lm2
+index 255403ab7..43d879952 100644
+--- a/lmx-dev/kernel-draft/kernel/binding.lm2
++++ b/lmx-dev/kernel-draft/kernel/binding.lm2
+@@ -2510,13 +2510,27 @@ Binding:
+                 i := i + 2U
+             alias :@@ 0
+             alias_container :@KernelLmx 0
++            # the Frame's word is found as a member of the last Structure of the path (whatever it is); an alias, or a Structure that is the model, is written below
++            found_last :int 0
++            model_member :@KernelLmx 0
+             if: current != 0
+                 made_alias :size_t Binding\walk_level_word_occurrence\count(walk current Names\arena_slot\lookup(arena slot) 0U 0)
+-                if: made_alias != 0U && made_alias != (cast: (size_t) -1) && walk\slot != 0 && Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container walk\slot) 0) = 3
+-                    alias := walk\slot
+-                    alias_container := walk\container
++                if: made_alias != 0U && made_alias != (cast: (size_t) -1) && walk\slot != 0
++                    member_kind :int Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container walk\slot) 0)
++                    if: member_kind != 0
++                        found_last := 1
++                    if: member_kind = 3
++                        alias := walk\slot
++                        alias_container := walk\container
++                    if: member_kind = Binding\denotes\structure
++                        model_member := (cast: (@KernelLmx) walk\slot@)
+             Binding\walk_held_to_int\restore(walk held)
++            walk\reached := found_last
+             if: alias = 0
++                if: model_member != 0
++                    walk\shape := Binding\shapes\model
++                    walk\owner := model_member
++                    walk\pointers := pointers
+                 return: 0
+             walk\shape := Binding\shapes\signature
+             walk\pointers := pointers
+@@ -2697,6 +2711,24 @@ Binding:
+                 return: -1
+             if: Builder\arena_word\base(arena base) != 0
+                 return: 0
++            # a head that stands after a \ is the last word of a path: the path rules resolve it before a plain lookup refuses it; path is the one resolver
++            if: Printer\arena_name\composite(arena head) = 0 && container != 0
++                at :size_t Binding\arena_list_slot_to_size_t\index(arena container slot)
++                items :@@ (cast: (@@) container\storage)
++                if: at >= 1U && at < length(container) && Binding\arena_place_to_int\backslash(arena items + (at - 1U)) != 0
++                    path_held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
++                    if: path_held = 0
++                        return: -1
++                    walk\container := container
++                    walk\reached := 0
++                    path_status :int Binding\walk_slot_to_int\path(walk slot)
++                    path_reached :int walk\reached
++                    walk\reached := 0
++                    Binding\walk_held_to_int\restore(walk path_held)
++                    if: path_status < 0
++                        return: -1
++                    if: path_reached != 0
++                        return: 0
+             held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+             if: held = 0
+                 return: -1
+diff --git a/lmx-dev/kernel-draft/kernel/layout.lm2 b/lmx-dev/kernel-draft/kernel/layout.lm2
+index 144700800..f481ca1c2 100644
+--- a/lmx-dev/kernel-draft/kernel/layout.lm2
++++ b/lmx-dev/kernel-draft/kernel/layout.lm2
+@@ -659,6 +659,8 @@ layout:
+         target :@KernelLmx
+         alias :@@
+         alias_container :@KernelLmx
++        # whether the last word of a path type was found in its Structure: path writes it after its restore, and unknown reads it; not in BindingHeld
++        reached :int
+         typing :int
+         push_list :@KernelLmx
+         push_class :int, push_members :int, push_opening :int, push_typing :int, push_squared :int, push_yields :int, push_member :int
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2
+index 255403ab7..43d879952 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2
+@@ -2510,13 +2510,27 @@ Binding:
+                 i := i + 2U
+             alias :@@ 0
+             alias_container :@KernelLmx 0
++            # the Frame's word is found as a member of the last Structure of the path (whatever it is); an alias, or a Structure that is the model, is written below
++            found_last :int 0
++            model_member :@KernelLmx 0
+             if: current != 0
+                 made_alias :size_t Binding\walk_level_word_occurrence\count(walk current Names\arena_slot\lookup(arena slot) 0U 0)
+-                if: made_alias != 0U && made_alias != (cast: (size_t) -1) && walk\slot != 0 && Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container walk\slot) 0) = 3
+-                    alias := walk\slot
+-                    alias_container := walk\container
++                if: made_alias != 0U && made_alias != (cast: (size_t) -1) && walk\slot != 0
++                    member_kind :int Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container walk\slot) 0)
++                    if: member_kind != 0
++                        found_last := 1
++                    if: member_kind = 3
++                        alias := walk\slot
++                        alias_container := walk\container
++                    if: member_kind = Binding\denotes\structure
++                        model_member := (cast: (@KernelLmx) walk\slot@)
+             Binding\walk_held_to_int\restore(walk held)
++            walk\reached := found_last
+             if: alias = 0
++                if: model_member != 0
++                    walk\shape := Binding\shapes\model
++                    walk\owner := model_member
++                    walk\pointers := pointers
+                 return: 0
+             walk\shape := Binding\shapes\signature
+             walk\pointers := pointers
+@@ -2697,6 +2711,24 @@ Binding:
+                 return: -1
+             if: Builder\arena_word\base(arena base) != 0
+                 return: 0
++            # a head that stands after a \ is the last word of a path: the path rules resolve it before a plain lookup refuses it; path is the one resolver
++            if: Printer\arena_name\composite(arena head) = 0 && container != 0
++                at :size_t Binding\arena_list_slot_to_size_t\index(arena container slot)
++                items :@@ (cast: (@@) container\storage)
++                if: at >= 1U && at < length(container) && Binding\arena_place_to_int\backslash(arena items + (at - 1U)) != 0
++                    path_held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
++                    if: path_held = 0
++                        return: -1
++                    walk\container := container
++                    walk\reached := 0
++                    path_status :int Binding\walk_slot_to_int\path(walk slot)
++                    path_reached :int walk\reached
++                    walk\reached := 0
++                    Binding\walk_held_to_int\restore(walk path_held)
++                    if: path_status < 0
++                        return: -1
++                    if: path_reached != 0
++                        return: 0
+             held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+             if: held = 0
+                 return: -1
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2
+index 144700800..f481ca1c2 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2
+@@ -659,6 +659,8 @@ layout:
+         target :@KernelLmx
+         alias :@@
+         alias_container :@KernelLmx
++        # whether the last word of a path type was found in its Structure: path writes it after its restore, and unknown reads it; not in BindingHeld
++        reached :int
+         typing :int
+         push_list :@KernelLmx
+         push_class :int, push_members :int, push_opening :int, push_typing :int, push_squared :int, push_yields :int, push_member :int
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index cbe5c1c07..760a2c34b 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -42,7 +42,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/binding.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/binding.lm2",
+       "previousActiveSha256": "570f8b06bb4aafd1c3e1683a1944e5bab2a786d31a2c87cdedf22ae030e88965",
+-      "sha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c"
++      "sha256": "10ab4f8746efd99ff4d77db4334a7bf94a73d8386d703fee42b0f5bcedee573f"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/binding_control.lm2",
+@@ -270,7 +270,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/layout.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
+       "previousActiveSha256": "38f46640968bc850b604ee001e79226b2711691cb3aa7ff48c83a03fd355f469",
+-      "sha256": "1f471542f387123d7ec1e728c4a93d1f660eb4556c5c0491609f1ef566ba7d99"
++      "sha256": "52b9041059ad102e8d40f0a526c1915115c35e04e6db18d3eea9089895ec8c73"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/literal.lm2",
+@@ -1325,7 +1325,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/binding.lm2",
+       "previousActiveSha256": "9c8b072bdac453ec3194e272e9a73f59d6253c7514aa804f61b14542d12cb294",
+-      "sha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c"
++      "sha256": "10ab4f8746efd99ff4d77db4334a7bf94a73d8386d703fee42b0f5bcedee573f"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding_control.lm2",
+@@ -1553,7 +1553,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
+       "previousActiveSha256": "adb7c180a4d2019835310712564468e353a188bf729bfaa41d4eed0ca4ca7486",
+-      "sha256": "1f471542f387123d7ec1e728c4a93d1f660eb4556c5c0491609f1ef566ba7d99"
++      "sha256": "52b9041059ad102e8d40f0a526c1915115c35e04e6db18d3eea9089895ec8c73"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/literal.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index 43e5733a6..5147b8719 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -1969,7 +1969,7 @@
+       "target": "lmx-dev/kernel-3/kernel/binding.lm2",
+       "sourceSha256": "5a909f8aa9c03e390fd1c3ecec42cfa1681fa8a0e0614b7ea7011a92811dbd37",
+       "action": "copied_for_migration",
+-      "activeSha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c",
++      "activeSha256": "10ab4f8746efd99ff4d77db4334a7bf94a73d8386d703fee42b0f5bcedee573f",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -2257,7 +2257,7 @@
+       "target": "lmx-dev/kernel-3/kernel/layout.lm2",
+       "sourceSha256": "a118de825850361900521b57519743b5bb2c5b9148e281d781c7751ad55fc079",
+       "action": "copied_for_migration",
+-      "activeSha256": "1f471542f387123d7ec1e728c4a93d1f660eb4556c5c0491609f1ef566ba7d99",
++      "activeSha256": "52b9041059ad102e8d40f0a526c1915115c35e04e6db18d3eea9089895ec8c73",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -3657,7 +3657,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/binding.lm2",
+       "sourceSha256": "e86be6173bcbd88277c24ac032ffc6638eab274ee8d4b4bac1c9db6395a67541",
+       "action": "copied_for_migration",
+-      "activeSha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c",
++      "activeSha256": "10ab4f8746efd99ff4d77db4334a7bf94a73d8386d703fee42b0f5bcedee573f",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -3945,7 +3945,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/layout.lm2",
+       "sourceSha256": "759f70f3af23735032d644b050b685c0a1be00f0d684d32a9bfa186087510523",
+       "action": "copied_for_migration",
+-      "activeSha256": "1f471542f387123d7ec1e728c4a93d1f660eb4556c5c0491609f1ef566ba7d99",
++      "activeSha256": "52b9041059ad102e8d40f0a526c1915115c35e04e6db18d3eea9089895ec8c73",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5449,7 +5449,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2",
+       "sourceSha256": "9330b006052c80a93ba0bc5bf587d94e1469f4a418c944dbeebfc30d984c3d37",
+       "action": "copied_for_migration",
+-      "activeSha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c",
++      "activeSha256": "10ab4f8746efd99ff4d77db4334a7bf94a73d8386d703fee42b0f5bcedee573f",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5737,7 +5737,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2",
+       "sourceSha256": "a118de825850361900521b57519743b5bb2c5b9148e281d781c7751ad55fc079",
+       "action": "copied_for_migration",
+-      "activeSha256": "1f471542f387123d7ec1e728c4a93d1f660eb4556c5c0491609f1ef566ba7d99",
++      "activeSha256": "52b9041059ad102e8d40f0a526c1915115c35e04e6db18d3eea9089895ec8c73",
+       "activeDiffersFromArchive": true
+     },
+     {
+-- 
+2.37.0.windows.1
+
+
+From dd8f5e4b66cd13acc3b8016a90daa50e08473ca0 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Tue, 15 Dec 2026 22:37:29 -0300
+Subject: [PATCH 3/3] binding: a path type's first step that is not found is
+ refused there
+
+Haiku, 15 December 2026, on Opus's ruling. path reports the first step it does not find: the first word where no scope names
+it, the member after it where it is no Structure, or the member that is missing in the middle or at the end; the slot is
+written to the walk field missing, and reached says the path applies. unknown refuses B1 at that slot (B9 where the word
+stands outside the first build), so the refusal names the word declared nowhere. A path that resolves decides nothing; a path
+that does not apply keeps the plain lookup. The control case path_middle_missing (@Calls\Missing\Host: entry) expects
+refused B1 at the middle word: the expected row is DERIVED from the slot-path convention and is provisional until the run
+confirms it. Not published; the binding runs after Part 1.
+
+Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01L8CxsyMHZh6BvUnkLLvuR8
+---
+ lmx-dev/kernel-3/kernel/binding.lm2           | 39 ++++++++++++++++---
+ lmx-dev/kernel-3/kernel/layout.lm2            |  4 +-
+ lmx-dev/kernel-3/tests/binding-reference.txt  | 11 ++++++
+ lmx-dev/kernel-draft/kernel/binding.lm2       | 39 ++++++++++++++++---
+ lmx-dev/kernel-draft/kernel/layout.lm2        |  4 +-
+ .../kernel-draft/tests/binding-reference.txt  | 11 ++++++
+ .../astra/kernel-draft/kernel/binding.lm2     | 39 ++++++++++++++++---
+ .../astra/kernel-draft/kernel/layout.lm2      |  4 +-
+ .../kernel-draft/tests/binding-reference.txt  | 11 ++++++
+ .../astra/kernel_draft_alignment.json         | 12 +++---
+ .../redesign/astra/restoration_manifest.json  | 18 ++++-----
+ 11 files changed, 159 insertions(+), 33 deletions(-)
+
+diff --git a/lmx-dev/kernel-3/kernel/binding.lm2 b/lmx-dev/kernel-3/kernel/binding.lm2
+index 43d879952..15c8ae05c 100644
+--- a/lmx-dev/kernel-3/kernel/binding.lm2
++++ b/lmx-dev/kernel-3/kernel/binding.lm2
+@@ -2496,8 +2496,21 @@ Binding:
+                 return: -1
+             walk\coded := 0
+             current :@KernelLmx 0
+-            if: Binding\walk_word_container_first\lookup(walk base list items + back) > 0 && walk\kind = Binding\denotes\structure && walk\slot != 0
++            # missing is the slot of the first step the path does not find: the first word where no scope names it, the member after it where it is no Structure, 0 where all are found
++            missing :@@ 0
++            found_base :int Binding\walk_word_container_first\lookup(walk base list items + back)
++            if: found_base < 0
++                Binding\walk_held_to_int\restore(walk held)
++                return: -1
++            if: found_base = 0
++                missing := items + back
++            if: found_base != 0 && walk\kind = Binding\denotes\structure && walk\slot != 0
+                 current := (cast: (@KernelLmx) (walk\slot)@)
++            if: current = 0 && missing = 0
++                if: back + 2U < at
++                    missing := items + (back + 2U)
++                if: back + 2U >= at
++                    missing := slot
+             i :size_t (back + 2U)
+             while: current != 0 && i < at
+                 word :@KernelLmx Names\arena_slot\lookup(arena items + i)
+@@ -2507,6 +2520,8 @@ Binding:
+                 current := 0
+                 if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_container_at_coded_to_int\declares(walk step_container Binding\arena_list_slot_to_size_t\index(arena step_container step) 0) = 2
+                     current := (cast: (@KernelLmx) step@)
++                if: current = 0 && missing = 0
++                    missing := items + i
+                 i := i + 2U
+             alias :@@ 0
+             alias_container :@KernelLmx 0
+@@ -2524,8 +2539,13 @@ Binding:
+                         alias_container := walk\container
+                     if: member_kind = Binding\denotes\structure
+                         model_member := (cast: (@KernelLmx) walk\slot@)
++                if: found_last = 0
++                    missing := slot
+             Binding\walk_held_to_int\restore(walk held)
+-            walk\reached := found_last
++            walk\reached := 1
++            walk\missing := missing
++            if: missing != 0
++                return: 0
+             if: alias = 0
+                 if: model_member != 0
+                     walk\shape := Binding\shapes\model
+@@ -2711,7 +2731,7 @@ Binding:
+                 return: -1
+             if: Builder\arena_word\base(arena base) != 0
+                 return: 0
+-            # a head that stands after a \ is the last word of a path: the path rules resolve it before a plain lookup refuses it; path is the one resolver
++            # a head that stands after a \ is the last word of a path: the path rules resolve it, and the first step they do not find is refused there; path is the one resolver
+             if: Printer\arena_name\composite(arena head) = 0 && container != 0
+                 at :size_t Binding\arena_list_slot_to_size_t\index(arena container slot)
+                 items :@@ (cast: (@@) container\storage)
+@@ -2721,13 +2741,22 @@ Binding:
+                         return: -1
+                     walk\container := container
+                     walk\reached := 0
++                    walk\missing := 0
+                     path_status :int Binding\walk_slot_to_int\path(walk slot)
+-                    path_reached :int walk\reached
++                    path_applies :int walk\reached
++                    path_missing :@@ walk\missing
+                     walk\reached := 0
++                    walk\missing := 0
+                     Binding\walk_held_to_int\restore(walk path_held)
+                     if: path_status < 0
+                         return: -1
+-                    if: path_reached != 0
++                    if: path_applies != 0
++                        if: path_missing != 0
++                            walk\refusal\rule := "B1"
++                            if: Binding\arena_name_to_int\outside(arena Names\arena_slot\lookup(arena path_missing)) != 0
++                                walk\refusal\rule := "B9"
++                            walk\refusal\slot := path_missing
++                            return: 1
+                         return: 0
+             held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+             if: held = 0
+diff --git a/lmx-dev/kernel-3/kernel/layout.lm2 b/lmx-dev/kernel-3/kernel/layout.lm2
+index f481ca1c2..3d64542cf 100644
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -659,8 +659,10 @@ layout:
+         target :@KernelLmx
+         alias :@@
+         alias_container :@KernelLmx
+-        # whether the last word of a path type was found in its Structure: path writes it after its restore, and unknown reads it; not in BindingHeld
++        # the RESULT slot of the resolver path, outside the pair: path writes reached (1 where the path applies) and missing (the slot of the first step it does
++        # not find, 0 where every step is found) after its restore; only path writes them, and the caller reads them at once and resets both
+         reached :int
++        missing :@@
+         typing :int
+         push_list :@KernelLmx
+         push_class :int, push_members :int, push_opening :int, push_typing :int, push_squared :int, push_yields :int, push_member :int
+diff --git a/lmx-dev/kernel-3/tests/binding-reference.txt b/lmx-dev/kernel-3/tests/binding-reference.txt
+index ba9662d7f..7eef84408 100644
+--- a/lmx-dev/kernel-3/tests/binding-reference.txt
++++ b/lmx-dev/kernel-3/tests/binding-reference.txt
+@@ -2108,3 +2108,14 @@ probe:
+ declaration @: -> variable input 0 0
+ declaration p -> variable input 0 0 0
+ declaration q -> variable input 0 0 1
++== path_middle_missing 133 15 0
++layout:
++    Calls:
++        Host:
++            int: n
++probe:
++    @Calls\Missing\Host: entry
++    return: int
++    run:
++        return: 0
++refused B1 0 2
+diff --git a/lmx-dev/kernel-draft/kernel/binding.lm2 b/lmx-dev/kernel-draft/kernel/binding.lm2
+index 43d879952..15c8ae05c 100644
+--- a/lmx-dev/kernel-draft/kernel/binding.lm2
++++ b/lmx-dev/kernel-draft/kernel/binding.lm2
+@@ -2496,8 +2496,21 @@ Binding:
+                 return: -1
+             walk\coded := 0
+             current :@KernelLmx 0
+-            if: Binding\walk_word_container_first\lookup(walk base list items + back) > 0 && walk\kind = Binding\denotes\structure && walk\slot != 0
++            # missing is the slot of the first step the path does not find: the first word where no scope names it, the member after it where it is no Structure, 0 where all are found
++            missing :@@ 0
++            found_base :int Binding\walk_word_container_first\lookup(walk base list items + back)
++            if: found_base < 0
++                Binding\walk_held_to_int\restore(walk held)
++                return: -1
++            if: found_base = 0
++                missing := items + back
++            if: found_base != 0 && walk\kind = Binding\denotes\structure && walk\slot != 0
+                 current := (cast: (@KernelLmx) (walk\slot)@)
++            if: current = 0 && missing = 0
++                if: back + 2U < at
++                    missing := items + (back + 2U)
++                if: back + 2U >= at
++                    missing := slot
+             i :size_t (back + 2U)
+             while: current != 0 && i < at
+                 word :@KernelLmx Names\arena_slot\lookup(arena items + i)
+@@ -2507,6 +2520,8 @@ Binding:
+                 current := 0
+                 if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_container_at_coded_to_int\declares(walk step_container Binding\arena_list_slot_to_size_t\index(arena step_container step) 0) = 2
+                     current := (cast: (@KernelLmx) step@)
++                if: current = 0 && missing = 0
++                    missing := items + i
+                 i := i + 2U
+             alias :@@ 0
+             alias_container :@KernelLmx 0
+@@ -2524,8 +2539,13 @@ Binding:
+                         alias_container := walk\container
+                     if: member_kind = Binding\denotes\structure
+                         model_member := (cast: (@KernelLmx) walk\slot@)
++                if: found_last = 0
++                    missing := slot
+             Binding\walk_held_to_int\restore(walk held)
+-            walk\reached := found_last
++            walk\reached := 1
++            walk\missing := missing
++            if: missing != 0
++                return: 0
+             if: alias = 0
+                 if: model_member != 0
+                     walk\shape := Binding\shapes\model
+@@ -2711,7 +2731,7 @@ Binding:
+                 return: -1
+             if: Builder\arena_word\base(arena base) != 0
+                 return: 0
+-            # a head that stands after a \ is the last word of a path: the path rules resolve it before a plain lookup refuses it; path is the one resolver
++            # a head that stands after a \ is the last word of a path: the path rules resolve it, and the first step they do not find is refused there; path is the one resolver
+             if: Printer\arena_name\composite(arena head) = 0 && container != 0
+                 at :size_t Binding\arena_list_slot_to_size_t\index(arena container slot)
+                 items :@@ (cast: (@@) container\storage)
+@@ -2721,13 +2741,22 @@ Binding:
+                         return: -1
+                     walk\container := container
+                     walk\reached := 0
++                    walk\missing := 0
+                     path_status :int Binding\walk_slot_to_int\path(walk slot)
+-                    path_reached :int walk\reached
++                    path_applies :int walk\reached
++                    path_missing :@@ walk\missing
+                     walk\reached := 0
++                    walk\missing := 0
+                     Binding\walk_held_to_int\restore(walk path_held)
+                     if: path_status < 0
+                         return: -1
+-                    if: path_reached != 0
++                    if: path_applies != 0
++                        if: path_missing != 0
++                            walk\refusal\rule := "B1"
++                            if: Binding\arena_name_to_int\outside(arena Names\arena_slot\lookup(arena path_missing)) != 0
++                                walk\refusal\rule := "B9"
++                            walk\refusal\slot := path_missing
++                            return: 1
+                         return: 0
+             held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+             if: held = 0
+diff --git a/lmx-dev/kernel-draft/kernel/layout.lm2 b/lmx-dev/kernel-draft/kernel/layout.lm2
+index f481ca1c2..3d64542cf 100644
+--- a/lmx-dev/kernel-draft/kernel/layout.lm2
++++ b/lmx-dev/kernel-draft/kernel/layout.lm2
+@@ -659,8 +659,10 @@ layout:
+         target :@KernelLmx
+         alias :@@
+         alias_container :@KernelLmx
+-        # whether the last word of a path type was found in its Structure: path writes it after its restore, and unknown reads it; not in BindingHeld
++        # the RESULT slot of the resolver path, outside the pair: path writes reached (1 where the path applies) and missing (the slot of the first step it does
++        # not find, 0 where every step is found) after its restore; only path writes them, and the caller reads them at once and resets both
+         reached :int
++        missing :@@
+         typing :int
+         push_list :@KernelLmx
+         push_class :int, push_members :int, push_opening :int, push_typing :int, push_squared :int, push_yields :int, push_member :int
+diff --git a/lmx-dev/kernel-draft/tests/binding-reference.txt b/lmx-dev/kernel-draft/tests/binding-reference.txt
+index ba9662d7f..7eef84408 100644
+--- a/lmx-dev/kernel-draft/tests/binding-reference.txt
++++ b/lmx-dev/kernel-draft/tests/binding-reference.txt
+@@ -2108,3 +2108,14 @@ probe:
+ declaration @: -> variable input 0 0
+ declaration p -> variable input 0 0 0
+ declaration q -> variable input 0 0 1
++== path_middle_missing 133 15 0
++layout:
++    Calls:
++        Host:
++            int: n
++probe:
++    @Calls\Missing\Host: entry
++    return: int
++    run:
++        return: 0
++refused B1 0 2
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2
+index 43d879952..15c8ae05c 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2
+@@ -2496,8 +2496,21 @@ Binding:
+                 return: -1
+             walk\coded := 0
+             current :@KernelLmx 0
+-            if: Binding\walk_word_container_first\lookup(walk base list items + back) > 0 && walk\kind = Binding\denotes\structure && walk\slot != 0
++            # missing is the slot of the first step the path does not find: the first word where no scope names it, the member after it where it is no Structure, 0 where all are found
++            missing :@@ 0
++            found_base :int Binding\walk_word_container_first\lookup(walk base list items + back)
++            if: found_base < 0
++                Binding\walk_held_to_int\restore(walk held)
++                return: -1
++            if: found_base = 0
++                missing := items + back
++            if: found_base != 0 && walk\kind = Binding\denotes\structure && walk\slot != 0
+                 current := (cast: (@KernelLmx) (walk\slot)@)
++            if: current = 0 && missing = 0
++                if: back + 2U < at
++                    missing := items + (back + 2U)
++                if: back + 2U >= at
++                    missing := slot
+             i :size_t (back + 2U)
+             while: current != 0 && i < at
+                 word :@KernelLmx Names\arena_slot\lookup(arena items + i)
+@@ -2507,6 +2520,8 @@ Binding:
+                 current := 0
+                 if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_container_at_coded_to_int\declares(walk step_container Binding\arena_list_slot_to_size_t\index(arena step_container step) 0) = 2
+                     current := (cast: (@KernelLmx) step@)
++                if: current = 0 && missing = 0
++                    missing := items + i
+                 i := i + 2U
+             alias :@@ 0
+             alias_container :@KernelLmx 0
+@@ -2524,8 +2539,13 @@ Binding:
+                         alias_container := walk\container
+                     if: member_kind = Binding\denotes\structure
+                         model_member := (cast: (@KernelLmx) walk\slot@)
++                if: found_last = 0
++                    missing := slot
+             Binding\walk_held_to_int\restore(walk held)
+-            walk\reached := found_last
++            walk\reached := 1
++            walk\missing := missing
++            if: missing != 0
++                return: 0
+             if: alias = 0
+                 if: model_member != 0
+                     walk\shape := Binding\shapes\model
+@@ -2711,7 +2731,7 @@ Binding:
+                 return: -1
+             if: Builder\arena_word\base(arena base) != 0
+                 return: 0
+-            # a head that stands after a \ is the last word of a path: the path rules resolve it before a plain lookup refuses it; path is the one resolver
++            # a head that stands after a \ is the last word of a path: the path rules resolve it, and the first step they do not find is refused there; path is the one resolver
+             if: Printer\arena_name\composite(arena head) = 0 && container != 0
+                 at :size_t Binding\arena_list_slot_to_size_t\index(arena container slot)
+                 items :@@ (cast: (@@) container\storage)
+@@ -2721,13 +2741,22 @@ Binding:
+                         return: -1
+                     walk\container := container
+                     walk\reached := 0
++                    walk\missing := 0
+                     path_status :int Binding\walk_slot_to_int\path(walk slot)
+-                    path_reached :int walk\reached
++                    path_applies :int walk\reached
++                    path_missing :@@ walk\missing
+                     walk\reached := 0
++                    walk\missing := 0
+                     Binding\walk_held_to_int\restore(walk path_held)
+                     if: path_status < 0
+                         return: -1
+-                    if: path_reached != 0
++                    if: path_applies != 0
++                        if: path_missing != 0
++                            walk\refusal\rule := "B1"
++                            if: Binding\arena_name_to_int\outside(arena Names\arena_slot\lookup(arena path_missing)) != 0
++                                walk\refusal\rule := "B9"
++                            walk\refusal\slot := path_missing
++                            return: 1
+                         return: 0
+             held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+             if: held = 0
+diff --git a/lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2 b/lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2
+index f481ca1c2..3d64542cf 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2
++++ b/lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2
+@@ -659,8 +659,10 @@ layout:
+         target :@KernelLmx
+         alias :@@
+         alias_container :@KernelLmx
+-        # whether the last word of a path type was found in its Structure: path writes it after its restore, and unknown reads it; not in BindingHeld
++        # the RESULT slot of the resolver path, outside the pair: path writes reached (1 where the path applies) and missing (the slot of the first step it does
++        # not find, 0 where every step is found) after its restore; only path writes them, and the caller reads them at once and resets both
+         reached :int
++        missing :@@
+         typing :int
+         push_list :@KernelLmx
+         push_class :int, push_members :int, push_opening :int, push_typing :int, push_squared :int, push_yields :int, push_member :int
+diff --git a/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt b/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
+index ba9662d7f..7eef84408 100644
+--- a/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
++++ b/lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt
+@@ -2108,3 +2108,14 @@ probe:
+ declaration @: -> variable input 0 0
+ declaration p -> variable input 0 0 0
+ declaration q -> variable input 0 0 1
++== path_middle_missing 133 15 0
++layout:
++    Calls:
++        Host:
++            int: n
++probe:
++    @Calls\Missing\Host: entry
++    return: int
++    run:
++        return: 0
++refused B1 0 2
+diff --git a/lmx-dev/redesign/astra/kernel_draft_alignment.json b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+index 760a2c34b..746e6a652 100644
+--- a/lmx-dev/redesign/astra/kernel_draft_alignment.json
++++ b/lmx-dev/redesign/astra/kernel_draft_alignment.json
+@@ -42,7 +42,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/binding.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/binding.lm2",
+       "previousActiveSha256": "570f8b06bb4aafd1c3e1683a1944e5bab2a786d31a2c87cdedf22ae030e88965",
+-      "sha256": "10ab4f8746efd99ff4d77db4334a7bf94a73d8386d703fee42b0f5bcedee573f"
++      "sha256": "b94556bdb0b78f8d1a16c0142c6fb156cbf0f8b247a8baef0d92934ec3513b27"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/binding_control.lm2",
+@@ -270,7 +270,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/layout.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
+       "previousActiveSha256": "38f46640968bc850b604ee001e79226b2711691cb3aa7ff48c83a03fd355f469",
+-      "sha256": "52b9041059ad102e8d40f0a526c1915115c35e04e6db18d3eea9089895ec8c73"
++      "sha256": "a8a62fd817a8e19e46629e77ccf8caa387c7fcf4a9715ace963e253e17d2db75"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/kernel/literal.lm2",
+@@ -654,7 +654,7 @@
+       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "previousActiveSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
+-      "sha256": "b66c7fb72eecd173aac73ca95d646df0fcc2705738d5886aeb5bbb4b34a4bc7d"
++      "sha256": "992322119170720b76849723e2925a5ef4cd603e046b0807cc1901c18e3fe6f7"
+     },
+     {
+       "target": "lmx-dev/kernel-draft/tests/binding.lm2",
+@@ -1325,7 +1325,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/binding.lm2",
+       "previousActiveSha256": "9c8b072bdac453ec3194e272e9a73f59d6253c7514aa804f61b14542d12cb294",
+-      "sha256": "10ab4f8746efd99ff4d77db4334a7bf94a73d8386d703fee42b0f5bcedee573f"
++      "sha256": "b94556bdb0b78f8d1a16c0142c6fb156cbf0f8b247a8baef0d92934ec3513b27"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding_control.lm2",
+@@ -1553,7 +1553,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2",
+       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
+       "previousActiveSha256": "adb7c180a4d2019835310712564468e353a188bf729bfaa41d4eed0ca4ca7486",
+-      "sha256": "52b9041059ad102e8d40f0a526c1915115c35e04e6db18d3eea9089895ec8c73"
++      "sha256": "a8a62fd817a8e19e46629e77ccf8caa387c7fcf4a9715ace963e253e17d2db75"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/literal.lm2",
+@@ -1937,7 +1937,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
+       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "previousActiveSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+-      "sha256": "b66c7fb72eecd173aac73ca95d646df0fcc2705738d5886aeb5bbb4b34a4bc7d"
++      "sha256": "992322119170720b76849723e2925a5ef4cd603e046b0807cc1901c18e3fe6f7"
+     },
+     {
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding.lm2",
+diff --git a/lmx-dev/redesign/astra/restoration_manifest.json b/lmx-dev/redesign/astra/restoration_manifest.json
+index 5147b8719..4cf08821e 100644
+--- a/lmx-dev/redesign/astra/restoration_manifest.json
++++ b/lmx-dev/redesign/astra/restoration_manifest.json
+@@ -1969,7 +1969,7 @@
+       "target": "lmx-dev/kernel-3/kernel/binding.lm2",
+       "sourceSha256": "5a909f8aa9c03e390fd1c3ecec42cfa1681fa8a0e0614b7ea7011a92811dbd37",
+       "action": "copied_for_migration",
+-      "activeSha256": "10ab4f8746efd99ff4d77db4334a7bf94a73d8386d703fee42b0f5bcedee573f",
++      "activeSha256": "b94556bdb0b78f8d1a16c0142c6fb156cbf0f8b247a8baef0d92934ec3513b27",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -2257,7 +2257,7 @@
+       "target": "lmx-dev/kernel-3/kernel/layout.lm2",
+       "sourceSha256": "a118de825850361900521b57519743b5bb2c5b9148e281d781c7751ad55fc079",
+       "action": "copied_for_migration",
+-      "activeSha256": "52b9041059ad102e8d40f0a526c1915115c35e04e6db18d3eea9089895ec8c73",
++      "activeSha256": "a8a62fd817a8e19e46629e77ccf8caa387c7fcf4a9715ace963e253e17d2db75",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -2745,7 +2745,7 @@
+       "target": "lmx-dev/kernel-3/tests/binding-reference.txt",
+       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+       "action": "copied_for_migration",
+-      "activeSha256": "b66c7fb72eecd173aac73ca95d646df0fcc2705738d5886aeb5bbb4b34a4bc7d",
++      "activeSha256": "992322119170720b76849723e2925a5ef4cd603e046b0807cc1901c18e3fe6f7",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -3657,7 +3657,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/binding.lm2",
+       "sourceSha256": "e86be6173bcbd88277c24ac032ffc6638eab274ee8d4b4bac1c9db6395a67541",
+       "action": "copied_for_migration",
+-      "activeSha256": "10ab4f8746efd99ff4d77db4334a7bf94a73d8386d703fee42b0f5bcedee573f",
++      "activeSha256": "b94556bdb0b78f8d1a16c0142c6fb156cbf0f8b247a8baef0d92934ec3513b27",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -3945,7 +3945,7 @@
+       "target": "lmx-dev/kernel-draft/kernel/layout.lm2",
+       "sourceSha256": "759f70f3af23735032d644b050b685c0a1be00f0d684d32a9bfa186087510523",
+       "action": "copied_for_migration",
+-      "activeSha256": "52b9041059ad102e8d40f0a526c1915115c35e04e6db18d3eea9089895ec8c73",
++      "activeSha256": "a8a62fd817a8e19e46629e77ccf8caa387c7fcf4a9715ace963e253e17d2db75",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -4433,7 +4433,7 @@
+       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
+       "sourceSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
+       "action": "copied_for_migration",
+-      "activeSha256": "b66c7fb72eecd173aac73ca95d646df0fcc2705738d5886aeb5bbb4b34a4bc7d",
++      "activeSha256": "992322119170720b76849723e2925a5ef4cd603e046b0807cc1901c18e3fe6f7",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5449,7 +5449,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2",
+       "sourceSha256": "9330b006052c80a93ba0bc5bf587d94e1469f4a418c944dbeebfc30d984c3d37",
+       "action": "copied_for_migration",
+-      "activeSha256": "10ab4f8746efd99ff4d77db4334a7bf94a73d8386d703fee42b0f5bcedee573f",
++      "activeSha256": "b94556bdb0b78f8d1a16c0142c6fb156cbf0f8b247a8baef0d92934ec3513b27",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -5737,7 +5737,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2",
+       "sourceSha256": "a118de825850361900521b57519743b5bb2c5b9148e281d781c7751ad55fc079",
+       "action": "copied_for_migration",
+-      "activeSha256": "52b9041059ad102e8d40f0a526c1915115c35e04e6db18d3eea9089895ec8c73",
++      "activeSha256": "a8a62fd817a8e19e46629e77ccf8caa387c7fcf4a9715ace963e253e17d2db75",
+       "activeDiffersFromArchive": true
+     },
+     {
+@@ -6225,7 +6225,7 @@
+       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
+       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
+       "action": "copied_for_migration",
+-      "activeSha256": "b66c7fb72eecd173aac73ca95d646df0fcc2705738d5886aeb5bbb4b34a4bc7d",
++      "activeSha256": "992322119170720b76849723e2925a5ef4cd603e046b0807cc1901c18e3fe6f7",
+       "activeDiffersFromArchive": true
+     },
+     {
+-- 
+2.37.0.windows.1
+

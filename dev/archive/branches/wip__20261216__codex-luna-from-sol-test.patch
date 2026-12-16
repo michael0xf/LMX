@@ -1,0 +1,72 @@
+# Archive of the worktree codex-luna-from-sol-test (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/luna-from-sol-test/LMX
+# HEAD at removal: 8cb50ef4379941a5be262425f94e1ce2cf9fba02 WIP D2 (slice b): a bare pointer operand is read by its position
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 0 (their format-patch follows).
+# Tracked uncommitted changes: yes (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== uncommitted tracked changes (git diff HEAD) ===
+diff --git a/work_status.md b/work_status.md
+index d9338be8d..8f4e5540a 100644
+--- a/work_status.md
++++ b/work_status.md
+@@ -2,6 +2,57 @@
+ 
+ Раз в три часа по команде Astra Luna готовит и публикует сводку LMX. Здесь указаны задачи, исполнители, ветки, пути, проверки и препятствия. Передача Sol от 11 декабря сохранена ниже.
+ 
++## ASTRA-LMX-20261215T205538Z — сводка на 15 декабря 2026, 17:55:38 (Сан-Паулу)
++
++Номинальный срез — 17:55:38 BRT. Windows Git и MCP сверены до 18:04 BRT, поздние ответы владельцев помечены отдельно. `origin/main` на момент повторного `fetch` — `8cb50ef4379941a5be262425f94e1ce2cf9fba02`. Новые сборки и тесты не запускались. WSL не вызывался, поскольку актуальный GO Haiku отсутствует. Текущий статус WSL поэтому не подтверждён. Сводка основана на прямых ответах, локальных квитанциях и read-only описи Windows, а не является полной инвентаризацией всех незаписанных задач.
++
++### Краткий баланс
++
++- С прошлого опубликованного среза пять завершённых и опубликованных результатов: B1, DATA-contract/D6b, удаление 18 expression-кейсов по решению R2, карта отказов 27-entry net и план C4. Кроме них в `main` опубликованы два явно незавершённых D2 WIP-среза.
++- В перечне открытых работ 11 направлений: Terra D1, CASES review, Haiku D2, Sonnet C7, Printer/C4, names-index, kind, performance/probes, Luna CASTDOCS, Opus WSL-FULL и Luna WSL sync. Семь ожидают зависимость, слот или GO: D1 connection, Terra roundtrip gate, Printer/C4, names-index slot, CASTDOCS, WSL-FULL и WSL sync. В счёт входят отдельные ворота, это не общий счёт всего проекта.
++- Четыре чистые Windows-копии сопровождения проверены на точном `origin/main`: Haiku `haiku-f1-8cb`, Astra `astra-k3-progress` и `astra-occ-1213`, а также дерево этой сводки `luna-from-sol-test`. Все на `8cb50ef`, без изменений. Два дерева Astra и дерево Luna были fast-forward до этой основы, sparse-настройки Astra сохранены. Другие чистые либо pinned worktrees автоматически не обновлялись.
++- Для уточнения сведений ожидаются ответы Opus, Haiku и Sonnet по ID ниже. У Terra запрошено уточнение нового расхождения между owner update и локальным HEAD.
++
++### Main и опубликованные изменения
++
++За период main перешёл с `9b5543fe2` на `8cb50ef43`. В числе опубликованных результатов:
++
++- `99bc0c709` — Binding DATA contract и D6b scope. `3b76e1d64` и предшествующие ему коммиты содержат B1 lookup-проверки и отдельные negative controls.
++- `acd9e7faf` — по решению R2 удалены 18 expression-кейсов с numeric user priority.
++- `9553ee51e` — карта 98 отказов 27-entry net по десяти классам причин.
++- `82f630e35` — план C4/S3A и три подтверждённых решения Opus. Код C4 ещё ждёт зелёной проверки Printer.
++- `5ec0101de` и `8cb50ef43` — D2 slices a и b. Оба коммита помечены WIP и не означают полной приёмки D2.
++- `31dccd3b4` — правила настроек сообщений между Codex-чатами.
++
++### Открытые направления
++
++1. **Terra — D1, отдельные кадры вызова.** Позднее Terra сверила reflog и исправила время своего прежнего ответа: на 17:55:38 BRT HEAD был `cf186aba8` (коммит в 17:55:07), `293d14e3b5a3` появился в 17:56:36, а `b4e9578dd193` — в 18:02:44. Поздняя read-only опись около 18:04 показала `b4e9578dd193`, чистый статус, 40 ahead / 8 behind `origin/main`. На точный момент среза dirty status неизвестен, отдельной квитанции или постоянного журнала нет. Terra подтвердила эти времена по Git reflog в ответе на `ASTRA-LMX-20261215T205538Z-TERRA-PATH`. Дерево не обновляла.
++
++   Отдельные pinned ворота не доказывают полный D1. `terra-d1-main-9553/LMX` на `6474fb92aeb5` имеет static `20261215-172626-2af15c7cf43a` и translate `20261215-172902-5efd8287185b`, оба PASS, `stale=false`, GCC и ShapePreparationCheck завершились с кодом 0. Квитанции лежат в `C:/Users/mtkra/.codex/worktrees/terra-d1-main-9553/LMX/dev/k3-frames/terra/shared-relation-gate-647/`. `terra-d1-mask-gate/LMX` на `9ebd5e4843f5` имеет static `20261215-173615-e8e20fc96ad0`, translate `20261215-173833-db48add9abad`, GCC и ShapePreparationCheck PASS. Это подтверждает запись writer и текст, но не L1 roundtrip. `terra-d1-roundtrip-gate/LMX` на `aef5147138e6` подготовлен, не запущен, ожидает Haiku. Полный D1, p01–p04, F, escape и native roundtrip остаются незапущенными.
++
++2. **Terra — CASES manual review.** Batch на Windows snapshot `C:/Users/mtkra/AppData/Local/Temp/terra-cases-e31-kpfdfvzq` завершил 71/71 входов с exit 0. Это распакованный snapshot на `e31c205993567d308ff8fed91343b898c38bbd9b`, не Git worktree. Квитанции — `reports/<case>/receipt.json`, доказательство входов — `reports/source-evidence.json`. Merge-отчёт `merged-sibling-frame.json` имеет SHA256 `9dc5e0d3e9d5504eec055f9611f6481e7c559418a3255acc7e6cdc14c0fa3161`, missing=0, 19 unresolved, 12 opaque. Merge завершился exit 1 из-за неполного покрытия двух recursive contexts, а не из-за провала 71 запуска. Следующий шаг — ручной разбор unresolved/opaque по указанию Opus.
++
++3. **Haiku — D2 и последующие прогоны.** Локальная Windows-копия `C:/Nyasha_Planet/worktrees/haiku-d2-3b76` была на detached `49f4aee01348`, чистая, 2 коммита впереди и 2 позади `origin/main`. Переводы binding/expression для D0, D1 и D2 прошли по два случая каждый, `stale=false`, квитанции `20261215-170440-2fc18edcc8fb`, `20261215-171250-6c0eb8144db4`, `20261215-171851-b824efd623c6` в `C:/Nyasha_Planet/LMX/build/lmx_dev/coordinated-windows-runs/`. Это не подтверждает native приёмку. Другой кандидат `haiku-rebuild-0758` на `5dd081fccb07` чистый, 12 ahead / 23 behind, но Opus ранее не принял его и запретил перенос до полного net и native сравнения. Не обновляла ни один кандидат.
++
++4. **Sonnet — C7, Printer, names-index, kind и измерения.** Локальная опись показала чистые detached деревья `C:/Nyasha_Planet/worktrees/k3-c7` на `6d263e64d4c3` (1 ahead / 11 behind), `k3-print` на `a4fce4a78f46` (1 ahead / 14 behind), `k3-names3` на `7ed4a9a61b78` (1 ahead / 14 behind) и `k3-kind2` на `d790e98e5cea` (2 ahead / 0 behind). `k3-map` на `76cf00a54bed` чистый, 2 ahead / 14 behind, хранит C4 plan, который уже есть в main. Ранее Sonnet сообщал, что C7 и Printer приняты чтением, но не запускались, names-index прошёл только static, kind был только на стадии чтения. Расхождение по текущему worktree kind и актуальному SHA включено в прямой запрос Sonnet. Все перечисленные деревья сохранены без fast-forward.
++
++   В `k3-perf`, `k3-perf2` и `k3-probe` имеются локальные scratch-правки печатных тестов. Их нельзя включать в публикацию. C4 реализация остаётся зависимой от зелёного Printer batch. Подтверждения Sonnet по текущим путям, состоянию и журналам пока нет.
++
++5. **Luna — CASTDOCS.** Windows worktree `C:/Users/mtkra/.codex/worktrees/luna-k3-castdocs-carry/LMX` закреплён на `d1098330e538`, сейчас 35 позади main, восемь изменённых путей, без собственных коммитов. Незакоммиченные файлы: два canonical `.lm3` примера в `docs/core_catalog/examples/`, четыре `html/operators` страницы, `tests/parser/current/t236_h01_cast_path_operand.lmx` и `t236_h06_exact_name_path.lmx`. Haiku сообщил, что предыдущее окно выполнило только `build_site_index --refresh-adapter-help`; `build_method_help`, `merge_doc_examples --site` и приёмки не завершены. Дерево оставлено как есть. Публиковать пока нечего.
++
++6. **Opus — полная WSL-приёмка.** В последней информации Haiku на 17:03 BRT WSL-FULL ещё не был начат. Более позднего прямого подтверждения Opus и GO для чтения WSL нет. Запрошены актуальный pin, полный путь запуска и журналы по `ASTRA-LMX-20261215T205538Z-OPUS-PATH`. Ранее объявленный, но не подтверждённый текущим запуском wrapper — `C:/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/b79b4933-abc1-4eae-98f7-6361633964ee/scratchpad/wsl_n/wsl_full.sh`, предполагаемые WSL-логи — `/opt/apps/LMX/build/opus-runs/k3-full-g1*.log`. Это плановые пути, а не подтверждение, что запуск состоялся. В плане `work_plan.md#kernel-3-state-20261215` по-прежнему записан старый результат приёмки на `a7c2a325d`: 51/71 проходов и 19 отказов. Он не является текущим результатом на `8cb50ef`.
++
++7. **Luna — WSL sync/inventory.** `wsl.exe` не запускался. В предыдущих сообщениях Haiku давал WAIT до завершения WSL-FULL Opus, остановки Ubuntu и свободной памяти не ниже установленного порога. На номинальный срез текущего GO нет. Состояние WSL-копии после последней подтверждённой ревизии поэтому остаётся неизвестным. Часовой sync принадлежит существующему расписанию Astra. Отдельный таймер Luna не создавался.
++
++### Pull и препятствия
++
++После fetch четыре перечисленные чистые Windows-копии сопровождения находятся на `8cb50ef4379941a5be262425f94e1ce2cf9fba02`. Shared checkout `C:/Nyasha_Planet/LMX` не трогала: он остаётся на `ee4a1af36c0e`, имеет 331 modified/untracked запись, один локальный коммит и 163 коммита отставания от main. Fast-forward невозможен, ранее обнаружен committed конфликт в `AGENTS.md`. Другие кандидаты с незакоммиченными или untracked gate-артефактами, отставшие проверки и evidence-only pins не обновлялись. Это сохраняет снимки и чужую работу.
++
++Живой `lmx-dev service_status` на общей Windows-копии вернул `stale=false`, `pipelineBusy=false`, `compilerWindow=closed`, worker PID `7376`. Указанный backend поддерживает только частичный `python-bootstrap`; полный kernel-3 runtime acceptance ожидает WSL и не предоставляется этим MCP транспортом. Следовательно, зелёный service status не заменяет нативную приёмку.
++
++### Прямые уточнения и ограничения
++
++Через почтальера одним сообщением запрошены текущие пути, SHA, статус и логи у Opus (`ASTRA-LMX-20261215T205538Z-OPUS-PATH`), Haiku (`…-HAIKU-PATH`) и Sonnet (`…-SONNET-PATH`). Ответы не поступили к публикации. Terra подтвердила SHA на номинальном срезе и отсутствие точной квитанции dirty status. Если поздние ответы остальных владельцев придут, передать их Astra и внести только в следующую сводку по её отдельной команде. WSL остаётся непроверенным из-за отсутствия GO Haiku.
+ ## ASTRA-LMX-20261215T175435Z — сводка на 15 декабря 2026, 14:54:35 (Сан-Паулу)
+ 
+ Срез составлен по готовым сообщениям Opus, Sonnet, Terra и Haiku, Git, предыдущему MCP `service_status` и имеющимся отчётам. Сама сводка не запускала проверок или сборок. На срезе в отдельном окне шёл ранее разрешённый набор CASTDOCS. Для этого отчёта WSL не вызывался, поэтому состояние WSL-копии не обновлено.

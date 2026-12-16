@@ -1,0 +1,1058 @@
+# Archive of the worktree codex-luna-k2-profile-isolation (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/luna-k2-profile-isolation/LMX
+# HEAD at removal: ce4e1f435d1031c9aff285c9e45f93f34e3a6e44 WIP: isolate source catalogue profiles and results
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 1 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From ce4e1f435d1031c9aff285c9e45f93f34e3a6e44 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:20:23 -0300
+Subject: [PATCH] WIP: isolate source catalogue profiles and results
+
+---
+ tools/astra_mcp/tool_registry.py              |   5 +-
+ tools/lmx_dev/__main__.py                     |   6 +-
+ tools/lmx_dev/catalogue_export.py             |  20 +-
+ tools/lmx_dev/graph_tools.py                  | 158 ++++++++-
+ tools/lmx_dev/new_sources.py                  |   2 +-
+ tools/lmx_dev/runner.py                       |   3 +-
+ tools/lmx_dev/server.py                       |   6 +-
+ tools/lmx_dev/source_catalogue.py             | 326 ++++++++++++++++--
+ .../tests/test_source_catalogue_profiles.py   | 210 +++++++++++
+ tools/lmx_dev/worker.py                       |   3 +-
+ 10 files changed, 678 insertions(+), 61 deletions(-)
+ create mode 100644 tools/lmx_dev/tests/test_source_catalogue_profiles.py
+
+diff --git a/tools/astra_mcp/tool_registry.py b/tools/astra_mcp/tool_registry.py
+index d05e28ee3..329792202 100644
+--- a/tools/astra_mcp/tool_registry.py
++++ b/tools/astra_mcp/tool_registry.py
+@@ -54,7 +54,10 @@ TOOLS = [
+     tool("query_catalogue", "Read current graph facts with the backend's named query or bounded read-only "
+          "SELECT. Existing authorizer, timeout, stale-file checks and pagination apply; no arbitrary SQL writes.",
+          {"query": TEXT(), "parameters": {"type": ["object", "null"], "default": None}, "sql": TEXT(),
+-          **PAGE, "timeout_ms": NUMBER(1000)}),
++          **PAGE, "timeout_ms": NUMBER(1000), "tree_root": TEXT("lmx-dev/kernel-draft"),
++          "data_model": {"type": ["string", "null"], "enum": ["lp64", "llp64", "ilp32", None], "default": None},
++          "target_os": {"type": ["string", "null"], "enum": ["linux", "win", None], "default": None},
++          "result_id": {"type": ["string", "null"], "default": None}}),
+     tool("check_doc_examples", "Parse LMX Markdown fences with the existing bootstrap syntax parser and "
+          "its exact invalid-example exceptions. No execution. Parsing is not a claim of semantic/runtime correctness.",
+          {"files": deepcopy(FILES), **PAGE}, ["files"]),
+diff --git a/tools/lmx_dev/__main__.py b/tools/lmx_dev/__main__.py
+index 8057df1fa..098781dda 100644
+--- a/tools/lmx_dev/__main__.py
++++ b/tools/lmx_dev/__main__.py
+@@ -82,6 +82,9 @@ def main() -> int:
+     query.add_argument("--sql", default="")
+     query.add_argument("--timeout-ms", type=int, default=1000)
+     query.add_argument("--tree-root", default="lmx-dev/kernel-draft")
++    query.add_argument("--data-model", choices=["lp64", "llp64", "ilp32"])
++    query.add_argument("--target-os", choices=["linux", "win"])
++    query.add_argument("--result-id")
+     examples = sub.add_parser("check-doc-examples", aliases=["check_doc_examples"], help="Parse Markdown code fences")
+     examples.add_argument("files", nargs="+")
+     difference = sub.add_parser("graph-diff", aliases=["graph_diff"], help="Compare graphs from two Git revisions")
+@@ -127,7 +130,8 @@ def main() -> int:
+                 if not isinstance(parameters, dict):
+                     raise ValueError("Named query parameters must be a JSON object")
+                 result = graph.query_catalogue(args.query, parameters, args.sql, args.offset,
+-                                               args.limit, args.timeout_ms, args.tree_root)
++                                               args.limit, args.timeout_ms, args.tree_root,
++                                               args.data_model, args.target_os, args.result_id)
+             elif args.command == "check-doc-examples":
+                 result = graph.check_doc_examples(args.files, args.offset, args.limit)
+             else:
+diff --git a/tools/lmx_dev/catalogue_export.py b/tools/lmx_dev/catalogue_export.py
+index 108c0aed0..1eb84f306 100644
+--- a/tools/lmx_dev/catalogue_export.py
++++ b/tools/lmx_dev/catalogue_export.py
+@@ -22,10 +22,11 @@ _STRING_TOKEN = re.compile(r'["\\]')
+ class _FileArray:
+     """Frame each JSON object before decoding it with the standard library."""
+ 
+-    def __init__(self, stream: TextIO, buffer: str, position: int):
++    def __init__(self, stream: TextIO, buffer: str, position: int, metadata: dict | None = None):
+         self.stream = stream
+         self.buffer = buffer
+         self.position = position
++        self.metadata = metadata if metadata is not None else {}
+ 
+     def _read_chunk(self) -> bool:
+         self.buffer = self.stream.read(_CHUNK)
+@@ -92,12 +93,15 @@ class _FileArray:
+         if not trailing.startswith(","):
+             raise ValueError("Expected the end of the source graph export")
+         metadata = json.loads("{" + trailing[1:])
++        if not isinstance(metadata, dict):
++            raise ValueError("Source graph export metadata must be an object")
+         if "files" in metadata or "format" in metadata:
+             raise ValueError("Repeated source graph header")
++        self.metadata.update(metadata)
+ 
+ 
+ @contextmanager
+-def open_export(path: Path):
++def open_export(path: Path, strict: bool = False):
+     """Stream the format and files header emitted by the bootstrap producers."""
+     with path.open(encoding="utf-8-sig") as stream:
+         try:
+@@ -106,7 +110,15 @@ def open_export(path: Path):
+             first = ""
+         header = _HEADER.match(first)
+         if header is not None:
+-            yield {"format": FORMAT, "files": _FileArray(stream, first, header.end()).files()}
++            metadata = {}
++            files = _FileArray(stream, first, header.end(), metadata)
++            yield {"format": FORMAT, "files": files.files(), "metadata": metadata}
+         else:
++            if strict:
++                raise ValueError("Verified source graph export must use the canonical streaming header")
+             # Retain compatibility with older exports and alternative key orders.
+-            yield json.loads(path.read_bytes())
++            data = json.loads(path.read_bytes())
++            if isinstance(data, dict):
++                data.setdefault("metadata", {key: value for key, value in data.items()
++                                              if key not in ("format", "files")})
++            yield data
+diff --git a/tools/lmx_dev/graph_tools.py b/tools/lmx_dev/graph_tools.py
+index 41f5d46df..aab897b8d 100644
+--- a/tools/lmx_dev/graph_tools.py
++++ b/tools/lmx_dev/graph_tools.py
+@@ -5,6 +5,7 @@ from itertools import chain
+ import json
+ import os
+ from pathlib import Path
++import re
+ import subprocess
+ import sys
+ import threading
+@@ -19,6 +20,23 @@ from .source_catalogue import SourceCatalogue,producer_hash,page
+ from .tree_selection import DEFAULT_TREE,KERNEL2_TREE,select_tree
+ 
+ 
++_SHA256 = re.compile(r'^[0-9a-f]{64}$')
++_TARGET_COVERAGE_FIELDS = {
++    'resultId','entry','primary','phase','physicalGraph','secondary','projectionAvailable',
++    'observedOtherOsBranches','branchInventory','sourceTextHashes','sourceHashKind','rawSourceHashes',
++}
++
++
++def _file_sha256(path):
++    digest=hashlib.sha256();size=0
++    with path.open('rb') as stream:
++        while True:
++            block=stream.read(1024*1024)
++            if not block:break
++            digest.update(block);size+=len(block)
++    return size,digest.hexdigest()
++
++
+ class ScopeConflict(ValueError):
+     def __init__(self, reason, message, **options):
+         super().__init__(message)
+@@ -98,28 +116,140 @@ class GraphTools:
+             names.append(actual.relative_to(self.root).as_posix())
+         return names,entry,model,manifests
+ 
+-    def ingest_export(self,path,request):
++    def _artifact_path(self,path,request):
++        def absolute(value):
++            candidate=Path(value)
++            if not candidate.is_absolute():candidate=self.root/candidate
++            return Path(os.path.abspath(candidate))
++        if request.get('catalogue_output'):
++            expected=absolute(request['catalogue_output'])
++            if request.get('output') and expected.parent!=absolute(request['output']).parent:
++                raise ValueError('Catalogue artifact must be a sibling of the worker output')
++        elif request.get('output'):
++            expected=absolute(request['output']).parent/'catalogue.json'
++        else:
++            raise ValueError('Worker request has no run-local catalogue path')
++        candidate=absolute(path)
++        if candidate!=expected or candidate.name!='catalogue.json':
++            raise ValueError('Catalogue artifact must be the fixed run-local catalogue.json')
++        if not candidate.is_relative_to(self.root) or candidate.resolve()!=candidate:
++            raise ValueError('Catalogue artifact must stay inside the project without links')
++        if not candidate.is_file():
++            raise ValueError('Catalogue artifact is missing')
++        return candidate
++
++    def _verified_coverage(self,coverage,request,mapping,hashes):
++        if not isinstance(coverage,dict) or set(coverage)!=_TARGET_COVERAGE_FIELDS:
++            raise ValueError('Worker target coverage has an unsupported schema')
++        primary=coverage.get('primary')
++        if (not isinstance(primary,dict) or set(primary)!={'dataModel','targetOs'}
++                or primary.get('dataModel') not in ('lp64','llp64','ilp32')
++                or primary.get('targetOs') not in ('linux','win')):
++            raise ValueError('Worker target coverage has no supported primary profile')
++        if (coverage.get('phase') not in ('static','translate')
++                or coverage.get('physicalGraph')!='primary-only'
++                or coverage.get('secondary')!='not-translated'
++                or coverage.get('projectionAvailable') is not True
++                or coverage.get('branchInventory')!='selected-path-only'
++                or coverage.get('sourceHashKind')!='utf8-sig+universal-newlines'
++                or not isinstance(coverage.get('observedOtherOsBranches'),list)
++                or not all(isinstance(item,str) for item in coverage['observedOtherOsBranches'])):
++            raise ValueError('Worker target coverage does not describe a complete primary graph projection')
++        result_id=coverage.get('resultId')
++        try:parsed_id=uuid.UUID(result_id) if isinstance(result_id,str) else None
++        except (ValueError,AttributeError):parsed_id=None
++        if parsed_id is None or parsed_id.version!=4 or str(parsed_id)!=result_id.lower():
++            raise ValueError('Worker target coverage has no UUIDv4 result identity')
++        entry=coverage.get('entry')
++        if not isinstance(entry,str) or not entry or '\0' in entry:
++            raise ValueError('Worker target coverage has no selected entry')
++        if coverage.get('phase')!=request.get('phase') or entry!=request.get('entry',''):
++            raise ValueError('Worker target coverage differs from the selected phase or entry')
++        model=request.get('data_model',request.get('dataModel'))
++        target_os=request.get('target_os',request.get('targetOs'))
++        if (primary['dataModel'],primary['targetOs'])!=(model,target_os):
++            raise ValueError('Worker target coverage differs from the selected data_model/target_os pair')
++        raw=coverage.get('rawSourceHashes');text=coverage.get('sourceTextHashes')
++        if (not isinstance(raw,dict) or not isinstance(text,dict) or not mapping
++                or set(mapping)!=set(raw) or set(mapping)!=set(text)
++                or set(mapping.values())!=set(hashes)):
++            raise ValueError('Worker target coverage does not cover the selected source mapping')
++        for logical_name,project_name in mapping.items():
++            if (not isinstance(logical_name,str) or not logical_name or '\0' in logical_name
++                    or Path(logical_name).is_absolute() or any(part in ('','..') for part in logical_name.replace('\\','/').split('/'))
++                    or not isinstance(project_name,str) or not _SHA256.fullmatch(str(raw.get(logical_name,'')))
++                    or not _SHA256.fullmatch(str(text.get(logical_name,'')))):
++                raise ValueError('Worker target coverage contains an invalid source hash entry')
++            if raw[logical_name]!=hashes.get(project_name):
++                raise ValueError('Worker raw source hash differs from the selected input snapshot: '+project_name)
++            source=self._path(project_name)
++            try:
++                normalized=source.read_text(encoding='utf-8-sig')
++            except (OSError,UnicodeError) as error:
++                raise ValueError('Cannot verify normalized source text: '+project_name) from error
++            normalized_hash=hashlib.sha256(normalized.encode('utf-8')).hexdigest()
++            if text[logical_name]!=normalized_hash:
++                raise ValueError('Worker normalized source hash differs from the selected input: '+project_name)
++        return coverage
++
++    def ingest_export(self,path,request,worker_result=None):
+         mapping=request.get('sourceMapping',{})
+         hashes={}
+         for name,value in request.get('sourceHashes',{}).items():
+             p=Path(name)
+-            if p.is_absolute():p=p.resolve().relative_to(self.root)
++            if p.is_absolute():
++                try:p=p.resolve().relative_to(self.root)
++                except ValueError as error:raise ValueError('Source hash path escapes the project') from error
+             hashes[p.as_posix()]=value
++        if not isinstance(mapping,dict) or not isinstance(hashes,dict):
++            raise ValueError('Worker source mapping and hashes must be objects')
+         producer=request.get('producer')
+         if not producer or producer!=producer_hash(self.root):raise ValueError('Bootstrap producer changed before catalogue publication')
+         selected=request.get('treeRoot',DEFAULT_TREE)
+         catalogue=self.catalogue if selected == DEFAULT_TREE else SourceCatalogue(self.root,selected)
+-        with open_export(Path(path)) as export:
++        context=dict(request)
++        expected_coverage=None
++        artifact_guard=None
++        descriptor=worker_result.get('catalogueArtifact') if isinstance(worker_result,dict) else None
++        if isinstance(worker_result,dict) and worker_result.get('targetCoverage') is not None:
++            expected_coverage=self._verified_coverage(worker_result['targetCoverage'],request,mapping,hashes)
++            if descriptor is None:
++                raise ValueError('Semantic graph evidence requires a verified catalogue artifact descriptor')
++        strict=descriptor is not None
++        if strict:
++            if (not isinstance(descriptor,dict) or set(descriptor)!={'name','sha256','bytes','format'}
++                    or descriptor.get('name')!='catalogue.json'
++                    or descriptor.get('format')!='lmx-source-graph-1'
++                    or not isinstance(descriptor.get('bytes'),int) or isinstance(descriptor.get('bytes'),bool)
++                    or descriptor['bytes']<0 or not isinstance(descriptor.get('sha256'),str)
++                    or not _SHA256.fullmatch(descriptor['sha256'])):
++                raise ValueError('Worker catalogue artifact descriptor is malformed')
++            if not isinstance(worker_result,dict) or worker_result.get('result') not in ('passed','rejected'):
++                raise ValueError('Worker catalogue artifact has no completed source verdict')
++            artifact=self._artifact_path(path,request)
++            expected=(descriptor['bytes'],descriptor['sha256'])
++            if _file_sha256(artifact)!=expected:
++                raise ValueError('Catalogue artifact bytes do not match the worker descriptor')
++            def artifact_guard():
++                verified=self._artifact_path(artifact,request)
++                if _file_sha256(verified)!=expected:
++                    raise ValueError('Catalogue artifact changed during SQLite ingestion')
++            context['_artifactGuard']=artifact_guard
++        if expected_coverage is not None:
++            context['_verifiedEvidence']={'targetCoverage':expected_coverage,'sourceMapping':mapping}
++        with open_export(Path(path),strict=strict) as export:
+             files = iter(export["files"])
+             try:
+                 first = next(files)
+             except StopIteration:
+-                phase = request.get("phase", "syntax")
++                phase = export.get('phase',request.get("phase", "syntax"))
+             else:
+                 phase = first["phase"]
+                 files = chain((first,), files)
+                 del first
+-            return catalogue.ingest({**export, "files": files}, mapping, hashes, producer, phase, request)
++            if expected_coverage is not None and phase!=expected_coverage['phase']:
++                raise ValueError('Source graph phase differs from verified worker target coverage')
++            return catalogue.ingest({**export, "files": files}, mapping, hashes, producer, phase, context)
+ 
+     def _work(self,operation,sources,extra=None,watch_extra=(),cancel=None,offset=0,limit=100):
+         page([],offset,limit)
+@@ -164,11 +294,13 @@ class GraphTools:
+                     payload=json.loads((run_dir/'result.json').read_bytes())
+                     if result['stale']:result['message']='Inputs changed during the graph operation; no current catalogue was published.'
+                     else:
+-                        if operation=='catalogue_build' and payload.get('export'):
++                        if operation=='catalogue_build' and payload.get('catalogueArtifact'):
++                            result['catalogue']=self.ingest_export(run_dir/'catalogue.json',request,payload)
++                        elif operation=='catalogue_build' and payload.get('export'):
+                             export=payload.pop('export');write_json(run_dir/'catalogue.json',export)
+-                            result['catalogue']=self.ingest_export(run_dir/'catalogue.json',request)
+-                            payload['items']=[{'file':r['path'],'phase':r['phase'],'nodes':len(r['nodes']),'declarations':len(r['decls']),
+-                                'references':len(r['refs']),'cSymbols':len(r['csym']),'diagnostics':len(r['diagnostics'])} for r in export['files']]
++                            result['catalogue']=self.ingest_export(run_dir/'catalogue.json',request,payload)
++                            payload.setdefault('items',[{'file':r['path'],'phase':r['phase'],'nodes':len(r['nodes']),'declarations':len(r['decls']),
++                                'references':len(r['refs']),'cSymbols':len(r['csym']),'diagnostics':len(r['diagnostics'])} for r in export['files']])
+                         result.update(payload)
+                 write_json(run_dir/'receipt.json',result)
+                 items=result.pop('items',[])
+@@ -190,12 +322,14 @@ class GraphTools:
+         actual_scope=scope or ([tree.name] if tree.name == KERNEL2_TREE else ['src/','lmx-dev/'])
+         return self._work('catalogue_build',sources,{'phase':phase,'entry':entry or manifest_entry,**model,'scope':actual_scope,'treeRoot':tree.name},manifests,offset=offset,limit=limit)
+ 
+-    def query_catalogue(self,query='',parameters=None,sql='',offset=0,limit=100,timeout_ms=1000,tree_root=DEFAULT_TREE):
++    def query_catalogue(self,query='',parameters=None,sql='',offset=0,limit=100,timeout_ms=1000,
++                        tree_root=DEFAULT_TREE,data_model=None,target_os=None,result_id=None):
+         if bool(query)==bool(sql):raise ValueError('Choose exactly one of query or sql')
+         tree=select_tree(self.root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
+         catalogue=self.catalogue if tree.name == DEFAULT_TREE else SourceCatalogue(self.root,tree.name)
+-        result=(catalogue.query(sql,parameters,offset,limit,timeout_ms) if sql else
+-                catalogue.named(query,parameters,offset=offset,limit=limit,timeout_ms=timeout_ms))
++        result=(catalogue.query(sql,parameters,offset,limit,timeout_ms,data_model,target_os,result_id) if sql else
++                catalogue.named(query,parameters,data_model,target_os,result_id,
++                                offset=offset,limit=limit,timeout_ms=timeout_ms))
+         result['treeRoot']=tree.name
+         result['revision']=self._revision();return result
+ 
+diff --git a/tools/lmx_dev/new_sources.py b/tools/lmx_dev/new_sources.py
+index 23dd90856..b5358c9b2 100644
+--- a/tools/lmx_dev/new_sources.py
++++ b/tools/lmx_dev/new_sources.py
+@@ -332,7 +332,7 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
+                 export = Path(request["catalogue_output"])
+                 if export.is_file():
+                     from .graph_tools import GraphTools
+-                    result["catalogue"] = GraphTools(runner.root, runner.config).ingest_export(export, request)
++                    result["catalogue"] = GraphTools(runner.root, runner.config).ingest_export(export, request, result)
+     except Unavailable as error:
+         result["message"] = str(error)
+     except KeyboardInterrupt:
+diff --git a/tools/lmx_dev/runner.py b/tools/lmx_dev/runner.py
+index a4aa087cb..49ab702c6 100644
+--- a/tools/lmx_dev/runner.py
++++ b/tools/lmx_dev/runner.py
+@@ -131,7 +131,8 @@ def public_result(result: dict) -> dict:
+     keys = ("operation", "execution", "result", "achievedPhase", "stale", "message",
+             "runId", "exitCode", "logicalExitCode", "durationSeconds", "log", "receipt", "diagnostics",
+             "diagnosticCount", "unparsedDiagnosticLines", "diagnosticsOmitted", "closure", "coverage", "writtenFiles",
+-            "entry", "dataModel", "targetOs", "sourceFiles", "sourceManifest", "treeRoot", "ledgerHash", "executesProgram", "serverIssue",
++            "entry", "dataModel", "targetOs", "resultId", "targetCoverage", "catalogueArtifact",
++            "sourceFiles", "sourceManifest", "treeRoot", "ledgerHash", "executesProgram", "serverIssue",
+             "bootstrapProducerSha256", "catalogue")
+     answer = {key: result[key] for key in keys if key in result}
+     if result.get("artifacts"):
+diff --git a/tools/lmx_dev/server.py b/tools/lmx_dev/server.py
+index 4e790d4fa..ca8f281e9 100644
+--- a/tools/lmx_dev/server.py
++++ b/tools/lmx_dev/server.py
+@@ -139,7 +139,8 @@ def create_server(runner) -> FastMCP:
+     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
+     async def query_catalogue(query: str = "", parameters: dict | None = None, sql: str = "",
+                               offset: int = 0, limit: int = 100, timeout_ms: int = 1000,
+-                              tree_root: str = "lmx-dev/kernel-draft") -> dict:
++                              tree_root: str = "lmx-dev/kernel-draft", data_model: str | None = None,
++                              target_os: str | None = None, result_id: str | None = None) -> dict:
+         """Read current source graph facts with a named query or a bounded read-only SELECT.
+ 
+         Named queries: definition, references, forms, diagnostics, symbol, ledger. SQL runs on a
+@@ -147,7 +148,8 @@ def create_server(runner) -> FastMCP:
+         refused. Results report stale-file counts and explicit pagination.
+         """
+         return await worker("query", {"query": query, "parameters": parameters, "sql": sql, "offset": offset,
+-                                      "limit": limit, "timeout_ms": timeout_ms, "tree_root": tree_root})
++                                      "limit": limit, "timeout_ms": timeout_ms, "tree_root": tree_root,
++                                      "data_model": data_model, "target_os": target_os, "result_id": result_id})
+ 
+     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
+     async def check_doc_examples(files: list[str], offset: int = 0, limit: int = 100) -> dict:
+diff --git a/tools/lmx_dev/source_catalogue.py b/tools/lmx_dev/source_catalogue.py
+index 15bb72135..14b86406d 100644
+--- a/tools/lmx_dev/source_catalogue.py
++++ b/tools/lmx_dev/source_catalogue.py
+@@ -106,9 +106,25 @@ class SourceCatalogue:
+         self._check_tree()
+         if export.get('format')!='lmx-source-graph-1' or phase not in PHASES:
+             raise ValueError('Unsupported source graph export')
++        context=context or {}
++        evidence=context.get('_verifiedEvidence') or {}
++        target_coverage=evidence.get('targetCoverage')
++        if target_coverage is not None and not isinstance(target_coverage,dict):
++            raise ValueError('Verified target coverage must be an object')
++        evidence_class='semantic' if target_coverage is not None else 'syntaxOnly' if phase=='syntax' else 'unproven'
++        expected_ledger=context.get('ledgerHash',_NO_LEDGER_HASH)
++        if target_coverage is not None:
++            if phase!=target_coverage.get('phase') or phase not in ('static','translate'):
++                raise ValueError('Target coverage phase differs from the source graph phase')
++            primary=target_coverage.get('primary')
++            if not isinstance(primary,dict) or set(primary)!={'dataModel','targetOs'}:
++                raise ValueError('Target coverage has no exact primary profile')
++            if not isinstance(target_coverage.get('resultId'),str) or not target_coverage['resultId']:
++                raise ValueError('Target coverage has no result identity')
++            if target_coverage.get('projectionAvailable') is not True:
++                raise ValueError('Target coverage does not include a queryable graph projection')
+         for name in hashes:
+             self._source_path(name)
+-        expected_ledger=(context or {}).get('ledgerHash',_NO_LEDGER_HASH)
+         if expected_ledger is not _NO_LEDGER_HASH and digest(self.tree.member(self.tree.ledger)) != expected_ledger:
+             raise ValueError('Selected module ledger changed before catalogue publication')
+         self.path.parent.mkdir(parents=True,exist_ok=True)
+@@ -116,24 +132,47 @@ class SourceCatalogue:
+         try:
+             db.execute('PRAGMA journal_mode=WAL')
+             db.executescript(SCHEMA)
+-            files=[]
++            files=[];seen_sources=set()
+             old_nodes={}; old_decls={}
+             with db:
+                 for item in export['files']:
++                    if not isinstance(item,dict) or not isinstance(item.get('path'),str):
++                        raise ValueError('Source graph contains an invalid file record')
++                    if target_coverage is not None and item['path'] not in mapping:
++                        raise ValueError('Semantic source graph contains a file outside its verified mapping')
+                     name=mapping.get(item['path'],item['path'])
+                     path=self._source_path(name)
+                     if not path.is_file():
+                         raise ValueError('Export path must name a file inside the project')
+                     name=path.relative_to(self.root).as_posix()
++                    if name in seen_sources:
++                        raise ValueError('Source graph contains a duplicate file path: '+name)
++                    seen_sources.add(name)
+                     expected=hashes.get(name)
+                     if expected is None or digest(path)!=expected:
+                         raise ValueError('Source changed before catalogue publication: '+name)
++                    if item.get('phase') not in PHASES or item['phase']!=phase:
++                        raise ValueError('Source graph file phase differs from the export phase')
+                     previous=db.execute('SELECT id,sha256,producer,phase,closure FROM file WHERE path=?',(name,)).fetchone()
+-                    closure=json.dumps({'sources':hashes,'entry':(context or {}).get('entry',''),
+-                                        'data_model':(context or {}).get('data_model'),'target_os':(context or {}).get('target_os')},sort_keys=True,separators=(',',':'))
+-                    if previous and previous[1]==expected and previous[2]==producer and previous[4]==closure and PHASES[previous[3]]>PHASES[phase]:
+-                        # A later syntax check must not erase completed lowering.
+-                        continue
++                    profile=target_coverage.get('primary',{}) if target_coverage is not None else {}
++                    closure_value={'sources':hashes,'treeRoot':self.tree.name,
++                                   'ledgerPinned':expected_ledger is not _NO_LEDGER_HASH,
++                                   'ledgerHash':None if expected_ledger is _NO_LEDGER_HASH else expected_ledger,
++                                   'evidenceClass':evidence_class}
++                    if target_coverage is not None:
++                        closure_value.update(dataModel=profile.get('dataModel'),targetOs=profile.get('targetOs'),
++                                             resultId=target_coverage.get('resultId'),entry=target_coverage.get('entry'),
++                                             targetCoverage=target_coverage,
++                                             sourceMapping=evidence.get('sourceMapping',{}))
++                    closure=json.dumps(closure_value,sort_keys=True,separators=(',',':'))
++                    if previous and previous[1]==expected and previous[2]==producer and PHASES[previous[3]]>PHASES[phase] and phase=='syntax':
++                        old=json.loads(previous[4]);old_sources=old.get('sources',old)
++                        old_pinned=old.get('ledgerPinned',False);new_pinned=expected_ledger is not _NO_LEDGER_HASH
++                        same_ledger=old_pinned==new_pinned and (not old_pinned or old.get('ledgerHash')==expected_ledger)
++                        if (old.get('evidenceClass')=='semantic' and old_sources==hashes
++                                and old.get('treeRoot',self.tree.name)==self.tree.name and same_ledger):
++                            # A syntax-only pass cannot erase a still-current completed graph result.
++                            continue
+                     if previous:
+                         db.execute('DELETE FROM file WHERE id=?',(previous[0],))
+                     file_id=db.execute('INSERT INTO file(path,sha256,producer,indexedAt,phase,closure) VALUES(?,?,?,?,?,?)',
+@@ -143,6 +182,15 @@ class SourceCatalogue:
+                         values=[file_id,old_nodes.get(node['parent']),node['idx'],node['kind'],node.get('head'),node.get('type'),node.get('value'),node['line'],node['col'],node['endLine'],node['endCol'],node.get('context')]
+                         nid=db.execute('INSERT INTO node(file,parent,idx,kind,head,type,value,line,col,endLine,endCol,context) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',values).lastrowid
+                         old_nodes[node['id']]=nid
++                metadata=export.get('metadata',{})
++                actual_coverage=metadata.get('targetCoverage') if isinstance(metadata,dict) else None
++                if target_coverage is None:
++                    if actual_coverage is not None:
++                        raise ValueError('Source graph target coverage has no matching worker result')
++                elif actual_coverage!=target_coverage:
++                    raise ValueError('Source graph target coverage differs from the worker result')
++                if target_coverage is not None and seen_sources!=set(hashes):
++                    raise ValueError('Semantic source graph does not cover the complete selected source mapping')
+                 for item,fid in files:
+                     for decl in item['decls']:
+                         did=db.execute('INSERT INTO decl(node,name,type,scope,role) VALUES(?,?,?,?,?)',
+@@ -162,9 +210,18 @@ class SourceCatalogue:
+                 self._ledger(db,expected_ledger)
+                 if expected_ledger is not _NO_LEDGER_HASH and digest(self.tree.member(self.tree.ledger)) != expected_ledger:
+                     raise ValueError('Selected module ledger changed during catalogue publication')
++                artifact_guard=context.get('_artifactGuard')
++                if artifact_guard is not None:
++                    artifact_guard()
+         finally:
+             db.close()
+-        return {'path':self.path.relative_to(self.root).as_posix(),'filesUpdated':len(files),'producer':producer}
++        result={'path':self.path.relative_to(self.root).as_posix(),'filesUpdated':len(files),'producer':producer,
++                'evidenceClass':evidence_class}
++        if target_coverage is not None:
++            result.update(dataModel=profile['dataModel'],targetOs=profile['targetOs'],
++                          resultId=target_coverage['resultId'],entry=target_coverage.get('entry'),
++                          targetCoverage=target_coverage,coverageStatus='complete')
++        return result
+ 
+     def _ledger(self, db, expected=_NO_LEDGER_HASH):
+         path=self.tree.member(self.tree.ledger)
+@@ -191,49 +248,224 @@ class SourceCatalogue:
+                 db.execute('INSERT INTO ledger VALUES(?,?,?,?)',(str(old),str(new),str(row.get('transfer_state',row.get('status',row.get('state','')))),json.dumps(row,ensure_ascii=False,sort_keys=True)))
+         db.execute("INSERT OR REPLACE INTO metadata VALUES('ledgerHash',?)",(h or '',))
+ 
+-    def query(self, sql: str, parameters=None, offset=0, limit=100, timeout_ms=1000):
++    def query(self, sql: str, parameters=None, offset=0, limit=100, timeout_ms=1000,
++              data_model=None,target_os=None,result_id=None,local_file=None,tree_ledger=False):
+         self._check_tree()
+         page([],offset,limit)
++        empty={'items':[],'truncated':False,'nextOffset':None,'staleFiles':0,'stalePaths':[],
++               'stalePathsTruncated':False}
+         if not isinstance(timeout_ms,int) or not 1<=timeout_ms<=5000:
+             raise ValueError('timeout_ms must be 1..5000')
+-        if not re.match(r'^\s*SELECT\b',sql,re.I):
+-            raise ValueError('Only a SELECT query is accepted')
+-        if not public_tables_only(sql):
+-            return {'result':'rejected','message':'Only the current public catalogue tables may be queried.',
+-                    'items':[],'truncated':False,'nextOffset':None}
++        if (data_model is None)!=(target_os is None):
++            return dict(empty,result='rejected',profileStatus='invalidSelector',
++                        message='data_model and target_os must be supplied together.')
++        if data_model is not None and (data_model not in ('lp64','llp64','ilp32') or target_os not in ('linux','win')):
++            return dict(empty,result='rejected',profileStatus='invalidSelector',message='Unsupported source profile.')
++        if result_id is not None and (not isinstance(result_id,str) or not result_id or len(result_id)>128 or '\0' in result_id):
++            return dict(empty,result='rejected',profileStatus='invalidSelector',message='result_id must be a nonempty result identity.')
++        if local_file is not None:
++            if not isinstance(local_file,str) or not local_file or '\0' in local_file:
++                return dict(empty,result='rejected',profileStatus='invalidSelector',message='file must be a project-relative source path.')
++            local_file=local_file.replace('\\','/')
++            if local_file.startswith('/') or any(part in ('','..') for part in local_file.split('/')):
++                return dict(empty,result='rejected',profileStatus='invalidSelector',message='file must be a project-relative source path.')
++        if tree_ledger and (data_model is not None or result_id is not None or local_file is not None):
++            return dict(empty,result='rejected',profileStatus='invalidSelector',message='Tree ledger queries do not select a source result.')
+         if not self.path.is_file():
+-            return {'result':'notRun','message':'Build the source catalogue first.','items':[], 'truncated':False,'nextOffset':None,'staleFiles':0}
++            return dict(empty,result='notRun',profileStatus='profileAbsent',
++                        message='Build the source catalogue first.')
+         db=sqlite3.connect(self.path.as_uri()+'?mode=ro',uri=True,timeout=5)
+         try:
+             db.row_factory=sqlite3.Row
+             db.execute('PRAGMA temp_store=MEMORY')
+-            current=[]; stale=[]
+             producer=producer_hash(self.root)
+-            files=list(db.execute('SELECT * FROM file'))
++            rows=list(db.execute('SELECT * FROM file'))
++            ledger_row=db.execute("SELECT value FROM metadata WHERE key='ledgerHash'").fetchone()
++            live_ledger=digest(self.tree.member(self.tree.ledger))
++            ledger_live=bool(ledger_row and ledger_row[0]==(live_ledger or ''))
++            current_by_path={};stale=[];unproven_files=0
+             hashes={}
+             def live_hash(name):
+                 if name not in hashes:
+                     try:
+-                        path=self._source_path(name)
++                        hashes[name]=digest(self._source_path(name))
+                     except (ValueError,OSError):
+                         hashes[name]=None
+-                    else:
+-                        hashes[name]=digest(path)
+                 return hashes[name]
+-            for row in files:
+-                closure=json.loads(row['closure'])
+-                source_hashes=closure.get('sources',closure)
+-                good=row['producer']==producer and row['sha256']==live_hash(row['path']) and all(live_hash(name)==sha for name,sha in source_hashes.items())
+-                (current if good else stale).append(row['id'] if good else row['path'])
+-            ids=','.join(str(i) for i in current) or '-1'
++            for row in rows:
++                try:
++                    closure=json.loads(row['closure'])
++                except (TypeError,json.JSONDecodeError):
++                    stale.append(row['path']);continue
++                source_hashes=closure.get('sources',closure) if isinstance(closure,dict) else None
++                good=(isinstance(source_hashes,dict) and row['producer']==producer
++                      and row['sha256']==live_hash(row['path'])
++                      and source_hashes.get(row['path'],row['sha256'])==row['sha256']
++                      and all(live_hash(name)==value for name,value in source_hashes.items()))
++                if good and closure.get('treeRoot') is not None:
++                    good=closure.get('treeRoot')==self.tree.name
++                if good and closure.get('ledgerPinned'):
++                    good=closure.get('ledgerHash')==live_ledger
++                if good:
++                    current_by_path[row['path']]=(row,closure)
++                else:
++                    stale.append(row['path'])
++
++            def is_sha(value):
++                return isinstance(value,str) and re.fullmatch(r'[0-9a-f]{64}',value) is not None
++
++            def semantic_record(row,closure):
++                coverage=closure.get('targetCoverage')
++                if closure.get('evidenceClass')!='semantic' or not isinstance(coverage,dict):
++                    return None
++                primary=coverage.get('primary');mapping=closure.get('sourceMapping')
++                sources=closure.get('sources');raw=coverage.get('rawSourceHashes');text=coverage.get('sourceTextHashes')
++                if (not isinstance(primary,dict) or set(primary)!={'dataModel','targetOs'}
++                        or primary.get('dataModel')!=closure.get('dataModel')
++                        or primary.get('targetOs')!=closure.get('targetOs')
++                        or primary.get('dataModel') not in ('lp64','llp64','ilp32')
++                        or primary.get('targetOs') not in ('linux','win')):
++                    return None
++                if (coverage.get('phase')!=row['phase'] or row['phase'] not in ('static','translate')
++                        or coverage.get('physicalGraph')!='primary-only'
++                        or coverage.get('secondary')!='not-translated'
++                        or coverage.get('projectionAvailable') is not True
++                        or coverage.get('branchInventory')!='selected-path-only'
++                        or coverage.get('sourceHashKind')!='utf8-sig+universal-newlines'):
++                    return None
++                result=coverage.get('resultId');entry=coverage.get('entry')
++                if (not isinstance(result,str) or not result or result!=closure.get('resultId')
++                        or not isinstance(entry,str) or not entry or entry!=closure.get('entry')):
++                    return None
++                if (closure.get('treeRoot')!=self.tree.name or not closure.get('ledgerPinned')
++                        or not isinstance(sources,dict) or not isinstance(mapping,dict)
++                        or not isinstance(raw,dict) or not isinstance(text,dict)
++                        or not mapping or set(mapping)!=set(raw) or set(mapping)!=set(text)
++                        or set(mapping.values())!=set(sources)):
++                    return None
++                if any(not isinstance(name,str) or not isinstance(path,str) or not path
++                       or not is_sha(raw.get(name)) or not is_sha(text.get(name))
++                       or raw[name]!=sources.get(path) for name,path in mapping.items()):
++                    return None
++                return {'row':row,'closure':closure,'coverage':coverage,
++                        'dataModel':primary['dataModel'],'targetOs':primary['targetOs'],
++                        'resultId':result,'entry':entry}
++
++            semantic_by_path={};syntax_by_path={}
++            for path,(row,closure) in current_by_path.items():
++                record=semantic_record(row,closure)
++                if record is not None:
++                    semantic_by_path[path]=record
++                elif closure.get('evidenceClass')=='syntaxOnly' and row['phase']=='syntax':
++                    syntax_by_path[path]=(row,closure)
++                else:
++                    unproven_files+=1
++
++            groups={}
++            for record in semantic_by_path.values():
++                result=record['resultId'];closure=record['closure']
++                identity=(record['dataModel'],record['targetOs'],record['entry'],record['coverage'],
++                          closure.get('sources'),closure.get('sourceMapping'),closure.get('ledgerHash'),closure.get('treeRoot'))
++                group=groups.setdefault(result,{'identity':identity,'records':[],'consistent':True})
++                if group['identity']!=identity:
++                    group['consistent']=False
++                group['records'].append(record)
++            for result,group in groups.items():
++                first=group['records'][0];closure=first['closure'];source_map=closure['sources']
++                required=set(source_map);actual={record['row']['path'] for record in group['records']}
++                complete=group['consistent'] and actual==required
++                for path in required:
++                    other=semantic_by_path.get(path)
++                    if other is None or other['resultId']!=result or other['closure'].get('sources')!=source_map:
++                        complete=False
++                group['coverageStatus']='complete' if complete else 'partial'
++            available_results=[]
++            for result,group in sorted(groups.items()):
++                record=group['records'][0]
++                available_results.append({'resultId':result,'entry':record['entry'],
++                    'dataModel':record['dataModel'],'targetOs':record['targetOs'],
++                    'evidenceClass':'semantic','coverageStatus':group['coverageStatus'],
++                    'sourceFiles':len(record['closure']['sources']),
++                    'currentFiles':len({item['row']['path'] for item in group['records']}),
++                    'coverage':{'phase':record['coverage']['phase'],
++                                'projectionAvailable':record['coverage']['projectionAvailable'],
++                                'branchInventory':record['coverage']['branchInventory'],
++                                'observedOtherOsBranches':record['coverage']['observedOtherOsBranches']}})
++
++            selected_records=[];selected_syntax=[];evidence_class=None;coverage_status=None
++            selected_profile=None;profile_status='selected'
++            if tree_ledger:
++                evidence_class='treeLedger';coverage_status='current' if ledger_live else 'stale'
++            elif local_file is not None:
++                local=semantic_by_path.get(local_file)
++                syntax=syntax_by_path.get(local_file)
++                if local is not None:
++                    group=groups[local['resultId']]
++                    if ((data_model is not None and (local['dataModel'],local['targetOs'])!=(data_model,target_os))
++                            or (result_id is not None and local['resultId']!=result_id)):
++                        local=None
++                    else:
++                        selected_records=[local]
++                        evidence_class='semantic';coverage_status='file-local' if group['coverageStatus']=='complete' else 'partial'
++                        selected_profile={'dataModel':local['dataModel'],'targetOs':local['targetOs'],
++                                          'resultId':local['resultId'],'entry':local['entry']}
++                if local is None and syntax is not None and data_model is None and result_id is None:
++                    selected_syntax=[syntax];evidence_class='syntaxOnly';coverage_status='file-local'
++                if not selected_records and not selected_syntax:
++                    profile_status='profileAbsent'
++            else:
++                candidates=[(result,group) for result,group in groups.items()
++                            if (data_model is None or (group['records'][0]['dataModel'],group['records'][0]['targetOs'])==(data_model,target_os))
++                            and (result_id is None or result==result_id)]
++                if len(candidates)>1:
++                    return {**empty,'result':'notRun','profileStatus':'ambiguous',
++                            'availableResults':available_results,'stalePaths':stale[:100],
++                            'stalePathsTruncated':len(stale)>100,'producer':producer,'ledgerStale':not ledger_live}
++                if len(candidates)==1:
++                    selected_id,group=candidates[0]
++                    record=group['records'][0]
++                    selected_profile={'dataModel':record['dataModel'],'targetOs':record['targetOs'],
++                                      'resultId':selected_id,'entry':record['entry']}
++                    evidence_class='semantic';coverage_status=group['coverageStatus']
++                    if coverage_status=='complete':
++                        selected_records=group['records']
++                    else:
++                        return {**empty,'result':'notRun','profileStatus':'selected','coverageStatus':'partial',
++                                **selected_profile,'availableResults':available_results,
++                                'stalePaths':stale[:100],'stalePathsTruncated':len(stale)>100,
++                                'producer':producer,'ledgerStale':not ledger_live}
++                elif result_id is not None or data_model is not None:
++                    profile_status='profileAbsent'
++                elif not groups and syntax_by_path:
++                    selected_syntax=list(syntax_by_path.values());evidence_class='syntaxOnly';coverage_status='syntaxOnly'
++                else:
++                    profile_status='profileAbsent'
++
++            if profile_status=='profileAbsent':
++                answer={**empty,'result':'notRun','profileStatus':'profileAbsent',
++                        'availableResults':available_results,'stalePaths':stale[:100],
++                        'stalePathsTruncated':len(stale)>100,'producer':producer,'ledgerStale':not ledger_live}
++                if unproven_files:answer['unprovenFiles']=unproven_files
++                return answer
++
++            selected_ids=([record['row']['id'] for record in selected_records]
++                          if selected_records else [row['id'] for row,closure in selected_syntax])
++            ids=','.join(str(int(value)) for value in selected_ids) or '-1'
+             db.execute(f'CREATE TEMP TABLE file AS SELECT * FROM main.file WHERE id IN ({ids})')
++            for column in ('dataModel','targetOs','evidenceClass','resultId','entry','coverageStatus'):
++                db.execute(f'ALTER TABLE temp.file ADD COLUMN {column} TEXT')
++            profile_rows=selected_records or [
++                {'row':row,'dataModel':None,'targetOs':None,'resultId':None,'entry':None,
++                 'closure':closure} for row,closure in selected_syntax]
++            for record in profile_rows:
++                db.execute('UPDATE temp.file SET dataModel=?,targetOs=?,evidenceClass=?,resultId=?,entry=?,coverageStatus=? WHERE id=?',
++                    (record.get('dataModel'),record.get('targetOs'),record.get('closure',{}).get('evidenceClass','semantic'),
++                     record.get('resultId'),record.get('entry'),coverage_status,record['row']['id']))
+             db.execute('CREATE TEMP TABLE node AS SELECT * FROM main.node WHERE file IN (SELECT id FROM temp.file)')
+             db.execute('CREATE TEMP TABLE decl AS SELECT * FROM main.decl WHERE node IN (SELECT id FROM temp.node)')
+             db.execute('CREATE TEMP TABLE ref AS SELECT r.id,r.node,r.name,CASE WHEN r.decl IN (SELECT id FROM temp.decl) THEN r.decl ELSE NULL END AS decl,r.via FROM main.ref r WHERE node IN (SELECT id FROM temp.node)')
+             db.execute('CREATE TEMP TABLE diag AS SELECT * FROM main.diag WHERE file IN (SELECT id FROM temp.file)')
+             db.execute('CREATE TEMP TABLE csym AS SELECT * FROM main.csym WHERE decl IN (SELECT id FROM temp.decl)')
+-            ledger_hash=db.execute("SELECT value FROM metadata WHERE key='ledgerHash'").fetchone()
+-            ledger_live=bool(ledger_hash and ledger_hash[0]==digest(self.tree.member(self.tree.ledger)))
+             db.execute('CREATE TEMP TABLE ledger AS SELECT * FROM main.ledger'+('' if ledger_live else ' WHERE 0'))
+             views={'file','node','decl','ref','diag','csym','ledger'}
+             functions={'count','min','max','avg','sum','total','length','lower','upper','substr','substring','instr','coalesce','ifnull','nullif','abs','round','like','glob','replace','trim','ltrim','rtrim','printf','format','json_extract','json_type','json_array_length','hex','unicode','char','typeof'}
+@@ -248,23 +480,36 @@ class SourceCatalogue:
+             db.set_authorizer(authorize)
+             db.set_progress_handler(lambda: int(time.monotonic()>deadline),1000)
+             try:
++                if not isinstance(sql,str) or not re.match(r'^\s*SELECT\b',sql,re.I):
++                    raise ValueError('Only a SELECT query is accepted')
++                if not public_tables_only(sql):
++                    return {'result':'rejected','profileStatus':'selected','message':'Only the current public catalogue tables may be queried.',
++                            'items':[],'truncated':False,'nextOffset':None}
+                 statement=sql.strip().rstrip(';')
+-                # The connection also rejects multiple statements. Row limits are
+-                # outside the supplied SELECT, so a large LIMIT cannot bypass them.
+                 cursor=db.execute('SELECT * FROM ('+statement+') LIMIT :_lmx_limit OFFSET :_lmx_offset',
+                     dict(parameters or {},_lmx_limit=limit+1,_lmx_offset=offset))
+-                rows=[{k:(v.hex() if isinstance(v,bytes) else v) for k,v in dict(row).items()} for row in cursor]
+-                more=len(rows)>limit
+-                return {'result':'passed','items':rows[:limit],'truncated':more,'nextOffset':offset+limit if more else None,
++                result_rows=[{k:(v.hex() if isinstance(v,bytes) else v) for k,v in dict(row).items()} for row in cursor]
++                more=len(result_rows)>limit
++                answer={'result':'passed','profileStatus':'selected','evidenceClass':evidence_class,
++                        'coverageStatus':coverage_status,'items':result_rows[:limit],
++                        'truncated':more,'nextOffset':offset+limit if more else None,
+                         'staleFiles':len(stale),'stalePaths':stale[:100],'stalePathsTruncated':len(stale)>100,
+-                        'producer':producer,'ledgerStale':not ledger_live}
++                        'producer':producer,'ledgerStale':not ledger_live,'availableResults':available_results}
++                if selected_profile:answer.update(selected_profile)
++                if unproven_files:answer['unprovenFiles']=unproven_files
++                return answer
+             except sqlite3.Error as error:
+-                return {'result':'rejected','message':str(error),'items':[],'truncated':False,'nextOffset':None,
++                return {'result':'rejected','profileStatus':'selected','evidenceClass':evidence_class,
++                        'message':str(error),'items':[],'truncated':False,'nextOffset':None,
++                        'staleFiles':len(stale),'producer':producer}
++            except ValueError as error:
++                return {'result':'rejected','profileStatus':'selected','evidenceClass':evidence_class,
++                        'message':str(error),'items':[],'truncated':False,'nextOffset':None,
+                         'staleFiles':len(stale),'producer':producer}
+         finally:
+             db.close()
+ 
+-    def named(self, query, parameters=None, **paging):
++    def named(self, query, parameters=None, data_model=None,target_os=None,result_id=None,**paging):
+         p=parameters or {}
+         projection='n.*, f.path AS filePath'
+         join=' FROM node n JOIN file f ON f.id=n.file '
+@@ -273,8 +518,9 @@ class SourceCatalogue:
+             args={'name':p.get('name',''),'suffix':'\\'+p.get('name','')}
+             if p.get('file'): sql+=' AND f.path=:file';args['file']=p['file']
+         elif query=='references':
+-            sql='SELECT r.*,f.path AS filePath,n.line,n.col FROM ref r JOIN node n ON n.id=r.node JOIN file f ON f.id=n.file LEFT JOIN decl d ON d.id=r.decl WHERE r.name=:name OR d.name=:name OR substr(d.name,-length(:suffix))=:suffix'
++            sql='SELECT r.*,f.path AS filePath,n.line,n.col FROM ref r JOIN node n ON n.id=r.node JOIN file f ON f.id=n.file LEFT JOIN decl d ON d.id=r.decl WHERE (r.name=:name OR d.name=:name OR substr(d.name,-length(:suffix))=:suffix)'
+             args={'name':p.get('name',''),'suffix':'\\'+p.get('name','')}
++            if p.get('file'): sql+=' AND f.path=:file';args['file']=p['file']
+         elif query=='forms':
+             sql='SELECT '+projection+',p.head AS parentHead,s.head AS prevSiblingHead'+join+' LEFT JOIN node p ON p.id=n.parent LEFT JOIN node s ON s.parent=n.parent AND s.idx=n.idx-1 WHERE n.head=:head'
+             args={'head':p.get('head','')}
+@@ -292,7 +538,11 @@ class SourceCatalogue:
+             sql='SELECT d.*,f.path AS filePath FROM diag d JOIN file f ON f.id=d.file WHERE f.path=:file';args={'file':p.get('file','')}
+         elif query=='symbol':
+             sql='SELECT c.*,d.name,f.path AS filePath,n.line,n.col FROM csym c JOIN decl d ON d.id=c.decl JOIN node n ON n.id=d.node JOIN file f ON f.id=n.file WHERE c.cName=:cName';args={'cName':p.get('cName','')}
++            if p.get('file'): sql+=' AND f.path=:file';args['file']=p['file']
+         elif query=='ledger':
+             sql='SELECT * FROM ledger WHERE module=:module OR substr(module,-length(:suffix))=:suffix';args={'module':p.get('module',''),'suffix':'/'+p.get('module','')}
++            return self.query(sql+' ORDER BY 1',args,data_model=data_model,target_os=target_os,
++                              result_id=result_id,tree_ledger=True,**paging)
+         else: raise ValueError('Unknown named query: '+query)
+-        return self.query(sql+' ORDER BY 1',args,**paging)
++        return self.query(sql+' ORDER BY 1',args,data_model=data_model,target_os=target_os,
++                          result_id=result_id,local_file=p.get('file') or None,**paging)
+diff --git a/tools/lmx_dev/tests/test_source_catalogue_profiles.py b/tools/lmx_dev/tests/test_source_catalogue_profiles.py
+new file mode 100644
+index 000000000..82f052fa8
+--- /dev/null
++++ b/tools/lmx_dev/tests/test_source_catalogue_profiles.py
+@@ -0,0 +1,210 @@
++"""Profile and result isolation for streamed source-graph catalogues."""
++from contextlib import closing
++import hashlib
++import json
++from pathlib import Path
++import sqlite3
++import tempfile
++import unittest
++import uuid
++
++from tools.lmx_dev.graph_tools import GraphTools
++from tools.lmx_dev.source_catalogue import SourceCatalogue, producer_hash
++from tools.lmx_dev.tree_selection import KERNEL2_TREE
++
++
++class SourceCatalogueProfiles(unittest.TestCase):
++    def setUp(self):
++        self.temporary = tempfile.TemporaryDirectory()
++        self.addCleanup(self.temporary.cleanup)
++        self.root = Path(self.temporary.name).resolve()
++        bootstrap = self.root / "lmx-dev/bootstrap"
++        bootstrap.mkdir(parents=True)
++        (bootstrap / "bootstrap.py").write_text("# synthetic producer\n", encoding="utf-8")
++        tree = self.root / KERNEL2_TREE
++        (tree / "tests").mkdir(parents=True)
++        (tree / "module-ledger.json").write_text('{"modules":[]}\n', encoding="utf-8")
++        self.tools = GraphTools(self.root)
++
++    @staticmethod
++    def _sha(data):
++        return hashlib.sha256(data).hexdigest()
++
++    def _source(self, name, data=None):
++        data = data if data is not None else ("source " + name + "\n").encode()
++        path = self.root / KERNEL2_TREE / "tests" / name
++        path.write_bytes(data)
++        return path
++
++    def _request(self, names, profile=("lp64", "linux"), entry="P\\run"):
++        mapping = {name: f"{KERNEL2_TREE}/tests/{name}" for name in names}
++        hashes = {project: self._sha((self.root / project).read_bytes()) for project in mapping.values()}
++        ledger = self.root / KERNEL2_TREE / "module-ledger.json"
++        run = self.root / "build/lmx_dev/graph_runs/synthetic"
++        run.mkdir(parents=True, exist_ok=True)
++        return {"treeRoot": KERNEL2_TREE, "phase": "static", "entry": entry,
++                "data_model": profile[0], "target_os": profile[1],
++                "sourceMapping": mapping, "sourceHashes": hashes,
++                "producer": producer_hash(self.root),
++                "ledgerHash": self._sha(ledger.read_bytes()),
++                "output": str(run / "result.json"),
++                "catalogue_output": str(run / "catalogue.json")}
++
++    def _file(self, logical, marker, start=1):
++        nodes = [{"id": start, "parent": None, "idx": 0, "kind": "structure",
++                  "head": "Frame", "line": 1, "col": 1, "endLine": 1, "endCol": 5},
++                 {"id": start + 1, "parent": start, "idx": 0, "kind": "leaf",
++                  "head": marker, "value": marker, "line": 2, "col": 1, "endLine": 2, "endCol": 8}]
++        return {"path": logical, "phase": "static", "nodes": nodes, "decls": [],
++                "refs": [], "csym": [], "diagnostics": []}
++
++    def _coverage(self, request, result_id, phase="static"):
++        raw = {}
++        text = {}
++        for logical, project in request["sourceMapping"].items():
++            source_bytes = (self.root / project).read_bytes()
++            raw[logical] = self._sha(source_bytes)
++            normalized = (self.root / project).read_text(encoding="utf-8-sig")
++            text[logical] = self._sha(normalized.encode("utf-8"))
++        return {"resultId": result_id, "entry": request["entry"],
++                "primary": {"dataModel": request["data_model"], "targetOs": request["target_os"]},
++                "phase": phase, "physicalGraph": "primary-only", "secondary": "not-translated",
++                "projectionAvailable": True, "observedOtherOsBranches": [],
++                "branchInventory": "selected-path-only", "sourceTextHashes": text,
++                "sourceHashKind": "utf8-sig+universal-newlines", "rawSourceHashes": raw}
++
++    def _ingest(self, request, records, result_id=None, coverage=None, descriptor_patch=None,
++                footer_patch=None, artifact_name="catalogue.json"):
++        result_id = result_id or str(uuid.uuid4())
++        coverage = coverage or self._coverage(request, result_id)
++        export = {"format": "lmx-source-graph-1", "files": records,
++                  "targetCoverage": dict(coverage)}
++        artifact = Path(request["catalogue_output"])
++        if artifact_name != "catalogue.json":
++            artifact = artifact.with_name(artifact_name)
++        payload = json.dumps(export, ensure_ascii=False, indent=2) + "\n"
++        artifact.write_bytes(payload.encode("utf-8"))
++        descriptor = {"name": "catalogue.json", "sha256": self._sha(artifact.read_bytes()),
++                      "bytes": artifact.stat().st_size, "format": "lmx-source-graph-1"}
++        if descriptor_patch:
++            descriptor.update(descriptor_patch)
++        worker_coverage = dict(coverage)
++        if footer_patch:
++            export["targetCoverage"].update(footer_patch)
++            payload = json.dumps(export, ensure_ascii=False, indent=2) + "\n"
++            artifact.write_bytes(payload.encode("utf-8"))
++            if not descriptor_patch:
++                descriptor = {"name": "catalogue.json", "sha256": self._sha(artifact.read_bytes()),
++                              "bytes": artifact.stat().st_size, "format": "lmx-source-graph-1"}
++        worker_result = {"result": "passed", "targetCoverage": worker_coverage,
++                         "catalogueArtifact": descriptor}
++        return self.tools.ingest_export(artifact, request, worker_result), artifact, worker_result
++
++    def _value(self, result_id=None, data_model=None, target_os=None, file=None):
++        catalogue = SourceCatalogue(self.root, KERNEL2_TREE)
++        result = catalogue.named("forms", {"head": "marker", "file": file},
++                                 data_model=data_model, target_os=target_os,
++                                 result_id=result_id)
++        return result
++
++    def test_raw_and_normalized_source_hashes_accept_bom_and_mixed_newlines(self):
++        data = b"\xef\xbb\xbfsource\r\nsecond\rthird\n"
++        self._source("a.lm2", data)
++        request = self._request(["a.lm2"])
++        coverage = self._coverage(request, str(uuid.uuid4()))
++        self.assertNotEqual(coverage["rawSourceHashes"]["a.lm2"],
++                            coverage["sourceTextHashes"]["a.lm2"])
++        result, _, _ = self._ingest(request, [self._file("a.lm2", "marker")],
++                                    coverage["resultId"], coverage)
++        self.assertEqual(result["evidenceClass"], "semantic")
++        self.assertEqual(result["coverageStatus"], "complete")
++
++    def test_same_profile_distinct_results_are_ambiguous_until_selected(self):
++        self._source("a.lm2")
++        self._source("b.lm2")
++        ids = []
++        for name, marker in (("a.lm2", "marker-a"), ("b.lm2", "marker-b")):
++            request = self._request([name])
++            result_id = str(uuid.uuid4())
++            ids.append(result_id)
++            self._ingest(request, [self._file(name, marker)], result_id)
++
++        catalogue = SourceCatalogue(self.root, KERNEL2_TREE)
++        ambiguous = catalogue.query("SELECT path,head FROM file JOIN node ON node.file=file.id ORDER BY path",
++                                    data_model="lp64", target_os="linux")
++        self.assertEqual((ambiguous["result"], ambiguous["profileStatus"]), ("notRun", "ambiguous"))
++        self.assertEqual([item["resultId"] for item in ambiguous["availableResults"]], sorted(ids))
++        chosen = catalogue.query("SELECT path,head FROM file JOIN node ON node.file=file.id ORDER BY path",
++                                 result_id=ids[0])
++        self.assertEqual(chosen["result"], "passed", chosen)
++        self.assertEqual(chosen["items"], [{"path": f"{KERNEL2_TREE}/tests/a.lm2", "head": "Frame"},
++                                            {"path": f"{KERNEL2_TREE}/tests/a.lm2", "head": "marker-a"}])
++        empty = catalogue.query("SELECT path FROM file WHERE path='missing'", result_id=ids[0])
++        self.assertEqual((empty["result"], empty["items"]), ("passed", []))
++        absent = catalogue.query("SELECT path FROM file", result_id=str(uuid.uuid4()))
++        self.assertEqual((absent["result"], absent["profileStatus"]), ("notRun", "profileAbsent"))
++
++    def test_partial_replaced_closure_blocks_global_sql_but_allows_named_file(self):
++        self._source("a.lm2")
++        self._source("b.lm2")
++        old = self._request(["a.lm2", "b.lm2"])
++        old_id = str(uuid.uuid4())
++        self._ingest(old, [self._file("a.lm2", "old-a", 1), self._file("b.lm2", "old-b", 10)], old_id)
++        replacement = self._request(["b.lm2"], profile=("llp64", "win"))
++        self._ingest(replacement, [self._file("b.lm2", "new-b", 20)])
++
++        catalogue = SourceCatalogue(self.root, KERNEL2_TREE)
++        partial = catalogue.query("SELECT COUNT(*) AS n FROM node", result_id=old_id)
++        self.assertEqual((partial["result"], partial["coverageStatus"]), ("notRun", "partial"))
++        local = catalogue.named("forms", {"head": "marker", "file": f"{KERNEL2_TREE}/tests/a.lm2"},
++                                result_id=old_id)
++        self.assertEqual(local["result"], "passed", local)
++        self.assertEqual(local["coverageStatus"], "partial")
++        self.assertTrue(all(row["filePath"].endswith("/a.lm2") for row in local["items"]))
++
++    def test_bad_footer_or_descriptor_rolls_back_last_good_rows(self):
++        self._source("a.lm2")
++        request = self._request(["a.lm2"])
++        old_id = str(uuid.uuid4())
++        self._ingest(request, [self._file("a.lm2", "old", 1)], old_id)
++        catalogue = SourceCatalogue(self.root, KERNEL2_TREE)
++
++        def snapshot():
++            with closing(sqlite3.connect(catalogue.path)) as db:
++                return (db.execute("SELECT * FROM file ORDER BY id").fetchall(),
++                        db.execute("SELECT * FROM node ORDER BY id").fetchall(),
++                        db.execute("SELECT * FROM metadata ORDER BY key").fetchall())
++
++        before = snapshot()
++        request = self._request(["a.lm2"])
++        bad_id = str(uuid.uuid4())
++        with self.assertRaisesRegex(ValueError, "differs from the worker result"):
++            self._ingest(request, [self._file("a.lm2", "must-rollback", 30)], bad_id,
++                         footer_patch={"resultId": str(uuid.uuid4())})
++        self.assertEqual(snapshot(), before)
++
++        with self.assertRaisesRegex(ValueError, "do not match the worker descriptor"):
++            self._ingest(request, [self._file("a.lm2", "must-also-rollback", 40)],
++                         descriptor_patch={"sha256": "0" * 64})
++        self.assertEqual(snapshot(), before)
++
++    def test_artifact_path_is_fixed_and_request_alone_cannot_claim_semantics(self):
++        self._source("a.lm2")
++        request = self._request(["a.lm2"])
++        coverage = self._coverage(request, str(uuid.uuid4()))
++        export = {"format": "lmx-source-graph-1", "files": [self._file("a.lm2", "marker")],
++                  "targetCoverage": coverage}
++        good = Path(request["catalogue_output"])
++        good.parent.mkdir(parents=True, exist_ok=True)
++        good.write_text(json.dumps(export, indent=2) + "\n", encoding="utf-8")
++        with self.assertRaisesRegex(ValueError, "fixed run-local"):
++            self.tools.ingest_export(good.with_name("elsewhere.json"), request,
++                                     {"result": "passed", "targetCoverage": coverage,
++                                      "catalogueArtifact": {"name": "catalogue.json", "sha256": self._sha(good.read_bytes()),
++                                                            "bytes": good.stat().st_size, "format": "lmx-source-graph-1"}})
++        with self.assertRaisesRegex(ValueError, "no matching worker result"):
++            self.tools.ingest_export(good, request)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tools/lmx_dev/worker.py b/tools/lmx_dev/worker.py
+index 7839e02e9..d9438284a 100644
+--- a/tools/lmx_dev/worker.py
++++ b/tools/lmx_dev/worker.py
+@@ -71,7 +71,8 @@ def _query(root: Path, config: Path, args: dict) -> dict:
+     return GraphTools(root, config).query_catalogue(args.get("query", ""), args.get("parameters"), args.get("sql", ""),
+                                                     args.get("offset", 0), args.get("limit", 100),
+                                                     args.get("timeout_ms", 1000),
+-                                                    args.get("tree_root", "lmx-dev/kernel-draft"))
++                                                    args.get("tree_root", "lmx-dev/kernel-draft"),
++                                                    args.get("data_model"), args.get("target_os"), args.get("result_id"))
+ 
+ 
+ def _spec(root: Path, config: Path, args: dict) -> dict:
+-- 
+2.37.0.windows.1
+

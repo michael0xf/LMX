@@ -1,0 +1,1107 @@
+# Archive of the worktree codex-terra-k2-frame-direct (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-k2-frame-direct/LMX
+# HEAD at removal: 60e62bab436675e663f6492442c9ae4b3daa3c25 Record recursive alias effect witness
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 4 (their format-patch follows).
+# Tracked uncommitted changes: yes (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From be770dcf6cab8e4b6276d7ec725acfbe8e7a1045 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:16:32 -0300
+Subject: [PATCH 1/4] WIP isolate direct-call frame preparation
+
+---
+ lmx-dev/bootstrap/compiler.py                 |  75 ++++++++--
+ lmx-dev/bootstrap/flow.py                     |  69 +++++++--
+ .../tests/test_direct_frame_ownership.py      | 135 ++++++++++++++++++
+ .../tests/test_m1_data_default_demand.py      |   1 +
+ 4 files changed, 257 insertions(+), 23 deletions(-)
+ create mode 100644 lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
+
+diff --git a/lmx-dev/bootstrap/compiler.py b/lmx-dev/bootstrap/compiler.py
+index 785141a63..b49af2b78 100644
+--- a/lmx-dev/bootstrap/compiler.py
++++ b/lmx-dev/bootstrap/compiler.py
+@@ -87,6 +87,7 @@ class Receiver:
+     and a place an assignment inside an actual writes (semantics 6.1.3) is held in variables of the call's own."""
+     type: Type
+     field: Field | None = None
++    frame: str | None = None  # private direct-call frame, not yet the active owner
+     call: str | None = None   # the C variable of the entry; with no field and no entry nothing can receive
+     position: int = 0
+     at: tuple[int, int] | None = None   # the line and indent where the call declares its variables
+@@ -600,15 +601,20 @@ class Backend:
+             if scope not in self.initialized_frames:
+                 continue
+             owner = self.name(scope)
+-            lines.extend([f"static void lm_init_{owner}(Frame_{owner} *frame) {{",
++            lines.extend([f"static void lm_init_from_{owner}(Frame_{owner} *frame, Frame_{owner} *source) {{",
+                           "    memset(frame, 0, sizeof *frame);",
+-                          f"    frame->base.owner = {self.scope_ref(scope)};"])
++                          f"    frame->base.owner = {self.scope_ref(scope)};",
++                          "    frame->source = source;"])
+             for field in scope.fields.values():
+                 if field.init is not None and self.terminal(field):
+                     name = self.field_name(field)
+-                    lines.extend([f"    frame->{name} = *{self.graph_place(field)};",
+-                                  f"    frame->ready_{name} = 1;"])
++                    lines.extend(["    if (!source) {",
++                                  f"        frame->{name} = *{self.graph_place(field)};",
++                                  f"        frame->ready_{name} = 1;",
++                                  "    }"])
+             lines.append("}")
++            lines.extend([f"static void lm_init_{owner}(Frame_{owner} *frame) {{",
++                          f"    lm_init_from_{owner}(frame, NULL);", "}"])
+             if scope in called:
+                 cell = self.cell(scope)
+                 lines.extend([f"static LmActivation *lm_open_{owner}(LmContext *e, void *storage) {{",
+@@ -692,7 +698,7 @@ class Backend:
+         lines = []
+         for scope in self.groups:
+             name = self.name(scope)
+-            lines.append(f"typedef struct Frame_{name} {{ LmActivation base;")
++            lines.append(f"typedef struct Frame_{name} {{ LmActivation base; struct Frame_{name} *source;")
+             for field in scope.fields.values():
+                 fname = self.field_name(field)
+                 lines.append(f"    {self.ctype(field.type)} {fname}; unsigned char ready_{fname};")
+@@ -700,9 +706,8 @@ class Backend:
+         for scope in self.groups:
+             name, owners = self.name(scope), self.chain(scope)
+             for field in scope.fields.values():
+-                if self.defaulted(field):
+-                    lines.append(f"static {self.ctype(field.type)} *fill_{name}_{self.field_name(field)}"
+-                                 f"(LmContext *e{self.chain_parameters(owners)});")
++                lines.append(f"static {self.ctype(field.type)} *fill_{name}_{self.field_name(field)}"
++                             f"(LmContext *e{self.chain_parameters(owners)});")
+             if scope in self.record_models:
+                 lines.append(f"static Lmx *instance_{name}(LmContext *e, Lmx *parent{self.chain_parameters(owners)});")
+         for method in self.program.methods:
+@@ -819,13 +824,33 @@ class Backend:
+         for scope in self.groups:
+             name, owners = self.name(scope), self.chain(scope)
+             for field in scope.fields.values():
+-                if not self.defaulted(field):
+-                    continue
+                 fname = self.field_name(field)
+                 emitter = Body(self, scope)
+                 emitter.frames = {owner: (f"c{depth}", depth == 0) for depth, owner in enumerate(owners)}
+                 emitter.line(f"static {self.ctype(field.type)} *fill_{name}_{fname}(LmContext *e{self.chain_parameters(owners)}) {{")
+                 emitter.indent += 1
++                emitter.line("if (c0->source) {")
++                emitter.indent += 1
++                source_arguments = ", ".join(["e", "c0->source", *(f"c{depth}" for depth in range(1, len(owners)))])
++                emitter.line(f"{self.ctype(field.type)} *source = c0->source->ready_{fname} ? "
++                             f"&c0->source->{fname} : fill_{name}_{fname}({source_arguments});")
++                if field.type.kind == "array":
++                    copied = emitter.array_from_value(field.type, Value("*source", field.type),
++                                                      self.scope_ref(scope), field.node.tokens[0])
++                    emitter.line(f"c0->{fname} = {copied.code};")
++                else:
++                    emitter.line(f"c0->{fname} = *source;")
++                emitter.line(f"c0->ready_{fname} = 1;")
++                emitter.line(f"return &c0->{fname};")
++                emitter.indent -= 1
++                emitter.line("}")
++                if not self.defaulted(field):
++                    emitter.line(f"lm_fail({quote('read of uninitialized place ' + field.name)});")
++                    emitter.line(f"return &c0->{fname};")
++                    emitter.indent -= 1
++                    emitter.line("}")
++                    output.extend(emitter.lines)
++                    continue
+                 if self.terminal(field) and field.init is not None:
+                     value = Value(f"*{self.graph_place(field)}", field.type)
+                 elif field.type.kind == "array":
+@@ -1467,6 +1492,11 @@ class Body:
+         if self.b.defaulted(field):
+             # a default not yet filled is filled where the field is read
+             code = f"(*({frame}->ready_{fname} ? &{frame}->{fname} : {self.fill_call(field, frame)}))"
++        else:
++            # A direct invocation may inherit a value even when the written
++            # declaration has no initializer. The place remains its own.
++            code = (f"(*({frame}->source && !{frame}->ready_{fname} ? "
++                    f"{self.fill_call(field, frame)} : &{frame}->{fname}))")
+         return Value(code, field.type, f"&{frame}->{fname}", field, ready=f"{frame}->ready_{fname}")
+ 
+     def resolve_value(self, expr: Expr) -> Value:
+@@ -1528,6 +1558,9 @@ class Body:
+                 # A lazy own initializer must establish the selected place first.
+                 if value.ready is not None and value.field.init is not None:
+                     self.line(f"(void)({value.code});")
++                elif value.ready is not None:
++                    frame = self.data(value.field.scope)
++                    self.line(f"if ({frame}->source) (void)({value.code});")
+                 return Value(value.place, Type("pointer", "", value.type))
+             if expr.value == "\\":
+                 if value.type.target.kind in ("record", "array"):
+@@ -1824,8 +1857,19 @@ class Body:
+             and self.b.method_result(candidate) == result_type]
+         restore = None
+         if method is not None:
+-            restore = self.b.acquire(self, method.parent)
+-            receivers = {field.name: Receiver(field.type, field=field, at=at) for field in fields}
++            owner = method.parent
++            name, cell = self.b.name(owner), self.b.cell(owner)
++            self.b.initialized_frames.add(owner)
++            self.line(f"Frame_{name} local;")
++            self.line(f"LmActivation *saved = {cell};")
++            if owner in self.frames:
++                lexical = self.frame(owner)
++                source = f"((LmActivation *){lexical} == saved ? {lexical} : NULL)"
++            else:
++                source = "NULL"
++            self.line(f"lm_init_from_{name}(&local, {source});")
++            restore = f"{cell} = saved;"
++            receivers = {field.name: Receiver(field.type, field=field, frame="(&local)", at=at) for field in fields}
+         else:
+             # one hash access finds the referenced method's entry, which opens its frame and receives into it
+             shape = self.b.shapes.index((tuple(field.type for field in fields), result_type))
+@@ -1864,6 +1908,8 @@ class Body:
+         for field in fields:
+             arguments.extend(self.actual_argument(receivers[field.name]))
+         invocation = (f"{call}->entry" if method is None else f"call_{self.b.name(method)}") + f"({', '.join(arguments)})"
++        if method is not None:
++            self.line(f"{self.b.cell(method.parent)} = &local.base;")
+         self.line((f"{result} = " if result is not None else "") + invocation + ";")
+         if restore is not None:
+             self.line(restore)
+@@ -1884,7 +1930,7 @@ class Body:
+             current = receiver.supplied
+         elif receiver.field is not None:
+             field = receiver.field
+-            frame = f"((Frame_{self.b.name(field.scope)} *){self.b.cell(field.scope)})"
++            frame = receiver.frame or f"((Frame_{self.b.name(field.scope)} *){self.b.cell(field.scope)})"
+             self.obtain(field, frame)
+             current = f"{frame}->{self.b.field_name(field)}"
+         else:
+@@ -1922,6 +1968,9 @@ class Body:
+         """A computed or constructed field obtains its initial value before it is read as a receiving place."""
+         if self.b.defaulted(field):
+             self.line(f"if (!{frame}->ready_{self.b.field_name(field)}) (void){self.fill_call(field, frame)};")
++        else:
++            self.line(f"if ({frame}->source && !{frame}->ready_{self.b.field_name(field)}) "
++                      f"(void){self.fill_call(field, frame)};")
+ 
+     def deliver(self, receiver: Receiver, value: Value, token: Token):
+         """An assignment inside an actual writes the receiving place, which the call takes when it binds."""
+diff --git a/lmx-dev/bootstrap/flow.py b/lmx-dev/bootstrap/flow.py
+index ad8d7e7b2..7b02be090 100644
+--- a/lmx-dev/bootstrap/flow.py
++++ b/lmx-dev/bootstrap/flow.py
+@@ -49,6 +49,7 @@ class Cell:
+     origin: Scope | None = None
+     value: Value = field(default_factory=Value)
+     bindings: dict[Scope, tuple[str, int]] | None = None
++    source: Place | None = None
+ 
+ 
+ @dataclass
+@@ -195,7 +196,8 @@ def _sym_cell(cell: Cell, table: dict, serial0=None, serial_end=None) -> tuple:
+     if cell.bindings is not None:
+         bindings = frozenset((owner, (space, _sym_number(number, table, serial0, serial_end)))
+                              for owner, (space, number) in cell.bindings.items())
+-    return (cell.ready, cell.pending, cell.origin, _sym_value(cell.value, table, serial0, serial_end), bindings)
++    source = None if cell.source is None else _sym_place(cell.source, table, serial0, serial_end)
++    return (cell.ready, cell.pending, cell.origin, _sym_value(cell.value, table, serial0, serial_end), bindings, source)
+ 
+ 
+ def _has_new(symbol) -> bool:
+@@ -247,12 +249,13 @@ def _concrete_value(symbol, state: State, context: Context, base) -> Value:
+ 
+ 
+ def _concrete_cell(symbol, state: State, context: Context, base) -> Cell:
+-    ready, pending, origin, value, bindings = symbol
++    ready, pending, origin, value, bindings, source = symbol
+     concrete_bindings = None
+     if bindings is not None:
+         concrete_bindings = {owner: (space, _concrete_number(number, state, context, base))
+                              for owner, (space, number) in bindings}
+-    return Cell(ready, pending, origin, _concrete_value(value, state, context, base), concrete_bindings)
++    return Cell(ready, pending, origin, _concrete_value(value, state, context, base), concrete_bindings,
++                None if source is None else _concrete_place(source, state, context, base))
+ 
+ 
+ def _unwrap(expr: Expr) -> Expr:
+@@ -308,6 +311,7 @@ class _Analysis:
+         self.calls: list[tuple] = []
+         self.call_positions: dict[tuple, list[int]] = {}
+         self.contexts: list[Context] = []
++        self.pending_receivers: list[set[Place]] = []
+         self.initializing: set[Place] = set()
+         self.leaf_inputs: dict[Scope, set[Field] | None] = memory.leaf_inputs
+         self.leaf_owners: dict[Scope, set[Scope]] = memory.leaf_owners
+@@ -840,6 +844,8 @@ class _Analysis:
+                  or place.space == "data" and state.active.get(place.field.scope) == place.activation
+                  or place.space == "local" and place.activation in invocations
+                  or (place.field.scope, place.space, place.activation) in bindings]
++        for places in self.pending_receivers:
++            roots.extend(places)
+         if isinstance(returned.target, Place):
+             roots.append(returned.target)
+         live = set()
+@@ -853,6 +859,8 @@ class _Analysis:
+             cell = state.cells.get(place)
+             if cell is None:
+                 continue
++            if cell.source is not None:
++                roots.append(cell.source)
+             if isinstance(cell.value.target, Place):
+                 roots.append(cell.value.target)
+             for owner, (space, activation) in (cell.bindings or {}).items():
+@@ -921,6 +929,13 @@ class _Analysis:
+ 
+     def read(self, place: Place, context: Context, state: State, expr: Expr) -> Value:
+         cell = self.cell(place, state)
++        if not cell.ready and cell.source is not None:
++            source_context = replace(context, scope=cell.source.field.scope,
++                                     bindings=cell.bindings or context.bindings)
++            source = self.read(cell.source, source_context, state, expr)
++            target = place if place.field.type.kind == "array" else source.target
++            cell = Cell(True, origin=cell.origin, value=Value(target, place.field.type))
++            state.cells[place] = cell
+         if not cell.ready and cell.pending is not None:
+             if place in self.initializing:
+                 raise BootstrapError("cyclic demanded initializer in the bootstrap closure", expr.token)
+@@ -1035,7 +1050,7 @@ class _Analysis:
+             raise BootstrapError("an absent source-graph value has no payload to write", expr.token)
+         target = destination if destination.field.type.kind == "array" else value.target
+         state.cells[destination] = replace(cell, ready=True, pending=None,
+-                                           value=Value(target, destination.field.type), bindings=None)
++                                           value=Value(target, destination.field.type), bindings=None, source=None)
+ 
+     def stored(self, expr: Expr):
+         """The stored analysis, or None inside a form the analysis refuses without entering it: the compiler refuses."""
+@@ -1134,7 +1149,7 @@ class _Analysis:
+             return Value()
+         where = self.location(expr.args[0], context, state)
+         if callee.kind == "method":
+-            return self.call(callee.scope, analysis.actuals, context, state)
++            return self.call(callee.scope, analysis.actuals, context, state, direct=True)
+         value = (self.read(where, context, state, expr.args[0]) if isinstance(where, Place)
+                  else self.expression(expr.args[0], context, state))
+         if isinstance(value.target, Scope):
+@@ -1207,7 +1222,8 @@ class _Analysis:
+         parameters = method_parameters(target)
+         return [(None if index is None else parameters[index], value) for index, value, _ in pairs]
+ 
+-    def call(self, target: Scope, pairs, caller: Context, state: State, supplied: list[Value] | None = None) -> Value:
++    def call(self, target: Scope, pairs, caller: Context, state: State, supplied: list[Value] | None = None,
++             *, direct: bool = False) -> Value:
+         if self.diagnostics:
+             self.call_count += 1
+             self.max_cells = max(self.max_cells, len(state.cells))
+@@ -1219,17 +1235,35 @@ class _Analysis:
+         cached = False
+         created_places: set[Place] = set()
+         created: list[Scope] = []
++        private_owner = target.parent if direct else None
++        previous = state.active.get(private_owner) if private_owner is not None else None
++        private = None
+         for owner in ([target.parent] if target.parent is not None else []):
+             self._touch_owner(owner, state)
+-            if owner not in state.active:
++            if direct:
++                # The receiver exists for assignment inside actuals but is not
++                # published as the running DATA until those actuals are ready.
++                private = self.fresh()
++                source = previous if caller.bindings.get(owner) == ("data", previous) else None
++                for item in owner.fields.values():
++                    place = Place("data", item, private)
++                    created_places.add(place)
++                    if source is not None:
++                        state.cells[place] = Cell(bindings=dict(caller.bindings),
++                                                  source=Place("data", item, source))
++                    else:
++                        self.cell(place, state)
++            elif owner not in state.active:
+                 state.active[owner] = self.fresh()
+                 created.append(owner)
+                 for item in owner.fields.values():
+                     place = Place("data", item, state.active[owner])
+                     created_places.add(place)
+                     self.cell(place, state)
++        if direct:
++            self.pending_receivers.append(created_places)
+         try:
+-            places = {parameter.name: Place("data", parameter, state.active[parameter.scope])
++            places = {parameter.name: Place("data", parameter, private if direct else state.active[parameter.scope])
+                       for parameter in method_parameters(target)}
+             bound = []
+             for index, (parameter, expression) in enumerate(mapping):
+@@ -1242,6 +1276,9 @@ class _Analysis:
+                     raise BootstrapError(message, expression.token)
+                 bound.append((parameter, value, expression))
+             # the places take their values only after every actual is evaluated
++            if private_owner is not None:
++                self._touch_owner(private_owner, state)
++                state.active[private_owner] = private
+             for parameter, value, expression in bound:
+                 self._touch_owner(parameter.scope, state)
+                 self.write(Place("data", parameter, state.active[parameter.scope]), value, state, expression)
+@@ -1325,6 +1362,14 @@ class _Analysis:
+                     self._close_region()
+             return returned
+         finally:
++            if direct:
++                self.pending_receivers.pop()
++            if private_owner is not None:
++                self._touch_owner(private_owner, state)
++                if previous is None:
++                    state.active.pop(private_owner, None)
++                else:
++                    state.active[private_owner] = previous
+             for owner in created:
+                 self._touch_owner(owner, state)
+                 state.active.pop(owner, None)
+@@ -1431,8 +1476,12 @@ class _Analysis:
+             if any(not cell.ready and cell.pending is None for cell in cells):
+                 pending = None
+             value = cells[0].value if all(cell.value == cells[0].value for cell in cells) else Value(type=key.field.type)
+-            origin_cell = next((cell for cell in cells if not cell.ready and cell.pending is not None), cells[0])
+-            result.cells[key] = Cell(ready, pending, origin_cell.origin, value, None if ready else origin_cell.bindings)
++            origin_cell = next((cell for cell in cells if not cell.ready and
++                                (cell.pending is not None or cell.source is not None)), cells[0])
++            sources = {cell.source for cell in cells if not cell.ready}
++            source = next(iter(sources)) if len(sources) == 1 else None
++            result.cells[key] = Cell(ready, pending, origin_cell.origin, value, None if ready else origin_cell.bindings,
++                                     None if ready else source)
+         return result
+ 
+     @staticmethod
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py b/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
+new file mode 100644
+index 000000000..82083cfdb
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
+@@ -0,0 +1,135 @@
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++import re
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from flow import Cell, Context, Place, State, Value, _Analysis
++from compiler import Backend
++from model import analyze, resolve
++from numeric import NumericABI
++from test_m1_data_default_demand import function_body
++
++ABI = NumericABI.for_model("lp64")
++SOURCE = """P:
++    D:
++        int: x := 1
++        return: int
++        change:
++            x := 2
++            return: x
++        observe:
++            return: x
++        run:
++            change()
++            return: observe()
++    Entry:
++        return: int
++        run:
++            return: D\\run()
++"""
++
++
++class DirectFrameOwnership(unittest.TestCase):
++    def test_sibling_write_uses_a_separate_invocation_place(self):
++        program = analyze([("frame.lm2", SOURCE)], abi=ABI,
++                          entry="P\\Entry\\run", target_os="linux")
++        owner = resolve(program.roots[0], "P\\D", program)
++        entry = resolve(program.roots[0], "P\\Entry\\run", program)
++        analysis = _Analysis(program)
++        analysis.memo_enabled = False
++        writes = []
++        original = analysis.write
++
++        def observe(destination, value, state, expr):
++            if (getattr(destination, "field", None) is owner.fields["x"]
++                    and analysis.contexts[-1].scope.name == "change"):
++                caller = next(ctx for ctx in reversed(analysis.contexts[:-1]) if ctx.scope.name == "run"
++                              and ctx.scope.parent is owner)
++                writes.append((destination.activation, caller.bindings[owner][1]))
++            return original(destination, value, state, expr)
++
++        with patch.object(analysis, "write", side_effect=observe):
++            analysis.call(entry, [], Context(entry), State())
++        self.assertEqual(len(writes), 1)
++        self.assertNotEqual(*writes[0], "callee x must not alias its active caller x")
++
++    def test_omitted_value_uses_own_place_and_retains_source(self):
++        program = analyze([("frame.lm2", SOURCE)], abi=ABI,
++                          entry="P\\Entry\\run", target_os="linux")
++        owner = resolve(program.roots[0], "P\\D", program)
++        entry = resolve(program.roots[0], "P\\Entry\\run", program)
++        field = owner.fields["x"]
++        source = Place("data", field, 100)
++        target = Place("data", field, 101)
++        state = State({owner: 101}, {
++            source: Cell(True, value=Value(type=field.type)),
++            target: Cell(source=source),
++        })
++        analysis = _Analysis(program)
++        analysis.read(target, Context(entry), state, field.init)
++        self.assertTrue(state.cells[source].ready)
++        self.assertTrue(state.cells[target].ready)
++        self.assertNotEqual(source, target)
++        self.assertIsNone(state.cells[target].source)
++
++    def test_recursive_actual_has_its_own_activation(self):
++        source = """P:
++    D:
++        int: n
++        return: int
++        recur:
++            if: n <= 1
++                return: 1
++            return: n * recur(n - 1)
++    Entry:
++        return: int
++        run:
++            return: D\\recur(5)
++"""
++        program = analyze([("recursive.lm2", source)], abi=ABI,
++                          entry="P\\Entry\\run", target_os="linux")
++        owner = resolve(program.roots[0], "P\\D", program)
++        entry = resolve(program.roots[0], "P\\Entry\\run", program)
++        analysis = _Analysis(program)
++        analysis.memo_enabled = False
++        pairs = []
++        original = analysis.write
++
++        def observe(destination, value, state, expr):
++            if getattr(destination, "field", None) is owner.fields["n"]:
++                callers = [ctx for ctx in analysis.contexts if ctx.scope.name == "recur"]
++                if callers:
++                    pairs.append((destination.activation, callers[-1].bindings[owner][1]))
++            return original(destination, value, state, expr)
++
++        with patch.object(analysis, "write", side_effect=observe):
++            analysis.call(entry, [], Context(entry), State())
++        self.assertTrue(pairs)
++        self.assertTrue(all(child != caller for child, caller in pairs))
++
++    def test_caller_read_in_actual_precedes_receiver_publication(self):
++        source = """P:
++    D:
++        int: first := 9, second := 0
++        return: int
++        f:
++            return: first * 10 + second
++        run:
++            return: f(first := 3, second := first)
++"""
++        program = analyze([("actuals.lm2", source)], abi=ABI,
++                          entry="P\\D\\run", target_os="linux")
++        entry = resolve(program.roots[0], "P\\D\\run", program)
++        backend = Backend(program, ABI)
++        body = function_body(backend.compile(entry, []), "body_" + backend.name(entry))
++        lexical = "lexical_" + backend.name(entry.parent)
++        first = backend.field_name(entry.parent.fields["first"])
++        call = "call_" + backend.name(resolve(program.roots[0], "P\\D\\f", program))
++        self.assertRegex(body, r"(?s)int\s+v_\d+\s*=\s*3;.*?" + re.escape(lexical + "->" + first)
++                         + r".*?e->cells\[\d+\]\s*=\s*&local\.base;.*?" + re.escape(call) + r"\(")
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/lmx-dev/bootstrap/tests/test_m1_data_default_demand.py b/lmx-dev/bootstrap/tests/test_m1_data_default_demand.py
+index f61240ccf..0ab5bccc1 100644
+--- a/lmx-dev/bootstrap/tests/test_m1_data_default_demand.py
++++ b/lmx-dev/bootstrap/tests/test_m1_data_default_demand.py
+@@ -85,6 +85,7 @@ class M1DataDefaultDemand(unittest.TestCase):
+         self.assertEqual(calls, [("0", "1"), ("0", "1"), ("1", "1"), ("1", "1")])
+         # Both supplied calls pass a real zero value with the presence bit set.
+         self.assertEqual(len(re.findall(r"int\s+(v_\d+)\s*=\s*0;\s*int\s+v_\d+\s*=\s*[01];"
++                                       r"\s*e->cells\[\d+\]\s*=\s*&local\.base;"
+                                        r"\s*v_\d+\s*=\s*" + worker_call
+                                        + r"\(e,\s*1,\s*\1,\s*1,", body)), 2)
+ 
+-- 
+2.37.0.windows.1
+
+
+From 6930cd179e55f0a4cced7353561578817a67e053 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:18:02 -0300
+Subject: [PATCH 2/4] Guard demanded unproved callable sources
+
+---
+ lmx-dev/bootstrap/flow.py                     |  7 +++
+ .../tests/test_direct_frame_ownership.py      | 52 +++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+
+diff --git a/lmx-dev/bootstrap/flow.py b/lmx-dev/bootstrap/flow.py
+index 7b02be090..8318a1e77 100644
+--- a/lmx-dev/bootstrap/flow.py
++++ b/lmx-dev/bootstrap/flow.py
+@@ -930,6 +930,13 @@ class _Analysis:
+     def read(self, place: Place, context: Context, state: State, expr: Expr) -> Value:
+         cell = self.cell(place, state)
+         if not cell.ready and cell.source is not None:
++            # A callable source can change the reached closure. Do not follow
++            # an unproved chain or enumerate possible targets: a demanded
++            # direct-call input needs an already known source identity here.
++            if self.signature(place.field.type) is not None:
++                source_cell = self.cell(cell.source, state)
++                if not source_cell.ready or not isinstance(source_cell.value.target, Scope):
++                    raise BootstrapError("a required inherited callable source is not proved", expr.token)
+             source_context = replace(context, scope=cell.source.field.scope,
+                                      bindings=cell.bindings or context.bindings)
+             source = self.read(cell.source, source_context, state, expr)
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py b/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
+index 82083cfdb..46cbdd1ea 100644
+--- a/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
+@@ -9,6 +9,7 @@ from flow import Cell, Context, Place, State, Value, _Analysis
+ from compiler import Backend
+ from model import analyze, resolve
+ from numeric import NumericABI
++from syntax import BootstrapError
+ from test_m1_data_default_demand import function_body
+ 
+ ABI = NumericABI.for_model("lp64")
+@@ -30,8 +31,59 @@ SOURCE = """P:
+             return: D\\run()
+ """
+ 
++CALLABLE = """P:
++    Shape:
++        return: int
++    S :: @Shape
++    Target:
++        return: int
++        f:
++            return: 1
++    D:
++        @S: fn := @Target\\f
++        return: int
++        run:
++            return: 0
++"""
++
+ 
+ class DirectFrameOwnership(unittest.TestCase):
++    def callable_case(self):
++        program = analyze([("callable.lm2", CALLABLE)], abi=ABI,
++                          entry="P\\D\\run", target_os="linux")
++        owner = resolve(program.roots[0], "P\\D", program)
++        method = resolve(program.roots[0], "P\\D\\run", program)
++        target_method = resolve(program.roots[0], "P\\Target\\f", program)
++        return program, owner, method, target_method
++
++    def test_demanded_inherited_callable_requires_a_proved_source(self):
++        program, owner, method, target_method = self.callable_case()
++        field = owner.fields["fn"]
++        outer, own = Place("data", field, 100), Place("data", field, 101)
++        analysis = _Analysis(program)
++        context = Context(method, bindings={owner: ("data", 101)})
++        with patch.object(analysis, "signature_targets", side_effect=AssertionError("enumerated targets")):
++            for source_cell in (Cell(), Cell(True, value=Value(type=field.type))):
++                state = State({owner: 101}, {outer: source_cell, own: Cell(source=outer)})
++                with self.assertRaisesRegex(BootstrapError, "required inherited callable source is not proved"):
++                    analysis.read(own, context, state, field.init)
++            state = State({owner: 101}, {
++                outer: Cell(True, value=Value(target_method, field.type)), own: Cell(source=outer),
++            })
++            self.assertIs(analysis.read(own, context, state, field.init).target, target_method)
++            self.assertTrue(state.cells[own].ready)
++            self.assertNotEqual(own, outer)
++
++    def test_unread_inherited_callable_does_not_expand_or_refuse(self):
++        program, owner, method, _ = self.callable_case()
++        analysis = _Analysis(program)
++        field = owner.fields["fn"]
++        state = State({owner: 100}, {Place("data", field, 100): Cell()})
++        caller = Context(method, bindings={owner: ("data", 100)})
++        with patch.object(analysis, "signature_targets", side_effect=AssertionError("enumerated targets")):
++            analysis.call(method, [], caller, state, direct=True)
++        self.assertEqual(state.active[owner], 100)
++
+     def test_sibling_write_uses_a_separate_invocation_place(self):
+         program = analyze([("frame.lm2", SOURCE)], abi=ABI,
+                           entry="P\\Entry\\run", target_os="linux")
+-- 
+2.37.0.windows.1
+
+
+From 5ba45efb978bfbc17c807fd486a15c7ebcd0b5af Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:21:44 -0300
+Subject: [PATCH 3/4] Record pending direct-frame alias demand cases
+
+---
+ .../test_direct_frame_address_pending.py      | 95 +++++++++++++++++++
+ 1 file changed, 95 insertions(+)
+ create mode 100644 lmx-dev/bootstrap/tests/test_direct_frame_address_pending.py
+
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_address_pending.py b/lmx-dev/bootstrap/tests/test_direct_frame_address_pending.py
+new file mode 100644
+index 000000000..1b233c199
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_address_pending.py
+@@ -0,0 +1,95 @@
++"""Pending alias-demand checks; no compiler or native execution.
++
++These cases intentionally expose the current eager fill and are expected
++failures until tracked alias VALUE/PLACE provenance is implemented.
++"""
++from pathlib import Path
++import sys
++import unittest
++
++TESTS = Path(__file__).resolve().parent
++sys.path.insert(0, str(TESTS.parent))
++from compiler import Backend
++from flow import validate_entry
++from model import analyze, resolve
++from numeric import NumericABI
++from test_m1_data_default_demand import function_body
++
++ABI = NumericABI.for_model("lp64")
++SOURCE = r"""P:
++    Seen:
++        int: calls := 0
++    Action:
++        return: int
++        f:
++            Seen\calls := Seen\calls + 1
++            return: 7
++    D:
++        int: x := Action\f()
++        return: int
++        address:
++            @int: p := @x
++            if: p != @x
++                return: -1
++            return: Seen\calls
++        store:
++            @int: p := @x
++            \p := 5
++            return: x
++        read:
++            @int: p := @x
++            return: \p
++        rmw:
++            @int: p := @x
++            \p += 1
++            return: x
++"""
++
++
++def lower(method):
++    entry = "P\\D\\" + method
++    program = analyze([("address.lm2", SOURCE)], abi=ABI, entry=entry, target_os="linux")
++    scope = resolve(program.roots[0], entry, program)
++    validate_entry(program, scope)
++    backend = Backend(program, ABI)
++    body = function_body(backend.compile(scope, []), "body_" + backend.name(scope))
++    field = scope.parent.fields["x"]
++    fill = "fill_" + backend.name(scope.parent) + "_" + backend.field_name(field) + "("
++    return body, fill
++
++
++class DirectAddressDemandPending(unittest.TestCase):
++    @unittest.expectedFailure
++    def test_address_and_comparison_do_not_demand_default(self):
++        body, fill = lower("address")
++        self.assertNotIn(fill, body)
++
++    @unittest.expectedFailure
++    def test_full_alias_store_does_not_demand_default(self):
++        body, fill = lower("store")
++        store = body.index("*(v_")
++        self.assertNotIn(fill, body[:store])
++
++    @unittest.expectedFailure
++    def test_full_alias_store_marks_the_original_place_ready(self):
++        body, _ = lower("store")
++        store = body.index("*(v_")
++        self.assertRegex(body[store:], r"->ready_l_x_[a-f0-9]+\s*=\s*1\s*;")
++
++    @unittest.expectedFailure
++    def test_alias_read_demands_after_address(self):
++        body, fill = lower("read")
++        address = body.index("local_l_p_")
++        self.assertNotIn(fill, body[:address])
++        self.assertIn(fill, body[address:])
++
++    @unittest.expectedFailure
++    def test_alias_rmw_demands_after_address(self):
++        body, fill = lower("rmw")
++        address = body.index("local_l_p_")
++        self.assertNotIn(fill, body[:address])
++        self.assertIn(fill, body[address:])
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.37.0.windows.1
+
+
+From 60e62bab436675e663f6492442c9ae4b3daa3c25 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 21:23:41 -0300
+Subject: [PATCH 4/4] Record recursive alias effect witness
+
+---
+ ...t_direct_frame_recursive_effect_pending.py | 82 +++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 lmx-dev/bootstrap/tests/test_direct_frame_recursive_effect_pending.py
+
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_recursive_effect_pending.py b/lmx-dev/bootstrap/tests/test_direct_frame_recursive_effect_pending.py
+new file mode 100644
+index 000000000..835b35c29
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_recursive_effect_pending.py
+@@ -0,0 +1,82 @@
++"""Historical direct-recursion alias witness and pending bounded refusal.
++
++This source-only test does not execute native code. The first case records the
++known 6930 abstraction collision; remove/update that historical assertion once
++an effect-aware pending representation replaces it. The second is an explicit
++expected failure until a required unresolved recursive alias effect is reported
++as such, rather than mistaken for an uninitialized declaration.
++"""
++from pathlib import Path
++import sys
++import unittest
++
++TESTS = Path(__file__).resolve().parent
++sys.path.insert(0, str(TESTS.parent))
++from flow import Cell, Place, State, Value, _Analysis, validate_entry
++from model import analyze, resolve
++from numeric import NumericABI
++from syntax import BootstrapError
++from test_direct_frame_ownership import CALLABLE
++
++ABI = NumericABI.for_model("lp64")
++
++
++class RecursiveAliasWitness(unittest.TestCase):
++    def test_historical_abstract_keys_hide_distinct_alias_destinations(self):
++        source = CALLABLE.replace("    D:\n", "    D:\n        int: x\n        @int: p\n")
++        program = analyze([("alias.lm2", source)], abi=ABI, entry="P\\D\\run", target_os="linux")
++        root = program.roots[0]
++        owner = resolve(root, "P\\D", program)
++        method = resolve(root, "P\\D\\run", program)
++        callback = resolve(root, "P\\Target\\f", program)
++        x, ptr, fn = owner.fields["x"], owner.fields["p"], owner.fields["fn"]
++        x90, x91, x92 = (Place("data", x, i) for i in (90, 91, 92))
++        p91, p92 = (Place("data", ptr, i) for i in (91, 92))
++        fn91, fn92 = (Place("data", fn, i) for i in (91, 92))
++        left = State({owner: 91}, {x90: Cell(), x91: Cell(),
++            p91: Cell(True, value=Value(x90, ptr.type)),
++            fn91: Cell(True, value=Value(callback, fn.type))})
++        right = State({owner: 92}, {x91: Cell(), x92: Cell(),
++            p92: Cell(True, value=Value(x91, ptr.type)),
++            fn92: Cell(True, value=Value(callback, fn.type))})
++        analysis = _Analysis(program)
++        # This equality is evidence of the old unproved cut, not an approved
++        # reuse rule. Both callable inputs are already overwritten and unused.
++        self.assertEqual(analysis.call_state(method, left), analysis.call_state(method, right))
++        analysis.write(left.cells[p91].value.target, Value(type=x.type), left, fn.init)
++        analysis.write(right.cells[p92].value.target, Value(type=x.type), right, fn.init)
++        self.assertTrue(left.cells[x90].ready)
++        self.assertFalse(left.cells[x91].ready)
++        self.assertTrue(right.cells[x91].ready)
++        self.assertFalse(right.cells[x92].ready)
++
++    @unittest.expectedFailure
++    def test_required_recursive_alias_effect_has_precise_pending_refusal(self):
++        source = r"""P:
++    D:
++        int: x
++        @int: p
++        int: n
++        return: int
++        recurse:
++            if: n = 0
++                \p := 5
++                return: 0
++            int: ignored := recurse(p := @x, n := n - 1)
++            \p := x
++            return: x
++    Entry:
++        return: int
++        run:
++            int: z := 0
++            return: D\recurse(p := @z, n := 2)
++"""
++        program = analyze([("alias_rec.lm2", source)], abi=ABI,
++                          entry="P\\Entry\\run", target_os="linux")
++        entry = resolve(program.roots[0], "P\\Entry\\run", program)
++        with self.assertRaisesRegex(BootstrapError, "required recursive alias effect is not proved"):
++            validate_entry(program, entry)
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.37.0.windows.1
+
+
+=== uncommitted tracked changes (git diff HEAD) ===
+diff --git a/lmx-dev/bootstrap/flow.py b/lmx-dev/bootstrap/flow.py
+index 8318a1e77..26e3847fe 100644
+--- a/lmx-dev/bootstrap/flow.py
++++ b/lmx-dev/bootstrap/flow.py
+@@ -133,6 +133,7 @@ class _Recorder:
+     active_snapshot: dict = field(default_factory=dict)
+     recursions: int = 0  # the recursive calls counted when it began
+     shape: tuple = ()    # the lexical bindings of its context, owner and kind
++    callable_cuts: int = 0
+ 
+ 
+ @dataclass(frozen=True, slots=True)
+@@ -312,6 +313,11 @@ class _Analysis:
+         self.call_positions: dict[tuple, list[int]] = {}
+         self.contexts: list[Context] = []
+         self.pending_receivers: list[set[Place]] = []
++        self.unproved_callable_bits: dict[int, Field] = {}
++        self.unproved_callable_mask = 0
++        self.callable_cut_generation = 0
++        self.callable_taints: dict[Place, int] = {}
++        self.context_callable_taints: dict[int, set[Place]] = {}
+         self.initializing: set[Place] = set()
+         self.leaf_inputs: dict[Scope, set[Field] | None] = memory.leaf_inputs
+         self.leaf_owners: dict[Scope, set[Scope]] = memory.leaf_owners
+@@ -372,10 +378,15 @@ class _Analysis:
+         self.backedges += 1
+         self.recursions += 1
+ 
+-    def _stack_query(self, key: tuple) -> bool:
++    def _stack_query(self, key: tuple, *, verified: bool = False) -> bool:
+         """Whether a call state is on the call stack. Each enclosing region records the dependency this query has on the
+         stack outside itself, so a recorded region can be replayed only where the same call states are on the stack."""
+         positions = self.call_positions.get(key)
++        if verified and positions:
++            at = positions[-1]
++            if (at >= len(self.calls) or at >= len(self.contexts)
++                    or self.calls[at] != key or self.contexts[at].scope is not key[0]):
++                positions = None
+         for recorder in self.recorders:
+             if positions and positions[0] >= recorder.depth:
+                 continue
+@@ -391,7 +402,8 @@ class _Analysis:
+     def _memo_begin(self, target: Scope, context: Context, state: State, key: tuple) -> _Recorder:
+         return _Recorder(target, self.serial, _number_table(state, context), self.callback_touches,
+                          key=key, depth=len(self.calls), snapshot=dict(state.cells), active_snapshot=dict(state.active),
+-                         recursions=self.recursions, shape=self._shape(context))
++                         recursions=self.recursions, shape=self._shape(context),
++                         callable_cuts=self.callable_cut_generation)
+ 
+     def _target_bit(self, target: Scope) -> int:
+         bit = self.target_bits.get(target)
+@@ -530,6 +542,11 @@ class _Analysis:
+ 
+     def _memo_store(self, recorder: _Recorder, state: State, returned: Value, had_exits: bool) -> None:
+         self.memo_stats["regions"] += 1
++        # A replay cannot silently erase a demanded-callable uncertainty
++        # introduced by a recursive cut inside this region.
++        if recorder.callable_cuts != self.callable_cut_generation:
++            self.memo_stats["refused"] += 1
++            return
+         if recorder.callbacks != self.callback_touches:
+             self.memo_stats["invalid"] += 1
+             return
+@@ -797,7 +814,7 @@ class _Analysis:
+             owner = owner.parent
+         return Context(scope, self.fresh(), [{}] if scope.is_method else [], bindings)
+ 
+-    def call_state(self, target: Scope, state: State) -> tuple:
++    def call_state(self, target: Scope, state: State, *, direct: bool = False) -> tuple:
+         """Memoize presence/alias states, not recursive invocation numbers."""
+         def place_shape(place: Place) -> tuple:
+             return (place.space, id(place.field), place_shape(place.parent) if place.parent else ())
+@@ -818,12 +835,63 @@ class _Analysis:
+                 continue
+             if place.space == "data" and state.active.get(place.field.scope) != place.activation:
+                 continue
++            callable_source = None
++            if direct and cell.source is not None and self.signature(place.field.type) is not None:
++                source = state.cells.get(cell.source)
++                if source is not None and source.ready and isinstance(source.value.target, Scope):
++                    callable_source = ("known", id(source.value.target))
++                else:
++                    # All other inherited callable sources are refused only if
++                    # actually demanded; their tails are deliberately unread.
++                    callable_source = ("unproved",)
+             shape = (place_shape(place), cell.ready, cell.pending is not None, value_shape(cell.value))
++            if direct:
++                shape += (callable_source,)
+             bit = self.shape_bits.get(shape)
+             if bit is None:
+                 bit = self.shape_bits[shape] = 1 << len(self.shape_bits)
++            if callable_source == ("unproved",):
++                self.unproved_callable_bits[bit] = place.field
++                self.unproved_callable_mask |= bit
+             shapes |= bit
+-        return (target, shapes)
++        # A private direct activation and the legacy reference/callback ingress
++        # do not have interchangeable memo or recursive-stack states.
++        return (target, shapes, direct)
++
++    def _note_callable_backedge(self, key: tuple) -> None:
++        positions = self.call_positions.get(key)
++        if not positions:
++            return
++        at = positions[-1]
++        if (at >= len(self.calls) or at >= len(self.contexts)
++                or self.calls[at] != key or self.contexts[at].scope is not key[0]):
++            return
++        context = self.contexts[at]
++        bits = key[1] & self.unproved_callable_mask
++        if bits:
++            self.callable_cut_generation += 1
++        marked = self.context_callable_taints.setdefault(context.invocation, set())
++        # The bitset was built in the normal state pass. Only unproved
++        # callable facts are retained; no source chain is traversed here.
++        while bits:
++            bit = bits & -bits
++            bits ^= bit
++            field = self.unproved_callable_bits[bit]
++            binding = context.bindings.get(field.scope)
++            if binding is None or binding[0] != "data":
++                continue
++            place = Place("data", field, binding[1])
++            if place not in marked:
++                marked.add(place)
++                self.callable_taints[place] = self.callable_taints.get(place, 0) + 1
++
++    def _clear_callable_taints(self, context: Context) -> None:
++        for place in self.context_callable_taints.pop(context.invocation, ()):
++            count = self.callable_taints[place] - 1
++            if count:
++                self.callable_taints[place] = count
++            else:
++                del self.callable_taints[place]
+ 
+     def graph_place(self, item: Field) -> Place:
+         return Place("graph", item)
+@@ -935,7 +1003,8 @@ class _Analysis:
+             # direct-call input needs an already known source identity here.
+             if self.signature(place.field.type) is not None:
+                 source_cell = self.cell(cell.source, state)
+-                if not source_cell.ready or not isinstance(source_cell.value.target, Scope):
++                if (place in self.callable_taints or cell.source in self.callable_taints
++                        or not source_cell.ready or not isinstance(source_cell.value.target, Scope)):
+                     raise BootstrapError("a required inherited callable source is not proved", expr.token)
+             source_context = replace(context, scope=cell.source.field.scope,
+                                      bindings=cell.bindings or context.bindings)
+@@ -1306,8 +1375,10 @@ class _Analysis:
+                 returned = self.leaf_summaries[target]
+                 cached = True
+                 return returned
+-            call_state = self.call_state(target, state)
+-            if self._stack_query(call_state):
++            call_state = self.call_state(target, state, direct=direct)
++            if self._stack_query(call_state, verified=direct):
++                if direct:
++                    self._note_callable_backedge(call_state)
+                 self._mark_backedge()
+                 return Value()
+             recording = self.memo_enabled and not self.initializing
+@@ -1345,6 +1416,7 @@ class _Analysis:
+                     self.stack_counts[target] -= 1
+                     if not self.stack_counts[target]:
+                         self.stack_targets &= ~bit
++                    self._clear_callable_taints(self.contexts[-1])
+                     self.contexts.pop()
+                     self._pop_position(call_state)
+                     self.calls.pop()
+diff --git a/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py b/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
+index 46cbdd1ea..6d541212c 100644
+--- a/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
++++ b/lmx-dev/bootstrap/tests/test_direct_frame_ownership.py
+@@ -84,6 +84,82 @@ class DirectFrameOwnership(unittest.TestCase):
+             analysis.call(method, [], caller, state, direct=True)
+         self.assertEqual(state.active[owner], 100)
+ 
++    def test_recursive_state_retains_the_demanded_callable_source_fact(self):
++        program, owner, method, target_method = self.callable_case()
++        field = owner.fields["fn"]
++        outer, middle, inner, deepest = (Place("data", field, at) for at in (90, 91, 92, 93))
++        known = Cell(True, value=Value(target_method, field.type))
++        first = State({owner: 91}, {outer: known, middle: Cell(source=outer)})
++        second = State({owner: 92}, {outer: known, middle: Cell(source=outer), inner: Cell(source=middle)})
++        third = State({owner: 93}, {outer: known, middle: Cell(source=outer), inner: Cell(source=middle),
++                                   deepest: Cell(source=inner)})
++        analysis = _Analysis(program)
++        self.assertNotEqual(analysis.call_state(method, first, direct=True),
++                            analysis.call_state(method, first, direct=False))
++        # The known source and unresolved next hop must not be collapsed by
++        # the recursive back-edge before the required read is seen.
++        self.assertNotEqual(analysis.call_state(method, first, direct=True), analysis.call_state(method, second, direct=True))
++        # Longer unresolved chains share one finite state; a demanded read in
++        # either case fails closed without traversing the chain.
++        self.assertEqual(analysis.call_state(method, second, direct=True), analysis.call_state(method, third, direct=True))
++        with patch.object(analysis, "signature_targets", side_effect=AssertionError("enumerated targets")):
++            for place, state in ((inner, second), (deepest, third)):
++                with self.assertRaisesRegex(BootstrapError, "required inherited callable source is not proved"):
++                    analysis.read(place, Context(method), state, field.init)
++        other = State({owner: 91}, {outer: Cell(True, value=Value(method, field.type)), middle: Cell(source=outer)})
++        self.assertNotEqual(analysis.call_state(method, first, direct=True), analysis.call_state(method, other, direct=True))
++
++    def test_backedge_uncertainty_survives_later_source_write_until_own_write(self):
++        program, owner, method, target_method = self.callable_case()
++        field = owner.fields["fn"]
++        source, own = Place("data", field, 90), Place("data", field, 91)
++        state = State({owner: 91}, {source: Cell(), own: Cell(source=source)})
++        context = Context(method, invocation=73, bindings={owner: ("data", 91)})
++        analysis = _Analysis(program)
++        key = analysis.call_state(method, state, direct=True)
++        recorder = analysis._memo_begin(method, context, state, key)
++        analysis.contexts.append(context)
++        analysis.calls.append(key)
++        analysis.call_positions[key] = [0]
++        analysis._note_callable_backedge(key)
++        self.assertIn(own, analysis.callable_taints)
++        # A post-cut write cannot prove what an unvisited recursive branch
++        # may have done to the source before it was read.
++        state.cells[source] = Cell(True, value=Value(target_method, field.type))
++        with patch.object(analysis, "signature_targets", side_effect=AssertionError("enumerated targets")):
++            with self.assertRaisesRegex(BootstrapError, "required inherited callable source is not proved"):
++                analysis.read(own, context, state, field.init)
++        before = analysis.memo_stats["refused"]
++        analysis._memo_store(recorder, state, Value(), True)
++        self.assertEqual(analysis.memo_stats["refused"], before + 1)
++        # A complete write to this call's own place removes its source
++        # dependency and must not be refused merely because a cut occurred.
++        analysis.write(own, Value(target_method, field.type), state, field.init)
++        self.assertIs(analysis.read(own, context, state, field.init).target, target_method)
++        analysis._clear_callable_taints(context)
++        self.assertNotIn(own, analysis.callable_taints)
++
++    def test_direct_stack_query_ignores_positions_from_an_isolated_callback(self):
++        program, owner, method, _ = self.callable_case()
++        analysis = _Analysis(program)
++        field = owner.fields["fn"]
++        source, own = Place("data", field, 90), Place("data", field, 91)
++        state = State({owner: 91}, {source: Cell(), own: Cell(source=source)})
++        key = analysis.call_state(method, state, direct=True)
++        # check_callback currently clears calls/contexts, leaving positions
++        # from its caller. The legacy query remains unchanged, but that stale
++        # index is not an active direct-call back-edge.
++        analysis.call_positions[key] = [0]
++        self.assertTrue(analysis._stack_query(key))
++        self.assertFalse(analysis._stack_query(key, verified=True))
++        analysis._note_callable_backedge(key)
++        self.assertFalse(analysis.callable_taints)
++        analysis.calls.append((owner, 0))
++        analysis.contexts.append(Context(method))
++        self.assertFalse(analysis._stack_query(key, verified=True))
++        analysis._note_callable_backedge(key)
++        self.assertFalse(analysis.callable_taints)
++
+     def test_sibling_write_uses_a_separate_invocation_place(self):
+         program = analyze([("frame.lm2", SOURCE)], abi=ABI,
+                           entry="P\\Entry\\run", target_os="linux")

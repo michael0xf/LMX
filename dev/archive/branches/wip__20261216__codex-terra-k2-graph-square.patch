@@ -1,0 +1,754 @@
+# Archive of the worktree codex-terra-k2-graph-square (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-k2-graph-square/LMX
+# HEAD at removal: 8eca0a1df3fbd7fde6cbaac8557ed681437c8b3e wip: preserve square NAME graph plan experiment
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 1 (their format-patch follows).
+# Tracked uncommitted changes: yes (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From 8eca0a1df3fbd7fde6cbaac8557ed681437c8b3e Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 19:49:51 -0300
+Subject: [PATCH] wip: preserve square NAME graph plan experiment
+
+---
+ lmx-dev/bootstrap/graph.py                    | 165 ++++++++++++++++--
+ .../tests/test_m1_square_name_plan.py         |  79 +++++++++
+ 2 files changed, 232 insertions(+), 12 deletions(-)
+ create mode 100644 lmx-dev/bootstrap/tests/test_m1_square_name_plan.py
+
+diff --git a/lmx-dev/bootstrap/graph.py b/lmx-dev/bootstrap/graph.py
+index f48866c2c..4c91d995b 100644
+--- a/lmx-dev/bootstrap/graph.py
++++ b/lmx-dev/bootstrap/graph.py
+@@ -13,6 +13,7 @@ from __future__ import annotations
+ from bisect import bisect_right
+ from dataclasses import dataclass, field
+ from functools import lru_cache
++from itertools import chain
+ import re
+ 
+ from model import Field, Program, Scope, Type
+@@ -188,6 +189,27 @@ def simple_head_name(stmt: Statement) -> str | None:
+     return ''.join(token.text for token in parts)
+ 
+ 
++def square_head_terminal(stmt: Statement) -> str | None:
++    """The bounded empty-square character TYPE heads whose P0 NAME is known."""
++    colon = head_colon(stmt.tokens)
++    parts = stmt.tokens[:colon] if colon is not None else ()
++    texts = [token.text for token in parts]
++    if texts not in (['[', ']', 'char'], ['[', ']', '@', 'char']):
++        return None
++    for left, right in zip(parts[1:], parts[2:]):
++        if left.line != right.line or left.column + len(left.text) != right.column:
++            return None
++    return ''.join(texts[1:])
++
++
++def supported_head_name(stmt: Statement):
++    name = simple_head_name(stmt)
++    if name is not None:
++        return name
++    terminal = square_head_terminal(stmt)
++    return ('square', terminal) if terminal is not None else None
++
++
+ def validate_bound_head_writes(program: Program, nested_places=()) -> None:
+     """Check retained write places and CODE steps once, without rescanning heads."""
+     for role, bindings in (('DATA', program.data_head_writes), ('CODE', program.code_head_writes)):
+@@ -217,7 +239,7 @@ def bound_head_layout(program: Program, stmt: Statement):
+     writes = [bound_head_write(program, key) for key in keys]
+     if not any(field is not None or write is not None for field, write in zip(fields, writes)):
+         return None
+-    if simple_head_name(stmt) is None:
++    if supported_head_name(stmt) is None:
+         raise BootstrapError('composite TYPE head graph emission is not supported', stmt.tokens[0])
+     places = [program.head_occurrence_places.get(key) for key in keys]
+     if any((field is None) == (write is None) or place is None
+@@ -478,8 +500,8 @@ def folded_field_value(field: Field) -> int | None:
+ 
+ # The words of the graph program that lm_graph_run reads: an operation and its operands.
+ _OPERATIONS = ('segment', 'slot', 'scope', 'structure', 'word', 'value', 'absent', 'name', 'array', 'string_pointer',
+-               'comment', 'document_comment')
+-_NOT_FILLING = ('segment', 'slot', 'name', 'comment', 'document_comment')
++               'comment', 'document_comment', 'square_name')
++_NOT_FILLING = ('segment', 'slot', 'name', 'comment', 'document_comment', 'square_name')
+ 
+ _GRAPH_RUN = r'''
+ /* The source graph is data: lm_graph_run fills the open Structure slot after slot from a stream of words, each an
+@@ -589,7 +611,7 @@ def _deepest(operations: list[tuple]) -> int:
+     deepest = 0
+     for operation in operations:
+         if operation[0] in _NOT_FILLING:
+-            assert not open_slots or operation[0] in ('name', 'comment'), 'a Structure of the graph is left unfilled'
++            assert not open_slots or operation[0] in ('name', 'square_name', 'comment'), 'a Structure of the graph is left unfilled'
+             continue
+         if open_slots:
+             open_slots[-1] -= 1
+@@ -604,6 +626,76 @@ def _deepest(operations: list[tuple]) -> int:
+     return deepest
+ 
+ 
++def _validate_name_plan(making, contents, root_count):
++    """Prove slot/name uniqueness in the already emitted plan, without walking source again."""
++    scopes = []
++    frame = [0, root_count, 0]
++    stack = [frame]
++    next_id = 1
++    last = None
++    names = set()
++    structures = set()
++    square_count = 0
++    for operation in chain(making, contents):
++        kind = operation[0]
++        if kind == 'segment':
++            if len(stack) != 1:
++                raise BootstrapError('graph plan leaves a Structure unfinished')
++            selected = operation[1]
++            if selected == 0:
++                frame = [0, root_count, 0]
++            elif 0 < selected <= len(scopes):
++                owner, count = scopes[selected - 1]
++                frame = [owner, count, 0]
++            else:
++                raise BootstrapError('graph plan refers to an unknown scope')
++            stack = [frame]
++            last = None
++            continue
++        if kind == 'slot':
++            if len(stack) != 1 or not 0 <= operation[1] < stack[0][1]:
++                raise BootstrapError('graph plan slot is outside its owner')
++            stack[0][2] = operation[1]
++            last = None
++            continue
++        if kind in ('comment', 'document_comment'):
++            continue
++        if kind in ('name', 'square_name'):
++            if last is None or last in names:
++                raise BootstrapError('graph plan names an absent or already named slot')
++            names.add(last)
++            square_count += kind == 'square_name'
++            continue
++        if kind not in ('scope', 'structure', 'word', 'value', 'absent', 'array', 'string_pointer'):
++            raise BootstrapError('graph plan has an unsupported operation')
++        owner, count, index = stack[-1]
++        if index >= count:
++            raise BootstrapError('graph plan slot is outside its owner')
++        stack[-1][2] += 1
++        last = (owner, index)
++        if last in names or last in structures:
++            raise BootstrapError('graph plan overwrites a named or structural slot')
++        if kind == 'word':
++            if last in names:
++                raise BootstrapError('graph plan names an already named slot')
++            names.add(last)
++        if kind in ('scope', 'structure'):
++            structures.add(last)
++            child = next_id
++            next_id += 1
++            length = operation[1] if kind == 'scope' else operation[2]
++            if kind == 'scope':
++                scopes.append((child, length))
++            elif length:
++                stack.append([child, length, 0])
++                continue
++        while len(stack) > 1 and stack[-1][2] == stack[-1][1]:
++            stack.pop()
++    if len(stack) != 1:
++        raise BootstrapError('graph plan leaves a Structure unfinished')
++    return square_count
++
++
+ def _rows(declaration: str, rows: list[str], empty: str) -> str:
+     """A static table; C has no empty one, so one without rows holds the row `empty`."""
+     return f'{declaration} = {{\n' + ''.join(f'    {row},\n' for row in rows or [empty]) + '};'
+@@ -779,6 +871,12 @@ class GraphEmitter:
+         """Names the slot filled last."""
+         self.operations.append(('name', self.backend.name_index(text)))
+ 
++    def head_name(self, name) -> None:
++        if isinstance(name, str):
++            self.name(name)
++        else:
++            self.operations.append(('square_name', self.backend.name_index('['), self.backend.name_index(name[1])))
++
+     def number(self, token: Token) -> None:
+         text = token.text
+         if token.kind == 'char':
+@@ -1044,7 +1142,7 @@ class GraphEmitter:
+         else:
+             if self.current_scope is None:
+                 raise BootstrapError('mixed or unbound TYPE-head field place is not supported', stmt.tokens[0])
+-            if (not occurrences or simple_head_name(stmt) is None or not self.current_scope.is_method
++            if (not occurrences or supported_head_name(stmt) is None or not self.current_scope.is_method
+                     or depth == 0):
+                 raise BootstrapError('physical TYPE-head field place is not bound', stmt.tokens[0])
+             layout = []
+@@ -1059,8 +1157,10 @@ class GraphEmitter:
+                 self.nested_places[key] = (parent, slot, index)
+         assert layout is not None
+         self.structure(len(layout))
+-        self.name(simple_head_name(stmt))
+-        node = (self.provenance.add(stmt.source, parent, slot, 'structure', head=simple_head_name(stmt),
++        head = supported_head_name(stmt)
++        self.head_name(head)
++        spelling = head if isinstance(head, str) else '[' + head[1]
++        node = (self.provenance.add(stmt.source, parent, slot, 'structure', head=spelling,
+                                     type_='Structure', context=context, tokens=stmt.tokens, statement=stmt)
+                 if self.provenance is not None and parent is not None else None)
+         commented = set()
+@@ -1221,8 +1321,40 @@ class GraphEmitter:
+ 
+     def render(self, making: list[tuple], contents: list[tuple]) -> str:
+         depth = max(_deepest(making), _deepest(contents)) + 1
+-        enum = 'enum { ' + ', '.join('LM_G_' + name for name in _OPERATIONS) + ' };'
+-        output = [enum, _GRAPH_RUN]
++        has_square = any(op[0] == 'square_name' for op in chain(making, contents))
++        count = _validate_name_plan(making, contents, len(self.backend.top_statements)) if has_square else 0
++        operations = _OPERATIONS if has_square else _OPERATIONS[:-1]
++        enum = 'enum { ' + ', '.join('LM_G_' + name for name in operations) + ' };'
++        graph_run = _GRAPH_RUN
++        if has_square:
++            graph_run = graph_run.replace('    Lmx **scopes;                   /* the source Structures, in the order the scope operations make them */',
++                '    Lmx **name_owners; size_t *name_indices; size_t *name_count;\n'
++                '    Lmx **scopes;                   /* the source Structures, in the order the scope operations make them */')
++            graph_run = graph_run.replace('    void **slot = NULL;',
++                '    void **slot = NULL;\n    Lmx *last_owner = NULL;\n    size_t last_index = 0;')
++            graph_run = graph_run.replace('        case LM_G_comment:', '''        case LM_G_square_name: {
++            Lmx *head = lm_structure(e, e->structure_type, NULL, 1);
++            Lmx *square = lm_structure(e, e->structure_type, head, 1);
++            head->storage[0] = square;
++            lm_name_at(e, &head->storage[0], g->names[word[0]]);
++            square->storage[0] = lm_record(e, e->name_type, 0, 1, NULL);
++            lm_name_at(e, &square->storage[0], g->names[word[1]]);
++            word += 2;
++            if (lm_name_record_at(e, last_owner, last_index, head) != 0)
++                lm_fail("invalid generated graph NAME plan");
++            g->name_owners[*g->name_count] = last_owner;
++            g->name_indices[(*g->name_count)++] = last_index;
++            g->name_owners[*g->name_count] = head;
++            g->name_indices[(*g->name_count)++] = 0;
++            g->name_owners[*g->name_count] = square;
++            g->name_indices[(*g->name_count)++] = 0;
++            continue;
++        }
++        case LM_G_comment:''')
++            graph_run = graph_run.replace('        slot = &frame->storage[g->at[depth]++];',
++                '        last_owner = frame;\n        last_index = g->at[depth];\n'
++                '        slot = &frame->storage[g->at[depth]++];')
++        output = [enum, graph_run]
+         output += [f'static {native} lm_gv_{index} = {initializer};'
+                    for (native, initializer), index in self.values.items()]
+         output += [f'static {native} {data}[] = {initializer};'
+@@ -1238,10 +1370,19 @@ class GraphEmitter:
+         output.append(_words('lm_graph_scope_code', making))
+         output.append(_words('lm_graph_code', contents))
+         output.append(f'static Lmx *lm_graph_frames[{depth}];\nstatic size_t lm_graph_at[{depth}];')
+-        shared = 'lm_graph_scopes, lm_graph_frames, lm_graph_at'
++        shared = ('name_owners, name_indices, &name_count, ' if has_square else '') + 'lm_graph_scopes, lm_graph_frames, lm_graph_at'
+         types = ', '.join(self.types)
++        publish = '''
++    if (lm_name_publish_graph(e, e->root) != 0) lm_fail("invalid generated graph publication");
++    LmNameProof *proofs = (LmNameProof *)lm_backing(e, name_count * sizeof *proofs, LM_ALIGN(LmNameProof), NULL);
++    for (size_t i = 0; i < name_count; ++i)
++        if (lm_name_prove_builder(e, e->root, name_owners[i], name_indices[i], &proofs[i]) != 0)
++            lm_fail("invalid generated graph NAME proof");
++    e->graph_name_proofs = proofs;
++    e->graph_name_count = name_count;''' if has_square else ''
++        pending = f'    Lmx *name_owners[{3 * count}]; size_t name_indices[{3 * count}], name_count = 0;\n' if has_square else ''
+         output.append(f'''static void lm_build_graph(LmContext *e) {{
+-    lm_names_init(e);
++{pending}    lm_names_init(e);
+     e->root = lm_structure(e, e->structure_type, NULL, {len(self.backend.top_statements)});
+     {{
+         const LmGraphData data = {{0, lm_names, 0, 0, 0, {shared}}};
+@@ -1253,6 +1394,6 @@ class GraphEmitter:
+         const TypeRef types[] = {{{types}}};
+         const LmGraphData data = {{types, lm_names, lm_graph_values, lm_graph_arrays, lm_graph_comments, {shared}}};
+         lm_graph_run(e, &data, lm_graph_code, lm_graph_code_count);
+-    }}
++    }}{publish}
+ }}''')
+         return '\n\n'.join(output)
+diff --git a/lmx-dev/bootstrap/tests/test_m1_square_name_plan.py b/lmx-dev/bootstrap/tests/test_m1_square_name_plan.py
+new file mode 100644
+index 000000000..88844f3bc
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_m1_square_name_plan.py
+@@ -0,0 +1,79 @@
++"""Source-only tests for the bootstrap composite NAME producer plan."""
++import sys
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++
++sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
++from compiler import Backend
++from flow import validate_entry
++from graph import GraphEmitter, _validate_name_plan, square_head_terminal
++from model import analyze, resolve
++from numeric import NumericABI
++from syntax import BootstrapError, parse_source
++
++
++def head(text):
++    return parse_source('P:\n    ' + text + ': x\n', 'shape.lm2')[0].children[0]
++
++
++class SquareNamePlan(unittest.TestCase):
++    def test_supported_empty_square_preserves_terminal(self):
++        self.assertEqual(square_head_terminal(head('[]@char')), ']@char')
++        self.assertEqual(square_head_terminal(head('[ ]char')), ']char')
++        for text in ('[] @char', '[n]@char', '[]@int'):
++            with self.subTest(text=text):
++                self.assertIsNone(square_head_terminal(head(text)))
++
++    def test_distinct_slots_and_segments(self):
++        making = [('segment', 0), ('slot', 0), ('scope', 2), ('name', 0)]
++        contents = [('segment', 1), ('slot', 0), ('structure', 0, 0), ('square_name', 1, 2),
++                    ('comment', 0), ('slot', 1), ('structure', 0, 0), ('square_name', 1, 3)]
++        self.assertEqual(_validate_name_plan(making, contents, 1), 2)
++
++    def test_duplicate_names_and_detached_owner_are_refused(self):
++        prefixes = [('segment', 0), ('slot', 0), ('structure', 0, 0)]
++        for operations in (
++            prefixes + [('name', 0), ('square_name', 1, 2)],
++            prefixes + [('square_name', 1, 2), ('name', 0)],
++            prefixes + [('square_name', 1, 2), ('square_name', 1, 2)],
++            [('segment', 0), ('slot', 0), ('scope', 1), ('name', 0),
++             ('segment', 0), ('slot', 0), ('value', 0, 0),
++             ('segment', 1), ('slot', 0), ('structure', 0, 0), ('square_name', 1, 2)],
++        ):
++            with self.subTest(operations=operations), self.assertRaises(BootstrapError):
++                _validate_name_plan([], operations, 1)
++
++    def test_two_real_heads_emit_distinct_proven_slots(self):
++        source = ('P:\n    []@char: names\n    []char: bytes\n'
++                  '    return: int\n    run:\n        return: 0\n')
++        program = analyze([('sample.lm2', source)], abi=NumericABI.for_model('lp64'),
++                          target_os='linux', entry=r'P\run')
++        entry = resolve(program.roots[-1], r'P\run', program)
++        validate_entry(program, entry)
++        original = GraphEmitter.render
++        seen = []
++        def capture(emitter, making, contents):
++            seen.extend((making, contents))
++            return original(emitter, making, contents)
++        with patch.object(GraphEmitter, 'render', capture):
++            backend = Backend(program, program.abi)
++            generated = backend.compile(entry, [], capture_graph=True)
++        self.assertEqual(_validate_name_plan(*seen, len(backend.top_statements)), 2)
++        square_ops = [op for ops in seen for op in ops if op[0] == 'square_name']
++        self.assertEqual(len(square_ops), 2)
++        reverse_names = {index: spelling for spelling, index in backend.static_names.items()}
++        self.assertEqual([(reverse_names[op[1]], reverse_names[op[2]]) for op in square_ops],
++                         [('[', ']@char'), ('[', ']char')])
++        rows = backend.graph_result.nodes
++        heads = [row for row in rows if row['head'] in ('[]@char', '[]char')]
++        self.assertEqual([(row['head'], row['idx']) for row in heads], [('[]@char', 0), ('[]char', 1)])
++        self.assertEqual(heads[0]['parent'], heads[1]['parent'])
++        self.assertIn('lm_structure(e, e->structure_type, NULL, 1)', generated)
++        self.assertIn('lm_structure(e, e->structure_type, head, 1)', generated)
++        self.assertIn('lm_name_record_at(e, last_owner, last_index, head)', generated)
++        self.assertIn('lm_name_prove_builder(e, e->root, name_owners[i], name_indices[i]', generated)
++
++
++if __name__ == '__main__':
++    unittest.main()
+-- 
+2.37.0.windows.1
+
+
+=== uncommitted tracked changes (git diff HEAD) ===
+diff --git a/lmx-dev/bootstrap/graph.py b/lmx-dev/bootstrap/graph.py
+index 4c91d995b..f437bfb08 100644
+--- a/lmx-dev/bootstrap/graph.py
++++ b/lmx-dev/bootstrap/graph.py
+@@ -226,7 +226,7 @@ def validate_bound_head_writes(program: Program, nested_places=()) -> None:
+                 raise BootstrapError('CODE-head write occurrence is not bound', expression.token)
+ 
+ 
+-def bound_head_layout(program: Program, stmt: Statement):
++def bound_head_layout(program: Program, stmt: Statement, *, allow_square=False):
+     """The binding-proven physical layout of a TYPE head, or None.
+ 
+     This is a view of retained occurrences and their assigned places, not a
+@@ -239,7 +239,7 @@ def bound_head_layout(program: Program, stmt: Statement):
+     writes = [bound_head_write(program, key) for key in keys]
+     if not any(field is not None or write is not None for field, write in zip(fields, writes)):
+         return None
+-    if supported_head_name(stmt) is None:
++    if simple_head_name(stmt) is None and (not allow_square or square_head_terminal(stmt) is None):
+         raise BootstrapError('composite TYPE head graph emission is not supported', stmt.tokens[0])
+     places = [program.head_occurrence_places.get(key) for key in keys]
+     if any((field is None) == (write is None) or place is None
+@@ -633,6 +633,7 @@ def _validate_name_plan(making, contents, root_count):
+     stack = [frame]
+     next_id = 1
+     last = None
++    last_kind = None
+     names = set()
+     structures = set()
+     square_count = 0
+@@ -651,18 +652,22 @@ def _validate_name_plan(making, contents, root_count):
+                 raise BootstrapError('graph plan refers to an unknown scope')
+             stack = [frame]
+             last = None
++            last_kind = None
+             continue
+         if kind == 'slot':
+             if len(stack) != 1 or not 0 <= operation[1] < stack[0][1]:
+                 raise BootstrapError('graph plan slot is outside its owner')
+             stack[0][2] = operation[1]
+             last = None
++            last_kind = None
+             continue
+         if kind in ('comment', 'document_comment'):
+             continue
+         if kind in ('name', 'square_name'):
+             if last is None or last in names:
+                 raise BootstrapError('graph plan names an absent or already named slot')
++            if kind == 'square_name' and last_kind != 'structure':
++                raise BootstrapError('graph plan square NAME has no Structure slot')
+             names.add(last)
+             square_count += kind == 'square_name'
+             continue
+@@ -673,6 +678,7 @@ def _validate_name_plan(making, contents, root_count):
+             raise BootstrapError('graph plan slot is outside its owner')
+         stack[-1][2] += 1
+         last = (owner, index)
++        last_kind = kind
+         if last in names or last in structures:
+             raise BootstrapError('graph plan overwrites a named or structural slot')
+         if kind == 'word':
+@@ -1138,7 +1144,7 @@ class GraphEmitter:
+         occurrences = self.program.head_fields(stmt)
+         keys = [(id(stmt), occ.ordinal) for occ in occurrences]
+         if all(key in self.program.head_occurrence_places for key in keys):
+-            layout = bound_head_layout(self.program, stmt)
++            layout = bound_head_layout(self.program, stmt, allow_square=True)
+         else:
+             if self.current_scope is None:
+                 raise BootstrapError('mixed or unbound TYPE-head field place is not supported', stmt.tokens[0])
+@@ -1240,7 +1246,7 @@ class GraphEmitter:
+             self.operations = []
+             if id(scope.node) in self.bound_heads:
+                 commented = set()
+-                layout = bound_head_layout(self.program, scope.node)
++                layout = bound_head_layout(self.program, scope.node, allow_square=True)
+                 assert layout is not None
+                 for occurrence, field, place in layout:
+                     statement = occurrence.statement
+@@ -1268,7 +1274,7 @@ class GraphEmitter:
+                                 if bound_head_write(self.program, key) is not None and key not in self.program.head_occurrence_places:
+                                     role = 'CODE' if key in self.program.code_head_writes else 'DATA'
+                                     raise BootstrapError(f'physical {role}-head write place is not bound', occurrence.tokens[0])
+-                            layout = bound_head_layout(self.program, statement)
++                            layout = bound_head_layout(self.program, statement, allow_square=True)
+                             place = layout[0][2]
+                             if place.owner is not scope or place.container_slot != ordinal:
+                                 raise BootstrapError('physical TYPE-head container does not match source slot',
+@@ -1280,7 +1286,7 @@ class GraphEmitter:
+         # the source Structures themselves, made before the owners and the requirements
+         self.operations = []
+         for scope, (parent, index) in zip(scopes, places):
+-            count = (len(bound_head_layout(self.program, scope.node)) if id(scope.node) in self.bound_heads
++            count = (len(bound_head_layout(self.program, scope.node, allow_square=True)) if id(scope.node) in self.bound_heads
+                      else len(written_body(scope.node)))
+             self.operations += [('segment', parent), ('slot', index), ('scope', count)]
+             self.name(scope.name)
+@@ -1322,17 +1328,22 @@ class GraphEmitter:
+     def render(self, making: list[tuple], contents: list[tuple]) -> str:
+         depth = max(_deepest(making), _deepest(contents)) + 1
+         has_square = any(op[0] == 'square_name' for op in chain(making, contents))
+-        count = _validate_name_plan(making, contents, len(self.backend.top_statements)) if has_square else 0
++        if has_square:
++            _validate_name_plan(making, contents, len(self.backend.top_statements))
+         operations = _OPERATIONS if has_square else _OPERATIONS[:-1]
+         enum = 'enum { ' + ', '.join('LM_G_' + name for name in operations) + ' };'
+         graph_run = _GRAPH_RUN
+         if has_square:
+-            graph_run = graph_run.replace('    Lmx **scopes;                   /* the source Structures, in the order the scope operations make them */',
+-                '    Lmx **name_owners; size_t *name_indices; size_t *name_count;\n'
+-                '    Lmx **scopes;                   /* the source Structures, in the order the scope operations make them */')
++            markers = ('    void **slot = NULL;', '        case LM_G_comment:',
++                       '        slot = &frame->storage[g->at[depth]++];')
++            if any(graph_run.count(marker) != 1 for marker in markers):
++                raise BootstrapError('graph runtime template has missing or duplicate NAME marker')
+             graph_run = graph_run.replace('    void **slot = NULL;',
+                 '    void **slot = NULL;\n    Lmx *last_owner = NULL;\n    size_t last_index = 0;')
+             graph_run = graph_run.replace('        case LM_G_comment:', '''        case LM_G_square_name: {
++            if (!last_owner || last_index >= last_owner->length)
++                lm_fail("invalid generated graph NAME slot");
++            LmNameSlot name_slot = {last_owner, last_index, last_owner->storage};
+             Lmx *head = lm_structure(e, e->structure_type, NULL, 1);
+             Lmx *square = lm_structure(e, e->structure_type, head, 1);
+             head->storage[0] = square;
+@@ -1340,14 +1351,9 @@ class GraphEmitter:
+             square->storage[0] = lm_record(e, e->name_type, 0, 1, NULL);
+             lm_name_at(e, &square->storage[0], g->names[word[1]]);
+             word += 2;
+-            if (lm_name_record_at(e, last_owner, last_index, head) != 0)
++            LmNameHead completed_head = {head, head->storage, 1};
++            if (lm_name_record_at(e, name_slot, completed_head) != 0)
+                 lm_fail("invalid generated graph NAME plan");
+-            g->name_owners[*g->name_count] = last_owner;
+-            g->name_indices[(*g->name_count)++] = last_index;
+-            g->name_owners[*g->name_count] = head;
+-            g->name_indices[(*g->name_count)++] = 0;
+-            g->name_owners[*g->name_count] = square;
+-            g->name_indices[(*g->name_count)++] = 0;
+             continue;
+         }
+         case LM_G_comment:''')
+@@ -1370,19 +1376,10 @@ class GraphEmitter:
+         output.append(_words('lm_graph_scope_code', making))
+         output.append(_words('lm_graph_code', contents))
+         output.append(f'static Lmx *lm_graph_frames[{depth}];\nstatic size_t lm_graph_at[{depth}];')
+-        shared = ('name_owners, name_indices, &name_count, ' if has_square else '') + 'lm_graph_scopes, lm_graph_frames, lm_graph_at'
++        shared = 'lm_graph_scopes, lm_graph_frames, lm_graph_at'
+         types = ', '.join(self.types)
+-        publish = '''
+-    if (lm_name_publish_graph(e, e->root) != 0) lm_fail("invalid generated graph publication");
+-    LmNameProof *proofs = (LmNameProof *)lm_backing(e, name_count * sizeof *proofs, LM_ALIGN(LmNameProof), NULL);
+-    for (size_t i = 0; i < name_count; ++i)
+-        if (lm_name_prove_builder(e, e->root, name_owners[i], name_indices[i], &proofs[i]) != 0)
+-            lm_fail("invalid generated graph NAME proof");
+-    e->graph_name_proofs = proofs;
+-    e->graph_name_count = name_count;''' if has_square else ''
+-        pending = f'    Lmx *name_owners[{3 * count}]; size_t name_indices[{3 * count}], name_count = 0;\n' if has_square else ''
+         output.append(f'''static void lm_build_graph(LmContext *e) {{
+-{pending}    lm_names_init(e);
++    lm_names_init(e);
+     e->root = lm_structure(e, e->structure_type, NULL, {len(self.backend.top_statements)});
+     {{
+         const LmGraphData data = {{0, lm_names, 0, 0, 0, {shared}}};
+@@ -1394,6 +1391,6 @@ class GraphEmitter:
+         const TypeRef types[] = {{{types}}};
+         const LmGraphData data = {{types, lm_names, lm_graph_values, lm_graph_arrays, lm_graph_comments, {shared}}};
+         lm_graph_run(e, &data, lm_graph_code, lm_graph_code_count);
+-    }}{publish}
++    }}
+ }}''')
+         return '\n\n'.join(output)
+diff --git a/lmx-dev/bootstrap/tests/test_m1_square_name_plan.py b/lmx-dev/bootstrap/tests/test_m1_square_name_plan.py
+index 88844f3bc..1e4c6f0bb 100644
+--- a/lmx-dev/bootstrap/tests/test_m1_square_name_plan.py
++++ b/lmx-dev/bootstrap/tests/test_m1_square_name_plan.py
+@@ -6,13 +6,106 @@ from unittest.mock import patch
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ from compiler import Backend
++from catalogue import export_graph
+ from flow import validate_entry
++import graph
+ from graph import GraphEmitter, _validate_name_plan, square_head_terminal
+ from model import analyze, resolve
+ from numeric import NumericABI
+ from syntax import BootstrapError, parse_source
+ 
+ 
++_INSPECT = r'''
++/* Explicit test-only inspection; ordinary execution performs no name lookup. */
++static const char *test_text_name(LmContext *e, void **slot) {
++    size_t i;
++    for (i = 0; i < e->names->length; ++i) {
++        Lmx *row = (Lmx *)e->names->storage[i];
++        if (*(void ***)row->storage[0] == slot) return (const char *)row->storage[1];
++    }
++    return NULL;
++}
++static int test_square_names(LmContext *e) {
++    Lmx *owner, *row, *heads[2] = {NULL, NULL};
++    size_t i;
++    if (!e->root || e->root->length != 1 || !e->structure_names) return 1;
++    owner = (Lmx *)e->root->storage[0];
++    if (!owner || owner->parent != e->root || owner->length < 2) return 2;
++    for (row = e->structure_names; row; row = (Lmx *)row->storage[3]) {
++        Lmx *row_owner = *(Lmx **)row->storage[0];
++        size_t index = *(size_t *)row->storage[1];
++        if (row_owner == owner && index < 2) {
++            if (heads[index]) return 3;
++            heads[index] = (Lmx *)row->storage[2];
++        }
++    }
++    if (!heads[0] || !heads[1] || heads[0] == heads[1]) return 4;
++    for (i = 0; i < 2; ++i) {
++        Lmx *head = heads[i], *square, *body, *dimensions;
++        TypeRef type, element;
++        const char *left, *tail;
++        body = (Lmx *)owner->storage[i];
++        if (!body) return 9;
++        memcpy(&type, (unsigned char *)body - sizeof type, sizeof type);
++        if (type != e->structure_type || body->parent != owner || body->length != 1 || !body->storage[0]) return 10;
++        memcpy(&type, (unsigned char *)body->storage[0] - sizeof type, sizeof type);
++        if (strcmp((const char *)type->storage[0], "Array") || *(size_t *)type->storage[4] != 1) return 11;
++        dimensions = (Lmx *)type->storage[5];
++        element = *(TypeRef *)type->storage[3];
++        if (*(size_t *)dimensions->storage[0] != SIZE_MAX ||
++            strcmp((const char *)element->storage[0], i ? TEST_SECOND_TYPE : "pointer")) return 12;
++        memcpy(&type, (unsigned char *)head - sizeof type, sizeof type);
++        if (type != e->structure_type || head->parent || head->length != 1) return 5;
++        square = (Lmx *)head->storage[0];
++        memcpy(&type, (unsigned char *)square - sizeof type, sizeof type);
++        if (type != e->structure_type || square->parent != head || square->length != 1) return 6;
++        memcpy(&type, (unsigned char *)square->storage[0] - sizeof type, sizeof type);
++        if (type != e->name_type) return 7;
++        left = test_text_name(e, &head->storage[0]);
++        tail = test_text_name(e, &square->storage[0]);
++        if (!left || strcmp(left, "[") || !tail || strcmp(tail, i ? TEST_SECOND_TAIL : "]@char")) return 8;
++    }
++    return 0;
++}
++'''
++
++
++def inspection_program(generated, second_tail=']char', second_type='char'):
++    """Produce a C inspection program without entering an LMX method."""
++    start, built = 'static int lm_R0(void) {', '    lm_build_graph(e);\n'
++    assert generated.count(start) == generated.count(built) == 1
++    inspect = _INSPECT.replace('TEST_SECOND_TAIL', '"' + second_tail + '"').replace(
++        'TEST_SECOND_TYPE', '"' + second_type + '"')
++    return generated.replace(start, inspect + start).replace(
++        built, built + '    int inspected = test_square_names(e);\n'
++                       '    lm_context_destroy(e);\n    return inspected;\n')
++
++
++def scaling_inspection_program(generated, count):
++    """C probe for Sol: inspect each source slot exactly once after the build."""
++    inspect = r'''
++static int test_many_square_names(LmContext *e) {
++    Lmx *owner = (Lmx *)e->root->storage[0], *row;
++    unsigned char seen[COUNT] = {0};
++    size_t found = 0, index;
++    for (row = e->structure_names; row; row = (Lmx *)row->storage[3]) {
++        if (*(Lmx **)row->storage[0] != owner) return 1;
++        index = *(size_t *)row->storage[1];
++        if (index >= COUNT || seen[index] || !row->storage[2]) return 2;
++        seen[index] = 1; ++found;
++    }
++    if (found != COUNT) return 3;
++    printf("square-names: %zu\n", found);
++    return 0;
++}
++'''.replace('COUNT', str(count))
++    start, built = 'static int lm_R0(void) {', '    lm_build_graph(e);\n'
++    assert generated.count(start) == generated.count(built) == 1
++    return generated.replace(start, inspect + start).replace(
++        built, built + '    int inspected = test_many_square_names(e);\n'
++                       '    lm_context_destroy(e);\n    return inspected;\n')
++
++
+ def head(text):
+     return parse_source('P:\n    ' + text + ': x\n', 'shape.lm2')[0].children[0]
+ 
+@@ -37,6 +130,7 @@ class SquareNamePlan(unittest.TestCase):
+             prefixes + [('name', 0), ('square_name', 1, 2)],
+             prefixes + [('square_name', 1, 2), ('name', 0)],
+             prefixes + [('square_name', 1, 2), ('square_name', 1, 2)],
++            [('segment', 0), ('slot', 0), ('value', 0, 0), ('square_name', 1, 2)],
+             [('segment', 0), ('slot', 0), ('scope', 1), ('name', 0),
+              ('segment', 0), ('slot', 0), ('value', 0, 0),
+              ('segment', 1), ('slot', 0), ('structure', 0, 0), ('square_name', 1, 2)],
+@@ -45,8 +139,8 @@ class SquareNamePlan(unittest.TestCase):
+                 _validate_name_plan([], operations, 1)
+ 
+     def test_two_real_heads_emit_distinct_proven_slots(self):
+-        source = ('P:\n    []@char: names\n    []char: bytes\n'
+-                  '    return: int\n    run:\n        return: 0\n')
++        source = ('P:\n    []@char: names\n    []char: bytes\n    int: x := 3\n'
++                  '    return: int\n    run:\n        return: x\n')
+         program = analyze([('sample.lm2', source)], abi=NumericABI.for_model('lp64'),
+                           target_os='linux', entry=r'P\run')
+         entry = resolve(program.roots[-1], r'P\run', program)
+@@ -71,8 +165,85 @@ class SquareNamePlan(unittest.TestCase):
+         self.assertEqual(heads[0]['parent'], heads[1]['parent'])
+         self.assertIn('lm_structure(e, e->structure_type, NULL, 1)', generated)
+         self.assertIn('lm_structure(e, e->structure_type, head, 1)', generated)
+-        self.assertIn('lm_name_record_at(e, last_owner, last_index, head)', generated)
+-        self.assertIn('lm_name_prove_builder(e, e->root, name_owners[i], name_indices[i]', generated)
++        self.assertIn('lm_name_record_at(e, name_slot, completed_head)', generated)
++        self.assertNotIn('lm_name_prove_builder', generated)
++        body_start = generated.rindex(f'static int body_{backend.name(entry)}(LmContext *e) {{')
++        body = generated[body_start:generated.index('\n}', body_start) + 2]
++        self.assertNotIn('lm_name_', body)
++        self.assertNotIn('structure_names', body)
++        self.assertIn('->ready_', body)
++        self.assertIn('->l_x_', body)
++        inspected = inspection_program(generated)
++        self.assertIn('static int test_square_names(LmContext *e)', inspected)
++        self.assertNotIn('lm_name_lookup_proven', inspected)
++        projected = export_graph([('sample.lm2', source)], program, backend, phase='static')
++        self.assertEqual([n['head'] for n in projected['files'][0]['nodes'] if n['head'] in ('[]@char', '[]char')],
++                         ['[]@char', '[]char'])
++        # Analysis without the actual graph result cannot claim the physical
++        # composite NAME view through the legacy scalar-head projection.
++        with self.assertRaisesRegex(BootstrapError, 'composite TYPE head'):
++            export_graph([('sample.lm2', source)], program, phase='static')
++
++    def test_unsupported_head_reports_original_source(self):
++        source = ('P:\n    []@int: data\n    return: int\n    run:\n        return: 0\n')
++        program = analyze([('shape.lm2', source)], abi=NumericABI.for_model('lp64'),
++                          target_os='linux', entry=r'P\run')
++        entry = resolve(program.roots[-1], r'P\run', program)
++        validate_entry(program, entry)
++        with self.assertRaises(BootstrapError) as refused:
++            Backend(program, program.abi).compile(entry, [], capture_graph=True)
++        self.assertEqual((refused.exception.source, refused.exception.line, refused.exception.column),
++                         ('shape.lm2', 2, 5))
++        self.assertIn('composite TYPE head', str(refused.exception))
++
++    def test_same_spelling_has_two_separate_occurrences(self):
++        source = ('P:\n    []@char: first\n    []@char: second\n'
++                  '    return: int\n    run:\n        return: 0\n')
++        program = analyze([('repeated.lm2', source)], abi=NumericABI.for_model('lp64'),
++                          target_os='linux', entry=r'P\run')
++        entry = resolve(program.roots[-1], r'P\run', program)
++        validate_entry(program, entry)
++        backend = Backend(program, program.abi)
++        generated = backend.compile(entry, [], capture_graph=True)
++        heads = [row for row in backend.graph_result.nodes if row['head'] == '[]@char']
++        self.assertEqual(len(heads), 2)
++        self.assertNotEqual(heads[0]['id'], heads[1]['id'])
++        self.assertEqual(heads[0]['parent'], heads[1]['parent'])
++        self.assertEqual([row['idx'] for row in heads], [0, 1])
++        self.assertIn('i ? "]@char" : "]@char"', inspection_program(generated, ']@char', 'pointer'))
++
++    def test_scaling_probes_are_distinct_source_occurrences(self):
++        for count in (100, 200):
++            source = ('P:\n' + ''.join(f'    []@char: a{i}\n' for i in range(count)) +
++                      '    return: int\n    run:\n        return: 0\n')
++            program = analyze([('many.lm2', source)], abi=NumericABI.for_model('lp64'),
++                              target_os='linux', entry=r'P\run')
++            entry = resolve(program.roots[-1], r'P\run', program)
++            validate_entry(program, entry)
++            backend = Backend(program, program.abi)
++            generated = backend.compile(entry, [], capture_graph=True)
++            heads = [row for row in backend.graph_result.nodes if row['head'] == '[]@char']
++            self.assertEqual([row['idx'] for row in heads], list(range(count)))
++            probe = scaling_inspection_program(generated, count)
++            self.assertIn(f'unsigned char seen[{count}]', probe)
++            self.assertIn(f'if (found != {count})', probe)
++
++    def test_missing_or_duplicate_template_marker_fails_before_graph_publication(self):
++        source = 'P:\n    []@char: names\n    return: int\n    run:\n        return: 0\n'
++        markers = ('    void **slot = NULL;', '        case LM_G_comment:',
++                   '        slot = &frame->storage[g->at[depth]++];')
++        for marker in markers:
++            for runtime in (graph._GRAPH_RUN.replace(marker, ''), graph._GRAPH_RUN + '\n' + marker):
++                with self.subTest(marker=marker, runtime=runtime[-50:]):
++                    program = analyze([('sample.lm2', source)], abi=NumericABI.for_model('lp64'),
++                                      target_os='linux', entry=r'P\run')
++                    entry = resolve(program.roots[-1], r'P\run', program)
++                    validate_entry(program, entry)
++                    backend = Backend(program, program.abi)
++                    with patch.object(graph, '_GRAPH_RUN', runtime):
++                        with self.assertRaisesRegex(BootstrapError, 'missing or duplicate NAME marker'):
++                            backend.compile(entry, [], capture_graph=True)
++                    self.assertIsNone(backend.graph_result)
+ 
+ 
+ if __name__ == '__main__':

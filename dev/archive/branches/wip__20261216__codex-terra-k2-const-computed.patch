@@ -1,0 +1,167 @@
+# Archive of the worktree codex-terra-k2-const-computed (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-k2-const-computed/LMX
+# HEAD at removal: f4bc950df91528e2efce63b1babd31517d603153 Add computed const execution fixtures
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 1 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From f4bc950df91528e2efce63b1babd31517d603153 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 20:36:01 -0300
+Subject: [PATCH] Add computed const execution fixtures
+
+---
+ .../tests/fixtures/m1_const_computed_code.lm2 | 41 +++++++++++
+ .../m1_const_computed_write_refusal.lm2       |  8 ++
+ .../tests/test_m1_const_computed_fixture.py   | 73 +++++++++++++++++++
+ 3 files changed, 122 insertions(+)
+ create mode 100644 lmx-dev/bootstrap/tests/fixtures/m1_const_computed_code.lm2
+ create mode 100644 lmx-dev/bootstrap/tests/fixtures/m1_const_computed_write_refusal.lm2
+ create mode 100644 lmx-dev/bootstrap/tests/test_m1_const_computed_fixture.py
+
+diff --git a/lmx-dev/bootstrap/tests/fixtures/m1_const_computed_code.lm2 b/lmx-dev/bootstrap/tests/fixtures/m1_const_computed_code.lm2
+new file mode 100644
+index 000000000..f916e43ff
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/fixtures/m1_const_computed_code.lm2
+@@ -0,0 +1,41 @@
++ComputedConstProbe:
++    # Each entry returns 0 only when its own counter/value contract holds.
++    Unreached:
++        int: calls := 0
++        return: int
++        touch:
++            calls += 1
++            return: 9
++        run:
++            if: 0
++                const: int: value := touch()
++                return: value
++            if: calls != 0
++                return: 11
++            return: 0
++    Unread:
++        int: calls := 0
++        return: int
++        touch:
++            calls += 1
++            return: 9
++        run:
++            const: int: value := touch()
++            if: calls != 1
++                return: 21
++            return: 0
++    TwoReads:
++        int: calls := 0
++        return: int
++        touch:
++            calls += 1
++            return: 9
++        run:
++            const: int: value := touch()
++            if: value != 9
++                return: 31
++            if: value != 9
++                return: 32
++            if: calls != 1
++                return: 33
++            return: 0
+diff --git a/lmx-dev/bootstrap/tests/fixtures/m1_const_computed_write_refusal.lm2 b/lmx-dev/bootstrap/tests/fixtures/m1_const_computed_write_refusal.lm2
+new file mode 100644
+index 000000000..54fe53582
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/fixtures/m1_const_computed_write_refusal.lm2
+@@ -0,0 +1,8 @@
++ComputedConstWriteRefusal:
++    return: int
++    touch:
++        return: 9
++    run:
++        const: int: value := touch()
++        value := 4
++        return: value
+diff --git a/lmx-dev/bootstrap/tests/test_m1_const_computed_fixture.py b/lmx-dev/bootstrap/tests/test_m1_const_computed_fixture.py
+new file mode 100644
+index 000000000..1a2910595
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_m1_const_computed_fixture.py
+@@ -0,0 +1,73 @@
++"""Source and generated-C inspection; native fixture execution is separate."""
++from pathlib import Path
++import re
++import sys
++import unittest
++from unittest.mock import patch
++
++TESTS = Path(__file__).resolve().parent
++sys.path.insert(0, str(TESTS.parent))
++
++from compiler import Backend
++from flow import validate_entry
++from graph import GraphEmitter
++from model import analyze, resolve
++from numeric import NumericABI
++from syntax import BootstrapError, parse_source
++from test_m1_const_computed import body_text
++
++
++POSITIVE = TESTS / 'fixtures' / 'm1_const_computed_code.lm2'
++NEGATIVE = TESTS / 'fixtures' / 'm1_const_computed_write_refusal.lm2'
++
++
++class ComputedConstFixture(unittest.TestCase):
++    def test_three_entries_produce_one_graph_and_expected_code_structure(self):
++        source = POSITIVE.read_text(encoding='utf-8-sig')
++        self.assertTrue(parse_source(source, str(POSITIVE)))
++        for case in ('Unreached', 'Unread', 'TwoReads'):
++            with self.subTest(case=case):
++                path = f'ComputedConstProbe\\{case}\\run'
++                outputs = []
++                for capture in (False, True):
++                    program = analyze([(str(POSITIVE), source)], abi=NumericABI.for_model('lp64'),
++                                      target_os='linux', entry=path)
++                    entry = resolve(program.roots[0], path, program)
++                    validate_entry(program, entry)
++                    backend = Backend(program, program.abi)
++                    with patch.object(GraphEmitter, 'emit', autospec=True,
++                                      side_effect=GraphEmitter.emit) as emit:
++                        code = backend.compile(entry, [], capture_graph=capture)
++                    self.assertEqual(emit.call_count, 1)
++                    body = body_text(code, backend, entry)
++                    touch = program.roots[0].children[case].children['touch']
++                    call = f'call_{backend.name(touch)}('
++                    self.assertEqual(body.count(call), 1)
++                    self.assertNotIn('lm_name', body)
++                    self.assertNotIn('lookup', body)
++                    local = re.search(r'int (local_l_value_\w+) = ', body)
++                    self.assertIsNotNone(local)
++                    self.assertEqual(len(re.findall(r'\b' + re.escape(local.group(1)) + r'\b', body)),
++                                     {'Unreached': 2, 'Unread': 1, 'TwoReads': 3}[case])
++                    if case == 'Unreached':
++                        self.assertLess(body.index('if (0) {'), body.index(call))
++                        self.assertLess(body.index(call), body.index(local.group(1)))
++                    else:
++                        self.assertLess(body.index(call), body.index(local.group(1)))
++                    outputs.append(code)
++                self.assertEqual(outputs[0], outputs[1])
++
++    def test_const_write_is_a_separate_refusal(self):
++        source = NEGATIVE.read_text(encoding='utf-8-sig')
++        self.assertTrue(parse_source(source, str(NEGATIVE)))
++        path = r'ComputedConstWriteRefusal\run'
++        with self.assertRaisesRegex(BootstrapError, 'const place is not written'):
++            program = analyze([(str(NEGATIVE), source)], abi=NumericABI.for_model('lp64'),
++                              target_os='linux', entry=path)
++            entry = resolve(program.roots[0], path, program)
++            validate_entry(program, entry)
++            Backend(program, program.abi).compile(entry, [], capture_graph=False)
++
++
++if __name__ == '__main__':
++    unittest.main()
+-- 
+2.37.0.windows.1
+

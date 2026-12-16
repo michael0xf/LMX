@@ -1,0 +1,482 @@
+# Archive of the worktree codex-terra-dot-bootstrap (removed on 16 December 2026: the lossless clean-up of the worktrees).
+# Original path: ~/.codex/worktrees/terra-dot-bootstrap/LMX
+# HEAD at removal: f43a07234f31df15ca5ef754729438758e08ca0b Record service dot reach and identity blockers
+# origin/main at removal: 24ec085b65e875042d93ad36b1aba9e21259a56b
+# Unpublished commits: 3 (their format-patch follows).
+# Tracked uncommitted changes: no (git diff HEAD follows).
+# Untracked paths: 0; archived as text notes: 0; none of them outputs or binaries.
+# Untracked paths:
+
+=== unpublished commits (git format-patch origin/main..HEAD) ===
+From e53c542a55567a1d695cafcad72697a2fcb91bbc Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:14:31 -0300
+Subject: [PATCH 1/3] Record bootstrap service dot boundary probes
+
+---
+ .../tests/test_dot_service_boundary.py        | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 lmx-dev/bootstrap/tests/test_dot_service_boundary.py
+
+diff --git a/lmx-dev/bootstrap/tests/test_dot_service_boundary.py b/lmx-dev/bootstrap/tests/test_dot_service_boundary.py
+new file mode 100644
+index 000000000..5b576eae4
+--- /dev/null
++++ b/lmx-dev/bootstrap/tests/test_dot_service_boundary.py
+@@ -0,0 +1,51 @@
++"""Source-only DOT boundary probes; pending service syntax is not accepted here yet."""
++
++import sys
++import unittest
++from pathlib import Path
++from types import SimpleNamespace
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++
++from semantic import Constants, analyse
++from syntax import BootstrapError, Expr, Token, lex, parse_expression
++
++
++class DotServiceBoundary(unittest.TestCase):
++    def test_current_diagnostic_for_service_spelling(self):
++        for source in ("sys.alignof(int)", "f(math. other)", "up.var"):
++            with self.subTest(source=source):
++                with self.assertRaisesRegex(BootstrapError, "unexpected dot"):
++                    lex(source)
++
++    def test_existing_numeric_door_and_identifier_tokens(self):
++        for source, kind, text in ((".5", "number", ".5"), ("1.5", "number", "1.5"),
++                                   ("c.foo", "name", "c.foo"), ("py.foo", "name", "py.foo"),
++                                   ("up", "name", "up"), ("sys", "name", "sys"),
++                                   ("math", "name", "math"), ("node", "name", "node"),
++                                   ("`sys`", "name", "`sys`")):
++            with self.subTest(source=source):
++                token, = lex(source)
++                self.assertEqual((token.kind, token.text), (kind, text))
++
++    def test_numbered_service_step_is_not_yet_accepted(self):
++        with self.assertRaisesRegex(BootstrapError, "a path step needs a name"):
++            parse_expression(lex(r"up.(1)int\field"))
++
++    def test_unknown_service_root_refuses_in_constant_analysis(self):
++        env = Constants(SimpleNamespace(abi=None), lambda _: None)
++        root = Expr("service_root", "up", token=Token("name", "up", 1, 1))
++        self.assertIsNotNone(analyse(env, root).refusal)
++
++    @unittest.expectedFailure
++    def test_unknown_service_path_must_not_hide_its_unresolved_base(self):
++        # Proposed representation only: the existing Constants.path returns
++        # UNKNOWN without asking for its base, so syntax alone cannot ensure a refusal.
++        env = Constants(SimpleNamespace(abi=None), lambda _: None)
++        root = Expr("service_root", "up", token=Token("name", "up", 1, 1))
++        path = Expr("path", "var", [root], Token("op", ".", 1, 3))
++        self.assertIsNotNone(analyse(env, path).refusal)
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.37.0.windows.1
+
+
+From 085bd6d5a562bfd845719f57573f008342353893 Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:17:07 -0300
+Subject: [PATCH 2/3] WIP retain service dot and expose pending reach cases
+
+---
+ lmx-dev/bootstrap/compiler.py                 |   5 -
+ lmx-dev/bootstrap/flow.py                     |   6 +-
+ lmx-dev/bootstrap/model.py                    |   2 +-
+ lmx-dev/bootstrap/semantic.py                 |   5 +-
+ lmx-dev/bootstrap/syntax.py                   |  23 +++-
+ .../tests/test_dot_service_boundary.py        | 108 ++++++++++++++----
+ 6 files changed, 116 insertions(+), 33 deletions(-)
+
+diff --git a/lmx-dev/bootstrap/compiler.py b/lmx-dev/bootstrap/compiler.py
+index 785141a63..22bf68944 100644
+--- a/lmx-dev/bootstrap/compiler.py
++++ b/lmx-dev/bootstrap/compiler.py
+@@ -1165,8 +1165,6 @@ class Typing:
+         local = self.locals.get(expr.value)
+         if local is not None:
+             return place_of(local.type, place=local.place is not None, scope=local.scope)
+-        if expr.value == "node":
+-            return structure(self.scope.parent if self.scope.is_method else self.scope)
+         try:
+             target = self.b.lookup(self.scope, expr.value, expr.token)
+         except BootstrapError as error:
+@@ -1477,9 +1475,6 @@ class Body:
+             if value.field is not None and expr.token is not None:
+                 self.b.program.record_resolution(expr.token, str(expr.value), value.field)
+             return self.locals[expr.value]
+-        if expr.value == "node":
+-            owner = self.scope.parent if self.scope.is_method else self.scope
+-            return Value(self.b.scope_ref(owner), Type("record", owner.name, owner), scope=owner)
+         target = self.b.lookup(self.scope, expr.value, expr.token)
+         if isinstance(target, Field):
+             return self.field(target)
+diff --git a/lmx-dev/bootstrap/flow.py b/lmx-dev/bootstrap/flow.py
+index ad8d7e7b2..78fb5bf96 100644
+--- a/lmx-dev/bootstrap/flow.py
++++ b/lmx-dev/bootstrap/flow.py
+@@ -940,8 +940,6 @@ class _Analysis:
+         for block in reversed(context.blocks):
+             if name in block:
+                 return block[name]
+-        if name == "node":
+-            return context.scope.parent if context.scope.is_method and context.scope.parent else context.scope
+         item = resolve(context.scope, name, self.program, token=expr.token)
+         if not isinstance(item, Field):
+             return item
+@@ -977,6 +975,8 @@ class _Analysis:
+ 
+     def location(self, expr: Expr, context: Context, state: State) -> Scope | Signature | Place | None:
+         expr = _unwrap(expr)
++        if expr.service_dot is not None:
++            raise BootstrapError("service base and path are not yet bound in this bootstrap", expr.service_dot)
+         if context.rooted is not None and expr is context.rooted[0]:
+             return context.rooted[1]
+         if expr.kind == "name":
+@@ -1049,6 +1049,8 @@ class _Analysis:
+ 
+     def expression(self, expr: Expr, context: Context, state: State) -> Value:
+         expr = _unwrap(expr)
++        if expr.service_dot is not None:
++            raise BootstrapError("service base and path are not yet bound in this bootstrap", expr.service_dot)
+         if expr.kind in {"number", "char", "string"}:
+             return Value()
+         if expr.kind in {"name", "path", "index"}:
+diff --git a/lmx-dev/bootstrap/model.py b/lmx-dev/bootstrap/model.py
+index 637d06db1..5f9a07f57 100644
+--- a/lmx-dev/bootstrap/model.py
++++ b/lmx-dev/bootstrap/model.py
+@@ -356,7 +356,7 @@ def _name(token: Token) -> str:
+ 
+ def _declared_name(token: Token) -> str:
+     name = _name(token)
+-    if name in ("node", "sizeof"):
++    if name == "sizeof":
+         raise BootstrapError(f"{name} is a language name and cannot be rebound", token)
+     return name
+ 
+diff --git a/lmx-dev/bootstrap/semantic.py b/lmx-dev/bootstrap/semantic.py
+index b86fa310e..2207a05b2 100644
+--- a/lmx-dev/bootstrap/semantic.py
++++ b/lmx-dev/bootstrap/semantic.py
+@@ -865,7 +865,10 @@ def analyse(env, node: Expr) -> Result:
+         if found is not None and found[0] is node:
+             return found[1]
+     kind = _KINDS.get(node.kind)
+-    result = kind(env, node) if kind else refused(f"unsupported bootstrap expression {node.kind!r}", node.token)
++    if node.service_dot is not None:
++        result = refused("service base and path are not yet bound in this bootstrap", node.service_dot)
++    else:
++        result = kind(env, node) if kind else refused(f"unsupported bootstrap expression {node.kind!r}", node.token)
+     if result.static is None:
+         result = replace(result, static=Static(reason=NOT_STATIC, token=node.token))
+     if results is not None:
+diff --git a/lmx-dev/bootstrap/syntax.py b/lmx-dev/bootstrap/syntax.py
+index ca82c80e2..0c8d8483b 100644
+--- a/lmx-dev/bootstrap/syntax.py
++++ b/lmx-dev/bootstrap/syntax.py
+@@ -80,6 +80,7 @@ class Expr:
+     args: list["Expr"] = field(default_factory=list)
+     token: Token | None = None
+     written: list[Token] | None = None   # a call: the written region of its actuals
++    service_dot: Token | None = None     # original first dot of a written service base/path, pending role
+ 
+ 
+ class ExprCache(dict):
+@@ -290,7 +291,10 @@ def lex(text: str, source: str = "<input>", *,
+             advance(piece)
+             continue
+         if ch == "." and re.match(r"\.\s*[A-Za-z_`]", text[pos:]):
+-            raise BootstrapError("unexpected dot before a designator; native fields use a backslash", location)
++            previous = result[-1] if result else None
++            if not (previous is not None and previous.kind == "name"
++                    and previous.text in {"up", "sys", "math"} and _touches(previous, location)):
++                raise BootstrapError("unexpected dot before a designator; native fields use a backslash", location)
+         op = next((op for op in _OPERATORS if text.startswith(op, pos)), None)
+         if op is None:
+             raise BootstrapError(f"unsupported source character {ch!r}", location)
+@@ -811,7 +815,20 @@ class _ExpressionParser:
+         if token.kind in {"number", "string", "char"}:
+             left = Expr(token.kind, token.text, token=token)
+         elif token.kind == "name":
+-            left = Expr("name", token.text, token=token)
++            following = self.peek()
++            if (token.text in {"up", "sys", "math"} and following is not None
++                    and following.text == "." and _touches(token, following)):
++                dot = self.take()
++                left = Expr("service_root", token.text, token=token, written=[dot], service_dot=dot)
++                right = self.peek()
++                if right is not None and _touches(dot, right):
++                    if right.text == "(":
++                        raise BootstrapError("numbered service step needs occurrence binding in this bootstrap", dot)
++                    if right.kind == "name":
++                        self.take()
++                        left = Expr("path", right.text, [left], dot, service_dot=dot)
++            else:
++                left = Expr("name", token.text, token=token)
+         elif token.text in {"+", "-", "!", "~", "@", "\\", "++", "--"}:
+             left = Expr("unary", token.text, [self.expression(130, token.text == "\\", token.text == "@")], token)
+         elif token.text in {"(", "["}:
+@@ -841,7 +858,7 @@ class _ExpressionParser:
+                     name = self.take()
+                     if name.kind != "name":
+                         raise BootstrapError("a path step needs a name", name)
+-                    left = Expr("path", name.text, [left], following)
++                    left = Expr("path", name.text, [left], following, service_dot=left.service_dot)
+                 else:
+                     left = Expr("postfix", op, [left], following)
+                 continue
+diff --git a/lmx-dev/bootstrap/tests/test_dot_service_boundary.py b/lmx-dev/bootstrap/tests/test_dot_service_boundary.py
+index 5b576eae4..691c05846 100644
+--- a/lmx-dev/bootstrap/tests/test_dot_service_boundary.py
++++ b/lmx-dev/bootstrap/tests/test_dot_service_boundary.py
+@@ -1,4 +1,4 @@
+-"""Source-only DOT boundary probes; pending service syntax is not accepted here yet."""
++"""Private WIP: service syntax is retained, not implemented; XFAILs mark open blockers."""
+ 
+ import sys
+ import unittest
+@@ -7,16 +7,51 @@ from types import SimpleNamespace
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ 
++from compiler import Backend
++from flow import validate_entry
++from model import analyze, resolve
++from numeric import NumericABI
+ from semantic import Constants, analyse
+-from syntax import BootstrapError, Expr, Token, lex, parse_expression
++from syntax import BootstrapError, lex, parse_expression
++
++ABI = NumericABI.for_model("lp64")
++SERVICE_REFUSAL = "service base and path are not yet bound"
++
++
++def program(source):
++    result = analyze([("dot.lm2", source)], abi=ABI, entry=r"P\run", target_os="linux")
++    return result, resolve(result.roots[0], r"P\run", result)
++
++
++def translated(source):
++    result, entry = program(source)
++    validate_entry(result, entry)
++    return Backend(result, ABI).compile(entry, [])
++
++
++def reach_source(expression):
++    return ("P:\n    F:\n        return: int\n        run:\n"
++            "            return: Missing\\never()\n    return: int\n    run:\n"
++            f"        return: {expression}\n")
+ 
+ 
+ class DotServiceBoundary(unittest.TestCase):
+-    def test_current_diagnostic_for_service_spelling(self):
+-        for source in ("sys.alignof(int)", "f(math. other)", "up.var"):
+-            with self.subTest(source=source):
+-                with self.assertRaisesRegex(BootstrapError, "unexpected dot"):
+-                    lex(source)
++    def test_original_service_tokens_and_constant_guard(self):
++        expr = parse_expression(lex(r"up.var\next"))
++        self.assertEqual((expr.service_dot.text, expr.service_dot.column), (".", 3))
++        self.assertEqual(expr.args[0].args[0].token.text, "up")
++        env = Constants(SimpleNamespace(abi=None), lambda _: None)
++        self.assertIn(SERVICE_REFUSAL, analyse(env, expr).refusal.message)
++
++    def test_standalone_base_does_not_consume_next_actual(self):
++        call = parse_expression(lex("f(math. other)"))
++        self.assertEqual([(arg.kind, arg.value) for arg in call.args[1:]],
++                         [("service_root", "math"), ("name", "other")])
++        self.assertIsNotNone(call.args[1].service_dot)
++        plain = parse_expression(lex("copy: math"))
++        dotted = parse_expression(lex("copy: math."))
++        self.assertEqual(plain.args[1].kind, "name")
++        self.assertEqual(dotted.args[1].kind, "service_root")
+ 
+     def test_existing_numeric_door_and_identifier_tokens(self):
+         for source, kind, text in ((".5", "number", ".5"), ("1.5", "number", "1.5"),
+@@ -27,24 +62,55 @@ class DotServiceBoundary(unittest.TestCase):
+             with self.subTest(source=source):
+                 token, = lex(source)
+                 self.assertEqual((token.kind, token.text), (kind, text))
++        for source in ("1.(2)+3", "A.(2)*B"):
++            with self.subTest(source=source):
++                with self.assertRaisesRegex(BootstrapError, "a path step needs a name"):
++                    parse_expression(lex(source))
+ 
+-    def test_numbered_service_step_is_not_yet_accepted(self):
+-        with self.assertRaisesRegex(BootstrapError, "a path step needs a name"):
+-            parse_expression(lex(r"up.(1)int\field"))
++    def test_ordinary_names_and_paths_remain_user_bindings(self):
++        for name in ("up", "sys", "math", "node"):
++            with self.subTest(name=name):
++                source = (f"P:\n    {name}:\n        int: value := 5\n"
++                          f"    return: int\n    run:\n        return: {name}\\value\n")
++                self.assertTrue(translated(source))
+ 
+-    def test_unknown_service_root_refuses_in_constant_analysis(self):
+-        env = Constants(SimpleNamespace(abi=None), lambda _: None)
+-        root = Expr("service_root", "up", token=Token("name", "up", 1, 1))
+-        self.assertIsNotNone(analyse(env, root).refusal)
++    def test_reached_service_fails_at_written_dot(self):
++        for expression, column in (("up.var", 19), ("sys.alignof(int)", 20)):
++            source = ("P:\n    int: up := 4\n    int: sys := 8\n"
++                      f"    return: int\n    run:\n        return: {expression}\n")
++            with self.subTest(expression=expression):
++                with self.assertRaises(BootstrapError) as context:
++                    translated(source)
++                self.assertIn(SERVICE_REFUSAL, context.exception.message)
++                self.assertEqual(context.exception.column, column)
++
++    def test_dormant_service_data_is_not_executed(self):
++        source = ("P:\n    Dormant:\n        int: unused := up.var\n"
++                  "    return: int\n    run:\n        return: 0\n")
++        self.assertTrue(translated(source))
++
++    def test_ordinary_actual_keeps_its_real_reach(self):
++        result, entry = program(reach_source(r"F\run()"))
++        target = resolve(result.roots[0], r"P\F\run", result)
++        self.assertNotIn(target, result.code_only)
++        with self.assertRaisesRegex(BootstrapError, "unknown name 'Missing'"):
++            validate_entry(result, entry)
++            Backend(result, ABI).compile(entry, [])
+ 
+     @unittest.expectedFailure
+-    def test_unknown_service_path_must_not_hide_its_unresolved_base(self):
+-        # Proposed representation only: the existing Constants.path returns
+-        # UNKNOWN without asking for its base, so syntax alone cannot ensure a refusal.
+-        env = Constants(SimpleNamespace(abi=None), lambda _: None)
+-        root = Expr("service_root", "up", token=Token("name", "up", 1, 1))
+-        path = Expr("path", "var", [root], Token("op", ".", 1, 3))
+-        self.assertIsNotNone(analyse(env, path).refusal)
++    def test_service_head_must_not_reach_an_actual_before_refusal(self):
++        result, entry = program(reach_source(r"sys.missing(F\run())"))
++        target = resolve(result.roots[0], r"P\F\run", result)
++        self.assertIn(target, result.code_only)
++        with self.assertRaisesRegex(BootstrapError, SERVICE_REFUSAL):
++            validate_entry(result, entry)
++            Backend(result, ABI).compile(entry, [])
++
++    @unittest.expectedFailure
++    def test_dormant_numbered_service_step_must_remain_pending(self):
++        source = ("P:\n    Dormant:\n        int: unused := up.(1)int\\field\n"
++                  "    return: int\n    run:\n        return: 0\n")
++        self.assertTrue(translated(source))
+ 
+ 
+ if __name__ == "__main__":
+-- 
+2.37.0.windows.1
+
+
+From f43a07234f31df15ca5ef754729438758e08ca0b Mon Sep 17 00:00:00 2001
+From: Mikhail Kravchenko <mtkra@example.com>
+Date: Sun, 13 Dec 2026 22:18:16 -0300
+Subject: [PATCH 3/3] Record service dot reach and identity blockers
+
+---
+ .../tests/test_dot_service_boundary.py        | 54 ++++++++++++++++++-
+ 1 file changed, 52 insertions(+), 2 deletions(-)
+
+diff --git a/lmx-dev/bootstrap/tests/test_dot_service_boundary.py b/lmx-dev/bootstrap/tests/test_dot_service_boundary.py
+index 691c05846..199e53d3f 100644
+--- a/lmx-dev/bootstrap/tests/test_dot_service_boundary.py
++++ b/lmx-dev/bootstrap/tests/test_dot_service_boundary.py
+@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ 
+ from compiler import Backend
+ from flow import validate_entry
+-from model import analyze, resolve
++from model import ExprCache, analyze, resolve
+ from numeric import NumericABI
+ from semantic import Constants, analyse
+ from syntax import BootstrapError, lex, parse_expression
+@@ -35,9 +35,18 @@ def reach_source(expression):
+             f"        return: {expression}\n")
+ 
+ 
++def user_sys_source(method):
++    return (f"P:\n    sys:\n        return: int\n        {method}:\n"
++            f"            return: 42\n    return: int\n    run:\n        return: sys\\{method}()\n")
++
++
+ class DotServiceBoundary(unittest.TestCase):
+     def test_original_service_tokens_and_constant_guard(self):
+-        expr = parse_expression(lex(r"up.var\next"))
++        tokens = lex(r"up.var\next")
++        cache = ExprCache()
++        expr = parse_expression(tokens, cache)
++        self.assertIs(expr, parse_expression(tokens, cache))
++        self.assertIs(expr.service_dot, tokens[1])
+         self.assertEqual((expr.service_dot.text, expr.service_dot.column), (".", 3))
+         self.assertEqual(expr.args[0].args[0].token.text, "up")
+         env = Constants(SimpleNamespace(abi=None), lambda _: None)
+@@ -73,6 +82,15 @@ class DotServiceBoundary(unittest.TestCase):
+                 source = (f"P:\n    {name}:\n        int: value := 5\n"
+                           f"    return: int\n    run:\n        return: {name}\\value\n")
+                 self.assertTrue(translated(source))
++        self.assertTrue(translated(user_sys_source("f")))
++
++    @unittest.expectedFailure
++    def test_user_sys_change_parent_is_not_a_service_door(self):
++        self.assertTrue(translated(user_sys_source("changeParent")))
++
++    @unittest.expectedFailure
++    def test_user_sys_alignof_is_not_a_service_operator(self):
++        self.assertTrue(translated(user_sys_source("alignof")))
+ 
+     def test_reached_service_fails_at_written_dot(self):
+         for expression, column in (("up.var", 19), ("sys.alignof(int)", 20)):
+@@ -84,6 +102,20 @@ class DotServiceBoundary(unittest.TestCase):
+                 self.assertIn(SERVICE_REFUSAL, context.exception.message)
+                 self.assertEqual(context.exception.column, column)
+ 
++    @unittest.expectedFailure
++    def test_user_path_does_not_become_a_service_dot(self):
++        source = ("P:\n    Foo:\n        up:\n            int: var := 5\n"
++                  "    return: int\n    run:\n        return: Foo\\up.var\n")
++        with self.assertRaises(BootstrapError):
++            translated(source)
++
++    @unittest.expectedFailure
++    def test_service_step_retains_original_right_occurrence(self):
++        tokens = lex("up.var")
++        expr = parse_expression(tokens)
++        self.assertIsNotNone(expr.written)
++        self.assertTrue(any(token is tokens[2] for token in expr.written))
++
+     def test_dormant_service_data_is_not_executed(self):
+         source = ("P:\n    Dormant:\n        int: unused := up.var\n"
+                   "    return: int\n    run:\n        return: 0\n")
+@@ -106,6 +138,24 @@ class DotServiceBoundary(unittest.TestCase):
+             validate_entry(result, entry)
+             Backend(result, ABI).compile(entry, [])
+ 
++    @unittest.expectedFailure
++    def test_short_service_head_must_not_reach_actual_before_refusal(self):
++        result, entry = program(reach_source(r"sys.missing: F\run()"))
++        target = resolve(result.roots[0], r"P\F\run", result)
++        self.assertIn(target, result.code_only)
++        with self.assertRaisesRegex(BootstrapError, SERVICE_REFUSAL):
++            validate_entry(result, entry)
++            Backend(result, ABI).compile(entry, [])
++
++    @unittest.expectedFailure
++    def test_service_index_must_not_reach_index_before_refusal(self):
++        result, entry = program(reach_source(r"up.var[F\run()]"))
++        target = resolve(result.roots[0], r"P\F\run", result)
++        self.assertIn(target, result.code_only)
++        with self.assertRaisesRegex(BootstrapError, SERVICE_REFUSAL):
++            validate_entry(result, entry)
++            Backend(result, ABI).compile(entry, [])
++
+     @unittest.expectedFailure
+     def test_dormant_numbered_service_step_must_remain_pending(self):
+         source = ("P:\n    Dormant:\n        int: unused := up.(1)int\\field\n"
+-- 
+2.37.0.windows.1
+

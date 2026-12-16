@@ -2083,3 +2083,18 @@ probe:
 declaration @: -> variable input 0 0
 declaration p -> variable input 0 0 0
 declaration q -> variable input 0 0 1
+== prefix_of_group_sum 101 214 0
+probe:
+    a :int 1
+    b :int 2
+    return: int
+    run:
+        r :int -(a + b)
+        return: r
+
+declaration a :int 1 -> variable input 0 0
+declaration b :int 2 -> variable input 0 1
+declaration r: -> variable local 0 3 0
+name a -> variable input 0 0
+name b -> variable input 0 1
+name r -> variable local 0 3 0

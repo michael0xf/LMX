@@ -75,7 +75,7 @@ R0 хранит локальный указатель на свой граф. П
 
 Грамматика определяет, что можно записать в графе. Одинаковые структуры и одинаковые значения могут занимать разные позиции. Транслятор и интерпретатор проверяют выбранные вызовы и используемые ими данные.
 
-Парсер распознаёт `:=` и `**` как целые атомы и сохраняет границы структур. Построитель графа использует общий группировщик выражений. Во всех частях дерева, включая CODE, он вычисляет [конечные примитивные значения](#primitive-graph-values) и записывает их в виде `{type value}`.
+Парсер распознаёт `:=` и `**` как целые атомы и сохраняет границы структур. Построитель графа использует общий группировщик выражений. Во всех частях дерева, включая CODE, он вычисляет [конечные примитивные значения](#primitive-graph-values) и записывает их в виде `{type value}`. Построитель отказывает только в том, что мешает ему группировать выражения и записывать конечные примитивы; других ограничений на имена и формы он не накладывает, а имя оценивает только компиляция по дереву вызовов.
 
 Модификаторы, вызовы и ещё не вычисленные части выражений, в том числе внутри `[]`, остаются в графе. Смысл действия задаёт метод, который потребляет запись как DATA или CODE. Обращения через `\` и `[]` читают и изменяют граф по обычным правилам структур, массивов, адресов и границ.
 
@@ -167,7 +167,7 @@ R0 holds a local pointer to its graph. Generated C contains methods and `include
 
 The grammar determines what can be recorded in the graph. Identical structures and values can occupy distinct positions. The translator and interpreter check selected calls and the data those calls use.
 
-The parser recognizes `:=` and `**` as whole atoms and preserves structural boundaries. The graph builder uses the common expression grouper. Throughout the tree, including CODE, it computes [fully determined primitive values](#primitive-graph-values) and stores them as `{type value}` records.
+The parser recognizes `:=` and `**` as whole atoms and preserves structural boundaries. The graph builder uses the common expression grouper. Throughout the tree, including CODE, it computes [fully determined primitive values](#primitive-graph-values) and stores them as `{type value}` records. The builder refuses only what prevents it from grouping expressions and writing finished primitive values; it places no other restriction on names or forms, and compilation alone, along the call tree, judges a name.
 
 Modifiers, calls and the remaining parts of expressions, including those inside `[]`, stay in the graph. The method that consumes a record as DATA or CODE determines its action. Access through `\` and `[]` reads and changes the graph under the ordinary structure, array, address and bounds rules.
 

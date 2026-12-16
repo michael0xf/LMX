@@ -201,7 +201,7 @@ Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal intege
 1.0 .5 1. 1e9 1.25e-3 1.0f 1.0L 0x1.8p+2 0x1p-4
 ```
 
-Whitespace separates neighboring numeric fields. A binary operation requires spaces on both sides: `1 + 2` is valid, whereas `1+2` violates the spelling rule even if its individual tokens are recognizable. Numeric-looking text enclosed in backticks is an exact name.
+Whitespace separates neighboring numeric fields. A binary operation requires a separator on both sides (a space, or a line break that continues the expression; see 3.2): `1 + 2` is valid, whereas `1+2` violates the spelling rule even if its individual tokens are recognizable. Numeric-looking text enclosed in backticks is an exact name.
 
 **Where does a number end?** A dot followed by a digit begins a number even at the start of a line. Thus `.5` means one half. The pair `.(` begins a [depth modifier](#operation-depth), so the first number in `1.(2)+3` is `1`, while the first number in `1.+2` is `1.`.
 
@@ -718,7 +718,7 @@ The grouper determines operation boundaries from adjacency, spacing and register
 <a id="operators"></a>
 ### 3.2 Operator forms and spacing
 
-A unary operation adjoins its operand; a binary operation has spaces on both sides:
+A unary operation always adjoins its operand: neither a space nor a line break may stand between them. A binary operation is separated from both operands by a separator that lets the expression continue: a space, or a line break after which the next line stays at the same level and continues the expression (the line-continuation rule). A standalone `@` is the type `@` (`void *`), so `@ x` is that type followed by the value `x`, not the address of `x`:
 
 ```lmx
 -x
@@ -1390,7 +1390,8 @@ The parser retains every group. Removing single-element wrappers during [express
     lexical_token_boundary
                         ::= ? a scanner boundary between adjacent tokens,
                             inside attached unary, call, type and path forms;
-                            a binary operator requires surrounding spaces ?
+                            a binary operator requires surrounding separators
+                            (a space or a line break that continues the expression) ?
 
     source_item         ::= [ disable_prefix ] colon_frame_body
                           | bare_atom_body
@@ -1463,9 +1464,13 @@ The parser retains every group. Removing single-element wrappers during [express
     operator_expression ::= unary_expression | binary_expression
     unary_expression    ::= prefix_operator operand
                           | operand postfix_operator
-                            ? operator and operand touch ?
-    binary_expression   ::= operand horizontal_space+ binary_operator
-                            horizontal_space+ operand
+                            ? operator and operand touch: no space and no
+                            line break between them ?
+    binary_expression   ::= operand expression_separator binary_operator
+                            expression_separator operand
+    expression_separator ::= horizontal_space+
+                          | ? a line break after which the next line stays
+                            at the same level and continues the expression ?
     operand             ::= ? one retained operand, including a grouped
                             expression, value, place or unevaluated form ?
     prefix_operator     ::= ? built-in or registered prefix operator ?

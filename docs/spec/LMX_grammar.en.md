@@ -552,7 +552,7 @@ An argument list is a Structure. An anonymous field keeps its boundary both amon
 
 The same rule applies to every name. In `b: merge A C`, the body of Frame `b` contains the atoms `merge`, `A` and `C`; there is no nested `merge` call. Such a call requires an explicit form, for example `merge(A C)`. A bare name does not capture neighbouring fields.
 
-Binary operations use spaces: `print: a + b c` contains expression `a + b` followed by separate value `c`. `a+b` is invalid. Grouping retains these boundaries.
+Binary operations use separators (a space, or a line break that continues the expression; see [expression notation](#operators)): `print: a + b c` contains expression `a + b` followed by separate value `c`. `a+b` is invalid. Grouping retains these boundaries.
 
 Parsing is therefore the same for known and unknown names. The head's purpose, accepted arguments and their use are determined when the [form is resolved and consumed](LMX_semantics.en.md#resolved-head-consumption).
 
@@ -1033,7 +1033,7 @@ An atom stream is LMX `storage` and may contain several expressions and values. 
 
 ### Spaces and complete signs
 
-A unary operation touches its operand: `-x`, `++counter`, `counter++`, `@x`, `x@`. A binary operation is separated from both operands by spaces: `x := 5`, `a - b`, `a ** b`. `x:=5` and `a-b` are invalid. `1 +2` contains the value `1` and a separate unary `+2` form, not addition.
+A unary operation always touches its operand: `-x`, `++counter`, `counter++`, `@x`, `x@`; neither a space nor a line break may stand between them. A binary operation is separated from both operands by a separator that lets the expression continue: a space, or a line break after which the next line stays at the same level and continues the expression (the line-continuation rule): `x := 5`, `a - b`, `a ** b`. `x:=5` and `a-b` are invalid. A standalone `@` is the type `@` (`void *`), so `@ x` is that type followed by the value `x`, not the address of `x`. `1 +2` contains the value `1` and a separate unary `+2` form, not addition.
 
 Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` remain whole. Equality is `=`; `==` does not introduce another comparison. Structural `i: 5` differs from declaration `i :int 5` and assignment `i := 5`.
 
@@ -1767,7 +1767,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     lexical_token_boundary
                         ::= ? a scanner boundary between adjacent tokens,
                             inside attached unary, call, type and path forms;
-                            a binary operator requires surrounding spaces ?
+                            a binary operator requires surrounding separators
+                            (a space or a line break that continues the expression) ?
 
     source_item         ::= [ disable_prefix ] colon_frame_body
                           | bare_atom_body
@@ -1840,9 +1841,13 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     operator_expression ::= unary_expression | binary_expression
     unary_expression    ::= prefix_operator operand
                           | operand postfix_operator
-                            ? operator and operand touch ?
-    binary_expression   ::= operand horizontal_space+ binary_operator
-                            horizontal_space+ operand
+                            ? operator and operand touch: no space and no
+                            line break between them ?
+    binary_expression   ::= operand expression_separator binary_operator
+                            expression_separator operand
+    expression_separator ::= horizontal_space+
+                          | ? a line break after which the next line stays
+                            at the same level and continues the expression ?
     operand             ::= ? one retained operand, including a grouped
                             expression, value, place or unevaluated form ?
     prefix_operator     ::= ? built-in or registered prefix operator ?

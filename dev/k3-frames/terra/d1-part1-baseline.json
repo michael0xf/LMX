@@ -1,13 +1,12 @@
 {
-  "main": "9a444f44e00b35e38a8f157d56851288d5937ceb",
-  "kernelBaseline": "c3d61972b0d8b680dfd649b81dd4f6b0e25ba019",
+  "main": "1aaf2e0210fab9a5dde31dc08ede51f09661b2fc",
+  "kernelBaseline": "36194735b093dc3c4e95df5fa20603698f1a97f8",
   "evidence": [
-    "20261216-045315-d6c4233ede03",
-    "20261216-051013-fcf2658ccb98"
+    "20261216-054200-88aac77ebfd5"
   ],
   "lowerRunReference": {
     "path": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
-    "sha256": "cbb8b936a9866b85fb6dbbf19e1c1d4879fb7792512e64e3d764d5e3b07fbd6f"
+    "sha256": "6cc01d23e365e6951d7fcb9ffdcbaabd1265603d8e72efa62decf71f270a864a"
   },
   "cases": {
     "binding": {
@@ -48,17 +47,17 @@
         "ref_assignment_and_actual",
         "ref_bare_method"
       ],
-      "note": "D1 part 2 S5, 16 December 2026 (tree c3d61972b, run 20261216-045315-d6c4233ede03 for the translation): 31 cases, 27 lowered and right (the printed C compiled and run, every value as the case says; the three record cases record_formal_in_the_shape 7, record_result_through_a_call 5 and record_declared_after_its_use 7 among them), 4 refused with their exact rule: ref_call_through_a_reference and ref_bare_method kernel3_reference_call_pending, ref_assignment_and_actual and ref_default_address target_shape_unknown:formal_head_signature (slice S4). Strict comparer rule: a name that leaves this list is a case that turned green, and is told."
+      "note": "D1 part 2 S6, 16 December 2026 (tree 36194735b, run 20261216-054200-88aac77ebfd5 for the translation): 34 cases, 30 lowered and right (the printed C compiled and run, every value as the case says; the three record cases record_formal_in_the_shape 7, record_result_through_a_call 5 and record_declared_after_its_use 7, pointer_head_local 5, pointer_head_local_of_a_record_result 5 and double_pointer_head_local_with_a_group 5 among them), 4 refused with their exact rule: ref_call_through_a_reference and ref_bare_method kernel3_reference_call_pending, ref_assignment_and_actual and ref_default_address target_shape_unknown:formal_head_signature (slice S4). Strict comparer rule: a name that leaves this list is a case that turned green, and is told."
     },
     "lower_case": {
       "exit": 0,
       "failures": [],
-      "note": "D1 part 2 S1: rec_text, rec_number and rec_refuse_reserved_prefix; exit 0 on the tree of S5 as well."
+      "note": "D1 part 2 S1: rec_text, rec_number and rec_refuse_reserved_prefix; exit 0 on the tree of S6 as well."
     },
     "collision": {
       "exit": 0,
       "failures": [],
-      "note": "D1 part 2 S1b: CollisionAssertions (Terra's four control programs and the Entry-against-door case); exit 0, text «kernel l1_emit_fn: PASS», run on the tree of S5 as well."
+      "note": "D1 part 2 S1b: CollisionAssertions (Terra's four control programs and the Entry-against-door case); exit 0, text «kernel l1_emit_fn: PASS», run on the tree of S6 as well (translation of the same run)."
     }
   }
 }

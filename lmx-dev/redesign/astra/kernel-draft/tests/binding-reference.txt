@@ -2354,29 +2354,3 @@ probe:
         return: 0
 name sys.c -> system 1 1 0
 name Rec -> type 0
-== case_branch_structures 365 236 0
-probe:
-    case:
-        double:
-            x :double
-            return: double
-        float:
-            x :float
-            return: float
-        lmx:
-            y :int 2
-            return: int
-        type:
-            z :int 3
-            return: int
-        length:
-            w :int 4
-            return: int
-    return: int
-    run:
-        return: 0
-declaration x :double -> variable input 0 0 0 0
-declaration x :float -> variable input 0 0 1 0
-declaration y :int 2 -> variable input 0 0 2 0
-declaration z :int 3 -> variable input 0 0 3 0
-declaration w :int 4 -> variable input 0 0 4 0

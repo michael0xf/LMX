@@ -77,3 +77,24 @@ comparison after the evaluation is by `satisfies`, which Typing does not have ye
 no test can say that the second execution is the same type as the first, and none says the opposite.
 
 Both lines stay open until the harness mode exists and `satisfies` exists; neither blocks the batch of the printer and C4.
+
+## 7. State at 15 December 2026, 21:45, after the printer repair
+
+Published since section 6: the printer commit (main 891178ffe), the owner and levels of a head (4c9790f74) and the repair of the printer (f11aa0af1, from my commit a43bc232e).
+The repair. The printer commit made `Printer state_value type` write the head of a TYPE with a template by `Printer arena_head text`, which runs a NEW printer state: the machine ran inside itself.
+That is a cycle of six methods in the static call graph (arena_head text, state run, state_list_at_column line, state_list_at_column_flags field, state_place_colon record, state_value type), and the
+bootstrap's flow analysis does not memoize a recursive walk: the entry `lower` (125 s before) did not end in 25 minutes (run 20261215-202333-6b39fd4e47d0; diagnostic with LMX_BOOTSTRAP_FLOW_DIAGNOSTICS=1: the
+source stack stood in state_value type > arena_head text > state run at 30 s). The batch of the printer commit had no lowerer entries. The branch was dead (the TYPE of a record is the TYPE of a value, a concrete one;
+a TYPE with a template belongs to a place, a Structure written as a head), and it is removed: nothing else changed, the call graph is again three components of one method, and the run 20261215-210911-5709956215f5
+(printer, typing, static, s3a_machine, expression, lower, lower_run, lower_case) is byte-equal to the published runs, `lower` 175 s. RULE FOR EVERY SLICE: before any run compare the cyclic components of the
+kernel's call graph (strongly connected components of Module\group\method calls) with those of its base, and carry the lowerer's entries in any batch whose code the lowerer reaches.
+The seven `bound` mismatches of the machine (section 1, cases m01, m04, m06, m08, m09, t1, t2): Binding gave rows to the words of the SQUARES of a head and none to the words of its COUNT GROUPS (`@(n)`, `[](n)`),
+against the semantics («the expressions in its head and their lexical bindings stay»; «the rank or the array of axis sizes after `[]`, the depth after `@`»). Opus's ruling A: the groups are read like the squares.
+Written, translated (run 20261215-213319-99158cf71742, 9 of 9) and not yet run natively: tree `C:/Nyasha_Planet/worktrees/k3-own` @ 2c556b19d (the printer fix, head groups d90c379ba, C4 e7ebd27f7, harness fix
+3c27f17c2, result classification dd7b920b5, C2 f1ec289df, alias 2c556b19d). In it: Binding pushes the group parts of a head as lists (opening head, squared 0), the same bridge and rows; Typing E21 accepts, in the group that
+follows a `[]` square, also a one-axis Array of numbers (a depth group and a square stay number-only), E18/E20 read the groups; the typing reference lists one `list head` for each square and group of a head. The
+contract gives the kind, the owner, the levels and (for a named signature) the alias of the TYPE of every place of a DATA, of every declaration row and of the result of a DATA, from ONE classification
+(`walk_head_slot_to_int`, `walk_made_to_int told`).
+Open lines of the head groups: (1) the rank group is told from the depth group only by its place among the parts of its head (Typing walk_index_to_int ranked), Binding gives the two the same rows; (2) `sizes` accepts any
+one-axis Array of numeric elements, a string literal among them if `char` counts as numeric; (3) E18 of the groups is the reader of the squares applied to the group Structure (no terminal); (4) the nested-run lesson above
+holds for any new call from the machine into itself.

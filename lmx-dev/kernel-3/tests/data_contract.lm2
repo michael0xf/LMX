@@ -6,8 +6,8 @@ include: "<stddef.h>"
 # The kind of the head of each place (Binding kinds: record of a layout, model, signature, Array, system TYPE) is told by the contract for the places of a DATA, by the row of each
 # declaration for the locals of the CODE, and kept by Typing in the node of the variable: one of each kind, and a formal of a target whose TYPE only the target sees. The same classification
 # tells the owner the head names (the record of a layout, the Structure of the program, the template of a signature) and the levels of pointers written over it, in the contract and in the row.
-# The result of a DATA, the TYPE its field return writes, is told the same by the contract (BindingData result_kind, result_owner, result_levels): a system TYPE, a record, a model, a signature, an
-# Array, and a Structure that only the target of a call holds. A named signature tells its alias too, the declaration its head names: two aliases of one template are two identities.
+# The result of a DATA, the TYPE its field return writes, is told the same by the contract (BindingData result_kind, result_owner, result_levels): a system TYPE, a record, a model, a signature, and
+# a Structure that only the target of a call holds. A named signature tells its alias too, the declaration its head names: two aliases of one template are two identities.
 DataContractCheck:
     return: int
     run:
@@ -35,21 +35,19 @@ DataContractCheck:
         # a formal of a target whose TYPE is a Structure that only the target holds: classified in the scope of the DATA of the target, not in that of the caller
         if: DataContractCheck\source_count_which_to_int\check("callee:\n    Inner:\n        int: v\n    @Inner: x\n    return: int\n    go:\n        return: 1\nprobe:\n    return: int\n    run:\n        return: callee\\go(1)\n" 0U 9) != 0
             return: 8
-        # the TYPE the field return of a DATA writes, classified where the field stands, as a place of the DATA is: a record of a layout, a model, a signature, a language Array
+        # the TYPE the field return of a DATA writes, classified where the field stands, as a place of the DATA is: a record of a layout, a model, a signature
         if: DataContractCheck\source_count_which_to_int\check("layout:\n    Rec:\n        int: a\nprobe:\n    return: @Rec\n    run:\n        return: 1\n" 0U 10) != 0
             return: 9
         if: DataContractCheck\source_count_which_to_int\check("Pair:\n    int: a\n    int: b\n    return: int\nprobe:\n    return: @@Pair\n    run:\n        return: 1\n" 0U 11) != 0
             return: 10
         if: DataContractCheck\source_count_which_to_int\check("Pair:\n    int: a\n    int: b\n    return: int\nS :: @Pair\nprobe:\n    return: @S\n    run:\n        return: 1\n" 0U 12) != 0
             return: 11
-        if: DataContractCheck\source_count_which_to_int\check("probe:\n    return: [3]int\n    run:\n        return: 1\n" 0U 13) != 0
-            return: 12
         # a result whose TYPE is a Structure that only the target holds: classified in the scope of the DATA of the target, not in that of the caller
         if: DataContractCheck\source_count_which_to_int\check("callee:\n    Inner:\n        int: v\n    return: @Inner\n    go:\n        return: 1\nprobe:\n    return: int\n    run:\n        return: callee\\go(1)\n" 0U 14) != 0
-            return: 13
+            return: 12
         # two named signatures of ONE template written for two places: two identities, nominal by the head: different aliases, the same owner
         if: DataContractCheck\source_count_which_to_int\check("Pair:\n    int: a\n    int: b\n    return: int\nS1 :: @Pair\nS2 :: @Pair\nprobe:\n    @S1: x\n    @S2: y\n    return: int\n    run:\n        return: 1\n" 0U 15) != 0
-            return: 14
+            return: 13
         Platform\text\line("kernel data_contract: PASS")
         return: 0
     ---
@@ -150,8 +148,6 @@ DataContractCheck:
                 if: described = 0 || named = 0
                     return: 50
                 return: DataContractCheck\data_kind_owner_levels_alias_to_int\result(own Binding\kinds\signature described 1U named)
-            if: which = 13
-                return: DataContractCheck\data_kind_owner_levels_alias_to_int\result(own Binding\kinds\array 0 0U 0)
             if: which = 1
                 mixed :int DataContractCheck\arena_data_to_int\mixed(arena own)
                 if: mixed != 0

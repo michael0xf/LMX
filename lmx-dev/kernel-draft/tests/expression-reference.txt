@@ -2438,21 +2438,13 @@ probe:
         x Outer\Inner\plus 2 * 3
 list code
   (plus x (* 2 3))
-== refuse_priority_of_an_unknown_name 255 20
-Percent:
-    lmx: K
-    @int: left
-    operatorPriority: sys.priority("nosuch")
-    @int: right
-    return: int
-    addPercent:
-        return: \left + \left * \right / 100
+== refuse_priority_of_an_unknown_name 88 20
 probe:
-    x :int 1
+    limit :int sys.priority("nosuch")
     return: int
     run:
-        200 Percent\addPercent 5 * 2
-refused B10 0 2 0 0
+        return: 1
+refused B10 0 0 1 0
 == refuse_priority_name_in_code 81 20
 probe:
     x :int 1
@@ -7622,7 +7614,7 @@ probe:
         int: a + b := 1
         return: 0
 refused E17 0 2 0 3
-== priority_user_method_is_no_query 152 48
+== priority_user_method_is_no_query 152 77
 Util:
     @char: name
     return: int
@@ -7634,8 +7626,10 @@ probe:
     run:
         x := Util\priority("nosuch")
 list code
-  (:= x (\ Util (priority "nosuch")))
-== priority_user_sys_is_no_query 150 94
+  (:= x (\ Util priority:))
+list frame priority
+  "nosuch" => name
+== priority_user_sys_is_no_query 150 76
 sys:
     @char: name
     return: int
@@ -7647,9 +7641,9 @@ probe:
     run:
         x := sys\priority("nosuch")
 list code
-  (:= x (\ sys<?> priority:<int>)<int>)<int>
+  (:= x (\ sys priority:))
 list frame priority
-  "nosuch"<[]char>
+  "nosuch" => name
 == address_of_method_expr 133 62
 probe:
     p :int 1

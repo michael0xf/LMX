@@ -2239,3 +2239,29 @@ probe:
 declaration @int: -> variable input 0 0
 declaration p -> variable input 0 0 0
 name p -> variable input 0 0 0
+== bare_group_name_after_sign 86 232 0
+probe:
+    return: int
+    run:
+        @: p q
+        r :int p + 1
+        return: r
+declaration @: -> variable local 0 1 0
+declaration p -> variable local 0 1 0 0
+declaration q -> variable local 0 1 0 1
+declaration r :int p + 1 -> variable local 0 1 1
+name p -> variable local 0 1 0 0
+name r -> variable local 0 1 1
+== bare_group_address_after_sign 103 184 0
+probe:
+    return: int
+    run:
+        y :int 2
+        x :@int 0
+        x := @(y)
+        return: y
+declaration y :int 2 -> variable local 0 1 0
+declaration x :@int 0 -> variable local 0 1 1
+name x -> variable local 0 1 1
+name y -> variable local 0 1 0
+name y -> variable local 0 1 0

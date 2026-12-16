@@ -1927,8 +1927,8 @@ Binding:
         walk :@BindingWalk
         container :@KernelLmx
         return: int
-        # whether an open list of the walk reads a bare pointer group of container as an operand: the innermost frame that holds container decides, by its class and by the operand class of the field
-        # before the one it reads; 0 where none holds it, and where the index of a level is being made (assume: no open list is read then)
+        # whether an open list of the walk reads the bare pointer groups of container as operands, because the fields of that list are operands: the innermost frame that holds container decides, by its class,
+        # which is fixed when the list opens; 0 where none holds it, and where the index of a level is being made (assume: no open list is read then)
         open:
             if: walk\assume != 0
                 return: 0
@@ -1937,7 +1937,7 @@ Binding:
                 level := level - 1U
                 frame :@BindingFrame (walk\frames + level)
                 if: frame\list = container
-                    if: frame\prev = Operand\class\operation || frame\class = Binding\classes\declared || frame\class = Binding\classes\actuals || frame\class = Binding\classes\typed || frame\class = Binding\classes\args || frame\class = Binding\classes\valued
+                    if: frame\class = Binding\classes\declared || frame\class = Binding\classes\actuals || frame\class = Binding\classes\typed || frame\class = Binding\classes\args || frame\class = Binding\classes\valued
                         return: 1
                     return: 0
             return: 0
@@ -1953,6 +1953,9 @@ Binding:
         operand:
             if: Binding\walk_container_at_to_int\bare(walk container at) = 0
                 return: 0
+            # a sign stands directly before the field: the group is the operand of that sign, in whatever list it stands, and whatever field the walk is reading (the list alone tells)
+            if: Binding\walk_container_at_item_to_int\start(walk container at) = 0
+                return: 1
             return: Binding\walk_container_to_int\open(walk container)
         # whether the field at at of container is a Frame whose head is made of @ alone, which declares a pointer series (a bare pointer group): it is read as an operand where an open list says so (open)
         bare:

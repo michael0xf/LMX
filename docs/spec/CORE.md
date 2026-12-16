@@ -698,6 +698,18 @@ fairly large Structures that are actors themselves. When mail seems to slow exec
 investigated; a lock or a C thread primitive is never a substitute
 ([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-mail-only-synchronization.md)).
 
+<a id="child-end-control-cells"></a>
+**A parent learns of a child's end from its control cells, not from a letter or a wait.** In its own turn
+the parent's scheduler checks the control state of its direct children
+([completion and supervision](../../html/LMX_semantics.en.md#lifecycle)); it sends no Message to read that
+state and does not wait synchronously. `running` and `success` do not prove the end. The cell for settling is
+`handoff_ready`: the child's Message writes 1 itself, as the last action of the lane that ran its last turn,
+when nothing native uses its arena any more. That write follows every other use of the arena (release
+order), and the parent's read sees everything before it (acquire order); a child that is not ready is settled
+at a later step. A control cell belongs to the Message mechanism and is not a lock
+([one owner, one active turn](../../html/LMX_semantics.en.md#messages)). Kernel code does not wait for an OS
+thread with a join.
+
 Collection follows the live graph, Message/Thread state, mail targets, and the
 single children collection. Its ownership unit is an arena chunk. Retained
 `independent: immutable` branches stay in their owner's arena. Adoption must

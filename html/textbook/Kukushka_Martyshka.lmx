@@ -1,0 +1,359 @@
+# Кукушка учит Мартышку программировать.
+# Демонстрационный DATA-модуль книги; это не самостоятельная точка входа.
+# Сверка договоров: michael0xf/LMX, main bae436a8be19e54d7e08355e30a9194ad382e675.
+# Обычный вызов из исполняемого корня или обработчика: Application\Launch\start(environment).
+# environment — явно условный библиотечный профиль учебной мастерской.
+# Его методы и общая аварийная политика описаны в Kukushka_Martyshka.md#workshop.
+# Общие catch здесь не раскрыты; явные библиотечные отказы сохранены,
+# в том числе в контрактах готовых partial. Компиляция не проверялась.
+# Синий и Рыжий — две рисующие программы; Кукушка и Мартышка находятся перед экраном.
+
+Application:
+    LibraryFailures:
+        FxArity
+        FxIndex
+        FxKernelFailure
+        FxRecordArity
+        FxTypeToken
+        ReceiverIndex
+        SequenceElement
+        SequenceSize
+    AngleInput:
+        int: k
+        return: int
+        throws: copy(@LibraryFailures)
+    Angle :: @AngleInput
+    RealFunction :: double -> double
+    KeyInput:
+        int: key
+        return: int
+        throws: copy(@LibraryFailures)
+    KeyRule :: @KeyInput
+    # Данные сцены принадлежат только экрану.
+    Segment:
+        double: x1 0.0
+        double: y1 0.0
+        double: x2 0.0
+        double: y2 0.0
+    Pen:
+        double: x 0.0
+        double: y 0.0
+        int: heading 0
+        uint: color 0U
+        @: owner 0
+        int: active 1
+        int: awaitingPaint 0
+        []@: segments []
+    StepInput:
+        @Pen: pen
+        throws: copy(@LibraryFailures)
+    Step :: @StepInput
+    # Одно вычисление, из которого получаются два разных правила угла.
+    ScaledAngle:
+        int: base
+        int: k
+        return: int
+        compute:
+            return: base * k
+    # Исходное поведение. Сначала связываются sin/cos, затем distance/turn.
+    # Последний вход pen заполняется только при исполнении на стороне экрана.
+    Corner:
+        @RealFunction: sine
+        @RealFunction: cosine
+        double: distance
+        int: turn
+        @Pen: pen
+        walk:
+            throws: copy(@LibraryFailures)
+            double: radians pen\heading * 3.141592653589793 / 180.0
+            double: x2 pen\x + distance * cosine(radians)
+            double: y2 pen\y + distance * sine(radians)
+            @Segment: segment (merge(@Segment, ()))
+            segment\x1 := pen\x
+            segment\y1 := pen\y
+            segment\x2 := x2
+            segment\y2 := y2
+            append(@pen\segments [segment])
+            pen\x := x2
+            pen\y := y2
+            pen\heading := (pen\heading + turn) % 360
+    # Профиль передаёт рычажную клавишу, подписанную переводчиком Escape, как код 27.
+    # Передаваемая клавиатуре программа: при Escape послать просьбу остановиться.
+    # Результат 1 означает, что этот обработчик больше не нужен.
+    EscapeRule:
+        @: target
+        int: key
+        return: int
+        handle:
+            if: key != 27
+                return: 0
+            post:
+                ask:
+                    target\Stop\finish()
+            return: 1
+    Keyboard:
+        []@KeyRule: handlers []
+        int: escapeSeen 0
+        Registration:
+            @KeyRule: rule
+            add:
+                throws: copy(@LibraryFailures)
+                @: keyboard parent(node)
+                # Escape, пришедший ещё до регистрации, не теряется.
+                if: keyboard\escapeSeen && rule(27)
+                    return
+                append(@keyboard\handlers [rule])
+        Event:
+            int: key
+            accept:
+                throws: copy(@LibraryFailures)
+                @: keyboard parent(node)
+                if: key = 27
+                    keyboard\escapeSeen := 1
+                size_t: i 0
+                while: i < length(keyboard\handlers)
+                    @KeyRule: rule keyboard\handlers[i]
+                    if: rule(key)
+                        # deleteAt принимает полуоткрытый диапазон.
+                        deleteAt(@keyboard\handlers i, i + 1)
+                    else:
+                        i := i + 1
+    PenLookup:
+        @: screen
+        @: owner
+        return: @Pen
+        find:
+            for: (size_t: i 0) (i < length(screen\pens)) (i := i + 1)
+                @Pen: pen screen\pens[i]
+                if: pen\owner = owner
+                    return: pen
+            return: 0
+    Screen:
+        []@: pens []
+        @: window 0
+        Registration:
+            @: owner
+            @: window
+            double: x
+            double: y
+            uint: color
+            add:
+                throws: copy(@LibraryFailures)
+                @: screen parent(node)
+                @Pen: pen (merge(@Pen, ()))
+                pen\owner := owner
+                pen\x := x
+                pen\y := y
+                pen\color := color
+                append(@screen\pens [pen])
+                screen\window := window
+                window\requestPaint()
+                # Первое разрешение. Регистрация уже закончена на этой полосе.
+                post:
+                    ask:
+                        owner\Next\step()
+        Walk:
+            @: owner
+            @Step: action
+            apply:
+                throws: copy(@LibraryFailures)
+                @: screen parent(node)
+                @Pen: pen PenLookup\find(screen owner)
+                if: pen = 0
+                    return
+                if: pen\active = 0
+                    return
+                # Полученное поведение меняет местную фигуру ровно один раз.
+                action(pen)
+                pen\awaitingPaint := 1
+                screen\window\requestPaint()
+        # canvas этого профиля относится к верхнему цветному LED-слою экрана.
+        Frame:
+            @: canvas
+            paint:
+                throws: copy(@LibraryFailures)
+                @: screen parent(node)
+                canvas\clear()
+                for: (size_t: i 0) (i < length(screen\pens)) (i := i + 1)
+                    @Pen: pen screen\pens[i]
+                    for: (size_t: j 0) (j < length(pen\segments)) (j := j + 1)
+                        @Segment: segment pen\segments[j]
+                        canvas\line(segment\x1 segment\y1 segment\x2 segment\y2 pen\color)
+                    canvas\marker(pen\x pen\y pen\heading pen\color)
+                # Уже построен весь кадр. Каждому новому шагу — одно разрешение.
+                for: (size_t: i 0) (i < length(screen\pens)) (i := i + 1)
+                    @Pen: pen screen\pens[i]
+                    if: pen\active && pen\awaitingPaint
+                        pen\awaitingPaint := 0
+                        post:
+                            ask:
+                                pen\owner\Next\step()
+                # canvas не сохраняется: это ресурс только данного вызова.
+        Retirement:
+            @: owner
+            return: size_t
+            finish:
+                @: screen parent(node)
+                @Pen: pen PenLookup\find(screen owner)
+                if: pen = 0
+                    return: 0
+                pen\active := 0
+                pen\awaitingPaint := 0
+                pen\owner := 0
+                # Прикладной результат — размер оставшегося рисунка.
+                # Не ждём paint: свёрнутое окно не препятствует завершению.
+                return: length(pen\segments)
+    Painter:
+        @: selfAddress 0
+        @: screen 0
+        @: journal 0
+        @: output 0
+        @[]char: label 0
+        @Angle: angleOf 0
+        double: distance 4.0
+        int: k 1
+        int: previousAngle 0
+        int: started 0
+        int: stopping 0
+        size_t: drawn 0
+        []@: moves []
+        Start:
+            @: selfAddress
+            @: keyboard
+            @: screen
+            @: journal
+            @: window
+            @: output
+            @[]char: label
+            uint: color
+            double: x
+            double: y
+            @Angle: angleOf
+            @RealFunction: sine
+            @RealFunction: cosine
+            begin:
+                throws: copy(@LibraryFailures)
+                @: q parent(node)
+                if: q\started
+                    return
+                q\started := 1
+                q\selfAddress := selfAddress
+                q\screen := screen
+                q\journal := journal
+                q\output := output
+                q\label := label
+                q\angleOf := angleOf
+                # Первый элемент истории — ещё не специализированный угол.
+                @: prototype partial(@Corner\walk, prefix := (sine cosine))
+                append(@q\moves [prototype])
+                @KeyRule: rule partial(@EscapeRule\handle, prefix := (selfAddress))
+                post:
+                    ask:
+                        keyboard\Registration\add(rule)
+                        screen\Registration\add(selfAddress window x y color)
+        Next:
+            step:
+                throws: copy(@LibraryFailures)
+                @: q parent(node)
+                if: q\stopping
+                    return
+                int: target q\angleOf(q\k)
+                int: turn target - q\previousAngle
+                @Step: action partial(q\moves[0], prefix := (q\distance turn))
+                append(@q\moves [action])
+                post:
+                    ask:
+                        q\screen\Walk\apply(q\selfAddress action)
+                q\previousAngle := target
+                q\k := q\k + 1
+                # Следующий шаг начнётся только с нового входящего вызова.
+        Stop:
+            finish:
+                @: q parent(node)
+                if: q\stopping
+                    return
+                q\stopping := 1
+                post:
+                    ask:
+                        q\screen\Retirement\finish(q\selfAddress)
+                    answer:
+                        q\selfAddress\Retired\report
+        Retired:
+            size_t: segmentCount
+            report:
+                @: q parent(node)
+                q\drawn := segmentCount
+                post:
+                    ask:
+                        q\journal\Report\accept(q\label q\output q\drawn)
+                success := 1
+    Journal:
+        size_t: received 0
+        size_t: totalSegments 0
+        Report:
+            @[]char: label
+            @: output
+            size_t: segmentCount
+            accept:
+                @: journal parent(node)
+                output\line(label "рисунок сохранён")
+                journal\totalSegments := journal\totalSegments + segmentCount
+                journal\received := journal\received + 1
+                if: journal\received = 2
+                    success := 1
+    Launch:
+        @: environment
+        int: started 0
+        start:
+            throws: copy(@LibraryFailures)
+            if: node\started
+                return
+            node\started := 1
+            # Это обычные методы явно предоставленного окружения.
+            # startChild создаёт настоящего ребёнка с отдельной ареной;
+            # lane определяет обслуживание, не отдельную разновидность Thread.
+            @: journal environment\lifecycle\startChild(@Journal, lane := environment\lanes\worker)
+            @: screen environment\lifecycle\startChild(@Screen, lane := environment\lanes\ui)
+            @: keyboard environment\lifecycle\startChild(@Keyboard, lane := environment\lanes\ui)
+            @: blue environment\lifecycle\startChild(@Painter, lane := environment\lanes\worker)
+            @: orange environment\lifecycle\startChild(@Painter, lane := environment\lanes\worker)
+            @: window environment\graphics\open("Кукушка учит Мартышку программировать")
+            # Профиль связывает Frame\paint и Event\accept с событиями окна.
+            window\attach(screen keyboard)
+            []char: blueName "Синий"
+            []char: orangeName "Рыжий"
+            @Angle: angle90 partial(@ScaledAngle\compute, prefix := (90))
+            @Angle: angle120 partial(@ScaledAngle\compute, prefix := (120))
+            post:
+                ask:
+                    blue\Start\begin(
+                        selfAddress := blue
+                        keyboard := keyboard
+                        screen := screen
+                        journal := journal
+                        window := window
+                        output := environment\output
+                        label := @blueName
+                        color := 0x3388FFU
+                        x := -6.0
+                        y := 0.0
+                        angleOf := angle90
+                        sine := environment\sine
+                        cosine := environment\cosine
+                    )
+                    orange\Start\begin(
+                        selfAddress := orange
+                        keyboard := keyboard
+                        screen := screen
+                        journal := journal
+                        window := window
+                        output := environment\output
+                        label := @orangeName
+                        color := 0xFF8800U
+                        x := 2.0
+                        y := 0.0
+                        angleOf := angle120
+                        sine := environment\sine
+                        cosine := environment\cosine
+                    )
+            # Возврат заканчивает стартовый ход. R0 остаётся жив до закрытия окна.

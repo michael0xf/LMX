@@ -437,7 +437,7 @@ probe:
         arena :@lmx 0
         sys\bindNatives(arena)
         return: Pair\invoke(5 3)
-== fact_keeps_the_caller_place 120 194
+== fact_keeps_the_caller_place 120 171
 probe:
     return: int
     run:
@@ -448,9 +448,8 @@ f:
     fact:
         if: n <= 1
             return: 1
-        rest :int fact(n - 1)
-        return: n * rest
-== bump_leaves_the_caller_place 106 190
+        return: n * fact(n - 1)
+== bump_leaves_the_caller_place 106 173
 probe:
     return: int
     run:
@@ -462,8 +461,7 @@ g:
         x := x + 1
         return: x
     run:
-        r :int bump(5)
-        return: x + r
+        return: x + bump(5)
 == declared_value_in_the_entry 5 63
 probe:
     x :int 5

@@ -178,7 +178,8 @@ LowerDraftCheck:
                 counts[row] := 0U,
                 rule_count@ := rule_count@ + 1U
             counts[row] := counts[row] + 1U
-            if: counts[row] > 40U
+            # every refused method is listed: a census that stops at 40 of a rule hides the rest of the largest one (76 methods of B1 in the census of 16 December)
+            if: counts[row] > 400U
                 return: 0
             # the module the method stands in, the group, the method, the word
             top :@KernelLmx method

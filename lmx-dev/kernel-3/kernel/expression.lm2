@@ -570,9 +570,9 @@ Expression:
         arena :@KernelArena
         slot :@@
         return: int
-        # a declaration of the TYPE kind written as a record, `T :lmx`, is an automatic input: it takes no position in an ordinary call
+        # a declaration of the TYPE kind, `T :lmx` (a declaration without a value, or a record with one), is an automatic input: it takes no position in an ordinary call
         automatic:
-            if: Printer\arena_place\field(arena slot) != Printer\field\record
+            if: Printer\arena_place\field(arena slot) != Printer\field\record && Printer\arena_place\field(arena slot) != Printer\field\declaration
                 return: 0
             head :@KernelLmx Printer\arena_value\head(arena (cast: (@byte) slot@))
             if: head = 0

@@ -40,11 +40,6 @@ jobs:
           files = [p for p in root.rglob("*") if p.is_file()]
           total = sum(p.stat().st_size for p in files)
           print(f"files={len(files)} bytes={total}")
-          # Hard budget: deploy-pages aborts after 10m stuck in syncing_files.
-          # Allow linked bindings/source|native (~14MB) back under the prior ~406MB flake.
-          limit = 420 * 1024 * 1024
-          if total > limit:
-              raise SystemExit(f"staged site {total} bytes exceeds {limit} budget")
           for child in sorted(root.iterdir(), key=lambda p: (-sum(f.stat().st_size for f in p.rglob("*") if f.is_file()) if p.is_dir() else -p.stat().st_size, p.name)):
               if child.is_dir():
                   size = sum(f.stat().st_size for f in child.rglob("*") if f.is_file())

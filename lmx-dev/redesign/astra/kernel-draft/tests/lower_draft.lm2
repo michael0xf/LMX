@@ -31,7 +31,8 @@ LowerDraftCheck:
         name :@KernelLmx
         return: int
         say:
-            if: name = 0
+            # a node that the names relation maps to a record that is no spelling (the name of a Frame of a composite head holds a pointer) has no word to write: its bytes would be those of an address
+            if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                 Platform\text\line("-")
                 return: 0
             # a byte of the name that is no printable character is written as \xNN: the census is a text, and a node named by a control code must not put that byte into it

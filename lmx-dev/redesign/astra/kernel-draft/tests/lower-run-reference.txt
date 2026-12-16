@@ -744,3 +744,66 @@ probe:
         int: first := 1, second := 2
         Holder\store(@second)
         return: first + second
+== address_of_formal_to_callee 20 217
+Inner:
+    target :@int
+    store:
+        target[0] := 20
+Outer:
+    int: value
+    return: int
+    run:
+        Inner\store(@value)
+        return: value
+probe:
+    return: int
+    run:
+        return: Outer\run(5)
+== address_of_indexed_formal 20 262
+Inner:
+    target :@int
+    store:
+        target[0] := 20
+Outer:
+    values :@int
+    return: int
+    second:
+        Inner\store(@values[1])
+        return: values[1]
+probe:
+    return: int
+    run:
+        int: a := 1, b := 2
+        return: Outer\second(@a)
+== address_of_indexed_group_item 2 175
+probe:
+    return: int
+    run:
+        @int: cursor, other
+        int: first := 1, second := 2
+        cursor := @first
+        other := @cursor[1]
+        return: other[0]
+== address_of_formal_returned 1 152
+Holder:
+    int: value
+    return: @int
+    get:
+        return: @value
+probe:
+    return: int
+    run:
+        p :@int Holder\get(5)
+        return: 1
+== address_of_pointer_element_returned 2 190
+Holder:
+    values :@int
+    return: @int
+    get:
+        return: @values[1]
+probe:
+    return: int
+    run:
+        int: a := 1, b := 2
+        p :@int Holder\get(@a)
+        return: p[0]

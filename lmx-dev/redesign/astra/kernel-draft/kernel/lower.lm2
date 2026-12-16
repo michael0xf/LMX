@@ -654,6 +654,34 @@ Lower:
             job\stack[job\top] := item
             job\top := job\top + 1U
             return: 0
+        # whether the node is the address of a place of the frame: `@word`, or `@word[...]` whose base is no pointer and no Array. That is what `return:` promises to keep valid after the return
+        # (LMX_semantics 1871) and the record of the call, which lives through the call only, cannot. An element that lies behind a POINTER, or in the storage of a language Array, is beyond
+        # the frame and stays valid; it is told by the TYPE of the base and not by the square, so that a place of the frame written with a square (a future [n]T local) is not let through.
+        # An element whose base TYPE is not known is refused with the places of the frame. 1, or 0
+        returned_address:
+            grouping :@ExpressionWalk job\grouping
+            binding :@BindingWalk grouping\binding
+            arena :@KernelArena binding\arena
+            if: Expression\walk_node_to_int\form(grouping item) != Expression\forms\operand
+                return: 0
+            slot :@@ Expression\walk_node_to_ref\slot(grouping item)
+            field :int Printer\arena_place\field(arena slot)
+            if: field != Printer\field\atom && field != Printer\field\square
+                return: 0
+            word :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: word = 0 || length(word) < 2U || Builder\word\ats(word) != 1U
+                return: 0
+            result :@BindingResult Binding\walk_slot_to_ref_result\result(binding slot)
+            if: result = 0 || result\kind != Binding\denotes\variable
+                return: 0
+            if: field = Printer\field\square
+                if: result\target != 0
+                    base :@KernelLmx Lower\arena_slot_to_lmx\recorded(arena result\target)
+                    if: base != 0
+                        base_fields :@KernelTypeFields (cast: (@KernelTypeFields) base\storage)
+                        if: base_fields\family = Types\arena_to_ref_lmx\pointer(arena) || base_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                            return: 0
+            return: 1
     ---
     # a text of bytes onto the stack, backwards, so that it is written in its order
     job_lmx_to_int:
@@ -819,14 +847,21 @@ Lower:
                                 step_slot := right_slot
                     if: framed != 0
                         left_name :@KernelLmx Names\arena_slot\lookup(arena left_slot)
-                        if: left_name != 0 && length(left_name) > 1U && (cast: (@char) left_name\storage)[0] = '@'
+                        stepped_marks :size_t 0U
+                        if: left_name != 0 && length(left_name) > 1U
+                            stepped_marks := Builder\word\ats(left_name)
+                        if: stepped_marks > 1U
                             return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_place_address_pending")
                         # the target of a result is the slot of the Structure; the Structure is what the slot holds. The place the step selects is written whole, the word of
-                        # the right side included
+                        # the right side included; with the @ the word of the Structure starts with, it is the address of that place, @(place)
                         holder :@KernelLmx (cast: (@KernelLmx) (owned\target)@)
+                        if: stepped_marks = 1U && LowerOut\text_word_to_int\add(out "@(") != 0
+                            return: 2
                         stepped_place :int Lower\job_slot_result_holder_to_int\place(job step_slot step_row holder)
                         if: stepped_place != 0
                             return: stepped_place
+                        if: stepped_marks = 1U && LowerOut\text_char_to_int\put(out ')') != 0
+                            return: 2
                         continue
                     # the pushes are made backwards: the right side, the step between them, and the left side in its brackets
                     if: Lower\job_item_to_int\push(job Expression\walk_node_to_size_t\right(grouping item)) != 0 || Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) '\\')) != 0
@@ -988,7 +1023,7 @@ Lower:
         item:
             out :@LowerText job\body
             ats :size_t Builder\word\ats(spelled)
-            if: ats > 1U || (ats = 1U && square != 0)
+            if: ats > 1U
                 return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_group_item_marks")
             if: ats = 1U && LowerOut\text_word_to_int\add(out "@(") != 0
                 return: 2
@@ -996,7 +1031,7 @@ Lower:
                 return: 2
             if: LowerOut\text_word_to_int\add(out "\\item_") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) Lower\job_slot_to_int\item_number(job slot))) != 0
                 return: 2
-            if: ats = 1U && LowerOut\text_char_to_int\put(out ')') != 0
+            if: ats = 1U && square = 0 && LowerOut\text_char_to_int\put(out ')') != 0
                 return: 2
             return: 0
     ---
@@ -1144,7 +1179,7 @@ Lower:
                         return: 2
                 # a place of the DATA of the method (its own, a group above it, a module) is no C name: the access to it is written where the word would stand, as the plain operand writes it,
                 # and the square follows it; a local or a field is written by its word
-                data_place :int 0
+                int: data_place := 0, marked := 0
                 if: indexed != 0
                     if: indexed\place = Binding\stands\input || indexed\place = Binding\stands\group || indexed\place = Binding\stands\module
                         data_place := 1
@@ -1155,11 +1190,15 @@ Lower:
                 if: glued = 0 || length(glued) < 2U
                     return: Lower\job_slot_rule_to_int\refuse(job slot "operand_word")
                 if: data_place != 0
-                    if: (cast: (@char) glued\storage)[0] = '@'
+                    # the address of an element of a place of the DATA, @text[i], is @(place[i]): the brackets close after the square (the element of an Array is its own slice)
+                    if: Builder\word\ats(glued) > 1U || (Builder\word\ats(glued) = 1U && indexed_array != 0)
                         return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_place_address_pending")
+                    marked := (cast: (int) (Builder\word\ats(glued) = 1U))
                     square_holder :@KernelLmx binding\group
                     if: indexed\place != Binding\stands\input
                         square_holder := Binding\walk_result_to_lmx\owner(binding indexed)
+                    if: marked != 0 && LowerOut\text_word_to_int\add(out "@(") != 0
+                        return: 2
                     square_place :int Lower\job_slot_result_holder_to_int\place(job slot indexed square_holder)
                     if: square_place != 0
                         return: square_place
@@ -1168,6 +1207,9 @@ Lower:
                         item_written :int Lower\job_slot_lmx_to_int\item(job indexed\target glued 1)
                         if: item_written != 0
                             return: item_written
+                        marked := (cast: (int) (Builder\word\ats(glued) = 1U))
+                        if: marked != 0 && indexed_array != 0
+                            return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_group_item_marks")
                     else:
                         if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) glued\storage) length(glued) - 1U) != 0
                             return: 2
@@ -1180,6 +1222,8 @@ Lower:
                         return: 2
                     return: 0
                 if: LowerOut\text_char_to_int\put(out '[') != 0
+                    return: 2
+                if: marked != 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0
                     return: 2
                 if: Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ']')) != 0 || Lower\job_item_to_int\push(job Expression\walk_index_number_to_size_t\root(grouping opened_square - 1U 0U)) != 0
                     return: 2
@@ -1204,12 +1248,21 @@ Lower:
                 addressed := 1
             if: result != 0 && result\kind = Binding\denotes\variable
                 if: result\place = Binding\stands\input || result\place = Binding\stands\group || result\place = Binding\stands\module
-                    if: addressed != 0
-                        return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_place_address_pending")
+                    # the address of a place of the DATA is the address of its field in the call record, @(lm_s\formal_<i>) (the lead's ruling of 16 December, D4 Q2): the record lives through the
+                    # whole execution of the method, native L2 checks nothing, and the brackets keep the step from binding tighter than the address (LMX_semantics 2091)
+                    if: addressed != 0 && Builder\word\ats(spelled) > 1U
+                        return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_place_address_marks")
                     holder :@KernelLmx binding\group
                     if: result\place != Binding\stands\input
                         holder := Binding\walk_result_to_lmx\owner(binding result)
-                    return: Lower\job_slot_result_holder_to_int\place(job slot result holder)
+                    if: addressed != 0 && LowerOut\text_word_to_int\add(out "@(") != 0
+                        return: 2
+                    placed :int Lower\job_slot_result_holder_to_int\place(job slot result holder)
+                    if: placed != 0
+                        return: placed
+                    if: addressed != 0 && LowerOut\text_char_to_int\put(out ')') != 0
+                        return: 2
+                    return: 0
                 if: result\place != Binding\stands\local && result\place != Binding\stands\field
                     return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
                 # an item of a typed declaration group of two or more names is a field of the record local that the writer of the group declared (declaration_items), the dense place of the
@@ -1503,6 +1556,10 @@ Lower:
                 if: count > 1U
                     return: Lower\job_slot_rule_to_int\refuse(job slot "return_values")
                 if: count = 1U
+                    # `return: @x` PROMISES a valid address of the selected place after the return (LMX_semantics 1871): the record of the call, which lives through the call only, cannot keep it,
+                    # so its storage must be the caller's: a slice of its own (the lead's ruling of 16 December, D4 Q2)
+                    if: Lower\job_item_to_int\returned_address(job Expression\walk_index_number_to_size_t\root(grouping list 0U)) != 0
+                        return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_return_address_pending")
                     returned :int LowerCall\job_root_indent_discard_to_int\prelude(job Expression\walk_index_number_to_size_t\root(grouping list 0U) indent 0)
                     if: returned != 0
                         return: returned

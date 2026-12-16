@@ -2724,10 +2724,10 @@ probe:
     run:
         t :@char cast: (@char) "abc"
         return: 0
-== rec_refuse_reserved_prefix 73 20 0
+== rec_refuse_reserved_prefix 73 28 0
 probe:
     return: int
     run:
         lm_x :int 1
         return: lm_x
-generated_name_clash
+refused generated_name_clash

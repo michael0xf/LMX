@@ -199,4 +199,27 @@ L1EmitExprCheck:
             # the address of a path, written with the brackets that keep the step from binding tighter than the address (S4-A: the address of an item of a group record)
             if: written\expect("x: @(p\\f)" "&(p->f)") != 0
                 return: 61
+            # the dereference written behind its operand (L1_spec section 19) is C's index 0: after a group, glued to a word, a path, once for each mark, an assignment target; with the address in
+            # front the two cancel
+            if: written\expect("x: (p)@" "(p)[0]") != 0
+                return: 62
+            if: written\expect("x: p@" "p[0]") != 0
+                return: 63
+            if: written\expect("x: @p@" "p") != 0
+                return: 64
+            if: written\expect("x: p@ := 3" "p[0] = 3") != 0
+                return: 65
+            if: written\expect("x: p@@" "p[0][0]") != 0
+                return: 66
+            if: written\expect("x: a\\b@" "a -> b[0]") != 0
+                return: 67
+            if: written\expect("x: p@ + 1" "p[0] + 1") != 0
+                return: 68
+            # a step, an index or a call whose head carries the mark needs the grouping, the same refusals as after the prefix dereference; the callee of C is called as it is, never indexed
+            if: refused\expect("x: p@\\f" L1EmitExpr\rule\deref_step()) != 0
+                return: 69
+            if: refused\expect("x: p@[i]" L1EmitExpr\rule\deref_step()) != 0
+                return: 70
+            if: refused\expect("x: b@(a)" L1EmitExpr\rule\deref_call()) != 0
+                return: 71
             return: 0

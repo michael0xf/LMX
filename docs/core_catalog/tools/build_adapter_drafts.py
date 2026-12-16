@@ -23,6 +23,7 @@ import extract_inventory as census
 import native_bindings
 import native_type_resolution
 from lmx_declarations import single, single_from_old, metadata_text, metadata_inspection_text
+from package_notation import package_path
 
 TYPES_DIR = Path(__file__).resolve().parents[1] / "types"
 sys.path.insert(0, str(TYPES_DIR))
@@ -805,8 +806,12 @@ def public_aliases(entries, unavailable, choices, priorities, occupied=None):
 def alias_source_line(path, alias):
     # A method structure is addressed; a published pointer variable contributes
     # its value. Taking that variable's address would add a pointer level.
-    value = alias["target"] if alias.get("target_kind") == "reference" else "@(" + alias["target"] + ")"
-    return single(path.rsplit("\\", 1)[-1], "@" + alias["signature"], value)
+    # The index keeps the backslash coordinate. The written line uses one dot
+    # at the package root.
+    signature = package_path(alias["signature"])
+    target = package_path(alias["target"])
+    value = target if alias.get("target_kind") == "reference" else "@(" + target + ")"
+    return single(path.rsplit("\\", 1)[-1], "@" + signature, value)
 
 
 def binding_routes(entries, unavailable):
@@ -1038,11 +1043,11 @@ def grouped_sources(root, components, plans_by_component, project=None, *, retai
                 raise ValueError("Signature name collision: " + signature_path)
             signatures[signature_path] = data_path
         for signature_path, data_path in sorted(signatures.items()):
-            target["after"].append(signature_path.rsplit("\\", 1)[1] + " :: " + data_path)
+            target["after"].append(signature_path.rsplit("\\", 1)[1] + " :: " + package_path(data_path))
         for name, (signature_path, body_path) in sorted(methods.items()):
             if name in target["children"]:
                 raise ValueError("Alias shadows native DATA group: " + library_path + "\\" + name)
-            target["after"].append(single(name, "@" + signature_path.rsplit("\\", 1)[1], "@(" + body_path + ")"))
+            target["after"].append(single(name, "@" + signature_path.rsplit("\\", 1)[1], "@(" + package_path(body_path) + ")"))
 
     policy_path = root / "bindings/defaults.lmx"
     if not policy_path.exists():

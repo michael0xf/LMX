@@ -19,6 +19,7 @@ import re
 
 import argument_help
 import build_adapter_drafts as adapters
+from package_notation import package_path
 import build_c_catalog as catalog
 import method_help
 import native_bindings as native
@@ -120,12 +121,12 @@ def render_retained(projection, helps, choices, priorities):
         for signature_path, data_path in sorted(signatures[library_path].items()):
             if signature_path.rsplit("\\", 1)[-1] in target["children"]:
                 raise ValueError("Signature shadows a type: " + signature_path)
-            target["after"].append(signature_path.rsplit("\\", 1)[-1] + " :: " + data_path)
+            target["after"].append(signature_path.rsplit("\\", 1)[-1] + " :: " + package_path(data_path))
         for name, (signature_path, body_path) in sorted(methods.items()):
             if name in target["children"]:
                 raise ValueError("Method alias shadows a type or group: " + library_path + "\\" + name)
             target["after"].append(adapters.single(name, "@" + signature_path.rsplit("\\", 1)[-1],
-                                                    "@(" + body_path + ")"))
+                                                    "@(" + package_path(body_path) + ")"))
 
     occupied = adapters.native_graph_paths(entries) | {
         path + "\\" + name for path, declared in definitions.items() for name in declared}

@@ -1,9 +1,15 @@
 import unittest
 
-from package_notation import package_code, package_path, package_type, source_path
+from package_notation import package_code, package_path, package_type, published_text, source_path
 
 
 class PackageNotationTests(unittest.TestCase):
+    def test_published_text_keeps_a_later_c_step(self):
+        coordinate = r"Thread_Create :@archive\lzma_sdk\sig @(archive\lzma_sdk\case\char\c\char_to_upper)"
+        written = r"Thread_Create :@archive.lzma_sdk\sig @(archive.lzma_sdk\case\char\c\char_to_upper)"
+        self.assertEqual(published_text(coordinate), written)
+        self.assertEqual(published_text(written), written)
+
     def test_only_package_boundary_changes(self):
         cases = {
             r"math\cephes\sqrt": r"math.cephes\sqrt",

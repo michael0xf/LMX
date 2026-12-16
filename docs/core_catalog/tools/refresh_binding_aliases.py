@@ -63,8 +63,12 @@ def alias_positions(text, lines, locations, aliases):
     for path, alias in aliases.items():
         position = locations.get(path, 0) - 1
         expected = adapters.alias_source_line(path, alias)
-        # Permit one migration from the preceding spelling of an indexed alias.
-        if position < 0 or rows[position].strip() not in (expected, expected.replace(" := ", " ", 1)):
+        # The index coordinate uses backslashes. The source line uses one dot
+        # at the package root. Both spellings name the same reference.
+        from package_notation import published_text
+        found = published_text(rows[position].strip()) if position >= 0 else ""
+        accepted = {published_text(expected), published_text(expected.replace(" := ", " ", 1))}
+        if position < 0 or found not in accepted:
             raise ValueError("Indexed alias does not match its source: " + path)
         positions.add(position)
         packages[path.rsplit("\\", 1)[0]].append(position)

@@ -50,6 +50,14 @@ AtFormsProbe:
         # a user operator attached to its operand
         failed := failed + AtFormsProbe\arena_source_to_int\show(arena "`op`8")
         failed := failed + AtFormsProbe\arena_source_to_int\show(arena "8`op`")
+        # a group followed by a name: the occurrence form
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "(i)field")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "(i) field")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "S\\(i)field")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "S\\(i) field")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "(i)field@")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "f(x)y")
+        failed := failed + AtFormsProbe\arena_source_to_int\show(arena "S\\(i)@\\a")
         # the same Frame from two spellings
         failed := failed + AtFormsProbe\arena_source_to_int\show(arena "if: @(x) y")
         failed := failed + AtFormsProbe\arena_source_to_int\show(arena "if: @: x; y")

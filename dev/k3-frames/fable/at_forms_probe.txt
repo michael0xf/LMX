@@ -1,0 +1,308 @@
+== source
+(x)@
+fields 2
+structure fields=2
+  structure fields=1
+    atom "x"
+  atom "@"
+
+== source
+(x) @
+fields 2
+structure fields=2
+  structure fields=1
+    atom "x"
+  atom "@"
+
+== source
+(x)@@
+fields 2
+structure fields=2
+  structure fields=1
+    atom "x"
+  atom "@@"
+
+== source
+f(x)@
+fields 2
+structure fields=2
+  frame head="f" body=structure fields=1
+    atom "x"
+  atom "@"
+
+== source
+f(x) @
+fields 2
+structure fields=2
+  frame head="f" body=structure fields=1
+    atom "x"
+  atom "@"
+
+== source
+g(f(x), @)
+fields 1
+structure fields=1
+  frame head="g" body=structure fields=2
+    frame head="f" body=structure fields=1
+      atom "x"
+    atom "@"
+
+== source
+g(f(x)@)
+fields 1
+structure fields=1
+  frame head="g" body=structure fields=2
+    frame head="f" body=structure fields=1
+      atom "x"
+    atom "@"
+
+== source
+g(f(x) (@))
+fields 1
+structure fields=1
+  frame head="g" body=structure fields=2
+    frame head="f" body=structure fields=1
+      atom "x"
+    structure fields=1
+      atom "@"
+
+== source
+a[i]@
+fields 1
+structure fields=1
+  frame head="a[" body=structure fields=2
+    atom "i"
+    atom "]@"
+
+== source
+a[i] @
+fields 2
+structure fields=2
+  frame head="a[" body=structure fields=1
+    atom "i"
+  atom "@"
+
+== source
+(x)[i]@
+fields 2
+structure fields=2
+  structure fields=1
+    atom "x"
+  Square structure fields=2
+    atom "i"
+    atom "]@"
+
+== source
+`a b`@
+fields 2
+structure fields=2
+  atom "`a b`"
+  atom "@"
+
+== source
+`a b` @
+fields 2
+structure fields=2
+  atom "`a b`"
+  atom "@"
+
+== source
+"s"@
+refused, code 18
+== source
+'c'@
+refused, code 18
+== source
+x@
+fields 1
+structure fields=1
+  atom "x@"
+
+== source
+x @
+fields 2
+structure fields=2
+  atom "x"
+  atom "@"
+
+== source
+5@
+fields 1
+structure fields=1
+  atom "5@"
+
+== source
+5 @
+fields 2
+structure fields=2
+  atom "5"
+  atom "@"
+
+== source
+x++@
+fields 3
+structure fields=3
+  atom "x"
+  atom "++"
+  atom "@"
+
+== source
+x++ @
+fields 3
+structure fields=3
+  atom "x"
+  atom "++"
+  atom "@"
+
+== source
+@ x
+fields 2
+structure fields=2
+  atom "@"
+  atom "x"
+
+== source
+@`a b`
+fields 1
+structure fields=2
+  atom "@"
+  atom "`a b`"
+
+== source
+@"s"
+refused, code 18
+== source
+@\
+fields 2
+structure fields=2
+  atom "@"
+  atom "\"
+
+== source
+@\f
+fields 3
+structure fields=3
+  atom "@"
+  atom "\"
+  atom "f"
+
+== source
+@ \f
+fields 3
+structure fields=3
+  atom "@"
+  atom "\"
+  atom "f"
+
+== source
+x{m}@
+fields 1
+structure fields=1
+  atom "x@"
+
+== source
+(x)@[i]
+fields 2
+structure fields=2
+  structure fields=1
+    atom "x"
+  frame head="@[" body=structure fields=1
+    atom "i"
+
+== source
+(x)@(y)
+fields 2
+structure fields=2
+  structure fields=1
+    atom "x"
+  frame head="@" body=structure fields=1
+    atom "y"
+
+== source
+`op`8
+refused, code 18
+== source
+8`op`
+refused, code 18
+== source
+(i)field
+fields 2
+structure fields=2
+  structure fields=1
+    atom "i"
+  atom "field"
+
+== source
+(i) field
+fields 2
+structure fields=2
+  structure fields=1
+    atom "i"
+  atom "field"
+
+== source
+S\(i)field
+fields 4
+structure fields=4
+  atom "S"
+  atom "\"
+  structure fields=1
+    atom "i"
+  atom "field"
+
+== source
+S\(i) field
+fields 4
+structure fields=4
+  atom "S"
+  atom "\"
+  structure fields=1
+    atom "i"
+  atom "field"
+
+== source
+(i)field@
+fields 2
+structure fields=2
+  structure fields=1
+    atom "i"
+  atom "field@"
+
+== source
+f(x)y
+fields 2
+structure fields=2
+  frame head="f" body=structure fields=1
+    atom "x"
+  atom "y"
+
+== source
+S\(i)@\a
+fields 6
+structure fields=6
+  atom "S"
+  atom "\"
+  structure fields=1
+    atom "i"
+  atom "@"
+  atom "\"
+  atom "a"
+
+== source
+if: @(x) y
+fields 1
+structure fields=1
+  frame head="if" body=structure fields=2
+    frame head="@" body=structure fields=1
+      atom "x"
+    atom "y"
+
+== source
+if: @: x; y
+fields 1
+structure fields=1
+  frame head="if" body=structure fields=2
+    frame head="@" body=structure fields=1
+      atom "x"
+    atom "y"
+

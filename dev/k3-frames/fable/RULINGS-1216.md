@@ -3,8 +3,8 @@
 By fable_pc for Opus, 16 December 2026. Each section gives the verdict, the rule text and what has to change.
 
 The evidence is marked. **Recorded** means that a test reference of kernel-3 holds the result of the native program.
-**Read** means that I read the code and did not run it. [at_forms_probe.lm2](at_forms_probe.lm2) prints the trees of
-the forms marked as read; its run waits for a window.
+**Probe** means that [at_forms_probe.lm2](at_forms_probe.lm2) printed it on 16 December
+([output](at_forms_probe.txt)). **Read** means that I read the code and did not run it.
 
 ## A. A separate `@`: refine
 
@@ -24,10 +24,10 @@ The list of the glued forms is wrong in two places and incomplete in three.
 | `"abc"@` | A refusal, code 18 | Recorded, parser set 256 |
 | `1@` | One atom `1@`, which is no number | Recorded, parser set 241 |
 | `(x)@` | A separate `@` | Recorded, expression `suffix_deref_group` |
-| `f(x)@` | A separate `@` after the Frame `f` | Read |
-| `` `a b`@ `` | A separate `@` after the exact name | Read |
-| `x++@` | A separate `@` after the sign | Read |
-| `@\` | A separate `@` before the sign `\`. It is a prefix. | Read |
+| `f(x)@` | A separate `@` after the Frame `f` | Probe |
+| `` `a b`@ `` | A separate `@` after the exact name | Probe |
+| `x++@` | A separate `@` after the sign | Probe |
+| `@\` | A separate `@` before the sign `\`. It is a prefix. | Probe |
 
 The refusal after a string also follows from a rule: "A closing ordinary quote must be followed by a field boundary."
 ([docs/spec grammar §6](../../../docs/spec/LMX_grammar.en.md#c-strings)) The last row is a documented form:
@@ -42,11 +42,12 @@ The refusal after a string also follows from a rule: "A closing ordinary quote m
 3. Everywhere else it is the type. This includes a separate `@` after a square, because a glued one is `]@`.
 4. In a TYPE position it is always the type, also after `)`: `x -> ((int -> int) @)`.
 
-**One limit.** The graph keeps no spaces. `(x)@` and `(x) @` give one tree, and the two arguments of `g(f(x), @)` give
-the tree of `g(f(x)@)`. Decision
-[K45](../../../LMX_blog/q/coder-self-answers-20261212.md#k45-adjacency) settled this for squares: the graph has one
-form, and the analysis takes the adjacency from the source. The same decision fits `@`. Until the front has this fact,
-the type after `)` must be written as `(@)`: `g(f(x) (@))`.
+**One limit.** The parser of kernel-3 loses the adjacency after `)`. `(x)@` and `(x) @` give one tree, and the two
+arguments of `g(f(x), @)` give the tree of `g(f(x)@)` (probe). Until the parser keeps the fact, the type after `)` can
+only be written as `(@)`: `g(f(x) (@))`. No source of kernel-3 needs that today.
+
+An earlier version of this note said that decision K45 fits `@`. That was wrong. The fact belongs into the graph:
+[ADJACENCY-1216](ADJACENCY-1216.md).
 
 Two stored cases pin the withdrawn reading: `address_apart_then_step` (expression) and `path_address_apart` (typing).
 
@@ -149,7 +150,7 @@ the tree of `@(p := next())`.
 ## E. Found on the way
 
 [Semantics §6.2](../../../html/LMX_semantics.en.md#operand-receiver) gives `` `acceleration`8 `` and
-`` 8`acceleration` `` as the attached forms of a user operator. The parser refuses both with code 18 (read:
+`` 8`acceleration` `` as the attached forms of a user operator. The parser refuses both with code 18 (probe;
 `scan.lm2:1512` before the name, and `bounded` after it).
 
 The stored cases write the unary uses apart: `neg a`, `a inc`, `8 Actions\accelerate`. The author's rule of

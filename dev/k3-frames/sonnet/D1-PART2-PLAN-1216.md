@@ -40,7 +40,7 @@ checked before the unit is published: a repeated definition of one C name or two
 user TYPEs `Frame_1`, `FrameMeta_1`, `Storage_1`, `Frame`, `Storage`, fields `lm_ready_0`, `lm_fact_0`, `meta`, `frame`, `base`, a literal clash with a generated full name).
 The callee body is `e :@Ctx`, `s :@S_<name>`, `return: T`; every place of its own DATA is `s\formal_<i>` (the index is the position in the places of the owner, which is the index
 of the contract); the unit declares the shapes (`unit_arena_text_to_int_shapes write`) instead of `struct: Frame_N` for the owners that use them; the exported entry
-(`unit_arena_lmx_char_to_int entry`) builds a zeroed record of the shape of the exported method's owner where it has places. Any other call to such an owner (unsupplied place,
+(`unit_arena_lmx_char_to_int entry`) builds the record of the shape of the exported method's owner WITH THE DECLARED VALUES, by the existing writer `inits` (lower_unit.lm2 484/577): an entry gets no actuals, so the declared value is the SOURCE of its place (semantics :2124; L2 :554 «apply the declaration's own data or default»; Opus, from fable_pc). A zeroed record would return 0 for `probe: x :int 5, run: return: x` with no refusal. New case `declared_value_in_the_entry` = 5. Any other call to such an owner (unsupplied place,
 a place named twice, lexical place, call through a reference, a typed or dynamic target, a synthetic call, a callback) keeps an EXACT refusal with its own text
 (`kernel3_incomplete_call_pending` for the first, the old text for the others).
 Cases turned green (expected values): `sum_literals` 3, `sum_nested_actual` 31, `sum_through_doubled` 11, `recursion_on_the_shared_place` **120**, and two new cases of the design,
@@ -90,7 +90,7 @@ value of the active `fill`), P02, and the static refusals of an unsupplied read 
    `named_actual_effect_order` has the same problem with `next`. They are NOT refrozen (10 and 0 would let `or_stops` and `and_stops` pass even if the right side were always evaluated). The SOURCES are
    repaired, as fable_pc proposes: the counter lives in an outer Structure that `ask` does not declare, so a free name writes the active outer owner's place and the write is visible at once; the
    caller supplies 0. That keeps the stored numbers 11, 12, 1, 12 and 0. `recursion_with_a_copy` calls `n\check(1)` instead of `n\check()`, which gives the place a source and keeps 1201. All six
-   depend on the lexical places of S2, not on S3. fable_pc's probe of these forms is committed under `dev/k3-frames/fable/` and is the reference for the repaired sources (read it before writing them).
+   depend on the lexical places of S2, not on S3. fable_pc's probe of these forms is committed under `dev/k3-frames/fable/` and is the reference for the repaired sources (read it before writing them). In the repaired cases `probe` stands FIRST, because the harness enters the first root `run` (binding_draft.lm2:190, lower_run.lm2:90); his first probe ran: old form 10 10 0 10, new form 11 12 1 12, effect order 11 and 21, `n\check(1)` 1201; he commits seven ready cases in the reference format with exact sizes, and they are taken as they are.
 4. **The new probes are new cases of `tests/lower-run-reference.txt`** (three copies, the file tiled by sizes), the same harness. The strict comparer's `lower_run` id set and its baseline are updated in the same commit.
 
 ## 4. Gates and what I expect to see

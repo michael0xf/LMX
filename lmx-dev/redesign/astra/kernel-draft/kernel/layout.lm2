@@ -837,10 +837,13 @@ layout:
         place_expression :int
         body :@, value :@, place :@
         value_state :int, value_status :int, place_state :int, place_status :int, read_active :int
-    # an input of the call being matched: its name, and whether an actual filled it
+    # an input of the call being matched: its name, whether an actual filled it, whether it is an automatic TYPE (which takes no position), and
+    # its position among the inputs that take one, 0 first, as the operand positions of the typing count them
     ExpressionFormal:
         name :@KernelLmx
         filled :int
+        automatic :int
+        position :size_t
     # the grouping of the lists that a walk of Binding read: the table of the signs, the row of the words that name an operation, the
     # nodes, the roots of each list, the stacks of one expression, and the list being grouped with its field, whether an operand
     # stands before the next field, its class, and the slot of the depth modifier that waits for its operation

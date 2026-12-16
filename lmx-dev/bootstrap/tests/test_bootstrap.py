@@ -94,6 +94,12 @@ FIXTURE_EXPECTATIONS = {
     "recursive_self_branching": {"total": 3},
     "recursive_mutual": {"total": 6},
     "recursive_walk_tree": {"total": 31},
+    # a cycle through two methods of ONE group, the group's DATA place read after the recursive calls return: 31 nodes, 15, 15
+    "recursive_group_cycle": {"total": 31, "left": 15, "right": 15},
+    # one recursive walk called from twelve places (a call, two calls in one expression, a loop, a branch, a path two steps deep, a local, a call after a call, a method of the group called with the group's own
+    # place as the actual): the sizes of the subtrees of the 31-node tree and their sums
+    "recursive_walk_many_calls": {"whole": 31, "halves": 30, "via_group": 31, "looped": 93, "guarded": 15, "deep": 7, "through_local": 7,
+                                  "after_calls": 37, "chained": 61, "triple": 93, "difference": 62, "plus_one": 63},
     "string_array_length": {"count": 3},
     "array_literal_record": {"total": 2},
     "string_pointer_record": {"total": 98},
@@ -157,7 +163,7 @@ class BootstrapTests(unittest.TestCase):
     def native(self, inputs, expected, *, entry=ENTRY, exit_code=0, stdout_prefix=(), libraries=(), compiler_flags=()):
         output = self.work / "program.c"
         paths = {f"probe\\Seen\\{name}": value for name, value in expected.items()}
-        translated = self.translate(inputs, output, entry=entry, observe=paths)
+        translated = self.translate(inputs, output, entry=entry, observe=paths, check_flow=False)   # the route of a translation: no flow pass
         self.require_success(translated, "LMX to C translation")
         self.assertTrue(output.is_file(), "Successful translation did not publish C")
         executable = self.work / "program"

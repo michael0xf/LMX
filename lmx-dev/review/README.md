@@ -15,3 +15,5 @@
 [Решения автора](../redesign/astra/01-LMX-rules.ru.md), [ядро](../kernel-3/README.md), [инструменты и реальные пробы](../redesign/astra/TOOLS-RESTORATION.ru.md).
 
 [Ревью Fable от 14 декабря](fable/README.md): редизайн, служба MCP на Windows и пробы.
+
+[Ревью Grok от 16 декабря](Grok/2026-12-16-hour-and-where-the-build-runs.md): где идёт сборка kernel-3 и откуда берётся час до компилятора C.

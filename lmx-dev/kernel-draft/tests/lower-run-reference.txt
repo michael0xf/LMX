@@ -807,3 +807,16 @@ probe:
         int: a := 1, b := 2
         p :@int Holder\get(@a)
         return: p[0]
+== address_of_local_pointer_element_returned 2 218
+Holder:
+    values :@int
+    return: @int
+    get:
+        cursor :@int values
+        return: @cursor[1]
+probe:
+    return: int
+    run:
+        int: a := 1, b := 2
+        p :@int Holder\get(@a)
+        return: p[0]

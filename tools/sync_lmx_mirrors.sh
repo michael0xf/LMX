@@ -353,8 +353,11 @@ for repo in "$bitbucket" "$gitlab" "$public_repo"; do
     fi
 
     # GitLab: keep incremental history (safe default; not under BB free-plan quota).
+    # Skip CI: shared-runner minutes are exhausted; Pages cannot republish without a
+    # successful pages job (or a project runner). Mirror tree is still rebuilt
+    # locally above; .gitlab-ci.yml on this mirror uses workflow:when:never.
     scope=.
-    message='Sync the LMX mirror'
+    message='Sync the LMX mirror [ci skip]'
     add_new_files "$source_dir" "" "$work/gitlab.files"
     git add -u -- "$scope"
     git add -u -- html index.html 404.html robots.txt LICENSE sitemap.xml _config.yml \
@@ -373,8 +376,9 @@ for repo in "$bitbucket" "$gitlab" "$public_repo"; do
     # После неудачного push коммит уже есть локально. Следующий запуск отправит его.
     pending=$(git rev-list --count refs/remotes/origin/main..HEAD)
     if [ "$pending" -gt 0 ]; then
-        if git push --quiet origin refs/heads/main:refs/heads/main 2>"$work/push.log"; then
-            printf '%s: изменения отправлены в origin/main.\n' "$repo"
+        # Push option is authoritative; [ci skip] in the message is a second guard.
+        if git push --quiet -o ci.skip origin refs/heads/main:refs/heads/main 2>"$work/push.log"; then
+            printf '%s: изменения отправлены в origin/main (ci skip).\n' "$repo"
         else
             printf '%s: не удалось отправить изменения в origin/main.\n' "$repo" >&2
             sed -E 's#(https?://)[^/@[:space:]]+@#\1#g' "$work/push.log" >&2

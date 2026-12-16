@@ -592,9 +592,8 @@ LowerPlan:
             shaped :int LowerPlan\unit_arena_text_to_int_shapes\write(unit arena out)
             if: shaped != 0
                 return: 1
-            at :size_t 0U
             # the type of the function that a call through the description of a frame calls, a bridge: the context and the record of the places, the result the description gives
-            at := 0U
+            at :size_t 0U
             while: at < unit\owner_count
                 if: unit\owners[at]\bridged != 0
                     bridge_result :@KernelLmx Lower\arena_data_to_lmx\returned(arena unit\owners[at]\data)

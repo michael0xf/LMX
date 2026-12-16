@@ -43,13 +43,13 @@
     },
     {
       "path": "ARRAY_STORAGE.en.md",
-      "bytes": 53990,
-      "sha256": "69e050033beea9dc63b70327f2693e7aae21c9056e4e433c32def3ec520ca6bf"
+      "bytes": 54082,
+      "sha256": "a6b956dcc110166bf484866d0accef6f8b57eb744b460db6079f5d3118967c8a"
     },
     {
       "path": "ARRAY_STORAGE.ru.md",
-      "bytes": 88469,
-      "sha256": "0859785f5fcb5da012482fea9b5c55dd2808cf19474e8f05b52d784c67582be8"
+      "bytes": 88665,
+      "sha256": "8551cd8933da6ce2bf5bbe538e68cc936dd9d22d8c4d7ae5a331f716c93a6e7e"
     },
     {
       "path": "ARROW_EXAMPLES.md",
@@ -153,13 +153,13 @@
     },
     {
       "path": "L2_spec_en.md",
-      "bytes": 110174,
-      "sha256": "0adf1f6c17ebc8a7ef21e8bac28da2c814a4e52676ba039ee7a43fa901e646c8"
+      "bytes": 110302,
+      "sha256": "070215bbc671b2b9280ca66f8a3cfa4f985ef990ea7a393dbe2ae4500da0974c"
     },
     {
       "path": "L2_spec_ru.md",
-      "bytes": 184315,
-      "sha256": "af12e112ee59d3e1392ed32909670975b73fa8f872ae4b70e2a294e320767fc8"
+      "bytes": 184539,
+      "sha256": "e14ab778682de8d8375e36fd8f614cded6dfa28f63d2e8c585c2cc574ebaeaaa"
     },
     {
       "path": "LMX_dynamic_binding_revision_2026-11-29.md",
@@ -178,13 +178,13 @@
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 531009,
-      "sha256": "5e352fa63189ad9bbe71aa36277113503f98ccc9820d472c758b73c90b0adfe6"
+      "bytes": 530996,
+      "sha256": "acea836112472059f9dcb2e3ce19f676eb337e69d464978d8c2255b4f4a8f289"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 898520,
-      "sha256": "b8d71f09b0da5c2cb767f7150bc50d15a60cae9b76b08c1e4e31dac7367ee28c"
+      "bytes": 898373,
+      "sha256": "464581e37e024736a903c03a2ddc4ea3afd5112d3b36fd19e1a1433a8d4d5b44"
     },
     {
       "path": "LMX_semantics_guide.en.md",
@@ -4678,13 +4678,13 @@
     },
     {
       "path": "kernel-implementation.en.md",
-      "bytes": 128503,
-      "sha256": "0f04eaba6b038e592c7556e9def21cfd5517f415728442c48a08997c8d48a2c5"
+      "bytes": 128631,
+      "sha256": "fabc755b8eaa304ebb36654c21637f63f188b0de9cd32935bf6df248de023470"
     },
     {
       "path": "kernel-implementation.ru.md",
-      "bytes": 226002,
-      "sha256": "fdf491415f21b555ac9af3972a5acc950d7982ca568e62c626e86be9522925bf"
+      "bytes": 226226,
+      "sha256": "90cea053d7ae39922f31bf697ebb071fde20956c878c0c6f30f28f2bfe52e44d"
     },
     {
       "path": "patterns/01_iterator_comparison.en.md",

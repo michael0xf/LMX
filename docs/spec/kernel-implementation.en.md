@@ -330,9 +330,7 @@ available; only an operation needing missing dimensions diagnoses them.
 
 Type admission is directed and does not retag an actual value. It is separate
 from copying elements into an existing Array, which additionally checks its
-prepared destination shape and keeps its destination TYPE. `[2][3]int` can satisfy
-the flat requirement `[]int`; six elements in `[]int` do not establish the reverse
-requirement. Pointer passing preserves the original object. Neither admission
+prepared destination shape and keeps its destination TYPE. `[2][3]int` satisfies flat `[]int`. Passing `[]int` of length 6 into `[2][3]int` is not an error: L3 and the L2 interpreter accept it, `L2 native` does not check, and compilation emits only a `warning`, a compiler message; the program is accepted. Pointer passing preserves the original object. Neither admission
 nor assignment replaces an Array header.
 
 Copy preserves stored addresses in distinct graph slots without cloning their

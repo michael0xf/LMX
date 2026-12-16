@@ -5243,9 +5243,7 @@ var :[]Struct [a b]
 нет. У dynamic Array при capacity=length отдельная запись резерва не нужна;
 при большем резерве нужна только необязательная запись capacity, без изменения TYPE. Общий допуск не меняет тип значения и не
 отбрасывает полное исходное требование. Изменение размера соблюдает записанные
-границы. Проверки геометрии доступа и границ по-прежнему используют текущую
-длину там, где это нужно, но не допускают источник, фактический тип которого
-не устанавливает требуемые принимающим местом размеры. См. [канонические типы](ARRAY_STORAGE.ru.md#array-profiles) и
+границы. Проверки геометрии и границ по-прежнему смотрят текущую длину. Совпадение общего типа с более конкретным не ошибка: L3 и интерпретатор L2 его пропускают, `L2 native` не проверяет. Компиляция всех трёх даёт только `warning` — сообщение компилятора, после которого программа принимается. См. [канонические типы](ARRAY_STORAGE.ru.md#array-profiles) и
 [представление](ARRAY_STORAGE.ru.md#side-metadata).
 
 `[](sizes)T` получает непустой одномерный Array целых размеров один раз.
@@ -5279,7 +5277,7 @@ TYPE массива без следующего типа элемента — п
 
 Канонические дескрипторы этих TYPE существуют при их упоминании, также за указателем. Void не означает `[]@` и не навязывает плотному actual хранение сырых указателей. `[](3): volume` создаёт dynamic-дескриптор экземпляра, а не uninit:Array; его байтовое хранилище и первичное построение следуют обычным правилам Array. Последующее присваивание не специализирует объявленный тип.
 
-Допуск типов остаётся направленным от более конкретного actual к совместимому более общему требованию. Текущая длина не делает фактический `[]int` подходящим для `[3]int`. Допуск — лишь одно условие записи Array: `destination := source` также требует прежнего точного совпадения форм и сохранения нужных значений RHS до записи элементов. Дескриптор, parent, TypeRef, length и указатель storage назначения не меняются. Для независимых `u :[]int [1 2 3]` и `b :[3]int [0 0 0]` допущенное `u := b` копирует три значения в u, без alias к b и без уточнения типа u; обратное сужение не допускается лишь из-за равенства текущих длин.
+Допуск идёт от более конкретного значения к более общему требованию. Для отдельных `u :[]int [1 2 3]` и `b :[3]int [0 0 0]` запись `u := b` копирует три элемента; тип `u` остаётся `[]int`. `b := u` не ошибка: длина 3 совпала с `[3]int`. L3 и интерпретатор L2 это пропускают, `L2 native` не проверяет, компиляция всех трёх даёт только `warning`. Дескриптор, parent, TypeRef, length и указатель storage не меняются; нужные значения правой части сохраняются до копирования.
 
 Для передачи существующего объекта с его фактической TypeRef `[3]int` и идентичностью передают `@b` совместимому pointer-формалу, например `@[]int`; Array-формал не объявляется alias своего actual. Первичная инициализация Array-формала — построение, последующий приём в активное Array DATA использует тот же договор копирующей записи. [Полные формы](TYPE_DECLARATION_FORMS.md#omitted-array-element-type) ·
 [Допуск Array](ARRAY_STORAGE.ru.md#array-admission) ·
@@ -5527,9 +5525,7 @@ Every written extent is an ordinary expression in the source type Structure. `[]
 A fixed Array has no capacity. A dynamic Array may omit its separate reserve
 entry when capacity equals length; otherwise only that optional entry is needed. Reserve never changes TYPE. Generic admission does not
 retag a value or discard its full original requirement. Size-changing operations
-respect written bounds. Runtime geometry and bounds checks still use current
-length where required, but cannot admit a source whose actual type does not
-establish the receiving size constraints. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
+respect written bounds. Geometry and bounds checks still use the current length. A match of a general type with a more specific one is not an error: L3 and the L2 interpreter accept it, and `L2 native` does not check. Compilation of all three emits only a `warning`: a compiler message after which the program is still accepted. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
 [representation](ARRAY_STORAGE.en.md#side-metadata).
 
 `[](sizes)T` obtains a nonempty one-dimensional Array of integer extents once.
@@ -5562,7 +5558,7 @@ An Array TYPE with no following element type is a complete void Array requiremen
 
 These TYPEs have canonical descriptors when mentioned, including behind a pointer. Void is not `[]@` and does not prescribe raw-pointer storage for a dense actual. `[](3): volume` creates a dynamic instance descriptor, not uninit:Array; its byte storage and initial construction follow the ordinary Array rules. A later assignment does not specialize its declared type.
 
-Type admission remains directed from a more specific actual to a compatible more general requirement. Current length does not make actual `[]int` satisfy `[3]int`. Admission is only one condition of an Array write: `destination := source` also requires the existing exact shape and snapshots the demanded RHS values before element stores. Destination descriptor, parent, TypeRef, length and storage pointer remain unchanged. For independent `u :[]int [1 2 3]` and `b :[3]int [0 0 0]`, admitted `u := b` copies three values into u without sharing b or specializing u's type; the reverse narrowing is not admitted merely because the current lengths agree.
+Admission goes from a more specific value to a more general requirement. For separate `u :[]int [1 2 3]` and `b :[3]int [0 0 0]`, `u := b` copies three elements; the type of `u` stays `[]int`. `b := u` is not an error: length 3 matches `[3]int`. L3 and the L2 interpreter accept it, `L2 native` does not check, and compilation of all three emits only a `warning`. The destination descriptor, parent, TypeRef, length and storage pointer stay unchanged; the needed right-hand values are kept before the copy.
 
 To pass the existing object with its actual `[3]int` TypeRef and identity, pass `@b` to a compatible pointer formal such as `@[]int`, rather than claiming that an Array formal aliases its actual. Array formal initialization is initial construction; later reception into active Array DATA uses the same copying write contract. [Complete forms](TYPE_DECLARATION_FORMS.md#omitted-array-element-type) ·
 [Array admission](ARRAY_STORAGE.en.md#array-admission) ·

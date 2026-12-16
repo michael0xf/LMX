@@ -174,10 +174,7 @@ The obtained sizes belong to the resolved type requirement of that activation. T
 
 Runtime dimensions are obtained only from the resolved requirement of the current frame and length where sufficient; initializer boundaries are not retained as instance metadata. The compatible forms `[](1)[3]int` and `[][3]int` both describe two axes, the first unconstrained and the second of size 3. Pointer composition retains its order: `@[2]int` is a reference to a length-two int Array, whereas `[2]@int` is a length-two Array of int references.
 
-`[2]T` refines `[]T`: the more general requirement accepts the more specific
-type, not the reverse. The required extent must follow from the actual type.
-A current length of 2 does not make an Array of type `[]T` satisfy `[2]T`;
-a runtime length check cannot narrow its type admission. Computing available
+`[2]T` refines `[]T`: the more general accepts the more specific. The reverse transfer is not an error when the length matches. `L3` (the checked level) and the L2 interpreter accept it. `L2 native` (compiled L2 without automatic checks) does not check. Compilation of all three emits only a `warning` (a compiler message; the program is accepted). Computing available
 dimensions from TYPE and length, and checking construction or mutation against
 the written constraints, remain separate operations. They do not change types
 or introduce different primary descriptors or element-storage mechanisms.
@@ -340,7 +337,7 @@ replace an Array instance or change its TypeRef.
 | `[2][3]int` | `[]int` | Admitted as a flat int sequence. |
 | `[2][3]int` | `[6]int` | The complete actual TYPE proves a flat count of six. |
 | `[2][3]int` | `[][3]int` | The actual TYPE proves the second-axis length. |
-| `[]int`, currently of length six | `[2][3]int` | Refused: runtime length does not establish the required TYPE constraints. |
+| `[]int` of length 6 | `[2][3]int` | Not an error: the length matches. L3 and the L2 interpreter accept it; L2 native does not check; compilation warns. |
 | `[3][2]int` | `[2][3]int` | Refused: axis order and constraints differ. |
 
 An assignment into an existing Array has the additional ordinary exact-shape and

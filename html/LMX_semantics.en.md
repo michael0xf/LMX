@@ -1952,7 +1952,11 @@ The same omitted-element form supports axis requirements: `[](3)` requires three
 
 For typed Arrays, assignment copies admitted elements into existing destination storage. It preserves descriptor, parent, TypeRef, length, and storage pointer. The current exact-shape requirement is checked, and required RHS values are saved before the first store. Resizing is separate.
 
-Suppose `u :[]int [1 2 3]` and `b :[3]int [0 0 0]` are declared separately. In `u := b`, b's three elements can be copied into u, which retains its own storage and type `[]int`. For the reverse `b := u`, equal current lengths alone are insufficient. The supplied value's type must establish b's fixed-size requirement of 3.
+`u :[]int [1 2 3]` and `b :[3]int [0 0 0]` are separate declarations.
+
+`u := b` copies three elements. The type of `u` stays `[]int`.
+
+`b := u` is not an error: length 3 matches `[3]int`. L3 and the L2 interpreter accept it. `L2 native`, compiled L2, does not check. Compilation of all three emits only a `warning`: a compiler message after which the program is still accepted.
 
 To retain an existing Array’s identity, pass a compatible pointer such as `@b` to an `@[]int` input. Constructing an Array for the new call differs from assigning to an established Array. The latter copies elements after checking shape.
 

@@ -1817,7 +1817,7 @@
       "target": "lmx-dev/js-parser/highlight.mjs",
       "sourceSha256": "54b873a3bbf19bf929b582de14aff2fb5bfebe6cf5ff4dc1e7d5c36701cb2814",
       "action": "preserved_current",
-      "activeSha256": "53d8572767d89e03d1a072a5d7dfebf48018fe9f8e2fe31b3a3cc80b08a9b753",
+      "activeSha256": "2754170565a30e6f63209427e434d629d46a9c40374e8288daae84831f46ee26",
       "activeDiffersFromArchive": true
     },
     {
@@ -1833,7 +1833,7 @@
       "target": "lmx-dev/js-parser/lexer.mjs",
       "sourceSha256": "920b8ea2376618262f915d41acc3d86735a11da54d5293663fac4934ee167303",
       "action": "preserved_current",
-      "activeSha256": "d09f59621e242e17b0f4f40088f97a8ba74df70ec2e76c3d286efd8d55fc743b",
+      "activeSha256": "180d2647171f9f1f3436472f11df2837a2258c462c0ce3a70f62a9b9a7106d67",
       "activeDiffersFromArchive": true
     },
     {
@@ -1881,7 +1881,7 @@
       "target": "lmx-dev/js-parser/tests/parser.test.mjs",
       "sourceSha256": "9c79fca3909dca5c51b81eb7287a170e43febee39e0f0524a214e450316cbbf8",
       "action": "copied_for_migration",
-      "activeSha256": "9c79fca3909dca5c51b81eb7287a170e43febee39e0f0524a214e450316cbbf8",
+      "activeSha256": "8da89547f8331eeb505b8a9bd5ee392281c6d1274907c848a42caf09e4301c28",
       "activeDiffersFromArchive": false
     },
     {
@@ -5249,7 +5249,7 @@
       "target": "lmx-dev/redesign/astra/01-LMX-rules.ru.md",
       "sourceSha256": "1e6d5fe6ac2340fe914a8dbbecda42e45aaf8e0b3846086e6d58b1e6983c1b31",
       "action": "preserved_current",
-      "activeSha256": "46d1593ffe5125236028d21566c458ea493ae0d8c2382f3dc8670aef0f36101a",
+      "activeSha256": "8692bbc14b2f5ebedc60c13e9b6e794604f6453890ca5c9d649941f47928a641",
       "activeDiffersFromArchive": true
     },
     {

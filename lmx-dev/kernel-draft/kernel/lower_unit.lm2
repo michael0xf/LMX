@@ -491,6 +491,12 @@ LowerPlan:
             number :size_t 0U
             if: found != 0
                 number := unit\owners[found - 1]\number
+            # the group of the Entry of the exported method stands before the function that calls it, where no call of the unit has written it
+            registered :size_t unit\entry_count
+            if: found = 0 || LowerPlan\unit_lmx_to_int\target(unit method) != 0
+                return: 1
+            if: unit\entry_count > registered && LowerPlan\unit_arena_to_int\entries(unit arena) != 0
+                return: 1
             if: LowerOut\text_word_to_int\add(out "external:\n    return: int\n    ") != 0 || LowerOut\text_word_to_int\add(out exported) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0
                 return: 1
             if: dynamic = 0
@@ -514,9 +520,6 @@ LowerPlan:
             if: number != 0U && unit\owners[found - 1]\init_bytes != 0U
                 if: LowerOut\text_word_to_int\add(out "        LmInit_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(") != 0 || LowerRef\unit_number_text_word_to_int\context(unit number out "lm_e") != 0 || LowerOut\text_word_to_int\add(out "lm_p)\n") != 0
                     return: 1
-            registered :size_t unit\entry_count
-            if: LowerPlan\unit_lmx_to_int\target(unit method) != 0
-                return: 1
             if: LowerOut\text_word_to_int\add(out "        ") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena method out "LmEntry_") != 0 || LowerOut\text_word_to_int\add(out "\\run(lm_e, lm_p)\n") != 0
                 return: 1
             if: unit\owners[found - 1]\shape_has_result = 1
@@ -533,8 +536,6 @@ LowerPlan:
                 return: 1
             if: LowerOut\text_word_to_int\add(out "        return: lm_r\n") != 0
                 return: 1
-            if: unit\entry_count > registered
-                return: LowerPlan\unit_arena_to_int\entries(unit arena)
             return: 0
     ---
     unit_arena_to_int:
@@ -645,7 +646,7 @@ LowerPlan:
                     if: LowerCall\arena_target_text_prefix_to_int\generated(arena method out "LmEntry_") != 0 || LowerOut\text_word_to_int\add(out ":\n    e :@Ctx\n    s :@") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out "\n    run:\n") != 0
                         return: 1
                     if: number != 0U
-                        if: LowerOut\text_word_to_int\add(out "        saved :@ e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "]\n        e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := s,\n") != 0
+                        if: LowerOut\text_word_to_int\add(out "        saved :@") != 0 || LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_") != 0 || LowerOut\text_word_to_int\add(out " e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "]\n        e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := s,\n") != 0
                             return: 1
                     if: LowerOut\text_word_to_int\add(out "        ") != 0
                         return: 1

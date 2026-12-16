@@ -911,6 +911,7 @@ Lower:
             out :@LowerText job\body
             if: result = 0 || result\target = 0 || holder = 0
                 return: Lower\job_slot_rule_to_int\refuse(job slot "place_form")
+            wanted :size_t (cast: (size_t) result\target)
             at :size_t job\own
             lexical :int 0
             if: (cast: (@byte) holder) != (cast: (@byte) binding\group)
@@ -924,7 +925,7 @@ Lower:
                 if: unit\owners[at]\number = 0U
                     return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
             index :size_t 0U
-            while: index < unit\owners[at]\count && unit\owners[at]\places[index] != (cast: (size_t) result\target)
+            while: index < unit\owners[at]\count && unit\owners[at]\places[index] != wanted
                 index := index + 1U
             if: index >= unit\owners[at]\count
                 return: Lower\job_slot_rule_to_int\refuse(job slot "place_form")

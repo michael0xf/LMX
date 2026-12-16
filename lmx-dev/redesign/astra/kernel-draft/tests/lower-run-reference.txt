@@ -74,7 +74,7 @@ probe:
     return: int
     run:
         return: a\fill()
-== recursion_with_a_copy 1201 418
+== recursion_with_a_copy 1201 419
 n:
     int: n
     return: int
@@ -95,8 +95,8 @@ n:
 probe:
     return: int
     run:
-        return: n\check()
-== recursion_on_the_shared_place 1 420
+        return: n\check(1)
+== recursion_on_the_shared_place 120 420
 n:
     int: n
     return: int
@@ -437,3 +437,36 @@ probe:
         arena :@lmx 0
         sys\bindNatives(arena)
         return: Pair\invoke(5 3)
+== fact_keeps_the_caller_place 120 194
+probe:
+    return: int
+    run:
+        return: f\fact(5)
+f:
+    int: n
+    return: int
+    fact:
+        if: n <= 1
+            return: 1
+        rest :int fact(n - 1)
+        return: n * rest
+== bump_leaves_the_caller_place 106 190
+probe:
+    return: int
+    run:
+        return: g\run(100)
+g:
+    int: x
+    return: int
+    bump:
+        x := x + 1
+        return: x
+    run:
+        r :int bump(5)
+        return: x + r
+== declared_value_in_the_entry 5 63
+probe:
+    x :int 5
+    return: int
+    run:
+        return: x

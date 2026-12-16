@@ -121,3 +121,22 @@ the expected text of `rec_text`) and the comment commit that follows. Opus read 
 `lower_run` 25 cases (22 + `fact_keeps_the_caller_place` 120, `bump_leaves_the_caller_place` 106, `declared_value_in_the_entry` 5), exit **12**: green 13 = the old five + `sum_literals`, `sum_nested_actual`, `sum_through_doubled`,
 `recursion_on_the_shared_place` (120), `recursion_with_a_copy`, and the three new ones; red 12 = `named_actual_effect_order`, `fill_shares_the_frame`, the four or/and cases, `lexical_place_with_the_frame`, the five `ref_*` cases.
 The comparer and `d1-part1-baseline.json` are pinned from the real result, after reading it.
+
+## 6. S1b: the reserved prefix `lm_` (Opus's scope of 16 December 2026, 02:00; written before the S1 batch, tip `686a6c0ae`)
+
+The rule (Opus: «no silent collision; impossible by construction where we can, an exact refusal where we cannot»):
+
+1. **Every generated VALUE name in a method of the lowered text begins with `lm_`.** User DATA places no longer appear in the text (`lm_s\formal_<i>`, `lm_x<N>\formal_<i>`), so only user CODE words can clash. The parameters are
+   `lm_e :@Ctx` (the context) and `lm_s :@S_<cname>` (the signature record); the variables of the writers are `lm_v<k>`, `lm_s<k>`, `lm_t<k>_<w>`, `lm_r<k>`, `lm_x<N>`, `lm_spare_<N>`, `lm_cf_<n>`. They are
+   the same in the method headers, the `LmEntry_`/`LmInit_` groups, the bridge, row and installer groups, the callback release function (it embeds method bodies), the text of `@M` (`lm_e\methods[k]`) and the
+   function pointer type of a bridge.
+2. **A CODE word that begins with `lm_` is the exact refusal `generated_name_clash`** at its slot (`Lower job_to_int reserved`, which reads the words of the lists the walk logged in the CODE of the method). No kernel
+   CODE word begins with `lm_` (grep: only strings and comments), and the kernel's own locals named `e` (types.lm2:792) stay valid because the generated parameter is no longer `e`.
+3. **No new lowerer check for `S_`, `LmEntry_`, `LmInit_` against user names.** User C names are `l_<path>_<hash>`; a door-declared C name is guarded by the L1 refusal `duplicate C name ... for paths ... and ...`
+   (`l1_emit_fn.lm2` 86) and the header refusal `duplicate type name in header unit` (`l1_headers.lm2` 203).
+4. **Controls:** `rec_text` takes `lm_e`/`lm_s` (methods 134 -> 140 bytes); the new case `rec_refuse_reserved_prefix` (a local `lm_x`) expects `generated_name_clash`; `tests/lower.lm2` reads a case named `rec_refuse_` as a
+   refusal like `refuse_`, so the no-entry mode of `lower_case` (the prefix `rec_`) runs it. Still to write, after the batch: Terra's four programs (`dev/k3-frames/terra/definition_collision_check.lm2`,
+   `definition_collision_layers.lm2`, `definition_unreached_check.lm2`, `frame_name_check.lm2` with `collision_assertions.lm2`) as one test entry, plus one case of a generated name against a door-declared C name,
+   which must refuse through L1's text.
+
+S1, S1b and the controls are PUBLISHED TOGETHER (Opus's condition); the S1 batch runs the tip with the rename (`686a6c0ae`), and its expected results are those of section 5.

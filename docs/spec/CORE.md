@@ -753,6 +753,24 @@ the kernel, tens of thousands of lines, takes seconds, as a single-pass compiler
 repeated where one pass suffices, and that walk is found and removed
 ([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-graph-is-data-not-code.md)).
 
+<a id="one-pass-reader"></a>
+**Elementary structures and a one-pass reader.** Data in memory are elementary Structures (`parent`,
+`length`, `storage`) and `{type value}` records. The reader is one pass with visibility back (the elements
+already read) and up (the stack of open lists). Each element goes to the end of the open list: a value fills
+the empty operand of the last operation or is appended; a prefix sign appends an operation with an empty
+operand; a postfix sign wraps the last operand in place; a binary sign descends the right side of the open
+expression while the operation there has a lower priority (also an equal one for a right-associative sign)
+and wraps what it reached as its left operand; a comma or the end of the list closes the expression. `:T`
+after a name finds `T` back and up and writes `{T value}` at once; a user operator's registration is found
+back and up; an operation of finished records and a built-in sign becomes its value when it closes. One walk
+over the finished graph then writes a method, looking names up back and up and returning each node's TYPE to
+its caller. There is no working graph, no log beside the graph, no second grouping, and no code that writes
+code that builds the graph. Checks are elementary: the reader refuses only what it cannot read, the walk only
+where it cannot write code, native L2 checks nothing, and interpreted L2 and L3 check no more than the JVM
+does; that is the maximum.
+The temporary bootstrap translates the documented language; its limits never
+shape the kernel ([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-elementary-structures-one-pass-reader.md)).
+
 `sys.compile([@S])` passes the address of Structure `S` as the sole element of its one Array argument. `sys.compile` and `sys.translate` each take one Array of entrypoint addresses. Compile explicitly checks/prepares the selected graph, translates through L1/C, runs its required
 build/test phase in interpretation mode on the graph being accepted, and only after the tests pass invokes the host toolchain and installs
 successful native descriptors in the call tables. That check phase may execute

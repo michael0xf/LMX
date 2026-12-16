@@ -324,7 +324,7 @@
       "target": "lmx-dev/kernel-draft/kernel/lower_unit.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/lower_unit.lm2",
       "previousActiveSha256": "b7404a28bf4037da36cc8fc798e9b5a02c3618265bfb57cc5808bc83e05b47c5",
-      "sha256": "3c2d5bffe3ebf8a9ac98e3666bf59807c8ce195afce858c1afd3af52181726c2"
+      "sha256": "e77a93b2a517b307d8cd0da7d85637b9e62e7cddabd758011ce254e299124852"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/lowered.lm2",
@@ -929,7 +929,7 @@
       "target": "lmx-dev/kernel-draft/tests/lower-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/lower-reference.txt",
       "previousActiveSha256": "409ef2df69a22d7a1b398a3411f65d6cb9195367d5c76a34bfbc0aba82a11b80",
-      "sha256": "9c666ac15edc38c6609171bfda783aabfc6a044606204fc068fb5ee35c5b67ea"
+      "sha256": "e8b945939771f183d24841c6c26520e99345d67c164676eaa92e88b00c96e21d"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/lower-run-reference.txt",
@@ -1607,7 +1607,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_unit.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/lower_unit.lm2",
       "previousActiveSha256": "1e8ca058fb8d3e7c88ef783fd44940cfc79093a11733a50a947dc92bdc5cd2ae",
-      "sha256": "3c2d5bffe3ebf8a9ac98e3666bf59807c8ce195afce858c1afd3af52181726c2"
+      "sha256": "e77a93b2a517b307d8cd0da7d85637b9e62e7cddabd758011ce254e299124852"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lowered.lm2",
@@ -2212,7 +2212,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/lower-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/lower-reference.txt",
       "previousActiveSha256": "409ef2df69a22d7a1b398a3411f65d6cb9195367d5c76a34bfbc0aba82a11b80",
-      "sha256": "9c666ac15edc38c6609171bfda783aabfc6a044606204fc068fb5ee35c5b67ea"
+      "sha256": "e8b945939771f183d24841c6c26520e99345d67c164676eaa92e88b00c96e21d"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/lower-run-reference.txt",

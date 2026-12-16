@@ -2706,7 +2706,7 @@ probe:
     run:
         x :int 5
         return: x
-== rec_text 73 50 99
+== rec_text 73 103 134
 probe:
     return: int
     run:
@@ -2715,8 +2715,11 @@ probe:
 include: "<string.h>"
 struct: Ctx
     cells :@@ 0
+struct: S_l_probe_f97691246db266f1
+    result :int 0
 probe:
     e :@Ctx
+    s :@S_l_probe_f97691246db266f1
     return: int
     run:
         t :@char cast: (@char) "abc"

@@ -8510,3 +8510,155 @@ list group
   (post ++ a)
 list group
   (post -- b)
+== address_frame_after_assignment 628 49
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := @(inner\m)
+list code
+  (:= x @:)
+list frame @
+  (\ inner m)
+== address_frame_after_equal_in_condition 650 101
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        if: a = @(inner\m)
+            y := 1
+list code
+  if:
+list frame if
+  (= a @:)
+  (y := 1)
+list frame @
+  (\ inner m)
+list group
+  (:= y 1)
+== address_frame_after_dereference_assignment 631 75
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        (p)@ := @(inner\m)
+list code
+  (:= (post @ (p)) @:)
+list group
+  p
+list frame @
+  (\ inner m)

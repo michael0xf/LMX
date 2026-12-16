@@ -1,13 +1,13 @@
 {
-  "main": "886b99ea1338345209dc5ad2df144b2599fab2a7",
-  "kernelBaseline": "4c9790f7413f63a7e080515416c01372965cb351",
+  "main": "9f5e5e771ae6d5fc4a45b45c8b76471b2ccd353a",
+  "kernelBaseline": "3087423c2aca66a3fc1a0a94a51a2b156eeac44c",
   "evidence": [
-    "20261215-193726-53672aad135e",
-    "20261215-191822-12cdf1778d3d"
+    "20261216-023524-7276bacca8c7",
+    "20261216-022816-b8efe4b74923"
   ],
   "lowerRunReference": {
     "path": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
-    "sha256": "dc29d84231a6d88f80786d37cc4ae331e84126b941036be2c6bdf555af96f653"
+    "sha256": "2e2bafec11433758637f496675c9ae57e865574bde1150947a11157974703107"
   },
   "cases": {
     "binding": {
@@ -40,31 +40,33 @@
       ]
     },
     "lower_run": {
-      "exit": 17,
+      "exit": 13,
       "failures": [
+        "named_actual_effect_order",
+        "fill_shares_the_frame",
+        "recursion_with_a_copy",
+        "recursion_on_the_shared_place",
         "or_stops_at_a_true_left",
         "or_goes_on_at_a_false_left",
         "and_stops_at_a_false_left",
         "and_goes_on_at_a_true_left",
         "lexical_place_with_the_frame",
-        "sum_literals",
-        "sum_nested_actual",
-        "sum_through_doubled",
-        "fill_shares_the_frame",
-        "recursion_with_a_copy",
-        "recursion_on_the_shared_place",
-        "ref_default_in_the_entry",
-        "ref_default_address",
-        "ref_bare_method",
-        "named_actual_effect_order",
         "ref_call_through_a_reference",
-        "ref_assignment_and_actual"
+        "ref_default_address",
+        "ref_assignment_and_actual",
+        "ref_bare_method"
       ],
-      "note": "C8, 16 December 2026: lexical_place_without_a_frame now lowers (pointer-only head, run 20261215-235702-0a06809c807c). Strict comparer rule: disappeared lexical_place_without_a_frame, added none; exit 18 to 17."
+      "note": "D1 part 2 S1, 16 December 2026 (tree 3087423c2): 25 cases, 12 lowered and right (value checked by compiling and running the C), 13 refused with their exact rule. Lowered by the call protocol: sum_literals, sum_nested_actual, sum_through_doubled, fact_keeps_the_caller_place, bump_leaves_the_caller_place; by the entry: declared_value_in_the_entry, ref_default_in_the_entry; unchanged: string_literal, char_literals, hex_and_octal, float_literal, lexical_place_without_a_frame. Refused by statement_field (a CODE declaration whose value is a call, slice S1c): recursion_on_the_shared_place (stored 120), recursion_with_a_copy (n\\check(1), 1201), named_actual_effect_order, ref_call_through_a_reference, ref_assignment_and_actual, ref_bare_method; by kernel3_incomplete_call_pending (slice S3): fill_shares_the_frame (stored 11), the four or/and cases, lexical_place_with_the_frame; ref_default_address by target_shape_unknown (S4). Strict comparer rule: a name that leaves this list is a case that turned green, and is told."
     },
     "lower_case": {
       "exit": 0,
-      "failures": []
+      "failures": [],
+      "note": "D1 part 2 S1: two rec_ cases of lower-reference.txt moved to the signature record (rec_text, rec_number), one refusal case added (rec_refuse_reserved_prefix); exit 0."
+    },
+    "collision": {
+      "exit": 0,
+      "failures": [],
+      "note": "D1 part 2 S1b: CollisionAssertions (Terra's four control programs and the Entry-against-door case); exit 0, text «kernel l1_emit_fn: PASS»."
     }
   }
 }

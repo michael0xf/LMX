@@ -345,6 +345,16 @@ ParserSetCheck:
                 return: 36
             if: text_expected\differs("f(x: a; -b, c)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    frame head=\"x\" body=structure fields=1\n      atom \"a\"\n    structure fields=2\n      atom \"-\"\n      atom \"b\"\n    atom \"c\"\n") != 0
                 return: 37
+            # a @ that is the postfix dereference of the field before it (a group, a call, a closing backtick) belongs to that expression and begins none: the item that a comma ends is (p)@ := 1 whole (fable_pc, RULINGS-1216, A)
+            if: text_expected\differs("f((p)@ := 1, b)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=4\n      structure fields=1\n        atom \"p\"\n      atom \"@\"\n      atom \":=\"\n      atom \"1\"\n    atom \"b\"\n") != 0
+                return: 74
+            if: text_expected\differs("f(a, (p)@)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      structure fields=1\n        atom \"p\"\n      atom \"@\"\n") != 0
+                return: 75
+            if: text_expected\differs("f(g(p)@ := 1, b)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=4\n      frame head=\"g\" body=structure fields=1\n        atom \"p\"\n      atom \"@\"\n      atom \":=\"\n      atom \"1\"\n    atom \"b\"\n") != 0
+                return: 76
+            # any other lone @ is the TYPE @, a value that a value before it divides from: x @ is two expressions
+            if: text_expected\differs("f(x @, b)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    atom \"x\"\n    atom \"@\"\n    atom \"b\"\n") != 0
+                return: 77
             # .(E) is a field of its own, the Frame ".", whatever follows it
             if: text_expected\differs("x: a .(2)+ b\n" "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      atom \"2\"\n    atom \"+\"\n    atom \"b\"\n") != 0
                 return: 38

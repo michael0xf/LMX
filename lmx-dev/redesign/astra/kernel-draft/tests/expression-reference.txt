@@ -8133,7 +8133,7 @@ probe:
         x := @inner\m
 list code
   (:= x (\ @inner m))
-== address_apart_then_step 627 39
+== address_apart_then_step 627 18
 probe:
     a :int 1
     b :int 2
@@ -8177,5 +8177,116 @@ probe:
     return: int
     run:
         x := @ inner\m
+refused E7 0 18 1
+== postfix_group_comma_pair 641 136
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        (p)@ := 1,
+        (p)@ := 2
 list code
-  (:= x (\ (pre @ inner) m))
+  ((p) @ := 1)
+  ((p) @ := 2)
+list group
+  (:= (post @ (p)) 1)
+list group
+  p
+list group
+  (:= (post @ (p)) 2)
+list group
+  p
+== postfix_value_comma_pair 641 136
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := (p)@,
+        y := (p)@
+list code
+  (x := (p) @)
+  (y := (p) @)
+list group
+  (:= x (post @ (p)))
+list group
+  p
+list group
+  (:= y (post @ (p)))
+list group
+  p

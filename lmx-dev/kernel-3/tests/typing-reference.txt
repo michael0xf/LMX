@@ -10266,7 +10266,7 @@ probe:
         str@
 list code
   str@<char>
-== path_address_apart 586 51
+== path_address_apart 591 18
 Rec:
     m :int 1
     wide :long 2L
@@ -10306,6 +10306,5 @@ probe:
             return: 0
     return: int
     run:
-        @ q\m
-list code
-  (\ (pre @ q<@Rec>)<@@Rec> m<int>)<int>
+        a := @ q\m
+refused E7 1 22 1

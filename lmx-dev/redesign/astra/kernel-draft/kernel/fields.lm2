@@ -1182,7 +1182,8 @@ Fields:
                 to := to - 1U
             # where the first expression ends and the last begins: between two values that stand side by side, and after a Frame
             # written with a colon, which holds the rest of its item, so that no sign continues it. A depth modifier .(E) is the
-            # field of the operation or call after it, no value of its own: it begins the expression it stands in
+            # field of the operation or call after it, no value of its own: it begins the expression it stands in; a @ that is the
+            # postfix dereference of the field before it is none either, (p)@ := 1 is one expression
             size_t: stop := to, begin := from
             found :int 0
             at :size_t Fields\document_body_index_to_size_t\counting(document body from)
@@ -1190,7 +1191,7 @@ Fields:
                 next :size_t Fields\document_body_index_to_size_t\counting(document body at + 1U)
                 if: next > to
                     break
-                if: (Fields\document_field_to_int\sign(document, body\fields + at) = 0 && Fields\document_field_to_int\sign(document, body\fields + next) = 0) || (body\fields[at]\flags & Fields\flag\colon) != 0
+                if: (Fields\document_field_to_int\sign(document, body\fields + at) = 0 && Fields\document_field_to_int\sign(document, body\fields + next) = 0 && Fields\document_field_field_to_int\postfix(document, body\fields + at, body\fields + next) = 0) || (body\fields[at]\flags & Fields\flag\colon) != 0
                     if: found = 0
                         stop := at
                     found := 1
@@ -1332,6 +1333,41 @@ Fields:
                 return: 0
             first :char ((cast: (@char) word\storage))@
             return: Text\value\is_sign(first)
+        # a field that ends with ) or with the closing backtick of an exact name, after which a @ is the postfix dereference of it (the grammar, 3.2; fable_pc, RULINGS-1216, A): a group, a Frame written as a call, f(x), that is
+        # no square, mark, disabled block or depth modifier and no Frame written with a colon, or an atom whose spelling ends with a backtick; the postfix signs ++ and -- are signs, which no value divides from a @ after them
+        ends:
+            arena :@KernelArena document\arena
+            if: (field\flags & Fields\flag\inactive) != 0 || (field\flags & Fields\flag\colon) != 0
+                return: 0
+            head :@KernelLmx field\name
+            written :@KernelLmx Records\value\type_of(field\value)
+            if: written = Types\arena_to_ref_lmx\name(arena)
+                if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena) || length(head) < 2U
+                    return: 0
+                atom_bytes :@char (cast: (@char) head\storage)
+                return: (cast: (int) (atom_bytes[length(head) - 1U] = '`'))
+            if: written != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            if: head = 0
+                return: 1
+            if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena) || length(head) = 0U
+                return: 0
+            bytes :@char (cast: (@char) head\storage)
+            if: bytes[length(head) - 1U] = '[' || bytes[0] = '{' || bytes[0] = '#' || (length(head) = 1U && bytes[0] = '.')
+                return: 0
+            return: 1
+    ---
+    document_field_field_to_int:
+        document :@P0Document
+        before :@P0Field
+        after :@P0Field
+        return: int
+        # whether after is the postfix dereference of before: the atom @ alone, no prefix of the field after it (a part of a run glued to the next one), standing right after a field that ends with ) or with the closing backtick of an
+        # exact name; it belongs to the expression of that field and begins none (the grammar, 3.2; fable_pc, RULINGS-1216, A). Any other lone @ is a value, the TYPE @, which a value before it divides from
+        postfix:
+            if: (after\flags & Fields\flag\prefix) != 0 || Fields\document_field_to_int\ats(document after) = 0 || length(after\name) != 1U
+                return: 0
+            return: Fields\document_field_to_int\ends(document before)
     ---
     field_to_int:
         field :@P0Field

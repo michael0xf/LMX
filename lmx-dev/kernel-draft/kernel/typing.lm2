@@ -199,10 +199,11 @@ Typing:
             # the first field of the list of a declaration is its NAME, or, for a declaration of ONE cell, the head of its TYPE: the value is from the second
             if: row\class = Binding\classes\declaring || row\class = Binding\classes\declared
                 return: 1U
+            # the value of a return is the first field of its list
+            if: row\class = Binding\classes\valued && row\coded != 0
+                return: 0U
             if: row\class = Binding\classes\plain
                 if: Printer\arena_name_word\equals(arena head "length") != 0
-                    return: 0U
-                if: row\coded != 0 && Printer\arena_name_word\equals(arena head "return") != 0
                     return: 0U
             return: none
     ---
@@ -1021,7 +1022,7 @@ Typing:
                 return: 0
             if: (row\class = Binding\classes\declaring || row\class = Binding\classes\declared) && walk\lists[index]\count >= 2U
                 return: Typing\walk_into_size_t_to_int\taken(walk opener walk\roots[walk\lists[index]\first + 1U])
-            if: row\class = Binding\classes\plain && row\coded != 0 && Printer\arena_name_word\equals(arena head "return") != 0
+            if: row\class = Binding\classes\valued && row\coded != 0
                 return: returned()
             if: row\class = Binding\classes\actuals
                 return: actuals()

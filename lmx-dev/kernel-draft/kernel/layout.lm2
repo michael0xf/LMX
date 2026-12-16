@@ -621,6 +621,8 @@ layout:
     BindingContract:
         name :@KernelLmx
         class :int, evaluated :int
+        # 1 where the list that its Frame opens in CODE holds one value and nothing else, the value of a return (Binding classes valued)
+        valued :int
     # what a lookup writes into the walk and no reader of it keeps, as the walk held it when a reader that must leave the walk as it found it began (Binding walk_to_ref_held keep, put
     # back by Binding walk_held_to_int restore): what a lookup found (kind, place, slot, container), the guard a scan met, the level of CODE a scan read, and the classification of
     # shape (the shape, its pointers, its owner, its alias and the container of the alias). The one list of these fields: a field that a lookup comes to write is added here and in the pair

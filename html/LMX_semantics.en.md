@@ -1440,6 +1440,8 @@ A check that the program itself writes (`satisfies`, `required`, `test`) is its 
 
 For AOT, the `test` phase follows L1/C generation and precedes machine compilation. It starts in the interpreter; nested calls choose native execution or interpretation normally. A required `test` returning 0 stops the build.
 
+The interpreter writes through a pointer by means of the same wrapper as L3, so an invalid write is found in the `test` phase, before compilation. L2 needs this first of all: its native code does not check writes.
+
 <a id="native-l2-addresses"></a>
 **Native L2.** The translator resolves names, applies declaration modifiers and checks known requirements before emitting code. Once compiled, L2 operates on addresses, offsets and ready values. It performs no runtime name lookup, modifier handling or automatic checks. For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its `const` modifier.
 
@@ -1574,7 +1576,7 @@ Stored CODE executes later under its own contract, for example reading mutable e
 
 Checking finishes before the entire immutable result is published. Failure publishes no partial result; earlier effects and writes are not rolled back. Ordinary `throw`/`catch` handles the failure.
 
-The interpreter rejects an immutable write before changing the value. Compiled L3 rejects a write by name once, when the code is compiled, and does not check a write through an address. Compiled L2 adds no automatic check; such a write has undefined behavior if the compiler did not reject it.
+The interpreter rejects an immutable write before changing the value. Compiled L3 rejects it once, when the code is compiled. Pointers are complete everywhere. In three cases, compiled L3, interpreted L3 and interpreted L2, a write through a pointer goes through one and the same [wrapper](#l3-array-reference), which checks whether the write is valid. Compiled L2 adds no automatic check; such a write has undefined behavior if the compiler did not reject it.
 
 #### 9.3.3. `independent`
 

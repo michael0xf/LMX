@@ -233,11 +233,11 @@ LowerSynth:
                 LowerOut\text_to_int\release(element_text)
                 return: made
             # the local takes the Array, and a pointer to its storage of the element TYPE takes each element
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_bytes_count_to_int\add(out text + name_start name_bytes) != 0 || LowerOut\text_word_to_int\add(out " :@KernelLmx ") != 0 || LowerCall\lm_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_bytes_count_to_int\add(out text + name_start name_bytes) != 0 || LowerOut\text_word_to_int\add(out " :@KernelLmx ") != 0 || LowerCall\call_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
                 LowerOut\text_to_int\release(element_text)
                 return: 2
             if: elements != 0U
-                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'd' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :@") != 0 || LowerOut\text_bytes_count_to_int\add(out element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(out " cast: (@") != 0 || LowerOut\text_bytes_count_to_int\add(out element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(out ") ") != 0 || LowerOut\text_bytes_count_to_int\add(out text + name_start name_bytes) != 0 || LowerOut\text_word_to_int\add(out "\\storage\n") != 0
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 'd' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :@") != 0 || LowerOut\text_bytes_count_to_int\add(out element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(out " cast: (@") != 0 || LowerOut\text_bytes_count_to_int\add(out element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(out ") ") != 0 || LowerOut\text_bytes_count_to_int\add(out text + name_start name_bytes) != 0 || LowerOut\text_word_to_int\add(out "\\storage\n") != 0
                     LowerOut\text_to_int\release(element_text)
                     return: 2
             stored :size_t 0U
@@ -257,7 +257,7 @@ LowerSynth:
                 else:
                     while: scan < size && text[scan] != ' ' && text[scan] != ']'
                         scan := scan + 1U
-                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'd' k 0U 0) != 0 || LowerOut\text_char_to_int\put(out '[') != 0 || LowerOut\text_number_to_int\write(out stored) != 0 || LowerOut\text_word_to_int\add(out "] := ") != 0 || LowerOut\text_bytes_count_to_int\add(out text + element_start scan - element_start) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 'd' k 0U 0) != 0 || LowerOut\text_char_to_int\put(out '[') != 0 || LowerOut\text_number_to_int\write(out stored) != 0 || LowerOut\text_word_to_int\add(out "] := ") != 0 || LowerOut\text_bytes_count_to_int\add(out text + element_start scan - element_start) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
                     LowerOut\text_to_int\release(element_text)
                     return: 2
                 stored := stored + 1U

@@ -69,7 +69,9 @@ spacing and registered forms"; the reader has adjacency and spacing in hand, and
   sign** (the name bound to the address by `Names arena_address_record bind`) with one or two slots: this is exactly what
   `SyntaxGraph arena_parent_name_left_right_count operation` already builds, and grammar §3.2: "The operation head retains its name
   and its body retains one or two operands. Thus `counter++` has head `++` and one field `counter`."
-* A conditional is the Structure `?` with three slots (condition, first arm, second arm). A path `a\b\c` is ONE Structure named `\`
+* The conditional is the Structure `?` of three positions: the condition and the two branches, with no group inside (fable_pc, FABLE-CONDITIONAL-1216, final; the author:
+  «Ну в структуре с таким именем три подструктуры -- так же?»: it carries the same facts, and one Structure less; the method still gets the condition and only the
+  chosen branch). A path `a\b\c` is ONE Structure named `\`
   whose slots are its members (`SyntaxGraph arena_parent_items_count path`: "A single path Structure, named backslash"), not a
   nest of binary nodes. A leading `\` selects the lexical scope (`\state`) and a standalone `\` denotes it (grammar 6.1); the prefix
   dereference is withdrawn (rules §6, §7), so a one-slot `\` node is the scope step, never a dereference. A call is the Frame it already is (head and body list); a user operator word `a plus b` is a Structure named
@@ -89,18 +91,18 @@ storage of a path is reallocated.
 
 ### 2.3 The append rules (each from the table of signs: priority, rightward, threshold, uses)
 
-**The layout of a unary use** (fable_pc, FABLE-UNARY-SIDE-1216; the author, 4 December: «унарные операторы должны быть одной формой из
-разрешенных (без right или без left)»). Every operation has the two positions left and right, and a unary use skips one of them: a prefix
-use is `[skipped, x]`, a suffix use `[x, skipped]`, a two-sided use `[left, right]`. The skipped position is the record that
-`Graph arena_parent_count create` already gives every slot (the absent pointer TYPE), which is also what tells an empty position while
-an operation waits. "One or two operands" counts the operands that are there. The names `++var` and `var++` stay names of methods
-(semantics 14.2): the walk chooses them by the sign and the side.
+**The heads of the unary uses** (fable_pc, FABLE-UNARY-SIDE-1216, final, from the redesign of Astra: «Унарная операция хранится структурой с головой
+оператора и одним операндом» and «Унарная операция имеет одного ребёнка, двусторонняя — двух»; OPERATION_FORMS.md, 1). A two-sided operation is the
+sign with two operands; a prefix one is the sign with one operand (`-`, `+`, `!`, `~`, `@`, and `\` for the lexical scope); where one sign has two unary
+operations they have two heads: `++var` and `var++`, `--var` and `var--`, and `var@` for the dereference (final, fable_pc: after the pattern of `var++`; the redesign
+has no name for it, and where a rule or an existing pattern gives the answer it is decided without asking the author). The form of a registered operator comes from its template: left/right 0/1 is prefix, 1/0 suffix,
+1/1 two-sided. An empty position, while an operation waits, is the record of the absent pointer TYPE that `Graph arena_parent_count create` gives every slot.
+The heads are made and read in four small methods of `kernel/operations.lm2` only (`usage`, `sign`, `prefixed`, `suffixed`).
 
-The strength of a node on the spine is a function of its name and what its positions hold, so no flag is stored in the graph: a node
-named by the step `\` has the priority of the step whatever its first position holds (a leading `\` is the lexical scope, part of the
-path, not a prefix sign); a conditional (three positions, named `?`) has 15; any other node whose left position is skipped is a prefix
-node and has the threshold of its sign; any other has the priority of its sign. A suffix node is complete when it is made and becomes
-the last operand, so it never stands among the ancestors of it. The rule "ascend through the parent while it pops" below is the loop
+The strength of a node on the spine is a function of its head and its operands, so no flag is stored in the graph: a path of two members or more, named by the
+step `\`, has the priority of the step; a conditional, named `?`, has 15; any other node of one operand is a prefix node and has the threshold of its sign; any other
+has the priority of its sign (the sign being the one that the head stands for: `++var` stands for `++`). A suffix node (`var++`, `var--`, `var@`) is complete when
+it is made and becomes the last operand, so it never stands among the ancestors of it. The rule "ascend through the parent while it pops" below is the loop
 `Expression walk_priority_rightward_to_int reduced`, written on parents instead of a stack.
 
 ```text
@@ -112,25 +114,25 @@ value v        hole waits  ->  fill the hole;  v.parent := the node
                nothing waits -> v is appended to the list as the root of a NEW expression   ("a value after a value")
                last := v
 
-prefix sign    like a value: an operation whose left position is skipped; hole := its position 1
+prefix sign    like a value: an operation of one operand (head: the sign, `++var`, `--var`); hole := its operand
                (a prefix sign when nothing waits begins a new expression: f(a -b) has two actuals, a and (-b))
 
 suffix sign    needs last and nothing waiting (else E7);   t := last
                ascend:  while parent(t) is not the list and strength(parent(t)) >= priority(sign):  t := parent(t)
-               wrap t in a new node [t, skipped] in place of t;  last := the new node
+               wrap t in a new node of one operand (head `var++`, `var--`, `var@`) in place of t;  last := the new node
 
 infix sign     needs last and nothing waiting (else E7);   t := last
                ascend:  while parent(t) is not the list and pops(parent(t), sign):  t := parent(t)
                make n with slot0 := t, put n where t was (in its parent's slot, or as the root in the list), hole := slot 1 of n
 
 ?              ascend while strength(parent) > 15 (a right-associative sign, so an equal one does not pop);
-               n := conditional with slot0 := t;   hole := slot 1
-:              ascend from last through every ancestor until a conditional whose slot 2 is empty;
-               none in the list: in a square it separates the parts of a slice, elsewhere E5; an empty first arm is E3;
-               hole := slot 2 of that conditional
+               n := conditional of three positions with its condition t;   hole := position 1 (the first branch)
+:              ascend from last through every ancestor until a conditional whose position 2 is empty;
+               none in the list: in a square it separates the parts of a slice, elsewhere E5; an empty first branch is E3;
+               hole := position 2 of that conditional
 step \          as an infix sign (it adjoins both sides), after the ascent: if t is a path node, the next member is appended to it (no new
                node); else a path is made with t as its first member; hole := the next member. A leading \ glued to a word is the
-               lexical-scope step (`\state`): a one-slot node named \, no dereference.
+               lexical-scope step (`\state`): a node of one operand named \, no dereference.
 , or the end   nothing may wait (else E7, a conditional with an empty second arm E4, an open one E1);
                the ascent closes every ancestor (this is where a built-in sign over finished records is folded, 2.5)
 ```
@@ -369,8 +371,8 @@ form stays a tree and the walk resolves a forward TYPE (the author's rule of 8 D
 zero differences per form over the whole corpus, lower_run values unchanged and the lowered count at least 2366 at every switch; user
 operators (F6) come last; window Q first.
 
-fable_pc (FABLE-ONE-PASS-RULINGS-1216): (1) fixity from adjacency alone, with the four exceptions of 2.3; (2) `?` with three slots and
-the path as ONE `\` Structure (rules §1, §6); (3) a user operator's registration is an ordinary declaration effective from its place
+fable_pc (FABLE-ONE-PASS-RULINGS-1216): (1) fixity from adjacency alone, with the four exceptions of 2.3; (2) the
+conditional of three positions (the condition and the two branches, final after FABLE-CONDITIONAL-1216) and the path as ONE `\` Structure (rules §1, §6); (3) a user operator's registration is an ordinary declaration effective from its place
 onward; (4) a forward TYPE: the record where `T` is visible back and up, else the cell, and the walk decides by the role; (5) E22
 refused for a direct call; (6) E8, E15, E16 are translation refusals because "the translator rejects known incompatibility"
 means every translation, E16 by the conversion table, a literal out of its TYPE by the reader. Corrections A to E are in the text:
@@ -386,8 +388,8 @@ inside it, or stand beside it?); whether the members of a path hold the names as
 2.3 on the parents were run beside a port of the stack grouping of Expression (`operation`, `question`, `colon`, `operand`, `finish`,
 `reduce`, `reduced`), on the same tokens with the same fixity: on every sequence of up to five tokens out of seventeen (1.42 million,
 prefix, infix and suffix signs, `?`, `:`) and on 400 000 random sequences of 6 to 14 tokens the two gave the same trees; the rule of the
-refusal differed only where two faults stand together (a question mark that waits, then a sign). The claim of 2.3 that a node with
-the left position skipped is the only kind that waits among the ancestors held in every run. On the 73 cases of
+refusal differed only where two faults stand together (a question mark that waits, then a sign). The claim of 2.3 that a node of one operand
+among the ancestors is always a prefix node held in every run. On the 73 cases of
 `expression-reference.txt` that a prototype with the fixity from adjacency could read, 55 gave the expected tree. **The other 18 are
 not faults of the rules:** eight references contradict grammar §3.2 and are to be **rewritten from the rule, quoted**: `prefix_power`
 (`- a ** b`), `group_power` (`(- a) ** b`), `prefix_chain` (`- - a`), `prefix_not_bitnot` (`! ~ a`), `prefix_increment` (`++ a`),

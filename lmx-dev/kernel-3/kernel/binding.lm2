@@ -1342,11 +1342,11 @@ Binding:
                     return: 1
                 return: absent()
             # a bare pointer @ that is an operand: after an operation (:= or +), or a value cell of a declaration, of actuals, typed or args;
-            # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c)
+            # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c). It is the address of its operand, a value: the field
+            # leaves the class of its position, so that the operation before it has its right argument (x := @(S\p), a = @(S\p))
             if: Binding\walk_container_at_to_int\operand(walk top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
                 body :@KernelLmx (cast: (@KernelLmx) slot@)
                 Binding\walk_top_list_to_int\push(walk top body Binding\classes\plain 0 Binding\openings\frame)
-                walk\push_yields := 0
                 return: 0
             if: receiver = Binding\receivers\declaring
                 # the TYPE a group Frame names: its base must name something in scope, or the Frame is refused where it is read (B1, B9)

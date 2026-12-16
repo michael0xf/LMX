@@ -42,7 +42,7 @@
       "target": "lmx-dev/kernel-draft/kernel/binding.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/binding.lm2",
       "previousActiveSha256": "570f8b06bb4aafd1c3e1683a1944e5bab2a786d31a2c87cdedf22ae030e88965",
-      "sha256": "e2c7908b49be240e36376fcabd767efd81baa19d3282d71e07cd935a9f84c676"
+      "sha256": "ff649dd229868803fb2e631cfd90ac38cd04f82d015441817b1e2a7dee7c4951"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/binding_control.lm2",
@@ -743,7 +743,7 @@
       "target": "lmx-dev/kernel-draft/tests/expression-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/expression-reference.txt",
       "previousActiveSha256": "3b5dbc070f3378a1b630e89b883c4c21a49541a5b0286829d02f9cc5fc115bd6",
-      "sha256": "a94b0c5a1a4e0510b491e28af7ac731edc6d7156f92ac8015b368f068060ab74"
+      "sha256": "e725c5327cc4555bd2f35d16508ceb4266d6ddb4c3c62c3b1ef88701b2a18d53"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/expression.lm2",
@@ -1325,7 +1325,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/binding.lm2",
       "previousActiveSha256": "9c8b072bdac453ec3194e272e9a73f59d6253c7514aa804f61b14542d12cb294",
-      "sha256": "e2c7908b49be240e36376fcabd767efd81baa19d3282d71e07cd935a9f84c676"
+      "sha256": "ff649dd229868803fb2e631cfd90ac38cd04f82d015441817b1e2a7dee7c4951"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding_control.lm2",
@@ -2026,7 +2026,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/expression-reference.txt",
       "previousActiveSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
-      "sha256": "a94b0c5a1a4e0510b491e28af7ac731edc6d7156f92ac8015b368f068060ab74"
+      "sha256": "e725c5327cc4555bd2f35d16508ceb4266d6ddb4c3c62c3b1ef88701b2a18d53"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression.lm2",

@@ -30,7 +30,7 @@ LowerCallback:
             Memory\address\free(actuals)
             if: status = 0
                 out :@LowerText unit\synthetic
-                if: LowerOut\text_word_to_int\add(out "external:\n    carrier :@LmxCallback\n    lmx_callback_release:\n        if: carrier = 0\n            return\n        e :@Ctx carrier\\context\n") != 0 || LowerOut\text_text_start_bytes_indent_to_int\indented(out made\prefix 0U made\prefix\used 4U) != 0 || LowerOut\text_bytes_count_to_int\add(out made\body\bytes made\body\used) != 0 || LowerOut\text_word_to_int\add(out "        c.lm_ctx_free(e)\n        c.free(carrier)\n") != 0
+                if: LowerOut\text_word_to_int\add(out "external:\n    carrier :@LmxCallback\n    lmx_callback_release:\n        if: carrier = 0\n            return\n        lm_e :@Ctx carrier\\context\n") != 0 || LowerOut\text_text_start_bytes_indent_to_int\indented(out made\prefix 0U made\prefix\used 4U) != 0 || LowerOut\text_bytes_count_to_int\add(out made\body\bytes made\body\used) != 0 || LowerOut\text_word_to_int\add(out "        c.lm_ctx_free(lm_e)\n        c.free(carrier)\n") != 0
                     status := 2
             LowerRef\job_to_int\release(made)
             if: status = 0

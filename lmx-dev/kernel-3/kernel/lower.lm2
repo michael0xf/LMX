@@ -460,7 +460,7 @@ Lower:
             while: place < count
                 given :@@ (cast: (@@) places[place])
                 before :size_t out\used
-                if: LowerOut\text_word_to_int\add(out "s\\formal_") != 0 || LowerOut\text_number_to_int\write(out place) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
+                if: LowerOut\text_word_to_int\add(out "lm_s\\formal_") != 0 || LowerOut\text_number_to_int\write(out place) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
                     return: 2
                 valued :size_t out\used
                 if: Lower\arena_slot_to_int\value_text(arena given out) != 0
@@ -478,7 +478,7 @@ Lower:
                         reference_at :int LowerRef\job_lmx_to_int\index(job method_value)
                         if: reference_at < 0
                             return: 2
-                        if: LowerOut\text_word_to_int\add(out "s\\formal_") != 0 || LowerOut\text_number_to_int\write(out place) != 0 || LowerOut\text_word_to_int\add(out " := e\\methods[") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) reference_at)) != 0 || LowerOut\text_word_to_int\add(out "],\n") != 0
+                        if: LowerOut\text_word_to_int\add(out "lm_s\\formal_") != 0 || LowerOut\text_number_to_int\write(out place) != 0 || LowerOut\text_word_to_int\add(out " := lm_e\\methods[") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) reference_at)) != 0 || LowerOut\text_word_to_int\add(out "],\n") != 0
                             return: 2
                         unit\owners[at]\context_init := 1
                 else:
@@ -519,6 +519,9 @@ Lower:
             if: shaped != 0 && shape_was_known = 1
                 return: Lower\job_slot_rule_to_int\refuse(job 0 "owner_shape_revalidation_failed")
             job\own := made
+            clashed :int Lower\job_to_int\reserved(job)
+            if: clashed != 0
+                return: clashed
             if: unit\owners[made]\number != 0U
                 defaulted :int Lower\job_owner_to_int\defaults(job made)
                 if: defaulted != 0
@@ -562,6 +565,27 @@ Lower:
             if: grouped != 0
                 return: grouped
             return: LowerCallback\job_to_int\release(job)
+        # the words of the CODE of the method that the lowered text reserves: every name the lowerer writes into a method (the parameters lm_e and lm_s, the variables lm_v, lm_s, lm_t,
+        # lm_r, lm_x and lm_spare of the calls, the labels lm_cf) begins with lm_, so a word of the CODE that begins with it, a local lm_x beside the generated lm_x<N>, would be
+        # written twice; the words of the lists the walk read in the CODE are looked at, and the first such word is the refusal generated_name_clash at its slot. 0, or 1
+        reserved:
+            binding :@BindingWalk job\grouping\binding
+            arena :@KernelArena binding\arena
+            list :size_t 0U
+            while: list < binding\list_count
+                row :@BindingList (binding\lists + list)
+                if: row\coded != 0
+                    at :size_t 0U
+                    while: at < row\count
+                        field :@BindingField (binding\fields + (row\first + at))
+                        word :@KernelLmx Names\arena_slot\lookup(arena field\slot)
+                        if: word != 0 && length(word) >= 3U
+                            letters :@char (cast: (@char) word\storage)
+                            if: letters[0] = 'l' && letters[1] = 'm' && letters[2] = '_'
+                                return: Lower\job_slot_rule_to_int\refuse(job field\slot "generated_name_clash")
+                        at := at + 1U
+                list := list + 1U
+            return: 0
         # the header of a group, the parameters its methods take and the result they give, once for the group: the context, the signature record
         # of the shape of its owner, then the TYPE of the result written after return
         header:
@@ -570,13 +594,13 @@ Lower:
             arena :@KernelArena binding\arena
             out :@LowerText unit\bodies
             unit\owners[owner]\header_start := out\used
-            if: LowerOut\text_word_to_int\add(out "e :@Ctx\n") != 0
+            if: LowerOut\text_word_to_int\add(out "lm_e :@Ctx\n") != 0
                 return: 2
             # the signature record of the shape of the owner: its formals are the places of the DATA, its result the value the method gives
             shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit owner)
             if: shape_owner = 0
                 return: Lower\job_slot_rule_to_int\refuse(job 0 "owner_shape_unknown")
-            if: LowerOut\text_word_to_int\add(out "s :@") != 0
+            if: LowerOut\text_word_to_int\add(out "lm_s :@") != 0
                 return: 2
             named :int LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_")
             if: named = 1
@@ -930,7 +954,7 @@ Lower:
             if: index >= unit\owners[at]\count
                 return: Lower\job_slot_rule_to_int\refuse(job slot "place_form")
             if: lexical = 0
-                if: LowerOut\text_word_to_int\add(out "s\\formal_") != 0
+                if: LowerOut\text_word_to_int\add(out "lm_s\\formal_") != 0
                     return: 2
             else:
                 if: LowerCall\job_number_to_int_lexical\frame(job at) != 0

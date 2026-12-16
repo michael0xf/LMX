@@ -34,10 +34,25 @@ LowerDraftCheck:
             if: name = 0
                 Platform\text\line("-")
                 return: 0
-            spelled :@char (cast: (@char) Memory\count_size\allocate(length(name) + 1U 1U))
+            # a byte of the name that is no printable character is written as \xNN: the census is a text, and a node named by a control code must not put that byte into it
+            spelled :@char (cast: (@char) Memory\count_size\allocate(4U * length(name) + 1U 1U))
             if: spelled = 0
                 return: 1
-            Memory\destination_source_count\copy(spelled name\storage length(name))
+            bytes :@char (cast: (@char) name\storage)
+            digits :@char "0123456789abcdef"
+            size_t: taken := 0U, filled := 0U
+            while: taken < length(name)
+                letter :size_t (cast: (size_t) (cast: (uchar) bytes[taken]))
+                if: letter < 32U || letter > 126U
+                    spelled[filled] := '\\'
+                    spelled[filled + 1U] := 'x'
+                    spelled[filled + 2U] := digits[letter / 16U]
+                    spelled[filled + 3U] := digits[letter % 16U]
+                    filled := filled + 4U
+                else:
+                    spelled[filled] := bytes[taken]
+                    filled := filled + 1U
+                taken := taken + 1U
             Platform\text\line(spelled)
             Memory\address\free(spelled)
             return: 0

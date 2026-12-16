@@ -2058,3 +2058,28 @@ probe:
 declaration z :int 3 -> variable input 0 0
 declaration z: -> variable local 0 2 0
 name z -> variable input 0 0
+== address_of_method 151 149 0
+probe:
+    p :int 1
+    q :int 2
+    f:
+        int: a
+        int: b
+        return: int
+    return: int
+    run:
+        r :@ @(f)
+        return: 0
+declaration p :int 1 -> variable input 0 0
+declaration q :int 2 -> variable input 0 1
+declaration r: -> variable local 0 4 0
+name f -> structure 0 2
+== group_declaration_at_probe 61 113 0
+probe:
+    @: p q
+    return: int
+    run:
+        return: 0
+declaration @: -> variable input 0 0
+declaration p -> variable input 0 0 0
+declaration q -> variable input 0 0 1

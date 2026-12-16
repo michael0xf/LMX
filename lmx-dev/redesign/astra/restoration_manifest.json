@@ -1969,7 +1969,7 @@
       "target": "lmx-dev/kernel-3/kernel/binding.lm2",
       "sourceSha256": "5a909f8aa9c03e390fd1c3ecec42cfa1681fa8a0e0614b7ea7011a92811dbd37",
       "action": "copied_for_migration",
-      "activeSha256": "d3fc7d258d2713c9dbf755ee300c4417afa8be8b0c3b0e494b1568f6c3c9ab4a",
+      "activeSha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c",
       "activeDiffersFromArchive": true
     },
     {
@@ -2745,7 +2745,7 @@
       "target": "lmx-dev/kernel-3/tests/binding-reference.txt",
       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
       "action": "copied_for_migration",
-      "activeSha256": "f415ba21e9e9658e5e899bb233d66e3aa30e7d8542a644477f699abedcf9c1b4",
+      "activeSha256": "08176788ce5428f4090cb70586d618fcdbe260b3d70903cdfa080eada97d070b",
       "activeDiffersFromArchive": true
     },
     {
@@ -2849,7 +2849,7 @@
       "target": "lmx-dev/kernel-3/tests/expression-reference.txt",
       "sourceSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
       "action": "copied_for_migration",
-      "activeSha256": "e897bdf1cf5b348f76fc0097a55d5e607b5e415bc7a6378281d540bf2db7fee5",
+      "activeSha256": "e3ef2dbc546fc645f628be3f6995c32aa300b54617ee453408a1e14a1e2ff81f",
       "activeDiffersFromArchive": true
     },
     {
@@ -3657,7 +3657,7 @@
       "target": "lmx-dev/kernel-draft/kernel/binding.lm2",
       "sourceSha256": "e86be6173bcbd88277c24ac032ffc6638eab274ee8d4b4bac1c9db6395a67541",
       "action": "copied_for_migration",
-      "activeSha256": "d3fc7d258d2713c9dbf755ee300c4417afa8be8b0c3b0e494b1568f6c3c9ab4a",
+      "activeSha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c",
       "activeDiffersFromArchive": true
     },
     {
@@ -4433,7 +4433,7 @@
       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
       "sourceSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
       "action": "copied_for_migration",
-      "activeSha256": "f415ba21e9e9658e5e899bb233d66e3aa30e7d8542a644477f699abedcf9c1b4",
+      "activeSha256": "08176788ce5428f4090cb70586d618fcdbe260b3d70903cdfa080eada97d070b",
       "activeDiffersFromArchive": true
     },
     {
@@ -4537,7 +4537,7 @@
       "target": "lmx-dev/kernel-draft/tests/expression-reference.txt",
       "sourceSha256": "3b5dbc070f3378a1b630e89b883c4c21a49541a5b0286829d02f9cc5fc115bd6",
       "action": "copied_for_migration",
-      "activeSha256": "e897bdf1cf5b348f76fc0097a55d5e607b5e415bc7a6378281d540bf2db7fee5",
+      "activeSha256": "e3ef2dbc546fc645f628be3f6995c32aa300b54617ee453408a1e14a1e2ff81f",
       "activeDiffersFromArchive": true
     },
     {
@@ -5449,7 +5449,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2",
       "sourceSha256": "9330b006052c80a93ba0bc5bf587d94e1469f4a418c944dbeebfc30d984c3d37",
       "action": "copied_for_migration",
-      "activeSha256": "d3fc7d258d2713c9dbf755ee300c4417afa8be8b0c3b0e494b1568f6c3c9ab4a",
+      "activeSha256": "42dcb48bfc21d664f1df8239750046cb8395fc54466eecf6296ca90631e7a48c",
       "activeDiffersFromArchive": true
     },
     {
@@ -6225,7 +6225,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
       "action": "copied_for_migration",
-      "activeSha256": "f415ba21e9e9658e5e899bb233d66e3aa30e7d8542a644477f699abedcf9c1b4",
+      "activeSha256": "08176788ce5428f4090cb70586d618fcdbe260b3d70903cdfa080eada97d070b",
       "activeDiffersFromArchive": true
     },
     {
@@ -6329,7 +6329,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt",
       "sourceSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
       "action": "copied_for_migration",
-      "activeSha256": "e897bdf1cf5b348f76fc0097a55d5e607b5e415bc7a6378281d540bf2db7fee5",
+      "activeSha256": "e3ef2dbc546fc645f628be3f6995c32aa300b54617ee453408a1e14a1e2ff81f",
       "activeDiffersFromArchive": true
     },
     {

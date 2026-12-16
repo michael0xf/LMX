@@ -73,3 +73,35 @@ Then the census after D2 for the count of `declaration_form` (expected near 0) a
   address of a place is lowered?
 - **Q3.** `declaration_name:occurrence` for a second declaration of one word at one level (the semantics keeps both places, `(i)name` selects, and the lowered C has no name for the second): accepted as the
   refusal until a suffix rule for local places is decided, or is there a rule for it already that I have not found?
+
+## 6. The lead's decisions of 16 December and what the code (slice S7) does
+
+**The principle (the lead):** the representation may differ from the dense `[n]T` of the semantics only where no accepted program can observe the difference. Separate locals in written order are invisible
+as long as every form that observes the layout is refused exactly. **This is a temporary representation with exact refusals; the semantics' dense group remains the target**, and the Array form, written
+after the synthetic call writer (S4), is its own slice that removes the refusal.
+
+- **Q1: Option B now**, the dense array after S4.
+- **Q2: no assertion.** The layout is unobservable while the observing forms refuse, and an L1 static-assert form would be new machinery. The DATA adjacency is by construction: `LowerUnit arena_owner_text_to_int shape_raw`
+  writes all the `formal_<i>` fields in the order of the DATA first and the `fcell_<i>` fields after them, and says so in its comment.
+- **Q3: yes**, `declaration_name:occurrence` until a suffix rule is decided. The code checks the NAMEs of ONE group against each other (the case a group writes by itself); a word repeated across two declarations
+  of one level is not checked by the group writer, and stays the ambiguous-name refusal of Binding when the word is used.
+
+**The refusals (exact set, `kernel3_group_array_pending` and its neighbours):**
+
+| form that observes the layout | where it is refused |
+| --- | --- |
+| the address of an item of a CODE group of two or more names, `@first` or `@second` (the first item, which a comma ended, included) | the operand writer: `kernel3_group_array_pending`, by the slots of the items that the group writer keeps in a table of the job (`Lower job_slot_to_int kept` and `grouped`); a group of one name keeps no slot and its address is written (a single name has no neighbor to observe) |
+| the address of a place of a DATA group | already `kernel3_place_address_pending` (a place of the DATA, a group above, a module) |
+| pointer arithmetic from one element to another | needs an address: refused with the address |
+| the group as an Array value, `length` or an index over it | a group has no name of its own in CODE (the TYPE word is the only one), so there is no spelling of it; a path through the group word of a DATA is as it was |
+
+A group head that is no word (`declaration_form:head`), an item that is neither a NAME nor `name := value` (`declaration_form:item_form`, `:item_name`) and a word twice in one group
+(`declaration_name:occurrence`) are refused with their own words. The writer is `Lower job_root_indent_to_int declaration_items`; `declaration` hands every list of the class `grouped` to it.
+
+**The cases** (`tests/lower-run-reference.txt`, all with values except the one that must stay refused): `group_two_names_with_values` 21, `group_names_then_assigned` 20, `group_item_uses_the_earlier_one` 6,
+`group_with_a_call_value` 7, `group_multiline` 6, `group_of_record_pointers` 5, and `group_item_address` (1 if it were lowered; refused `kernel3_group_array_pending`, which the comparer pins).
+
+**A defect found by the gate of S7 and its repair (16 December, 06:19).** The first version counted the names of the group through Binding (`group_frame` and `declares`); that count does not see the items that a
+comma ended (the expression a comma ends is wrapped in a group of its own, and its NAME is not a cell of the Frame), so a group of two names counted one, and `group_item_address`, the case that must stay refused,
+was lowered (`void * step = &second;`). It was the case written for exactly this check, and the gate caught it. The repair keeps the slot of every item of a group of two or more names at the moment the group is
+written, and the operand writer asks that table, which is exact for every item and independent of the state of the walk. Cases added: `group_first_item_address` (refused) and `group_single_item_address` (4).

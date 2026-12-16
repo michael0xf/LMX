@@ -2854,7 +2854,7 @@ Binding:
                         alias := walk\slot
                         alias_container := walk\container
                     if: member_kind = Binding\denotes\structure
-                        model_member := (cast: (@KernelLmx) walk\slot@)
+                        model_member := (cast: (@KernelLmx) (walk\slot)@)
                 if: found_last = 0
                     missing := slot
             Binding\walk_held_to_int\restore(walk held)

@@ -37,16 +37,15 @@ Operand:
             while: at < length(data)
                 if: Operand\arena_slot_to_lmx\descriptor(arena slots + at) = name
                     return: 1
-                # the group lmx: K1 K2 declares each of its names as a descriptor of the lmx input, so the looked-up name is one of them
+                # the group lmx: K1 K2 declares each of its names as a descriptor of the lmx input, so the looked-up name is one of them: the body is looked at first, a name that none of the
+                # groups holds needs no word of any head to be asked
                 if: Printer\arena_place\field(arena slots + at) = Printer\field\frame
-                    group_head :@KernelLmx Names\arena_slot\lookup(arena slots + at)
-                    if: Types\arena_word_lmx_to_int\test(arena group_head) != 0
-                        body :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
-                        i :size_t 0U
-                        while: i < length(body)
-                            if: Names\arena_slot\lookup(arena (cast: (@@) body\storage) + i) = name
-                                return: 1
-                            i := i + 1U
+                    body :@KernelLmx (cast: (@KernelLmx) (slots + at)@)
+                    i :size_t 0U
+                    while: i < length(body) && Names\arena_slot\lookup(arena (cast: (@@) body\storage) + i) != name
+                        i := i + 1U
+                    if: i < length(body) && Types\arena_word_lmx_to_int\test(arena Names\arena_slot\lookup(arena slots + at)) != 0
+                        return: 1
                 at += 1U
             return: 0
     ---

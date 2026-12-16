@@ -648,6 +648,11 @@ Types:
         test:
             if: arena = 0 || word = 0
                 return: 0
+            # the closed set puts the structure TYPE on the spelling lmx alone (the aliases are byte, sbyte and ssize_t), so a spelling of another length or of other bytes is no lmx: told
+            # by its length and three bytes, where the search of the namespace costs a lookup of a name for each of its 33 fields
+            letters :@char (cast: (@char) word\storage)
+            if: length(word) != 3U || letters[0] != 'l' || letters[1] != 'm' || letters[2] != 'x'
+                return: 0
             system_type :@KernelLmx Types\arena_spelling\system(arena word)
             if: system_type = 0
                 return: 0

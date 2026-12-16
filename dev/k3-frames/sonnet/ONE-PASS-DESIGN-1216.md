@@ -89,10 +89,18 @@ storage of a path is reallocated.
 
 ### 2.3 The append rules (each from the table of signs: priority, rightward, threshold, uses)
 
-The strength of a node on the spine is a function of its name and its slot count, so no flag is stored in the graph: an infix
-node (two slots) has the priority of its sign; a prefix node (one slot) has the threshold of its sign; a conditional has 15. A
-one-slot node among the proper ancestors of the last operand is always a prefix node (a suffix node is complete when it is made,
-and becomes the last operand, never an ancestor of it). The rule "ascend through the parent while it pops" below is the loop
+**The layout of a unary use** (fable_pc, FABLE-UNARY-SIDE-1216; the author, 4 December: «унарные операторы должны быть одной формой из
+разрешенных (без right или без left)»). Every operation has the two positions left and right, and a unary use skips one of them: a prefix
+use is `[skipped, x]`, a suffix use `[x, skipped]`, a two-sided use `[left, right]`. The skipped position is the record that
+`Graph arena_parent_count create` already gives every slot (the absent pointer TYPE), which is also what tells an empty position while
+an operation waits. "One or two operands" counts the operands that are there. The names `++var` and `var++` stay names of methods
+(semantics 14.2): the walk chooses them by the sign and the side.
+
+The strength of a node on the spine is a function of its name and what its positions hold, so no flag is stored in the graph: a node
+named by the step `\` has the priority of the step whatever its first position holds (a leading `\` is the lexical scope, part of the
+path, not a prefix sign); a conditional (three positions, named `?`) has 15; any other node whose left position is skipped is a prefix
+node and has the threshold of its sign; any other has the priority of its sign. A suffix node is complete when it is made and becomes
+the last operand, so it never stands among the ancestors of it. The rule "ascend through the parent while it pops" below is the loop
 `Expression walk_priority_rightward_to_int reduced`, written on parents instead of a stack.
 
 ```text
@@ -104,12 +112,12 @@ value v        hole waits  ->  fill the hole;  v.parent := the node
                nothing waits -> v is appended to the list as the root of a NEW expression   ("a value after a value")
                last := v
 
-prefix sign    like a value: an operation with one empty operand; hole := its slot 0
+prefix sign    like a value: an operation whose left position is skipped; hole := its position 1
                (a prefix sign when nothing waits begins a new expression: f(a -b) has two actuals, a and (-b))
 
 suffix sign    needs last and nothing waiting (else E7);   t := last
                ascend:  while parent(t) is not the list and strength(parent(t)) >= priority(sign):  t := parent(t)
-               wrap t in a new one-slot node in place of t;  last := the new node
+               wrap t in a new node [t, skipped] in place of t;  last := the new node
 
 infix sign     needs last and nothing waiting (else E7);   t := last
                ascend:  while parent(t) is not the list and pops(parent(t), sign):  t := parent(t)
@@ -304,6 +312,12 @@ the share of methods, until calls, paths and the three receivers are in.
    Lowered count: 2366 or more, text of the L1 unit unchanged (the old path is fed by `Flatten`).
    Not in 1a: the raw list of exception 4 and the depth modifier are written with the first form that needs them, with their own cases.
 
+   **First slice (written, to run in a window):** `kernel/operations.lm2` (the append rules, `OperationList` in `layout.lm2`) and
+   `tests/onepass_check.lm2`. The test reads the sources of `expression-reference.txt` as `ExpressionCheck` does, and for every list of
+   the CODE that Expression grouped and that holds no square, depth modifier, word that names an operation or sign without a node, it
+   reads the same fields a second time with Operations, giving each sign the use that Expression's node says, and compares the two trees
+   in the notation of `ExpressionCheck`. That tests the order of the reductions alone; the fixity from the characters is the next slice.
+
 **Stage 1b: the reader writes the records.** The reader writes the literal records, the `{T value}` records and the declared values
 itself (2.4), and the pass of Builder over the finished graph (`graph`, `settle`, `literal`) goes, so that there are not two passes.
 Acceptance: the printed graph of the corpus unchanged where the TYPE is known back and up, the cells that stay counted and printed
@@ -366,7 +380,25 @@ pass goes (4, stage 1b); the walk is plain recursion (3.1); `Flatten` is removed
 **Open**: the shape of the depth modifier in the graph (`.(E)op` is one Structure headed `.`: does the infix operation keep its operands
 inside it, or stand beside it?); whether the members of a path hold the names as written or ready pointer records at read time (9).
 
-## 9. Not verified
+## 9. Evidence, and what is not verified
+
+**Evidence from a scratch prototype** (Python, run before the order to write only L2; never committed, deleted). The append rules of
+2.3 on the parents were run beside a port of the stack grouping of Expression (`operation`, `question`, `colon`, `operand`, `finish`,
+`reduce`, `reduced`), on the same tokens with the same fixity: on every sequence of up to five tokens out of seventeen (1.42 million,
+prefix, infix and suffix signs, `?`, `:`) and on 400 000 random sequences of 6 to 14 tokens the two gave the same trees; the rule of the
+refusal differed only where two faults stand together (a question mark that waits, then a sign). The claim of 2.3 that a node with
+the left position skipped is the only kind that waits among the ancestors held in every run. On the 73 cases of
+`expression-reference.txt` that a prototype with the fixity from adjacency could read, 55 gave the expected tree. **The other 18 are
+not faults of the rules:** eight references contradict grammar §3.2 and are to be **rewritten from the rule, quoted**: `prefix_power`
+(`- a ** b`), `group_power` (`(- a) ** b`), `prefix_chain` (`- - a`), `prefix_not_bitnot` (`! ~ a`), `prefix_increment` (`++ a`),
+`suffix_then_value` (`a ++ b`), `suffix_end` (`a --`), `minus_binary` (`a -b`, expected `(- a b)`; grammar line 408: `f(a -b)` is two
+arguments): "A unary operation always adjoins its operand: neither a space nor a line break may stand between them" and `1 +2`
+"contains a separate `1` and unary `+2`, not addition"; likewise, found by reading, `call_one_sum` (`f(a -b)`) and `cast_minus`
+(`cast: int - 1`). Two are refusals by class (`refuse_type_product`, `refuse_assign_a_type`): the reader groups, the walk refuses.
+Three print a glued sign inside the atom (`suffix_deref_word`, `address_then_deref_word`, `address_glued_then_step`), which `Flatten`
+rebuilds. The rest were artifacts of the prototype's own reading of a head colon or of a line continuation.
+
+**Not verified:**
 
 * How `lower.lm2` writes each conversion (where a cast is inserted and where C converts alone): 3.4 rests on `start` and has to be checked against the writers.
 * The exact set of fields the contexts keep about adjacency (`leading`, `based`, `squared`, the `Fields flag` group): 2.3 needs the neighbours of every sign, and I read the names and comments of the methods, not all their bodies.

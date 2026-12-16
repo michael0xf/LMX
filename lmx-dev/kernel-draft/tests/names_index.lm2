@@ -94,6 +94,26 @@ NamesIndexCheck:
                 return: 21
             if: Names\arena_stride_to_int\verify(arena 1U) != 0
                 return: 22
+            # 7. the mark of a prepared root: none before the first preparation, one at a time for a root, found by its root, and dropped with the tables
+            first :@KernelLmx arena\root
+            second :@KernelLmx Types\arena_to_ref_lmx\structure(arena)
+            if: first = 0 || second = 0 || first = second || OperatorRegistry\arena_root_to_ref_mark\find(arena first) != 0 || OperatorRegistry\arena_root_to_ref_mark\find(arena 0) != 0
+                return: 23
+            mark :@KernelRootMark OperatorRegistry\arena_root_to_ref_mark\make(arena first)
+            if: mark = 0 || mark\root != first || mark\registry != 0 || OperatorRegistry\arena_root_to_ref_mark\find(arena first) != mark || OperatorRegistry\arena_root_to_ref_mark\make(arena first) != mark
+                return: 24
+            mark\registry := second
+            other :@KernelRootMark OperatorRegistry\arena_root_to_ref_mark\make(arena second)
+            if: other = 0 || other = mark || other\root != second || OperatorRegistry\arena_root_to_ref_mark\find(arena first) != mark || OperatorRegistry\arena_root_to_ref_mark\find(arena second) != other
+                return: 25
+            held :@KernelRootMark OperatorRegistry\arena_root_to_ref_mark\find(arena first)
+            if: held = 0 || held\registry != second
+                return: 26
+            if: Names\arena_to_int\forget(arena) != 0 || OperatorRegistry\arena_root_to_ref_mark\find(arena first) != 0 || OperatorRegistry\arena_root_to_ref_mark\find(arena second) != 0
+                return: 27
+            again :@KernelRootMark OperatorRegistry\arena_root_to_ref_mark\make(arena first)
+            if: again = 0 || again\root != first || again\registry != 0
+                return: 28
             Memory\address\free(spellings)
             Memory\address\free(addresses)
             return: 0

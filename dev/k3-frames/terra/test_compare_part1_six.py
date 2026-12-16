@@ -94,14 +94,14 @@ class ComparePart1SixTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare(self.report, self.baseline, self.head)
 
-    def test_lower_run_reference_is_tiled_to_its_28_cases(self):
+    def test_lower_run_reference_is_tiled_to_its_31_cases(self):
         names, sha = lower_run_reference(REPO_ROOT / self.baseline["lowerRunReference"]["path"])
-        self.assertEqual(len(names), 28)
+        self.assertEqual(len(names), 31)
         self.assertEqual(sha, self.baseline["lowerRunReference"]["sha256"])
         passing = sorted(set(names) - set(self.baseline["cases"]["lower_run"]["failures"]))
-        self.assertEqual(passing, ["and_goes_on_at_a_true_left", "and_stops_at_a_false_left", "bump_leaves_the_caller_place", "bump_through_a_declaration", "char_literals", "declared_value_in_the_entry", "fact_keeps_the_caller_place", "fact_through_a_declaration", "fill_shares_the_frame", "float_literal", "hex_and_octal", "lexical_place_with_the_frame", "lexical_place_without_a_frame", "named_actual_effect_order", "omitted_input_takes_the_active_value", "or_goes_on_at_a_false_left", "or_stops_at_a_true_left", "recursion_on_the_shared_place", "recursion_with_a_copy", "ref_default_in_the_entry", "string_literal", "sum_literals", "sum_nested_actual", "sum_through_doubled"])
+        self.assertEqual(passing, ["and_goes_on_at_a_true_left", "and_stops_at_a_false_left", "bump_leaves_the_caller_place", "bump_through_a_declaration", "char_literals", "declared_value_in_the_entry", "fact_keeps_the_caller_place", "fact_through_a_declaration", "fill_shares_the_frame", "float_literal", "hex_and_octal", "lexical_place_with_the_frame", "lexical_place_without_a_frame", "named_actual_effect_order", "omitted_input_takes_the_active_value", "or_goes_on_at_a_false_left", "or_stops_at_a_true_left", "record_declared_after_its_use", "record_formal_in_the_shape", "record_result_through_a_call", "recursion_on_the_shared_place", "recursion_with_a_copy", "ref_default_in_the_entry", "string_literal", "sum_literals", "sum_nested_actual", "sum_through_doubled"])
         result = compare(self.report, self.baseline, self.head)
-        self.assertEqual(result["lowerRunReference"], {"cases": 28, "sha256": sha})
+        self.assertEqual(result["lowerRunReference"], {"cases": 31, "sha256": sha})
 
 
 if __name__ == "__main__":

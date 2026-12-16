@@ -1331,7 +1331,9 @@ LowerRef:
             return: (cast: (int) at)
     ---
     # the owner of a group that stands above the method being lowered, from the contract Binding makes of its DATA (its places are the formals, its shape is captured, no frame
-    # text is written for it); -1 where memory is short, below it a refusal
+    # text is written for it); -1 where memory is short, below it a refusal. A group the unit already holds as an owner whose shape is known is not asked of Binding again: the
+    # contract of its DATA is read from the graph, which does not change while the unit is lowered, and it was checked when the owner was registered, so the lookup is the
+    # index of the owner (every place of a lexical group that a method names asks for it, and the contract costs a walk of the whole DATA of the group each time)
     job_group_to_int:
         job :@LowerJob
         group :@KernelLmx
@@ -1340,6 +1342,12 @@ LowerRef:
         owner:
             if: job = 0 || job\grouping = 0 || job\grouping\binding = 0 || group = 0
                 return: -2
+            if: job\unit != 0
+                held :size_t 0U
+                while: held < job\unit\owner_count
+                    if: job\unit\owners[held]\data = group && job\unit\owners[held]\shape_known = 1
+                        return: (cast: (int) held)
+                    held := held + 1U
             data :@BindingData Binding\walk_data_to_ref_data\facts(job\grouping\binding group)
             if: data = 0
                 return: -1

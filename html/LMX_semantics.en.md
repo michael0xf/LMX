@@ -583,7 +583,7 @@ A declaration executed inside an expression follows ordinary declaration and typ
 <a id="operand-receiver"></a>
 ### 6.2. User operations and grouping
 
-A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. An `operatorPriority` field in DATA does not make a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
+A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. A registration takes effect from its place onward: the reader uses only registrations already encountered, back and up, as the walker uses only declarations already encountered; before it the word is an ordinary name, so `a plus b` there is three values. An `operatorPriority` field in DATA does not make a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
 
 A storage record in `sys.operators` contains `operation :@`, the ordinary method’s address, and `template :lmx`, a reference to its form Structure. Template fields `left :int` and `right :int` describe the sides: 0/1 is prefix, 1/0 suffix, and 1/1 two-sided; 0/0 is not an operator. One method may have several registrations. Automatic type and depth arguments are not operand sides. The translator obtains registration addresses before execution; native L2 does not look them up by string names.
 
@@ -1166,7 +1166,7 @@ The selected implementation supplies the initial value for a new place of its ow
 
 The caller’s locals do not override this source. When the place has neither a ready value nor an initializer, dynamic filling may be available if permitted. Without an admissible source the place remains uninitialized.
 
-An input's `required` checks explicit supply during call selection. In CODE, it checks that same fact for the current call when execution reaches the statement. Initialization does not replace an explicit argument; [§17.3.10](#required-receiver) gives the full contract.
+An input's `required` checks explicit supply during call selection. For a direct call the translator refuses a call that does not supply a `required` input, at every level, native L2 included: it is the program's own requirement written in the source, and nothing is emitted for it into native code. Through a reference, compiled L3 and the interpreter check it before CODE; native L2 does not. In CODE, it checks that same fact for the current call when execution reaches the statement. Initialization does not replace an explicit argument; [§17.3.10](#required-receiver) gives the full contract.
 
 <a id="declaration-arguments"></a>
 ### 7.7. Passing a declaration for later execution

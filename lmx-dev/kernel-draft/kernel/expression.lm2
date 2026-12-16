@@ -92,7 +92,9 @@ Expression:
             refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "**" Operand\uses\infix 131 1 0 Expression\kinds\other)
             refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "~" Operand\uses\prefix 0 0 130 Expression\kinds\bitwise)
             refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "!" Operand\uses\prefix 0 0 140 Expression\kinds\logical)
-            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "@" Operand\uses\prefix 0 0 140 Expression\kinds\address)
+            # the address binds before the dereference, which binds before the step (LMX_semantics 3.x: @x@ is (@x)@): the prefix @ waits for its argument with the strength 160 (its threshold),
+            # the suffix @ is an operation of priority 155, and the step is 150, as the suffixes ++ and -- are
+            refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "@" Operand\uses\prefix | Operand\uses\suffix 155 0 160 Expression\kinds\address)
             # the step of a path, and the dereference of what follows it, bind as the suffixes do, and tighter than every prefix
             refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "\\" Operand\uses\infix | Operand\uses\prefix 150 0 140 Expression\kinds\step)
             refused := refused + Expression\walk_text_uses_priority_rightward_threshold_kind_to_int\rows(walk "++ --" Operand\uses\prefix | Operand\uses\suffix 150 0 140 Expression\kinds\increment)
@@ -142,7 +144,11 @@ Expression:
             if: Printer\arena_place\field(arena slot) = Printer\field\square
                 return: squared()
             if: Printer\arena_place\operator(arena slot) = 0
-                return: Expression\walk_slot_to_ref_word\row(walk slot)
+                # a word that names an operation has the row of its operation; an atom that Binding classed as an operation and that no word names the operation of is a sign the data grammar
+                # does not know as one (the word @ is a word byte), and it is a row of the table of signs by its name, as any sign is
+                word_row :@ExpressionSign Expression\walk_slot_to_ref_word\row(walk slot)
+                if: word_row != 0 || Printer\arena_place\field(arena slot) != Printer\field\atom
+                    return: word_row
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             i :size_t 0U
             while: i < walk\sign_count

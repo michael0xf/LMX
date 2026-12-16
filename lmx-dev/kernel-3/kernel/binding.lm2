@@ -723,6 +723,21 @@ Binding:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: name = 0
                 return: 0
+            # the word @ alone is one positional rule (the lead's ruling of 16 December 2026): the data grammar makes @ a word byte, no sign, and spacing never changes a sign, so in a VALUE
+            # position it is the sign of the operation, the suffix behind a value, (x)@, and the prefix where no value stands before it and a value follows, @ x; in a TYPE position (the TYPE
+            # of a cast, of a sizeof) and where it stands alone, sizeof(@) or return: @, it is the TYPE of the bare pointer
+            if: walk\typing = 0 && Printer\arena_name_word\equals(arena name "@") != 0
+                signing :int 0
+                if: top\prev = Operand\class\value
+                    signing := 1
+                following_at :size_t Binding\arena_list_at_to_size_t\after(arena top\list top\next)
+                if: signing = 0 && following_at < length(top\list)
+                    following :@@ ((cast: (@@) top\list\storage) + following_at)
+                    following_shape :int Printer\arena_place\field(arena following)
+                    if: following_shape = Printer\field\literal || following_shape = Printer\field\group || following_shape = Printer\field\frame || (following_shape = Printer\field\atom && Printer\arena_place\operator(arena following) = 0)
+                        signing := 1
+                if: signing != 0
+                    return: sign()
             # a word written with a prefix of its own (@(N)x, [3]int) is read by what it is a TYPE of: nothing in it is a reference
             if: Printer\arena_name\composite(arena name) != 0
                 value()
@@ -2273,6 +2288,12 @@ Binding:
         # -1 where memory is short
         lookup:
             arena :@KernelArena walk\arena
+            # a dereference is written glued behind a word, `value@` (postfix @): the marks the word starts with are applied first, as the line above says, and the one it ends with after
+            # them, so the word looked up is the stem between them
+            if: length(word) > 1U && Builder\word\ats(word) < length(word) && ((cast: (@char) word\storage)[length(word) - 1U]) = '@'
+                word := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
+                if: word = 0
+                    return: -1
             ats :size_t Builder\word\ats(word)
             tail :@KernelLmx word
             if: ats != 0U && ats < length(word)

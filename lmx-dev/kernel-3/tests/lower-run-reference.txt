@@ -891,3 +891,68 @@ Other:
     return: int
     keep:
         return: 2
+== deref_word_local 7 96
+probe:
+    return: int
+    run:
+        int: cell := 7
+        p :@int @cell
+        return: p@
+== address_then_deref 5 78
+probe:
+    return: int
+    run:
+        int: cell := 5
+        return: @cell@
+== deref_group_place 6 167
+holder:
+    target :@int
+    return: int
+    read:
+        return: (target)@
+probe:
+    return: int
+    run:
+        int: cell := 6
+        return: holder\read(@cell)
+== deref_input_word 8 165
+holder:
+    target :@int
+    return: int
+    read:
+        return: target@
+probe:
+    return: int
+    run:
+        int: cell := 8
+        return: holder\read(@cell)
+== deref_assigned 9 161
+holder:
+    target :@int
+    store:
+        target@ := 9
+probe:
+    return: int
+    run:
+        int: cell := 3
+        holder\store(@cell)
+        return: cell
+== deref_group_assigned 9 163
+holder:
+    target :@int
+    store:
+        (target)@ := 9
+probe:
+    return: int
+    run:
+        int: cell := 3
+        holder\store(@cell)
+        return: cell
+== deref_local_assigned 9 114
+probe:
+    return: int
+    run:
+        int: cell := 3
+        p :@int @cell
+        p@ := 9
+        return: cell

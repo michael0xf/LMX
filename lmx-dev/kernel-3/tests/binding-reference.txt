@@ -2194,3 +2194,48 @@ probe:
         arena :@int 0
         return: 0
 declaration arena :@int 0 -> variable local 0 1 0
+== postfix_word 63 110 0
+probe:
+    @int: p
+    return: int
+    run:
+        return: p@
+declaration @int: -> variable input 0 0
+declaration p -> variable input 0 0 0
+name p@ -> variable input 0 0 0
+== postfix_address_word 64 111 0
+probe:
+    @int: p
+    return: int
+    run:
+        return: @p@
+declaration @int: -> variable input 0 0
+declaration p -> variable input 0 0 0
+name @p@ -> variable input 0 0 0
+== postfix_unknown_word 51 19 0
+probe:
+    return: int
+    run:
+        return: q@
+refused B1 0 1 0 0
+== postfix_local 81 180 0
+probe:
+    @int: p
+    return: int
+    run:
+        y :@int p
+        return: y@
+declaration @int: -> variable input 0 0
+declaration p -> variable input 0 0 0
+declaration y: -> variable local 0 2 0
+name p -> variable input 0 0 0
+name y@ -> variable local 0 2 0
+== postfix_group 65 109 0
+probe:
+    @int: p
+    return: int
+    run:
+        return: (p)@
+declaration @int: -> variable input 0 0
+declaration p -> variable input 0 0 0
+name p -> variable input 0 0 0

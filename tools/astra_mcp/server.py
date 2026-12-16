@@ -157,7 +157,7 @@ class Server:
                 self.state = "initializing"
                 self.respond(request_id, result={"protocolVersion": self.version, "capabilities": {"tools": {}},
                     "serverInfo": {"name": getattr(self.backend, "implementation", "astra-mcp-stdlib"), "version": "1.2.0"},
-                    "instructions": "Current LMX document rules and restored JS syntax checks. "
+                    "instructions": "Current LMX document rules and native kernel-3 syntax checks (the JS parser only highlights the site). "
                                     "Unsupported syntax is reported separately; parsing is not semantic admission. "
                                     "Other backend gates remain unchanged."})
                 return

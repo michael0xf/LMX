@@ -86,7 +86,8 @@ def create_server(runner) -> FastMCP:
                          closure: str = "", entry: str = "") -> dict:
         """Check source without executing its body/tests or compiling machine code.
 
-        New sources under src/ or lmx-dev/ automatically use python-bootstrap. syntax parses; static validates
+        The syntax of a source under lmx-dev/ or src/ is checked by the native kernel-3 parser while its pin is fresh; the answer
+        names the producer. Otherwise the Python bootstrap answers and names the state of the native checker. static validates
         the bootstrap subset (including C lowering in memory, discarded); translate publishes C and a closure
         manifest. A nearby bootstrap-check.json declares the source closure and entry; entry may also be given
         explicitly. The supported subset is not full sys\\check. No entry is guessed. This source-only route

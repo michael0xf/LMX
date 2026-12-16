@@ -252,6 +252,20 @@ class Runner:
     def run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "",
             entry: str = "", target: dict | None = None, catalogue: bool = True,
             keep_runs: int | None = None, held_lock: bool = False) -> dict:
+        # check:syntax of lmx-dev/ and src/ is answered by the native kernel-3 parser while its pin is fresh; otherwise the
+        # Python bootstrap answers, and the answer names the state the native route was in.
+        from . import native_syntax
+        native = native_syntax.route(self.root, operation, file)
+        if native is not None and native["state"] == "fresh":
+            return native_syntax.check(self.root, file, native)
+        answer = self._run(operation, file, cancel, closure, entry, target, catalogue, keep_runs, held_lock)
+        if native is not None:
+            answer["nativeSyntax"] = native
+        return answer
+
+    def _run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "",
+             entry: str = "", target: dict | None = None, catalogue: bool = True,
+             keep_runs: int | None = None, held_lock: bool = False) -> dict:
         cancel = cancel or Event()
         if keep_runs is not None and (type(keep_runs) is not int or keep_runs < 1):
             raise ValueError("keep_runs must be a positive integer, or None for unlimited")

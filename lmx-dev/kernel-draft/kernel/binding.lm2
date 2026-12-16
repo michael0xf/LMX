@@ -487,6 +487,7 @@ Binding:
             frame\pathats := 0
             frame\path_first := 0U
             frame\ended := 0
+            frame\suffixed := 0
             frame\operating := 0
             frame\held_kind := 0
             frame\held_slot := 0
@@ -563,6 +564,10 @@ Binding:
                 return: 0
             field\class := frame\prev
             field\after := frame\prev
+            # a postfix operation is an operation to the fields around it and leaves a value
+            if: frame\suffixed != 0
+                field\class := Operand\class\operation
+                frame\suffixed := 0
             # the word that ends a path and names a TYPE is a value to the step that selects it, and leaves a TYPE
             if: frame\ended != 0
                 field\class := Operand\class\value
@@ -784,7 +789,12 @@ Binding:
             # or after a postfix ++ or --, (p)@ (a word takes a glued @ into its own atom, x@); in a TYPE position (the TYPE of a cast, of a sizeof) and everywhere else it is the TYPE, which an operation refuses (E7) or an actual list counts
             if: walk\typing = 0 && Printer\arena_name_word\equals(arena name "@") != 0
                 if: Binding\arena_list_at_to_int\suffix(arena top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
-                    return: sign()
+                    outcome :int sign()
+                    # a postfix operation leaves a value: what stands before the next field, and the class of the group that this field ends, is a value (an item that a comma ended, (p)@, is a value of
+                    # its list), while the field itself is the operation it is (logged)
+                    top\prev := Operand\class\value
+                    top\suffixed := 1
+                    return: outcome
             # a word written with a prefix of its own (@(N)x, [3]int) is read by what it is a TYPE of: nothing in it is a reference
             if: Printer\arena_name\composite(arena name) != 0
                 value()

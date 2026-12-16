@@ -7,8 +7,8 @@ include: "<stddef.h>"
 # L1Graph reads and L1Unit prints as C (P2). A method that calls a method, and every form this step does not lower, is refused by the
 # rule that names the form, the slot of it written into the refusal of the walk of Binding.
 #
-# No recursion over the graph is written here (the bootstrap does not digest it): the expression being written is read with a stack of
-# what is left to write (a node, or a byte, which the stack holds as a number past a million), and the statements with a stack of the
+# No recursion over the graph is written here: a graph is as deep as its source, which the stack of the C does not bound. The expression being written is
+# read with a stack of what is left to write (a node, or a byte, which the stack holds as a number past a million), and the statements with a stack of the
 # lists that are open (the list, the root of it that comes next, and the indent of its lines).
 Lower:
     # a byte on the stack of the text of an expression: a number past a million, the byte being what is left of it

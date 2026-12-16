@@ -25,7 +25,7 @@
       "target": "lmx-dev/bootstrap/README.md",
       "sourceSha256": "b4a377de7460407cafaf034edffe0d6e17d8d36045141493c4489f9a8398cb2b",
       "action": "copied_for_migration",
-      "activeSha256": "c171ab92071000d29fb611f6eb0128cc1162dd1d704df723c61b0206155368ac",
+      "activeSha256": "7dcb5a5cf27238240e65b978810e750c5dcead2099c955b5baefd0d8138497ed",
       "activeDiffersFromArchive": true
     },
     {
@@ -57,24 +57,24 @@
       "target": "lmx-dev/bootstrap/batch.py",
       "sourceSha256": "9281460c783a05a5fb9bad5f0c100af10f6b961cda7d8891b2457f3dee6dbbed",
       "action": "copied_for_migration",
-      "activeSha256": "9281460c783a05a5fb9bad5f0c100af10f6b961cda7d8891b2457f3dee6dbbed",
-      "activeDiffersFromArchive": false
+      "activeSha256": "15c6e6a776aef8a4e23d4c3925789649f8afae041cb013c578ccb6a972db99f6",
+      "activeDiffersFromArchive": true
     },
     {
       "source": "lmx-dev/old/bootstrap/batch_fork.py",
       "target": "lmx-dev/bootstrap/batch_fork.py",
       "sourceSha256": "571cea2fb650774fd618d01645e2ac4cb95507677b44421dcc092c26228757a5",
       "action": "copied_for_migration",
-      "activeSha256": "571cea2fb650774fd618d01645e2ac4cb95507677b44421dcc092c26228757a5",
-      "activeDiffersFromArchive": false
+      "activeSha256": "12b7af5c96e5ae752e4fac78d621d284328360ebfd29a60bb88f2506182baee6",
+      "activeDiffersFromArchive": true
     },
     {
       "source": "lmx-dev/old/bootstrap/bootstrap.py",
       "target": "lmx-dev/bootstrap/bootstrap.py",
       "sourceSha256": "62679a38ff4e251cc338f4ebe03eedbb0df464a0173708557d18fbbef4349596",
       "action": "copied_for_migration",
-      "activeSha256": "62679a38ff4e251cc338f4ebe03eedbb0df464a0173708557d18fbbef4349596",
-      "activeDiffersFromArchive": false
+      "activeSha256": "ff7211e7060167e530c438f43b160acafffe3814aee9120cc7fa8fd819734188",
+      "activeDiffersFromArchive": true
     },
     {
       "source": "lmx-dev/old/bootstrap/catalogue.py",
@@ -1161,8 +1161,8 @@
       "target": "lmx-dev/bootstrap/tests/test_batch.py",
       "sourceSha256": "eb0713a8e7a423d437a4dfe6bb572655ca8b85125718337731482d1c1dfc758e",
       "action": "copied_for_migration",
-      "activeSha256": "eb0713a8e7a423d437a4dfe6bb572655ca8b85125718337731482d1c1dfc758e",
-      "activeDiffersFromArchive": false
+      "activeSha256": "a0c0254300563c5eac314296a5784eb1088d3d716eb991773d7c446218016cb0",
+      "activeDiffersFromArchive": true
     },
     {
       "source": "lmx-dev/old/bootstrap/tests/test_batch_fork.py",
@@ -1177,7 +1177,7 @@
       "target": "lmx-dev/bootstrap/tests/test_bootstrap.py",
       "sourceSha256": "412f585df74fa1c95d2be9e5810eb6c4d5d4198e6213d9977cbc9b98acf06f17",
       "action": "copied_for_migration",
-      "activeSha256": "28d574a41effccce863618497c6039839316636ef1a4290279c0cae368a0ab9b",
+      "activeSha256": "82481e618df33a4a1a7f2a606a3dc96a8b65b221de74f3388457b478c84f2337",
       "activeDiffersFromArchive": true
     },
     {
@@ -2273,7 +2273,7 @@
       "target": "lmx-dev/kernel-3/kernel/lower.lm2",
       "sourceSha256": "81d1e0142146bfda22137c97d59497c86ba97e30a5cb7bbfc0cba722a8772066",
       "action": "copied_for_migration",
-      "activeSha256": "b28e5baf36aa7746b419295bd04a8f67488e938adcbdb20f0b0bb02247ce4193",
+      "activeSha256": "524fdfda9539ad48928c5f84b44b2609483f55339271e0492fee4221a3c6f803",
       "activeDiffersFromArchive": true
     },
     {
@@ -3961,7 +3961,7 @@
       "target": "lmx-dev/kernel-draft/kernel/lower.lm2",
       "sourceSha256": "a1a2a9040b10715101d35f51bc7efec819993b10933d88afdb2453a85a502394",
       "action": "copied_for_migration",
-      "activeSha256": "b28e5baf36aa7746b419295bd04a8f67488e938adcbdb20f0b0bb02247ce4193",
+      "activeSha256": "524fdfda9539ad48928c5f84b44b2609483f55339271e0492fee4221a3c6f803",
       "activeDiffersFromArchive": true
     },
     {
@@ -5753,7 +5753,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower.lm2",
       "sourceSha256": "9932a91f3c99a79eb7954cee6f121086b8637d92057c362befbc232482866d5e",
       "action": "copied_for_migration",
-      "activeSha256": "b28e5baf36aa7746b419295bd04a8f67488e938adcbdb20f0b0bb02247ce4193",
+      "activeSha256": "524fdfda9539ad48928c5f84b44b2609483f55339271e0492fee4221a3c6f803",
       "activeDiffersFromArchive": true
     },
     {

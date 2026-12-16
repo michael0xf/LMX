@@ -83,6 +83,8 @@ spacing and registered forms"; the reader has adjacency and spacing in hand, and
 
 ### 2.2 State: the stack of contexts, nothing beside the graph
 
+**Superseded by section 10** (the reader is written new and small; `Operations` is not hooked into `Fields`). What follows says what the append rules need; section 10 gives the records.
+
 The stack of contexts exists (`fields.lm2`, "a stack of contexts, so the depth of a source never takes the depth of the C stack").
 A context for a list gets three more fields, freed with the context: `last` (the most recently completed operand, 0 at the start
 of an expression), `hole` (the node and the index of the one empty operand that waits, 0 when none waits), `wait_depth` (a `.(E)`
@@ -296,8 +298,8 @@ There are two seams. The reader changes the **graph**; the walk changes the **wr
 `cast`, `sizeof` or `length` with the rest. So the measure of progress is **the share of expressions written by the new walk**, not
 the share of methods, until calls, paths and the three receivers are in.
 
-**Stage 1a: the reader builds operations (the main line).**
-1. A module `Operations` holds the append rules of 2.3 (about 400 lines) and is called by `Fields` when a field is appended.
+**Stage 1a: the reader builds operations (the main line).** *Section 10 replaces the hook of point 1 and the order of 1a and 1b: the new reader comes first, then the rules, then the records.*
+1. A module `Operations` holds the append rules of 2.3 (about 400 lines) and is called by `Fields` when a field is appended. (Superseded: it is called by the new reader, section 10.)
 2. `Flatten`: the in-order text of an operation graph back into the flat fields the old Binding reads (a composite name for a glued
    prefix, the atoms of a path, the squares), built per method only for the methods the old path still writes. About 150 lines.
 3. Printer prints operations in operator form.
@@ -411,3 +413,135 @@ rebuilds. The rest were artifacts of the prototype's own reading of a head colon
 * How a glued prefix is stored today (composite name) in every case; `Flatten` has to rebuild exactly that.
 * The share of expressions per form: estimated by pattern from the sources (stage 0), not counted by the kernel.
 * Whether any consumer other than the Lowerer reads Expression's nodes (the census, the L1 checks): I counted accessor calls in `lower*.lm2` only.
+
+## 10. Addendum: the reader is written new and small (16 December, evening)
+
+**Order** (Opus, from fable_pc, FABLE-ELEMENTARY-READER-1216; the author: «вот следовали бы вы архитектуре с такой же дотошностью»). `Operations` is not hooked
+into `Fields`. The one-pass reader is written new and small, **beside the old one**; the append rules of 2.3 are its core. The old reader stays until the trees are
+equal; then `scan.lm2` (1602 lines), `parser.lm2` (1772), `fields.lm2` (1447) and Builder's pass (852), about 5 700 lines, go. This section replaces 2.2 and the
+hook of stage 1a; sections 3 to 9 stand.
+
+### 10.1 Why the present reader is big, and why the new one need not be
+
+The present reader has 12 records with 169 fields (`P0Stream` 65, `P0Layout` 24, `P0Context` 23, ...), because it can stop at any byte and go on when more bytes
+arrive (`parse_begin`, `parse_append`, `parse_continue`). No kernel module does that: `parser_service.lm2:102` hands over the whole text (`parse_borrowed`), and
+nothing in `kernel/` calls the other entries or `parse_file`; only `tests/p0_colon.lm2`, `tests/parser_set.lm2` and `tests/parser_stream.lm2` read a text in parts (to check that every split
+gives the whole). With the text whole nothing is carried between calls, and the look-back and look-up of CORE §8 are positions in the text and the chain of open
+lists. Grammar-check row 12 (portions in streaming reading) holds trivially; the cases that only split a text into parts fall away.
+
+### 10.2 The two records
+
+```text
+Reader                                           # one per read: where the pass stands (12 fields)
+    text :@char, end :size_t                       # the bytes, borrowed, and where they end
+    at :size_t, line :size_t                       # the position, and the number of the line it is on
+    arena :@KernelArena, scratch :@KernelArena     # the graph; the scratch of the open lists, freed at the end
+    open :@ReadList                                # the list on top; the others are reached by `below`
+    columns :@size_t, column_count :size_t, column_room :size_t
+                                                   # the columns that made the levels: one run, a bracket's levels after its base
+    code :int, fault :size_t, message :@char       # the refusal: its code, its position, its words (line and column are counted from the position once, when reported)
+
+ReadList                                         # one per open list: a level, a bracket, a head's body, a run (14 fields)
+    below :@ReadList                               # the list under it
+    kind :int, closer :char                        # root, body, declaration, bracket or run; the sign a bracket waits for
+    head :@KernelLmx                               # the name its Structure takes (a Frame's head, or the parts of a composite), 0 for a group
+    level :size_t                                  # its first level: an index into `columns`
+    values :@@, names :@@KernelLmx, count :size_t, room :size_t      # the roots read so far, each with its name
+    last :@, holder :@KernelLmx, waiting :@KernelLmx                  # the append rules (2.3): the last operand, the operation that holds it, the one that waits for an operand
+    segment :size_t, mark :int                     # the first root of the segment a `;` has not wrapped; something stands since the last separator
+    line :size_t                                   # the line it was opened on
+```
+
+Why each field, and what is **not** kept (a reason is asked for every further field):
+
+| Field | Reason |
+| --- | --- |
+| `text`, `end`, `at` | the whole text is in hand; every look-ahead (the next line's level, the end of a quote) is a position in it, and a nested document is a range of the same text |
+| `line` (reader and list) | a colon Frame opened on the line being read is a **short form**, the one `;` closes; on a later line it is a vertical body, where `;` parts segments (grammar 2.3). One number each, no flag to clear |
+| `columns`, `column_count`, `column_room` | a deeper indent opens one level whatever its width, a dedent must come back to a column that made a level (code 17); a bracket's first indented line gives its level 0, so a bracket starts a fresh run after its base and truncates back at its closer |
+| `open`, `below` | the stack of open lists; "up" in CORE §8 |
+| `kind`, `closer` | `closer` tells a bracket from a level and what closes it; `kind` tells how a list ends: a body by a dedent, a fence, a blank line, `;` (short) or the end; a **declaration** body (`name :T value`) also by a comma; a **run** by the first space or sign |
+| `head` | a Frame's name, or the composite name (the Structure of the parts) of a run |
+| `level` | which line starts close the list (a level above it) and where a bracket's columns begin |
+| `values`, `names`, `count`, `room` | the roots of the open list: a Structure has its length at its close, so they wait in scratch, as `P0Body` does (the only part of the old state this keeps) |
+| `last`, `holder`, `waiting` | the append rules; the position of `last` in `holder`, and the empty position of `waiting`, are found by looking at its two or three slots, so the old `index` and `slot` go |
+| `segment`, `mark` | `;` wraps the roots since `segment` into one anonymous Structure; a separator with nothing since the last one (`mark` = 0) writes a skipped position; one number and one bit replace the field flags (`separated`, `semicolon`, `closed`, `skipped`, `comma`, `colon`, `prefix`, `blank`, `inactive`) that existed because the grouping came later |
+| `code`, `fault`, `message` | one `refuse(reader, code, at, message)`; the codes of the old reader (1, 4, 5, 6, 8, 13, 17, 18, 19, 20, 23 to 27, 29 to 31, 33) arrive for the same texts at the same places |
+
+**Not kept**: the layout line pass (`P0Layout`, 24 fields), the events and the pending delimiter (the next line's level is **peeked**), the queue of comments (`P0Comment`: a
+comment line goes where the peeked level of the next content line says), the stream in a stream (`P0Stream.under`), the fence and quote states (`P0Fence`, `P0Quoted`: a block
+text, a raw comment and a quoted token are **one scan** from start to end in a local function), the soft and hard levels (`hard` is read only by `join`, whose loop closes the same
+levels either way), the contexts' flags (`expect_field`, `headless`, `closed`, `returned`, `prefix_chain`, `after_count`, `implicit`, `depth_end`, `suffix`, `prefixing`, `disabled`, `leading`, `first`):
+each answered a question the old reader had to ask because it read without looking back.
+
+### 10.3 The one loop
+
+```text
+read(reader):                                    # the whole text, from `at` to `end`
+    push(reader, root)
+    while reader.code = 0 and reader.at < reader.end:
+        if reader.at is the start of a line:  line_start(reader)
+        else:                                 element(reader)
+    finish(reader)                               # the end: close every list; a bracket still open is refused
+
+line_start(reader):                              # the only place that reads columns and dots (grammar 2.4 to 2.7)
+    a blank line            close the lists to the root (an open ( or [ : refuse 5), restart `columns`; a `;` segment ends
+    `***` / `===` at col 0  one scan to the closing fence: a raw comment (a `#` field) or a block text (one field)
+    a comment-only line     placed in the list that the next content line's level, peeked, says
+    level := the dots, or the place of the indent in `columns` (a deeper indent pushes, a dedent pops; no match: refuse 17)
+    close the lists whose level is above `level`;  a jump of more than one level: refuse 13
+    a deeper line after a scalar opens an anonymous body; a body that had a tail on its opening line gets one anonymous body for its later lines
+    `---` or dots alone     close down to its level; opens an anonymous body where the next line, peeked, is one level deeper
+element(reader):                                 # whatever stands at the position
+    skip spaces and tabs
+    end of line   at := past it; line += 1       (a short form stays open: the next line_start decides)
+    '#'           a comment to the end of the line; glued to a head or an opening bracket: the Structure is disabled, its name takes the #
+    ',' ';'       separator(reader):  close the expression (nothing may wait: E7);  ';' closes the innermost short body, else wraps the segment;  mark = 0: a skipped position
+    '(' '[' '{'   push a bracket list; glued after a value it is a call, an index, a part of a composite head (a run)
+    ')' ']' '}'   the top must be the bracket that this closes (else refuse 33); close it; give its Structure to the list below
+    '"' '\'' ... one scan to the closing quote (raw runs, escapes); marks in a string: `read_range` on each, the same reader called again
+    ':'           glued after a value: that value is the head of a new body (push); spaced before a type glued to it: a single declaration (a declaration body whose first
+                  field is the name before it); otherwise an atom
+    otherwise     a unit: a run of pieces with no space between them (a word, a number, a series of `@`, a sign, a path step, `.(E)`, brackets);
+                  a value goes to `give`; a sign goes to Operations by adjacency (prefix, infix, suffix; the four exceptions of 2.3)
+give(reader, value):  Operations value (2.3): fill the waiting operand, or append the value as the root of a new expression
+close(reader):        nothing may wait (E1, E4, E7); wrap the last segment if `;` made segments; make the Structure (`Graph arena_parent_count create`, `parent` of
+                      each Structure root, the names); give it to the list below as one value, named `head`
+```
+
+The loop reads each byte once to build. What it looks at beside the byte it is on is **local and bounded**: the end of a line, the level of the next content line, the closing fence of a block text or a quote.
+There is no pre-scan for the matching closer of a bracket (the old `Scan paren`/`bracket` find it first, once per bracket, and cost the depth over again): a bracket is a list on the stack, and its closer closes it.
+A bracket the closer of which is missing is found at the end of the input or at a blank line, as the old reader does.
+
+### 10.4 Where each form lives
+
+| Form (grammar) | Where | State it uses |
+| --- | --- | --- |
+| levels by dots or indent, blank line, `---`, a line of dots (2.4, 2.6) | `line_start` | `columns`, `level`, `below` |
+| comment lines, `#name` disabled (2.7) | `line_start` peek; `element` | none |
+| `head:` with a tail, vertical body, the wrap of the later lines (2.1, 2.4) | `element` colon, `line_start` | a `body` list, `line` |
+| `;` and `,`, skipped positions, trailing separators (2.3) | `separator` | `segment`, `mark`, `line` |
+| `( [ {`, calls, indexes, the adjacency of `a[i]` and `a [i]` (2.5) | `element` bracket | `closer`, `level`, `columns` base |
+| strings, chars, numbers, raw quotes, block texts, raw comments (1.3, 1.4, 2.7) | local scans | none |
+| marks `{...}` and marks in strings (2.8) | a bracket with `closer = '}'` (levels from zero); `read_range` in strings | the same two records |
+| composite heads, `@`, `[n]@(m)T`, `(Model): p`, paths, `.(E)op` (4, 5, 6.1) | the run | `kind = run`, `head` |
+| single declaration `x :T value` (4.1, 6.2) | `element` colon | `kind = declaration`; the record at 1b |
+| signs, `?` and `:`, the path step (3) | Operations | `last`, `holder`, `waiting` |
+| refusals | `refuse` | `code`, `fault`, `message` |
+
+### 10.5 The plan, with its gates
+
+The reader is written **by forms**, and a form it does not yet write is **refused as such** (a code of its own, `99`, never a tree that differs): the number of records it reads equal only grows, and a record read wrongly is a failure at once.
+
+* **Oracles, all existing.** (a) `parser-set-reference.txt` (1100 records, each parsed, built by Builder and printed by `GraphDump`, or `REFUSED code line:column`), `parser-stream-reference.txt` (150), `parser-output-reference.txt` (10), each read **whole**; (b) `parser_random.lm2`, 16 seeds of 64 sources **written from the rules** with their expected dump (independent of the old reader) and the round trip through `sys\toLmx`; (c) the 192 modules of the kernel: the printed graph of each, old reader and new, equal; (d) the census at the end: lowered at least 2368, text of the L1 unit unchanged. A new test, `tests/reader_check.lm2`, runs (a) and (c) for the new reader and prints three numbers: equal, refused as not yet written, wrong (must be 0).
+* **R0, no operations: the graph the old reader writes** (atoms, literal spellings, composite names, Frames), then Builder as it is. Order of forms: (1) root, levels by indent, atoms, `head:`, comments, blank lines; (2) brackets, calls, `,` and `;`, skipped positions; (3) dots, `---`, delimiters, the wrap; (4) strings, chars, numbers, raw quotes, block and raw comment fences; (5) composite heads, squares, paths; (6) single declarations, `.(E)`, `#name`; (7) Mix marks and marks in strings; (8) the rest of `rules`. Gate for each form: wrong = 0 on (a) and (b), then (c) for the modules that use only the forms written.
+* **R1, the rules in.** The append rules of 2.3 (`kernel/operations.lm2`, written and checked against Expression's grouping on the 73 cases) are called by `give` and by the signs; `Flatten` prints the operations as the old atoms and composites; the 232 reference records that print a sign as an atom are rewritten from the rule, each with its quote (the plan of 5, (c)); `onepass_check` compares the trees with Expression's over the corpus.
+* **R2, the records.** Literals and the declared values are written as they are read; Builder's pass goes (5, stage 1b).
+* **R3, the switch.** `parser_service` calls the new reader; the old one is kept until the trees are equal over (a) to (d); then the removal above, with the tests that only split a text into parts.
+
+### 10.6 What I have not verified, and what is open
+
+* **The behaviour that is the old reader's, not the grammar's** (the author: «берите поведение старого парсера за эталон»): the placement of comment lines among levels (the old rule: "those indented deeper than the event go into the deeper bodies still open, in order, until one that does not"), the time a `---` or a line of dots acts, the width of a Mix mark as part of an indent, the first indented line of a bracket as its level 0. I read these in `parser.lm2` and reproduce them by peeking instead of queueing; whether each comes out the same is what the gates test, form by form.
+* **The run** (composite heads): the old reader decides the pieces of a head with five scans (`compact_piece`, `base_follows`, `counter_after`, `head_base`, `explicit_frame`). I have read their callers, not yet all their bodies; the run here is the same decisions taken by looking back and at the next byte, and form (5) of R0 is where it is proved or not.
+* **A composite head against an operation**: `@Model` after `:` is a TYPE head (a composite name), and `@x` in an expression is the prefix operation. The reader cannot tell `return: @P0Document` (a type) from `p := @x` (an address) by position alone; R0 writes the composite as the old reader does, and R1 writes the operation and lets `Flatten` rebuild the composite, so the walk decides by the role, as 2.4 says of a forward TYPE.
+* **Size**: about 1 500 lines for the reader and 420 for the rules, an estimate from the forms above, not a count.

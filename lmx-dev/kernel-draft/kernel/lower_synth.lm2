@@ -39,11 +39,40 @@ LowerSynth:
                 start := stop + 1U
             return: here
     ---
-    # the call of callee, given the texts of its actuals for the first places in the order of their declaration: the lines of the call at indent in the
-    # body of the job, the result in lm_r<site> where the method gives one; 0 written, 1 where it is refused, 2 where memory is short
+    # The lowerer resolves a synthetic library target. Binding's common
+    # DATA contract maker reads it once for this site in the live walk; the
+    # wrapper frees that contract on success and on every refusal.
     job_callee_site_indent_to_int:
         job :@LowerJob
         callee :@KernelLmx
+        size_t: site indent
+        actuals :@@char
+        count :size_t
+        return: int
+        planned:
+            if: job = 0 || job\unit = 0 || job\grouping = 0 || job\grouping\binding = 0
+                return: 1
+            binding :@BindingWalk job\grouping\binding
+            target :@KernelLmx 0
+            if: callee != 0
+                target := callee\parent
+            data :@BindingData Binding\walk_data_to_ref_data\facts(binding target)
+            if: data = 0
+                return: 2
+            result :int 0
+            if: data\known = 0
+                result := Lower\job_slot_rule_to_int\refuse(job 0 "synthetic_target_shape_unknown")
+            else:
+                result := LowerSynth\job_callee_data_site_indent_to_int\call(job callee data site indent actuals count)
+            Binding\data_to_int\free(data)
+            return: result
+    ---
+    # the call of callee, given the texts of its actuals for the first places in the order of their declaration: the lines of the call at indent in the
+    # body of the job, the result in lm_r<site> where the method gives one; 0 written, 1 where it is refused, 2 where memory is short
+    job_callee_data_site_indent_to_int:
+        job :@LowerJob
+        callee :@KernelLmx
+        data :@BindingData
         size_t: site indent
         actuals :@@char
         count :size_t
@@ -53,8 +82,7 @@ LowerSynth:
             binding :@BindingWalk job\grouping\binding
             arena :@KernelArena binding\arena
             out :@LowerText job\body
-            container :@KernelLmx callee\parent
-            found :int Lower\job_data_to_int\owner(job container)
+            found :int LowerRef\job_target_data_slot_to_int\owner(job callee\parent data 0)
             if: found = -1
                 return: 2
             if: found < 0
@@ -67,7 +95,7 @@ LowerSynth:
                 return: Lower\job_slot_rule_to_int\refuse(job 0 "synthetic_actuals")
             # Do not reuse an active caller frame for a new synthetic call.
             # Fresh frames, default suppression and required need one new lowering.
-            if: number != 0U
+            if: number != 0U || unit\owners[at]\count != 0U
                 return: Lower\job_slot_rule_to_int\refuse(job 0 "kernel3_separate_invocation_frames_pending")
             if: number != 0U
                 if: LowerCall\job_number_to_int\frame(job number) != 0
@@ -106,11 +134,12 @@ LowerSynth:
                     return: 2
                 which := which + 1U
             # the call: its result into a variable of the TYPE the method gives
-            result_type :@KernelLmx Lower\arena_data_to_lmx\returned(arena container)
             if: LowerOut\text_count_to_int\spaces(out indent) != 0
                 return: 2
-            if: result_type != 0
-                if: LowerCall\lm_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :") != 0 || LowerOut\text_lmx_to_int\add(out result_type) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0
+            if: data\answer = Binding\answers\present
+                if: data\result_head = 0
+                    return: Lower\job_slot_rule_to_int\refuse(job 0 "target_shape_unknown")
+                if: LowerCall\lm_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :") != 0 || LowerOut\text_lmx_to_int\add(out data\result_head) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0
                     return: 2
             pathed :int LowerCall\arena_lmx_to_int\path(arena callee out)
             if: pathed = 1
@@ -275,7 +304,7 @@ LowerSynth:
             actuals[2] := count_text\bytes
             job\call_count := job\call_count + 1U
             k :size_t job\call_count
-            made :int LowerSynth\job_callee_site_indent_to_int\call(job callee k indent actuals 3U)
+            made :int LowerSynth\job_callee_site_indent_to_int\planned(job callee k indent actuals 3U)
             Memory\address\free(actuals)
             LowerOut\text_to_int\release(offset_text)
             LowerOut\text_to_int\release(levels_text)

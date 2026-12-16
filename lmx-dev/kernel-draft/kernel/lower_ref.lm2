@@ -1297,7 +1297,7 @@ LowerRef:
                     Memory\address\free(actuals)
                     LowerOut\text_to_int\release(scratch)
                     return: 2
-            called :int LowerSynth\job_callee_site_indent_to_int\call(made method 1U 8U actuals count)
+            called :int LowerSynth\job_callee_site_indent_to_int\planned(made method 1U 8U actuals count)
             Memory\address\free(actuals)
             LowerOut\text_to_int\release(scratch)
             if: called != 0
@@ -1346,7 +1346,7 @@ LowerRef:
                 LowerOut\text_to_int\release(key)
                 LowerOut\text_to_int\release(bridge)
                 return: 2
-            called := LowerSynth\job_callee_site_indent_to_int\call(made record_callee 1U 12U row_actuals 1U)
+            called := LowerSynth\job_callee_site_indent_to_int\planned(made record_callee 1U 12U row_actuals 1U)
             if: called != 0
                 LowerRef\job_to_int\release(made)
                 Memory\address\free(row_actuals)
@@ -1362,7 +1362,7 @@ LowerRef:
             row_actuals[0] := "arena"
             row_actuals[1] := key\bytes
             row_actuals[2] := bridge\bytes
-            called := LowerSynth\job_callee_site_indent_to_int\call(made row_callee 2U 8U row_actuals 3U)
+            called := LowerSynth\job_callee_site_indent_to_int\planned(made row_callee 2U 8U row_actuals 3U)
             Memory\address\free(row_actuals)
             LowerOut\text_to_int\release(key)
             LowerOut\text_to_int\release(bridge)
@@ -1458,7 +1458,7 @@ LowerRef:
             given[0] := variable\bytes
             job\call_count := job\call_count + 1U
             site :size_t job\call_count
-            looked :int LowerSynth\job_callee_site_indent_to_int\call(job lookup site indent given 1U)
+            looked :int LowerSynth\job_callee_site_indent_to_int\planned(job lookup site indent given 1U)
             LowerOut\text_to_int\release(variable)
             Memory\address\free(given)
             if: looked != 0

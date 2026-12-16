@@ -3533,6 +3533,22 @@ Binding:
             if: result\kind != Binding\denotes\method && result\kind != Binding\denotes\operator
                 return: 0
             return: Binding\walk_slot_to_lmx\data(walk result\target)
+        # the Structure that owns the place a variable result denotes, the one rule for those that come after the walk (the lowerer names the record of a place, and the cell its Entry publishes the
+        # record in, by it): the Structure whose level the word was found in. The container of the result is the Structure that holds the slot, which is a declaration group of the DATA (`int: calls`)
+        # where the word was declared in one; the owner is the first Structure at or above the container that is the group of the walk or one of the groups above it, the levels a word is looked
+        # up in; the container itself where none is, 0 where the result is no variable
+        owner:
+            if: result = 0 || result\kind != Binding\denotes\variable
+                return: 0
+            up :@KernelLmx result\container
+            while: up != 0
+                own :@KernelLmx walk\group
+                while: own != 0
+                    if: own = up
+                        return: up
+                    own := own\parent
+                up := up\parent
+            return: result\container
     ---
     walk_result_to_int:
         walk :@BindingWalk

@@ -1109,7 +1109,7 @@ Lower:
                         return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_place_address_pending")
                     holder :@KernelLmx binding\group
                     if: result\place != Binding\stands\input
-                        holder := result\container
+                        holder := Binding\walk_result_to_lmx\owner(binding result)
                     return: Lower\job_slot_result_holder_to_int\place(job slot result holder)
                 if: result\place != Binding\stands\local && result\place != Binding\stands\field
                     return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")

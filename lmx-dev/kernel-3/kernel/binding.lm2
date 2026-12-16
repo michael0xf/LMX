@@ -3531,6 +3531,10 @@ Binding:
         # short. A Frame after a \ is a step of a path, which declares nothing unless it ends a TYPE written as a path
         count:
             arena :@KernelArena walk\arena
+            # the declarations of a level that the index of the translation holds are read from it, not scanned again (walk_level_coded_to_ref_index)
+            indexed :@BindingLevelIndex Binding\walk_level_coded_to_ref_index\served(walk level coded)
+            if: indexed != 0
+                return: Binding\walk_index_word_occurrence_to_size_t\answer(walk indexed word occurrence)
             room :size_t 8U
             stack :@BindingScan (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
             if: stack = 0
@@ -3608,6 +3612,293 @@ Binding:
                     total := total + 1U
             Memory\address\free(stack)
             return: total
+    ---
+    # The index of the declarations of a level of a DATA, which the scan above reads again for every use: what that scan finds in the level and in the bodies of its modifiers, in the order it finds it, made
+    # once from the graph for the whole translation and kept in its work by the address of the level. The scan reads the walk in one place alone, the open lists in which a bare pointer group in an operand
+    # position is looked for (walk_container_at_to_int operand): the index is made and served only while none of them is a container it reads, and the scan runs as it always did where it cannot be
+    walk_level_coded_to_ref_index:
+        walk :@BindingWalk
+        level :@KernelLmx
+        coded :int
+        return: @BindingLevelIndex
+        # the index of level for the scan of the DATA (coded 0), found or made; 0 where it cannot be served: the CODE of a method (the open lists of the walk are its containers), the DATA of the group that
+        # the walk is binding (it is an open list while its DATA is bound), a walk with no work to keep it in, another target, an open list that is one of its containers, or no memory
+        served:
+            work :@BindingWork walk\work
+            if: work = 0 || level = 0 || coded != 0
+                return: 0
+            if: walk\coded = 0 && level = walk\group
+                return: 0
+            found :@BindingLevelIndex Binding\walk_level_coded_to_ref_index\find(walk level coded)
+            if: found = 0
+                found := Binding\walk_level_coded_to_ref_index\made(walk level coded)
+            if: found = 0
+                return: 0
+            if: found\target != walk\target || Binding\walk_level_index_to_int\held(walk found) != 0
+                return: 0
+            return: found
+        # the index of level in the table of the work, 0 where there is none
+        find:
+            work :@BindingWork walk\work
+            if: work\levels = 0
+                return: 0
+            slots :@@ work\levels
+            at :size_t ((Names\address_to_size_t\hash((cast: (@) level)) + (cast: (size_t) coded)) & work\level_mask)
+            while: slots[at] != 0
+                seen :@BindingLevelIndex (cast: (@BindingLevelIndex) slots[at])
+                if: seen\level = level && seen\coded = coded
+                    return: seen
+                at := (at + 1U) & work\level_mask
+            return: 0
+        # the scan of walk_level_word_occurrence over the DATA of level, once, writing down every field that it would count instead of counting: a variable of the level (what the count of the variables
+        # reads, after a name in the body of a modifier and a descriptor are left out) or a field that declares a name (what the count of a word reads, a member Structure of the DATA included). The index is
+        # entered in the table of the work; 0 where an open list of the walk is one of the containers it read, or memory is short. Only the DATA is scanned here, coded is 0
+        made:
+            arena :@KernelArena walk\arena
+            built :@BindingLevelIndex (cast: (@BindingLevelIndex) Memory\count_size\allocate(1U sizeof(BindingLevelIndex)))
+            if: built = 0
+                return: 0
+            built\level := level
+            built\coded := coded
+            built\target := walk\target
+            entry_room :size_t 16U
+            opened_room :size_t 8U
+            stack_room :size_t 8U
+            built\entries := (cast: (@BindingDeclared) Memory\count_size\allocate(entry_room sizeof(BindingDeclared)))
+            built\positions := (cast: (@size_t) Memory\count_size\allocate(entry_room sizeof(size_t)))
+            built\opened := (cast: (@@) Memory\count_size\allocate(opened_room sizeof(@)))
+            stack :@BindingScan (cast: (@BindingScan) Memory\count_size\allocate(stack_room sizeof(BindingScan)))
+            if: built\entries = 0 || built\positions = 0 || built\opened = 0 || stack = 0
+                Memory\address\free(stack)
+                Binding\level_index_to_int\release(built)
+                return: 0
+            built\opened[0] := (cast: (@) level)
+            built\containers := 1U
+            stack\parent := level
+            stack\next := 0U
+            depth :size_t 0U
+            while: 1
+                top :@BindingScan (stack + depth)
+                here :@KernelLmx top\parent
+                if: top\next >= length(here)
+                    if: depth = 0U
+                        break
+                    depth := depth - 1U
+                    continue
+                at :size_t top\next
+                top\next := at + 1U
+                slots :@@ (cast: (@@) here\storage)
+                if: at != 0U && Binding\arena_place_to_int\backslash(arena slots + (at - 1U)) != 0 && Binding\walk_container_at_to_int\typed(walk here at) = 0
+                    continue
+                kind :int Printer\arena_place\field(arena slots + at)
+                raw :int Binding\walk_container_at_coded_to_int\declares(walk here at coded)
+                # what the count of a word reads is the declaration as the scan finds it; what the count of the variables reads leaves out a name in the body of a modifier (required: origin limit),
+                # which names a formal that exists, and a name of an lmx group that another declaration of the DATA takes as its TYPE, a descriptor (section 11)
+                words :int raw
+                vars :int raw
+                if: raw != 0 && kind = Printer\field\atom
+                    modifier_slot :@@ Binding\walk_container_to_ref_slot\frame_slot(walk here)
+                    if: modifier_slot != 0
+                        modifier_head :@KernelLmx Names\arena_slot\lookup(arena modifier_slot)
+                        if: modifier_head != 0 && Binding\arena_name_to_int\modifier(arena modifier_head) != 0
+                            vars := 0
+                    if: vars != 0 && Binding\walk_formal_descriptor_to_int\used(walk level here at) != 0
+                        vars := 0
+                # a member Structure is a declaration of the DATA alone
+                if: raw = 0 && kind = Printer\field\frame
+                    member_head :@KernelLmx Names\arena_slot\lookup(arena slots + at)
+                    if: Binding\walk_name_to_int\receiver(walk member_head) = Binding\receivers\plain
+                        words := 2
+                        vars := 2
+                # an os receiver holds the members of the branch that the target takes; where no target is given it tells nothing
+                if: words = 5 && walk\target = 0
+                    built\guarded := 1
+                    continue
+                if: words = 4 || words = 5
+                    inside :@KernelLmx (cast: (@KernelLmx) slots[at])
+                    if: words = 5
+                        taken :@@ Binding\walk_receiver_to_ref\chosen(walk inside)
+                        inside := 0
+                        if: taken != 0
+                            inside := (cast: (@KernelLmx) taken@)
+                    if: inside = 0
+                        continue
+                    if: built\containers = opened_room
+                        opened_room := 2U * opened_room
+                        grown_opened :@@ (cast: (@@) Memory\count_size\allocate(opened_room sizeof(@)))
+                        if: grown_opened = 0
+                            Memory\address\free(stack)
+                            Binding\level_index_to_int\release(built)
+                            return: 0
+                        Memory\destination_source_count\copy(grown_opened built\opened built\containers * sizeof(@))
+                        Memory\address\free(built\opened)
+                        built\opened := grown_opened
+                    built\opened[built\containers] := (cast: (@) inside)
+                    built\containers := built\containers + 1U
+                    if: depth + 1U = stack_room
+                        stack_room := 2U * stack_room
+                        grown_stack :@BindingScan (cast: (@BindingScan) Memory\count_size\allocate(stack_room sizeof(BindingScan)))
+                        if: grown_stack = 0
+                            Memory\address\free(stack)
+                            Binding\level_index_to_int\release(built)
+                            return: 0
+                        Memory\destination_source_count\copy(grown_stack stack (depth + 1U) * sizeof(BindingScan))
+                        Memory\address\free(stack)
+                        stack := grown_stack
+                    depth := depth + 1U
+                    pushed :@BindingScan (stack + depth)
+                    pushed\parent := inside
+                    pushed\next := 0U
+                    continue
+                if: vars != 1 && words = 0
+                    continue
+                if: built\count = entry_room
+                    entry_room := 2U * entry_room
+                    grown_entries :@BindingDeclared (cast: (@BindingDeclared) Memory\count_size\allocate(entry_room sizeof(BindingDeclared)))
+                    grown_positions :@size_t (cast: (@size_t) Memory\count_size\allocate(entry_room sizeof(size_t)))
+                    if: grown_entries = 0 || grown_positions = 0
+                        Memory\address\free(grown_entries)
+                        Memory\address\free(grown_positions)
+                        Memory\address\free(stack)
+                        Binding\level_index_to_int\release(built)
+                        return: 0
+                    Memory\destination_source_count\copy(grown_entries built\entries built\count * sizeof(BindingDeclared))
+                    Memory\destination_source_count\copy(grown_positions built\positions built\variables * sizeof(size_t))
+                    Memory\address\free(built\entries)
+                    Memory\address\free(built\positions)
+                    built\entries := grown_entries
+                    built\positions := grown_positions
+                written :@BindingDeclared (built\entries + built\count)
+                written\slot := slots + at
+                written\container := here
+                written\variable := (cast: (int) (vars = 1))
+                written\named := (cast: (int) (words != 0))
+                written\name := 0
+                if: words != 0
+                    written\name := Binding\walk_container_at_to_lmx\declared(walk here at)
+                if: vars = 1
+                    built\positions[built\variables] := built\count
+                    built\variables := built\variables + 1U
+                built\count := built\count + 1U
+            Memory\address\free(stack)
+            if: Binding\walk_level_index_to_int\held(walk built) != 0 || Binding\work_index_to_int\put(walk\work built) != 0
+                Binding\level_index_to_int\release(built)
+                return: 0
+            return: built
+    ---
+    walk_level_index_to_int:
+        walk :@BindingWalk
+        index :@BindingLevelIndex
+        return: int
+        # whether an open list of the walk is one of the containers that the scan of the index read: 1, or 0
+        held:
+            if: walk\frames = 0
+                return: 0
+            containers :@@ index\opened
+            at :size_t 0U
+            while: at <= walk\depth
+                open_frame :@BindingFrame (walk\frames + at)
+                j :size_t 0U
+                while: j < index\containers
+                    if: (cast: (@KernelLmx) containers[j]) = open_frame\list
+                        return: 1
+                    j := j + 1U
+                at := at + 1U
+            return: 0
+    ---
+    walk_index_word_occurrence_to_size_t:
+        walk :@BindingWalk
+        index :@BindingLevelIndex
+        @KernelLmx: word
+        occurrence :size_t
+        return: size_t
+        # what the scan of the level would have counted and left in the walk, told from its index: the number of the variables, or of the fields that declare word, with walk\slot and walk\container
+        # at occurrence (0 where there is none) and walk\guarded as the scan leaves it
+        answer:
+            walk\slot := 0
+            walk\guarded := index\guarded
+            if: word = 0
+                if: occurrence < index\variables
+                    chosen :@BindingDeclared (index\entries + index\positions[occurrence])
+                    walk\slot := chosen\slot
+                    walk\container := chosen\container
+                return: index\variables
+            size_t: total := 0U, at := 0U
+            while: at < index\count
+                counted :@BindingDeclared (index\entries + at)
+                if: counted\named != 0 && counted\name = word
+                    if: total = occurrence
+                        walk\slot := counted\slot
+                        walk\container := counted\container
+                    total := total + 1U
+                at := at + 1U
+            return: total
+    ---
+    work_index_to_int:
+        work :@BindingWork
+        index :@BindingLevelIndex
+        return: int
+        # the index made for a level, entered in the table of the work, which grows to keep half of its slots empty: 0, or 1 where memory is short
+        put:
+            if: (work\level_count + 1U) * 2U > work\level_mask + 1U
+                room :size_t 256U
+                if: work\levels != 0
+                    room := 2U * (work\level_mask + 1U)
+                grown :@@ (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+                if: grown = 0
+                    return: 1
+                old :@@ work\levels
+                moving :size_t 0U
+                while: old != 0 && moving <= work\level_mask
+                    if: old[moving] != 0
+                        moved :@BindingLevelIndex (cast: (@BindingLevelIndex) old[moving])
+                        place :size_t ((Names\address_to_size_t\hash((cast: (@) moved\level)) + (cast: (size_t) moved\coded)) & (room - 1U))
+                        while: grown[place] != 0
+                            place := (place + 1U) & (room - 1U)
+                        grown[place] := old[moving]
+                    moving := moving + 1U
+                Memory\address\free(old)
+                work\levels := grown
+                work\level_mask := room - 1U
+            at :size_t ((Names\address_to_size_t\hash((cast: (@) index\level)) + (cast: (size_t) index\coded)) & work\level_mask)
+            slots :@@ work\levels
+            while: slots[at] != 0
+                at := (at + 1U) & work\level_mask
+            slots[at] := (cast: (@) index)
+            work\level_count := work\level_count + 1U
+            return: 0
+    ---
+    level_index_to_int:
+        index :@BindingLevelIndex
+        return: int
+        # the index of a level given back: 0
+        release:
+            if: index = 0
+                return: 0
+            Memory\address\free(index\entries)
+            Memory\address\free(index\positions)
+            Memory\address\free(index\opened)
+            Memory\address\free(index)
+            return: 0
+    ---
+    work_level_to_int:
+        work :@BindingWork
+        return: int
+        # the indexes of the levels that the translation counted given back with its work: 0
+        forget:
+            if: work = 0 || work\levels = 0
+                return: 0
+            slots :@@ work\levels
+            at :size_t 0U
+            while: at <= work\level_mask
+                if: slots[at] != 0
+                    Binding\level_index_to_int\release((cast: (@BindingLevelIndex) slots[at]))
+                at := at + 1U
+            Memory\address\free(slots)
+            work\levels := 0
+            work\level_count := 0U
+            work\level_mask := 0U
+            return: 0
     ---
     walk_level_limit_word_coded:
         walk :@BindingWalk

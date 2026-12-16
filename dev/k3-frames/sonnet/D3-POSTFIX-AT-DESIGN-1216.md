@@ -90,3 +90,15 @@ Each of these methods will then reach the next layer, which is unknown (the rule
 The three parts are one change: a table row, one line in Binding, one case in Typing and one append in the lowerer, with their tests. Haiku's tree is open on `binding.lm2` and `expression.lm2` (f1 and the
 registry), so nothing is coded before his publication (Haiku has not started B1; the lead has assigned all four parts to me as one slice, D3). Proposal: the same agent does all four and one gate checks them, because the word case (B1) and the group case (E7, E17) share the Typing rule and the
 test cases. I am free now and have read all four places; if Haiku has started on the Binding line, he takes parts 2 and 3, I take 1 and 4, and one commit is made of the two.
+
+## 7. Part 5, the L1 emitter (found 16 December while preparing the patch; the note above stops at the lowerer)
+
+The lowerer writes the dereference as L1 text, `(place)@` and `p@` (a suffix node is written `(under)sign`; a word keeps its glued `@`), and the L1 chain reads that text with the same Expression, Binding
+and Typing, so parts 1 to 3 make it pass. **The printer to C does not**: `l1_emit_expr.lm2` writes a standalone `@` after an operand as a refusal (`operator_missing`, the branch «the address of a name, written
+as one word or as @ and the name»: `@` before an operand is `&`, `@` behind one is refused), and a word ends with `@` as an identifier with an `@` in it. Only the legacy prefix `\p` (`*p`) is printed, and the
+lowerer refuses it on purpose (`kernel3_legacy_prefix_dereference`). So D3 has a fifth part:
+- the printer writes the postfix `@` behind an operand as C's index 0 of what is already written, `(x)@` as `(x)[0]`, `p@` as `p[0]`, which is the dereference in a streaming writer (C's prefix `*` would need the
+  start of the operand, already written); a step, an index or `++` that follows is refused as after the legacy `\p` (`deref_step`, `deref_state := 2`); with the address in front, `@p@`, the two cancel and the word
+  is `p` (the semantics: `@ptr@` is the pointer, `@int_value@` the integer);
+- its cases in the emitter test (`x: (p)@`, `x: p@`, `x: @p@`, `x: p@ := 3`), and so the gate of D3 runs the entries `l1_emit_expr` and `l1_unit` as well (the lesson of S4-A: a new expectation that never ran is
+  unverified).

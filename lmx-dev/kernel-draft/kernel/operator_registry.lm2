@@ -3,6 +3,40 @@
 # while preparing the registry. The dispatch key is the actual method address.
 # This service belongs to translation/interpretation, never implicit L2 native.
 OperatorRegistry:
+    arena_root_to_ref_mark:
+        arena :@KernelArena
+        root :@KernelLmx
+        return: @KernelRootMark
+        # the mark of a root that was prepared: the first mark of the chain (the newest) whose root is this one; 0 where the root has none, which is where it was never prepared
+        # and where a revert, a collection or a join dropped the chain
+        find:
+            if: arena = 0 || arena\root = 0 || root = 0
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            mark :@KernelRootMark (cast: (@KernelRootMark) (roots\root_marks)@)
+            while: mark != 0
+                if: mark\root = root
+                    return: mark
+                mark := mark\next
+            return: 0
+        # the mark of the root, made at its first preparation, with no registry (0): the mark that the root has already where it has one, so that a root has one mark at a time;
+        # 0 where there is no memory. What the preparation made of the root is written into the field registry of the mark after it
+        make:
+            mark :@KernelRootMark OperatorRegistry\arena_root_to_ref_mark\find(arena root)
+            if: mark != 0
+                return: mark
+            if: arena = 0 || arena\root = 0 || root = 0
+                return: 0
+            mark := (cast: (@KernelRootMark) Arena\arena_count_alignment\allocate(arena sizeof(KernelRootMark) sys.alignof(KernelRootMark)))
+            if: mark = 0
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            mark\root := root
+            mark\registry := 0
+            mark\next := (cast: (@KernelRootMark) (roots\root_marks)@)
+            (roots\root_marks)@ := (cast: (@) mark)
+            return: mark
+    ---
     arena_record_word:
         arena :@KernelArena
         record :@KernelLmx

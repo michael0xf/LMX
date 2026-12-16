@@ -538,11 +538,13 @@ Names:
     arena_to_int:
         arena :@KernelArena
         return: int
-        # drops both tables: they are made again from the rows when next used. A revert, a collection and a join change the rows behind the tables
+        # drops both tables: they are made again from the rows when next used. A revert, a collection and a join change the rows behind the tables. The marks of the prepared roots
+        # (OperatorRegistry) go with them: what a preparation held may have left, and the next preparation makes the mark again
         forget:
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
             (roots\names_index)@ := 0
             (roots\spellings_index)@ := 0
+            (roots\root_marks)@ := 0
             return: 0
     ---
     arena_stride_to_int:

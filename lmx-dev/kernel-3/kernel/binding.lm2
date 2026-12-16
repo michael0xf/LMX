@@ -1221,7 +1221,7 @@ Binding:
                 return: absent()
             # a bare pointer @ that is an operand: after an operation (:= or +), or a value cell of a declaration, of actuals, typed or args;
             # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c)
-            if: receiver = Binding\receivers\declaring && Builder\word\ats(head) = length(head) && (top\prev = Operand\class\operation || top\class = Binding\classes\declared || top\class = Binding\classes\actuals || top\class = Binding\classes\typed || top\class = Binding\classes\args)
+            if: Binding\walk_container_at_to_int\operand(walk top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
                 body :@KernelLmx (cast: (@KernelLmx) slot@)
                 Binding\walk_top_list_to_int\push(walk top body Binding\classes\plain 0 Binding\openings\frame)
                 walk\push_yields := 0
@@ -1804,6 +1804,9 @@ Binding:
             head :@KernelLmx Names\arena_slot\lookup(arena place)
             if: Printer\arena_name_word\equals(arena head "os") != 0
                 return: 5
+            # a bare pointer group in an operand position is the address of its operand, and declares nothing
+            if: Binding\walk_container_at_to_int\operand(walk container at) != 0
+                return: 0
             receiver :int Binding\walk_name_to_int\receiver(walk head)
             if: receiver = Binding\receivers\plain
                 return: 0
@@ -1823,6 +1826,29 @@ Binding:
         container :@KernelLmx
         at :size_t
         return: int
+        # whether the Frame at at of container is a bare pointer group in an operand position: after an operation, or in a list whose fields are
+        # operands (the value of a one-cell declaration, actuals, typed or args). Such a group is the address of its operand and declares nothing. It is
+        # the position the bare-pointer branch of the binder reads, and every reader of such a group takes it here (declares, grouping, typed)
+        operand:
+            arena :@KernelArena walk\arena
+            @@: slots := (cast: (@@) container\storage), place := slots + at
+            if: Printer\arena_place\field(arena place) != Printer\field\frame
+                return: 0
+            head :@KernelLmx Names\arena_slot\lookup(arena place)
+            if: head = 0
+                return: 0
+            if: Builder\word\ats(head) != length(head) || Binding\walk_name_to_int\receiver(walk head) != Binding\receivers\declaring
+                return: 0
+            # the innermost frame that holds container decides: its class, and the operand class of the field before this one
+            level :size_t (walk\depth + 1U)
+            while: level != 0U
+                level := level - 1U
+                frame :@BindingFrame (walk\frames + level)
+                if: frame\list = container
+                    if: frame\prev = Operand\class\operation || frame\class = Binding\classes\declared || frame\class = Binding\classes\actuals || frame\class = Binding\classes\typed || frame\class = Binding\classes\args
+                        return: 1
+                    return: 0
+            return: 0
         # whether the Frame at at of container declares the name its body starts with: its head is a TYPE, or it ends a TYPE written as a
         # path under a pointer series, @Name\Name: x
         typed:
@@ -1831,6 +1857,8 @@ Binding:
             if: Printer\arena_place\field(arena place) != Printer\field\frame || opened() = 0
                 return: 0
             head :@KernelLmx Names\arena_slot\lookup(arena place)
+            if: Binding\walk_container_at_to_int\operand(walk container at) != 0
+                return: 0
             if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\declaring
                 return: 1
             if: at != 0U && Operand\arena_data_name_to_int\computed(arena container head) != 0
@@ -1944,6 +1972,8 @@ Binding:
             if: head = 0
                 return: 0
             if: Binding\walk_name_to_int\receiver(walk head) != Binding\receivers\declaring && (at = 0U || Operand\arena_data_name_to_int\computed(arena container head) = 0)
+                return: 0
+            if: Binding\walk_container_at_to_int\operand(walk container at) != 0
                 return: 0
             return: Binding\arena_body_to_int\named(arena (cast: (@KernelLmx) place@))
         # whether the field at at of container begins an expression of it. This is the general grouping of the expressions (Expression), not a rule of declarations:

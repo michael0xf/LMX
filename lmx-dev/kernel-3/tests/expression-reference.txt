@@ -7622,3 +7622,32 @@ probe:
         int: a + b := 1
         return: 0
 refused E17 0 2 0 3
+== address_of_method_expr 133 62
+probe:
+    p :int 1
+    q :int 2
+    f:
+        int: a
+        int: b
+        return: int
+    return: int
+    run:
+        r :@ @(f)
+list code
+  r :@ @(f)
+list frame r
+  :@
+  @:
+list frame @
+  f
+== prefix_of_group_sum_expr 75 49
+probe:
+    a :int 1
+    b :int 2
+    return: int
+    run:
+        -(a + b)
+list code
+  (pre - (a + b))
+list group
+  (+ a b)

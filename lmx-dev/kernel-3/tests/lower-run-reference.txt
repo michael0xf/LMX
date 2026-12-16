@@ -719,3 +719,10 @@ probe:
         int: only := 4
         step :@ @only
         return: only
+== group_middle_item_address 3 127
+probe:
+    return: int
+    run:
+        int: first := 1, second := 2, third := 3
+        step :@ @second
+        return: third

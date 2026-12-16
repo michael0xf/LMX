@@ -406,7 +406,13 @@ if: fps > 0
 
 ## Reference frame: переиспользовать знакомое
 
-Codec задаёт способ кодировать и восстанавливать media. Соседние картинки часто похожи, поэтому video codec может предсказать участок новой картинки по reference frame — уже восстановленной опорной картинке. Motion vector указывает смещение нужного участка; residual хранит оставшуюся разницу. Если предсказано 24, а восстановленный residual равен +1, получится 25. Это схема одного значения, не весь алгоритм codec. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286). Иногда reference расположен позже по времени показа: его восстанавливают заранее. В примере MPEG I-frame восстанавливается самостоятельно, P-frame использует прошлую опору, B-frame может использовать обе стороны. Тогда display order I0, B1, B2, P3 отличается от decode order I0, P3, B1, B2. Эти буквы и ограничения зависят от конкретного codec; принцип зависимости остаётся. [Matroska: coding order](https://www.matroska.org/technical/notes.html#cluster-blocks).
+Codec задаёт способ кодировать и восстанавливать media.
+
+Соседние картинки часто похожи, поэтому video codec может предсказать участок новой картинки по reference frame — уже восстановленной опорной картинке.
+
+Motion vector указывает смещение нужного участка; residual хранит оставшуюся разницу. Если предсказано 24, а восстановленный residual равен +1, получится 25. Это схема одного значения, не весь алгоритм codec. [PL_MPEG: prediction](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L3286).
+
+Иногда reference расположен позже по времени показа: его восстанавливают заранее. В примере MPEG I-frame восстанавливается самостоятельно, P-frame использует прошлую опору, B-frame может использовать обе стороны. Тогда display order I0, B1, B2, P3 отличается от decode order I0, P3, B1, B2. Эти буквы и ограничения зависят от конкретного codec; принцип зависимости остаётся. [Matroska: coding order](https://www.matroska.org/technical/notes.html#cluster-blocks).
 
 <a id="reading-connection-compression"></a>
 
@@ -488,7 +494,11 @@ prefix :int video.nestegg\nestegg_sniff_webm(@header[0] 4)
 
 ## Seek: сначала восстановить путь к нужному frame
 
-Seek — переход к выбранному моменту. Если нужный frame зависит от предыдущих, начать прямо с него нельзя. Player находит подходящую точку входа, восстанавливает необходимые frames по пути и показывает целевой. Key frame не зависит от других frames при decoding; настройки codec всё равно должны быть известны. Частые точки входа обычно облегчают seek, но могут уменьшать выигрыш от временного сжатия. Buffer — временное хранилище: одни buffers держат входные bytes, другие reference frames или очередь показа. У каждого есть lifetime. В PL_MPEG результат plm_decode_video доступен до следующего такого вызова или уничтожения decoder. Чтобы сохранить картинку дольше, нужно отдельно сохранить её данные. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424).
+Seek — переход к выбранному моменту. Если нужный frame зависит от предыдущих, начать прямо с него нельзя. Player находит подходящую точку входа, восстанавливает необходимые frames по пути и показывает целевой.
+
+Key frame не зависит от других frames при decoding; настройки codec всё равно должны быть известны. Частые точки входа обычно облегчают seek, но могут уменьшать выигрыш от временного сжатия.
+
+Buffer — временное хранилище: одни buffers держат входные bytes, другие reference frames или очередь показа. У каждого есть lifetime. В PL_MPEG результат plm_decode_video доступен до следующего такого вызова или уничтожения decoder. Чтобы сохранить картинку дольше, нужно отдельно сохранить её данные. [PL_MPEG: decoding and seeking](https://github.com/phoboslab/pl_mpeg/blob/master/pl_mpeg.h#L424).
 
 <a id="reading-figure-6"></a>
 

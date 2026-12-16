@@ -4,6 +4,12 @@ from package_notation import package_code, package_path, package_type, published
 
 
 class PackageNotationTests(unittest.TestCase):
+    def test_included_package_source_keeps_structural_paths(self):
+        code = 'include: "../math.lm2"\nreturn: math\\transform\\pffft\\pffft_transform_t\n'
+        self.assertEqual(package_code(code), code)
+        caller = 'include: "../bindings/math.lm2"\nreturn: math\\fit\\mpfit()\n'
+        self.assertEqual(package_code(caller), caller.replace("math\\fit", "math.fit"))
+
     def test_published_text_keeps_a_later_c_step(self):
         coordinate = r"Thread_Create :@archive\lzma_sdk\sig @(archive\lzma_sdk\case\char\c\char_to_upper)"
         written = r"Thread_Create :@archive.lzma_sdk\sig @(archive.lzma_sdk\case\char\c\char_to_upper)"

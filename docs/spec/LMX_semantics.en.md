@@ -200,7 +200,11 @@ Array assignment `destination := source` copies elements from `source` storage t
 <a id="system-receivers"></a>
 ### Auxiliary sys methods
 
-Every kernel package separates its first field with one dot: `sys.check(@S)`, `math.cephes\sqrt`, `crypto.monocypher\crypto_aead_lock`. Later steps within the package retain backslashes, for example `sys.c\layout`. Import a package with `import: math.*`; use `math.*`, `sys.*`, and likewise for other packages without a continuation. An ordinary user Structure with the same name retains its own paths: `net\layers` selects a field of the local Structure `net`. One dot between an initial identifier and its first member is accepted for any identifier root: `library.member`, `library.member\child`, `import: library.*`. The known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and what it denotes.
+Every kernel package separates its first field with one dot: `sys.check(@S)`, `math.cephes\sqrt`, `crypto.monocypher\crypto_aead_lock`. Later steps keep `\`, for example `sys.c\layout`. Import such a package with `import: math.*`, `import: sys.*`, and the same form for every other root that is itself addressed with a dot.
+
+`include` inserts a file into the current source. When that file declares the package, the package name is already a Structure in this text: a named group of fields. A path to one of those fields stays structural and has no dot. In `numeric_extra_pffft.lm2`, `include: "../math.lm2"` is followed by `return: math\transform\pffft\pffft_transform_t`. The same rule applies to every kernel package.
+
+Documentation and examples that do not include that source name the package with a dot: `math.sdl\case\double\x\sqrt`. An ordinary Structure with the same name keeps its own path, such as `net\layers`. Lexical parsing does not consult the package inventory. Name resolution decides what the name denotes.
 
 | Task | Methods and description |
 | --- | --- |

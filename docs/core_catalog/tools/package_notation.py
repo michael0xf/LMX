@@ -161,9 +161,30 @@ def unpackage_local_roots(code, *, repair_roots: frozenset[str]):
     return code
 
 
+def included_package_roots(code: str) -> frozenset[str]:
+    """Roots whose source file is inserted here, so their fields stay structural.
+
+    ``include: "../math.lm2"`` declares ``math`` in this text. An example include
+    of ``../bindings/math.lm2`` is a caller of the published package and keeps
+    the dot.
+    """
+    found: set[str] = set()
+    for match in re.finditer(r'include:\s*"([^"]+)"', code):
+        target = match.group(1).replace("\\", "/")
+        if "/bindings/" in f"/{target}" or target.startswith("bindings/"):
+            continue
+        name = target.rsplit("/", 1)[-1]
+        if not name.endswith(".lm2"):
+            continue
+        root = name[:-4]
+        if root in CODE_MIGRATION_ROOTS:
+            found.add(root)
+    return frozenset(found)
+
+
 def package_code(code, *, local_roots=(), shadow_toplevel=True):
     """Format known packages, preserving literals, comments and local roots."""
-    declared = declared_local_roots(code, shadow_toplevel=shadow_toplevel)
+    declared = declared_local_roots(code, shadow_toplevel=shadow_toplevel) | included_package_roots(code)
     # File-level hints suppress a dot. They do not rewrite ``math.sdl`` in a
     # fragment that does not itself declare ``math``.
     keep = frozenset(local_roots) | declared | STRUCTURAL_LOCAL_ROOTS

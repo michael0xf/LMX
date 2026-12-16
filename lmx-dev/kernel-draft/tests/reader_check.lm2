@@ -1,0 +1,134 @@
+include: "<stddef.h>"
+
+# The new reader against the references of the old one (dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, 10.5). Each case of parser-set-reference.txt is read WHOLE by Reader,
+# built and printed as the old one is (ParserStreamCheck rendered: the clean graph, or `REFUSED code line:column message`). A form the reader does not write yet answers
+# code 99 and is counted; a record it reads as the reference says (a tree exactly, a refusal by its code and place) is counted equal; any other is wrong, printed, and the
+# gate is `wrong = 0`. The cases that wait at a place of a source read in parts (mode 2) are not read: the text is read whole.
+ReaderCheck:
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        count :size_t 0U
+        reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-set-reference.txt" @count)
+        if: reference = 0
+            return: 3
+        result :int arena_root_reference_count\cases(arena root reference count)
+        Memory\address\free(reference)
+        return: result
+    arena_root_reference_count:
+        arena :@KernelArena
+        @char: root reference
+        count :size_t
+        return: int
+        # each case: `== record path-bytes expected-bytes mode split offset line phase catalogue`, then the path and the expected text
+        cases:
+            size_t:
+                at := 0U
+                found := 0U
+                equal := 0U
+                unwritten := 0U
+                wrong := 0U
+            while: at < count
+                size_t:
+                    cursor := at + 3U
+                    record := place\number(@cursor)
+                    path_bytes := place\number(@cursor)
+                    expected_bytes := place\number(@cursor)
+                    mode := place\number(@cursor)
+                    split := place\number(@cursor)
+                    offset := place\number(@cursor)
+                    line := place\number(@cursor)
+                    phase := place\number(@cursor)
+                    entry := place\number(@cursor)
+                path :@char (cast: (@char) Memory\count_size\allocate(path_bytes + 1U, 1U))
+                if: path = 0
+                    return: 4
+                Memory\destination_source_count\copy(path, reference + cursor, path_bytes)
+                path[path_bytes] := 0
+                size :size_t 0U
+                source :@char TestFile\root_path_out_count\read(root path @size)
+                if: source = 0
+                    Platform\text\line(path)
+                    return: 5
+                expected :@char (reference + cursor + path_bytes)
+                if: mode != 2U
+                    answer :int ReaderCheck\source_size_expected_bytes_show\read(source size expected expected_bytes (wrong < 3U))
+                    if: answer = 0
+                        equal := equal + 1U
+                    if: answer = 1
+                        unwritten := unwritten + 1U
+                    if: answer = 2
+                        Platform\text_code\line(path (cast: (int) record))
+                        wrong := wrong + 1U
+                Memory\address\free(source)
+                Memory\address\free(path)
+                at := cursor + path_bytes + expected_bytes
+                found := found + 1U
+            Platform\text_code\line("records" (cast: (int) found))
+            Platform\text_code\line("equal" (cast: (int) equal))
+            Platform\text_code\line("not yet written" (cast: (int) unwritten))
+            Platform\text_code\line("wrong" (cast: (int) wrong))
+            if: found < 300U
+                return: 9
+            if: wrong != 0U
+                return: 7
+            return: 0
+        place:
+            cursor :@size_t
+            return: size_t
+            number:
+                value :size_t 0U
+                while: reference[cursor@] >= '0' && reference[cursor@] <= '9'
+                    value := value * 10U + (cast: (size_t) (reference[cursor@] - '0')),
+                    cursor@ := cursor@ + 1U
+                cursor@ := cursor@ + 1U
+                return: value
+    ---
+    source_size_expected_bytes_show:
+        source :@char
+        size :size_t
+        expected :@char
+        bytes :size_t
+        show :int
+        return: int
+        # one source read whole by the new reader, in an arena of its own so that none searches the names the others left: 0 where it reads as the reference says, 1 where
+        # it answers that the form is not written yet, 2 otherwise (what it read is printed where `show` asks)
+        read:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 2
+            document :@P0Document Reader\arena_source_count\read(own source size)
+            if: document = 0
+                Arena\arena\release(own)
+                return: 2
+            if: document\code = 99
+                Parser\document\close(document)
+                Arena\arena\release(own)
+                return: 1
+            printed :@char ParserStreamCheck\arena_document_comments\rendered(own document 0)
+            matched :int 0
+            if: printed != 0
+                matched := ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
+            if: matched = 0 && show != 0
+                Platform\text\line("expected:")
+                copy :@char (cast: (@char) Memory\count_size\allocate(bytes + 1U, 1U))
+                if: copy != 0
+                    Memory\destination_source_count\copy(copy, expected, bytes)
+                    copy[bytes] := 0
+                    Platform\text\line(copy)
+                    Memory\address\free(copy)
+                Platform\text\line("read:")
+                if: printed != 0
+                    Platform\text\line(printed)
+            if: printed != 0
+                Memory\address\free(printed)
+            Parser\document\close(document)
+            Arena\arena\release(own)
+            if: matched != 0
+                return: 0
+            return: 2

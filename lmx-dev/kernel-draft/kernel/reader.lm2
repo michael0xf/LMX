@@ -1,0 +1,489 @@
+include: "<stddef.h>"
+
+# The one-pass reader (dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, section 10), written new and small beside the old one (parser.lm2, fields.lm2, scan.lm2): the
+# whole text is in hand, a list is a record on a stack, and nothing stands beside the graph but that stack and the columns that made the levels. The reader sees back
+# (the fields a list has read) and up (the lists under it); it looks at no later line, except that the comment lines of a run are passed over before the line after them
+# gives the level they stand at no shallower than: a comment line stands at its own level, but no shallower than the line after it (a blank line and the end count as 0).
+# FORM (1) of the plan (10.5, R0): the root, the levels of indented lines, words and numbers as atoms, `head:` with its tail and its vertical body, comment lines and the
+# comment that ends a line, blank lines. What it does not write yet it REFUSES AS SUCH (code 99, "form not written yet") and never reads wrongly: the gate is `wrong = 0`.
+# It answers with the document of the old reader (Parser arena_source_count open), so that the tests and the printers of the old reader serve it: `root` is the Structure
+# of the text, or `code`, `line`, `column` and `message` say why it was refused.
+Reader:
+    # how a list ends: the root with the end of the text, a head's body with a line at a shallower level, an anonymous Structure that a deeper line opened (or the one that
+    # takes the later lines of a body that had fields on its line) the same way
+    kind:
+        root :int 0
+        body :int 1
+        anon :int 2
+    # what a line is: a line with fields, a blank line, the end of the text (also a last line of spaces), a line of a comment alone
+    shape:
+        item :int 0
+        blank :int 1
+        ended :int 2
+        comment :int 3
+    ---
+    arena_source_count:
+        arena :@KernelArena
+        const: source :@char
+        count :size_t
+        return: @P0Document
+        # the whole text read once
+        read:
+            input :@char (cast: (@char) source)
+            if: input = 0
+                input := ""
+            document :@P0Document Parser\arena_source_count\open(arena input count)
+            if: document = 0
+                return: 0
+            state :@ReadState (cast: (@ReadState) Parser\document_bytes_alignment\zeroed(document sizeof(ReadState) sys.alignof(ReadState)))
+            columns :@size_t (cast: (@size_t) Parser\document_bytes_alignment\zeroed(document 8U * sizeof(size_t) sys.alignof(size_t)))
+            if: state = 0 || columns = 0
+                Parser\document_to_int\out_of_memory(document)
+                return: document
+            state\text := input
+            state\end := count
+            state\line := 1U
+            state\arena := arena
+            state\scratch := document\scratch
+            state\columns := columns
+            state\column_count := 1U
+            state\column_room := 8U
+            if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\root 0 0U) != 0 && Reader\state_to_int\run(state) = 0
+                document\root := Reader\state_to_ref_lmx\root(state)
+            if: state\code = 0 && document\root != 0
+                return: document
+            # refused: the line and the column are counted from the place once, here
+            document\root := 0
+            size_t: line := 0U, column := 0U
+            if: state\code != 1
+                Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(input count state\fault 1U 1U @line @column)
+            Parser\document_code_line_column_message\set_diagnostic(document state\code line column state\message)
+            return: document
+    ---
+    state_code_at_message:
+        state :@ReadState
+        code :int
+        at :size_t
+        const: message :@char
+        return: int
+        # the first refusal stays: its code, the place it was found at and its words; the answer is 1
+        refuse:
+            if: state\code = 0
+                state\code := code
+                state\fault := at
+                state\message := (cast: (@char) message)
+            return: 1
+    ---
+    state_to_int:
+        state :@ReadState
+        return: int
+        # every line of the text, until the end or a refusal
+        run:
+            while: state\code = 0 && state\at < state\end
+                if: line() != 0
+                    return: 1
+            if: state\code != 0
+                return: 1
+            return: 0
+        # One line. The comment lines before it are passed over first, and the line after them gives the level they stand at no shallower than (grammar 2.4, 2.7); a blank
+        # line or the end counts as level 0, and a blank line closes the lists down to the root
+        line:
+            size_t: began := state\at, first := 0U, indent := 0U, stop := 0U, end := 0U
+            seen :int Reader\shape\comment
+            while: seen = Reader\shape\comment
+                seen := Reader\state_at_first_indent_stop_end_to_int\look(state state\at @first @indent @stop @end)
+                if: seen = Reader\shape\comment
+                    state\at := Reader\state_end_to_size_t\next(state end)
+            if: seen = Reader\shape\item
+                return: Reader\state_run_first_indent_stop_end_to_int\item(state began first indent stop end)
+            if: Reader\state_run_limit_level_first_to_int\place(state began state\at 0U 0U) != 0
+                return: 1
+            if: seen = Reader\shape\ended
+                state\at := state\end
+                return: 0
+            return: Reader\state_end_to_int\blank(state end)
+    ---
+    state_list_to_int:
+        state :@ReadState
+        list :@ReadList
+        return: int
+        # The list on top (it is the one given) ends: its Structure goes to the place kept for it in the list below. A group of its own, because a group of the bootstrap has
+        # ONE frame, and `close` is called while `line`, which is of the group of `run`, is not over.
+        close:
+            below :@ReadList list\below
+            state\open := below
+            # an anonymous list that a line opened and that got no field writes nothing: its place goes
+            if: list\kind = Reader\kind\anon && list\count = 0U
+                at :size_t list\slot
+                while: at + 1U < below\count
+                    below\values[at] := below\values[at + 1U]
+                    at := at + 1U
+                below\count := below\count - 1U
+                return: 0
+            made :@KernelLmx Reader\state_list_to_ref_lmx\made(state list)
+            if: made = 0
+                return: 1
+            below\values[list\slot] := (cast: (@byte) made)
+            if: list\head != 0 && Names\arena_address_record\bind(state\arena made list\head) != 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            return: 0
+    ---
+    state_to_ref_lmx:
+        state :@ReadState
+        return: @KernelLmx
+        # the end of the text: every list closes down to the root, whose Structure is the answer
+        root:
+            while: state\open\below != 0
+                if: Reader\state_list_to_int\close(state state\open) != 0
+                    return: 0
+            return: Reader\state_list_to_ref_lmx\made(state state\open)
+    ---
+    state_list_to_ref_lmx:
+        state :@ReadState
+        list :@ReadList
+        return: @KernelLmx
+        # the Structure of a list as it closes: its slots, itself the parent of the Structures and the Arrays in them (the names are bound to the values already)
+        made:
+            arena :@KernelArena state\arena
+            made :@KernelLmx Graph\arena_parent_count\create(arena 0 list\count)
+            if: made = 0
+                Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                return: 0
+            slots :@@ (cast: (@@) made\storage)
+            i :size_t 0U
+            while: i < list\count
+                slots[i] := list\values[i]
+                type :@KernelLmx Records\value\type_of(list\values[i])
+                type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: type_fields\family = Types\arena_to_ref_lmx\structure(arena) || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    sys.changeParent((cast: (@KernelLmx) list\values[i]) made)
+                i := i + 1U
+            return: made
+    ---
+    state_kind_head_level_to_ref_list:
+        state :@ReadState
+        kind :int
+        head :@KernelLmx
+        level :size_t
+        return: @ReadList
+        # a new list on top of the stack; where there is a list below, the place of its Structure is kept in it at once
+        push:
+            made :@ReadList (cast: (@ReadList) Arena\arena_count_alignment\allocate(state\scratch sizeof(ReadList) sys.alignof(ReadList)))
+            if: made = 0
+                Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                return: 0
+            Memory\destination_value_count\fill(made 0 sizeof(ReadList))
+            made\below := state\open
+            made\kind := kind
+            made\head := head
+            made\level := level
+            made\line := state\line
+            if: made\below != 0
+                if: Reader\state_list_value_to_int\append(state made\below 0) != 0
+                    return: 0
+                made\slot := made\below\count - 1U
+            state\open := made
+            return: made
+    ---
+    state_list_value_to_int:
+        state :@ReadState
+        list :@ReadList
+        value :@byte
+        return: int
+        # a value at the end of the list
+        append:
+            if: list\count = list\room
+                room :size_t (2U * list\room + 4U)
+                grown :@@byte (cast: (@@byte) Arena\arena_count_alignment\allocate(state\scratch room * sizeof(@) sys.alignof(@)))
+                if: grown = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: list\count != 0U
+                    Memory\destination_source_count\copy(grown list\values list\count * sizeof(@))
+                list\values := grown
+                list\room := room
+            list\values[list\count] := value
+            list\count := list\count + 1U
+            return: 0
+    ---
+    state_list_text_count_to_int:
+        state :@ReadState
+        list :@ReadList
+        const: text :@char
+        count :size_t
+        return: int
+        # a comment keeps its text: a field named # that no reading of the fields counts
+        comment:
+            written :@byte Literal\arena_bytes_count\text(state\arena text count)
+            mark :@KernelLmx Names\arena_bytes_count\intern(state\arena "#" 1U)
+            if: written = 0 || mark = 0 || Names\arena_address_record\bind(state\arena written mark) != 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            return: Reader\state_list_value_to_int\append(state list written)
+    ---
+    state_end_to_size_t:
+        state :@ReadState
+        end :size_t
+        return: size_t
+        # where the line after the one that ends at `end` begins (the line break is one, written as CR, LF or CRLF)
+        after:
+            return: end + Text\source_byte_count_index\line_break_width_at(state\text state\end end)
+        # the same, and the line is counted
+        next:
+            width :size_t Text\source_byte_count_index\line_break_width_at(state\text state\end end)
+            if: width != 0U
+                state\line := state\line + 1U
+            return: end + width
+    ---
+    state_end_to_int:
+        state :@ReadState
+        end :size_t
+        return: int
+        # a blank line closes every list down to the root and starts the columns again; it adds no field
+        blank:
+            while: state\open\below != 0
+                if: Reader\state_list_to_int\close(state state\open) != 0
+                    return: 1
+            state\column_count := 1U
+            state\at := Reader\state_end_to_size_t\next(state end)
+            return: 0
+    ---
+    state_at_first_indent_stop_end_to_int:
+        state :@ReadState
+        at :size_t
+        @size_t: first indent stop end
+        return: int
+        # What the line that begins at `at` is, and where its first byte that is no space stands, its indent (a tab goes to the next multiple of eight), where its content ends
+        # (its trailing spaces are cut) and where the line ends (before its line break)
+        look:
+            text :@char state\text
+            if: at >= state\end
+                first@ := at
+                indent@ := 0U
+                stop@ := at
+                end@ := at
+                return: Reader\shape\ended
+            last :size_t Scan\text_end_index_start_to_size_t\find_physical_line_end(text state\end at)
+            p :size_t at
+            if: at = 0U && last >= 3U && (cast: (uchar) text[0]) = 239U && (cast: (uchar) text[1]) = 187U && (cast: (uchar) text[2]) = 191U
+                p := 3U
+            width :size_t 0U
+            while: p < last && Text\value\is_horizontal_space(text[p]) != 0
+                if: text[p] = '\t'
+                    width := Scan\column\tab_stop(width)
+                else:
+                    width := width + 1U
+                p := p + 1U
+            content :size_t Scan\text_end_index_start_to_size_t\trimmed_end(text last p)
+            first@ := p
+            indent@ := width
+            stop@ := content
+            end@ := last
+            if: p = content
+                if: last = state\end
+                    return: Reader\shape\ended
+                return: Reader\shape\blank
+            if: Scan\text_end_index_start_to_int\comment_at(text content p) != 0
+                return: Reader\shape\comment
+            return: Reader\shape\item
+    ---
+    state_indent_to_size_t:
+        state :@ReadState
+        indent :size_t
+        return: size_t
+        # The level of an indent: the one whose column it stands at, or past (a comment line may stand between two columns), the next level for a deeper indent
+        level_at:
+            i :size_t state\column_count
+            if: indent > state\columns[i - 1U]
+                return: i
+            while: i > 0U
+                i := i - 1U
+                if: state\columns[i] <= indent
+                    return: i
+            return: 0U
+    ---
+    state_run_limit_level_first_to_int:
+        state :@ReadState
+        size_t: run limit level first
+        return: int
+        # The comment lines from `run` to `limit` each stand at their own level, but no shallower than the line after them (`level`; a blank line and the end count as 0).
+        # One deeper than that line closes the lists deeper than itself and goes into the one on top; the others enter that level as the line itself will (`first` is where
+        # the line stands, for a refusal). A comment line never opens a level the line after it does not.
+        place:
+            size_t: at := run, cfirst := 0U, cindent := 0U, cstop := 0U, cend := 0U
+            while: at < limit
+                Reader\state_at_first_indent_stop_end_to_int\look(state at @cfirst @cindent @cstop @cend)
+                own :size_t Reader\state_indent_to_size_t\level_at(state cindent)
+                if: own > level
+                    while: state\open\level > own
+                        if: Reader\state_list_to_int\close(state state\open) != 0
+                            return: 1
+                else:
+                    if: Reader\state_level_first_to_int\enter(state level first) != 0
+                        return: 1
+                if: Reader\state_list_text_count_to_int\comment(state state\open state\text + (cfirst + 1U) cstop - cfirst - 1U) != 0
+                    return: 1
+                at := Reader\state_end_to_size_t\after(state cend)
+            return: 0
+    ---
+    state_level_indent_to_int:
+        state :@ReadState
+        size_t: level indent
+        return: int
+        # the columns are the line's: a deeper indent is a new column, any other leaves the columns down to the one it stands at
+        settle:
+            if: level < state\column_count
+                state\column_count := level + 1U
+                return: 0
+            if: state\column_count = state\column_room
+                room :size_t (2U * state\column_room)
+                grown :@size_t (cast: (@size_t) Arena\arena_count_alignment\allocate(state\scratch room * sizeof(size_t) sys.alignof(size_t)))
+                if: grown = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                Memory\destination_source_count\copy(grown state\columns state\column_count * sizeof(size_t))
+                state\columns := grown
+                state\column_room := room
+            state\columns[state\column_count] := indent
+            state\column_count := state\column_count + 1U
+            return: 0
+    ---
+    state_level_first_to_int:
+        state :@ReadState
+        size_t: level first
+        return: int
+        # The lists above the line's level close. A Frame that had fields on its line takes the later lines in one anonymous Structure, and a line one level deeper than
+        # the list on top opens an anonymous Structure; more than one level deeper is refused (grammar 2.4).
+        enter:
+            while: state\open\level > level
+                if: Reader\state_list_to_int\close(state state\open) != 0
+                    return: 1
+            top :@ReadList state\open
+            if: top\kind = Reader\kind\body && top\tail != 0
+                top\tail := 0
+                if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\anon 0 top\level) = 0
+                    return: 1
+                top := state\open
+            if: top\level < level
+                if: level != top\level + 1U
+                    return: Reader\state_code_at_message\refuse(state 13 first "source level jumps too deep")
+                return: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\anon 0 level) = 0
+            return: 0
+    ---
+    state_run_first_indent_stop_end_to_int:
+        state :@ReadState
+        size_t: run first indent stop end
+        return: int
+        # the level of the line's indent, or -1 where it stands at no column (a deeper indent makes the next level)
+        level_of:
+            level :size_t Reader\state_indent_to_size_t\level_at(state indent)
+            if: level < state\column_count && state\columns[level] != indent
+                Reader\state_code_at_message\refuse(state 17 first "unindent does not match any outer indentation level")
+                return: -1
+            return: (cast: (int) level)
+        # A line with fields: its level, the comment lines before it, the lists it closes and opens, its fields. A Frame it opened with fields on its line takes the later
+        # lines in one anonymous Structure, which is told here, where the line ends.
+        item:
+            if: Scan\text_end_index_start_to_int\level_dot_at(state\text stop first) != 0
+                return: Reader\state_code_at_message\refuse(state 99 first "form not written yet")
+            level :int level_of()
+            if: level < 0
+                return: 1
+            if: Reader\state_run_limit_level_first_to_int\place(state run state\at (cast: (size_t) level) first) != 0
+                return: 1
+            if: Reader\state_level_indent_to_int\settle(state (cast: (size_t) level) indent) != 0
+                return: 1
+            if: Reader\state_level_first_to_int\enter(state (cast: (size_t) level) first) != 0
+                return: 1
+            state\at := first
+            if: Reader\state_stop_to_int\elements(state stop) != 0
+                return: 1
+            list :@ReadList state\open
+            while: list\kind = Reader\kind\body && list\line = state\line
+                list\tail := list\count != 0U
+                list := list\below
+            state\at := Reader\state_end_to_size_t\next(state end)
+            return: 0
+    ---
+    state_stop_to_int:
+        state :@ReadState
+        stop :size_t
+        return: int
+        # the rest of a line from where it stands: its words, the heads of its Frames, and the comment that ends it
+        elements:
+            text :@char state\text
+            while: state\code = 0
+                while: state\at < stop && Text\value\is_horizontal_space(text[state\at]) != 0
+                    state\at := state\at + 1U
+                if: state\at >= stop
+                    break
+                if: Scan\text_end_index_start_to_int\comment_at(text stop state\at) != 0
+                    return: Reader\state_at_stop_to_int\trailing(state state\at stop)
+                if: Reader\state_at_stop_to_int\piece(state state\at stop) != 0
+                    return: 1
+            return: state\code != 0
+    ---
+    state_at_stop_to_int:
+        state :@ReadState
+        size_t: at stop
+        return: int
+        # the comment that ends a line is a field of the list that took the line (not of a Frame this line opened), after what the line wrote
+        trailing:
+            home :@ReadList state\open
+            while: home\kind = Reader\kind\body && home\line = state\line
+                home := home\below
+            return: Reader\state_list_text_count_to_int\comment(state home state\text + (at + 1U) stop - at - 1U)
+        # One piece of the line: a word or a number is an atom; a colon glued after a word makes it the head of a Frame, whose body is on top from here. Any other
+        # byte, a sign, a bracket, a quote, a `@` or a Mix mark inside a word, is a form that is not written yet.
+        piece:
+            text :@char state\text
+            number :int Scan\text_end_index_start_to_int\number_at(text stop at)
+            if: number = 0 && Scan\character\is_word_start_byte(text[at]) = 0
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop at)
+            i :size_t at
+            while: i < past && text[i] != '@' && text[i] != '{'
+                i := i + 1U
+            if: past <= at || i < past
+                return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+            if: past < stop && text[past] = ':' && (past + 1U >= stop || (text[past + 1U] != ':' && text[past + 1U] != '='))
+                if: number != 0
+                    return: Reader\state_code_at_message\refuse(state 99 at "form not written yet")
+                head :@KernelLmx Names\arena_bytes_count\intern(state\arena text + at past - at)
+                if: head = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body head state\open\level + 1U) = 0
+                    return: 1
+                state\at := past + 1U
+                return: 0
+            state\at := past
+            return: Reader\state_at_past_to_int\word(state at past)
+    ---
+    state_at_past_to_int:
+        state :@ReadState
+        size_t: at past
+        return: int
+        # One written word. A number keeps its spelling, as a record of a literal spelling named by it, which the builder types; any other word is an atom named by its
+        # spelling.
+        word:
+            text :@char (state\text + at)
+            count :size_t past - at
+            literal :@byte 0
+            if: Literal\text_count\literal(text count) != 0
+                if: Scan\text_end_index_start_to_int\number_at(text count 0U) != 0
+                    numeric :@KernelLmx Names\arena_bytes_count\intern(state\arena text count)
+                    if: numeric = 0
+                        return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                    address :@ numeric
+                    literal := Records\arena_description_source\write(state\arena Types\arena_to_ref_lmx\literal_spelling(state\arena) @address)
+                    if: literal = 0
+                        return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                    if: Names\arena_address_record\bind(state\arena literal numeric) != 0
+                        return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                    return: Reader\state_list_value_to_int\append(state state\open literal)
+                literal := Literal\arena_bytes_count\literal(state\arena text count)
+                if: literal = 0
+                    return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                return: Reader\state_list_value_to_int\append(state state\open literal)
+            spelling :@KernelLmx Names\arena_bytes_count\intern(state\arena text count)
+            record :@byte Records\arena_description\fresh(state\arena Types\arena_to_ref_lmx\name(state\arena))
+            if: spelling = 0 || record = 0 || Names\arena_address_record\bind(state\arena record spelling) != 0
+                return: Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+            return: Reader\state_list_value_to_int\append(state state\open record)

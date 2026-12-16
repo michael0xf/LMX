@@ -1,0 +1,62 @@
+# branch wip/paused-20261211/terra-owner-packet-saved, origin/wip/paused-20261211/terra-owner-packet-saved tip 6f30491a045feffa3e3efb9796f32d6d4f943dfd date 2026-12-11 merge-base afd2be58cba83db9a2a056dbc217131a83a4fed3
+diff --git a/lmx-dev/kernel-draft/kernel/layout.lm2 b/lmx-dev/kernel-draft/kernel/layout.lm2
+index 156fbc9a1..90ff2c24e 100644
+--- a/lmx-dev/kernel-draft/kernel/layout.lm2
++++ b/lmx-dev/kernel-draft/kernel/layout.lm2
+@@ -888,43 +888,6 @@ layout:
+     ExpressionActual:
+         size_t: place
+         @@: label
+-    # Isolated runtime experiment: one source occurrence and one dynamic demand attempt. These are not ExpressionActual.
+-    ActualSource:
+-        @KernelArena: owner
+-        @lmx: retained
+-        @@: slot
+-        @lmx: region
+-        @lmx: label
+-        size_t: root
+-        int: group
+-        @: context
+-        @: producer
+-        @: resolver
+-        @: reader
+-        int: place_expression
+-        @: body
+-    ActualAttemptState:
+-        @KernelArena: owner
+-        @lmx: retained
+-        @lmx: root_token
+-        @@: slot
+-        @lmx: region
+-        @lmx: label
+-        size_t: root
+-        int: group
+-        @: context
+-        @: producer
+-        @: resolver
+-        @: reader
+-        int: place_expression
+-        @: body
+-        @: value
+-        @: place
+-        int: value_state
+-        int: value_status
+-        int: place_state
+-        int: place_status
+-        int: read_active
+     # an input of the call being matched: its name, and whether an actual filled it
+     ExpressionFormal:
+         @lmx: name
+diff --git a/lmx-dev/kernel-draft/tests/translation.lm2 b/lmx-dev/kernel-draft/tests/translation.lm2
+index 1256e1afe..0d9491733 100644
+--- a/lmx-dev/kernel-draft/tests/translation.lm2
++++ b/lmx-dev/kernel-draft/tests/translation.lm2
+@@ -33,8 +33,6 @@ TranslationCheck:
+                 result := TranslationServiceStartCheck\run()
+             if: result = 0
+                 result := TranslationPacketSmokeCheck\run()
+-            if: result = 0
+-                result := TranslationPacketOwnerCheck\run()
+         Arena\arena\release(arena)
+         return: result
+     ---

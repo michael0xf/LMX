@@ -1,0 +1,11 @@
+# branch wip/paused-20261211/stash-07-d6b2a750-untracked, origin/wip/paused-20261211/stash-07-d6b2a750-untracked tip e3770ec897fe7a835cf14190485dd635bde2df94 date 2026-12-11 merge-base afd2be58cba83db9a2a056dbc217131a83a4fed3
+diff --git a/lmx_root_host_selftest.err b/lmx_root_host_selftest.err
+new file mode 100644
+index 000000000..0482f6599
+--- /dev/null
++++ b/lmx_root_host_selftest.err
+@@ -0,0 +1 @@
++lmx: the host was given no root storage, no program name or no program
+diff --git a/lmx_root_host_selftest.out b/lmx_root_host_selftest.out
+new file mode 100644
+index 000000000..e69de29bb

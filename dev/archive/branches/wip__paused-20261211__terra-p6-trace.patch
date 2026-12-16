@@ -1,0 +1,260 @@
+# branch wip/paused-20261211/terra-p6-trace, origin/wip/paused-20261211/terra-p6-trace tip 5698aaf151c164440d7dd3a928bf396531c97639 date 2026-12-11 merge-base afd2be58cba83db9a2a056dbc217131a83a4fed3
+diff --git a/lmx-dev/bootstrap/check_kernel_draft.py b/lmx-dev/bootstrap/check_kernel_draft.py
+index 7cf3a69dd..c21f46e6b 100644
+--- a/lmx-dev/bootstrap/check_kernel_draft.py
++++ b/lmx-dev/bootstrap/check_kernel_draft.py
+@@ -58,6 +58,7 @@ CASES = {
+     "printer": "PrinterCheck\\run",
+     "parser_random": "ParserRandomCheck\\run",
+     "binding": "BindingCheck\\run",
++    "binding_address_trace": "P6BindingAddressTrace\\run",
+     "binding_draft": "BindingDraftCheck\\run",
+     "expression": "ExpressionCheck\\run",
+     "expression_draft": "ExpressionDraftCheck\\run",
+diff --git a/lmx-dev/kernel-draft/tests/p6-array-actual-contract.txt b/lmx-dev/kernel-draft/tests/p6-array-actual-contract.txt
+new file mode 100644
+index 000000000..d5e90c6c2
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p6-array-actual-contract.txt
+@@ -0,0 +1,109 @@
++# P5 native regression for one Array value per written actual. Lower `P6ArrayActual\run`
++# with the ordinary draft module closure and execute the emitted program; success is 0.
++# The two anonymous Structures in the first call are separate source occurrences.
++P6ArrayActual:
++    A:
++        int: identity 11
++    B:
++        int: identity 22
++    Source:
++        []@: items [@A, @B]
++    Triple:
++        []@: first
++        []@: second
++        []@: third
++        return: int
++        method:
++            if: length(first) != 2U || length(second) != 2U || length(third) != 2U
++                return: 1
++            if: first[0] != @A || first[1] != @B || second[0] != @A || second[1] != @B || third[0] != @A || third[1] != @B
++                return: 2
++            if: @first[0] = @second[0] || @first[0] = @third[0] || @second[0] = @third[0]
++                return: 3
++            if: @first[1] = @second[1] || @first[1] = @third[1] || @second[1] = @third[1]
++                return: 4
++            @lmx: expected Records\value\type_of((cast: (@byte) @Source\items))
++            if: expected = 0 || Records\value\type_of((cast: (@byte) @first)) != expected || Records\value\type_of((cast: (@byte) @second)) != expected || Records\value\type_of((cast: (@byte) @third)) != expected
++                return: 5
++            return: 0
++    Links:
++        lmx: first
++        lmx: second
++        return: int
++        check:
++            if: first = 0 || second = 0 || first = second
++                return: 6
++            if: length(first) != 2U || length(second) != 2U
++                return: 7
++            if: first[0] != @A || first[1] != @B || second[0] != @A || second[1] != @B
++                return: 8
++            return: 0
++    Matrix:
++        lmx: linked
++        []@: copied
++        return: int
++        check:
++            if: linked != @Source\items || length(linked) != 2U || length(copied) != 2U
++                return: 9
++            if: linked[0] != @A || copied[0] != @A || linked[1] != @B || copied[1] != @B
++                return: 10
++            if: @linked[0] = @copied[0] || @linked[1] = @copied[1]
++                return: 11
++            Source\items[0] := @B
++            if: linked[0] != @B || copied[0] != @A || linked[1] != @B || copied[1] != @B
++                return: 12
++            return: 0
++    Later:
++        int: calls 0
++        return: int
++        change:
++            calls := calls + 1
++            Source\items[0] := @B
++            return: 7
++        verify:
++            Source\items[0] := @A
++            int: outcome Snapshot\check(Source\items change())
++            if: outcome != 0
++                return: outcome
++            if: calls != 1
++                return: 18
++            return: 0
++    Snapshot:
++        []@: copied
++        int: later
++        return: int
++        check:
++            if: later != 7 || copied[0] != @A || copied[1] != @B || Source\items[0] != @B
++                return: 13
++            if: @copied[0] = @Source\items[0]
++                return: 14
++            return: 0
++    return: int
++    run:
++        @lmx: originalA @A
++        @lmx: originalB @B
++        @lmx: parentA originalA\parent
++        @lmx: parentB originalB\parent
++        @lmx: typeA Records\value\type_of((cast: (@byte) originalA))
++        @lmx: typeB Records\value\type_of((cast: (@byte) originalB))
++        if: originalA = originalB || parentA != @P6ArrayActual || parentB != @P6ArrayActual || typeA = 0 || typeB = 0
++            return: 15
++        int: triple Triple\method(@(@A, @B) @(@A, @B) [@A, @B])
++        if: triple != 0
++            return: triple
++        int: links Links\check(@(@A, @B) @(@A, @B))
++        if: links != 0
++            return: links
++        int: matrix Matrix\check(Source\items Source\items)
++        if: matrix != 0
++            return: matrix
++        int: snapshot Later\verify()
++        if: snapshot != 0
++            return: snapshot
++        if: originalA != @A || originalB != @B || originalA\parent != parentA || originalB\parent != parentB
++            return: 16
++        if: Records\value\type_of((cast: (@byte) originalA)) != typeA || Records\value\type_of((cast: (@byte) originalB)) != typeB
++            return: 19
++        if: A\identity != 11 || B\identity != 22 || Source\items[0] != @B || Source\items[1] != @B
++            return: 17
++        return: 0
+diff --git a/lmx-dev/kernel-draft/tests/p6_binding_address_trace.lm2 b/lmx-dev/kernel-draft/tests/p6_binding_address_trace.lm2
+new file mode 100644
+index 000000000..432353dde
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p6_binding_address_trace.lm2
+@@ -0,0 +1,126 @@
++include: "<stddef.h>"
++
++# Diagnostic entry, not an acceptance case. It prints and checks the retained
++# Binding stack on the currently observed S9 without changing the production walk.
++P6BindingAddressTrace:
++    return: int
++    run:
++        @char: source "A:\n    int: value 1\nB:\n    int: value 2\nTarget:\n    []@: values\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        return: Target\\run(@(@A, @B))\n"
++        @KernelArena: arena Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: outcome 2
++        if: Types\arena_to_int\start(arena) = 0
++            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document != 0
++                outcome := P6BindingAddressTrace\arena_document_to_int\check(arena document)
++                Parser\document\close(document)
++        Arena\arena\release(arena)
++        return: outcome
++    ---
++    arena_document_to_int:
++        @KernelArena: arena
++        @P0Document: document
++        return: int
++        check:
++            if: document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
++                return: 4
++            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena document\root)
++            if: group = 0
++                return: 5
++            @lmx: code BindingCheck\arena_group\method(arena group)
++            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
++            if: code = 0 || roots = 0
++                return: 6
++            @@: entries (cast: (@@) roots\storage)
++            entries[0] := (cast: (@) document\root)
++            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
++            if: walk = 0
++                return: 7
++            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++            if: refusal = 0
++                Binding\walk_to_int\release(walk)
++                return: 8
++            int: outcome P6BindingAddressTrace\arena_group_code_walk_refusal_to_int\trace(arena group code walk refusal)
++            Binding\walk_to_int\release(walk)
++            Memory\address\free(refusal\path)
++            Memory\address\free(refusal)
++            return: outcome
++    ---
++    arena_group_code_walk_refusal_to_int:
++        @KernelArena: arena
++        @lmx: group
++        @lmx: code
++        @BindingWalk: walk
++        @BindingRefusal: refusal
++        return: int
++        trace:
++            int: outcome Binding\walk_group_code_refusal_work_to_int\bind(walk group code refusal 0)
++            Platform\text_code\line("binding outcome" outcome)
++            Platform\text_code\line("binding depth" (cast: (int) walk\depth))
++            if: refusal\rule != 0
++                Platform\text\line("refusal rule")
++                Platform\text\line(refusal\rule)
++            if: refusal\slot != 0
++                @lmx: refused_head Names\arena_slot\lookup(arena refusal\slot)
++                if: refused_head != 0
++                    Platform\text\line("refusal slot head")
++                    Platform\text_count\line((cast: (@char) refused_head\storage) length(refused_head))
++            size_t: i 0U
++            while: i <= walk\depth
++                @BindingFrame: row walk\frames + i
++                Platform\text_code\line("frame" (cast: (int) i))
++                Platform\text_code\line("class" row\class)
++                Platform\text_code\line("members" row\members)
++                Platform\text_code\line("opening" row\opening)
++                Platform\text_code\line("next" (cast: (int) row\next))
++                if: row\list != 0 && row\next != 0U && row\next <= length(row\list)
++                    @@: current (cast: (@@) row\list\storage) + (row\next - 1U)
++                    @lmx: current_name Names\arena_slot\lookup(arena current)
++                    if: current_name != 0
++                        Platform\text\line("current slot name")
++                        Platform\text_count\line((cast: (@char) current_name\storage) length(current_name))
++                if: row\opener != 0 && row\placed != 0
++                    size_t: place Binding\arena_list_slot_to_size_t\index(arena row\placed row\opener)
++                    Platform\text_code\line("opener index" (cast: (int) place))
++                    @lmx: head Names\arena_slot\lookup(arena row\opener)
++                    if: head != 0
++                        Platform\text\line("opener head")
++                        Platform\text_count\line((cast: (@char) head\storage) length(head))
++                i := i + 1U
++            if: outcome != 1 || refusal\rule = 0 || Memory\left_right_count\compare(refusal\rule "S9" 3U) != 0
++                return: 9
++            if: walk\coded != 1 || walk\depth != 3U
++                return: 10
++            @BindingFrame: outer walk\frames
++            @BindingFrame: returned walk\frames + 1U
++            @BindingFrame: call walk\frames + 2U
++            @BindingFrame: address walk\frames + 3U
++            if: outer\list != code || outer\class != Binding\classes\plain || outer\members != 0 || outer\opening != 0 || outer\opener != 0
++                return: 11
++            if: returned\class != Binding\classes\plain || returned\members != 0 || returned\opening != Binding\openings\frame || returned\placed != code || returned\opener = 0
++                return: 12
++            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena returned\opener) "return") = 0 || (cast: (@lmx) \returned\opener) != returned\list
++                return: 13
++            if: call\class != Binding\classes\actuals || call\members != 0 || call\opening != Binding\openings\frame || call\placed != returned\list || call\opener = 0
++                return: 14
++            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena call\opener) "run") = 0 || (cast: (@lmx) \call\opener) != call\list
++                return: 15
++            if: length(returned\list) < 3U
++                return: 16
++            @@: outer_fields (cast: (@@) returned\list\storage)
++            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena outer_fields) "Target") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena outer_fields + 1U) "\\") = 0 || call\opener != outer_fields + 2U
++                return: 17
++            if: address\class != Binding\classes\declaring || address\members != 0 || address\opening != Binding\openings\frame || address\placed != call\list || address\opener = 0 || address\next != 1U
++                return: 18
++            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena address\opener) "@") = 0 || (cast: (@lmx) \address\opener) != address\list
++                return: 19
++            if: length(call\list) != 1U || address\opener != (cast: (@@) call\list\storage) || length(address\list) != 2U
++                return: 20
++            @@: address_fields (cast: (@@) address\list\storage)
++            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena address_fields) "@A") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena address_fields + 1U) "@B") = 0
++                return: 21
++            if: refusal\slot != address\opener || Binding\walk_slot_to_ref_slot\anchored(walk refusal\slot) != address\opener
++                return: 22
++            Platform\text\line("binding address S9 trace: PASS")
++            return: 0

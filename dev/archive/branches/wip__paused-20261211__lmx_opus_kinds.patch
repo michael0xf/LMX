@@ -1,0 +1,912 @@
+# branch wip/paused-20261211/lmx_opus_kinds, origin/wip/paused-20261211/lmx_opus_kinds tip bce7aa2aa552ab8ce7524edde81deb1a023206c0 date 2026-12-11 merge-base afd2be58cba83db9a2a056dbc217131a83a4fed3
+diff --git a/dev/l2src_sandbox/harness/l2_eternal_driver.lm1 b/dev/l2src_sandbox/harness/l2_eternal_driver.lm1
+new file mode 100644
+index 000000000..efc74ab1f
+--- /dev/null
++++ b/dev/l2src_sandbox/harness/l2_eternal_driver.lm1
+@@ -0,0 +1,254 @@
++predef: "l2src/lmx_root.lm1"
++predef: "l2src/lmx_implements.lm1"
++predef: "l2src/lmx_chars_owned.lm1"
++predef: "l2src/lmx_array_owned.lm1"
++predef: "l2src/lmx_array_ref_owned.lm1"
++predef: "l2src/lmx_graph_copy_owned.lm1"
++predef: "l2src/lmx_merge_owned.lm1"
++predef: "l1src/libc_abi.lm1"
++include: "<stdio.h>" "<stdlib.h>" "<string.h>"
++
++# The producer publishes its completed program unit as the current Message graph and exports
++# count/root_at accessors over a translation-sized C array of exact qualified root references.
++# The array is observation state only. Lifetime and classification come from the ordinary graph
++# path plus the roots' exact sealed owner-arena profiles; no Root slot or private store exists.
++
++int: gargc 0
++@@: char gargv 0
++int: hooked 0
++int: checks 0
++int: failures 0
++const: @: char phase ""
++@@: void saved 0
++@@: void saved_profiles 0
++int: entry_opened 0
++int: entry_calls 0
++int: entry_rc 0
++
++prototype:
++    fn: l2_generated_main () int
++    fn: l2_program_entry (@: Lmx node) int
++    fn: l2_program_graph () @: Lmx
++    fn: l2_program_qualified_count () size_t
++    fn: l2_program_qualified_at (size_t: index) @: Lmx
++end: prototype
++
++sub: check (int: ok; const: @(char label))
++    checks: checks + 1
++    if: ok = 0
++        failures: failures + 1
++        c.printf("FAIL [%s] %s\n", phase, label)
++    ---
++end: check
++
++fn: arg (int: at) int
++    if: at < 0 || at >= gargc
++        return: -1
++return: atoi(gargv[at])
++
++fn: root_profile (@: LmxArena arena; @: Lmx root) @: Lmx
++    if: arena = 0 || root = 0
++        return: 0
++return: lmx_range_profile(arena, (cast: (@: void) root))
++
++fn: sealed_here (@: LmxArena arena; @: void value) int
++    @: LmxPool pool lmx_range_pool(arena, value)
++    if: pool = 0
++        return: 0
++return: lmx_pool_is_sealed(pool)
++
++fn: inspect (@: LmxRoot root) int
++    @: LmxArena arena lmx_root_arena(root)
++    @: LmxMsg message lmx_root_message(root)
++    @: LmxThread thread lmx_root_thread(root)
++    @: LmxArrayDesc children (cast: (@: LmxArrayDesc) lmx_thread_children(thread))
++    @: Lmx value 0
++    @: Lmx other 0
++    @: Lmx member 0
++    @: Lmx profile 0
++    @: void cell 0
++    size_t: produced l2_program_qualified_count()
++    int: expected arg(1)
++    int: i 0
++    int: j
++    int: at 2
++    int: missing 0
++    int: duplicate 0
++    int: shared_profile 0
++    int: children_seen 0
++    check(message != 0 && l2_program_graph() != 0 && message\graph = l2_program_graph(), "program unit is the current Message graph")
++    # The parent frame above R0 is Message supervision, not a lexical `node` link (LMX_semantics
++    # §23), so the published program unit is a lexical root.  A parent here lets graph copy climb
++    # out of this Message into the supervising Message's graph.
++    check(l2_program_graph() != 0 && l2_program_graph()\parent = 0, "program unit is a lexical root: its parent Message is supervision, not a lexical node")
++    check(lmx_domain_kind(arena, (cast: (@: void) l2_program_graph())) = c.LMX_KIND_STRUCT && lmx_domain_type(arena, (cast: (@: void) l2_program_graph())) = c.LMX_TYPE_STRUCT, "program unit remains a live owner-arena Structure")
++    i: 0
++    while: message != 0 && message\graph != 0 && i < message\graph\len
++        if: lmx_arena_ref_value(message\graph, (cast: (size_t) i)) = (cast: (@: void) children)
++            children_seen: children_seen + 1
++        ---
++        i: i + 1
++    ---
++    check(children != 0 && children_seen = 1 && lmx_domain_kind(arena, (cast: (@: void) children)) = c.LMX_KIND_LIST && lmx_domain_type(arena, (cast: (@: void) children)) = c.LMX_TYPE_ARRAY_OF_POINTER_BASE + c.LMX_DOMAIN_THREAD, "program unit preserves the one exact children list")
++    i: 0
++    check(expected >= 0 && produced = (cast: (size_t) expected), "producer count is the translation-known number of qualified roots")
++    if: expected < 0 || produced != (cast: (size_t) expected)
++        return: 0
++    ---
++    if: expected = 0
++        check(l2_program_qualified_at(0U) = 0, "zero-root accessor refuses every index")
++        return: 1
++    ---
++    while: i < expected
++        value: l2_program_qualified_at((cast: (size_t) i))
++        if: value = 0
++            missing: missing + 1
++        else:
++            profile: root_profile(arena, value)
++            check(value\parent = 0, "qualified root remains parentless")
++            check(lmx_domain_kind(arena, (cast: (@: void) value)) = c.LMX_KIND_STRUCT && lmx_domain_type(arena, (cast: (@: void) value)) = c.LMX_TYPE_STRUCT, "qualified root is an exact Structure range value")
++            check(profile != 0 && sealed_here(arena, (cast: (@: void) value)) != 0, "qualified root has a nonzero exact profile in a sealed owner range")
++            check(sealed_here(arena, (cast: (@: void) profile)) != 0 && lmx_domain_kind(arena, (cast: (@: void) profile)) = c.LMX_KIND_STRUCT, "receiver-expression profile is itself a sealed physical Structure")
++            j: 0
++            while: j < i
++                if: l2_program_qualified_at((cast: (size_t) j)) = value
++                    duplicate: duplicate + 1
++                ---
++                if: root_profile(arena, l2_program_qualified_at((cast: (size_t) j))) = profile
++                    shared_profile: shared_profile + 1
++                ---
++                j: j + 1
++            ---
++        ---
++        i: i + 1
++    ---
++    check(missing = 0, "every exported entry is an exact physical root reference")
++    check(duplicate = 0, "no physical root reference is duplicated")
++    check(shared_profile = 0, "distinct qualified roots have distinct exact physical profiles")
++    if: missing != 0
++        return: 0
++    ---
++    while: at < gargc
++        if: c.strcmp(gargv[at], "size") = 0 && at + 3 < gargc
++            value: l2_program_qualified_at((cast: (size_t) arg(at + 1)))
++            profile: root_profile(arena, value)
++            cell: lmx_arena_ref_value(value, (cast: (size_t) arg(at + 2)))
++            check(cell != 0 && lmx_domain_kind(arena, cell) = c.LMX_KIND_PRIMITIVE && lmx_domain_type(arena, cell) = c.LMX_TYPE_SIZE_T, "size field has the declared primitive type")
++            check(cell != 0 && lmx_range_profile(arena, cell) = profile && sealed_here(arena, cell) != 0, "size field belongs to the same exact sealed profile")
++            if: cell != 0
++                check(lmx_size_value_known(cell) = (cast: (size_t) arg(at + 3)), "size field holds the declared value")
++            ---
++            at: at + 4
++        else:
++            if: c.strcmp(gargv[at], "same") = 0 && at + 3 < gargc
++                value: l2_program_qualified_at((cast: (size_t) arg(at + 1)))
++                other: l2_program_qualified_at((cast: (size_t) arg(at + 3)))
++                check(other != 0 && lmx_arena_ref_value(value, (cast: (size_t) arg(at + 2))) = (cast: (@: void) other), "same field retains the other root's exact physical reference")
++                at: at + 4
++            else:
++                if: c.strcmp(gargv[at], "slot") = 0 && at + 4 < gargc
++                    value: l2_program_qualified_at((cast: (size_t) arg(at + 1)))
++                    other: l2_program_qualified_at((cast: (size_t) arg(at + 3)))
++                    cell: lmx_arena_ref_value(other, (cast: (size_t) arg(at + 4)))
++                    check(cell != 0 && lmx_arena_ref_value(value, (cast: (size_t) arg(at + 2))) = cell, "slot field retains the other branch member's exact physical reference")
++                    member: (cast: (@: Lmx) cell)
++                    check(member != 0 && member\parent = other && lmx_range_profile(arena, cell) = root_profile(arena, other) && sealed_here(arena, cell) != 0, "slot member keeps its lexical parent and exact sealed profile")
++                    at: at + 5
++                else:
++                    check(0, "all driver fact arguments are recognized")
++                    at: gargc
++                ---
++            ---
++        ---
++    ---
++return: 1
++
++fn: l2_driver_root_close (@: LmxRoot root) int
++    @: LmxArena arena 0
++    size_t: n
++    size_t: i 0U
++    hooked: hooked + 1
++    phase: "after generated turn"
++    check(root != 0 && lmx_root_state(root) = c.LMX_ROOT_OPEN, "generated root is open at close hook")
++    if: root = 0
++        return: 1
++    ---
++    inspect(root)
++    arena: lmx_root_arena(root)
++    n: l2_program_qualified_count()
++    if: n != 0U
++        saved: (cast: (@@: void) calloc(n, c.sizeof(@: void)))
++        saved_profiles: (cast: (@@: void) calloc(n, c.sizeof(@: void)))
++        check(saved != 0 && saved_profiles != 0, "comparison storage opened")
++        if: saved != 0 && saved_profiles != 0
++            while: i < n
++                saved[i]: (cast: (@: void) l2_program_qualified_at(i))
++                saved_profiles[i]: (cast: (@: void) root_profile(arena, l2_program_qualified_at(i)))
++                i: i + 1U
++            ---
++        ---
++    ---
++    phase: "after explicit collection"
++    check(lmx_gc_collect(arena, lmx_root_thread(root)) = c.LMX_GC_OK, "owner-arena collection completes")
++    check(l2_program_qualified_count() = n, "producer count is unchanged by collection")
++    i: 0U
++    while: saved != 0 && saved_profiles != 0 && i < n
++        check((cast: (@: void) l2_program_qualified_at(i)) = saved[i], "qualified root physical address is unchanged by collection")
++        check((cast: (@: void) root_profile(arena, l2_program_qualified_at(i))) = saved_profiles[i], "qualified root exact profile is unchanged by collection")
++        i: i + 1U
++    ---
++    inspect(root)
++    if: saved != 0
++        free((cast: (@: void) saved))
++        saved: 0
++    ---
++    if: saved_profiles != 0
++        free((cast: (@: void) saved_profiles))
++        saved_profiles: 0
++    ---
++return: lmx_root_close(root)
++
++# THE ENTRY'S OWN RESULT.  lmx_thread_dispatch_native calls the generated entry adapter and
++# discards its int, so the generated C main's exit status says only that the root turn ran.  The
++# generated C is compiled with -Dlmx_root_open=l2_driver_root_open (tools/l2_harness.ps1), so R0 is
++# opened with this tap in place of the adapter.  The tap calls the adapter once, exactly as the
++# kernel would, keeps its int, and hands the same int back to the kernel: the driver observes, it
++# does not change what the kernel does with the result.
++fn: l2_driver_entry_tap (@: Lmx node) int
++    int: rc
++    rc: l2_program_entry(node)
++    entry_calls: entry_calls + 1
++    entry_rc: rc
++return: rc
++
++fn: l2_driver_root_open (@: LmxRoot root; LmxCallEntry: entry; ulong: limit) int
++    if: entry = l2_program_entry
++        entry_opened: entry_opened + 1
++    ---
++return: lmx_root_open(root, l2_driver_entry_tap, limit)
++
++fn: main (int: argc; @@: char argv) int
++    int: status
++    gargc: argc
++    gargv: argv
++    if: argc < 2
++        fputs("l2_eternal_driver: expected number of roots missing\n", l1_stdout())
++        return: 2
++    ---
++    phase: "generated program"
++    status: l2_generated_main()
++    check(status = 0, "generated main returned 0")
++    check(hooked = 1, "generated main closed exactly one root")
++    phase: "generated entry"
++    check(entry_opened = 1, "generated main opened its root with the generated entry adapter")
++    check(entry_calls = 1, "generated entry ran exactly once")
++    check(entry_rc = 0, "generated entry returned 0")
++    if: entry_rc != 0
++        c.printf("l2_eternal_driver: entry returned %d\n", entry_rc)
++    ---
++    if: failures != 0
++        c.printf("l2_eternal_driver: %d failed of %d\n", failures, checks)
++        return: 1
++    ---
++    c.printf("l2_eternal_driver: %d checks, %d roots\n", checks, arg(1))
++return: 0
+diff --git a/dev/l2src_sandbox/lmx.h.lm1 b/dev/l2src_sandbox/lmx.h.lm1
+index d22f23211..b999364b7 100644
+--- a/dev/l2src_sandbox/lmx.h.lm1
++++ b/dev/l2src_sandbox/lmx.h.lm1
+@@ -1,6 +1,5 @@
+ include: "<stddef.h>" "<stdint.h>"
+ 
+-
+ # lmx.h - the one Lmx header and the registered address ranges.
+ #
+ # Lingvamyxa_spec.txt 2, 6.5, 12.1, 19.20; struct_refactoring_version_2.txt
+@@ -24,64 +23,51 @@ prototype:
+     fn: lmx_msg_poll_escape () int
+ end: prototype
+ 
+-# K07 implementation migration: Lmx is the common graph header. A graph Array
+-# is this same object, allocated from its element-typed Array pool; it is NOT
+-# the raw {size,data} C descriptor at the start of a larger Structure.
++# SPEC 2 / ABI 3.1: the only universal Structure representation, settled by the user
++# on 2026-09-12.  Field order is normative.
+ #
+-#   parent  the immediate structural parent; NULL at a structural root. Merge and new Message
++#   parent  the immediate structural parent; NULL at a structural root.  Merge and new Message
+ #         creation copy the used graph with the same traversal, rewriting
+ #         destination parent links through the source-to-copy map.  This field is
+ #         not the reserved source word / call parameter `node`: that parameter is
+ #         the lexical space above the method and stays fixed for its activation.
+-#   native  a direct reference to this Structure's native body implementation (the C entry),
+-#         or null when there is none -- any Structure can be interpreted, a native form is
+-#         never required.  Not a lexical element and not a graph field/child slot: execution
+-#         (§10/§11) dispatches on this word alone (non-null -> native entry, null -> the
+-#         walker over the body operators) and never writes it; graph copy carries it verbatim,
+-#         never descends into it, never remaps it.  Replaces the transitional physical
+-#         child[0] LmxCallable/METHOD descriptor and its `sig` word entirely -- a callable's
+-#         signature (args/return) is now ordinary lexical fields of the Structure itself.
++#   len   exclusively the number of immediate children.  Not bytes, not
++#         characters, not an Array length (that is LmxArrayDesc.len).
++#   data  points to an ordered array of len child pointers of type void *:
+ #
+-#   array   fixed physical storage, AFTER the graph header. Its size is a
+-#           size_t element/child count, never bytes or capacity. An ordinary
+-#           Structure stores void* child references. A graph Array's actual
+-#           typed pool determines its backing T: never reinterpret int[] as
+-#           void*[]. This inline pair is storage, not another graph value.
++#             void **children = (void **)s->data;
++#             void *child = children[i];        0 <= i < s->len
+ #
+ # A child VALUE is the address of that child in the typed array/range of its type
+ # T: a Structure child points at another Lmx header; a primitive child points
+ # directly at its cell (an interned char is &all_chars['!']); an Array child points
+-# at its LmxArray graph header. Children are never inline Lmx records. Both
+-# Structure and Array values have array/parent/native. A callable is an ordinary
+-# Structure M: its own declared fields (args/return/body, in lexical order -- L2_spec_ru
+-# §10) are its later slots from 0, no reserved slot.  M.parent
++# at its {len, data} record; a known function child points at its {addr, sig}
++# record.  Children are never inline Lmx records, and only a target classified as a
++# Structure has parent/len/data.  A callable is an ordinary Structure M: physical slot 0 points at
++# the shared LmxCallable descriptor (which refers to METHOD), and later slots hold that callable
++# occurrence's own fields.  The old direct-METHOD value in slot 0 is transitional only.  M.parent
+ # is its immediate structural parent.  At method entry the reserved `Lmx *node` argument is
+ # M.parent: the lexical space above the method.  It stays fixed while nested bodies execute;
+ # their own parent links do not rebind it. `node\field` starts at that above-method space, while
+-# the separate hidden `self` is the activation's data instance.
++# the separate hidden `self` is M and owns load/dirty state.
+ #
+ # The field count is fixed at construction (ABI 14.22).  Nested code may replace the
+ # void * references in the slots; it never adds, moves or removes slots.  Nothing
+-# else per node beyond `native` above -- no name, no type tag, no vtable.
+-# Raw C fixed-storage view. It is also the prefix of the independent List,
+-# not the representation of a language Array. &node.array may be borrowed by
+-# physical C helpers, but it is not node's address or a classifiable graph value.
+-struct: VoidArray
+-    size_t: size
+-    @: void data
+-end: VoidArray
+-
++# else per node - no name, no type tag, no descriptor, no vtable.
++#
++# THIS STRUCTURE IS CLOSED.  NOTHING IS ADDED TO IT.  Three fields are the whole
++# universal Structure; anything else a node might want to remember lives in a
++# structure of its own, reachable from its owner -- lmx_post for mail, lmx_schedule
++# for a deadline, lmx_thread for what executes, lmx_manager for the schedule, the
++# arena modules for storage -- and is identified by the registered address range it
++# falls into, never by a tag stored here.  A fourth field here is a DEFECT, not a
++# convenience.
+ struct: Lmx
+     @: Lmx parent
+-    LmxEntry: native
+-    VoidArray: array
++    int: len
++    @: void data
+ end: Lmx
+ 
+-# Array has exactly the common Lmx graph header, not a second header or a
+-# wrapper around a standalone descriptor. Its typed address pool distinguishes
+-# element T. The C alias preserves that explicit API type without another object.
+-type: LmxArray struct Lmx
+-
+ # What a registered range means.  2 lists the child interpretations; these are the
+ # ones this tree registers.
+ #
+@@ -105,9 +91,8 @@ enum: LmxType
+     LMX_TYPE_INT 2
+     # mutable primitive pool of size_t
+     LMX_TYPE_SIZE_T 3
+-    # k.4 (2026-09-25): LmxMethod is gone (Lmx.native replaces it); number kept reserved
+-    # so no other value moves.
+-    LMX_TYPE_RESERVED_4 4
++    # 2's all_methods_array
++    LMX_TYPE_METHOD 4
+     # 6.5's all_array_of_T for T = char
+     LMX_TYPE_ARRAY_OF_CHAR 5
+     # the same for T = int
+@@ -125,17 +110,17 @@ enum: LmxType
+     # this T.  Graph / Array-descriptor / METHOD referents.
+     # T = graph node (pointer to Lmx)
+     LMX_TYPE_LMX 8
+-    # T = graph Array (pointer to LmxArray)
++    # T = Array descriptor (pointer to LmxArrayDesc)
+     LMX_TYPE_DESC 9
+     # all_array_of_T for T = Lmx*
+     LMX_TYPE_ARRAY_OF_LMX 10
+-    # all_array_of_T for T = LmxArray*
++    # all_array_of_T for T = LmxArrayDesc*
+     LMX_TYPE_ARRAY_OF_DESC 11
+-    # k.4 (2026-09-25): the LmxMethod pool/array is gone with LmxMethod itself; reserved.
+-    LMX_TYPE_RESERVED_12 12
++    # all_array_of_T for T = LmxMethod*
++    LMX_TYPE_ARRAY_OF_METHOD 12
+     # an Lmx header: the Structure domain itself
+     LMX_TYPE_STRUCT 13
+-    # SPEC 11.2.1 / ABI 3.3: the L2 form `@: ptr char "hello"` stores a child pointer into a
++    # SPEC 11.2.1 / ABI 3.3: the L2 form `@: char "hello"` is a child pointer into a
+     # typed array of char * values, each pointing directly at a C string.  No length,
+     # no Array record.  Kind PRIMITIVE, stride sizeof(char *).
+     LMX_TYPE_CHAR_PTR 14
+@@ -151,21 +136,10 @@ enum: LmxType
+     LMX_TYPE_ARRAY_OF_UNSIGNED_CHAR 18
+     LMX_TYPE_ULONG 19
+     LMX_TYPE_ARRAY_OF_ULONG 20
+-    # Independent source-name service storage; never a graph child/value tag.
+-    # 21..34 are the existing LMX_DOMAIN_* values; do not reuse them.
+-    LMX_TYPE_SOURCE_NAME 35
+-    # Identity-only source symbol occurrence. Spelling lives in the external
+-    # name table, not in this cell; it is not a machine operation record.
+-    LMX_TYPE_SOURCE_SYMBOL 36
+     # Scalar pointer variables live in pointer cells.  The concrete source pointer
+     # type is encoded as LMX_TYPE_POINTER_BASE + a closed-unit type id, so @T and @@T
+     # occupy distinct address domains.
+     LMX_TYPE_POINTER_BASE 1024
+-    # The Message reference -- a pointer cell holding a Message record's address, a letter's
+-    # sender -- is LMX_TYPE_POINTER_BASE + 29 (29 is l2trans's l2_msg_ref_ty()).  Named once here:
+-    # the kernel, the driver, the selftests and the cells the translator emits all say
+-    # LMX_TYPE_MSG_REF.  (An L1 enum value is one literal; the sum is written out.)
+-    LMX_TYPE_MSG_REF 1053
+     # Array<@T> descriptors have their own exact address domain.  For the same
+     # closed-unit T id, backing cells use POINTER_BASE + id and the descriptor uses
+     # ARRAY_OF_POINTER_BASE + id.  Array length is dynamic; these values classify
+@@ -178,64 +152,61 @@ enum: LmxKind
+     LMX_KIND_NONE 0
+     # primitive pool entry, e.g. all_chars_array
+     LMX_KIND_PRIMITIVE 1
+-    # k.4 (2026-09-25): LmxMethod is gone (Lmx.native replaces it); reserved.
+-    LMX_KIND_RESERVED_2 2
+-    # typed graph Array pool entry (the common Lmx header)
++    # all_methods_array {addr, sig} record
++    LMX_KIND_METHOD 2
++    # typed Array pool entry {len, data}
+     LMX_KIND_ARRAY 3
+     # a Structure's void * child-pointer array: a storage location, not a value
+     LMX_KIND_CHILDREN 4
+     # pointer-valued array element; type is T
+     LMX_KIND_REF 5
+-    # an ordinary Lmx header {parent, native, array}
++    # an Lmx header {parent, len, data}
+     LMX_KIND_STRUCT 6
+-    # independent L1 dynamic container (VoidArray); not an Array.  lmx_range_classify
++    # independent L1 dynamic container (LmxArrayDesc); not an Array.  lmx_range_classify
+     # answers LmxKind and the domain kinds (lmx_implements.h.lm1, 7..20) in ONE number space,
+     # so this value follows the last domain kind: 7 was LMX_DOMAIN_KIND_MSG_RECORD, and a
+     # Thread/Message record classified as a List.
+     LMX_KIND_LIST 21
+-    # Weak address-keyed source payloads outside the graph's child arrays.
+-    LMX_KIND_SOURCE_NAME 22
+-    LMX_KIND_SOURCE_SYMBOL 23
+-    # Physical field-address backing. Each void * cell holds the ALREADY
+-    # resolved address of a canonical CHILDREN cell, not its value. This is
+-    # storage for noncontiguous aliases, not a model tag or an operation.
+-    LMX_KIND_FIELD_ADDRESSES 24
+ end: LmxKind
+ 
+-# The generic native-entry function-pointer shape (cast to the real prim ABI,
+-# LmxPrimitiveEntry, at the one call site that invokes it -- lmx_call.lm1).  Stored
+-# directly as Lmx.native (lmx.h.lm1 above); k.4 (2026-09-25) removed the LmxMethod/
+-# LmxCallable boxing this type used to be stored through.  A child pointer to a known
+-# native function used to be the address of a shared LmxMethod record; that indirection
+-# is gone -- `native` is the address of the entry itself, or null.
++# 2: an immutable method record.  addr is the generated C entry; sig fixes the typed
++# input list.  Stored in a pool, never in the Lmx header.  A child pointer to a known
++# function is the address of this record directly.  Methods and their immutable
++# descriptors are shared: graph copying preserves this pointer, while
++# Structure/parent links are remapped.  The record stores no structural parent.
+ fnptr: LmxEntry () void
+ 
+-# Physical access to one pointer-value cell in a primitive pool.  The pool,
+-# not each cell, carries the C99 access operations for its actual pointer
+-# object type.  The compiler supplies these for imported C pointer types;
+-# ordinary graph references use the void * operations.  Neither callback
+-# is a source name or a graph child.
+-fnptr: LmxPointerCellRead (@: void cell) @: void
+-fnptr: LmxPointerCellWrite (@: void cell; @: void value) int
++struct: LmxMethod
++    LmxEntry: addr
++    unsigned: sig
++end: LmxMethod
++
++# Callable descriptor in physical child[0] of an ordinary Structure M.  Its physical address
++# selects the native `(node,self,...)` call ABI: node is the lexical space above the method and
++# self=M.  A direct METHOD in
++# child[0] remains the temporary one-node compatibility ABI.
++# Holds a REFERENCE to the native METHOD record and the descriptor tree itself.
++# The body tree is M after slot 0, in order: every return: and the rest live
++# there (there can be many returns). Copies SHARE this descriptor. M stays
++# the three-field Lmx.
++struct: LmxCallable
++    @: LmxMethod method
++    @: Lmx header
++end: LmxCallable
+ 
+-# One executable node in the body tree.  Not a name: the arena range says it is an op.
+-# Remaining children of the hosting Structure are its operands, in order.
++# One executable node in the body tree (after M's slot 0). Not a name: the
++# arena range says it is an op. Remaining children of the hosting Structure
++# are its operands, in order. return: is this record, not a field of LmxCallable.
+ struct: LmxOp
+     int: code
+ end: LmxOp
+ 
+-# VoidArray is only the raw physical fixed-storage view. It has no graph
+-# identity, parent or native. Graph Arrays use LmxArray above. Independent
+-# DynamicArray/List storage may still compose this raw view.
+-
+-# Dynamic array of void* cells: List public shape; copier map keys/vals.
+-# offsetof(array) == 0 so a DynamicArray* may be read as VoidArray* for size/data.
+-struct: VoidDynamicArray
+-    VoidArray: array
+-    size_t: capacity
+-end: VoidDynamicArray
+-
+-
++# An Array descriptor has no Lmx node. `len` is the logical element count.
++# The backing is exactly `len` cells. Dynamic membership is an L1 list (KIND_LIST), not Array.
++struct: LmxArrayDesc
++    size_t: len
++    @: void data
++end: LmxArrayDesc
+ 
+ # One entry of an arena's address index: the half-open interval [lo, hi) of ONE
+ # typed array, the descriptor of that array, and the arena that truly owns its
+@@ -247,22 +218,6 @@ end: VoidDynamicArray
+ # representation and the optional physical profile are read through `array`.
+ # Arrays never move, so it is these ENTRIES that are ordered and bisected, never
+ # the arrays.
+-
+-# Fixed char-array descriptor `{size_t len; char *data}` (author 2026-09-24: string = this
+-# descriptor with exact len, no NUL). One type for the char element: string values and
+-# pool chunk cells (`LmxChunk.cells`) share it. `char *` is the LM1 spelling; chunk
+-# helpers still count capacity/len in BYTES and convert via lmx_chunk_cells/lmx_chunk_room.
+-struct: LmxCharArray
+-    size_t: len
+-    @: char data
+-end: LmxCharArray
+-
+-# Compositional DynamicArray: fixed char descriptor + capacity (Q18 / FABLE-134; LmxCharArray).
+-struct: LmxCharDynamicArray
+-    LmxCharArray: array
+-    size_t: capacity
+-end: LmxCharDynamicArray
+-
+ struct: LmxRange
+     @: void lo
+     @: void hi
+@@ -272,10 +227,8 @@ struct: LmxRange
+     @: void owner
+ end: LmxRange
+ 
+-
+-
+ # A typed service array.  2 lists them and 6.5 spells the Array one out: one per
+-# primitive C type, one of {addr, sig} method records, one of {size, data} Array
++# primitive C type, one of {addr, sig} method records, one of {len, data} Array
+ # descriptors per element type, and one of Lmx headers.
+ #
+ # This record IS the array's descriptor: the arena's index entry for an address
+@@ -304,25 +257,10 @@ end: LmxRange
+ # lmx_pool_over, storage the caller keeps in its own frame.  lmx_pool_release therefore
+ # retires only the interval of each chunk and the array itself; the arena's block list is
+ # what frees the storage, at lmx_arena_release.
+-# Chunk payload is stride-generic RAW storage (coordinator -134): element type is known
+-# only at run time via the pool's stride/kind/type. Static descriptor is LmxCharArray
+-# (one char-element type for strings and chunk cells; author 2026-09-24).
+-# cells.array.len / cells.capacity are BYTES; cell counts go through lmx_chunk_cells / lmx_chunk_room
+-# (the sole cell-arithmetic helper pair). Not a void cast, not a wrapper/union, not per-T families.
+-# Fixed array of arena index entries.
+-struct: LmxRangeArray
+-    size_t: len
+-    @: LmxRange data
+-end: LmxRangeArray
+-
+-# Compositional DynamicArray over LmxRangeArray (Q18 / FABLE-134 REVIEW).
+-struct: LmxRangeDynamicArray
+-    LmxRangeArray: array
+-    size_t: capacity
+-end: LmxRangeDynamicArray
+-
+ struct: LmxChunk
+-    LmxCharDynamicArray: cells
++    @: void base
++    size_t: capacity
++    size_t: count
+     @: LmxChunk next
+     # The collection pass that last WALKED this chunk (lmx_gc): a chunk whose stamp is the
+     # arena's current generation was reached from a root, so it stays.  A stamp and not a
+@@ -332,8 +270,6 @@ struct: LmxChunk
+     unsigned: mark
+ end: LmxChunk
+ 
+-define: LMX_POOL_ROLE_PLAIN 0
+-define: LMX_POOL_ROLE_FN 1
+ struct: LmxPool
+     @: LmxChunk head
+     @: LmxChunk tail
+@@ -341,12 +277,6 @@ struct: LmxPool
+     size_t: chunk_capacity
+     int: kind
+     int: type
+-    # A receiver-produced Structure uses the same Lmx representation in a
+-    # distinct arena pool. This is physical classification, not an opcode or
+-    # a name stored in the graph. Ordinary data Structures remain role 0.
+-    unsigned: role
+-    LmxPointerCellRead: pointer_read
+-    LmxPointerCellWrite: pointer_write
+     # Optional PHYSICAL receiver-expression/profile identity.  This is the address of an
+     # ordinary graph Structure in its owner's arena, not a wrapper or numeric qualifier.
+     # kind/type continue to say exactly how cells are represented; two arrays may therefore
+diff --git a/dev/l2src_sandbox/lmx_implements.h.lm1 b/dev/l2src_sandbox/lmx_implements.h.lm1
+index 91583496e..feb6ef5a7 100644
+--- a/dev/l2src_sandbox/lmx_implements.h.lm1
++++ b/dev/l2src_sandbox/lmx_implements.h.lm1
+@@ -2,58 +2,6 @@ include: "<stddef.h>"
+ predef: "l2src/lmx.h.lm1"
+ predef: "l2src/lmx_arena.h.lm1"
+ 
+-# Operation-local DFS bookkeeping, never a graph value or a completed admission.
+-struct: LmxImplementsFrame
+-    @: Lmx varA
+-    @: Lmx varB
+-    @: Lmx consumer
+-    @: LmxImplEntry viewA
+-    @: LmxImplEntry viewB
+-    # Address views are resolved once, only if this frame consumes a field.
+-    int: view_ready
+-    size_t: index
+-    # Where this frame's level starts in the instruction's coverage (LmxImplUses),
+-    # or 0: every field of the consumer at this frame is walked.
+-    size_t: level
+-    @: LmxImplementsFrame caller
+-    @: LmxImplementsFrame seen_next
+-end: LmxImplementsFrame
+-
+-# The coverage of ONE receiving instruction: what the Consumer of the place it
+-# binds reads through that place. Non-owning and read only while the instruction
+-# runs: the translator's static cells (map), or the size cells of the walked
+-# instruction itself (frame, at). No Structure is made for it and it is never
+-# kept with a correspondence: another instruction brings its own.
+-#
+-# The cells are levels packed flat. Cell 0 is the count of cells; the root level
+-# starts at cell 1. A level is [count, then count pairs (edge, below)]:
+-#   edge  -- a field of the model at that level, in that model's own index space:
+-#            j < width is field j through its ORDINAL half (an explicit `[N]name`
+-#            use), width + j the LAST half of field j (a bare `name` use) -- the
+-#            numbering of lmx_implements_slot (K01);
+-#   below -- 0: the field is consumed and nothing below it (a number, or a
+-#            reference that is held and not entered); SIZE_MAX: everything below
+-#            it is consumed, the full interface from there; otherwise the cell
+-#            where the nested level starts, in the nested model's index space.
+-# A root level of count 0 is a Consumer that reads no field: the identity of the
+-# reference is all it consumes.
+-struct: LmxImplUses
+-    @: size_t map
+-    @: Lmx frame
+-    size_t: at
+-end: LmxImplUses
+-
+-# A prepared correspondence between two genuine physical schema identities.
+-# This is NOT a completed value admission: value/req/proof/ownership fields
+-# of correspondence convey no permission. Only its map/frame/at/n/holes
+-# are borrowed. The operation binds them to actual current graph addresses.
+-# No model constructor is substituted for an unknown candidate layout.
+-struct: LmxImplTemplate
+-    @: void source_layout
+-    @: void required_layout
+-    LmxImplEntry: correspondence
+-end: LmxImplTemplate
+-
+ # The object domains this level knows, and the compatibility primitive
+ # `implements(varA, varB, Consumer)`.
+ #
+@@ -89,6 +37,10 @@ define: LMX_IMPLEMENTS_UNKNOWN 2
+ define: LMX_DOMAIN_REGISTER_OK 0
+ define: LMX_DOMAIN_REGISTER_FAIL 1
+ 
++# How deep the runtime walk follows a used tree.  A bound on the WORKING loop, not a claim about
++# the tree: a deeper path is answered UNKNOWN rather than certified either way.
++define: LMX_IMPLEMENTS_DEPTH 32
++
+ # The object domains, appended after the lmx.h registry (LmxType 0..20 and the two
+ # bases).  They are declared here rather than in lmx.h because that header and the
+ # Message record are closed: nothing is added to either.  The numbers are one
+@@ -106,16 +58,15 @@ define: LMX_DOMAIN_RESERVATION 26
+ # A mailbox record that lives as a cell of the arena (a child's own mailbox does: its queue nodes
+ # are storage of the child's arena).  Appended, like the domains before it.
+ define: LMX_DOMAIN_POST 27
+-# Retired ABI value. Live-child membership is the List held by Thread.children; no record is
++# Retired ABI value. Live-child membership is now the parent's typed graph Array and no record is
+ # allocated in this domain. Keep the number unavailable so later domain values do not shift.
+ define: LMX_DOMAIN_RESERVED_28 28
+ # Reserved domain number of the former arena-backed fixed inbox ring.  The current mailbox uses
+ # a private movable dynamic array whose backing address never enters the graph or the range
+ # classifier.  The number remains reserved so later domain values do not change ABI.
+ define: LMX_DOMAIN_POST_RING 29
+-# k.4 (2026-09-25): LmxCallable is gone (Lmx.native replaces the child[0] descriptor);
+-# reserved so later domain values do not change ABI.
+-define: LMX_DOMAIN_RESERVED_30 30
++# Descriptor in Structure child[0]: LmxCallable, not the two-field LmxMethod.
++define: LMX_DOMAIN_CALLABLE 30
+ define: LMX_DOMAIN_OP 31
+ # A cell of a temporary-frame store (lmx_scratch.h.lm1): pointer-sized storage of an
+ # execution context, in an arena of its own that is never attached to a Message.  It is a
+@@ -136,8 +87,8 @@ define: LMX_DOMAIN_PRIMITIVE 34
+ 
+ # The same domains as KINDS -- what lmx_range_classify answers -- appended after
+ # LmxKind 0..6.  Classification has ONE number space: no two answers share a value.
+-# LmxKind's later List=21, SOURCE_NAME=22 and SOURCE_SYMBOL=23 sit after these
+-# (lmx.h.lm1); the next free kind value is 24.
++# LmxKind's later LMX_KIND_LIST therefore sits after these (21, lmx.h.lm1); the next free
++# kind value is 22.
+ define: LMX_DOMAIN_KIND_MSG_RECORD 7
+ # Numeric kind 8 remains reserved for ABI stability. Executable Threads use the common
+ # LMX_DOMAIN_KIND_MSG_RECORD kind and are distinguished by exact LMX_DOMAIN_THREAD type.
+@@ -149,11 +100,6 @@ define: LMX_DOMAIN_KIND_RESERVATION 12
+ define: LMX_DOMAIN_KIND_POST 13
+ define: LMX_DOMAIN_KIND_RESERVED_14 14
+ define: LMX_DOMAIN_KIND_POST_RING 15
+-# k.4 (2026-09-25): the LmxCallable descriptor type is gone (Lmx.native replaces the
+-# child[0] descriptor entirely).  The domain NUMBER stays defined, but nothing reads it
+-# (measured 2026-09-27, steps/copier-q42.md): the copier's shared-method test it once served
+-# is gone (Q44 -- a method occurrence is copied like any Structure).  Retiring the number is
+-# a separate change.
+ define: LMX_DOMAIN_KIND_CALLABLE 16
+ define: LMX_DOMAIN_KIND_OP 17
+ define: LMX_DOMAIN_KIND_SCRATCH 18
+@@ -170,161 +116,14 @@ prototype:
+     # The runtime predicate of 2.1: walk the used tree the Consumer IS (its shape gives the used
+     # paths -- "the used tree is the contract", and names are absent from ordinary execution, so a
+     # path is an index path), and answer over what is AVAILABLE:
+-    #   every used path present on varA and varB, every leaf of the same domain and type.  A
+-    #   callable's signature (args/return) is ordinary lexical Structure fields (k.4), so the
+-    #   same recursion covers it with no separate comparison.
++    #   every used path present on varA and varB, every leaf of the same domain and type, and
++    #   equal METHOD signatures at a callable on a used path.
+     # An unset child of the Consumer is not a used path ("An empty `uses` is true: there is
+     # nothing to use"), a missing path or a known mismatch is NO, and anything the walk cannot
+     # inspect is UNKNOWN -- never YES.
+     fn: lmx_runtime_implements (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx consumer) int
+-    # The depth-first used-graph walk keeps operation-local visited triples and frames;
+-    # neither graph depth nor a reference cycle is an admission refusal. A callable's
+-    # signature is ordinary lexical Structure fields, checked by this same traversal.
+-    fn: lmx_implements_walk (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx consumer) int
+-    # The common operation walk: pending is not a completed admission. skip_unused is set only
+-    # for through(), whose correspondence already proves SIZE_MAX fields unused; the runtime
+-    # used-tree predicate instead requires every non-null Consumer child, including mapped ones.
+-    fn: lmx_implements_walk_view (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx consumer; @: LmxImplEntry pending; int: skip_unused) int
+-    # Full declaration reception projects out OP-headed source applications, not
+-    # missing fields. The explicit physical Consumer predicate above is unchanged.
+-    fn: lmx_implements_receiver_view (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx model; @: LmxImplEntry pending) int
+-    # Reception by the current Consumer's coverage: the model stays the index
+-    # space, and only the fields this instruction's coverage names are required --
+-    # a field it does not name is neither required nor compared, present or not.
+-    # A null coverage is unknown coverage, which is the full reception above and
+-    # never an empty one. This predicate itself records nothing. A successful
+-    # admit_receiving may retain a full-reception proof; a partial Consumer
+-    # retains only its address correspondence and must be checked again for a
+-    # different Consumer.
+-    # UNKNOWN on a coverage that cannot be read.
+-    fn: lmx_implements_receiving_use (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx model; @: LmxImplEntry pending; @: LmxImplUses uses) int
+-    # Validate this receiving instruction's Consumer and retain its physical
+-    # correspondence. A partial Consumer never becomes a full identity proof.
+-    fn: lmx_implements_admit_receiving (@: LmxArena arena; @: Lmx value; @: Lmx req; @: LmxImplEntry view; @: LmxImplUses uses) int
+-    # Cell k of a coverage. 0 and *out, or 1: no such cell, or a cell that is no size.
+-    fn: lmx_implements_use_cell (@: LmxArena arena; @: LmxImplUses uses; size_t: k; @: size_t out) int
+-    fn: lmx_implements_view (@: LmxArena arena; @: Lmx value; @: Lmx req; @: LmxImplEntry pending) @: LmxImplEntry
+-    # Read-only proof with all current resolved pending pairs. No map or
+-    # reception permission is published by this operation.
+-    fn: lmx_implements_receiving_views (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx model; @: LmxImplEntry pending; size_t: count; @: LmxImplUses uses) int
+-    # Prove this one receiving instruction with all resolved pairs, then
+-    # publish the set together. NO/UNKNOWN publishes none; child entries
+-    # keep only a used-path proof, not independent whole-model permission.
+-    fn: lmx_implements_admit_receiving_views (@: LmxArena arena; @: Lmx value; @: Lmx req; @: LmxImplEntry pending; size_t: count; @: LmxImplUses uses) int
+-    # One common analytical walk resolves nested pairs from prepared layout
+-    # correspondences, then publishes every discovered pair atomically.
+-    # Root and children use the SAME resolver; the caller supplies no guessed
+-    # root projection. Template maps stay borrowed. If no graph field is
+-    # consumed, no positional correspondence or full-layout proof is invented.
+-    fn: lmx_implements_admit_receiving_templates (@: LmxArena arena; @: Lmx value; @: Lmx req; const: @(LmxImplTemplate templates); size_t: template_count; @: LmxImplUses uses) int
+-    # Both coordinate preparation (full_receiver=0, no used coverage) and
+-    # receiving proof (1) use the same resolver and atomic publisher.
+-    fn: lmx_implements_admit_templates (@: LmxArena arena; @: Lmx value; @: Lmx req; const: @(LmxImplTemplate templates); size_t: template_count; @: LmxImplUses uses; int: full_receiver) int
+-    # Representation adapter only: current ordinary frame [row count, then
+-    # source-layout/required-layout/width/ordinal-map/LAST-map per row].
+-    # Maps retained by a successful operation borrow this current frame.
+-    # No source spelling, model constructor or old graph address is read.
+-    fn: lmx_implements_admit_template_frame (@: LmxArena arena; @: Lmx value; @: Lmx req; @: Lmx frame; @: LmxImplUses uses; int: full_receiver) int
+-    # D-105 (the author's Q39, 2026-09-27): the `implements` table of address correspondences
+-    # (LmxArena.impl, LmxImplEntry).  A value admitted to a named Structure `req` it is not an
+-    # instance of carries a view of its correspondence -- slot j is the value's slot of req's field j,
+-    # matched by name when the program was translated: the admitting walk frame's own size cells, or
+-    # the translator's static map. An absent explicit map is positional identity,
+-    # not evidence that layout=req; holes may describe a capture's physical slots.
+-    # No Structure is made for a correspondence.
+-    # Register validates the declared interface before recording its physical
+-    # correspondence. A later register rechecks a used-only copied view; an
+-    # unchanged full receiving proof may answer a later Consumer directly.
+-    # Without that proof, the caller establishes its current Consumer through
+-    # admit_receiving. A correspondence alone is never universal approval.
+-    # YES: recorded, now or before with the same correspondence; NO: a
+-    # field does not match through it, or the value already answers req through another one;
+-    # UNKNOWN: no room, or nothing to inspect.
+-    fn: lmx_implements_register (@: LmxArena arena; @: Lmx value; @: Lmx req; @: LmxImplEntry view) int
+-    fn: lmx_implements_register_map (@: LmxArena arena; @: Lmx value; @: Lmx req; @: size_t map; size_t: n; @: void layout) int
+-    # A computed map is copied into the correspondence record's own storage;
+-    # it survives the caller's temporary buffer, graph copy and arena GC.
+-    fn: lmx_implements_register_map_owned (@: LmxArena arena; @: Lmx value; @: Lmx req; @: size_t map; size_t: n; @: void layout) int
+-    # A selected executable body's source-to-value correspondence, proved by
+-    # ordinary implements before publication. It is carried on the value's
+-    # existing self entry, not in another Structure or in the ordinary self map.
+-    # Save an execution projection already proved by construction/copy. This
+-    # does not establish reception of a requirement or a producer layout.
+-    fn: lmx_implements_exec_save (@: LmxArena arena; @: Lmx value; @: size_t map; size_t: n) int
+-    fn: lmx_implements_exec_register (@: LmxArena arena; @: Lmx value; @: Lmx code; @: size_t map; size_t: n) int
+-    # Compose an already proved code-to-source projection with the admitted
+-    # source-to-result address map. No new Consumer test or runtime names.
+-    fn: lmx_implements_exec_compose (@: LmxArena arena; @: Lmx result; @: Lmx source) int
+-    # Same composition when the selected source was copied into another arena;
+-    # copied_source is the graph copier's corresponding root, with the same
+-    # physical child indices but no inherited admission.
+-    fn: lmx_implements_exec_compose_copy (@: LmxArena source_arena; @: Lmx source; @: LmxArena result_arena; @: Lmx result; @: Lmx copied_source) int
+-    # Resolve one source-code edge for this value; absent execution projection
+-    # means the ordinary self-view (or identity when none is recorded). Refuse
+-    # a value outside the supplied arena, a hole, or an invalid edge.
+-    fn: lmx_implements_exec_slot (@: LmxArena arena; @: Lmx value; size_t: edge; @: size_t out) int
+-    fn: lmx_implements_exec_index (@: LmxArena arena; @: Lmx value; size_t: edge) size_t
+-    # A distinct admitted data value follows the code occurrence's already
+-    # proved execution projection before its own (data, code) admission.
+-    fn: lmx_implements_code_slot (@: LmxArena arena; @: Lmx value; @: Lmx code; size_t: edge; @: size_t out) int
+-    fn: lmx_implements_code_index (@: LmxArena arena; @: Lmx value; @: Lmx code; size_t: edge) size_t
+-    # Opaque non-owning module schema token from this value's completed
+-    # admissions, never inferred from req/map. No map or Consumer proof transfers.
+-    fn: lmx_implements_layout (@: LmxArena arena; @: Lmx value) @: void
+-    # Recover the declared Structure already registered as its own layout
+-    # anchor. This is a lookup in the arena's proof records, not a name table
+-    # or an additional graph; a replaced receiving field need not still hold
+-    # its original requirement value.
+-    fn: lmx_implements_model_for_layout (@: LmxArena arena; @: void layout) @: Lmx
+-    # N4 `call: code data`: the data slots of one procedure's names in the selected data, from the translator's
+-    # static table [m, k, then k rows (token index, m data slots)], the row chosen by the data's own layout token.
+-    # YES (out, when not 0, gets the m slots), NO (the row marks a name SIZE_MAX: missing, ambiguous or unfit),
+-    # UNKNOWN (no proof: no token, no row, or a slot past the data).  m = 0 is YES.  No name is read and nothing is
+-    # recorded.
+-    fn: lmx_implements_places (@: LmxArena arena; @: Lmx data; @: char tokens; @: size_t table; @: size_t out) int
+-    fn: lmx_implements_find (@: LmxArena arena; @: Lmx value; @: Lmx req) @: LmxImplEntry
+-    # 1 when a completed reception proved value identical, by position, with the declaration whose own
+-    # layout token is `layout` (a record with neither frame nor map and no holes), else 0.  The
+-    # declaration's own record certifies no other value; the value's layout stays unknown.  Read only.
+-    fn: lmx_implements_identity (@: LmxArena arena; @: Lmx value; @: void layout) int
+-    # Compose a completed value-to-source admission with a source-to-target
+-    # correspondence. `applied` distinguishes absent source evidence (caller
+-    # may try another route) from a present but refused/ambiguous admission.
+-    # Both ordinal and last-occurrence edges are composed; the resulting map
+-    # is owned by the arena record, never by the caller's temporary frame.
+-    # full_receiver < 0 retains coordinates only (proof 1); 0 checks the
+-    # full structural receiver; > 0 checks the receiving Consumer.
+-    fn: lmx_implements_compose_receiving (@: LmxArena arena; @: Lmx value; @: void source_layout; @: Lmx req; @: LmxImplEntry pair; int: full_receiver; @: LmxImplUses uses; @: int applied) int
+-    # Read-only coordinate preparation for one operation. On YES out owns its
+-    # computed map (owned_map=1 when nonempty); no admission/proof is retained.
+-    # Caller must transfer it on successful publication or release the map.
+-    fn: lmx_implements_compose_view (@: LmxArena arena; @: Lmx value; @: void source_layout; @: Lmx req; @: LmxImplEntry pair; @: LmxImplEntry out; @: int applied) int
+-    # The value's slot for EDGE j through its record (K01): j < width is req's field j through
+-    # the ordinal half, width <= j < 2*width the LAST half of field j - width (a bare name).
+-    # 0 and *out, or 1 when no proved address map reaches req. A copied
+-    # description may rebase an existing map of its own source layout;
+-    # an unadmitted value never falls back to a guessed slot j.
+-    fn: lmx_implements_slot (@: LmxArena arena; @: Lmx value; @: Lmx req; size_t: j; @: size_t out) int
+-    fn: lmx_implements_resolve_map (@: LmxArena arena; @: Lmx value; @: Lmx req) @: LmxImplEntry
+-    # One record appended as given into room the caller took (lmx_arena_impl_room): a copy's carried correspondence
+-    # (lmx_copy_carry_records), proved by the record it carries.  0, or 1 when there is no room.  The caller restores
+-    # the table's length where it reverts the copy.
+-    fn: lmx_implements_append (@: LmxArena arena; @: LmxImplEntry v) int
+-    # 1 when value is a partial copy (its record with itself carries holes): a place it holds no object at is absent.
+-    fn: lmx_implements_holes (@: LmxArena arena; @: Lmx value) int
+-    # A view's slot SIZE_MAX is "not carried": the value holds no such field -- a capture's copy of the
+-    # fields its model reads (item 738), or a value admitted by name to a formal whose method never reads
+-    # that field (D-105 native, admission by the consumer's uses).  The heavy check skips it; a read
+-    # through it is refused.  Invariant: a view with such slots is made only where the translator
+-    # proved no read reaches them -- a capture's fields (steps/capture-738.md) and a formal's uses,
+-    # checked for every type that reaches it (steps/d105-native.md).
+-    fn: lmx_implements_through (@: LmxArena arena; @: Lmx value; @: Lmx req; @: LmxImplEntry view) int
+-    fn: lmx_implements_same_map (@: LmxArena arena; @: LmxImplEntry a; @: LmxImplEntry b; size_t: width) int
+-    fn: lmx_implements_is_map (@: LmxArena arena; @: LmxImplEntry e; @: size_t map; size_t: width) int
+-    # The two halves of a view's correspondence, one cell pair per required field: at is the
+-    # ORDINAL half (the value's field named as req's field j, at its own occurrence), at_last the
+-    # half a bare name reads.  An entry with neither frame nor map is positional identity: both
+-    # halves are slot j.
+-    fn: lmx_implements_at (@: LmxArena arena; @: LmxImplEntry e; size_t: j; @: size_t out) int
+-    fn: lmx_implements_at_last (@: LmxArena arena; @: LmxImplEntry e; size_t: j; @: size_t out) int
++    # The walk's own two steps, declared here because the walk is recursive and L1 needs a name
++    # before its use: the used-tree walk, and the signature comparison at a callable path.
++    fn: lmx_implements_walk (@: LmxArena arena; @: Lmx varA; @: Lmx varB; @: Lmx consumer; int: depth) int
++    fn: lmx_implements_signature (@: LmxMethod a; @: LmxMethod b; @: LmxMethod c) int
+ end: prototype
+diff --git a/dev/l2src_sandbox/tests/lmx_kind_collision_selftest.lm1 b/dev/l2src_sandbox/tests/lmx_kind_collision_selftest.lm1
+index 5348ddfef..b98469c39 100644
+--- a/dev/l2src_sandbox/tests/lmx_kind_collision_selftest.lm1
++++ b/dev/l2src_sandbox/tests/lmx_kind_collision_selftest.lm1
+@@ -59,12 +59,12 @@ fn: main () int
+     status: lmx_list_append_owned(thread, p0, @ arena)
+     kind_check(counts, status != c.LMX_LIST_OK, "lmx_list_append_owned refuses a Thread record")
+     kind_check(counts, lmx_list_append_owned(list, thread, @ arena) = c.LMX_LIST_OK && lmx_list_len(list) = 1U, "the real List accepts the Thread reference")
+-    # A Thread prefix is still a mutable service record, not an immutable graph
+-    # terminal. An ordinary graph copy must fail closed rather than alias it.
++    # Graph copy reaching a Thread record answers the copier's existing precise status for a
++    # value that is not a graph value (INVALID), not the List branch's allocation refusal.
+     holder: lmx_node_new_owned(@ arena)
+     kind_check(counts, holder != 0 && lmx_arena_refs_open_owned(@ arena, holder, 1U) = 0 && lmx_arena_ref_store(holder, 0U, thread) = 0, "a Structure holds the Thread record in a slot")
+-    status: lmx_graph_copy_owned(holder, @ arena, @ arena, @ copy)
+-    kind_check(counts, status = c.LMX_GRAPH_COPY_UNSUPPORTED && copy = 0, "graph copy refuses a mutable Thread service record")
++    status: lmx_graph_copy_owned(holder, 0, @ arena, @ arena, @ copy)
++    kind_check(counts, status = c.LMX_GRAPH_COPY_INVALID && copy = 0, "graph copy of a Thread record reference is INVALID, not NOMEM")
+     failures: counts[1]
+     c.printf("lmx_kind_collision_selftest checks=%d failures=%d\n", counts[0], failures)
+     free(counts)

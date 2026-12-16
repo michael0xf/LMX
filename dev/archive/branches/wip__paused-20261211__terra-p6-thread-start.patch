@@ -1,0 +1,352 @@
+# branch wip/paused-20261211/terra-p6-thread-start, origin/wip/paused-20261211/terra-p6-thread-start tip 8f3f45adf2f1e14c8af3f4a2eb8b3b97814b2bd5 date 2026-12-11 merge-base afd2be58cba83db9a2a056dbc217131a83a4fed3
+diff --git a/lmx-dev/kernel-draft/kernel/layout.lm2 b/lmx-dev/kernel-draft/kernel/layout.lm2
+index 156fbc9a1..90ff2c24e 100644
+--- a/lmx-dev/kernel-draft/kernel/layout.lm2
++++ b/lmx-dev/kernel-draft/kernel/layout.lm2
+@@ -888,43 +888,6 @@ layout:
+     ExpressionActual:
+         size_t: place
+         @@: label
+-    # Isolated runtime experiment: one source occurrence and one dynamic demand attempt. These are not ExpressionActual.
+-    ActualSource:
+-        @KernelArena: owner
+-        @lmx: retained
+-        @@: slot
+-        @lmx: region
+-        @lmx: label
+-        size_t: root
+-        int: group
+-        @: context
+-        @: producer
+-        @: resolver
+-        @: reader
+-        int: place_expression
+-        @: body
+-    ActualAttemptState:
+-        @KernelArena: owner
+-        @lmx: retained
+-        @lmx: root_token
+-        @@: slot
+-        @lmx: region
+-        @lmx: label
+-        size_t: root
+-        int: group
+-        @: context
+-        @: producer
+-        @: resolver
+-        @: reader
+-        int: place_expression
+-        @: body
+-        @: value
+-        @: place
+-        int: value_state
+-        int: value_status
+-        int: place_state
+-        int: place_status
+-        int: read_active
+     # an input of the call being matched: its name, and whether an actual filled it
+     ExpressionFormal:
+         @lmx: name
+diff --git a/lmx-dev/kernel-draft/kernel/translation_packet.lm2 b/lmx-dev/kernel-draft/kernel/translation_packet.lm2
+index f32521d19..2f89cebea 100644
+--- a/lmx-dev/kernel-draft/kernel/translation_packet.lm2
++++ b/lmx-dev/kernel-draft/kernel/translation_packet.lm2
+@@ -87,17 +87,17 @@ TranslationPacket:
+             @@: written (cast: (@@) ids\storage)
+             i := 0U
+             while: i < length(entries)
+-                size_t: node_id 0U
++                size_t: node 0U
+                 size_t: j 0U
+                 while: j < packet\map\node_count
+                     if: packet\map\nodes[j]\original = (cast: (@lmx) requested[i])
+-                        node_id := j + 1U
++                        node := j + 1U
+                         break
+                     j += 1U
+-                if: node_id = 0U
++                if: node = 0U
+                     TranslationPacket\packet\close(packet)
+                     return: 0
+-                written[i] := Records\arena_description_source\write(packet\donor, Types\arena_to_ref_lmx\size(packet\donor), @node_id)
++                written[i] := Records\arena_description_source\write(packet\donor, Types\arena_to_ref_lmx\size(packet\donor), @node)
+                 if: written[i] = 0
+                     TranslationPacket\packet\close(packet)
+                     return: 0
+diff --git a/lmx-dev/kernel-draft/kernel/translation_service.lm2 b/lmx-dev/kernel-draft/kernel/translation_service.lm2
+index a60e502db..e5aa0cd48 100644
+--- a/lmx-dev/kernel-draft/kernel/translation_service.lm2
++++ b/lmx-dev/kernel-draft/kernel/translation_service.lm2
+@@ -13,89 +13,6 @@ TranslationService:
+         size_t: number 1U
+         size_t: result 2U
+         size_t: count 3U
+-    match_fields:
+-        size_t: asker 0U
+-        size_t: service 1U
+-        size_t: number 2U
+-        size_t: count 3U
+-    arena_asker_service_number:
+-        @KernelArena: arena
+-        @lmx: asker
+-        @lmx: service
+-        size_t: number
+-        return: @lmx
+-        model:
+-            if: arena = 0 || asker = 0 || service = 0 || number = 0U
+-                return: 0
+-            @lmx: result Graph\arena_parent_count\create(arena 0 TranslationService\match_fields\count)
+-            if: result = 0
+-                return: 0
+-            @@: slots (cast: (@@) result\storage)
+-            slots[TranslationService\match_fields\asker] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\thread_pointer(arena) @asker)
+-            slots[TranslationService\match_fields\service] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\thread_pointer(arena) @service)
+-            slots[TranslationService\match_fields\number] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @number)
+-            if: slots[TranslationService\match_fields\asker] = 0 || slots[TranslationService\match_fields\service] = 0 || slots[TranslationService\match_fields\number] = 0
+-                return: 0
+-            return: result
+-        ---
+-    owned_reply:
+-        @KernelArena: home
+-        @lmx: letter
+-        @KernelArena: receiver
+-        @lmx: model
+-        return: int
+-        # Called only by Post.select_owned while the mailbox owns and guards home. Nothing borrowed escapes.
+-        match:
+-            if: receiver = 0 || model = 0 || Arena\arena_address\held_value(receiver (cast: (@byte) model)) = 0 || Retention\owner_value\read(receiver (cast: (@byte) model)) != Types\arena_to_ref_lmx\structure(receiver) || length(model) != TranslationService\match_fields\count || Arena\arena_address_count\held(receiver (cast: (@byte) model\storage) TranslationService\match_fields\count * sizeof(@)) = 0
+-                return: 0
+-            @@: slots (cast: (@@) model\storage)
+-            @byte: asker_record (cast: (@byte) slots[TranslationService\match_fields\asker])
+-            @byte: service_record (cast: (@byte) slots[TranslationService\match_fields\service])
+-            @byte: number_record (cast: (@byte) slots[TranslationService\match_fields\number])
+-            if: asker_record = 0 || service_record = 0 || number_record = 0 || Retention\owner_value\read(receiver asker_record) != Types\arena_to_ref_lmx\thread_pointer(receiver) || Retention\owner_value\read(receiver service_record) != Types\arena_to_ref_lmx\thread_pointer(receiver) || Retention\owner_value\read(receiver number_record) != Types\arena_to_ref_lmx\size(receiver)
+-                return: 0
+-            @lmx: asker Deliver\record_to_ref_lmx\thread(asker_record)
+-            @lmx: service Deliver\record_to_ref_lmx\thread(service_record)
+-            size_t: number \(cast: (@size_t) number_record)
+-            return: (cast: (int) (TranslationService\arena_letter_asker_service_number\payload(home letter asker service number) != 0))
+-        ---
+-    arena_asker_service_number_result:
+-        @KernelArena: arena
+-        @lmx: asker
+-        @lmx: service
+-        size_t: number
+-        @@: result
+-        return: int
+-        # Wait for this reply only. An attach refusal is returned distinctly from a timeout or unmatched mailbox.
+-        awaited:
+-            if: result = 0
+-                return: Post\status\invalid
+-            \result := 0
+-            if: arena = 0 || asker = 0 || service = 0 || number = 0U || Thread\ref_lmx\current() != asker || Thread\item_to_ref_KernelArena\arena(asker) != arena
+-                return: Post\status\invalid
+-            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(asker)
+-            @ScheduleFields: schedule Schedule\item_to_ref_ScheduleFields\fields(Thread\item_to_ref_lmx\schedule(asker))
+-            @lmx: model TranslationService\arena_asker_service_number\model(arena, asker, service, number)
+-            if: fields = 0 || \fields\mail = 0 || schedule = 0 || model = 0
+-                return: Post\status\invalid
+-            @lmx: box (cast: (@lmx) \fields\mail)
+-            ulong: started Clock\ulong\now()
+-            while: 1
+-                @lmx: letter 0
+-                int: status Post\arena_box_model_match_result\select_owned(arena, box, model, @TranslationService\owned_reply\match, (cast: (@@) @letter))
+-                if: status = Post\status\ok
+-                    @lmx: payload TranslationService\arena_letter_asker_service_number\payload(arena, letter, asker, service, number)
+-                    if: payload = 0
+-                        return: Post\status\invalid
+-                    \result := payload
+-                    return: Post\status\ok
+-                if: status != Post\status\empty
+-                    return: status
+-                if: Thread\item_to_int\running(asker) = 0 || Clock\stamp_now\read(started, Clock\ulong\now()) >= \schedule\limit
+-                    return: Post\status\empty
+-                Platform\ms\milliseconds(1U)
+-            return: Post\status\invalid
+-        ---
+     start_status:
+         int: ok 0
+         int: refused 1
+@@ -257,17 +174,12 @@ TranslationService:
+         size_t: number
+         return: @lmx
+         payload:
+-            if: arena = 0 || asker = 0 || service = 0 || number = 0U || letter = 0 || Arena\arena_address\held_value(arena (cast: (@byte) letter)) = 0 || Retention\owner_value\read(arena (cast: (@byte) letter)) != Types\arena_to_ref_lmx\message(arena)
++            if: arena = 0 || asker = 0 || service = 0 || number = 0U || Deliver\letter\read(letter) != asker
+                 return: 0
+             @MessageFields: message Message\item_to_ref_MessageFields\fields(letter)
+             if: message = 0
+                 return: 0
+             @lmx: envelope (cast: (@lmx) \message\graph)
+-            if: envelope = 0 || Arena\arena_address\held_value(arena (cast: (@byte) envelope)) = 0 || Retention\owner_value\read(arena (cast: (@byte) envelope)) != Types\arena_to_ref_lmx\structure(arena) || length(envelope) != Deliver\envelope_fields\count || Arena\arena_address_count\held(arena (cast: (@byte) envelope\storage) Deliver\envelope_fields\count * sizeof(@)) = 0
+-                return: 0
+-            @byte: address (cast: (@byte) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\address))
+-            if: address = 0 || Retention\owner_value\read(arena address) != Types\arena_to_ref_lmx\thread_pointer(arena) || Deliver\record_to_ref_lmx\thread(address) != asker
+-                return: 0
+             @lmx: payload (cast: (@lmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
+             if: payload = 0 || Arena\arena_address\held_value(arena (cast: (@byte) payload)) = 0 || Retention\owner_value\read(arena (cast: (@byte) payload)) != Types\arena_to_ref_lmx\structure(arena) || length(payload) != TranslationService\reply_fields\count
+                 return: 0
+diff --git a/lmx-dev/kernel-draft/tests/translation_service_start.lm2 b/lmx-dev/kernel-draft/tests/translation_service_start.lm2
+index 551795c17..8566c1539 100644
+--- a/lmx-dev/kernel-draft/tests/translation_service_start.lm2
++++ b/lmx-dev/kernel-draft/tests/translation_service_start.lm2
+@@ -1,6 +1,6 @@
+ include: "<stddef.h>"
+ 
+-# This control runs the service as a real child and sends two materialized donor requests through its mailbox.
++# This control runs the service as a real child on its own lane. It does not send it a request.
+ TranslationServiceStartCheck:
+     Host :: @TranslationServiceStartCheck\lexical
+     bindings:
+@@ -39,151 +39,7 @@ TranslationServiceStartCheck:
+             @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+             if: child_arena = 0 || child_arena = arena || slot = 0 || \slot\lane = 0
+                 return: 5
+-            if: TranslationServiceStartCheck\arena_asker_service_number_unknown\request(arena, parent, service, 31U, 0) != 0
+-                Platform\text\line("translation service: success request failed")
+-                return: 6
+-            if: TranslationServiceStartCheck\arena_asker_service_number_unknown\request(arena, parent, service, 32U, 1) != 0
+-                Platform\text\line("translation service: refusal request failed")
+-                return: 7
+-            if: TranslationServiceStartCheck\arena_asker_service\packets(arena, parent, service) != 0
+-                Platform\text\line("translation service: owner packet failed")
+-                return: 8
+             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
+             Memory\flag_value\store(fields\success 1)
+             return: 0
+         ---
+-    arena_asker_service_number_unknown:
+-        @KernelArena: arena
+-        @lmx: asker
+-        @lmx: service
+-        size_t: number
+-        int: unknown
+-        return: int
+-        request:
+-            @KernelArena: donor Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+-            if: donor = 0
+-                return: 1
+-            @char: source "Program:\n    return: int\n    keep:\n        return: 7\n"
+-            @P0Document: document Parser\arena_source_count\parse(donor, source, Memory\text\measure(source))
+-            if: document = 0 || document\code != 0 || Builder\arena_root\graph(donor, document\root) != 0
+-                if: document != 0
+-                    Parser\document\close(document)
+-                Ownership\arena\release(donor)
+-                return: 2
+-            @lmx: program document\root
+-            @lmx: group TranslationCheck\arena_owner_word\field(donor, program, "Program")
+-            @lmx: entry TranslationCheck\arena_owner_word\field(donor, group, "keep")
+-            Parser\document\close(document)
+-            @lmx: roots Graph\arena_parent_count\create(donor, 0, 1U)
+-            @lmx: nodes Graph\arena_parent_count\create(donor, 0, 1U)
+-            @lmx: entries Graph\arena_parent_count\create(donor, 0, 1U)
+-            @lmx: payload Graph\arena_parent_count\create(donor, 0, TranslationService\request_fields\count)
+-            if: entry = 0 || roots = 0 || nodes = 0 || entries = 0 || payload = 0
+-                Ownership\arena\release(donor)
+-                return: 3
+-            @@: root_slots (cast: (@@) roots\storage)
+-            @@: node_slots (cast: (@@) nodes\storage)
+-            @@: entry_slots (cast: (@@) entries\storage)
+-            @@: request_slots (cast: (@@) payload\storage)
+-            root_slots[0] := program,
+-            node_slots[0] := entry
+-            size_t: entry_id 1U
+-            if: unknown != 0
+-                entry_id := 2U
+-            entry_slots[0] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @entry_id)
+-            request_slots[TranslationService\request_fields\number] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @number),
+-            request_slots[TranslationService\request_fields\roots] := roots,
+-            request_slots[TranslationService\request_fields\nodes] := nodes,
+-            request_slots[TranslationService\request_fields\entries] := entries
+-            if: entry_slots[0] = 0 || request_slots[TranslationService\request_fields\number] = 0
+-                Ownership\arena\release(donor)
+-                return: 4
+-            @lmx: letter Deliver\arena_destination_payload\create(donor, asker, payload)
+-            if: letter = 0 || ThreadMail\arena_item_target_donor_queue\accept(Thread\item_to_ref_KernelArena\arena(service), service, letter, donor, Post\lane\inbox) != Post\status\ok
+-                Ownership\arena\release(donor)
+-                return: 5
+-            @lmx: reply 0
+-            if: TranslationService\arena_asker_service_number_result\awaited(arena, asker, service, number, (cast: (@@) @reply)) != Post\status\ok || reply = 0
+-                return: 6
+-            @@: answer (cast: (@@) reply\storage)
+-            @lmx: result (cast: (@lmx) answer[TranslationService\reply_fields\result])
+-            if: unknown = 0
+-                return: (cast: (int) (TranslationWorkerCheck\arena_result_rule_to_int\matches(arena, result, 0) = 0))
+-            return: (cast: (int) (TranslationWorkerCheck\arena_result_rule_to_int\matches(arena, result, "entry_unknown") = 0))
+-        ---
+-    arena_asker_service:
+-        @KernelArena: arena
+-        @lmx: asker
+-        @lmx: service
+-        return: int
+-        packets:
+-            @char: source "Program:\n    return: int\n    good:\n        return: 7\n    bad:\n        return: Missing\n"
+-            @P0Document: document Parser\arena_source_count\parse(arena, source, Memory\text\measure(source))
+-            if: document = 0
+-                return: 1
+-            if: document\code != 0 || Builder\arena_root\graph(arena, document\root) != 0
+-                Parser\document\close(document)
+-                return: 1
+-            @lmx: program document\root
+-            @lmx: group TranslationCheck\arena_owner_word\field(arena, program, "Program")
+-            @lmx: good TranslationCheck\arena_owner_word\field(arena, group, "good")
+-            @lmx: bad TranslationCheck\arena_owner_word\field(arena, group, "bad")
+-            @lmx: returned TranslationCheck\arena_owner_word\field(arena, bad, "return")
+-            Parser\document\close(document)
+-            @lmx: roots Graph\arena_parent_count\create(arena, 0, 1U)
+-            @lmx: entries Graph\arena_parent_count\create(arena, 0, 1U)
+-            if: good = 0 || bad = 0 || returned = 0 || roots = 0 || entries = 0
+-                return: 2
+-            @@: root_slots (cast: (@@) roots\storage)
+-            @@: entry_slots (cast: (@@) entries\storage)
+-            root_slots[0] := program,
+-            entry_slots[0] := good
+-            if: TranslationServiceStartCheck\arena_asker_service_roots_entries_returned_number\packet(arena, asker, service, roots, entries, 0, 41U) != 0
+-                return: 3
+-            entry_slots[0] := bad
+-            if: TranslationServiceStartCheck\arena_asker_service_roots_entries_returned_number\packet(arena, asker, service, roots, entries, returned, 42U) != 0
+-                return: 4
+-            return: 0
+-        ---
+-    arena_asker_service_roots_entries_returned_number:
+-        @KernelArena: arena
+-        @lmx: asker
+-        @lmx: service
+-        @lmx: roots
+-        @lmx: entries
+-        @lmx: returned
+-        size_t: number
+-        return: int
+-        packet:
+-            @TranslationPacketState: packet TranslationPacket\arena_roots_entries_number\prepare(arena, roots, entries, number)
+-            if: packet = 0
+-                return: 1
+-            int: outcome 1
+-            if: TranslationPacket\packet_asker_service\send(packet, asker, service) = Post\status\ok
+-                @lmx: reply 0
+-                if: TranslationService\arena_asker_service_number_result\awaited(arena, asker, service, number, (cast: (@@) @reply)) = Post\status\ok && reply != 0
+-                    @@: response (cast: (@@) reply\storage)
+-                    @lmx: value (cast: (@lmx) response[TranslationService\reply_fields\result])
+-                    if: returned = 0
+-                        if: TranslationWorkerCheck\arena_result_rule_to_int\matches(arena, value, 0) != 0
+-                            outcome := 0
+-                    else:
+-                        if: TranslationWorkerCheck\arena_result_rule_to_int\matches(arena, value, "B1") != 0
+-                            @@: fields (cast: (@@) value\storage)
+-                            @lmx: errors (cast: (@lmx) fields[1])
+-                            @@: rows (cast: (@@) errors\storage)
+-                            @lmx: diagnostic (cast: (@lmx) rows[0])
+-                            @@: details (cast: (@@) diagnostic\storage)
+-                            size_t: container \(cast: (@size_t) details[1])
+-                            size_t: index \(cast: (@size_t) details[2])
+-                            int: occurrence \(cast: (@int) details[3])
+-                            if: occurrence != 0 && index = 0U && TranslationMap\map_id_to_ref_lmx\resolve(packet\map, container) = returned
+-                                outcome := 0
+-                            ---
+-                        ---
+-                    ---
+-                ---
+-            if: TranslationPacket\packet\close(packet) != 0
+-                return: 1
+-            return: outcome
+-        ---

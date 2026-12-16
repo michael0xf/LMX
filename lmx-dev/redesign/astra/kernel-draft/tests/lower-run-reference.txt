@@ -583,3 +583,44 @@ layout:
         int: value
 end: layout
 sys\c\layout:
+== pointer_head_local 5 179
+probe:
+    return: int
+    run:
+        nothing :@ Holder\make()
+        if: nothing = 0
+            return: 5
+        return: 6
+Holder:
+    return: @
+    make:
+        return: 0
+== pointer_head_local_of_a_record_result 5 246
+probe:
+    return: int
+    run:
+        anything :@ Holder\make()
+        if: anything = 0
+            return: 5
+        return: 6
+Holder:
+    return: @Box
+    make:
+        return: 0
+layout:
+    Box:
+        int: value
+end: layout
+sys\c\layout:
+== double_pointer_head_local_with_a_group 5 183
+probe:
+    return: int
+    run:
+        nothing :@@ (Holder\make())
+        if: nothing = 0
+            return: 5
+        return: 6
+Holder:
+    return: @@
+    make:
+        return: 0

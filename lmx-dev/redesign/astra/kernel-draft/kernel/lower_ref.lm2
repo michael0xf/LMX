@@ -736,6 +736,32 @@ LowerRef:
                 return: "target_shape_unknown"
             return: "shape_unknown"
     ---
+    # the word of a refusal that the head of the TYPE of a local is no word the writer knows: the kind of the head says why, as the shape refusals say theirs. counted: a group stands in it
+    # (@(N)T); array: a square (an Array head); path: a backslash; parts: any other Structure of parts; record: what is no Structure at all
+    arena_head_to_ref_char:
+        arena :@KernelArena
+        head :@KernelLmx
+        return: @char
+        head_rule:
+            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
+                return: "declaration_type:record"
+            parts :@@ (cast: (@@) head\storage)
+            size_t: at := 0U
+            int: squares := 0, paths := 0
+            while: at < length(head)
+                if: Printer\arena_place\field(arena @parts[at]) = Printer\field\group
+                    return: "declaration_type:counted"
+                if: Builder\arena_slot_to_size_t\type_square(arena @parts[at]) != 0U
+                    squares := 1
+                if: Binding\arena_place_to_int\backslash(arena @parts[at]) != 0
+                    paths := 1
+                at := at + 1U
+            if: squares != 0
+                return: "declaration_type:array"
+            if: paths != 0
+                return: "declaration_type:path"
+            return: "declaration_type:parts"
+    ---
     # Interpret the TYPE already recorded on a formal. No node or contract
     # pointer is retained: only the persistent descriptor enters a shape.
     job_formal_node_to_int:

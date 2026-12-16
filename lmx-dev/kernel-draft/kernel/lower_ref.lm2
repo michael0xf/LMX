@@ -42,7 +42,7 @@ LowerRef:
         out :@LowerText
         word :@char
         return: int
-        context:
+        env:
             at :size_t 0U
             while: at < unit\owner_count
                 if: unit\owners[at]\number = number

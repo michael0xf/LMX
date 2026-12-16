@@ -145,7 +145,7 @@ L1Graph:
                 return: L1Graph\pointer_head\of(arena head)
             return: L1Graph\cell_name\lookup(arena cell)
     ---
-    # a head of parts that is only leading @ signs is a complete TYPE, the untyped pointer (`@` is void *, `@@` is void **): the group after it is the
+    # a head of parts that is only leading @ signs is a complete TYPE, the untyped pointer (`@` is void *, `@@` is void **, and so on for any count of marks; the depth cap below is the writer's limit): the group after it is the
     # VALUE, because a count group `@(P)T` needs its base word T after it. Any other head is given back as it is, and the writers refuse it.
     pointer_head:
         arena :@KernelArena
@@ -165,7 +165,7 @@ L1Graph:
                     word := Names\arena_slot\lookup(arena @parts[at])
                     if: word = 0 || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
                         ended := 1
-                if: ended = 0 && Printer\arena_name_word\equals(arena word "@") = 0 && Printer\arena_name_word\equals(arena word "@@") = 0
+                if: ended = 0 && Builder\arena_pointer_marks_to_int\only(arena word) = 0
                     ended := 1
                 if: ended = 0
                     levels := levels + length(word)

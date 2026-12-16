@@ -297,8 +297,17 @@ layout:
     # preparation of the same root, and a revert, a collection and a join drop the chain (Names arena_to_int forget), so that the next preparation makes the mark again
     KernelRootMark:
         root :@KernelLmx
-        registry :@KernelLmx
+        registry :@RegistryTable
         next :@KernelRootMark
+    # the prepared row of one record of a registry: the method its operation denotes, its template and the two integers of that template
+    RegistryRow:
+        method :@KernelLmx
+        template :@KernelLmx
+        left :int, right :int
+    # the prepared registry of one root: the rows of its records in the order of the graph; derived in the arena, never written into the graph
+    RegistryTable:
+        rows :@RegistryRow
+        count :size_t
     # The activation context of the Thread of an arena, made at its first turn: the packet that enters it, the inputs of
     # the entry now running, and the turn body found (the graph, the row of its native entry, and the table searched
     # when there was no row)
@@ -597,6 +606,7 @@ layout:
         count :size_t, occurrence :size_t
         target :@@
         container :@KernelLmx
+        unit :@KernelLmx
         head :@KernelLmx
         source :@@
         # what the head of the TYPE a declaration declares is (Binding kinds), classified where the row was made, in the scope of the list that holds the place, by the one reading of
@@ -659,7 +669,7 @@ layout:
         arena :@KernelArena
         roots :@KernelLmx, group :@KernelLmx, code :@KernelLmx, layout :@KernelLmx, declarations :@KernelLmx
         # Actual prepared sys.operators graph; no signature/name mirror.
-        operators :@KernelLmx
+        operators :@RegistryTable
         refusal :@BindingRefusal
         work :@BindingWork
         frames :@BindingFrame
@@ -686,6 +696,10 @@ layout:
         target :@KernelLmx
         alias :@@
         alias_container :@KernelLmx
+        # the RESULT slot of the resolver path, outside the pair: path writes reached (1 where the path applies) and missing (the slot of the first step it does
+        # not find, 0 where every step is found) after its restore; only path writes them, and the caller reads them at once and resets both
+        reached :int
+        missing :@@
         typing :int
         push_list :@KernelLmx
         push_class :int, push_members :int, push_opening :int, push_typing :int, push_squared :int, push_yields :int, push_member :int
@@ -885,6 +899,7 @@ layout:
         refusal :@BindingRefusal
         cursor :size_t
         failed :int, finished :int
+        operators :@KernelLmx, operators_module :@KernelLmx, operators_ready :int, setup_message :@char
     TranslationMapNode:
         original :@KernelLmx, representation :@KernelLmx, token :@KernelLmx
     TranslationOccurrence:

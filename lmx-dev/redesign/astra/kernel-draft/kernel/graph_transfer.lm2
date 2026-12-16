@@ -348,7 +348,7 @@ GraphTransfer:
                 after@ := context_target\copy(session, (cast: (@byte) before@))
             return: copied
         ---
-    context:
+    env:
         context :@KernelLmx
         return: int
         context_source_destination:
@@ -438,7 +438,7 @@ GraphTransfer:
             result := 0
             if: owner != 0 && checkpoint != 0 && context != 0
                 result := (cast: (@KernelLmx) context_value\copy(context, (cast: (@byte) graph)))
-                if: result = 0 || GraphTransfer\context\pointers(context) != 0
+                if: result = 0 || GraphTransfer\env\pointers(context) != 0
                     result := 0
                 ---
             if: result = 0 && checkpoint != 0

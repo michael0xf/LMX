@@ -208,7 +208,7 @@ probe:
     run:
         return: g
 name g -> variable module 0
-== type_path 178 242 0
+== type_path 178 365 0
 Calls:
     Host:
         int: n
@@ -222,12 +222,16 @@ probe:
         @Calls\Body: action @x
         return: entry
 declaration x :int 1 -> variable input 1 0
-name @Calls -> structure 0
+name @Calls -> type 0
+name Host -> type 0 0
 declaration Host: -> variable input 1 3
-name @Calls -> structure 0
+declaration entry -> variable input 1 3 0
+name @Calls -> type 0
+name Body -> type 0 1
 declaration Body: -> variable local 1 5 2
+declaration action -> variable local 1 5 2 0
 name @x -> variable input 1 0
-name entry -> variable input 1 3
+name entry -> variable input 1 3 0
 == pointer_word 82 143 0
 probe:
     x :int 1
@@ -337,6 +341,35 @@ declaration child -> variable input 1 0 0
 name child -> variable input 1 0 0
 name parent -> variable field 0 0 0 0
 name length -> variable field 0 0 1 0
+== path_two_step_read 131 200 0
+layout:
+    Calls:
+        Host:
+            int: n
+probe:
+    @Calls\Host: entry
+    return: int
+    run:
+        return: entry\n
+name @Calls -> type 0 0
+name Host -> type 0 0 0
+declaration Host: -> variable input 1 2
+declaration entry -> variable input 1 2 0
+name entry -> variable input 1 2 0
+name n -> variable field 0 0 0 0 0
+== path_through_lmx_field 117 141 0
+layout:
+    Outer:
+        @lmx: holder
+probe:
+    @Outer\holder\Inner: q
+    return: int
+    run:
+        return: 0
+name @Outer -> type 0 0
+name holder -> variable field 0 0 0 0
+declaration Inner: -> variable input 1 4
+declaration q -> variable input 1 4 0
 == path_missing 104 19 0
 layout:
     Rec:
@@ -1262,44 +1295,65 @@ probe:
     run:
         return: probe\ulong\now()
 refused B6 0 0 0
-== operator_binary 151 264 0
+== operator_binary 285 264 0
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(probe\plus)
+        template :lmx @(Forms\binary)
 probe:
     lmx: Z
     int: first
-    operatorPriority: "+"
     int: last
     return: int
     plus:
         return: 1
     run:
         return: 1 plus 2
-declaration lmx: -> variable input 0 0
-declaration Z -> variable input 0 0 0
-declaration int: -> variable input 0 1
-declaration first -> variable input 0 1 0
-declaration int: -> variable input 0 3
-declaration last -> variable input 0 3 0
-name plus -> operator 0 5
-== operator_prefix 132 182 0
+declaration lmx: -> variable input 2 0
+declaration Z -> variable input 2 0 0
+declaration int: -> variable input 2 1
+declaration first -> variable input 2 1 0
+declaration int: -> variable input 2 2
+declaration last -> variable input 2 2 0
+name plus -> operator 2 4
+== operator_prefix 265 182 0
+Forms:
+    prefix:
+        left :int 0
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(probe\neg)
+        template :lmx @(Forms\prefix)
 probe:
     lmx: Z
-    operatorPriority: "+"
     int: last
     return: int
     neg:
         return: 1
     run:
         return: neg 2
-declaration lmx: -> variable input 0 0
-declaration Z -> variable input 0 0 0
-declaration int: -> variable input 0 2
-declaration last -> variable input 0 2 0
-name neg -> operator 0 4
-== operator_path 180 60 0
+declaration lmx: -> variable input 2 0
+declaration Z -> variable input 2 0 0
+declaration int: -> variable input 2 1
+declaration last -> variable input 2 1 0
+name neg -> operator 2 3
+== operator_path 322 60 0
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Percent\addPercent)
+        template :lmx @(Forms\binary)
 Percent:
     lmx: Z
     int: first
-    operatorPriority: "+"
     int: last
     addPercent:
         return: 1
@@ -1307,8 +1361,8 @@ probe:
     return: int
     run:
         return: 1 Percent\addPercent 2
-name Percent -> structure 0
-name addPercent -> operator 0 4
+name Percent -> structure 2
+name addPercent -> operator 2 3
 == operator_path_goes_on 177 92 0
 Percent:
     lmx: Z
@@ -1513,7 +1567,7 @@ probe:
         sys\c\typo(1)
         return: 0
 refused B2 0 1 4
-== signature_path_place 185 189 0
+== signature_path_place 185 191 0
 probe:
     Adder:
         int: a
@@ -1530,7 +1584,7 @@ alias Add -> type 0 1
 declaration @API: -> variable input 0 7
 declaration api -> variable input 0 7 0
 name api -> variable input 0 7 0
-call add: -> variable field 0 6 2 formals a b returns
+call add: -> variable field 0 6 2 0 formals a b returns
 == cell_local 71 70 0
 probe:
     return: int
@@ -1647,15 +1701,17 @@ probe:
         p :@int 0
         return: 0
 declaration p :@int 0 -> variable local 0 1 0
-== forward_base_accepted 90 39 0
+== forward_base_accepted 92 101 0
 probe:
     return: int
     run:
         p :@Later 0
-        return: 0
+        return: p\x
 Later:
     int: x 1
 declaration p: -> variable local 0 1 0
+name p -> variable local 0 1 0
+name x -> variable field 1 0 0
 == cycle_base_accepted 83 141 0
 A:
     @A: next 0
@@ -2083,6 +2139,17 @@ probe:
 declaration @: -> variable input 0 0
 declaration p -> variable input 0 0 0
 declaration q -> variable input 0 0 1
+== path_middle_missing 133 15 0
+layout:
+    Calls:
+        Host:
+            int: n
+probe:
+    @Calls\Missing\Host: entry
+    return: int
+    run:
+        return: 0
+refused B2 1 2
 == prefix_of_group_sum 101 214 0
 probe:
     a :int 1
@@ -2098,3 +2165,11 @@ declaration r: -> variable local 0 3 0
 name a -> variable input 0 0
 name b -> variable input 0 1
 name r -> variable local 0 3 0
+== group_value_pointer_step 75 73 0
+probe:
+    v :int 1
+    return: int
+    run:
+        return: (@v)\anything
+declaration v :int 1 -> variable input 0 0
+name @v -> variable input 0 0

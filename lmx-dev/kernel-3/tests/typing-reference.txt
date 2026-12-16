@@ -9775,11 +9775,18 @@ probe:
     run:
         @(zz)int: z
 refused B1 1 22 0
-== word_generic_infix 203 52
+== word_generic_infix 345 52
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\binary)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     return: Kind
     accelerate:
@@ -9790,11 +9797,18 @@ probe:
         8 Actions\accelerate 2.5
 list code
   (accelerate 8<int> 2.5<double>)<double>
-== word_generic_prefix 199 41
+== word_generic_prefix 341 41
+Forms:
+    prefix:
+        left :int 0
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\prefix)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     return: Kind
     accelerate:
@@ -9805,11 +9819,18 @@ probe:
         Actions\accelerate 8
 list code
   (pre accelerate 8<int>)<int>
-== word_generic_suffix 199 42
+== word_generic_suffix 341 42
+Forms:
+    suffix:
+        left :int 1
+        right :int 0
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\suffix)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     return: Kind
     accelerate:
@@ -9820,11 +9841,18 @@ probe:
         8 Actions\accelerate
 list code
   (post accelerate 8<int>)<int>
-== word_explicit_result 203 47
+== word_explicit_result 345 47
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\binary)
 Actions:
     lmx: Kind
     Kind: origin
-    operatorPriority: "*"
     Kind: limit
     return: double
     accelerate:
@@ -9936,3 +9964,45 @@ list frame n
   p<@char>
 list frame return
   0<int>
+== generic_call_common_type 344 108
+Forms:
+    binary:
+        left :int 1
+        right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Actions\accelerate)
+        template :lmx @(Forms\binary)
+Actions:
+    lmx: Kind
+    Kind: origin
+    Kind: limit
+    return: Kind
+    accelerate:
+        return: origin
+probe:
+    return: int
+    run:
+        Actions\accelerate(8 3)
+list code
+  (\ Actions<?> accelerate:<int>)<int>
+list frame accelerate
+  8<int> => origin
+  3<int> => limit
+== generic_mixed_positions 144 84
+Mixed:
+    lmx: Kind
+    Kind: a
+    double: d
+    return: Kind
+    m:
+        return: a
+probe:
+    return: int
+    run:
+        Mixed\m(2 3.5)
+list code
+  (\ Mixed<?> m:<int>)<int>
+list frame m
+  2<int> => a
+  3.5<double> => d

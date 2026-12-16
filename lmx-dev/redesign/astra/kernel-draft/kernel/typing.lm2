@@ -21,15 +21,16 @@ Typing:
             if: stack = 0
                 return: -1
             binding :@BindingWalk walk\binding
-            index :size_t 0U
-            while: index < binding\list_count
+            # nested lists first: lists open in pre-order, a parent before the lists nested in it, so the actuals of a call are typed before the call
+            index :size_t binding\list_count
+            while: index > 0U
+                index := index - 1U
                 number :size_t 0U
                 while: number < walk\lists[index]\count
                     if: Typing\walk_stack_size_t_to_int\tree(walk stack walk\roots[walk\lists[index]\first + number]) < 0
                         Memory\address\free(stack)
                         return: -1
                     number := number + 1U
-                index := index + 1U
             Memory\address\free(stack)
             return: 0
         # the analysis of what the grouping made, as a call of its own after Expression\walk_refusal_to_int\group: the TYPE of every node,
@@ -725,6 +726,44 @@ Typing:
             # call contract. TYPE substitution belongs to that common path.
             return: Typing\walk_made_result_to_int\returned(walk made sign\bound)
     ---
+    walk_kind_position_to_int:
+        binding :@BindingWalk
+        data :@KernelLmx
+        kind :@KernelLmx
+        wanted :size_t
+        return: int
+        # the operand position k of the method, its DATA declarations in order without the depth input: 1 where the position is declared with the
+        # TYPE kind (a Frame whose head is kind, `Kind: a`), 0 where it has another TYPE, -1 where there is no such position
+        position:
+            arena :@KernelArena binding\arena
+            slots :@@ (cast: (@@) data\storage)
+            seen :size_t 0U
+            i :size_t 0U
+            while: i < length(data)
+                skip :int 0
+                if: Printer\arena_place\field(arena slots + i) != Printer\field\frame
+                    skip := 1
+                head :@KernelLmx 0
+                if: skip = 0
+                    head := Names\arena_slot\lookup(arena slots + i)
+                    if: head = 0 || Binding\arena_name_to_int\modifier(arena head) != 0 || Types\arena_word_lmx_to_int\test(arena head) != 0 || Printer\arena_name_word\equals(arena head "return") != 0
+                        skip := 1
+                name :@KernelLmx 0
+                if: skip = 0
+                    body :@KernelLmx (cast: (@KernelLmx) (slots + i)@)
+                    if: length(body) != 1U || Printer\arena_place\field(arena (cast: (@@) body\storage) + 0U) != Printer\field\atom
+                        skip := 1
+                    if: skip = 0
+                        name := Names\arena_slot\lookup(arena (cast: (@@) body\storage) + 0U)
+                if: skip = 0 && name != 0 && Printer\arena_name_word\equals(arena name "depth") != 0
+                    skip := 1
+                if: skip = 0
+                    if: seen = wanted
+                        return: (cast: (int) (head = kind))
+                    seen := seen + 1U
+                i := i + 1U
+            return: -1
+    ---
     walk_made_result_to_int:
         walk :@ExpressionWalk
         made :@ExpressionNode
@@ -738,6 +777,15 @@ Typing:
             described :@@ Binding\walk_result_to_ref\returned(binding result)
             if: described = 0
                 return: 0
+            # a return that names a descriptor of the generic input (return: origin, where Kind: origin) takes the common type of the operands the
+            # use fills, substituted into that input (semantics, common type): the same function as a built-in binary operation gives it
+            body :@KernelLmx (cast: (@KernelLmx) described@)
+            if: length(body) > 0U
+                cells :@@ (cast: (@@) body\storage)
+                word :@KernelLmx Names\arena_slot\lookup(arena cells + 0U)
+                if: word != 0 && Operand\arena_data_name_to_int\computed(arena Binding\walk_result_to_lmx\data(binding result) word) != 0
+                    common()
+                    return: 0
             int:
                 type_status := 0
                 counted := Builder\arena_head_status_to_int\classify(arena, (cast: (@KernelLmx) described@), @type_status)
@@ -751,6 +799,64 @@ Typing:
                     walk\refusal\rule := "square_base_allocation"
                 walk\refusal\slot := described
                 return: -1
+            return: 0
+        # the common type of the operands the use fills at positions of the TYPE the generic result names (the descriptor): a call fills its positions
+        # in order; an operator fills them as the registration maps its sides (infix: left and right; prefix: the operand the last position; suffix:
+        # the first). The types are joined by the function a built-in binary operation uses (Static); a use that fills no such position gives none
+        common:
+            arena :@KernelArena walk\binding\arena
+            binding :@BindingWalk walk\binding
+            described :@@ Binding\walk_result_to_ref\returned(binding result)
+            if: described = 0
+                return: 0
+            body :@KernelLmx (cast: (@KernelLmx) described@)
+            if: length(body) = 0U
+                return: 0
+            kinds :@@ (cast: (@@) body\storage)
+            kind :@KernelLmx Names\arena_slot\lookup(arena kinds + 0U)
+            data :@KernelLmx Binding\walk_result_to_lmx\data(binding result)
+            if: kind = 0 || data = 0
+                return: 0
+            first :@KernelLmx 0
+            if: made\form = Expression\forms\infix || made\form = Expression\forms\prefix || made\form = Expression\forms\suffix
+                positions :size_t 0U
+                while: Typing\walk_kind_position_to_int\position(binding data kind positions) >= 0
+                    positions := positions + 1U
+                if: made\left != 0U
+                    held :@ExpressionNode (walk\nodes + (made\left - 1U))
+                    place :size_t 0U
+                    if: made\form = Expression\forms\prefix && positions > 0U
+                        place := positions - 1U
+                    if: held\type != 0 && Typing\walk_kind_position_to_int\position(binding data kind place) = 1
+                        if: first = 0
+                            first := held\type
+                        else:
+                            first := Static\arena_left_right_to_ref_lmx\arithmetic(arena first held\type)
+                if: made\form = Expression\forms\infix && made\right != 0U
+                    other :@ExpressionNode (walk\nodes + (made\right - 1U))
+                    if: other\type != 0 && Typing\walk_kind_position_to_int\position(binding data kind 1U) = 1
+                        if: first = 0
+                            first := other\type
+                        else:
+                            first := Static\arena_left_right_to_ref_lmx\arithmetic(arena first other\type)
+            else:
+                i :size_t 0U
+                while: i < walk\binding\list_count
+                    if: walk\lists[i]\owner != 0U && (walk\nodes + (walk\lists[i]\owner - 1U)) = made
+                        at :size_t 0U
+                        while: at < walk\lists[i]\count
+                            if: Typing\walk_kind_position_to_int\position(binding data kind at) = 1
+                                node :size_t Expression\walk_node_to_size_t\unwrapped(walk walk\roots[walk\lists[i]\first + at])
+                                actual :@ExpressionNode (walk\nodes + (node - 1U))
+                                if: actual\type != 0
+                                    if: first = 0
+                                        first := actual\type
+                                    else:
+                                        first := Static\arena_left_right_to_ref_lmx\arithmetic(arena first actual\type)
+                            at := at + 1U
+                    i := i + 1U
+            if: first != 0
+                made\type := first
             return: 0
     ---
     made_other_to_int:
@@ -895,6 +1001,10 @@ Typing:
                 return: 0
             head :@KernelLmx Names\arena_slot\lookup(arena opener\slot)
             if: head = 0
+                return: 0
+            # a cast writes its value under the TYPE it names, and that is no declaration: the machine cast takes any value (L2 spec, cast: (T) value),
+            # so no TYPE of the cast judges its value
+            if: Printer\arena_name_word\equals(arena head "cast") != 0
                 return: 0
             if: (row\class = Binding\classes\declaring || row\class = Binding\classes\declared) && walk\lists[index]\count >= 2U
                 return: Typing\walk_into_size_t_to_int\taken(walk opener walk\roots[walk\lists[index]\first + 1U])

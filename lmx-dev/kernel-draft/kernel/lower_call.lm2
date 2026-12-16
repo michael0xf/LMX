@@ -335,7 +335,7 @@ LowerCall:
             if: LowerOut\text_word_to_int\add(out "),\n") != 0
                 return: 1
             if: unit\owners[at]\init_bytes != 0U
-                if: LowerOut\text_word_to_int\add(out "        LmInit_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(") != 0 || LowerRef\unit_number_text_word_to_int\context(unit number out "lm_e") != 0 || LowerOut\text_word_to_int\add(out "@lm_spare_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ")\n") != 0
+                if: LowerOut\text_word_to_int\add(out "        LmInit_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(") != 0 || LowerRef\unit_number_text_word_to_int\env(unit number out "lm_e") != 0 || LowerOut\text_word_to_int\add(out "@lm_spare_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ")\n") != 0
                     return: 1
             if: LowerOut\text_word_to_int\add(out "        lm_x") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out " := @lm_spare_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
                 return: 1

@@ -47,7 +47,7 @@ LowerCallback:
             if: LowerOut\text_word_word_to_int\once(out "include: " "\"<stdlib.h>\"") != 0
                 return: 1
             return: LowerOut\text_word_to_int\add(out "struct: LmxCallback\n    context :@Ctx 0\n    packet :@KernelLmx 0\n")
-        context:
+        env:
             if: unit\callback_release = 0
                 return: 0
             return: LowerOut\text_word_to_int\add(unit\methods_text "external:\n    ctx :@Ctx\n    return: @Ctx\n    lm_ctx_free:\n        if: ctx != 0\n            c.free(ctx\\cells)\n            c.free(ctx)\n        return: 0\n")

@@ -176,7 +176,7 @@ TranslationMap:
                 map\failed := 1
                 return: 1
             fields :@TransferFields (cast: (@TransferFields) context\storage)
-            if: fields = 0 || (cast: (@KernelArena) (fields\source)@) != map\arena || (fields\error)@ != 0 || GraphTransfer\context_source\find(context (cast: (@byte) map\roots)) = 0 || GraphTransfer\context\pointers(context) != 0
+            if: fields = 0 || (cast: (@KernelArena) (fields\source)@) != map\arena || (fields\error)@ != 0 || GraphTransfer\context_source\find(context (cast: (@byte) map\roots)) = 0 || GraphTransfer\env\pointers(context) != 0
                 map\failed := 1
                 return: 1
             i :size_t 0U

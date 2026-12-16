@@ -196,4 +196,7 @@ L1EmitExprCheck:
             # fields separated by spaces are two actuals, written with a comma (grammar 2.3: f(a b) and f(a, b))
             if: written\expect("x: f(a b)" "f(a, b)") != 0
                 return: 43
+            # the address of a path, written with the brackets that keep the step from binding tighter than the address (S4-A: the address of an item of a group record)
+            if: written\expect("x: @(p\\f)" "&(p->f)") != 0
+                return: 61
             return: 0

@@ -1603,8 +1603,11 @@ LowerRef:
             else:
                 if: result\place != Binding\stands\local && result\place != Binding\stands\field
                     failed := Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
-                if: failed = 0 && LowerOut\text_lmx_to_int\add(out spelled) != 0
-                    failed := 2
+                if: failed = 0 && result\target != 0 && Lower\job_slot_to_int\grouped(job result\target) != 0
+                    failed := Lower\job_slot_lmx_to_int\item(job result\target spelled 0)
+                else:
+                    if: failed = 0 && LowerOut\text_lmx_to_int\add(out spelled) != 0
+                        failed := 2
             job\body := held
             return: failed
     ---

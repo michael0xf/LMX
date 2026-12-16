@@ -833,6 +833,18 @@ L1EmitExpr:
                     body_job :@L1ExprJob (jobs + (count - 1U))
                     body_job\at := 1U
                     return: 0
+                # the address of a place written as a Frame, @(path): the & of the C and the path in its brackets, which keep the step from binding tighter than the address (the language: to
+                # address a selected path, use @(S\p)); the fields of the group are the path, written as the body of a call writes them
+                if: n = 1U && chars[0] = '@'
+                    if: was_deref != 0
+                        return: refusal\refuse(rule\deref_call(), name)
+                    if: L1Graph\slots\count(value) = 0U
+                        return: refusal\refuse(rule\empty(), name)
+                    if: operand_begin\check(name) != 0
+                        return: 1
+                    job\operands := job\operands + 1U
+                    word\add("&(")
+                    return: push\body(3 value 0)
                 if: was_deref != 0
                     return: refusal\refuse(rule\deref_call(), name)
                 if: operand_begin\check(name) != 0

@@ -318,7 +318,7 @@ LowerCall:
             held :size_t LowerCall\grouping_node_to_size_t\frame(grouping call)
             slot :@@ Expression\walk_node_to_ref\slot(grouping held)
             result :@BindingResult Binding\walk_slot_to_ref_result\result(binding slot)
-            found :int Lower\job_data_to_int\owner(job LowerRef\job_result_to_ref_lmx\data(job result))
+            found :int LowerRef\job_call_result_to_int\target_owner(job result)
             if: found = -1
                 return: 2
             if: found < 0
@@ -326,7 +326,7 @@ LowerCall:
             size_t: at := (cast: (size_t) found), number := unit\owners[at]\number
             # kernel-3: ordinary calls must own a fresh invocation frame. The
             # old e.cells reuse below is retained as draft code, never emitted.
-            if: number != 0U && result\kind != Binding\denotes\variable
+            if: number != 0U || unit\owners[at]\count != 0U
                 return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_separate_invocation_frames_pending")
             job\call_count := job\call_count + 1U
             k :size_t job\call_count
@@ -365,7 +365,7 @@ LowerCall:
             slot :@@ Expression\walk_node_to_ref\slot(grouping held)
             result :@BindingResult Binding\walk_slot_to_ref_result\result(binding slot)
             callee :@KernelLmx (cast: (@KernelLmx) (result\target)@)
-            found :int Lower\job_data_to_int\owner(job LowerRef\job_result_to_ref_lmx\data(job result))
+            found :int LowerRef\job_call_result_to_int\target_owner(job result)
             if: found = -1
                 return: 2
             if: found < 0
@@ -374,7 +374,7 @@ LowerCall:
                 at := (cast: (size_t) found)
                 number := unit\owners[at]\number
                 k := job\sites[call]
-            if: number != 0U && result\kind != Binding\denotes\variable
+            if: number != 0U || unit\owners[at]\count != 0U
                 return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_separate_invocation_frames_pending")
             # every actual, in the order it is written, into a variable of its own, of the TYPE of the place it fills
             size_t: actuals := Expression\walk_node_to_size_t\actuals(grouping held), which := 0U
@@ -420,7 +420,16 @@ LowerCall:
                     which := which + 1U
                 bound := bound + 1U
             # the call: its result into a variable of the TYPE the method gives, unless it gives none or the statement gives it away
-            result_type :@KernelLmx Lower\arena_data_to_lmx\returned(arena result\container)
+            data :@BindingData Binding\walk_result_to_ref_data\target(binding result)
+            if: data = 0
+                return: 2
+            if: data\known != 1 || (data\answer != Binding\answers\present && data\answer != Binding\answers\absent)
+                return: Lower\job_slot_rule_to_int\refuse(job slot "target_shape_unknown")
+            result_type :@KernelLmx 0
+            if: data\answer = Binding\answers\present
+                result_type := data\result_head
+                if: result_type = 0
+                    return: Lower\job_slot_rule_to_int\refuse(job slot "target_shape_unknown")
             if: LowerOut\text_count_to_int\spaces(out indent) != 0
                 return: 2
             if: result_type != 0 && discard = 0

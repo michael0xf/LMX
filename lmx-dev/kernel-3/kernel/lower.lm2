@@ -589,6 +589,14 @@ Lower:
             if: found < 0
                 return: 1
             made :size_t (cast: (size_t) found)
+            # Capture only facts of this bound owner. Unknown remains unknown;
+            # no shape-dependent call is admitted on that account.
+            shape_was_known :int unit\owners[made]\shape_known
+            shaped :int LowerRef\job_owner_to_int\capture_bound(job made)
+            if: shaped = 2
+                return: 2
+            if: shaped != 0 && shape_was_known = 1
+                return: Lower\job_slot_rule_to_int\refuse(job 0 "owner_shape_revalidation_failed")
             if: unit\owners[made]\header_bytes = 0U
                 headed :int Lower\job_to_int\header(job made)
                 if: headed != 0

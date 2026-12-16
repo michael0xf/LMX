@@ -26,7 +26,7 @@ LowerCallback:
                 Memory\address\free(actuals)
                 return: 2
             actuals[0] := "carrier\\packet"
-            status :int LowerSynth\job_callee_site_indent_to_int\call(made callee 1U 8U actuals 1U)
+            status :int LowerSynth\job_callee_site_indent_to_int\planned(made callee 1U 8U actuals 1U)
             Memory\address\free(actuals)
             if: status = 0
                 out :@LowerText unit\synthetic

@@ -1,0 +1,724 @@
+# branch wip/paused-20261211/terra-value-sequence-saved, origin/wip/paused-20261211/terra-value-sequence-saved tip d51c859bd3d1ddcba316d1f2e9cdfc63a8adf162 date 2026-12-11 merge-base afd2be58cba83db9a2a056dbc217131a83a4fed3
+diff --git a/lmx-dev/bootstrap/check_kernel_draft.py b/lmx-dev/bootstrap/check_kernel_draft.py
+index 7cf3a69dd..0e8e65d31 100644
+--- a/lmx-dev/bootstrap/check_kernel_draft.py
++++ b/lmx-dev/bootstrap/check_kernel_draft.py
+@@ -70,10 +70,6 @@ CASES = {
+     "static": "StaticCheck\\run",
+     "graph_tables": "GraphTablesCheck\\run",
+     "arrays": "ArrayCheck\\run",
+-    "array_commit": "ArrayCommitCheck\\run",
+-    "array_snapshot": "ArraySnapshotCheck\\run",
+-    "array_snapshot_reason": "ArraySnapshotReasonCheck\\run",
+-    "array_snapshot_oom": "ArraySnapshotOOMCheck\\run",
+     "places": "PlacesCheck\\run",
+     "mail": "MailCheck\\run",
+     "memory": "MemoryCheck\\run",
+@@ -119,7 +115,7 @@ LEAK_CHECKED = ("thread",)
+ # Cases that ask the host allocator for a size it cannot give and test that the kernel refuses. The contract of the kernel is
+ # C's: a host allocator may return NULL, and the kernel refuses. ASAN by default (allocator_may_return_null=0) aborts on such
+ # a size instead of returning NULL, which ends the case before the refusal is seen; here it returns NULL, as malloc does.
+-REFUSED_ALLOCATION = ("ownership", "array_snapshot", "array_snapshot_reason", "array_snapshot_oom")
++REFUSED_ALLOCATION = ("ownership",)
+ 
+ # The acceptance source file. It is a source of every case closure, no longer one translated program: the earlier
+ # dispatcher DraftAcceptance\run that reached all cases at once is not translated any more.
+diff --git a/lmx-dev/kernel-draft/kernel/actual_attempt.lm2 b/lmx-dev/kernel-draft/kernel/actual_attempt.lm2
+index be042b6d0..db7e73461 100644
+--- a/lmx-dev/kernel-draft/kernel/actual_attempt.lm2
++++ b/lmx-dev/kernel-draft/kernel/actual_attempt.lm2
+@@ -89,82 +89,77 @@ ActualAttempt:
+         return: int
+         # A computed result (a typed snapshot record) or its refusal belongs to this attempt only.
+         value:
+-            # A nested method of this DATA may receive other actuals; keep this call's inputs in its own activation.
+-            @ActualAttemptState: current attempt
+-            @@: destination output
+-            if: current = 0 || destination = 0 || ActualAttempt\arena_to_int\owner(current\owner) = 0
++            if: attempt = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
+                 return: status\invalid
+-            \destination := 0
+-            if: current\value_state = state\busy || current\place_state = state\busy || current\read_active != 0
++            \output := 0
++            if: attempt\value_state = state\busy || attempt\place_state = state\busy || attempt\read_active != 0
+                 return: status\reentrant
+-            if: current\value_state = state\ready
+-                \destination := current\value
++            if: attempt\value_state = state\ready
++                \output := attempt\value
+                 return: status\ok
+-            if: current\value_state = state\refused
+-                return: current\value_status
+-            current\value_state := state\busy
++            if: attempt\value_state = state\refused
++                return: attempt\value_status
++            attempt\value_state := state\busy
+             @: made 0
+             int: answer 0
+-            if: current\place_expression != 0
++            if: attempt\place_expression != 0
+                 @: resolved 0
+-                answer := ActualAttempt\attempt_output\place(current, @resolved)
++                answer := ActualAttempt\attempt_output\place(attempt, @resolved)
+                 if: answer = 0
+-                    @ReadPlace: reader (cast: (@ReadPlace) current\reader)
++                    @ReadPlace: reader (cast: (@ReadPlace) attempt\reader)
+                     if: reader = 0
+                         answer := status\invalid
+                     else:
+-                        current\read_active := 1
+-                        answer := reader(current\context, resolved, @made)
+-                        current\read_active := 0
++                        attempt\read_active := 1
++                        answer := reader(attempt\context, resolved, @made)
++                        attempt\read_active := 0
+                     ---
+             else:
+-                @Produce: producer (cast: (@Produce) current\producer)
++                @Produce: producer (cast: (@Produce) attempt\producer)
+                 if: producer = 0
+                     answer := status\invalid
+                 else:
+-                    answer := producer(current\context, @made)
++                    answer := producer(attempt\context, @made)
+                 ---
+-            if: answer = 0 && (made = 0 || Retention\owner_value\read(current\owner, (cast: (@byte) made)) = 0)
++            if: answer = 0 && (made = 0 || Retention\owner_value\read(attempt\owner, (cast: (@byte) made)) = 0)
+                 answer := status\invalid
+             if: answer != 0
+-                current\value_state := state\refused,
+-                current\value_status := answer
++                attempt\value_state := state\refused,
++                attempt\value_status := answer
+                 return: answer
+-            current\value := made,
+-            current\value_state := state\ready,
+-            \destination := made
++            attempt\value := made,
++            attempt\value_state := state\ready,
++            \output := made
+             return: status\ok
+         # Resolving a place is cached, but it is not a read of that place.
+         place:
+-            @ActualAttemptState: current attempt
+-            @@: destination output
+-            if: current = 0 || destination = 0 || ActualAttempt\arena_to_int\owner(current\owner) = 0
++            if: attempt = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
+                 return: status\invalid
+-            \destination := 0
+-            if: current\place_expression = 0
++            \output := 0
++            if: attempt\place_expression = 0
+                 return: status\invalid
+-            if: current\place_state = state\busy || current\read_active != 0
++            if: attempt\place_state = state\busy || attempt\read_active != 0
+                 return: status\reentrant
+-            if: current\place_state = state\ready
+-                \destination := current\place
++            if: attempt\place_state = state\ready
++                \output := attempt\place
+                 return: status\ok
+-            if: current\place_state = state\refused
+-                return: current\place_status
+-            @Produce: resolver (cast: (@Produce) current\resolver)
++            if: attempt\place_state = state\refused
++                return: attempt\place_status
++            @Produce: resolver (cast: (@Produce) attempt\resolver)
+             if: resolver = 0
+                 return: status\invalid
+-            current\place_state := state\busy
++            attempt\place_state := state\busy
+             @: made 0
+-            int: answer resolver(current\context, @made)
++            int: answer resolver(attempt\context, @made)
+             if: answer = 0 && made = 0
+                 answer := status\invalid
+             if: answer != 0
+-                current\place_state := state\refused,
+-                current\place_status := answer
++                attempt\place_state := state\refused,
++                attempt\place_status := answer
+                 return: answer
+-            current\place := made,
+-            current\place_state := state\ready,
+-            \destination := made
++            attempt\place := made,
++            attempt\place_state := state\ready,
++            \output := made
+             return: status\ok
+         ---
+     attempt_output_to_int:
+@@ -173,28 +168,26 @@ ActualAttempt:
+         return: int
+         # Each requested read is ordinary and returns the reader's own typed snapshot; earlier snapshots are untouched.
+         read:
+-            @ActualAttemptState: current attempt
+-            @@: destination output
+-            if: current = 0 || destination = 0 || ActualAttempt\arena_to_int\owner(current\owner) = 0
++            if: attempt = 0 || output = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0
+                 return: status\invalid
+-            \destination := 0
+-            if: current\read_active != 0 || current\value_state = state\busy || current\place_state = state\busy
++            \output := 0
++            if: attempt\read_active != 0 || attempt\value_state = state\busy || attempt\place_state = state\busy
+                 return: status\reentrant
+-            @ReadPlace: reader (cast: (@ReadPlace) current\reader)
++            @ReadPlace: reader (cast: (@ReadPlace) attempt\reader)
+             if: reader = 0
+                 return: status\invalid
+             @: resolved 0
+-            int: answer ActualAttempt\attempt_output\place(current, @resolved)
++            int: answer ActualAttempt\attempt_output\place(attempt, @resolved)
+             if: answer != 0
+                 return: answer
+-            current\read_active := 1
+-            answer := reader(current\context, resolved, destination)
+-            current\read_active := 0
++            attempt\read_active := 1
++            answer := reader(attempt\context, resolved, output)
++            attempt\read_active := 0
+             if: answer != 0
+-                \destination := 0
++                \output := 0
+                 return: answer
+-            if: \destination = 0 || Retention\owner_value\read(current\owner, (cast: (@byte) \destination)) = 0
+-                \destination := 0
++            if: \output = 0 || Retention\owner_value\read(attempt\owner, (cast: (@byte) \output)) = 0
++                \output := 0
+                 return: status\invalid
+             return: status\ok
+         ---
+diff --git a/lmx-dev/kernel-draft/kernel/actual_sequence_value.lm2 b/lmx-dev/kernel-draft/kernel/actual_sequence_value.lm2
+new file mode 100644
+index 000000000..7b8af9132
+--- /dev/null
++++ b/lmx-dev/kernel-draft/kernel/actual_sequence_value.lm2
+@@ -0,0 +1,199 @@
++include: "<stddef.h>"
++include: "<stdint.h>"
++
++# Private VALUE-only experiment, not the language call path. The call owner supplies a trusted native Array of live
++# ActualAttemptState pointers; arbitrary pointers from an LMX program must not enter this API. The cursor borrows each
++# attempt and its owner arena until close. Each attempt already retains its source. The caller keeps snapshot records,
++# graph and group storage stable for the cursor's life; no pointer from this cursor may outlive that period.
++# Opening or asking outer_count does not demand a value. count is an explicit demand and may run producers; attempts
++# retain a VALUE or refusal for that dynamic evaluation, so count and later traversal do not run them twice.
++ActualSequenceValue:
++    status:
++        int: item 0
++        int: end 1
++        int: invalid 2
++        int: refused 3
++        int: allocation 4
++    header:
++        size_t: arena 0U
++        size_t: count 1U
++        size_t: outer 2U
++        size_t: inner 3U
++        size_t: busy 4U
++        size_t: cells 5U
++    arena_attempts_count:
++        @KernelArena: arena
++        @@: attempts
++        size_t: count
++        return: @uintptr_t
++        open:
++            if: arena = 0 || arena\ready = 0 || arena\root = 0 || (count != 0U && attempts = 0) || sizeof(uintptr_t) < sizeof(size_t)
++                return: 0
++            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
++            if: \roots\thread != 0 && (cast: (@lmx) \roots\thread) != Thread\ref_lmx\current()
++                return: 0
++            if: count > (cast: (size_t) -1) / sizeof(uintptr_t) - header\cells
++                return: 0
++            size_t: i 0U
++            while: i < count
++                if: attempts[i] = 0
++                    return: 0
++                @ActualAttemptState: attempt (cast: (@ActualAttemptState) attempts[i])
++                if: attempt\owner != arena || attempt\root_token = 0
++                    return: 0
++                i += 1U
++            @uintptr_t: cursor (cast: (@uintptr_t) Memory\count_size\allocate(header\cells + count, sizeof(uintptr_t)))
++            if: cursor = 0
++                return: 0
++            cursor[header\arena] := (cast: (uintptr_t) arena),
++            cursor[header\count] := (cast: (uintptr_t) count)
++            i := 0U
++            while: i < count
++                cursor[header\cells + i] := (cast: (uintptr_t) attempts[i])
++                i += 1U
++            return: cursor
++        ---
++    cursor:
++        @uintptr_t: cursor
++        return: size_t
++        outer_count:
++            if: cursor = 0
++                return: 0U
++            return: (cast: (size_t) cursor[header\count])
++        ---
++    cursor_to_int:
++        @uintptr_t: cursor
++        return: int
++        close:
++            if: cursor != 0 && cursor[header\busy] != 0U
++                return: status\invalid
++            Memory\address\free(cursor)
++            return: status\item
++        ---
++    cursor_record_slot_outer_inner_group_error:
++        @uintptr_t: cursor
++        @@: record
++        @@@: slot
++        @size_t: outer
++        @size_t: inner
++        @int: group
++        @int: error
++        return: int
++        # A group slot is borrowed only during this cursor's stable-storage lifetime, not a persistent slot identity.
++        # Atomic source slots are historical provenance and are never returned as live places. An lmx element of a
++        # group is returned as one element, never recursively flattened. A zero field is an item with record=0.
++        next:
++            if: cursor = 0 || record = 0 || slot = 0 || outer = 0 || inner = 0 || group = 0 || error = 0
++                return: status\invalid
++            \record := 0,
++            \slot := 0,
++            \outer := 0U,
++            \inner := 0U,
++            \group := 0,
++            \error := 0
++            if: cursor[header\busy] != 0U
++                return: status\invalid
++            @KernelArena: arena (cast: (@KernelArena) cursor[header\arena])
++            if: arena = 0 || arena\root = 0
++                return: status\invalid
++            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
++            if: \roots\thread != 0 && (cast: (@lmx) \roots\thread) != Thread\ref_lmx\current()
++                return: status\invalid
++            size_t: count (cast: (size_t) cursor[header\count])
++            while: (cast: (size_t) cursor[header\outer]) < count
++                size_t: at (cast: (size_t) cursor[header\outer])
++                @ActualAttemptState: attempt (cast: (@ActualAttemptState) cursor[header\cells + at])
++                @: value 0
++                cursor[header\busy] := 1U
++                int: outcome ActualAttempt\attempt_output\value(attempt, @value)
++                cursor[header\busy] := 0U
++                if: outcome != 0
++                    \error := outcome
++                    return: status\refused
++                if: value = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) value)) = 0
++                    return: status\invalid
++                @lmx: description Retention\owner_value\read(arena, (cast: (@byte) value))
++                if: description = 0
++                    return: status\invalid
++                if: description = Types\arena_to_ref_lmx\structure(arena)
++                    @lmx: made (cast: (@lmx) value)
++                    if: length(made) > (cast: (size_t) -1) / sizeof(@)
++                        return: status\invalid
++                    if: length(made) != 0U && Arena\arena_address_count\held(arena, (cast: (@byte) made\storage), length(made) * sizeof(@)) = 0
++                        return: status\invalid
++                    size_t: position (cast: (size_t) cursor[header\inner])
++                    if: position >= length(made)
++                        cursor[header\outer] := (cast: (uintptr_t) (at + 1U)),
++                        cursor[header\inner] := 0U
++                        continue
++                    @@: cells (cast: (@@) made\storage)
++                    @byte: element (cast: (@byte) cells[position])
++                    if: element != 0
++                        if: Arena\arena_address\held_value(arena, element) = 0 || Retention\owner_value\read(arena, element) = 0
++                            return: status\invalid
++                    \record := element,
++                    \slot := @cells[position],
++                    \outer := at,
++                    \inner := position,
++                    \group := 1,
++                    cursor[header\inner] := (cast: (uintptr_t) (position + 1U))
++                    return: status\item
++                \record := value,
++                \outer := at,
++                \group := 0,
++                cursor[header\outer] := (cast: (uintptr_t) (at + 1U)),
++                cursor[header\inner] := 0U
++                return: status\item
++            return: status\end
++        ---
++    cursor_result_error:
++        @uintptr_t: cursor
++        @size_t: result
++        @int: error
++        return: int
++        # Count on a private traversal without advancing cursor. This is an explicit demand of all occurrences.
++        count:
++            if: cursor = 0 || result = 0 || error = 0
++                return: status\invalid
++            \result := 0U,
++            \error := 0
++            if: cursor[header\busy] != 0U
++                return: status\invalid
++            cursor[header\busy] := 1U
++            size_t: outer_count (cast: (size_t) cursor[header\count])
++            if: outer_count > (cast: (size_t) -1) / sizeof(uintptr_t) - header\cells
++                cursor[header\busy] := 0U
++                return: status\invalid
++            size_t: cells header\cells + outer_count
++            @uintptr_t: trial (cast: (@uintptr_t) Memory\count_size\allocate(cells, sizeof(uintptr_t)))
++            if: trial = 0
++                cursor[header\busy] := 0U
++                return: status\allocation
++            Memory\destination_source_count\copy(trial, cursor, cells * sizeof(uintptr_t))
++            trial[header\outer] := 0U,
++            trial[header\inner] := 0U,
++            trial[header\busy] := 0U
++            size_t: total 0U
++            int: answer status\item
++            while: 1
++                @: value 0
++                @@: location 0
++                size_t: outer 0U
++                size_t: inner 0U
++                int: group 0
++                answer := ActualSequenceValue\cursor_record_slot_outer_inner_group_error\next(trial, @value, @location, @outer, @inner, @group, error)
++                if: answer = status\end
++                    answer := status\item
++                    break
++                if: answer != status\item
++                    break
++                if: total = (cast: (size_t) -1)
++                    answer := status\invalid
++                    break
++                total += 1U
++            Memory\address\free(trial)
++            cursor[header\busy] := 0U
++            if: answer = status\item
++                \result := total
++            return: answer
++        ---
+diff --git a/lmx-dev/kernel-draft/tests/actual_sequence_value.lm2 b/lmx-dev/kernel-draft/tests/actual_sequence_value.lm2
+new file mode 100644
+index 000000000..a382f40e4
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/actual_sequence_value.lm2
+@@ -0,0 +1,323 @@
++include: "<stddef.h>"
++include: "<stdint.h>"
++
++# Exercises the private VALUE-only cursor. It is not a test of general Expression or public sys calls.
++ActualSequenceValueCheck:
++    arena_to_int:
++        @KernelArena: arena
++        return: int
++        check:
++            @lmx: target_a Graph\arena_parent_count\create(arena, 0, 0U)
++            @lmx: target_b Graph\arena_parent_count\create(arena, 0, 0U)
++            @lmx: pair Graph\arena_parent_count\create(arena, 0, 2U)
++            @lmx: empty Graph\arena_parent_count\create(arena, 0, 0U)
++            @lmx: nested Graph\arena_parent_count\create(arena, 0, 1U)
++            if: target_a = 0 || target_b = 0 || pair = 0 || empty = 0 || nested = 0
++                return: 1
++            @: a (cast: (@) RuntimeRecords\arena_value_to_ref_ref\make(arena, target_a))
++            @: b (cast: (@) RuntimeRecords\arena_value_to_ref_ref\make(arena, target_b))
++            if: a = 0 || b = 0
++                return: 2
++            @@: pair_slots (cast: (@@) pair\storage)
++            @@: nested_slots (cast: (@@) nested\storage)
++            pair_slots[0] := a,
++            pair_slots[1] := b,
++            nested_slots[0] := pair
++            int: calls_a 0
++            int: calls_b 0
++            int: calls_pair 0
++            int: calls_empty 0
++            int: calls_nested 0
++            int: never_refuse 0
++            []@: context_a [@calls_a a @never_refuse]
++            []@: context_b [@calls_b b @never_refuse]
++            []@: context_pair [@calls_pair pair @never_refuse]
++            []@: context_empty [@calls_empty empty @never_refuse]
++            []@: context_nested [@calls_nested nested @never_refuse]
++            []@: inputs [0 0 0 0 0]
++            inputs[0] := ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, target_a, (cast: (@) @context_a[0])),
++            inputs[1] := ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, target_b, (cast: (@) @context_b[0])),
++            inputs[2] := ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, pair, (cast: (@) @context_pair[0])),
++            inputs[3] := ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, empty, (cast: (@) @context_empty[0])),
++            inputs[4] := ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, nested, (cast: (@) @context_nested[0]))
++            size_t: i 0U
++            while: i < length(inputs)
++                if: inputs[i] = 0
++                    ActualSequenceValueCheck\inputs\close(inputs)
++                    return: 3
++                i += 1U
++            @uintptr_t: cursor ActualSequenceValue\arena_attempts_count\open(arena, @inputs[0], length(inputs))
++            int: result 0
++            if: cursor = 0
++                result := 4
++            else:
++                if: ActualSequenceValue\cursor\outer_count(cursor) != 5U || calls_a != 0 || calls_b != 0 || calls_pair != 0 || calls_empty != 0 || calls_nested != 0
++                    result := 5
++                if: result = 0
++                    result := ActualSequenceValueCheck\cursor_expected_calls\walk(cursor, a, b, pair, @calls_a, @calls_b, @calls_pair, @calls_empty, @calls_nested)
++                ActualSequenceValue\cursor_to_int\close(cursor)
++            ActualSequenceValueCheck\inputs\close(inputs)
++            if: result != 0
++                return: result
++            if: ActualSequenceValueCheck\arena_to_int\empty_and_refusal(arena) != 0
++                return: 20
++            if: ActualSequenceValueCheck\arena_to_int\one_empty(arena) != 0
++                return: 23
++            if: ActualSequenceValueCheck\arena_to_int\foreign_record(arena) != 0
++                return: 21
++            if: ActualSequenceValueCheck\arena_retained_record_to_int\reentrant_close(arena, target_a, a) != 0
++                return: 22
++            return: 0
++        empty_and_refusal:
++            @uintptr_t: none ActualSequenceValue\arena_attempts_count\open(arena, 0, 0U)
++            if: none = 0
++                return: 1
++            if: ActualSequenceValue\cursor\outer_count(none) != 0U
++                ActualSequenceValue\cursor_to_int\close(none)
++                return: 1
++            size_t: total 99U
++            int: error 0
++            int: counted ActualSequenceValue\cursor_result_error\count(none, @total, @error)
++            ActualSequenceValue\cursor_to_int\close(none)
++            if: counted != ActualSequenceValue\status\item || total != 0U || error != 0
++                return: 1
++            int: calls 0
++            int: refusal 73
++            []@: context [@calls arena @refusal]
++            @lmx: retained Graph\arena_parent_count\create(arena, 0, 0U)
++            @ActualAttemptState: attempt ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, retained, (cast: (@) @context[0]))
++            if: attempt = 0
++                return: 1
++            []@: one [attempt]
++            @uintptr_t: cursor ActualSequenceValue\arena_attempts_count\open(arena, @one[0], 1U)
++            int: outcome 0
++            if: cursor = 0
++                outcome := 1
++            else:
++                total := 99U,
++                error := 0
++                if: ActualSequenceValue\cursor_result_error\count(cursor, @total, @error) != ActualSequenceValue\status\refused || total != 0U || error != 73 || calls != 1
++                    outcome := 1
++                @: value 0
++                @@: location 0
++                size_t: outer 0U
++                size_t: inner 0U
++                int: group 0
++                error := 0
++                if: ActualSequenceValue\cursor_record_slot_outer_inner_group_error\next(cursor, @value, @location, @outer, @inner, @group, @error) != ActualSequenceValue\status\refused || error != 73 || calls != 1
++                    outcome := 1
++                ActualSequenceValue\cursor_to_int\close(cursor)
++            if: ActualAttempt\attempt\close(attempt) != 0
++                outcome := 1
++            return: outcome
++        one_empty:
++            @lmx: empty Graph\arena_parent_count\create(arena, 0, 0U)
++            if: empty = 0
++                return: 1
++            int: calls 0
++            int: no_refusal 0
++            []@: context [@calls empty @no_refusal]
++            @ActualAttemptState: attempt ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, empty, (cast: (@) @context[0]))
++            if: attempt = 0
++                return: 1
++            []@: one [attempt]
++            @uintptr_t: cursor ActualSequenceValue\arena_attempts_count\open(arena, @one[0], 1U)
++            int: outcome 0
++            if: cursor = 0
++                outcome := 1
++            else:
++                if: ActualSequenceValue\cursor\outer_count(cursor) != 1U || calls != 0
++                    outcome := 1
++                size_t: total 99U
++                int: failure 0
++                if: ActualSequenceValue\cursor_result_error\count(cursor, @total, @failure) != ActualSequenceValue\status\item || total != 0U || calls != 1
++                    outcome := 1
++                @: value 0
++                @@: location 0
++                size_t: outer 0U
++                size_t: inner 0U
++                int: group 0
++                if: ActualSequenceValue\cursor_record_slot_outer_inner_group_error\next(cursor, @value, @location, @outer, @inner, @group, @failure) != ActualSequenceValue\status\end || calls != 1
++                    outcome := 1
++                ActualSequenceValue\cursor_to_int\close(cursor)
++            if: ActualAttempt\attempt\close(attempt) != 0
++                outcome := 1
++            return: outcome
++        foreign_record:
++            @KernelArena: foreign Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
++            if: foreign = 0
++                return: 1
++            @lmx: group Graph\arena_parent_count\create(arena, 0, 1U)
++            @int: other RuntimeRecords\arena_value_to_ref_int\make(foreign, 4)
++            if: group = 0 || other = 0
++                Ownership\arena\release(foreign)
++                return: 1
++            @@: slots (cast: (@@) group\storage)
++            slots[0] := other
++            int: calls 0
++            int: no_refusal 0
++            []@: context [@calls group @no_refusal]
++            @ActualAttemptState: attempt ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, group, (cast: (@) @context[0]))
++            if: attempt = 0
++                Ownership\arena\release(foreign)
++                return: 1
++            []@: one [attempt]
++            @uintptr_t: cursor ActualSequenceValue\arena_attempts_count\open(arena, @one[0], 1U)
++            int: result 0
++            if: cursor = 0
++                result := 1
++            else:
++                size_t: total 99U
++                int: error 0
++                if: ActualSequenceValue\cursor_result_error\count(cursor, @total, @error) != ActualSequenceValue\status\invalid || total != 0U || calls != 1
++                    result := 1
++                ActualSequenceValue\cursor_to_int\close(cursor)
++            int: closed ActualAttempt\attempt\close(attempt)
++            int: released Ownership\arena\release(foreign)
++            if: closed != 0 || released != 0
++                result := 1
++            return: result
++        ---
++    arena_retained_context_to_attempt:
++        @KernelArena: arena
++        @lmx: retained
++        @: context
++        return: @ActualAttemptState
++        open:
++            @ActualSource: source (cast: (@ActualSource) Memory\count_size\allocate(1U, sizeof(ActualSource)))
++            if: source = 0
++                return: 0
++            source\owner := arena,
++            source\retained := retained,
++            source\context := context,
++            source\producer := (cast: (@) @ActualSequenceValueCheck\context_output\produce)
++            @ActualAttemptState: attempt ActualAttempt\source\open(source)
++            Memory\address\free(source)
++            return: attempt
++        ---
++    context_output:
++        @: context
++        @@: output
++        return: int
++        produce:
++            @@: parts (cast: (@@) context)
++            @int: calls (cast: (@int) parts[0])
++            @int: refusal (cast: (@int) parts[2])
++            \calls += 1
++            if: \refusal != 0
++                return: \refusal
++            \output := parts[1]
++            return: 0
++        close_cursor:
++            @@: parts (cast: (@@) context)
++            @int: calls (cast: (@int) parts[0])
++            @@uintptr_t: holder (cast: (@@uintptr_t) parts[2])
++            @int: closed (cast: (@int) parts[3])
++            \calls += 1,
++            \closed := ActualSequenceValue\cursor_to_int\close(\holder),
++            \output := parts[1]
++            return: 0
++        ---
++    arena_retained_record_to_int:
++        @KernelArena: arena
++        @lmx: retained
++        @: record
++        return: int
++        reentrant_close:
++            int: calls 0
++            int: closed -1
++            @uintptr_t: cursor 0
++            []@: context [@calls record @cursor @closed]
++            @ActualSource: source (cast: (@ActualSource) Memory\count_size\allocate(1U, sizeof(ActualSource)))
++            if: source = 0
++                return: 1
++            source\owner := arena,
++            source\retained := retained,
++            source\context := (cast: (@) @context[0]),
++            source\producer := (cast: (@) @ActualSequenceValueCheck\context_output\close_cursor)
++            @ActualAttemptState: attempt ActualAttempt\source\open(source)
++            Memory\address\free(source)
++            if: attempt = 0
++                return: 1
++            []@: one [attempt]
++            cursor := ActualSequenceValue\arena_attempts_count\open(arena, @one[0], 1U)
++            int: result 0
++            if: cursor = 0
++                result := 1
++            else:
++                size_t: total 0U
++                int: failure 0
++                if: ActualSequenceValue\cursor_result_error\count(cursor, @total, @failure) != ActualSequenceValue\status\item || total != 1U || calls != 1 || closed != ActualSequenceValue\status\invalid
++                    result := 1
++                if: ActualSequenceValue\cursor_to_int\close(cursor) != ActualSequenceValue\status\item
++                    result := 1
++            if: ActualAttempt\attempt\close(attempt) != 0
++                result := 1
++            return: result
++        ---
++    inputs:
++        []@: inputs
++        close:
++            size_t: i 0U
++            while: i < length(inputs)
++                if: inputs[i] != 0
++                    ActualAttempt\attempt\close((cast: (@ActualAttemptState) inputs[i]))
++                i += 1U
++        ---
++    cursor_expected_calls:
++        @uintptr_t: cursor
++        @: a
++        @: b
++        @lmx: pair
++        @int: calls_a
++        @int: calls_b
++        @int: calls_pair
++        @int: calls_empty
++        @int: calls_nested
++        return: int
++        walk:
++            size_t: total 0U
++            int: error 0
++            if: ActualSequenceValue\cursor_result_error\count(cursor, @total, @error) != ActualSequenceValue\status\item || total != 5U || error != 0
++                return: 6
++            if: \calls_a != 1 || \calls_b != 1 || \calls_pair != 1 || \calls_empty != 1 || \calls_nested != 1
++                return: 7
++            []@: expected [a b a b pair]
++            []size_t: expected_outer [0U 1U 2U 2U 4U]
++            []size_t: expected_inner [0U 0U 0U 1U 0U]
++            size_t: i 0U
++            while: i < length(expected)
++                @: value 0
++                @@: location 0
++                size_t: outer 0U
++                size_t: inner 0U
++                int: group 0
++                int: failure 0
++                if: ActualSequenceValue\cursor_record_slot_outer_inner_group_error\next(cursor, @value, @location, @outer, @inner, @group, @failure) != ActualSequenceValue\status\item || value != expected[i] || outer != expected_outer[i] || inner != expected_inner[i] || failure != 0
++                    return: 8
++                if: (i < 2U && group != 0) || (i >= 2U && (group != 1 || location = 0))
++                    return: 9
++                i += 1U
++            @: value 0
++            @@: location 0
++            size_t: outer 0U
++            size_t: inner 0U
++            int: group 0
++            error := 0
++            if: ActualSequenceValue\cursor_record_slot_outer_inner_group_error\next(cursor, @value, @location, @outer, @inner, @group, @error) != ActualSequenceValue\status\end
++                return: 10
++            if: \calls_a != 1 || \calls_b != 1 || \calls_pair != 1 || \calls_empty != 1 || \calls_nested != 1
++                return: 11
++            return: 0
++        ---
++    return: int
++    run:
++        @KernelArena: arena Message\chunk_size\open(4096U)
++        if: arena = 0
++            return: 1
++        int: result ActualSequenceValueCheck\arena_to_int\check(arena)
++        if: Ownership\arena\release(arena) != 0
++            return: 1
++        if: result = 0
++            Platform\text\line("actual sequence VALUE-only: PASS")
++        return: result

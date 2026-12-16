@@ -1,0 +1,451 @@
+# branch origin/wip/stage3-signature-mutation-output-20261211 tip f32c0e8e3aee8e9939e5622044c51f8bb877711f date 2026-12-11 merge-base 5f1c85418c84b7b08c5788bfd0158261e9eb6d4c
+diff --git a/lmx-dev/kernel-draft/HANDOFF.md b/lmx-dev/kernel-draft/HANDOFF.md
+index 73764ca36..88cbf051e 100644
+--- a/lmx-dev/kernel-draft/HANDOFF.md
++++ b/lmx-dev/kernel-draft/HANDOFF.md
+@@ -184,3 +184,23 @@ stdio проверки — в [документации службы](../../tool
+ [её отчёте](../../tools/lmx_dev/VERIFICATION.md). Legacy implementation сохранена в
+ `tools/lmx_dev/previous-lmx-implementation/`; её permit/window и прикладной slot не подменяют
+ проверки новой линии.
++
++## Продолжение носителя callback в P5
++
++`sys\c\callback(ref payload)` принимает два операнда, а `Callback\maker\make`
++получает также арену для записи LMX-пакета. Проект пока оставляет открытым,
++откуда ресивер берёт эту арену. Синхронный вход в Thread и вход из ОС
++предъявляют разные требования к моменту установки текущего Thread. Поиск
++моста через `Lowered\reference_to_ref\bridge` выполняется до входа в метод,
++который мог бы установить текущий Thread. [P5 §7.4](../../design/stage-3-translator/P5-LOWERING.md) · [Поиск моста](kernel/lowered.lm2)
++
++| Место создания | Какая арена доступна и до какого момента |
++| --- | --- |
++| `Thread\arena_item\open_context` | Арена целевого Thread передана в метод. `turn` и `step` создают пакет до установки этого Thread как текущего. `Arena\arena\release_attached` освобождает пакет до освобождения чанков. [Thread](kernel/thread.lm2) · [Arena](kernel/arena.lm2) |
++| `RunningWork\arena_entry_argument\prepare` | Запись работы сначала принадлежит донору. `Post` при приёме прикрепляет чанки и таблицу native к ребёнку и освобождает объект `KernelArena` донора. `launch` запускает носитель после передачи, `join` освобождает его до закрытия арены ребёнка. `RunningLane` также вызывает `prepare` с явной ареной. [RunningWork](kernel/running_work.lm2) · [RunningLane](kernel/running_lane.lm2) · [Post](kernel/post.lm2) · [Ownership](kernel/ownership.lm2) |
++| `ProcessDeadline\arena_deadline\arm` | Арена исполнителя передана явно. Поток ОС начинает с пустым TLS. `disarm` дожидается потока и освобождает пакет до закрытия арены. [ProcessDeadline](kernel/process_deadline.lm2) · [Executor](kernel/executor.lm2) |
++
++Следующий срез должен связать нативный вход с таблицей живой арены. Для
++`RunningWork` можно проверить создание пакета при `launch` после присоединения
++донора. Нужны проверки повторного синхронного входа и запуска из нового потока
++ОС с подтверждением результата и освобождения.
+diff --git a/lmx-dev/kernel-draft/kernel/callback.lm2 b/lmx-dev/kernel-draft/kernel/callback.lm2
+index 87505d145..bac694a06 100644
+--- a/lmx-dev/kernel-draft/kernel/callback.lm2
++++ b/lmx-dev/kernel-draft/kernel/callback.lm2
+@@ -49,7 +49,7 @@ Callback:
+             if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+                 return: 1
+             @CallbackFields: fields (cast: (@CallbackFields) packet\storage)
+-            \fields\entry := 0
++            \fields\entry := 0,
+             \fields\argument := 0
+             return: 0
+         ---
+diff --git a/lmx-dev/kernel-draft/kernel/l1_unit.lm2 b/lmx-dev/kernel-draft/kernel/l1_unit.lm2
+index a0d232fc6..e286bc991 100644
+--- a/lmx-dev/kernel-draft/kernel/l1_unit.lm2
++++ b/lmx-dev/kernel-draft/kernel/l1_unit.lm2
+@@ -45,6 +45,34 @@ L1Unit:
+             Memory\address\free(places)
+         return: unit_out
+     ---
++    # C doors can enter any export. Seed the ordinary binding work with all
++    # the exported CODE methods so that their callees are present too.
++    arena_methods_work_to_int:
++        @KernelArena: arena
++        @lmx: methods
++        @BindingWork: work
++        return: int
++        exports:
++            size_t: count L1Graph\slots\count(methods)
++            size_t: at 0U
++            while: at < count
++                @@: cell L1Graph\slot_at\address(methods at)
++                at := at + 1U
++                if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena cell) "external" 8U) = 0
++                    continue
++                @lmx: group (cast: (@lmx) \cell)
++                if: group = 0 || Records\value\type_of((cast: (@byte) group)) != Types\arena_to_ref_lmx\structure(arena)
++                    continue
++                size_t: members L1Graph\slots\count(group)
++                size_t: which 0U
++                while: which < members
++                    @@: member L1Graph\slot_at\address(group which)
++                    which := which + 1U
++                    if: L1EmitDecl\code_child\check(arena member) != 0 && Binding\work_method\add(work (cast: (@lmx) \member)) < 0
++                        return: -1
++            return: 0
++        ---
++    ---
+     # the four texts in one new text: the head, the places (0 without tls), the statics, a blank line, and the functions (0 when the memory is out)
+     join:
+         @char: head
+diff --git a/lmx-dev/kernel-draft/kernel/layout.lm2 b/lmx-dev/kernel-draft/kernel/layout.lm2
+index ff74eecbb..41dbaae1b 100644
+--- a/lmx-dev/kernel-draft/kernel/layout.lm2
++++ b/lmx-dev/kernel-draft/kernel/layout.lm2
+@@ -975,6 +975,7 @@ layout:
+         size_t: reference_done
+         @LowerText: synthetic
+         int: natives
++        int: callback_release
+     # one lowering of a method (P5, kernel/lower.lm2, lower_call.lm2): the unit it is part of, the grouping it reads, the text of its lines
+     # and the text of what stands at the top of its function, the stack of what is left to write of the expression being written, the
+     # stack of the blocks of statements that are open, the frames whose local records the function declares (and how many), the frames of
+diff --git a/lmx-dev/kernel-draft/kernel/lower.lm2 b/lmx-dev/kernel-draft/kernel/lower.lm2
+index 420b4072e..1617a91e1 100644
+--- a/lmx-dev/kernel-draft/kernel/lower.lm2
++++ b/lmx-dev/kernel-draft/kernel/lower.lm2
+@@ -434,7 +434,7 @@ Lower:
+             int: grouped LowerRef\job_to_int_pending\written(job)
+             if: grouped != 0
+                 return: grouped
+-            return: 0
++            return: LowerCallback\job_to_int\release(job)
+         # the header of a group, the parameters its methods take and the result they give, once for the group: the context, the frame
+         # where the group has places, then the TYPE of the result written after return
+         header:
+@@ -866,6 +866,8 @@ Lower:
+             size_t: list opened - 1U
+             size_t: count Expression\walk_index_to_size_t\roots(grouping list)
+             @lmx: head Names\arena_slot\lookup(arena slot)
++            if: result != 0 && result\kind = Binding\denotes\door && Printer\arena_name_word\equals(arena head "c.lmx_callback_release") != 0 && job\unit\callback_release = 0
++                job\unit\callback_release := LowerCallback\release_state\needed
+             # length(x) and parent(x) are the steps x\length and x\parent of the record of a Structure
+             if: result != 0 && result\kind = Binding\denotes\system && count = 1U && (Printer\arena_name_word\equals(arena head "length") != 0 || Printer\arena_name_word\equals(arena head "parent") != 0)
+                 size_t: under Expression\walk_index_number_to_size_t\root(grouping list 0U)
+@@ -913,14 +915,15 @@ Lower:
+             # a call that is the statement is written out as it is, its result given away
+             if: LowerCall\grouping_node_to_size_t\frame(grouping item) != 0U
+                 return: LowerCall\job_root_indent_discard_to_int\prelude(job item indent 1)
+-            # sys\changeParent(s p) is the assignment to the parent of s
+             if: form = Expression\forms\infix && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "\\") != 0
+-                size_t: changed Expression\walk_node_to_size_t\right(grouping item)
+-                if: Expression\walk_node_to_int\form(grouping changed) = Expression\forms\operand && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping changed)) "changeParent") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping Expression\walk_node_to_size_t\left(grouping item))) "sys") != 0
+-                    return: Lower\job_root_indent_to_int\parent(job item indent)
+-                # sys\bindNatives(arena) is the call of the installer of the unit (section 7.1)
+-                if: Expression\walk_node_to_int\form(grouping changed) = Expression\forms\operand && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping changed)) "bindNatives") != 0
+-                    return: LowerRef\job_root_indent_to_int\natives(job item indent)
++                size_t: scope Expression\walk_node_to_size_t\left(grouping item)
++                size_t: target Expression\walk_node_to_size_t\right(grouping item)
++                if: Expression\walk_node_to_int\form(grouping scope) = Expression\forms\operand && Expression\walk_node_to_int\form(grouping target) = Expression\forms\operand && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping scope)) "sys") != 0
++                    @lmx: receiver Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping target))
++                    if: Printer\arena_name_word\equals(arena receiver "changeParent") != 0
++                        return: Lower\job_root_indent_to_int\parent(job item indent)
++                    if: Printer\arena_name_word\equals(arena receiver "bindNatives") != 0
++                        return: LowerRef\job_root_indent_to_int\natives(job item indent)
+             if: form = Expression\forms\infix
+                 size_t: compound Lower\arena_lmx_to_int\compound_priority(arena Names\arena_slot\lookup(arena slot))
+                 if: compound != 0U
+diff --git a/lmx-dev/kernel-draft/kernel/lower_callback.lm2 b/lmx-dev/kernel-draft/kernel/lower_callback.lm2
+new file mode 100644
+index 000000000..fb552030e
+--- /dev/null
++++ b/lmx-dev/kernel-draft/kernel/lower_callback.lm2
+@@ -0,0 +1,55 @@
++include: "<stddef.h>"
++
++# Native callback doors used by the translated unit. The exported L1 methods
++# use the same call frames as its other methods.
++LowerCallback:
++    release_state:
++        int: needed 1
++        int: written 2
++    ---
++    job_to_int:
++        @LowerJob: job
++        return: int
++        release:
++            @LowerUnit: unit job\unit
++            if: unit\callback_release != LowerCallback\release_state\needed
++                return: 0
++            @BindingWalk: binding job\grouping\binding
++            @lmx: callee LowerSynth\arena_roots_text_to_ref_lmx\found(binding\arena binding\roots "Callback\\packet\\release")
++            if: callee = 0
++                return: Lower\job_slot_rule_to_int\refuse(job 0 "callback_library")
++            if: Binding\work_method\add(binding\work callee) < 0
++                return: 2
++            @LowerJob: made LowerRef\job_to_ref_job\clone(job)
++            @@char: actuals (cast: (@@char) Memory\count_size\allocate(1U sizeof(@)))
++            if: made = 0 || actuals = 0
++                LowerRef\job_to_int\release(made)
++                Memory\address\free(actuals)
++                return: 2
++            actuals[0] := "carrier\\packet"
++            int: status LowerSynth\job_callee_site_indent_to_int\call(made callee 1U 8U actuals 1U)
++            Memory\address\free(actuals)
++            if: status = 0
++                @LowerText: out unit\synthetic
++                if: LowerOut\text_word_to_int\add(out "external:\n    @LmxCallback: carrier\n    lmx_callback_release:\n        if: carrier = 0\n            return\n        @Ctx: e carrier\\context\n") != 0 || LowerOut\text_text_start_bytes_indent_to_int\indented(out made\prefix 0U made\prefix\used 4U) != 0 || LowerOut\text_bytes_count_to_int\add(out made\body\bytes made\body\used) != 0 || LowerOut\text_word_to_int\add(out "        c.lm_ctx_free(e)\n        c.free(carrier)\n") != 0
++                    status := 2
++            LowerRef\job_to_int\release(made)
++            if: status = 0
++                unit\callback_release := LowerCallback\release_state\written
++            return: status
++    ---
++    unit_to_int:
++        @LowerUnit: unit
++        return: int
++        declarations:
++            if: unit\callback_release = 0
++                return: 0
++            @LowerText: out unit\declarations
++            if: LowerOut\text_word_word_to_int\once(out "include: " "\"<stdlib.h>\"") != 0
++                return: 1
++            return: LowerOut\text_word_to_int\add(out "struct: LmxCallback\n    @Ctx: context 0\n    @lmx: packet 0\n")
++        context:
++            if: unit\callback_release = 0
++                return: 0
++            return: LowerOut\text_word_to_int\add(unit\methods_text "external:\n    @Ctx: ctx\n    return: @Ctx\n    lm_ctx_free:\n        if: ctx != 0\n            c.free(ctx\\cells)\n            c.free(ctx)\n        return: 0\n")
++    ---
+diff --git a/lmx-dev/kernel-draft/kernel/lower_unit.lm2 b/lmx-dev/kernel-draft/kernel/lower_unit.lm2
+index 1a5de57e9..da2f7e514 100644
+--- a/lmx-dev/kernel-draft/kernel/lower_unit.lm2
++++ b/lmx-dev/kernel-draft/kernel/lower_unit.lm2
+@@ -277,7 +277,10 @@ LowerPlan:
+             int: grouped LowerPlan\unit_arena_to_int\tree(unit arena)
+             if: grouped != 0
+                 return: grouped
+-            return: LowerPlan\unit_arena_to_int\references(unit arena)
++            int: referenced LowerPlan\unit_arena_to_int\references(unit arena)
++            if: referenced != 0
++                return: referenced
++            return: LowerCallback\unit_to_int\context(unit)
+         # the groups the references of the unit write at no node of the source, a bridge and a row for each, and the installer that calls the rows: LmInstall\run(e, arena), which
+         # sys\bindNatives(arena) is lowered to; 0 written, 1 where memory is short
+         references:
+@@ -332,7 +335,7 @@ LowerPlan:
+                     if: LowerOut\text_char_to_int\put(out '\n') != 0
+                         return: 1
+                 at := at + 1U
+-            return: 0
++            return: LowerCallback\unit_to_int\declarations(unit)
+         # the functions that give a frame its defaults: zero bytes, then the literal each place was written with
+         inits:
+             @LowerText: out unit\methods_text
+diff --git a/lmx-dev/kernel-draft/kernel/platform.lm2 b/lmx-dev/kernel-draft/kernel/platform.lm2
+index 3faf0b481..b4e4d4c77 100644
+--- a/lmx-dev/kernel-draft/kernel/platform.lm2
++++ b/lmx-dev/kernel-draft/kernel/platform.lm2
+@@ -22,6 +22,14 @@ Platform:
+             c.fflush(c.NULL)
+             c.abort()
+         ---
++    text_count:
++        @char: text
++        size_t: count
++        line:
++            if: count != 0U
++                Platform\stream_bytes_count\write(c.stdout text count)
++            c.putchar('\n')
++        ---
+     text_code:
+         @char: text
+         int: code
+diff --git a/lmx-dev/kernel-draft/kernel/types.lm2 b/lmx-dev/kernel-draft/kernel/types.lm2
+index dcc4eedc4..32dd56f24 100644
+--- a/lmx-dev/kernel-draft/kernel/types.lm2
++++ b/lmx-dev/kernel-draft/kernel/types.lm2
+@@ -292,7 +292,10 @@ Types:
+             roots\pointer_array := Types\arena_element_axes\intern(arena pointer axes)
+             if: roots\pointer_array = 0
+                 return: 1
+-            return: system()
++            if: system() != 0
++                return: 1
++            sys\bindNatives(arena)
++            return: 0
+         # name, the literal families and the closed set of system TYPEs (core catalogue: the machine types, the dev
+         # profiles and aliases; and lmx), each description named by its slot's row in one namespace Structure
+         system:
+@@ -907,6 +910,7 @@ Types:
+                 return: 1
+             arena\root := root
+             arena\ready := 1
++            sys\bindNatives(arena)
+             return: 0
+         ---
+     arena_to_ref_KernelArena:
+diff --git a/lmx-dev/kernel-draft/tests/lower.lm2 b/lmx-dev/kernel-draft/tests/lower.lm2
+index bd5786191..1088e0542 100644
+--- a/lmx-dev/kernel-draft/tests/lower.lm2
++++ b/lmx-dev/kernel-draft/tests/lower.lm2
+@@ -148,7 +148,7 @@ LowerCheck:
+                         same := 1
+                     else:
+                         Platform\text\line("expected the refusal:")
+-                        Platform\text\line(declarations)
++                        Platform\text_count\line(declarations declarations_bytes)
+                         if: outcome = 0
+                             Platform\text\line("the unit was lowered")
+                         if: outcome != 0 && refusal\rule != 0
+@@ -207,7 +207,7 @@ LowerCheck:
+             # the records of the frames and of the context are the `struct:` items of the declarations: the walk is told which root holds them
+             walk\declarations := declarations_graph
+             L1EmitFn\unit_begin()
+-            if: BindingDraftCheck\arena_root_work\entries(arena methods_graph work) != 0
++            if: BindingDraftCheck\arena_root_work\entries(arena methods_graph work) != 0 || L1Unit\arena_methods_work_to_int\exports(arena methods_graph work) != 0
+                 return: 0
+             size_t: at 0U
+             while: at < work\count
+diff --git a/lmx-dev/kernel-draft/tests/lower_case.lm2 b/lmx-dev/kernel-draft/tests/lower_case.lm2
+index 6d114ccff..9cf4e7dca 100644
+--- a/lmx-dev/kernel-draft/tests/lower_case.lm2
++++ b/lmx-dev/kernel-draft/tests/lower_case.lm2
+@@ -237,15 +237,7 @@ LowerCaseCheck:
+                 return: 0
+             walk\declarations := declarations_graph
+             L1EmitFn\unit_begin()
+-            # the exported main is the entry of the call tree
+-            @lmx: external Names\arena_bytes_count\intern(arena "external" 8U)
+-            @lmx: exported Names\arena_bytes_count\intern(arena "main" 4U)
+-            @@: group Names\arena_structure_name_index\field(arena methods_graph external 0U)
+-            if: group = 0
+-                Platform\text\line("no external group")
+-                return: 0
+-            @@: entry Names\arena_structure_name_index\field(arena (cast: (@lmx) \group) exported 0U)
+-            if: entry = 0 || Binding\work_method\add(work (cast: (@lmx) \entry)) < 0
++            if: L1Unit\arena_methods_work_to_int\exports(arena methods_graph work) != 0 || work\count = 0U
+                 return: 0
+             size_t: at 0U
+             while: at < work\count
+diff --git a/lmx-dev/kernel-draft/tests/lower_run.lm2 b/lmx-dev/kernel-draft/tests/lower_run.lm2
+index b6fa68011..a3df3ad30 100644
+--- a/lmx-dev/kernel-draft/tests/lower_run.lm2
++++ b/lmx-dev/kernel-draft/tests/lower_run.lm2
+@@ -157,15 +157,7 @@ LowerRunCheck:
+             L1EmitFn\unit_begin()
+             if: BindingDraftCheck\arena_root_work\entries(arena methods_graph work) != 0
+                 return: 0
+-            # the exported method of the entry is bound too: its call is resolved by the walk
+-            @lmx: external Names\arena_bytes_count\intern(arena "external" 8U)
+-            @lmx: probe Names\arena_bytes_count\intern(arena "lmx_probe" 9U)
+-            @@: group Names\arena_structure_name_index\field(arena methods_graph external 0U)
+-            if: group = 0
+-                Platform\text\line("no external group")
+-                return: 0
+-            @@: exported Names\arena_structure_name_index\field(arena (cast: (@lmx) \group) probe 0U)
+-            if: exported = 0 || Binding\work_method\add(work (cast: (@lmx) \exported)) < 0
++            if: L1Unit\arena_methods_work_to_int\exports(arena methods_graph work) != 0
+                 return: 0
+             size_t: at 0U
+             while: at < work\count
+diff --git a/lmx-dev/redesign/sonnet/lowering/verify_signature_mutation.py b/lmx-dev/redesign/sonnet/lowering/verify_signature_mutation.py
+new file mode 100644
+index 000000000..f9657eee8
+--- /dev/null
++++ b/lmx-dev/redesign/sonnet/lowering/verify_signature_mutation.py
+@@ -0,0 +1,114 @@
++"""Run the emitted probes and verify that disabling signature comparison loses all eight refusals.
++
++Pass the report.json from a completed draft run that included lower and lower_run.
++Reports, logs and binaries go under build. The mutated source snapshot is disposable
++and lives in the system temporary directory outside the repository.
++"""
++
++import argparse
++import json
++import os
++from pathlib import Path
++import re
++import shutil
++import sys
++import tempfile
++from threading import Event
++
++ROOT = Path(__file__).resolve().parents[4]
++sys.path.insert(0, str(ROOT))
++from tools.lmx_dev import process
++from tools.lmx_dev.new_sources import settings
++from tools.lmx_dev.runner import Runner, machine_lock, sha
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("report", type=Path)
++    parser.add_argument("--config", type=Path, default=ROOT / "build/lmx_dev/config.json")
++    args = parser.parse_args()
++    report = json.loads(args.report.read_text(encoding="utf-8"))
++    cases = {case["case"]: case for case in report["cases"]}
++    for name in ("lower", "lower_run"):
++        case = cases.get(name, {})
++        if case.get("result") != "passed" or case.get("stale") is not False:
++            sys.exit(f"A successful and stable {name} case is required")
++
++    case = cases["lower"]
++    compiler = report["compiler"]["path"]
++    config = settings(Runner(ROOT, args.config.resolve()))
++    markers = [Path(path) for path in config.get("busy_markers", [])]
++    temporary_root = Path(tempfile.gettempdir()).resolve()
++    if temporary_root.is_relative_to(ROOT):
++        sys.exit("Set the system temporary directory outside the repository")
++    build = ROOT / "build"
++    build.mkdir(exist_ok=True)
++    output = Path(tempfile.mkdtemp(prefix="reference-signature-mutation-", dir=build))
++    print(output, flush=True)
++
++    def run_phase(argv, name, environment):
++        state, exit_code = process.execute(argv, output, environment, output / (name + ".log"), 240,
++                                           Event(), config.get("memory_floor_mb", 0))
++        print(f"{name}: {state}, {exit_code}", flush=True)
++        if state != "completed":
++            sys.exit(f"{name} did not complete")
++        return exit_code
++
++    environment = dict(os.environ, LMX_GCC=compiler)
++    with machine_lock(Path(config["lock"]), markers), tempfile.TemporaryDirectory(
++            prefix="lmx-signature-source-", dir=temporary_root) as scratch:
++        snapshot = Path(scratch)
++        source_root = ROOT / "lmx-dev/kernel-draft"
++        for source in map(Path, case["sourceFiles"]):
++            saved_sha = report["inputsAfter"][str(source.relative_to(ROOT))]
++            destination = snapshot / source.relative_to(source_root)
++            destination.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copyfile(source, destination)
++            if sha(destination) != saved_sha:
++                sys.exit(f"Source changed since the recorded check: {source}")
++
++        fixture_root = snapshot / "acceptance-root"
++        reference = Path("lmx-dev/kernel-draft/tests/lower-reference.txt")
++        (fixture_root / reference).parent.mkdir(parents=True)
++        shutil.copyfile(ROOT / reference, fixture_root / reference)
++        print(f"Reference SHA-256: {sha(fixture_root / reference)}", flush=True)
++
++        target = snapshot / "kernel/lower_ref.lm2"
++        contents = target.read_bytes()
++        start = contents.index(b"        compared:")
++        end = contents.index(b"    ---", start)
++        method = contents[start:end]
++        original = b"            return: outcome"
++        if method.count(original) != 1:
++            sys.exit("Expected exactly one result to replace in the signature comparison")
++        target.write_bytes(contents[:start] + method.replace(original, b"            return: 0") + contents[end:])
++
++        probes = [sys.executable, "-I", "-B", str(Path(__file__).with_name("run_probes.py")),
++                  cases["lower_run"]["execution"]["log"], str(output / "normal")]
++        if run_phase(probes, "normal-probes", environment):
++            sys.exit("A normal emitted probe failed")
++        generated_c = output / "lower.c"
++        translate = [sys.executable, "-E", "-s", "-B", str(ROOT / "lmx-dev/bootstrap/bootstrap.py"),
++                     str(snapshot / "kernel"), str(snapshot / "tests"), "--entry", case["entry"],
++                     "--target-os", report["target"]["targetOs"], "--data-model", report["target"]["dataModel"],
++                     "-o", str(generated_c)]
++        if run_phase(translate, "translate", environment):
++            sys.exit("The mutation did not translate")
++        executable = output / ("lower.exe" if os.name == "nt" else "lower")
++        flags = case["compilation"]["argv"][1:-3]
++        if run_phase([compiler, *flags, str(generated_c), "-o", str(executable)], "compile", environment):
++            sys.exit("The mutation did not compile")
++        mutant_environment = {**environment, **case["environment"], "LMX_KERNEL_TEST_ROOT": str(fixture_root)}
++        exit_code = run_phase([str(executable)], "mutated-lower", mutant_environment)
++
++    log = (output / "mutated-lower.log").read_text(encoding="utf-8", errors="replace")
++    failures = re.findall(r"^failed case:\n([^\n]+)", log, re.MULTILINE)
++    expected = {"refuse_reference_signature_" + name for name in
++                ("count", "type", "result", "default", "write", "actual", "array_extent", "nested")}
++    if exit_code != 3 or len(failures) != len(expected) or set(failures) != expected:
++        sys.exit(f"Expected eight failed signature checks, got exit {exit_code} and {failures}")
++    print("All eight signature cases detected the disabled comparison", flush=True)
++
++
++if __name__ == "__main__":
++    main()

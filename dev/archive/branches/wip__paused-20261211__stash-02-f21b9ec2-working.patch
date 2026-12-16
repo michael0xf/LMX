@@ -1,0 +1,12 @@
+# branch wip/paused-20261211/stash-02-f21b9ec2-working, origin/wip/paused-20261211/stash-02-f21b9ec2-working tip 05d3cd2bbad740d3a7136abc160de746be8f19b1 date 2026-12-11 merge-base afd2be58cba83db9a2a056dbc217131a83a4fed3
+diff --git a/dev/wsl_acceptance/opus/wsl_draft_acceptance.sh b/dev/wsl_acceptance/opus/wsl_draft_acceptance.sh
+index 1840624bf..0ad6ef92d 100644
+--- a/dev/wsl_acceptance/opus/wsl_draft_acceptance.sh
++++ b/dev/wsl_acceptance/opus/wsl_draft_acceptance.sh
+@@ -1,6 +1,5 @@
+ #!/bin/bash
+ # Short and full WSL acceptance share the installed TinyCC pin.
+-# The checker selects the pinned libatomic only for units that use it.
+ # Use --toolchain checked for the separate GCC ASan/UBSan control.
+ set -u
+ toolchain=tinycc

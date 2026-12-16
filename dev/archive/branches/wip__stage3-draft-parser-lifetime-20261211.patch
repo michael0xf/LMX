@@ -1,0 +1,117 @@
+# branch origin/wip/stage3-draft-parser-lifetime-20261211 tip d864de2800b85d4c6c31310295d096bde967e401 date 2026-12-11 merge-base 72aea0fe6f322e3b6cc8044bcbe72b43c259b65e
+diff --git a/lmx-dev/kernel-draft/tests/binding_draft.lm2 b/lmx-dev/kernel-draft/tests/binding_draft.lm2
+index c45261797..71a70a39d 100644
+--- a/lmx-dev/kernel-draft/tests/binding_draft.lm2
++++ b/lmx-dev/kernel-draft/tests/binding_draft.lm2
+@@ -34,8 +34,7 @@ BindingDraftCheck:
+             if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                 return: 2
+             @lmx: roots Graph\arena_parent_count\create(arena 0 files)
+-            @@: documents (cast: (@@) Memory\count_size\allocate(files sizeof(@)))
+-            if: roots = 0 || documents = 0
++            if: roots = 0
+                 return: 2
+             size_t: at 0U
+             size_t: built 0U
+@@ -48,7 +47,7 @@ BindingDraftCheck:
+                 if: path = 0
+                     return: 2
+                 Memory\destination_source_count\copy(path modules + at end - at)
+-                problems := problems + BindingDraftCheck\arena_root_path_roots_documents_number\module(arena root path roots documents built)
++                problems := problems + BindingDraftCheck\arena_root_path_roots_number\module(arena root path roots built)
+                 built := built + 1U
+                 Memory\address\free(path)
+                 at := end
+@@ -111,11 +110,6 @@ BindingDraftCheck:
+             Memory\address\free(work\items)
+             Memory\address\free(work)
+             Memory\address\free(refusal)
+-            size_t: closing 0U
+-            while: closing < built
+-                Parser\document\close((cast: (@P0Document) documents[closing]))
+-                closing := closing + 1U
+-            Memory\address\free(documents)
+             Arena\arena\release(arena)
+             if: problems + refused != 0U
+                 Platform\text_code\line("problems:" (cast: (int) (problems + refused)))
+@@ -149,12 +143,11 @@ BindingDraftCheck:
+                 Memory\destination_source_count\copy(copy modules + at end - at)
+             return: copy
+     ---
+-    arena_root_path_roots_documents_number:
++    arena_root_path_roots_number:
+         @KernelArena: arena
+         @char: root
+         @char: path
+         @lmx: roots
+-        @@: documents
+         size_t: number
+         return: size_t
+         # a module read and built as a graph in the arena, its root held at number among the roots; 1 where it is not
+@@ -166,13 +159,17 @@ BindingDraftCheck:
+                 Platform\text\line(path)
+                 return: 1U
+             @P0Document: document Parser\arena_source_count\parse(arena source count)
+-            if: document = 0 || document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
++            Memory\address\free(source)
++            @lmx: graph 0
++            if: document != 0 && document\code = 0
++                graph := document\root
++            Parser\document\close(document)
++            if: graph = 0 || Builder\arena_root\graph(arena graph) != 0
+                 Platform\text\line("not built:")
+                 Platform\text\line(path)
+                 return: 1U
+             @@: held (cast: (@@) roots\storage)
+-            held[number] := (cast: (@) document\root)
+-            documents[number] := (cast: (@) document)
++            held[number] := graph
+             return: 0U
+     ---
+     arena_root_work:
+diff --git a/lmx-dev/kernel-draft/tests/lower_case.lm2 b/lmx-dev/kernel-draft/tests/lower_case.lm2
+index f4d99a02f..d4603d84f 100644
+--- a/lmx-dev/kernel-draft/tests/lower_case.lm2
++++ b/lmx-dev/kernel-draft/tests/lower_case.lm2
+@@ -58,8 +58,7 @@ LowerCaseCheck:
+             if: built_arena = 0 || Types\arena_to_int\start(built_arena) != 0
+                 return: 2
+             @lmx: roots Graph\arena_parent_count\create(built_arena 0 files)
+-            @@: documents (cast: (@@) Memory\count_size\allocate(files sizeof(@)))
+-            if: roots = 0 || documents = 0
++            if: roots = 0
+                 return: 2
+             size_t: at 0U
+             size_t: built 0U
+@@ -72,7 +71,7 @@ LowerCaseCheck:
+                 if: module_path = 0
+                     return: 2
+                 Memory\destination_source_count\copy(module_path modules + at end - at)
+-                problems := problems + BindingDraftCheck\arena_root_path_roots_documents_number\module(built_arena root module_path roots documents built)
++                problems := problems + BindingDraftCheck\arena_root_path_roots_number\module(built_arena root module_path roots built)
+                 built := built + 1U
+                 Memory\address\free(module_path)
+                 at := end
+diff --git a/lmx-dev/kernel-draft/tests/lower_draft.lm2 b/lmx-dev/kernel-draft/tests/lower_draft.lm2
+index e361ae340..69bbd57af 100644
+--- a/lmx-dev/kernel-draft/tests/lower_draft.lm2
++++ b/lmx-dev/kernel-draft/tests/lower_draft.lm2
+@@ -60,8 +60,7 @@ LowerDraftCheck:
+             if: built_arena = 0 || Types\arena_to_int\start(built_arena) != 0
+                 return: 2
+             @lmx: roots Graph\arena_parent_count\create(built_arena 0 files)
+-            @@: documents (cast: (@@) Memory\count_size\allocate(files sizeof(@)))
+-            if: roots = 0 || documents = 0
++            if: roots = 0
+                 return: 2
+             size_t: at 0U
+             size_t: built 0U
+@@ -74,7 +73,7 @@ LowerDraftCheck:
+                 if: path = 0
+                     return: 2
+                 Memory\destination_source_count\copy(path modules + at end - at)
+-                problems := problems + BindingDraftCheck\arena_root_path_roots_documents_number\module(built_arena root path roots documents built)
++                problems := problems + BindingDraftCheck\arena_root_path_roots_number\module(built_arena root path roots built)
+                 built := built + 1U
+                 Memory\address\free(path)
+                 at := end

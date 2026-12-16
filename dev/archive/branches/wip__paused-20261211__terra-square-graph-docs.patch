@@ -1,0 +1,160 @@
+# branch wip/paused-20261211/terra-square-graph-docs, origin/wip/paused-20261211/terra-square-graph-docs tip bff2ab85f31dfbf0ec354a303001d5c0731368f2 date 2026-12-11 merge-base afd2be58cba83db9a2a056dbc217131a83a4fed3
+diff --git a/design/stage-2-parser/PORT.md b/design/stage-2-parser/PORT.md
+index c50799e8b..592ff21e9 100644
+--- a/design/stage-2-parser/PORT.md
++++ b/design/stage-2-parser/PORT.md
+@@ -276,8 +276,9 @@ Python-затравки. Этап плана — [этап 2](../../work_plan.md
+    [договоре квадратной формы](../../docs/spec/BRACKET_SUBPARSER.ru.md#7-закрывающая-и-вход-семантического-анализа).
+    Для остальных приставок этот пункт не устанавливает новое представление. `@type` — одно слово по общему правилу байтов
+    слова, `@ type` — два. После `]` или `)` приклеенный
+-   квадрат остаётся отдельной записью `[` в графе. В роли обычного индекса он непосредственно следует за полным левым выражением: `m[i][j]` допустимо, `m[i] [j]` даёт диагностику отсутствия примыкания без перехода к Array. См. [действующий квадратный договор](../../docs/spec/BRACKET_SUBPARSER.ru.md#1-где-заканчивается-группа-и-что-она-означает). Кодовая и native-приёмка ещё открыты.
+-   Путь — не слово: `\` — знак, `a\b` и `a \ b` дают атомы `a`, `\`, `b`; перед `:` или `(` головой Frame становится последний шаг, а Frame после `\` объявлением не становится (Builder). Соединяет путь семантика. К `.(E)` ничего не прикрепляется.
++   квадрат остаётся свободным (`m[i][j]` — `m[` и `[`; вопрос в каталоге для автора). Путь — не слово: `\` — знак,
++   `a\b` и `a \ b` дают атомы `a`, `\`, `b`; перед `:` или `(` головой Frame становится последний шаг, а Frame после
++   `\` объявлением не становится (Builder). Соединяет путь семантика. К `.(E)` ничего не прикрепляется.
+ 2. **Квадрат головы.** `[…]` в начале головы Frame перед основой — префикс TYPE (`[](2)int`).
+ 3. **Знак оператора** (правило запятой) — символьный атом, одиночный `:` в том числе, или Frame с символьной головой
+    (`.(E)`, `-:`).
+diff --git a/docs/spec/BRACKET_SUBPARSER.en.md b/docs/spec/BRACKET_SUBPARSER.en.md
+index e472be2c6..de14c331f 100644
+--- a/docs/spec/BRACKET_SUBPARSER.en.md
++++ b/docs/spec/BRACKET_SUBPARSER.en.md
+@@ -11,15 +11,13 @@ First locate the closing bracket. Once the whole group is known, its fields can
+ - The general parser reads the content of `[ ]` as an ordinary Structure `[` with its fields. A colon with no head on its left is an atom, and a number, signed or not, is never a head. The brackets have no grammar of their own (grammar §5.5.1, §5.7).
+ - Semantic analysis at compilation or interpretation decides what a square Structure is, from the graph and from its position and content: operation first, then index or slice (§2, §5, §6). A TYPE prefix is analysed by the builder pass `sys\fromLmx` (primitive-type analysis). Square Structures have no other consumer; there is no second parser.
+ - The general parser owns every boundary: the closing `]`, nested groups and square forms, strings, exact names, comments and Mix marks. The analysing passes receive complete Structures and never scan source text.
+-- When a square is selected as ordinary indexing, its opening `[` is immediately adjacent to the complete expression on its left. Thus `a[i]`, `makeArray()[i]` and `a[i][j]` are allowed; `a [i]`, `makeArray() [i]` and `a[i] [j]` in the indexing role diagnose missing glue and are not reinterpreted as Arrays. This is role-specific, not a general rule that joins expressions across spaces. A standalone `[i]` actual, the three-actual form `method(@(@A, @B) @(@A, @B) [@A, @B])` and the operation `A [*] B` keep their roles.
+-- For same-name occurrence selection, `struct\ [i]field` is allowed: no rule requires `[` to touch `\`. The closing `]` must be immediately adjacent to the name `field`; `struct\[i] field` in that role diagnoses missing glue. The graph and its printed round-trip preserve this logical attachment. The graph form is specified in §7; code and native acceptance remain pending.
+ 
+ ## 2. Recognition by position: operation first
+ 
+ Semantic analysis reads a square Structure in this order; a TYPE prefix goes to the builder pass `sys\fromLmx` instead.
+ 
+ 1. **Operation first.** A single atom `op` is the operation without arguments. `A [*] B` has the Structure `[` with the atom `*`, and semantic analysis forms the operation `[*]`. A Frame headed by `op`, as in `[op: args]`, is the operation with arguments when `op` names a matrix operator in the one namespace of names (grammar §5.7; TENSOR §5.0).
+-2. **Index or slice.** A square that names no operation receives its role from position and context. In an index or slice role it belongs to the complete item on its left (§5); for ordinary indexing, `[` directly adjoins that expression. Once the context selects indexing, a space is a missing-glue error, not a fallback to an Array literal. In a TYPE position the square gives an extent, analysed by the builder pass `sys\fromLmx`.
++2. **Index or slice.** Any other bracket that names no operation is an index or a slice attached to the item on its left (§5). In a TYPE position it is an extent, analysed by the builder pass `sys\fromLmx`.
+ 3. **Position selects the remaining roles.** The position is a fact of the parse. Each role is selected without evaluating any argument:
+ 
+ | Position | Square Structure | Pass and role | Examples |
+@@ -27,7 +25,7 @@ Semantic analysis reads a square Structure in this order; a TYPE prefix goes to
+ | TYPE, leading | unspecified extent or extent expression | builder pass `sys\fromLmx`: extent of the Array type | `[]int`, `[rows() + 1][cols()]int`, `[](sizes())int` |
+ | VALUE, DATA, initializer | element stream | semantic analysis: Array constructor with ordinary group and field boundaries | `[]`, `[arr2]`, `[1 2; 3 4]` |
+ | Declaration head | empty pair before the external name | builder pass `sys\fromLmx`: Array declaration with its initializer when present | `[]: pending`, `[](pending)`, `[]: [1 2]` |
+-| Suffix of an item (INDEX, PLACE) | index, slice or occurrence before the external name | semantic analysis: index, slice or occurrence selection | `a[i()]`, `makeArray()[i]`, `a[i][j]`, `v[lo():hi():step()]`, `struct\ [myIndex()]field` |
++| Suffix of an item (INDEX, PLACE) | index, slice or occurrence before the external name | semantic analysis: index, slice or occurrence selection | `a[i()]`, `v[lo():hi():step()]`, `struct\[myIndex()]field` |
+ | Operation (rule 1 above) | atom or Frame headed by a matrix operator | semantic analysis: matrix operation | `A [*] B`, `A [*: 1:0] B`, `A [**] n`, `A .(d())[op: …] B` |
+ 
+ 4. **Admissibility.** A Structure that its position does not admit is rejected at its source location by the pass that analyses it. A matrix operation in a TYPE position is rejected: `[*: 1:0]int: a` is an error. An operation inside an extent argument is admitted: in `[(length(A [*: 1:0] B))]int: a` the outer TYPE receives an extent expression. `[rows() * cols()]int: a` is an extent expression and is admissible.
+@@ -55,7 +53,7 @@ There is one cursor, the general parser's.
+ 
+ ## 5. Slice reading: semantic analysis
+ 
+-When position selects a square Structure with no matrix operation as an index or slice of the item on its left, semantic analysis reads its fields in order (grammar §5.5.1; [§28](LMX_grammar.en.md#conditional-slice-grammar)). Ordinary indexing follows the adjacency rule in §1.
++Semantic analysis reads a square Structure that names no matrix operation as an index or a slice attached to the item on its left (grammar §5.5.1; [§28](LMX_grammar.en.md#conditional-slice-grammar)). It reads the fields in order.
+ 
+ 1. An atom `:` is one separator. An atom `::` is two separators.
+ 2. A colon that closes a pending `?` is part of the conditional (§4) and is not a separator.
+@@ -105,7 +103,7 @@ One templated LMX method reads `args` into the configuration of TENSOR §5.2. Th
+ 
+ The general parser consumes the closing `]` once and returns the position after it. A different token, or the end of input, in its place is an error of the general parser.
+ 
+-The analysing pass receives one complete square Structure: its fields, their graphs and their contexts (position, role and source span). It receives no partial region and never sees a closer. For same-name occurrence selection, `field` immediately follows `]` and belongs to the same selection; a space is a missing-glue error. A space between `\` and `[` is allowed, as in `struct\ [myIndex()]field`.
++The analysing pass receives one complete square Structure with its fields and their graphs. In `struct\[myIndex()]field` the name `field` immediately follows the closer and belongs to the same occurrence step. Whitespace between `\` and `[` is not forbidden by itself.
+ 
+ <a id="square-occurrence-graph"></a>
+ **Occurrence-selection graph (author clarification, 11 December 2026).** A square form remains a mutable Structure; a free square has the head `[`. For `[k]field` its fields contain the expression graph for `k` and a final `]field` atom. In a short representation of graph fields this is `[ : k ]field`. The atom `]field` preserves the name's attachment to the closer and is not part of the index expression. The index `k` may itself be an expression containing calls and nested structures; it must not be folded into the text of a single name. By contrast, the square Structure in `field[k]` has the head `field[`. In `[k] field` the name is separate from the square Structure.
+@@ -114,11 +112,6 @@ The path `struct[ii] \ [i] \ [j] \ [k]` remains a parseable, mutable chain in th
+ 
+ ## 8. Required acceptance observations
+ 
+-- In the indexing role, `a[i]`, `makeArray()[i]` and `a[i][j]` are accepted. `a [i]`, `makeArray() [i]` and `a[i] [j]` diagnose missing glue rather than succeeding as Arrays.
+-- Distinguish `struct\ [i]field` from `struct\[i] field`: the first selects an occurrence; in the second, the name is separated from the closing bracket.
+-- The standalone Array actual `f(a, [i])`, three-actual form `method(@(@A, @B) @(@A, @B) [@A, @B])` and matrix operation `A [*] B` keep their existing roles.
+-- The clean graph for `[k]field` uses a square Structure headed by `[` with the index expression graph and a final `]field` atom; the printed round-trip preserves this attachment. Verify that `k` remains an expression graph and that `[k] field` remains distinct. Code and native acceptance remain pending.
+-
+ - Each bracket pair is one Structure `[` of the general parser, and the return is after its own `]` on success. A spaced `[ op]` gives the same Structure with the same fields as `[op`.
+ - `A [*] B`, `A [*: ()] B` and `A [*: -> 1 0] B` keep three different configuration states.
+ - `a[lo():hi():step()]` stores three complete expression occurrences without evaluating them.
+diff --git a/docs/spec/BRACKET_SUBPARSER.ru.md b/docs/spec/BRACKET_SUBPARSER.ru.md
+index d62153da2..18debfaf5 100644
+--- a/docs/spec/BRACKET_SUBPARSER.ru.md
++++ b/docs/spec/BRACKET_SUBPARSER.ru.md
+@@ -11,15 +11,13 @@
+ - Общий парсер читает содержимое `[ ]` как обычную Структуру `[` с её полями. Двоеточие без головы слева — атом; число, со знаком или без, головой не бывает. У скобок нет собственной грамматики (грамматика §5.5.1, §5.7).
+ - Семантический анализ при компиляции или интерпретации решает, чем является квадратная Структура, из графа по её позиции и содержимому: сначала операция, затем индекс или срез (§2, §5, §6). Префикс TYPE анализирует проход построителя `sys\fromLmx` (анализ примитивных типов). Квадратных Структур больше никто не потребляет; второго парсера нет.
+ - Все границы держит общий парсер: закрывающую `]`, вложенные группы и квадратные формы, строки, точные имена, комментарии и метки Mix. Проходы анализа получают полные Структуры и никогда не сканируют исходный текст.
+-- Если квадрат выбран как обычный индекс, открывающая `[` непосредственно примыкает к полному выражению слева. Поэтому `a[i]`, `makeArray()[i]` и `a[i][j]` допустимы; `a [i]`, `makeArray() [i]` и `a[i] [j]` в индексной роли дают диагностику отсутствия примыкания, а не переинтерпретируются как Array. Это условие роли индекса, а не общее правило соединения выражений пробелами. Литерал `[i]` в отдельном actual, трёхаргументная форма `method(@(@A, @B) @(@A, @B) [@A, @B])` и операция `A [*] B` сохраняют свои роли.
+-- Для выбора повторного поля `struct\ [i]field` допустимо: пробел после `\` сам по себе не запрещён. Закрывающая `]` непосредственно примыкает к имени `field`; `struct\[i] field` в этой роли даёт диагностику отсутствия примыкания. Граф и его печать с round-trip сохраняют эту логическую связь; точная форма графа указана в §7. Кодовая и native-приёмка остаются открытыми.
+ 
+ ## 2. Распознавание по позиции: сначала операция
+ 
+ Семантический анализ читает квадратную Структуру в таком порядке; префикс TYPE вместо этого идёт в проход построителя `sys\fromLmx`.
+ 
+ 1. **Сначала операция.** Один атом `op` — операция без аргументов. `A [*] B` — Структура `[` с атомом `*`, семантический анализ образует операцию `[*]`. Фрейм с головой `op`, как в `[op: args]`, — операция с аргументами, если `op` называет матричный оператор в едином пространстве имён (грамматика §5.7; TENSOR §5.0).
+-2. **Индекс или срез.** Квадрат без операции получает роль по позиции и контексту. В роли индекса или среза он относится к полному элементу слева (§5); для обычного индекса `[` непосредственно примыкает к этому выражению. Если контекст выбрал индексную роль, разрыв пробелом — ошибка примыкания, а не переход к литералу Array. В позиции TYPE квадрат задаёт протяжённость; её анализирует проход построителя `sys\fromLmx`.
++2. **Индекс или срез.** Любая другая скобка, которая не называет операцию, — индекс или срез, прикреплённый к элементу слева (§5). В позиции TYPE — протяжённость; её анализирует проход построителя `sys\fromLmx`.
+ 3. **Позиция выбирает остальные роли.** Позиция — факт разбора. Роль выбирается без вычисления ни одного аргумента:
+ 
+ | Позиция | Квадратная Структура | Проход и роль | Примеры |
+@@ -27,7 +25,7 @@
+ | TYPE, в начале | неуказанная протяжённость или выражение протяжённости | проход `sys\fromLmx`: протяжённость типа Array | `[]int`, `[rows() + 1][cols()]int`, `[](sizes())int` |
+ | VALUE, DATA, инициализатор | поток элементов | семантический анализ: конструктор Array с обычными границами групп и полей | `[]`, `[arr2]`, `[1 2; 3 4]` |
+ | Голова объявления | пустая пара перед внешним именем | проход `sys\fromLmx`: объявление Array с инициализатором, если он есть | `[]: pending`, `[](pending)`, `[]: [1 2]` |
+-| Суффикс элемента (INDEX, PLACE) | индекс, срез или вхождение перед внешним именем | семантический анализ: выбор индекса, среза или вхождения | `a[i()]`, `makeArray()[i]`, `a[i][j]`, `v[lo():hi():step()]`, `struct\ [myIndex()]field` |
++| Суффикс элемента (INDEX, PLACE) | индекс, срез или вхождение перед внешним именем | семантический анализ: выбор индекса, среза или вхождения | `a[i()]`, `v[lo():hi():step()]`, `struct\[myIndex()]field` |
+ | Операция (правило 1 выше) | атом или Фрейм с головой матричного оператора | семантический анализ: матричная операция | `A [*] B`, `A [*: 1:0] B`, `A [**] n`, `A .(d())[op: …] B` |
+ 
+ 4. **Допустимость.** Структуру, которую её позиция не допускает, отвергает проход, который её анализирует, с указанием места в исходном тексте. Матричная операция в позиции TYPE отвергается: `[*: 1:0]int: a` — ошибка. Операция внутри аргумента протяжённости допускается: в `[(length(A [*: 1:0] B))]int: a` внешний TYPE получает выражение протяжённости. `[rows() * cols()]int: a` — выражение протяжённости, допустимо.
+@@ -55,7 +53,7 @@
+ 
+ ## 5. Чтение срезов: семантический анализ
+ 
+-Когда позиция выбирает квадратную Структуру без матричной операции как индекс или срез элемента слева, семантический анализ читает её поля по порядку (грамматика §5.5.1; [§28](LMX_grammar.ru.md#conditional-slice-grammar)). Для обычного индекса действует примыкание из §1.
++Семантический анализ читает квадратную Структуру, которая не называет матричную операцию, как индекс или срез, прикреплённый к элементу слева (грамматика §5.5.1; [§28](LMX_grammar.ru.md#conditional-slice-grammar)). Он читает поля по порядку.
+ 
+ 1. Атом `:` — один разделитель. Атом `::` — два разделителя.
+ 2. Двоеточие, которое закрывает ожидающий `?`, — часть условного выражения (§4) и не разделитель.
+@@ -105,20 +103,14 @@ int: flag 1
+ 
+ Общий парсер потребляет закрывающую `]` один раз и возвращает позицию после неё. Другой токен или конец ввода на её месте — ошибка общего парсера.
+ 
+-Проход анализа получает одну полную квадратную Структуру: её поля, их графы и контексты (позиция, роль и диапазон в исходном тексте). Частичной области он не получает и закрывающую никогда не видит. Для выбора повторного поля `field` идёт непосредственно за `]` и входит в тот же шаг вхождения; промежуточный пробел — ошибка примыкания. Пробел между `\` и `[` не запрещён, например `struct\ [myIndex()]field`.
++Проход анализа получает одну полную квадратную Структуру с её полями и их графами. В `struct\[myIndex()]field` имя `field` непосредственно следует за закрывающей и относится к тому же шагу вхождения. Пробел между `\` и `[` сам по себе не запрещён.
+ 
+-<a id="square-occurrence-graph"></a>
+ **Граф выбора вхождения (уточнение автора, 11 декабря 2026 года).** Квадратная форма остаётся изменяемой Структурой; для свободной квадратной формы голова — `[`. Для `[k]field` её поля содержат граф выражения `k` и завершающий атом `]field`. Например, в условной записи полей графа это `[ : k ]field`. Атом `]field` сохраняет примыкание имени к закрывающей и не входит в выражение индекса. Сам `k` может быть выражением с вызовами и вложенными структурами; его нельзя превращать в текстовую часть одного имени. В `field[k]` напротив голова квадратной Структуры — `field[`. В `[k] field` имя записано отдельно от квадратной Структуры.
+ 
+ Путь `struct[ii] \ [i] \ [j] \ [k]` остаётся разбираемой и изменяемой цепочкой в графе. Первый шаг `\ [i]` применяется к элементу, выбранному `struct[ii]`, а следующий `\ [j]` — к результату предыдущего шага. Парсер сохраняет записанные элементы пути, а семантический проход соединяет их. Само представление графа не решает пока границы аргументов записи `f(struct[ii] \ [i] \ [j] \ [k] field)`.
+ 
+ ## 8. Требуемые наблюдения приёмки
+ 
+-- В индексной роли принимаются `a[i]`, `makeArray()[i]` и `a[i][j]`. Примеры `a [i]`, `makeArray() [i]` и `a[i] [j]` дают диагностику отсутствия примыкания, а не успешное чтение как Array.
+-- Различаются `struct\ [i]field` и `struct\[i] field`: первая форма выбирает вхождение, во второй имя не примыкает к закрывающей скобке.
+-- Отдельный Array actual `f(a, [i])`, трёхаргументная запись `method(@(@A, @B) @(@A, @B) [@A, @B])` и матричная операция `A [*] B` сохраняют свои существующие роли.
+-- Чистый граф формы `[k]field` содержит квадратную Структуру с головой `[` и графом выражения индекса, а последним полем — атом `]field`; печать с round-trip сохраняет это примыкание. Проверяется, что `k` остаётся графом выражения и что `[k] field` сохраняет отдельное написание. Кодовая и native-приёмка остаются открытыми.
+-
+ - Каждая пара скобок — одна Структура `[` общего парсера, возврат — после её собственной `]` при успехе. Пробельная форма `[ op]` даёт ту же Структуру с теми же полями, что и `[op`.
+ - `A [*] B`, `A [*: ()] B` и `A [*: -> 1 0] B` сохраняют три разных состояния конфигурации.
+ - `a[lo():hi():step()]` хранит три полных вхождения выражений, не вычисляя их.
+diff --git a/work_plan.md b/work_plan.md
+index 86dbcf6aa..d5b01533a 100644
+--- a/work_plan.md
++++ b/work_plan.md
+@@ -78,8 +78,6 @@ P6 внутренний вход, карта адресов, `l1/errors`, Thread
+ 
+ Для обратных вызовов этапа 3 определены владелец пакета, его удержание при сборке мусора и вход в Thread из C. Приёмка включает передачу донорской арены и повтор после ошибки `join`. [Решение и критерии приёмки](design/stage-3-translator/P2-CALLBACK-CARRIER.md#callback-owner-lifetime).
+ 
+-Уточнение автора для квадратных скобок: когда квадрат распознан как обычный индекс, `[` непосредственно примыкает к полному выражению слева: `a[i]`, `f()[i]`, `a[i][j]`. В индексной роли `a [i]`, `f() [i]` и `a[i] [j]` дают диагностику отсутствия примыкания без перехода к Array. Литерал `[i]` в отдельном actual, `method(@(@A, @B) @(@A, @B) [@A, @B])` и операция `A [*] B` сохраняют свои роли. Для выбора повторения разрешено `struct\ [i]field`, но `]` непосредственно примыкает к имени; правило не требует примыкания `[` к `\`. Для `[k]field` задана изменяемая квадратная Структура с головой `[` и графом выражения `k`, завершаемая атомом `]field`. Кодовая и native-приёмка остаются открытыми у Terra.
+-
+ Координатор определяет очерёдность полных прогонов. Владелец окна WSL запускает по одному полному прогону и указывает коммит, команду и путь к отчёту. На Windows выполняются только короткие точечные проверки. Все сборки пишут в `build/` в корне своего клона. Исходники, рабочие патчи и диагностические сценарии сохраняются в Git. В `src/` переходят исходники нового ядра, прошедшие самосборку. [Правило полной сборки](AGENT_RULES.md#full-builds-on-wsl)
+ 
+ <a id="p6-request-20261211"></a>
+@@ -140,7 +138,7 @@ Lazy loading и multi-owner остаются открытыми. [Договор
+ 
+ Приёмка — в [этапе 2](#stage-2). Журнал: [квадратные скобки и парсер](LMX_blog/2026-12-08-square-meaning-at-compile.md).
+ 
+-**Граф выбора вхождения, 11 декабря.** Исправить P0: `[k]field` представить изменяемой Структурой с головой `[`, полями графа выражения `k` и отдельным завершающим атомом `]field`. Не сворачивать выражение индекса в составное имя. Сохранить существующую голову `field[` для `field[k]`, различие с `[k] field` и цепочку неровного массива `struct[ii] \ [i] \ [j] \ [k]` без нового требования прилегания `[` к `\`. Проверить вложенные выражения, редактирование графа, работу потребителей и печать с повторным разбором. Границы аргументов для `f(struct[ii] \ [i] \ [j] \ [k] field)` остаются открытым вопросом и не определяются этим графовым правилом. Действующий черновой P0 с одним атомом и составным именем для `[k]field` — дефект, а не выполненная приёмка. [Форма графа](docs/spec/BRACKET_SUBPARSER.ru.md#square-occurrence-graph).
++**Граф выбора вхождения, 11 декабря.** Исправить P0: `[k]field` представить изменяемой Структурой с головой `[`, полями графа выражения `k` и отдельным завершающим атомом `]field`. Не сворачивать выражение индекса в составное имя. Сохранить существующую голову `field[` для `field[k]`, различие с `[k] field` и цепочку неровного массива `struct[ii] \ [i] \ [j] \ [k]` без нового требования прилегания `[` к `\`. Проверить вложенные выражения, редактирование графа, работу потребителей и печать с повторным разбором. Границы аргументов для `f(struct[ii] \ [i] \ [j] \ [k] field)` остаются открытым вопросом и не определяются этим графовым правилом. Действующий черновой P0 с одним атомом и составным именем для `[k]field` — дефект, а не выполненная приёмка. [Форма графа](docs/spec/BRACKET_SUBPARSER.ru.md#7-закрывающая-и-вход-семантического-анализа).
+ 
+ <a id="author-order-20261206"></a>
+ ## Решение автора от 6 декабря 2026 года

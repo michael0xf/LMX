@@ -1,0 +1,2742 @@
+# branch wip/paused-20261211/terra-s9-diagnostic, origin/wip/paused-20261211/terra-s9-diagnostic tip 5c8dd93783e9a64c3db38c0cb64db8a752aa789a date 2026-12-11 merge-base afd2be58cba83db9a2a056dbc217131a83a4fed3
+diff --git a/lmx-dev/bootstrap/check_kernel_draft.py b/lmx-dev/bootstrap/check_kernel_draft.py
+index 7cf3a69dd..a86ea18ea 100644
+--- a/lmx-dev/bootstrap/check_kernel_draft.py
++++ b/lmx-dev/bootstrap/check_kernel_draft.py
+@@ -58,11 +58,17 @@ CASES = {
+     "printer": "PrinterCheck\\run",
+     "parser_random": "ParserRandomCheck\\run",
+     "binding": "BindingCheck\\run",
++    "binding_deferred": "P6BindingDeferredCheck\\run",
++    "binding_provisional": "P6BindingProvisionalCheck\\run",
++    "binding_single": "P6BindingSingleCheck\\run",
++    "binding_square_trace": "P6BindingSquareTrace\\run",
+     "binding_draft": "BindingDraftCheck\\run",
+     "expression": "ExpressionCheck\\run",
+     "expression_draft": "ExpressionDraftCheck\\run",
+     "actual_attempt": "ActualAttemptCheck\\run",
+     "lower": "LowerCheck\\run",
++    "lower_exit_context": "LowerExitContextCheck\\run",
++    "lower_exit_ops": "LowerExitOpsCheck\\run",
+     "lower_draft": "LowerDraftCheck\\run",
+     "lower_run": "LowerRunCheck\\run",
+     "lower_case": "LowerCaseCheck\\run",
+@@ -74,6 +80,7 @@ CASES = {
+     "array_snapshot": "ArraySnapshotCheck\\run",
+     "array_snapshot_reason": "ArraySnapshotReasonCheck\\run",
+     "array_snapshot_oom": "ArraySnapshotOOMCheck\\run",
++    "execution_exit": "ExecutionExitCheck\\run",
+     "places": "PlacesCheck\\run",
+     "mail": "MailCheck\\run",
+     "memory": "MemoryCheck\\run",
+diff --git a/lmx-dev/kernel-draft/kernel/binding.lm2 b/lmx-dev/kernel-draft/kernel/binding.lm2
+index 47d01c113..d839d5bb0 100644
+--- a/lmx-dev/kernel-draft/kernel/binding.lm2
++++ b/lmx-dev/kernel-draft/kernel/binding.lm2
+@@ -86,6 +86,28 @@ Binding:
+         int: depth 5
+         int: qualifier 6
+     ---
++    # The first stage records an occurrence without deciding how its consumer reads it.
++    deferred_state:
++        int: pending 1
++        int: attached 2
++    ---
++    address_state:
++        int: pending 1
++        int: confirmed 2
++    deferred_role:
++        int: unknown 0
++        int: value 1
++        int: place 2
++        int: data 3
++        int: body 4
++        int: type 5
++    deferred_address:
++        int: unknown 0
++        int: data 1
++        # Signature admission alone is not CODE reach. A later worklist API must distinguish a known call, an explicit entry,
++        # and a native callback operation that requires an ABI bridge.
++        int: signature 2
++    ---
+     int_to_char:
+         int: code
+         return: @char
+@@ -297,6 +319,8 @@ Binding:
+         # are added to work where one is given. The results and the log of the lists stay from one call to the next: a unit that is
+         # bound from several entries is read from one walk, and what the entries bind is keyed by slots, which are not the same
+         bind:
++            if: walk\provisional != 0 && walk\work != 0
++                return: 1
+             walk\group := group
+             walk\code := code
+             walk\refusal := refusal
+@@ -305,6 +329,17 @@ Binding:
+             if: outcome = 0
+                 outcome := Binding\walk_list_to_int\visit(walk code 1)
+             return: outcome
++        # Outer grouping only. Both the walk and work must be fresh and private; no caller may publish work until every
++        # deferred occurrence has been resolved, attached and checked. Releasing either after refusal is the caller's duty.
++        provisional:
++            if: walk = 0 || group = 0 || code = 0 || refusal = 0 || work = 0
++                return: 1
++            if: walk\provisional != 0 || walk\work != 0 || walk\result_count != 0U || walk\list_count != 0U || walk\field_count != 0U || walk\deferred_count != 0U
++                return: 1
++            if: work\items != 0 || work\count != 0U || work\room != 0U || work\matched != 0U || work\nodes != 0U || work\known != 0U
++                return: 1
++            walk\provisional := 1
++            return: bind()
+     ---
+     walk_list_to_int:
+         @BindingWalk: walk
+@@ -439,6 +474,7 @@ Binding:
+                 field\class := Binding\fields\skipped
+                 field\after := Binding\fields\skipped
+                 field\opens := 0U
++                field\deferred := 0U
+                 i := i + 1U
+             frame\first := walk\field_count
+             frame\row := walk\list_count
+@@ -446,6 +482,275 @@ Binding:
+             walk\list_count := walk\list_count + 1U
+             return: 0
+     ---
++    walk_frame_index_to_int:
++        @BindingWalk: walk
++        size_t: frame_index
++        size_t: index
++        return: int
++        # Register a source occurrence, not its children. The caller holds the source graph and its storage unchanged
++        # throughout the walk. Indices into Binding tables stay valid when those tables move; no table pointer is kept.
++        # 0 registered, 1 invalid or already registered, -1 where the table cannot grow. A refusal cannot publish work.
++        defer:
++            if: walk = 0 || walk\frames = 0 || walk\fields = 0 || walk\lists = 0 || frame_index > walk\depth || frame_index >= walk\room
++                return: 1
++            @BindingFrame: frame walk\frames + frame_index
++            if: frame\list = 0 || frame\list\storage = 0 || index >= length(frame\list) || frame\row >= walk\list_count
++                return: 1
++            if: walk\lists[frame\row]\list != frame\list || walk\lists[frame\row]\first != frame\first || walk\lists[frame\row]\count != length(frame\list) || frame\first >= walk\field_count || index >= walk\field_count - frame\first
++                return: 1
++            size_t: field_index frame\first + index
++            @@: slot (cast: (@@) frame\list\storage) + index
++            if: walk\fields[field_index]\slot != slot || walk\fields[field_index]\deferred != 0U || walk\deferred_count > walk\deferred_room
++                return: 1
++            if: walk\deferred_count != 0U && walk\deferred = 0
++                return: 1
++            size_t: maximum (cast: (size_t) -1)
++            if: walk\deferred_count = maximum
++                return: -1
++            if: walk\deferred_count = walk\deferred_room
++                size_t: room 8U
++                if: walk\deferred_room != 0U
++                    if: walk\deferred_room > maximum / 2U
++                        return: -1
++                    room := 2U * walk\deferred_room
++                if: room > maximum / sizeof(BindingDeferred)
++                    return: -1
++                @BindingDeferred: grown (cast: (@BindingDeferred) Memory\count_size\allocate(room sizeof(BindingDeferred)))
++                if: grown = 0
++                    return: -1
++                if: walk\deferred_count != 0U
++                    Memory\destination_source_count\copy(grown walk\deferred walk\deferred_count * sizeof(BindingDeferred))
++                Memory\address\free(walk\deferred)
++                walk\deferred := grown,
++                walk\deferred_room := room
++            if: walk\deferred = 0
++                return: 1
++            size_t: position walk\deferred_count
++            @BindingDeferred: made walk\deferred + position
++            made\slot := slot,
++            made\container := frame\list,
++            made\lexical_code := walk\code,
++            made\list := frame\row,
++            made\coded := walk\coded,
++            made\state := Binding\deferred_state\pending,
++            made\role := Binding\deferred_role\unknown,
++            made\address_use := Binding\deferred_address\unknown
++            walk\fields[field_index]\deferred := position + 1U,
++            walk\deferred_count := position + 1U
++            return: 0
++    ---
++    walk_key_to_int:
++        @BindingWalk: walk
++        @@: key
++        return: int
++        # Syntactic candidate only. Expression must later prove it is a complete immediate Array actual element.
++        square_address:
++            if: walk\provisional = 0 || walk\provisional_array_child != 0 || walk\frames = 0 || walk\depth >= walk\room || key = 0
++                return: 0
++            @BindingFrame: top walk\frames + walk\depth
++            if: top\squared != 1 || top\step != 0 || top\list = 0 || top\next = 0U || top\next > length(top\list) || key != (cast: (@@) top\list\storage) + (top\next - 1U)
++                return: 0
++            @lmx: name Names\arena_slot\lookup(walk\arena key)
++            if: name = 0 || Builder\word\ats(name) = 0U
++                return: 0
++            size_t: after Binding\arena_list_at_to_size_t\after(walk\arena top\list top\next)
++            if: after < length(top\list) && Binding\arena_place_to_int\backslash(walk\arena (cast: (@@) top\list\storage) + after) != 0
++                return: 0
++            return: 1
++        record_square_address:
++            if: walk\slot = 0 || walk\container = 0 || walk\frames[walk\depth]\row >= walk\list_count
++                return: 1
++            size_t: maximum (cast: (size_t) -1)
++            if: walk\address_count = maximum || walk\address_count > walk\address_room
++                return: -1
++            if: walk\address_count = walk\address_room
++                size_t: room 8U
++                if: walk\address_room != 0U
++                    if: walk\address_room > maximum / 2U
++                        return: -1
++                    room := 2U * walk\address_room
++                if: room > maximum / sizeof(BindingAddress)
++                    return: -1
++                @BindingAddress: grown (cast: (@BindingAddress) Memory\count_size\allocate(room sizeof(BindingAddress)))
++                if: grown = 0
++                    return: -1
++                if: walk\address_count != 0U
++                    if: walk\addresses = 0
++                        Memory\address\free(grown)
++                        return: 1
++                    Memory\destination_source_count\copy(grown walk\addresses walk\address_count * sizeof(BindingAddress))
++                Memory\address\free(walk\addresses)
++                walk\addresses := grown,
++                walk\address_room := room
++            if: walk\addresses = 0
++                return: 1
++            @BindingAddress: item walk\addresses + walk\address_count
++            item\source := key,
++            item\target := walk\slot,
++            item\target_container := walk\container,
++            item\list := walk\frames[walk\depth]\row,
++            item\state := Binding\address_state\pending,
++            walk\address_count := walk\address_count + 1U
++            return: 0
++    ---
++    walk_refusal_to_int:
++        @BindingWalk: walk
++        @BindingRefusal: refusal
++        return: int
++        # Pending and failed provisional walks are never suitable for final grouping.
++        ready:
++            if: walk = 0 || refusal = 0
++                return: 1
++            if: walk\provisional_failed != 0
++                refusal\rule := "role_unsupported",
++                refusal\slot := walk\provisional_failed_slot
++                return: 1
++            if: walk\deferred_count != 0U && walk\deferred = 0
++                return: 1
++            size_t: i 0U
++            while: i < walk\deferred_count
++                if: walk\deferred[i]\state != Binding\deferred_state\attached || walk\deferred[i]\role != Binding\deferred_role\value || walk\deferred[i]\formal = 0
++                    refusal\rule := "role_unsupported",
++                    refusal\slot := walk\deferred[i]\slot
++                    return: 1
++                i := i + 1U
++            if: walk\address_count != 0U && walk\addresses = 0
++                return: 1
++            i := 0U
++            while: i < walk\address_count
++                if: walk\addresses[i]\state != Binding\address_state\confirmed || walk\addresses[i]\formal = 0
++                    refusal\rule := "role_unsupported",
++                    refusal\slot := walk\addresses[i]\source
++                    return: 1
++                i := i + 1U
++            # Outer address occurrences retain legacy reach in private work until their consumer/bridge role is known.
++            if: walk\provisional_address_unresolved != 0
++                refusal\rule := "role_unsupported",
++                refusal\slot := walk\provisional_address_slot
++                return: 1
++            return: 0
++    ---
++    walk_index_formal_to_int:
++        @BindingWalk: walk
++        size_t: index
++        @@: formal
++        return: int
++        # Private staged API. The caller MUST obtain this exact formal from ordinary Expression matching and
++        # establish its Array receiving role before calling. Element TYPE/admission still require the normal
++        # final Typing pass. Only a flat list of addressed names in one held graph is handled in this slice.
++        # Any error poisons the private walk: caller releases the walk and private work instead of publishing them.
++        confirm_square:
++            if: walk = 0
++                return: 1
++            if: walk\provisional_failed != 0
++                return: 1
++            walk\provisional_failed := 1,
++            walk\provisional_failed_slot := 0
++            if: walk\provisional = 0 || walk\work = 0 || walk\addresses = 0 || index >= walk\address_count || formal = 0
++                return: 1
++            @BindingAddress: item walk\addresses + index
++            walk\provisional_failed_slot := item\source
++            if: item\state != Binding\address_state\pending || item\source = 0 || item\target = 0 || item\target_container = 0 || item\list >= walk\list_count
++                return: 1
++            if: Arena\arena_address_count\held(walk\arena (cast: (@byte) formal) sizeof(@)) = 0
++                return: 1
++            if: Arena\arena_address\held_value(walk\arena (cast: (@byte) item\target_container)) = 0 || item\target_container\storage = 0
++                return: 1
++            size_t: target_at 0U
++            int: target_found 0
++            while: target_at < length(item\target_container)
++                if: item\target = (cast: (@@) item\target_container\storage) + target_at
++                    target_found := 1
++                target_at := target_at + 1U
++            if: target_found = 0
++                return: 1
++            @BindingList: row walk\lists + item\list
++            if: row\squared != 1 || row\list = 0 || row\first > walk\field_count || row\count > walk\field_count - row\first
++                return: 1
++            size_t: at 0U
++            int: found 0
++            while: at < row\count
++                if: walk\fields[row\first + at]\slot = item\source
++                    if: found != 0 || item\source != (cast: (@@) row\list\storage) + at
++                        return: 1
++                    found := 1
++                at := at + 1U
++            if: found = 0
++                return: 1
++            item\formal := formal,
++            item\state := Binding\address_state\confirmed,
++            walk\provisional_failed := 0,
++            walk\provisional_failed_slot := 0
++            return: 0
++        attach_array:
++            if: walk = 0
++                return: 1
++            if: walk\provisional_failed != 0
++                return: 1
++            walk\provisional_failed := 1,
++            walk\provisional_failed_slot := 0
++            if: walk\provisional = 0 || walk\work = 0 || walk\deferred = 0 || index >= walk\deferred_count || formal = 0
++                return: 1
++            @BindingDeferred: pending walk\deferred + index
++            @@: slot pending\slot
++            walk\provisional_failed_slot := slot
++            @lmx: container pending\container
++            size_t: parent pending\list
++            if: pending\state != Binding\deferred_state\pending || slot = 0 || container = 0 || pending\lexical_code != walk\code || pending\coded != 1 || parent >= walk\list_count
++                return: 1
++            if: Arena\arena_address\held_value(walk\arena (cast: (@byte) container)) = 0 || Arena\arena_address_count\held(walk\arena (cast: (@byte) formal) sizeof(@)) = 0
++                return: 1
++            @BindingList: row walk\lists + parent
++            if: row\list != container || container\storage = 0 || row\first > walk\field_count || row\count > walk\field_count - row\first
++                return: 1
++            size_t: at 0U
++            size_t: field_index walk\field_count
++            while: at < row\count
++                if: walk\fields[row\first + at]\slot = slot
++                    if: field_index != walk\field_count || slot != (cast: (@@) container\storage) + at
++                        return: 1
++                    field_index := row\first + at
++                at := at + 1U
++            if: field_index = walk\field_count || walk\fields[field_index]\deferred != index + 1U || walk\fields[field_index]\opens != 0U
++                return: 1
++            if: Printer\arena_place\field(walk\arena slot) != Printer\field\frame || Printer\arena_name_word\equals(walk\arena Names\arena_slot\lookup(walk\arena slot) "@") = 0
++                return: 1
++            @lmx: child (cast: (@lmx) \slot)
++            if: child = 0 || Arena\arena_address\held_value(walk\arena (cast: (@byte) child)) = 0 || child\parent != container
++                return: 1
++            size_t: previous 0U
++            while: previous < walk\list_count
++                if: walk\lists[previous]\list = child
++                    return: 1
++                previous := previous + 1U
++            if: length(child) != 0U && child\storage = 0
++                return: 1
++            at := Binding\arena_list_at_to_size_t\after(walk\arena child 0U)
++            while: at < length(child)
++                @@: item (cast: (@@) child\storage) + at
++                @lmx: name Names\arena_slot\lookup(walk\arena item)
++                if: Printer\arena_place\field(walk\arena item) != Printer\field\atom || name = 0 || Builder\word\ats(name) = 0U || Builder\word\ats(name) >= length(name)
++                    return: 1
++                at := Binding\arena_list_at_to_size_t\after(walk\arena child at + 1U)
++            size_t: first walk\list_count
++            walk\provisional_array_child := 1
++            int: result Binding\walk_list_to_int\visit(walk child 1)
++            walk\provisional_array_child := 0
++            if: result != 0
++                return: result
++            # visit may move every Binding table. Reacquire rows by index, never a saved table pointer.
++            if: first >= walk\list_count || walk\lists[first]\list != child || walk\fields[field_index]\slot != slot || walk\fields[field_index]\opens != 0U || walk\deferred[index]\slot != slot
++                return: 1
++            walk\lists[first]\opening := Binding\openings\frame,
++            walk\lists[first]\opener := slot,
++            walk\fields[field_index]\opens := first + 1U,
++            walk\deferred[index]\formal := formal,
++            walk\deferred[index]\role := Binding\deferred_role\value,
++            walk\deferred[index]\state := Binding\deferred_state\attached,
++            walk\provisional_failed := 0,
++            walk\provisional_failed_slot := 0
++            return: 0
++    ---
+     walk_row_index_to_int:
+         @BindingWalk: walk
+         @BindingFrame: frame
+@@ -739,6 +1044,20 @@ Binding:
+             top\pathats := (cast: (int) (Builder\word\ats(name) != 0U))
+             # the address of a Structure is taken by a word written with @ that no step follows
+             if: steps = 0 && top\pathats != 0 && walk\typing = 0
++                if: walk\provisional_array_child != 0
++                    return: 0
++                if: walk\provisional != 0 && Binding\walk_key_to_int\square_address(walk slot) != 0
++                    int: recorded Binding\walk_key_to_int\record_square_address(walk slot)
++                    if: recorded != 0
++                        walk\provisional_failed := 1,
++                        walk\provisional_failed_slot := slot
++                        if: walk\refusal != 0
++                            walk\refusal\rule := "role_unsupported",
++                            walk\refusal\slot := slot
++                    return: recorded
++                if: walk\provisional != 0 && walk\provisional_address_unresolved = 0
++                    walk\provisional_address_unresolved := 1,
++                    walk\provisional_address_slot := slot
+                 return: Binding\walk_to_int\reach(walk)
+             return: 0
+         # the word after a \ that joins a step: a member of what the path before it denotes
+@@ -764,6 +1083,11 @@ Binding:
+                 # the last step of a path whose first word is written with @ takes the address of what it names
+                 size_t: ahead Binding\arena_list_at_to_size_t\after(arena top\list top\next)
+                 if: top\pathats != 0 && walk\typing = 0 && (ahead >= length(top\list) || Binding\arena_place_to_int\backslash(arena (cast: (@@) top\list\storage) + ahead) = 0)
++                    if: walk\provisional_array_child != 0
++                        return: 0
++                    if: walk\provisional != 0 && walk\provisional_address_unresolved = 0
++                        walk\provisional_address_unresolved := 1,
++                        walk\provisional_address_slot := slot
+                     return: Binding\walk_to_int\reach(walk)
+                 return: 0
+             top\before_slot := 0
+@@ -987,6 +1311,17 @@ Binding:
+                 return: 0
+             if: top\step != 0
+                 return: stepping()
++            # A bare address Frame in an actual-list needs its consumer's ROLE before its children can be read.
++            # The outer pass records only the source slot, not a VALUE decision and not any descendant reach.
++            if: walk\provisional != 0 && top\class = Binding\classes\actuals && top\members = 0 && Printer\arena_name_word\equals(arena head "@") != 0
++                int: deferred Binding\walk_frame_index_to_int\defer(walk walk\depth top\next - 1U)
++                if: deferred < 0
++                    return: -1
++                if: deferred != 0
++                    walk\refusal\rule := "role_unsupported",
++                    walk\refusal\slot := slot
++                    return: 1
++                return: value()
+             # an operation where the extent of a TYPE is written: [*: 1:0]int: a (E14)
+             if: Printer\arena_name\composite(arena head) != 0
+                 @@: parts (cast: (@@) head\storage)
+@@ -1395,7 +1730,9 @@ Binding:
+             made\container := walk\container
+             walk\result_count := walk\result_count + 1U
+             # a Structure that is called is a method of the call tree
+-            if: walk\kind = Binding\denotes\method && walk\typing = 0
++            if: walk\kind = Binding\denotes\method && walk\typing = 0 && (walk\provisional_array_child = 0 || noun = Binding\nouns\call || noun = Binding\nouns\sliced)
++                if: walk\provisional != 0 && noun = Binding\nouns\name && Binding\walk_key_to_int\square_address(walk key) != 0
++                    return: 1
+                 if: Binding\walk_to_int\reach(walk) < 0
+                     return: 0
+             return: 1
+@@ -2306,6 +2643,8 @@ Binding:
+             Memory\address\free(walk\contracts)
+             Memory\address\free(walk\fields)
+             Memory\address\free(walk\lists)
++            Memory\address\free(walk\deferred)
++            Memory\address\free(walk\addresses)
+             Memory\address\free(walk)
+             return: 0
+     ---
+diff --git a/lmx-dev/kernel-draft/kernel/execution_exit.lm2 b/lmx-dev/kernel-draft/kernel/execution_exit.lm2
+new file mode 100644
+index 000000000..c13652295
+--- /dev/null
++++ b/lmx-dev/kernel-draft/kernel/execution_exit.lm2
+@@ -0,0 +1,303 @@
++# A private carrier for one execution. The caller supplies zeroed KernelExitState storage and owns the active slot;
++# both outlive the carrier. No global or Thread-local active state is introduced. A token is transferred only by a
++# successful operation, and must be exclusively owned by the caller. A retained name must remain semantically stable;
++# retaining a mutable value does not authorize a read in a different owner's arena.
++#
++# This is a carrier, not catch/finally, propagation, or an OutOfMemory adapter. The caller prepares the OOM name and
++# its ExecutionRoots token before entering; all operations below use that token without an allocation. Cleanup code
++# can suspend a named exit in zeroed caller-owned storage; this does not represent return/break/continue/cancellation.
++ExecutionExit:
++    status:
++        int: ok 0
++        int: invalid 1
++        int: pending 2
++        int: wrong_token 3
++    arena_to_int:
++        @KernelArena: arena
++        return: int
++        owner:
++            if: arena = 0 || arena\root = 0 || arena\ready = 0 || arena\root\storage = 0
++                return: 0
++            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
++            if: roots\execution_roots = 0 || roots\thread = 0
++                return: 0
++            return: (cast: (int) (\roots\thread = 0 || (cast: (@lmx) \roots\thread) = Thread\ref_lmx\current()))
++    ---
++    arena_token_value_to_int:
++        @KernelArena: arena
++        @lmx: token
++        @lmx: value
++        return: int
++        matches:
++            @KernelArena: owner arena
++            @lmx: sought token
++            @lmx: expected value
++            if: owner = 0 || sought = 0 || expected = 0 || ExecutionExit\arena_to_int\owner(owner) = 0
++                return: 0
++            @KernelRootFields: roots (cast: (@KernelRootFields) owner\root\storage)
++            @lmx: row (cast: (@lmx) \roots\execution_roots)
++            while: row != 0
++                @KernelLinkFields: fields (cast: (@KernelLinkFields) row\storage)
++                if: row = sought
++                    return: (cast: (int) (fields\value = expected))
++                row := (cast: (@lmx) \fields\next)
++            return: 0
++    ---
++    arena_prepared_token_name_name_token_payload_payload_token_to_int:
++        @KernelArena: arena
++        @lmx: prepared
++        @lmx: prepared_token
++        @lmx: name
++        @lmx: name_token
++        @lmx: payload
++        @lmx: payload_token
++        return: int
++        valid:
++            @KernelArena: owner arena
++            @lmx: oom prepared
++            @lmx: oom_root prepared_token
++            @lmx: failure name
++            @lmx: failure_root name_token
++            @lmx: value payload
++            @lmx: value_root payload_token
++            if: ExecutionExit\arena_token_value_to_int\matches(owner oom_root oom) = 0
++                return: 0
++            if: failure = 0
++                return: (cast: (int) (failure_root = 0 && value = 0 && value_root = 0))
++            if: failure_root = 0
++                return: (cast: (int) (failure = oom && value = 0 && value_root = 0))
++            if: failure_root = oom_root || failure_root = value_root || ExecutionExit\arena_token_value_to_int\matches(owner failure_root failure) = 0
++                return: 0
++            if: value = 0
++                return: (cast: (int) (value_root = 0))
++            if: value_root = 0 || value_root = oom_root
++                return: 0
++            return: ExecutionExit\arena_token_value_to_int\matches(owner value_root value)
++    ---
++    state_token_to_int:
++        @KernelExitState: state
++        @lmx: token
++        return: int
++        reserved:
++            @KernelExitState: row state
++            @lmx: sought token
++            if: sought = 0
++                return: 0
++            while: row != 0
++                if: row\oom_token = sought || row\name_token = sought || row\payload_token = sought
++                    return: 1
++                @KernelSavedExit: held row\suspended
++                while: held != 0
++                    if: held\name_token = sought || held\payload_token = sought
++                        return: 1
++                    held := held\previous
++                row := row\previous
++            return: 0
++    ---
++    state_arena_name_token_active_to_int:
++        @KernelExitState: state
++        @KernelArena: arena
++        @lmx: name
++        @lmx: token
++        @@KernelExitState: active
++        return: int
++        open:
++            @KernelExitState: current state
++            @KernelArena: owner arena
++            @lmx: prepared name
++            @lmx: held token
++            @@KernelExitState: slot active
++            if: current = 0 || slot = 0 || current\active != 0 || ExecutionExit\arena_to_int\owner(owner) = 0
++                return: status\invalid
++            @KernelExitState: outer \slot
++            @KernelExitState: scan outer
++            while: scan != 0
++                if: scan = current
++                    return: status\invalid
++                scan := scan\previous
++            if: ExecutionExit\arena_token_value_to_int\matches(owner held prepared) = 0 || ExecutionExit\state_token_to_int\reserved(outer held) != 0
++                return: status\wrong_token
++            current\previous := outer,
++            current\arena := owner,
++            current\suspended := 0,
++            current\oom_name := prepared,
++            current\oom_token := held,
++            current\name := 0,
++            current\name_token := 0,
++            current\payload := 0,
++            current\payload_token := 0,
++            current\active := 1,
++            \slot := current
++            return: status\ok
++    ---
++    active_state_to_int:
++        @@KernelExitState: active
++        @KernelExitState: state
++        return: int
++        oom:
++            @@KernelExitState: slot active
++            @KernelExitState: current state
++            if: slot = 0 || current = 0 || \slot != current || current\active = 0
++                return: status\invalid
++            if: current\name != 0
++                return: status\pending
++            if: ExecutionExit\arena_token_value_to_int\matches(current\arena current\oom_token current\oom_name) = 0
++                return: status\wrong_token
++            # Prepared name and token were validated at open. No allocation and no root mutation occurs here.
++            current\name := current\oom_name,
++            current\name_token := 0,
++            current\payload := 0,
++            current\payload_token := 0
++            return: status\ok
++        clear:
++            @@KernelExitState: slot active
++            @KernelExitState: current state
++            if: slot = 0 || current = 0 || \slot != current || current\active = 0 || current\name = 0
++                return: status\invalid
++            @KernelArena: owner current\arena
++            @lmx: name current\name
++            @lmx: name_root current\name_token
++            @lmx: payload current\payload
++            @lmx: payload_root current\payload_token
++            if: ExecutionExit\arena_to_int\owner(owner) = 0
++                return: status\invalid
++            if: ExecutionExit\arena_token_value_to_int\matches(owner current\oom_token current\oom_name) = 0
++                return: status\wrong_token
++            if: name_root = 0 && name != current\oom_name
++                return: status\wrong_token
++            if: name_root != 0 && ExecutionExit\arena_token_value_to_int\matches(owner name_root name) = 0
++                return: status\wrong_token
++            if: (payload = 0 && payload_root != 0) || (payload != 0 && ExecutionExit\arena_token_value_to_int\matches(owner payload_root payload) = 0)
++                return: status\wrong_token
++            if: name_root != 0 && ExecutionRoots\arena_token\release(owner name_root) != 0
++                return: status\wrong_token
++            if: payload_root != 0 && ExecutionRoots\arena_token\release(owner payload_root) != 0
++                return: status\wrong_token
++            current\name := 0,
++            current\name_token := 0,
++            current\payload := 0,
++            current\payload_token := 0
++            return: status\ok
++        close:
++            @@KernelExitState: slot active
++            @KernelExitState: current state
++            if: slot = 0 || current = 0 || \slot != current || current\active = 0
++                return: status\invalid
++            if: current\name != 0 || current\suspended != 0
++                return: status\pending
++            @KernelArena: owner current\arena
++            @lmx: held current\oom_token
++            @lmx: name current\oom_name
++            @KernelExitState: outer current\previous
++            if: ExecutionExit\arena_token_value_to_int\matches(owner held name) = 0
++                return: status\wrong_token
++            if: ExecutionRoots\arena_token\release(owner held) != 0
++                return: status\wrong_token
++            current\active := 0,
++            current\arena := 0,
++            current\previous := 0,
++            current\oom_name := 0,
++            current\oom_token := 0,
++            \slot := outer
++            return: status\ok
++    ---
++    active_state_saved_to_int:
++        @@KernelExitState: active
++        @KernelExitState: state
++        @KernelSavedExit: saved
++        return: int
++        suspend:
++            @@KernelExitState: slot active
++            @KernelExitState: current state
++            @KernelSavedExit: destination saved
++            if: slot = 0 || current = 0 || \slot != current || current\active = 0 || destination = 0 || destination\active != 0
++                return: status\invalid
++            if: ExecutionExit\arena_prepared_token_name_name_token_payload_payload_token_to_int\valid(current\arena current\oom_name current\oom_token current\name current\name_token current\payload current\payload_token) = 0
++                return: status\wrong_token
++            # Transfer the pending named exit to the caller's saved record, without unlinking any root or allocating.
++            destination\previous := current\suspended,
++            destination\owner := current,
++            destination\name := current\name,
++            destination\name_token := current\name_token,
++            destination\payload := current\payload,
++            destination\payload_token := current\payload_token,
++            destination\active := 1,
++            current\name := 0,
++            current\name_token := 0,
++            current\payload := 0,
++            current\payload_token := 0,
++            current\suspended := destination
++            return: status\ok
++        resume:
++            @@KernelExitState: slot active
++            @KernelExitState: current state
++            @KernelSavedExit: held saved
++            if: slot = 0 || current = 0 || \slot != current || current\active = 0 || held = 0 || held\active = 0 || held\owner != current || current\suspended != held
++                return: status\invalid
++            @KernelArena: owner current\arena
++            @lmx: oom current\oom_name
++            @lmx: oom_root current\oom_token
++            @lmx: old_name held\name
++            @lmx: old_name_root held\name_token
++            @lmx: old_payload held\payload
++            @lmx: old_payload_root held\payload_token
++            @KernelSavedExit: previous held\previous
++            if: ExecutionExit\arena_prepared_token_name_name_token_payload_payload_token_to_int\valid(owner oom oom_root old_name old_name_root old_payload old_payload_root) = 0 || ExecutionExit\arena_prepared_token_name_name_token_payload_payload_token_to_int\valid(owner oom oom_root current\name current\name_token current\payload current\payload_token) = 0
++                return: status\wrong_token
++            if: (old_name_root != 0 && (old_name_root = current\name_token || old_name_root = current\payload_token)) || (old_payload_root != 0 && (old_payload_root = current\name_token || old_payload_root = current\payload_token))
++                return: status\wrong_token
++            if: current\name = 0
++                # A clean cleanup resumes the old exit with the same values and roots.
++                current\name := old_name,
++                current\name_token := old_name_root,
++                current\payload := old_payload,
++                current\payload_token := old_payload_root
++            else:
++                # A new named exit supersedes the old one. Validate both before releasing only the old roots.
++                if: old_name_root != 0 && ExecutionRoots\arena_token\release(owner old_name_root) != 0
++                    return: status\wrong_token
++                if: old_payload_root != 0 && ExecutionRoots\arena_token\release(owner old_payload_root) != 0
++                    return: status\wrong_token
++            current\suspended := previous,
++            held\previous := 0,
++            held\owner := 0,
++            held\name := 0,
++            held\name_token := 0,
++            held\payload := 0,
++            held\payload_token := 0,
++            held\active := 0
++            return: status\ok
++    ---
++    active_state_name_name_token_payload_payload_token_to_int:
++        @@KernelExitState: active
++        @KernelExitState: state
++        @lmx: name
++        @lmx: name_token
++        @lmx: payload
++        @lmx: payload_token
++        return: int
++        raise:
++            @@KernelExitState: slot active
++            @KernelExitState: current state
++            @lmx: failure name
++            @lmx: failure_root name_token
++            @lmx: value payload
++            @lmx: value_root payload_token
++            if: slot = 0 || current = 0 || \slot != current || current\active = 0
++                return: status\invalid
++            if: current\name != 0
++                return: status\pending
++            @KernelArena: owner current\arena
++            if: failure = 0 || failure_root = 0 || (value = 0 && value_root != 0) || (value != 0 && value_root = 0)
++                return: status\wrong_token
++            if: failure_root = value_root || ExecutionExit\state_token_to_int\reserved(current failure_root) != 0 || ExecutionExit\state_token_to_int\reserved(current value_root) != 0
++                return: status\wrong_token
++            if: ExecutionExit\arena_token_value_to_int\matches(owner failure_root failure) = 0
++                return: status\wrong_token
++            if: value != 0 && ExecutionExit\arena_token_value_to_int\matches(owner value_root value) = 0
++                return: status\wrong_token
++            current\name := failure,
++            current\name_token := failure_root,
++            current\payload := value,
++            current\payload_token := value_root
++            return: status\ok
+diff --git a/lmx-dev/kernel-draft/kernel/expression.lm2 b/lmx-dev/kernel-draft/kernel/expression.lm2
+index 7eef9d46c..55c64788f 100644
+--- a/lmx-dev/kernel-draft/kernel/expression.lm2
++++ b/lmx-dev/kernel-draft/kernel/expression.lm2
+@@ -590,6 +590,24 @@ Expression:
+         # where memory is short
+         group:
+             walk\refusal := refusal
++            @BindingWalk: binding walk\binding
++            # A ROLE provider must bind deferred occurrences before grouping may expose them as values.
++            if: Binding\walk_refusal_to_int\ready(binding refusal) != 0
++                return: 1
++            return: collect()
++        # For a private provisional Binding walk only: deferred fields already logged as opaque
++        # operands may be grouped with the ordinary operators and actual matching. Its rows are
++        # temporary facts for selecting each receiving role, never a completed Expression walk.
++        # The caller discards this walk before binding the selected children and regroups after
++        # every deferred occurrence has been resolved. No user expression is evaluated here.
++        provisional_outer:
++            if: walk = 0 || refusal = 0 || walk\binding = 0 || walk\binding\provisional = 0 || walk\binding\deferred_count = 0U || walk\binding\deferred = 0
++                return: 1
++            if: walk\nodes != 0 || walk\values != 0 || walk\roots != 0 || walk\actuals != 0 || walk\lists != 0 || walk\operands != 0 || walk\steps != 0
++                return: 1
++            walk\refusal := refusal
++            return: collect()
++        collect:
+             @BindingWalk: binding walk\binding
+             size_t: count binding\list_count
+             size_t: widest 0U
+@@ -1371,6 +1389,80 @@ Expression:
+                 return: 0
+             return: Binding\walk_result_size_t_to_ref\formal(binding result place - 1U)
+     ---
++    walk_deferred_to_ref_slot:
++        @ExpressionWalk: walk
++        size_t: deferred
++        return: @@
++        # Resolve an opaque occurrence against the ordinary matched actuals of a private outer
++        # grouping. A returned slot is the receiving formal, not proof of TYPE compatibility.
++        # Unknown, nested and ambiguous uses are left for a later ROLE provider.
++        formal:
++            if: walk = 0 || walk\binding = 0 || walk\binding\provisional = 0 || walk\binding\deferred = 0 || deferred >= walk\binding\deferred_count || walk\lists = 0 || walk\nodes = 0 || walk\roots = 0 || walk\actuals = 0
++                return: 0
++            @@: source walk\binding\deferred[deferred]\slot
++            if: source = 0
++                return: 0
++            @@: found 0
++            size_t: list 0U
++            while: list < walk\binding\list_count
++                if: walk\binding\lists[list]\class = Binding\classes\actuals
++                    size_t: owner walk\lists[list]\owner
++                    if: owner != 0U && owner <= walk\node_count && walk\nodes[owner - 1U]\opens = list + 1U
++                        size_t: at 0U
++                        while: at < walk\lists[list]\count
++                            size_t: actual_node Expression\walk_owner_at_to_size_t\actual(walk owner at)
++                            if: actual_node != 0U && actual_node <= walk\node_count
++                                actual_node := Expression\walk_node_to_size_t\unwrapped(walk actual_node)
++                                if: actual_node != 0U && actual_node <= walk\node_count && walk\nodes[actual_node - 1U]\slot = source
++                                    if: found != 0
++                                        return: 0
++                                    found := Expression\walk_owner_at_to_ref\formal(walk owner at)
++                                    if: found = 0
++                                        return: 0
++                            at := at + 1U
++                list := list + 1U
++            return: found
++    ---
++    walk_slot_to_ref_formal:
++        @ExpressionWalk: walk
++        @@: source
++        return: @@
++        # The receiving formal of one direct element of a free-square actual. This is a
++        # structural ROLE query only: the caller must separately admit its Array TYPE.
++        # An index, nested expression, unknown call, or duplicate occurrence is not admitted.
++        square_element:
++            if: walk = 0 || source = 0 || walk\binding = 0 || walk\binding\provisional = 0 || walk\lists = 0 || walk\nodes = 0 || walk\roots = 0 || walk\actuals = 0
++                return: 0
++            @KernelArena: arena walk\binding\arena
++            @@: found 0
++            size_t: list 0U
++            while: list < walk\binding\list_count
++                if: walk\binding\lists[list]\class = Binding\classes\actuals
++                    size_t: owner walk\lists[list]\owner
++                    if: owner != 0U && owner <= walk\node_count && walk\nodes[owner - 1U]\opens = list + 1U
++                        size_t: at 0U
++                        while: at < walk\lists[list]\count
++                            size_t: actual Expression\walk_owner_at_to_size_t\actual(walk owner at)
++                            if: actual != 0U && actual <= walk\node_count
++                                actual := Expression\walk_node_to_size_t\unwrapped(walk actual)
++                                if: actual != 0U && actual <= walk\node_count
++                                    @ExpressionNode: square walk\nodes + (actual - 1U)
++                                    if: square\form = Expression\forms\operand && Printer\arena_place\field(arena square\slot) = Printer\field\square && square\opens != 0U && square\opens <= walk\binding\list_count && walk\binding\lists[square\opens - 1U]\squared = 1
++                                        @ExpressionRoots: elements walk\lists + (square\opens - 1U)
++                                        size_t: k 0U
++                                        while: k < elements\count
++                                            size_t: item walk\roots[elements\first + k]
++                                            if: item != 0U && item <= walk\node_count && walk\nodes[item - 1U]\form = Expression\forms\operand && walk\nodes[item - 1U]\slot = source && Printer\arena_place\field(arena source) = Printer\field\atom
++                                                if: found != 0
++                                                    return: 0
++                                                found := Expression\walk_owner_at_to_ref\formal(walk owner at)
++                                                if: found = 0
++                                                    return: 0
++                                            k := k + 1U
++                            at := at + 1U
++                list := list + 1U
++            return: found
++    ---
+     walk_owner_at_to_lmx:
+         @ExpressionWalk: walk
+         size_t: owner
+diff --git a/lmx-dev/kernel-draft/kernel/layout.lm2 b/lmx-dev/kernel-draft/kernel/layout.lm2
+index 156fbc9a1..2635d01c4 100644
+--- a/lmx-dev/kernel-draft/kernel/layout.lm2
++++ b/lmx-dev/kernel-draft/kernel/layout.lm2
+@@ -368,6 +368,27 @@ layout:
+         size_t: room
+         @@: slots
+         size_t: mask
++    # Caller-owned pending exit carrier. Tokens keep the corresponding values alive; this is not a catch frame.
++    KernelExitState:
++        @KernelExitState: previous
++        @KernelArena: arena
++        @KernelSavedExit: suspended
++        @lmx: oom_name
++        @lmx: oom_token
++        @lmx: name
++        @lmx: name_token
++        @lmx: payload
++        @lmx: payload_token
++        int: active
++    # Caller-owned saved named exit, linked only while a cleanup is active. Tokens remain in ExecutionRoots.
++    KernelSavedExit:
++        @KernelSavedExit: previous
++        @KernelExitState: owner
++        @lmx: name
++        @lmx: name_token
++        @lmx: payload
++        @lmx: payload_token
++        int: active
+     # The activation context of the Thread of an arena, made at its first turn: the packet that enters it, the inputs of
+     # the entry now running, and the turn body found (the graph, the row of its native entry, and the table searched
+     # when there was no row)
+@@ -740,6 +761,28 @@ layout:
+         int: class
+         int: after
+         size_t: opens
++        # A deferred occurrence is referenced by index plus one, never by a pointer into a growable table.
++        size_t: deferred
++    # A source occurrence awaiting its consuming ROLE. The graph and its containing storage remain held and unchanged
++    # for the whole Binding walk; these are source slots, not pointers into any growable Binding/Expression table.
++    BindingDeferred:
++        @@: slot
++        @lmx: container
++        @lmx: lexical_code
++        size_t: list
++        int: coded
++        int: state
++        int: role
++        int: address_use
++        @@: formal
++    # A potential direct address element of a free square, awaiting the ordinary matched consumer.
++    BindingAddress:
++        @@: source
++        @@: target
++        @lmx: target_container
++        size_t: list
++        int: state
++        @@: formal
+     # a list the walk read, in the order it opened: the Structure, where its fields begin in the rows of the fields and how many they
+     # are, how its fields were read (Binding classes), whether they are those of a DATA, how it was opened (Binding openings), whether it
+     # was read in the CODE of the method, whether it was a square (1 a free one, 2 one glued to a word, 3 the body of a Frame that
+@@ -799,6 +842,19 @@ layout:
+         @BindingField: fields
+         size_t: field_count
+         size_t: field_room
++        @BindingDeferred: deferred
++        size_t: deferred_count
++        size_t: deferred_room
++        @BindingAddress: addresses
++        size_t: address_count
++        size_t: address_room
++        # Only an isolated outer pass may register opaque actuals; never publish its private work early.
++        int: provisional
++        int: provisional_failed
++        @@: provisional_failed_slot
++        int: provisional_array_child
++        int: provisional_address_unresolved
++        @@: provisional_address_slot
+         @BindingList: lists
+         size_t: list_count
+         size_t: list_room
+@@ -1017,6 +1073,7 @@ layout:
+         @LowerText: synthetic
+         int: natives
+         int: callback_release
++        int: exit_needed
+     TranslationJob:
+         @KernelArena: arena
+         @LowerUnit: unit
+diff --git a/lmx-dev/kernel-draft/kernel/lower_exit.lm2 b/lmx-dev/kernel-draft/kernel/lower_exit.lm2
+new file mode 100644
+index 000000000..676e56cf7
+--- /dev/null
++++ b/lmx-dev/kernel-draft/kernel/lower_exit.lm2
+@@ -0,0 +1,14 @@
++# P5's no-payload named-exit operations. Names are immutable, normalized product-owned strings; the execution keeps
++# the product alive. This is the L1 emission, not Binding of throw/catch or the general payload/Thread adapter.
++LowerExit:
++    unit_to_int:
++        @LowerUnit: unit
++        return: int
++        methods:
++            if: unit = 0
++                return: 1
++            if: unit\exit_needed = 0
++                return: 0
++            # The common state is supplied by the execution. Ordinary nested calls receive the same Ctx; a cleanup
++            # suspends its pending name in a caller-owned local. A new name supersedes the suspended one.
++            return: LowerOut\text_word_to_int\add(unit\methods_text "LmExitOps:\n    @LmExit: state\n    @char: name\n    return: int\n    raise:\n        if: state = 0 || name = 0 || state\\name != 0\n            return: 1\n        state\\name := name,\n        return: 0\n    matches:\n        if: state = 0 || name = 0 || state\\name = 0\n            return: 0\n        return: c.strcmp(state\\name name) = 0\n    clear:\n        if: state = 0 || state\\name = 0\n            return: 1\n        state\\name := 0,\n        return: 0\n    resume:\n        if: state = 0\n            return: 1\n        if: state\\name = 0\n            state\\name := name,\n        return: 0\nLmExitSave:\n    @LmExit: state\n    return: @char\n    suspend:\n        if: state = 0\n            return: 0\n        @char: name state\\name\n        state\\name := 0,\n        return: name\n")
+diff --git a/lmx-dev/kernel-draft/kernel/lower_unit.lm2 b/lmx-dev/kernel-draft/kernel/lower_unit.lm2
+index 9cfaeaff7..cd5eadd94 100644
+--- a/lmx-dev/kernel-draft/kernel/lower_unit.lm2
++++ b/lmx-dev/kernel-draft/kernel/lower_unit.lm2
+@@ -241,7 +241,8 @@ LowerPlan:
+     ---
+     # the entry of the unit in L1: an exported method of the name given that makes the context (its cells, one for each frame of the unit) and the frame of
+     # the group of the entry method, calls the method with them, gives the memory back and returns what the method returned; appended to the methods text
+-    # after the unit is finished. 0, 1 where memory is short, 2 where the method has no path
++    # after the unit is finished. 0, 1 where memory is short, 2 where the method has no path, 3 where this entry does
++    # not match the unit's execution-state requirement. No partial entry text is written for 3.
+     unit_arena_lmx_char_to_int:
+         @LowerUnit: unit
+         @KernelArena: arena
+@@ -250,6 +251,28 @@ LowerPlan:
+         int: process_entry 0
+         return: int
+         entry:
++            # This entry currently owns no exit-state provider. Do not emit an apparently runnable null channel.
++            if: unit\exit_needed != 0
++                return: 3
++            return: LowerPlan\unit_arena_lmx_char_flags_to_int\emit(unit arena method exported process_entry 0)
++        # The caller owns the nonnull state and its name. No pending exit is cleared or replaced by this entry.
++        internal_entry:
++            if: unit\exit_needed = 0
++                return: 3
++            return: LowerPlan\unit_arena_lmx_char_flags_to_int\emit(unit arena method exported 0 1)
++    ---
++    unit_arena_lmx_char_flags_to_int:
++        @LowerUnit: unit
++        @KernelArena: arena
++        @lmx: method
++        @char: exported
++        int: process_entry
++        int: has_exit
++        return: int
++        emit:
++            # Keep the shared emitter fail-closed too: only an exit-bearing internal entry can receive a state.
++            if: (has_exit = 0 && unit\exit_needed != 0) || (has_exit != 0 && (unit\exit_needed = 0 || process_entry != 0))
++                return: 3
+             @LowerText: out unit\methods_text
+             int: dynamic (unit\frame_count != 0U || unit\reference_count != 0U || unit\callback_release != 0)
+             if: dynamic != 0 && LowerOut\text_word_word_to_int\once(unit\declarations "include: " "\"<stdlib.h>\"") != 0
+@@ -258,7 +281,11 @@ LowerPlan:
+             size_t: number 0U
+             if: found != 0
+                 number := unit\owners[found - 1]\number
+-            if: LowerOut\text_word_to_int\add(out "external:\n    return: int\n    ") != 0 || LowerOut\text_word_to_int\add(out exported) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0
++            if: LowerOut\text_word_to_int\add(out "external:\n") != 0
++                return: 1
++            if: has_exit != 0 && LowerOut\text_word_to_int\add(out "    @LmExit: lm_exit_state\n") != 0
++                return: 1
++            if: LowerOut\text_word_to_int\add(out "    return: int\n    ") != 0 || LowerOut\text_word_to_int\add(out exported) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0
+                 return: 1
+             if: dynamic = 0
+                 if: LowerOut\text_word_to_int\add(out "        Ctx: lm_context\n        @Ctx: lm_e @lm_context\n        lm_e\\cells := 0,\n") != 0
+@@ -266,6 +293,8 @@ LowerPlan:
+             else:
+                 if: LowerOut\text_word_to_int\add(out "        @@: lm_cells c.calloc(") != 0 || LowerOut\text_number_to_int\write(out unit\frame_count + 1U) != 0 || LowerOut\text_word_to_int\add(out " sizeof(@))\n        @Ctx: lm_e c.calloc(1 sizeof(Ctx))\n        lm_e\\cells := lm_cells,\n") != 0
+                     return: 1
++            if: has_exit != 0 && LowerOut\text_word_to_int\add(out "        lm_e\\exit_state := lm_exit_state,\n") != 0
++                return: 1
+             if: unit\reference_count != 0U
+                 if: LowerOut\text_word_to_int\add(out "        lm_e\\methods := c.calloc(") != 0 || LowerOut\text_number_to_int\write(out unit\reference_count) != 0 || LowerOut\text_word_to_int\add(out " sizeof(@)),\n") != 0
+                     return: 1
+@@ -306,6 +335,9 @@ LowerPlan:
+             int: referenced LowerPlan\unit_arena_to_int\references(unit arena)
+             if: referenced != 0
+                 return: referenced
++            int: exit_methods LowerExit\unit_to_int\methods(unit)
++            if: exit_methods != 0
++                return: exit_methods
+             return: LowerCallback\unit_to_int\context(unit)
+         # the groups the references of the unit write at no node of the source, a bridge and a row for each, and the installer that calls the rows: LmInstall\run(e, arena), which
+         # sys\bindNatives(arena) is lowered to; 0 written, 1 where memory is short
+@@ -336,10 +368,15 @@ LowerPlan:
+             int: registered LowerPlan\unit_arena_text_to_int\registries(unit arena out)
+             if: registered != 0
+                 return: registered
++            if: unit\exit_needed != 0 && LowerOut\text_word_to_int\add(out "struct: LmExit\n    @char: name 0\n") != 0
++                return: 1
+             if: LowerOut\text_word_to_int\add(out "struct: Ctx\n    @@: cells 0\n") != 0
+                 return: 1
+             if: unit\reference_count != 0U && LowerOut\text_word_to_int\add(out "    @@: methods 0\n") != 0
+                 return: 1
++            # The pointer is borrowed from the execution. A provider must bind it before any exit-capable entry runs.
++            if: unit\exit_needed != 0 && LowerOut\text_word_to_int\add(out "    @LmExit: exit_state 0\n") != 0
++                return: 1
+             size_t: at 0U
+             while: at < unit\owner_count
+                 if: unit\owners[at]\number != 0U
+diff --git a/lmx-dev/kernel-draft/kernel/translation.lm2 b/lmx-dev/kernel-draft/kernel/translation.lm2
+index a8d59ffae..00302af72 100644
+--- a/lmx-dev/kernel-draft/kernel/translation.lm2
++++ b/lmx-dev/kernel-draft/kernel/translation.lm2
+@@ -93,7 +93,20 @@ Translation:
+                 @BindingWalk: binding Binding\arena_roots_target_to_ref_walk\make(arena unit\roots unit\target)
+                 if: binding = 0
+                     return: 2
++                size_t: before_binding work\count
+                 int: outcome Binding\walk_group_code_refusal_work_to_int\bind(binding method\parent method refusal work)
++                # The ordinary path remains unchanged unless it stops at the ambiguous address
++                # receiver. Its append-only work is rolled back before the private ROLE attempt.
++                if: outcome = 1 && refusal\rule != 0 && Memory\text\measure(refusal\rule) = 2U && Memory\left_right_count\compare(refusal\rule "S9" 2U) = 0
++                    @@: original refusal\slot
++                    work\count := before_binding
++                    Binding\walk_to_int\release(binding)
++                    outcome := Translation\arena_unit_method_refusal_slot_to_int\provisional(arena unit method refusal original)
++                    if: outcome < 0
++                        return: 2
++                    if: outcome != 0
++                        return: outcome
++                    continue
+                 if: outcome = 0
+                     @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(binding)
+                     if: grouping = 0
+@@ -114,3 +127,111 @@ Translation:
+                     return: outcome
+             return: 0
+     ---
++    arena_unit_method_refusal_slot_to_int:
++        @KernelArena: arena
++        @LowerUnit: unit
++        @lmx: method
++        @BindingRefusal: refusal
++        @@: original
++        return: int
++        # A single transaction for the ambiguous occurrence: private Binding/work and ordinary
++        # outer Expression grouping; no child, work item, or partial grouping is published.
++        # The current subset admits direct Array actuals only and leaves all other roles refused.
++        provisional:
++            @BindingWalk: binding Binding\arena_roots_target_to_ref_walk\make(arena unit\roots unit\target)
++            @BindingWork: staged (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            if: binding = 0 || staged = 0
++                if: binding != 0
++                    Binding\walk_to_int\release(binding)
++                Memory\address\free(staged)
++                return: -1
++            refusal\rule := 0,
++            refusal\slot := 0
++            int: outcome Binding\walk_group_code_refusal_work_to_int\provisional(binding method\parent method refusal staged)
++            if: outcome = 0
++                outcome := Translation\binding_arena_refusal_slot_to_int\prepare(binding arena refusal original)
++            if: outcome = 0
++                @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(binding)
++                if: grouping = 0
++                    outcome := -1
++                else:
++                    outcome := Expression\walk_words_to_int\priorities(grouping refusal)
++                    if: outcome = 0
++                        outcome := Expression\walk_refusal_to_int\group(grouping refusal)
++                    if: outcome = 0
++                        outcome := Typing\walk_to_int\analyse(grouping)
++                    if: outcome = 0
++                        # P5 has no original-graph address materializer for this Array yet.
++                        # Do not publish guessed L1 after the staged ROLE check.
++                        refusal\rule := "array_address_lowering",
++                        refusal\slot := original
++                        outcome := 1
++                    Expression\walk_to_int\release(grouping)
++            Binding\walk_to_int\release(binding)
++            Memory\address\free(staged\items)
++            Memory\address\free(staged)
++            if: outcome != 0 && refusal\rule = 0
++                refusal\rule := "S9",
++                refusal\slot := original
++            return: outcome
++    ---
++    binding_arena_refusal_slot_to_int:
++        @BindingWalk: binding
++        @KernelArena: arena
++        @BindingRefusal: refusal
++        @@: original
++        return: int
++        # Formal slots come from the unmodified source graph. Save all of them before a child
++        # visit grows the Binding lists, then discard the provisional grouping before attaching.
++        prepare:
++            if: binding\deferred_count = 0U || binding\deferred = 0
++                return: 1
++            size_t: n binding\deferred_count
++            size_t: total n + binding\address_count
++            size_t: maximum (cast: (size_t) -1)
++            if: total < n || total > maximum / sizeof(@)
++                return: -1
++            @@: formals (cast: (@@) Memory\count_size\allocate(total sizeof(@)))
++            if: formals = 0
++                return: -1
++            @ExpressionWalk: outer Expression\binding_to_ref_walk\make(binding)
++            int: status -1
++            if: outer != 0
++                status := Expression\walk_words_to_int\priorities(outer refusal)
++                if: status = 0
++                    status := Expression\walk_refusal_to_int\provisional_outer(outer refusal)
++                int: selected 0
++                size_t: at 0U
++                while: status = 0 && at < n
++                    if: binding\deferred[at]\slot = original
++                        selected := 1
++                    @@: formal Expression\walk_deferred_to_ref_slot\formal(outer at)
++                    if: formal = 0 || LowerSynth\arena_slot_to_int\array(arena formal) = 0
++                        status := 1
++                    else:
++                        formals[at] := formal
++                    at := at + 1U
++                if: selected = 0
++                    status := 1
++                at := 0U
++                while: status = 0 && at < binding\address_count
++                    @@: formal Expression\walk_slot_to_ref_formal\square_element(outer binding\addresses[at]\source)
++                    if: formal = 0 || LowerSynth\arena_slot_to_int\array(arena formal) = 0
++                        status := 1
++                    else:
++                        formals[n + at] := formal
++                    at := at + 1U
++                Expression\walk_to_int\release(outer)
++            size_t: at 0U
++            while: status = 0 && at < binding\address_count
++                status := Binding\walk_index_formal_to_int\confirm_square(binding at formals[n + at])
++                at := at + 1U
++            at := 0U
++            while: status = 0 && at < n
++                status := Binding\walk_index_formal_to_int\attach_array(binding at formals[at])
++                at := at + 1U
++            if: status = 0
++                status := Binding\walk_refusal_to_int\ready(binding refusal)
++            Memory\address\free(formals)
++            return: status
++    ---
+diff --git a/lmx-dev/kernel-draft/tests/execution_exit.lm2 b/lmx-dev/kernel-draft/tests/execution_exit.lm2
+new file mode 100644
+index 000000000..0b6302be4
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/execution_exit.lm2
+@@ -0,0 +1,297 @@
++include: "<stddef.h>"
++
++# Standalone process entry: Counts TLS starts at zero. Do not run from an existing Thread with another counter record.
++ExecutionExitCheck:
++    return: int
++    run:
++        if: Thread\ref_lmx\current() != 0
++            return: 1
++        @KernelArena: arena Message\chunk_size\open(32768U)
++        if: arena = 0
++            return: 2
++        int: result ExecutionExitCheck\arena_to_int\prepare(arena)
++        Counts\set\run(0)
++        if: Ownership\arena\release(arena) != 0
++            return: 3
++        return: result
++    ---
++    arena_to_int:
++        @KernelArena: arena
++        return: int
++        prepare:
++            @lmx: shape ArrayCheck\arena_first_known_first_second_known_second\pair(arena 1 5U 1 1U)
++            @lmx: counter_type Types\arena_element_axes\intern(arena Types\arena_to_ref_lmx\size(arena) shape)
++            @lmx: counters Arrays\arena_description_parent_count_source\create(arena counter_type 0 5U 0)
++            @lmx: oom Graph\arena_parent_count\create(arena 0 0U)
++            @lmx: failure Graph\arena_parent_count\create(arena 0 0U)
++            @lmx: parent Graph\arena_parent_count\create(arena 0 0U)
++            @lmx: payload Graph\arena_parent_count\create(arena parent 0U)
++            if: shape = 0 || counter_type = 0 || counters = 0 || counters\storage = 0 || length(counters) != 5U || oom = 0 || failure = 0 || parent = 0 || payload = 0
++                return: 10
++            Memory\destination_value_count\fill(counters\storage 0 5U * sizeof(size_t))
++            @lmx: counter_root ExecutionRoots\arena_value\retain(arena (cast: (@byte) counters))
++            @lmx: outer_root ExecutionRoots\arena_value\retain(arena (cast: (@byte) oom))
++            @lmx: inner_root ExecutionRoots\arena_value\retain(arena (cast: (@byte) oom))
++            @lmx: name_root ExecutionRoots\arena_value\retain(arena (cast: (@byte) failure))
++            @lmx: payload_root ExecutionRoots\arena_value\retain(arena (cast: (@byte) payload))
++            int: result 0
++            if: counter_root = 0 || outer_root = 0 || inner_root = 0 || name_root = 0 || payload_root = 0
++                result := 11
++            else:
++                result := ExecutionExitCheck\arena_counters_values_tokens_to_int\exercise(arena counters oom failure parent payload @outer_root @inner_root @name_root @payload_root)
++            Counts\set\run(0)
++            int: cleanup 0
++            if: outer_root != 0
++                cleanup := cleanup + ExecutionRoots\arena_token\release(arena outer_root)
++            if: inner_root != 0
++                cleanup := cleanup + ExecutionRoots\arena_token\release(arena inner_root)
++            if: name_root != 0
++                cleanup := cleanup + ExecutionRoots\arena_token\release(arena name_root)
++            if: payload_root != 0
++                cleanup := cleanup + ExecutionRoots\arena_token\release(arena payload_root)
++            if: result = 0 && cleanup = 0
++                result := ExecutionExitCheck\arena_counters_to_int\finally_cases(arena counters)
++            if: counter_root != 0
++                cleanup := cleanup + ExecutionRoots\arena_token\release(arena counter_root)
++            if: cleanup != 0
++                return: 12
++            return: result
++    ---
++    arena_counters_values_tokens_to_int:
++        @KernelArena: arena
++        @lmx: counters
++        @lmx: oom
++        @lmx: failure
++        @lmx: parent
++        @lmx: payload
++        @@lmx: outer_token
++        @@lmx: inner_token
++        @@lmx: name_token
++        @@lmx: payload_token
++        return: int
++        exercise:
++            @KernelArena: owner arena
++            @lmx: record counters
++            @lmx: prepared oom
++            @lmx: named failure
++            @lmx: expected_parent parent
++            @lmx: value payload
++            @@lmx: outer_root outer_token
++            @@lmx: inner_root inner_token
++            @@lmx: name_root name_token
++            @@lmx: value_root payload_token
++            c.KernelExitState: outer sys\c\zero(c.KernelExitState)
++            c.KernelExitState: inner sys\c\zero(c.KernelExitState)
++            @KernelExitState: active 0
++            int: result 0
++            Counts\set\run(record)
++            size_t: before Memory\statistics\allocations()
++            if: ExecutionExit\state_arena_name_token_active_to_int\open(@outer, owner, prepared, \name_root, @active) != ExecutionExit\status\wrong_token || active != 0 || outer\active != 0
++                result := 20
++            if: result = 0
++                if: ExecutionExit\state_arena_name_token_active_to_int\open(@outer, owner, prepared, \outer_root, @active) != ExecutionExit\status\ok
++                    result := 21
++                else:
++                    \outer_root := 0
++            if: result = 0
++                if: ExecutionExit\active_state_to_int\oom(@active @outer) != ExecutionExit\status\ok || outer\name != prepared || outer\payload != 0 || outer\payload_token != 0
++                    result := 22
++            if: result = 0
++                if: ExecutionExit\active_state_to_int\oom(@active @outer) != ExecutionExit\status\pending
++                    result := 23
++            if: result = 0
++                if: ExecutionExit\state_arena_name_token_active_to_int\open(@inner, owner, prepared, \inner_root, @active) != ExecutionExit\status\ok
++                    result := 24
++                else:
++                    \inner_root := 0
++            if: result = 0
++                if: active != @inner || inner\previous != @outer || outer\name != prepared || ExecutionExit\active_state_to_int\close(@active @outer) != ExecutionExit\status\invalid
++                    result := 25
++            if: result = 0
++                if: ExecutionExit\active_state_name_name_token_payload_payload_token_to_int\raise(@active, @inner, named, \name_root, value, outer\oom_token) != ExecutionExit\status\wrong_token || inner\name != 0
++                    result := 26
++            if: result = 0
++                if: ExecutionExit\active_state_name_name_token_payload_payload_token_to_int\raise(@active, @inner, named, \name_root, value, \value_root) != ExecutionExit\status\ok
++                    result := 27
++                else:
++                    \name_root := 0,
++                    \value_root := 0
++            if: result = 0
++                if: inner\name != named || inner\payload != value || ExecutionExit\active_state_to_int\close(@active @inner) != ExecutionExit\status\pending
++                    result := 28
++            size_t: after Memory\statistics\allocations()
++            Counts\set\run(0)
++            if: result = 0 && after != before
++                result := 29
++            # The name and payload are reachable only through their transferred ExecutionRoots tokens here.
++            if: result = 0 && Collection\arena_thread\collect(owner 0) != 0
++                result := 30
++            if: result = 0 && (Arena\arena_address\held_value(owner (cast: (@byte) value)) = 0 || value\parent != expected_parent || inner\payload != value || inner\name != named)
++                result := 31
++            int: cleanup 0
++            if: active = @inner
++                if: inner\name != 0
++                    cleanup := cleanup + ExecutionExit\active_state_to_int\clear(@active @inner)
++                cleanup := cleanup + ExecutionExit\active_state_to_int\close(@active @inner)
++            if: active = @outer
++                if: result = 0 && outer\name != prepared
++                    result := 32
++                if: outer\name != 0
++                    cleanup := cleanup + ExecutionExit\active_state_to_int\clear(@active @outer)
++                cleanup := cleanup + ExecutionExit\active_state_to_int\close(@active @outer)
++            if: cleanup != 0 || active != 0
++                return: 33
++            return: result
++    ---
++    arena_counters_to_int:
++        @KernelArena: arena
++        @lmx: counters
++        return: int
++        finally_cases:
++            @KernelArena: owner arena
++            @lmx: record counters
++            @lmx: oom Graph\arena_parent_count\create(owner 0 0U)
++            @lmx: old_name Graph\arena_parent_count\create(owner 0 0U)
++            @lmx: old_payload Graph\arena_parent_count\create(owner 0 0U)
++            @lmx: new_name Graph\arena_parent_count\create(owner 0 0U)
++            @lmx: parent Graph\arena_parent_count\create(owner 0 0U)
++            @lmx: new_payload Graph\arena_parent_count\create(owner parent 0U)
++            if: oom = 0 || old_name = 0 || old_payload = 0 || new_name = 0 || parent = 0 || new_payload = 0
++                return: 40
++            @lmx: oom_root ExecutionRoots\arena_value\retain(owner (cast: (@byte) oom))
++            @lmx: old_name_root ExecutionRoots\arena_value\retain(owner (cast: (@byte) old_name))
++            @lmx: old_value_root ExecutionRoots\arena_value\retain(owner (cast: (@byte) old_payload))
++            @lmx: new_name_root ExecutionRoots\arena_value\retain(owner (cast: (@byte) new_name))
++            @lmx: new_value_root ExecutionRoots\arena_value\retain(owner (cast: (@byte) new_payload))
++            int: result 0
++            if: oom_root = 0 || old_name_root = 0 || old_value_root = 0 || new_name_root = 0 || new_value_root = 0
++                result := 41
++            else:
++                result := ExecutionExitCheck\arena_counters_values_roots_to_int\finally_steps(owner record oom old_name old_payload new_name parent new_payload @oom_root @old_name_root @old_value_root @new_name_root @new_value_root)
++            Counts\set\run(0)
++            int: cleanup 0
++            if: oom_root != 0
++                cleanup := cleanup + ExecutionRoots\arena_token\release(owner oom_root)
++            if: old_name_root != 0
++                cleanup := cleanup + ExecutionRoots\arena_token\release(owner old_name_root)
++            if: old_value_root != 0
++                cleanup := cleanup + ExecutionRoots\arena_token\release(owner old_value_root)
++            if: new_name_root != 0
++                cleanup := cleanup + ExecutionRoots\arena_token\release(owner new_name_root)
++            if: new_value_root != 0
++                cleanup := cleanup + ExecutionRoots\arena_token\release(owner new_value_root)
++            if: cleanup != 0
++                return: 42
++            return: result
++    ---
++    arena_counters_values_roots_to_int:
++        @KernelArena: arena
++        @lmx: counters
++        @lmx: oom
++        @lmx: old_name
++        @lmx: old_payload
++        @lmx: new_name
++        @lmx: parent
++        @lmx: new_payload
++        @@lmx: oom_token
++        @@lmx: old_name_token
++        @@lmx: old_payload_token
++        @@lmx: new_name_token
++        @@lmx: new_payload_token
++        return: int
++        finally_steps:
++            @KernelArena: owner arena
++            @lmx: record counters
++            @lmx: prepared oom
++            @lmx: first_name old_name
++            @lmx: first_value old_payload
++            @lmx: second_name new_name
++            @lmx: expected_parent parent
++            @lmx: second_value new_payload
++            @@lmx: oom_root oom_token
++            @@lmx: first_name_root old_name_token
++            @@lmx: first_value_root old_payload_token
++            @@lmx: second_name_root new_name_token
++            @@lmx: second_value_root new_payload_token
++            @lmx: old_name_identity \first_name_root
++            @lmx: old_value_identity \first_value_root
++            @lmx: new_name_identity \second_name_root
++            @lmx: new_value_identity \second_value_root
++            c.KernelExitState: state sys\c\zero(c.KernelExitState)
++            c.KernelExitState: child sys\c\zero(c.KernelExitState)
++            c.KernelSavedExit: first sys\c\zero(c.KernelSavedExit)
++            c.KernelSavedExit: second sys\c\zero(c.KernelSavedExit)
++            @KernelExitState: active 0
++            int: result 0
++            Counts\set\run(record)
++            size_t: before Memory\statistics\allocations()
++            if: ExecutionExit\state_arena_name_token_active_to_int\open(@state, owner, prepared, \oom_root, @active) != ExecutionExit\status\ok
++                result := 43
++            else:
++                \oom_root := 0
++            # The prepared OOM token is borrowed by both suspended and new OOM exits, not released at resume.
++            if: result = 0 && (ExecutionExit\active_state_to_int\oom(@active @state) != ExecutionExit\status\ok || ExecutionExit\active_state_saved_to_int\suspend(@active @state @first) != ExecutionExit\status\ok || ExecutionExit\active_state_to_int\oom(@active @state) != ExecutionExit\status\ok || ExecutionExit\active_state_saved_to_int\resume(@active @state @first) != ExecutionExit\status\ok)
++                result := 44
++            if: result = 0 && (state\name != prepared || ExecutionExit\arena_token_value_to_int\matches(owner state\oom_token prepared) = 0 || ExecutionExit\active_state_to_int\clear(@active @state) != ExecutionExit\status\ok)
++                result := 45
++            if: result = 0
++                if: ExecutionExit\active_state_name_name_token_payload_payload_token_to_int\raise(@active, @state, first_name, \first_name_root, first_value, \first_value_root) != ExecutionExit\status\ok
++                    result := 46
++                else:
++                    \first_name_root := 0,
++                    \first_value_root := 0
++            # First preserve an old named exit through two clean nested cleanups in strict LIFO order.
++            if: result = 0 && ExecutionExit\active_state_saved_to_int\suspend(@active @state @first) != ExecutionExit\status\ok
++                result := 47
++            if: result = 0 && (ExecutionExit\active_state_saved_to_int\suspend(@active @state @first) != ExecutionExit\status\invalid || ExecutionExit\active_state_to_int\close(@active @state) != ExecutionExit\status\pending)
++                result := 48
++            if: result = 0 && ExecutionExit\active_state_name_name_token_payload_payload_token_to_int\raise(@active @state first_name old_name_identity first_value old_value_identity) != ExecutionExit\status\wrong_token
++                result := 49
++            if: result = 0 && ExecutionExit\state_arena_name_token_active_to_int\open(@child owner first_name old_name_identity @active) != ExecutionExit\status\wrong_token
++                result := 50
++            if: result = 0 && ExecutionExit\active_state_saved_to_int\suspend(@active @state @second) != ExecutionExit\status\ok
++                result := 51
++            if: result = 0 && ExecutionExit\active_state_saved_to_int\resume(@active @state @first) != ExecutionExit\status\invalid
++                result := 52
++            if: result = 0 && (ExecutionExit\active_state_saved_to_int\resume(@active @state @second) != ExecutionExit\status\ok || state\name != 0 || ExecutionExit\active_state_saved_to_int\resume(@active @state @first) != ExecutionExit\status\ok)
++                result := 53
++            if: result = 0 && (state\name != first_name || state\payload != first_value || state\name_token != old_name_identity || state\payload_token != old_value_identity)
++                result := 54
++            # A new exit in the inner cleanup survives; old tokens are released only when the outer layer resumes.
++            if: result = 0 && (ExecutionExit\active_state_saved_to_int\suspend(@active @state @first) != ExecutionExit\status\ok || ExecutionExit\active_state_saved_to_int\suspend(@active @state @second) != ExecutionExit\status\ok)
++                result := 55
++            if: result = 0
++                if: ExecutionExit\active_state_name_name_token_payload_payload_token_to_int\raise(@active, @state, second_name, \second_name_root, second_value, \second_value_root) != ExecutionExit\status\ok
++                    result := 56
++                else:
++                    \second_name_root := 0,
++                    \second_value_root := 0
++            if: result = 0 && (ExecutionExit\active_state_saved_to_int\resume(@active @state @second) != ExecutionExit\status\ok || ExecutionExit\active_state_saved_to_int\resume(@active @state @first) != ExecutionExit\status\ok)
++                result := 57
++            if: result = 0 && (state\name != second_name || state\payload != second_value || state\name_token != new_name_identity || state\payload_token != new_value_identity || first\active != 0 || second\active != 0)
++                result := 58
++            if: result = 0 && (ExecutionExit\arena_token_value_to_int\matches(owner old_name_identity first_name) != 0 || ExecutionExit\arena_token_value_to_int\matches(owner old_value_identity first_value) != 0 || ExecutionExit\arena_token_value_to_int\matches(owner new_name_identity second_name) = 0 || ExecutionExit\arena_token_value_to_int\matches(owner new_value_identity second_value) = 0)
++                result := 59
++            size_t: after Memory\statistics\allocations()
++            Counts\set\run(0)
++            if: result = 0 && before != after
++                result := 60
++            if: result = 0 && Collection\arena_thread\collect(owner 0) != 0
++                result := 61
++            if: result = 0 && (Arena\arena_address\held_value(owner (cast: (@byte) second_value)) = 0 || second_value\parent != expected_parent || state\payload != second_value || state\name != second_name)
++                result := 62
++            # Clean up in LIFO order even if an earlier assertion failed.
++            int: cleanup 0
++            if: active = @child && child\name = 0
++                cleanup := cleanup + ExecutionExit\active_state_to_int\close(@active @child)
++            if: active = @state
++                if: state\suspended = @second
++                    cleanup := cleanup + ExecutionExit\active_state_saved_to_int\resume(@active @state @second)
++                if: state\suspended = @first
++                    cleanup := cleanup + ExecutionExit\active_state_saved_to_int\resume(@active @state @first)
++                if: state\name != 0
++                    cleanup := cleanup + ExecutionExit\active_state_to_int\clear(@active @state)
++                cleanup := cleanup + ExecutionExit\active_state_to_int\close(@active @state)
++            if: cleanup != 0 || active != 0
++                return: 63
++            return: result
+diff --git a/lmx-dev/kernel-draft/tests/lower_exit_context.lm2 b/lmx-dev/kernel-draft/tests/lower_exit_context.lm2
+new file mode 100644
+index 000000000..111a123c1
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/lower_exit_context.lm2
+@@ -0,0 +1,111 @@
++include: "<stddef.h>"
++
++# Component check for the optional Ctx field and the explicit borrowed-state entry.
++# No handler, propagation, catch or finally is implemented by this test.
++LowerExitContextCheck:
++    return: int
++    run:
++        @char: source "probe:\n    return: int\n    run:\n        return: 0\n"
++        @KernelArena: arena Message\chunk_size\open(4096U)
++        if: arena = 0
++            return: 1
++        int: result 2
++        @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++        if: document != 0
++            if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
++                result := LowerExitContextCheck\arena_root_to_int\check(arena document\root)
++            Parser\document\close(document)
++        if: Ownership\arena\release(arena) != 0
++            return: 3
++        return: result
++    ---
++    arena_root_to_int:
++        @KernelArena: arena
++        @lmx: root
++        return: int
++        check:
++            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
++            @lmx: method 0
++            if: group != 0
++                method := BindingCheck\arena_group\method(arena group)
++            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
++            if: method = 0 || roots = 0
++                return: 4
++            @@: fields (cast: (@@) roots\storage)
++            fields[0] := root
++            @LowerUnit: disabled LowerPlan\to_ref_unit\new(roots 0)
++            @LowerUnit: enabled LowerPlan\to_ref_unit\new(roots 0)
++            @LowerUnit: buffered LowerPlan\to_ref_unit\new(roots 0)
++            if: disabled = 0 || enabled = 0 || buffered = 0
++                if: disabled != 0
++                    LowerPlan\unit_to_int\release(disabled)
++                if: enabled != 0
++                    LowerPlan\unit_to_int\release(enabled)
++                if: buffered != 0
++                    LowerPlan\unit_to_int\release(buffered)
++                return: 5
++            int: result LowerExitContextCheck\arena_method_units_to_int\inspect(arena method disabled enabled buffered)
++            int: cleanup LowerPlan\unit_to_int\release(disabled)
++            cleanup := cleanup + LowerPlan\unit_to_int\release(enabled)
++            cleanup := cleanup + LowerPlan\unit_to_int\release(buffered)
++            if: cleanup != 0
++                return: 6
++            return: result
++    ---
++    arena_method_units_to_int:
++        @KernelArena: arena
++        @lmx: method
++        @LowerUnit: disabled
++        @LowerUnit: enabled
++        @LowerUnit: buffered
++        return: int
++        inspect:
++            # Preserve these across nested calls, whose DATA belongs to the called method.
++            @KernelArena: owner arena
++            @lmx: entry_method method
++            @LowerUnit: ordinary disabled
++            @LowerUnit: needs_exit enabled
++            @LowerUnit: dynamic buffered
++            @char: off "include: \"<string.h>\"\nstruct: Ctx\n    @@: cells 0\n"
++            @char: on "include: \"<string.h>\"\nstruct: LmExit\n    @char: name 0\nstruct: Ctx\n    @@: cells 0\n    @LmExit: exit_state 0\n"
++            if: LowerPlan\unit_arena_to_int\declarations(ordinary owner) != 0
++                return: 10
++            if: ordinary\declarations\used != Memory\text\measure(off) || Memory\left_right_count\compare(ordinary\declarations\bytes off ordinary\declarations\used) != 0
++                return: 11
++            if: LowerPlan\unit_arena_lmx_char_to_int\internal_entry(ordinary owner entry_method "lmx_unavailable" 0) != 3 || ordinary\methods_text\used != 0U
++                return: 17
++            @char: legacy "external:\n    return: int\n    lmx_probe:\n        Ctx: lm_context\n        @Ctx: lm_e @lm_context\n        lm_e\\cells := 0,\n        int: lm_r probe\\run(lm_e)\n        return: lm_r\n"
++            if: LowerPlan\unit_arena_lmx_char_to_int\entry(ordinary owner entry_method "lmx_probe" 0) != 0
++                return: 18
++            if: ordinary\methods_text\used != Memory\text\measure(legacy) || Memory\left_right_count\compare(ordinary\methods_text\bytes legacy ordinary\methods_text\used) != 0
++                return: 19
++            needs_exit\exit_needed := 1
++            if: LowerPlan\unit_arena_to_int\declarations(needs_exit owner) != 0
++                return: 12
++            if: needs_exit\declarations\used != Memory\text\measure(on) || Memory\left_right_count\compare(needs_exit\declarations\bytes on needs_exit\declarations\used) != 0
++                return: 13
++            @char: sentinel "existing method text\n"
++            if: LowerOut\text_word_to_int\add(needs_exit\methods_text sentinel) != 0
++                return: 16
++            size_t: before needs_exit\methods_text\used
++            size_t: declaration_bytes needs_exit\declarations\used
++            if: LowerPlan\unit_arena_lmx_char_to_int\entry(needs_exit owner entry_method "lmx_probe" 0) != 3
++                return: 14
++            if: needs_exit\methods_text\used != before || needs_exit\declarations\used != declaration_bytes || Memory\left_right_count\compare(needs_exit\methods_text\bytes sentinel before) != 0
++                return: 15
++            if: LowerPlan\unit_arena_lmx_char_flags_to_int\emit(needs_exit owner entry_method "bad_process_entry" 1 1) != 3 || needs_exit\methods_text\used != before || Memory\left_right_count\compare(needs_exit\methods_text\bytes sentinel before) != 0
++                return: 24
++            @char: bound "existing method text\nexternal:\n    @LmExit: lm_exit_state\n    return: int\n    lmx_internal:\n        Ctx: lm_context\n        @Ctx: lm_e @lm_context\n        lm_e\\cells := 0,\n        lm_e\\exit_state := lm_exit_state,\n        int: lm_r probe\\run(lm_e)\n        return: lm_r\n"
++            if: LowerPlan\unit_arena_lmx_char_to_int\internal_entry(needs_exit owner entry_method "lmx_internal" 0) != 0
++                return: 20
++            if: needs_exit\methods_text\used != Memory\text\measure(bound) || Memory\left_right_count\compare(needs_exit\methods_text\bytes bound needs_exit\methods_text\used) != 0
++                return: 21
++            dynamic\exit_needed := 1,
++            dynamic\reference_count := 1U
++            @char: allocated "external:\n    @LmExit: lm_exit_state\n    return: int\n    lmx_internal_dynamic:\n        @@: lm_cells c.calloc(1 sizeof(@))\n        @Ctx: lm_e c.calloc(1 sizeof(Ctx))\n        lm_e\\cells := lm_cells,\n        lm_e\\exit_state := lm_exit_state,\n        lm_e\\methods := c.calloc(1 sizeof(@)),\n        int: lm_r probe\\run(lm_e)\n        c.free(lm_e\\methods)\n        c.free(lm_e)\n        c.free(lm_cells)\n        return: lm_r\n"
++            if: LowerPlan\unit_arena_lmx_char_to_int\internal_entry(dynamic owner entry_method "lmx_internal_dynamic" 0) != 0
++                return: 22
++            if: dynamic\methods_text\used != Memory\text\measure(allocated) || Memory\left_right_count\compare(dynamic\methods_text\bytes allocated dynamic\methods_text\used) != 0
++                return: 23
++            Platform\text\line("optional exit context: PASS")
++            return: 0
+diff --git a/lmx-dev/kernel-draft/tests/lower_exit_native.lm2 b/lmx-dev/kernel-draft/tests/lower_exit_native.lm2
+new file mode 100644
+index 000000000..ae31815ae
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/lower_exit_native.lm2
+@@ -0,0 +1,127 @@
++include: "<stddef.h>"
++
++# P2 translation of the actual P5 LowerExit methods. This component probe does
++# not implement source-language throws, catch, finally or Thread delivery.
++LowerExitNativeCheck:
++    return: int
++    run:
++        @KernelArena: canonical Message\chunk_size\open(4096U)
++        if: canonical = 0
++            return: 1
++        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
++        if: arena = 0
++            Ownership\arena\release(canonical)
++            return: 2
++        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
++        if: thread = 0
++            Ownership\arena\release(arena)
++            Ownership\arena\release(canonical)
++            return: 3
++        if: ParserService\arena_thread\start(arena thread) != 0
++            return: 4
++        Thread\item\make_current(thread)
++        int: result LowerExitNativeCheck\arena_to_int\build(arena)
++        Thread\item\make_current(0)
++        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
++            return: 5
++        return: result
++    ---
++    arena_to_int:
++        @KernelArena: arena
++        return: int
++        build:
++            @lmx: roots Graph\arena_parent_count\create(arena 0 0U)
++            @LowerUnit: unit LowerPlan\to_ref_unit\new(roots 0)
++            if: roots = 0 || unit = 0
++                return: 6
++            unit\exit_needed := 1
++            int: result 0
++            if: LowerOut\text_word_word_to_int\once(unit\declarations "include: " "\"<stdio.h>\"") != 0 || LowerPlan\unit_arena_to_int\declarations(unit arena) != 0 || LowerExit\unit_to_int\methods(unit) != 0
++                result := 7
++            if: result = 0 && LowerOut\text_word_to_int\add(unit\methods_text "external:\n    return: int\n    main:\n        LmExit: value\n        @LmExit: state @value\n        state\\name := 0,\n        @char: first \"ProbeFailure\\0ProbeFailure\"\n        @char: equal first + 13\n        if: first = equal\n            return: 1\n        if: LmExitOps\\raise(state first) != 0\n            return: 2\n        if: LmExitOps\\matches(state equal) != 1\n            return: 3\n        if: LmExitOps\\raise(state \"OutOfMemory\") != 1\n            return: 4\n        @char: saved LmExitSave\\suspend(state)\n        if: saved != first || state\\name != 0\n            return: 5\n        if: LmExitOps\\resume(state saved) != 0 || LmExitOps\\matches(state equal) != 1\n            return: 6\n        saved := LmExitSave\\suspend(state)\n        if: LmExitOps\\raise(state \"OutOfMemory\") != 0\n            return: 7\n        if: LmExitOps\\resume(state saved) != 0\n            return: 8\n        if: LmExitOps\\matches(state \"OutOfMemory\") != 1 || LmExitOps\\matches(state first) != 0\n            return: 9\n        if: LmExitOps\\clear(state 0) != 0 || state\\name != 0\n            return: 10\n        if: LmExitOps\\clear(state 0) != 1\n            return: 11\n        c.puts(\"named exit probe: PASS\")\n        return: 0\n") != 0
++                result := 8
++            if: result = 0
++                result := LowerExitNativeCheck\arena_unit_to_int\translate(arena unit)
++            if: LowerPlan\unit_to_int\release(unit) != 0
++                return: 9
++            return: result
++    ---
++    arena_unit_to_int:
++        @KernelArena: arena
++        @LowerUnit: unit
++        return: int
++        translate:
++            @lmx: declarations L1Graph\read\source(PrinterCheck\arena_text\made(arena unit\declarations\bytes))
++            @lmx: methods L1Graph\read\source(PrinterCheck\arena_text\made(arena unit\methods_text\bytes))
++            if: declarations = 0 || methods = 0
++                return: 10
++            @lmx: roots Graph\arena_parent_count\create(arena 0 2U)
++            if: roots = 0
++                return: 11
++            @@: fields (cast: (@@) roots\storage)
++            fields[0] := declarations
++            fields[1] := methods
++            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
++            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            if: walk = 0 || work = 0
++                return: 12
++            int: result LowerExitNativeCheck\arena_methods_walk_work_to_int\emit(arena declarations methods walk work)
++            Binding\walk_to_int\release(walk)
++            Memory\address\free(work\items)
++            Memory\address\free(work)
++            return: result
++    ---
++    arena_methods_walk_work_to_int:
++        @KernelArena: arena
++        @lmx: declarations
++        @lmx: methods
++        @BindingWalk: walk
++        @BindingWork: work
++        return: int
++        emit:
++            if: L1Unit\arena_methods_work_to_int\exports(arena methods work) != 0
++                return: 13
++            size_t: index 0U
++            while: index < work\count
++                @lmx: code (cast: (@lmx) work\items[index])
++                @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++                if: refusal = 0
++                    return: 14
++                int: bound Binding\walk_group_code_refusal_work_to_int\bind(walk code\parent code refusal work)
++                Memory\address\free(refusal)
++                if: bound != 0
++                    return: 15
++                index := index + 1U
++            @char: detail 0
++            @lmx: culprit 0
++            @char: printed L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "lower_exit_native.lm2", calls := walk, work := work, refused_rule := @detail, refused_node := @culprit)
++            if: printed = 0
++                if: detail != 0
++                    Platform\text\line(detail)
++                return: 16
++            int: result LowerExitNativeCheck\text_to_int\save(printed)
++            Memory\address\free(printed)
++            return: result
++    ---
++    text_to_int:
++        @char: printed
++        return: int
++        save:
++            # This checks direct allocator references in the generated unit;
++            # it is not an allocator-interposition measurement of libc.
++            if: c.strstr(printed "malloc(") != 0 || c.strstr(printed "calloc(") != 0 || c.strstr(printed "realloc(") != 0 || c.strstr(printed "free(") != 0
++                return: 17
++            @char: output Platform\name\environment("LMX_P5_EXIT_PROBE_OUT")
++            if: output = 0
++                return: 18
++            @: stream Platform\path_mode\open(output "wb")
++            if: stream = 0
++                return: 19
++            size_t: bytes Memory\text\measure(printed)
++            size_t: written Platform\stream_bytes_count\write(stream (cast: (@) printed) bytes)
++            Platform\stream\close(stream)
++            if: written != bytes
++                return: 20
++            return: 0
++    ---
++---
+diff --git a/lmx-dev/kernel-draft/tests/lower_exit_ops.lm2 b/lmx-dev/kernel-draft/tests/lower_exit_ops.lm2
+new file mode 100644
+index 000000000..007c34233
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/lower_exit_ops.lm2
+@@ -0,0 +1,53 @@
++include: "<string.h>"
++
++# Component check: generated no-payload name operations are staged with the same unit, not a language catch test.
++LowerExitOpsCheck:
++    return: int
++    run:
++        @KernelArena: arena Message\chunk_size\open(4096U)
++        if: arena = 0
++            return: 1
++        int: result LowerExitOpsCheck\arena_to_int\check(arena)
++        if: Ownership\arena\release(arena) != 0
++            return: 2
++        return: result
++    ---
++    arena_to_int:
++        @KernelArena: arena
++        return: int
++        check:
++            @lmx: roots Graph\arena_parent_count\create(arena 0 0U)
++            if: roots = 0
++                return: 3
++            @LowerUnit: unit LowerPlan\to_ref_unit\new(roots 0)
++            if: unit = 0
++                return: 4
++            int: result LowerExitOpsCheck\arena_unit_to_int\inspect(arena unit)
++            if: LowerPlan\unit_to_int\release(unit) != 0
++                return: 5
++            return: result
++    ---
++    arena_unit_to_int:
++        @KernelArena: arena
++        @LowerUnit: unit
++        return: int
++        inspect:
++            @KernelArena: owner arena
++            @LowerUnit: selected unit
++            if: LowerExit\unit_to_int\methods(selected) != 0 || selected\methods_text\used != 0U
++                return: 10
++            selected\exit_needed := 1
++            if: LowerExit\unit_to_int\methods(selected) != 0 || selected\methods_text\used = 0U
++                return: 11
++            @char: text selected\methods_text\bytes
++            if: c.strstr(text "c.strcmp(state\\name name)") = 0 || c.strstr(text "state\\name := name") = 0 || c.strstr(text "state\\name := 0") = 0
++                return: 12
++            @P0Document: document Parser\arena_source_count\parse(owner text selected\methods_text\used)
++            if: document = 0
++                return: 13
++            int: code document\code
++            Parser\document\close(document)
++            if: code != 0
++                return: 14
++            Platform\text\line("lower exit operations: PASS")
++            return: 0
+diff --git a/lmx-dev/kernel-draft/tests/p5_named_exit_contract.txt b/lmx-dev/kernel-draft/tests/p5_named_exit_contract.txt
+new file mode 100644
+index 000000000..8502ca460
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p5_named_exit_contract.txt
+@@ -0,0 +1,85 @@
++P5NamedExitContract:
++    int: order 0
++    int: inner_cleanup 0
++    int: outer_cleanup 0
++    int: calls 0
++    int: first_calls 0
++    int: later_calls 0
++    int: target_calls 0
++    int: actual_order 0
++    int: actual_order_after 0
++    int: after_hits 0
++    int: before_hits 0
++    int: skipped_after 0
++    int: skipped_before 0
++    int: unreachable 0
++    int: continued_after 0
++    int: continued_before 0
++    int: trace_after 0
++    int: trace_before 0
++    return: int
++    firstActual:
++        first_calls := first_calls + 1
++        actual_order := actual_order * 10 + 1
++        return: 10
++    laterActual:
++        later_calls := later_calls + 1
++        return: 30
++    signal:
++        throws: ProbeFailure
++        calls := calls + 1
++        actual_order := actual_order * 10 + 2
++        if: 1
++            finally:
++                outer_cleanup := outer_cleanup + 1
++                order := order * 10 + 1
++            if: 1
++                finally:
++                    inner_cleanup := inner_cleanup + 1
++                    order := order * 10 + 2
++                throw: ProbeFailure()
++                unreachable := unreachable + 1
++        return: 90
++    ---
++    run:
++        if: 1
++            Target\accept(firstActual(), signal(), laterActual())
++            skipped_after := skipped_after + 1
++            catch:
++                ProbeFailure:
++                    after_hits := after_hits + 1
++                    order := order * 10 + 3
++            continued_after := continued_after + 1
++        trace_after := order
++        actual_order_after := actual_order
++        if: first_calls != 1 || calls != 1 || later_calls != 0 || target_calls != 0 || actual_order_after != 12
++            return: 4
++        order := 0
++        actual_order := 0
++        if: 1
++            catch:
++                ProbeFailure:
++                    before_hits := before_hits + 1
++                    order := order * 10 + 3
++            if: before_hits = 0
++                Target\accept(firstActual(), signal(), laterActual())
++                skipped_before := skipped_before + 1
++            continued_before := continued_before + 1
++        trace_before := order
++        if: calls != 2 || inner_cleanup != 2 || outer_cleanup != 2
++            return: 1
++        if: first_calls != 2 || later_calls != 0 || target_calls != 0 || actual_order != 12
++            return: 5
++        if: after_hits != 1 || before_hits != 1 || skipped_after != 0 || skipped_before != 0 || unreachable != 0
++            return: 2
++        if: continued_after != 1 || continued_before != 1 || trace_after != 213 || trace_before != 213
++            return: 3
++        return: 0
++Target:
++    int: first
++    int: second
++    int: third
++    return: int
++    accept:
++        P5NamedExitContract\target_calls := P5NamedExitContract\target_calls + 1
++        return: first + second + third
+diff --git a/lmx-dev/kernel-draft/tests/p6-array-actual-contract.txt b/lmx-dev/kernel-draft/tests/p6-array-actual-contract.txt
+new file mode 100644
+index 000000000..d5e90c6c2
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p6-array-actual-contract.txt
+@@ -0,0 +1,109 @@
++# P5 native regression for one Array value per written actual. Lower `P6ArrayActual\run`
++# with the ordinary draft module closure and execute the emitted program; success is 0.
++# The two anonymous Structures in the first call are separate source occurrences.
++P6ArrayActual:
++    A:
++        int: identity 11
++    B:
++        int: identity 22
++    Source:
++        []@: items [@A, @B]
++    Triple:
++        []@: first
++        []@: second
++        []@: third
++        return: int
++        method:
++            if: length(first) != 2U || length(second) != 2U || length(third) != 2U
++                return: 1
++            if: first[0] != @A || first[1] != @B || second[0] != @A || second[1] != @B || third[0] != @A || third[1] != @B
++                return: 2
++            if: @first[0] = @second[0] || @first[0] = @third[0] || @second[0] = @third[0]
++                return: 3
++            if: @first[1] = @second[1] || @first[1] = @third[1] || @second[1] = @third[1]
++                return: 4
++            @lmx: expected Records\value\type_of((cast: (@byte) @Source\items))
++            if: expected = 0 || Records\value\type_of((cast: (@byte) @first)) != expected || Records\value\type_of((cast: (@byte) @second)) != expected || Records\value\type_of((cast: (@byte) @third)) != expected
++                return: 5
++            return: 0
++    Links:
++        lmx: first
++        lmx: second
++        return: int
++        check:
++            if: first = 0 || second = 0 || first = second
++                return: 6
++            if: length(first) != 2U || length(second) != 2U
++                return: 7
++            if: first[0] != @A || first[1] != @B || second[0] != @A || second[1] != @B
++                return: 8
++            return: 0
++    Matrix:
++        lmx: linked
++        []@: copied
++        return: int
++        check:
++            if: linked != @Source\items || length(linked) != 2U || length(copied) != 2U
++                return: 9
++            if: linked[0] != @A || copied[0] != @A || linked[1] != @B || copied[1] != @B
++                return: 10
++            if: @linked[0] = @copied[0] || @linked[1] = @copied[1]
++                return: 11
++            Source\items[0] := @B
++            if: linked[0] != @B || copied[0] != @A || linked[1] != @B || copied[1] != @B
++                return: 12
++            return: 0
++    Later:
++        int: calls 0
++        return: int
++        change:
++            calls := calls + 1
++            Source\items[0] := @B
++            return: 7
++        verify:
++            Source\items[0] := @A
++            int: outcome Snapshot\check(Source\items change())
++            if: outcome != 0
++                return: outcome
++            if: calls != 1
++                return: 18
++            return: 0
++    Snapshot:
++        []@: copied
++        int: later
++        return: int
++        check:
++            if: later != 7 || copied[0] != @A || copied[1] != @B || Source\items[0] != @B
++                return: 13
++            if: @copied[0] = @Source\items[0]
++                return: 14
++            return: 0
++    return: int
++    run:
++        @lmx: originalA @A
++        @lmx: originalB @B
++        @lmx: parentA originalA\parent
++        @lmx: parentB originalB\parent
++        @lmx: typeA Records\value\type_of((cast: (@byte) originalA))
++        @lmx: typeB Records\value\type_of((cast: (@byte) originalB))
++        if: originalA = originalB || parentA != @P6ArrayActual || parentB != @P6ArrayActual || typeA = 0 || typeB = 0
++            return: 15
++        int: triple Triple\method(@(@A, @B) @(@A, @B) [@A, @B])
++        if: triple != 0
++            return: triple
++        int: links Links\check(@(@A, @B) @(@A, @B))
++        if: links != 0
++            return: links
++        int: matrix Matrix\check(Source\items Source\items)
++        if: matrix != 0
++            return: matrix
++        int: snapshot Later\verify()
++        if: snapshot != 0
++            return: snapshot
++        if: originalA != @A || originalB != @B || originalA\parent != parentA || originalB\parent != parentB
++            return: 16
++        if: Records\value\type_of((cast: (@byte) originalA)) != typeA || Records\value\type_of((cast: (@byte) originalB)) != typeB
++            return: 19
++        if: A\identity != 11 || B\identity != 22 || Source\items[0] != @B || Source\items[1] != @B
++            return: 17
++        return: 0
+diff --git a/lmx-dev/kernel-draft/tests/p6_address_reach_contract.lm2 b/lmx-dev/kernel-draft/tests/p6_address_reach_contract.lm2
+new file mode 100644
+index 000000000..92a4a582e
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p6_address_reach_contract.lm2
+@@ -0,0 +1,26 @@
++# P6 selected-address reach contract. This is source-only and is not registered
++# as a kernel-draft case. The permanent P5 fixtures remain the translation
++# examples in translation-entries.txt and translation-program.txt.
++#
++# Selecting only @Case\keep must retain this method and its ordinary DATA,
++# but must not reach BadMethod merely because its address is stored in `saved`.
++# The entry-list acceptance cases are [@Case\keep] (L1, run result 42) and
++# [@Case\keep, @Case\BadMethod] (unknowncall reached through BadMethod, not
++# B1 on keep). Passing @Case\BadMethod to a compatible @Signature likewise
++# admits an address without reaching CODE. An explicit direct call to
++# Case\BadMethod must reach and fail at Missing; directBad is that standalone
++# selected-entry source pattern. An incompatible @Signature must refuse at
++# admission without making that call. Entry-list and signature checks await
++# the public receiver runner; this file adds no sys fixture or registry entry.
++
++Case:
++    return: int
++    keep:
++        []@: saved [@Case\BadMethod]
++        if: length(saved) != 1U || saved[0] != @Case\BadMethod
++            return: 41
++        return: 42
++    directBad:
++        return: Case\BadMethod()
++    BadMethod:
++        return: Missing\value()
+diff --git a/lmx-dev/kernel-draft/tests/p6_array_local_values.lm2 b/lmx-dev/kernel-draft/tests/p6_array_local_values.lm2
+new file mode 100644
+index 000000000..6089f9718
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p6_array_local_values.lm2
+@@ -0,0 +1,42 @@
++# Regression for the ordinary local Array constructor, independent of sys receivers.
++# Both source Structures keep their identities and physical parents. The second
++# initializer evaluates its element producers once, in source order.
++P6ArrayLocalValues:
++    A:
++        int: identity 11
++    B:
++        int: identity 22
++    Trace:
++        int: order 0
++    Sources:
++        return: @
++        first:
++            Trace\order := Trace\order * 10 + 1
++            return: @A
++        second:
++            Trace\order := Trace\order * 10 + 2
++            return: @B
++    ---
++    return: int
++    run:
++        @lmx: original_a @A
++        @lmx: original_b @B
++        @lmx: parent_a original_a\parent
++        @lmx: parent_b original_b\parent
++        []@: direct [@A, @B]
++        []@: produced [Sources\first(), Sources\second()]
++        if: length(direct) != 2U || length(produced) != 2U
++            return: 1
++        if: direct[0] != original_a || direct[1] != original_b
++            return: 2
++        if: produced[0] != original_a || produced[1] != original_b
++            return: 3
++        if: @direct[0] = @produced[0] || @direct[1] = @produced[1]
++            return: 4
++        if: Trace\order != 12
++            return: 5
++        if: original_a\parent != parent_a || original_b\parent != parent_b
++            return: 6
++        if: A\identity != 11 || B\identity != 22
++            return: 7
++        return: 0
+diff --git a/lmx-dev/kernel-draft/tests/p6_binding_address_trace.lm2 b/lmx-dev/kernel-draft/tests/p6_binding_address_trace.lm2
+new file mode 100644
+index 000000000..432353dde
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p6_binding_address_trace.lm2
+@@ -0,0 +1,126 @@
++include: "<stddef.h>"
++
++# Diagnostic entry, not an acceptance case. It prints and checks the retained
++# Binding stack on the currently observed S9 without changing the production walk.
++P6BindingAddressTrace:
++    return: int
++    run:
++        @char: source "A:\n    int: value 1\nB:\n    int: value 2\nTarget:\n    []@: values\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        return: Target\\run(@(@A, @B))\n"
++        @KernelArena: arena Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: outcome 2
++        if: Types\arena_to_int\start(arena) = 0
++            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document != 0
++                outcome := P6BindingAddressTrace\arena_document_to_int\check(arena document)
++                Parser\document\close(document)
++        Arena\arena\release(arena)
++        return: outcome
++    ---
++    arena_document_to_int:
++        @KernelArena: arena
++        @P0Document: document
++        return: int
++        check:
++            if: document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
++                return: 4
++            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena document\root)
++            if: group = 0
++                return: 5
++            @lmx: code BindingCheck\arena_group\method(arena group)
++            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
++            if: code = 0 || roots = 0
++                return: 6
++            @@: entries (cast: (@@) roots\storage)
++            entries[0] := (cast: (@) document\root)
++            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
++            if: walk = 0
++                return: 7
++            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++            if: refusal = 0
++                Binding\walk_to_int\release(walk)
++                return: 8
++            int: outcome P6BindingAddressTrace\arena_group_code_walk_refusal_to_int\trace(arena group code walk refusal)
++            Binding\walk_to_int\release(walk)
++            Memory\address\free(refusal\path)
++            Memory\address\free(refusal)
++            return: outcome
++    ---
++    arena_group_code_walk_refusal_to_int:
++        @KernelArena: arena
++        @lmx: group
++        @lmx: code
++        @BindingWalk: walk
++        @BindingRefusal: refusal
++        return: int
++        trace:
++            int: outcome Binding\walk_group_code_refusal_work_to_int\bind(walk group code refusal 0)
++            Platform\text_code\line("binding outcome" outcome)
++            Platform\text_code\line("binding depth" (cast: (int) walk\depth))
++            if: refusal\rule != 0
++                Platform\text\line("refusal rule")
++                Platform\text\line(refusal\rule)
++            if: refusal\slot != 0
++                @lmx: refused_head Names\arena_slot\lookup(arena refusal\slot)
++                if: refused_head != 0
++                    Platform\text\line("refusal slot head")
++                    Platform\text_count\line((cast: (@char) refused_head\storage) length(refused_head))
++            size_t: i 0U
++            while: i <= walk\depth
++                @BindingFrame: row walk\frames + i
++                Platform\text_code\line("frame" (cast: (int) i))
++                Platform\text_code\line("class" row\class)
++                Platform\text_code\line("members" row\members)
++                Platform\text_code\line("opening" row\opening)
++                Platform\text_code\line("next" (cast: (int) row\next))
++                if: row\list != 0 && row\next != 0U && row\next <= length(row\list)
++                    @@: current (cast: (@@) row\list\storage) + (row\next - 1U)
++                    @lmx: current_name Names\arena_slot\lookup(arena current)
++                    if: current_name != 0
++                        Platform\text\line("current slot name")
++                        Platform\text_count\line((cast: (@char) current_name\storage) length(current_name))
++                if: row\opener != 0 && row\placed != 0
++                    size_t: place Binding\arena_list_slot_to_size_t\index(arena row\placed row\opener)
++                    Platform\text_code\line("opener index" (cast: (int) place))
++                    @lmx: head Names\arena_slot\lookup(arena row\opener)
++                    if: head != 0
++                        Platform\text\line("opener head")
++                        Platform\text_count\line((cast: (@char) head\storage) length(head))
++                i := i + 1U
++            if: outcome != 1 || refusal\rule = 0 || Memory\left_right_count\compare(refusal\rule "S9" 3U) != 0
++                return: 9
++            if: walk\coded != 1 || walk\depth != 3U
++                return: 10
++            @BindingFrame: outer walk\frames
++            @BindingFrame: returned walk\frames + 1U
++            @BindingFrame: call walk\frames + 2U
++            @BindingFrame: address walk\frames + 3U
++            if: outer\list != code || outer\class != Binding\classes\plain || outer\members != 0 || outer\opening != 0 || outer\opener != 0
++                return: 11
++            if: returned\class != Binding\classes\plain || returned\members != 0 || returned\opening != Binding\openings\frame || returned\placed != code || returned\opener = 0
++                return: 12
++            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena returned\opener) "return") = 0 || (cast: (@lmx) \returned\opener) != returned\list
++                return: 13
++            if: call\class != Binding\classes\actuals || call\members != 0 || call\opening != Binding\openings\frame || call\placed != returned\list || call\opener = 0
++                return: 14
++            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena call\opener) "run") = 0 || (cast: (@lmx) \call\opener) != call\list
++                return: 15
++            if: length(returned\list) < 3U
++                return: 16
++            @@: outer_fields (cast: (@@) returned\list\storage)
++            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena outer_fields) "Target") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena outer_fields + 1U) "\\") = 0 || call\opener != outer_fields + 2U
++                return: 17
++            if: address\class != Binding\classes\declaring || address\members != 0 || address\opening != Binding\openings\frame || address\placed != call\list || address\opener = 0 || address\next != 1U
++                return: 18
++            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena address\opener) "@") = 0 || (cast: (@lmx) \address\opener) != address\list
++                return: 19
++            if: length(call\list) != 1U || address\opener != (cast: (@@) call\list\storage) || length(address\list) != 2U
++                return: 20
++            @@: address_fields (cast: (@@) address\list\storage)
++            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena address_fields) "@A") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena address_fields + 1U) "@B") = 0
++                return: 21
++            if: refusal\slot != address\opener || Binding\walk_slot_to_ref_slot\anchored(walk refusal\slot) != address\opener
++                return: 22
++            Platform\text\line("binding address S9 trace: PASS")
++            return: 0
+diff --git a/lmx-dev/kernel-draft/tests/p6_binding_deferred.lm2 b/lmx-dev/kernel-draft/tests/p6_binding_deferred.lm2
+new file mode 100644
+index 000000000..f0e43b73f
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p6_binding_deferred.lm2
+@@ -0,0 +1,109 @@
++include: "<stddef.h>"
++
++# Component test only: no role provider or child walk is installed here.
++P6BindingDeferredCheck:
++    return: int
++    run:
++        @char: source "probe:\n    return: int\n    run:\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n        return: 0\n"
++        @KernelArena: arena Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: result 2
++        if: Types\arena_to_int\start(arena) = 0
++            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document != 0
++                if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
++                    result := P6BindingDeferredCheck\arena_root_to_int\check(arena document\root)
++                Parser\document\close(document)
++        Arena\arena\release(arena)
++        if: result = 0
++            Platform\text\line("binding deferred refusal: PASS")
++        return: result
++    ---
++    arena_root_to_int:
++        @KernelArena: arena
++        @lmx: root
++        return: int
++        check:
++            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
++            if: group = 0
++                return: 3
++            @lmx: code BindingCheck\arena_group\method(arena group)
++            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
++            if: code = 0 || roots = 0 || length(code) < 11U
++                return: 4
++            @@: slots (cast: (@@) roots\storage)
++            slots[0] := (cast: (@) root)
++            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
++            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++            int: result 5
++            if: walk != 0 && work != 0 && refusal != 0
++                walk\work := work,
++                walk\code := code,
++                walk\group := group,
++                walk\coded := 1
++                @BindingFrame: frame walk\frames
++                frame\list := code,
++                frame\class := Binding\classes\plain
++                Binding\walk_frame_to_int\clear(frame)
++                if: Binding\walk_row_to_int\reserved(walk frame) = 0
++                    result := P6BindingDeferredCheck\walk_work_refusal_to_int\exercise(walk work refusal)
++            if: walk != 0
++                Binding\walk_to_int\release(walk)
++            if: work != 0
++                Memory\address\free(work\items)
++            if: refusal != 0
++                Memory\address\free(refusal\path)
++            Memory\address\free(work)
++            Memory\address\free(refusal)
++            return: result
++    ---
++    walk_work_refusal_to_int:
++        @BindingWalk: walk
++        @BindingWork: work
++        @BindingRefusal: refusal
++        return: int
++        exercise:
++            size_t: first walk\frames[0]\first
++            size_t: row walk\frames[0]\row
++            @lmx: code walk\code
++            size_t: fields walk\field_count
++            size_t: i 0U
++            while: i < 10U
++                if: Binding\walk_frame_index_to_int\defer(walk 0U i) != 0
++                    return: 6
++                i := i + 1U
++            if: walk\deferred_count != 10U || walk\deferred_room < 10U || walk\list_count != 1U || walk\field_count != fields || walk\result_count != 0U || work\count != 0U || work\matched != 0U || work\nodes != 0U || work\known != 0U
++                return: 7
++            i := 0U
++            while: i < 10U
++                @@: original (cast: (@@) code\storage) + i
++                @BindingDeferred: item walk\deferred + i
++                if: item\slot != original || item\container != code || item\lexical_code != code || item\list != row || item\coded != 1 || item\state != Binding\deferred_state\pending || item\role != Binding\deferred_role\unknown || item\address_use != Binding\deferred_address\unknown || walk\fields[first + i]\deferred != i + 1U
++                    return: 8
++                i := i + 1U
++            if: Binding\walk_frame_index_to_int\defer(walk 0U 0U) != 1 || Binding\walk_frame_index_to_int\defer(walk 0U length(code)) != 1
++                return: 9
++            # An artificial maximum count exercises overflow rollback, not allocator failure.
++            size_t: old_count walk\deferred_count
++            size_t: old_room walk\deferred_room
++            walk\deferred_count := (cast: (size_t) -1),
++            walk\deferred_room := (cast: (size_t) -1)
++            int: overflow Binding\walk_frame_index_to_int\defer(walk 0U 10U)
++            walk\deferred_count := old_count,
++            walk\deferred_room := old_room
++            if: overflow != -1 || walk\fields[first + 10U]\deferred != 0U || work\count != 0U || walk\result_count != 0U
++                return: 10
++            @@: expected (cast: (@@) code\storage)
++            if: Binding\walk_refusal_to_int\ready(walk refusal) != 1 || refusal\slot != expected || Memory\left_right_count\compare(refusal\rule "role_unsupported" 17U) != 0
++                return: 11
++            @ExpressionWalk: expression Expression\binding_to_ref_walk\make(walk)
++            if: expression = 0
++                return: 12
++            int: grouped Expression\walk_refusal_to_int\group(expression refusal)
++            int: result 0
++            if: grouped != 1 || refusal\slot != expected || Memory\left_right_count\compare(refusal\rule "role_unsupported" 17U) != 0 || expression\nodes != 0 || expression\lists != 0 || expression\node_count != 0U || expression\root_count != 0U || walk\result_count != 0U || work\count != 0U || work\matched != 0U || work\nodes != 0U || work\known != 0U || walk\deferred_count != old_count
++                result := 13
++            Expression\walk_to_int\release(expression)
++            return: result
+diff --git a/lmx-dev/kernel-draft/tests/p6_binding_provisional.lm2 b/lmx-dev/kernel-draft/tests/p6_binding_provisional.lm2
+new file mode 100644
+index 000000000..172afff9a
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p6_binding_provisional.lm2
+@@ -0,0 +1,248 @@
++include: "<stddef.h>"
++
++# Only the outer grouping is exercised. It is not a successful ROLE subwalk or translation.
++P6BindingProvisionalCheck:
++    return: int
++    run:
++        @char: source "A:\n    int: mark 1\nB:\n    int: mark 2\nTarget:\n    []@: first\n    []@: second\n    []@: third\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        return: Target\\run(@(@A, @B), @(@A, @B), [@A, @B])\n"
++        @KernelArena: arena Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: result 2
++        if: Types\arena_to_int\start(arena) = 0
++            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document != 0
++                if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
++                    result := P6BindingProvisionalCheck\arena_root_to_int\check(arena document\root)
++                Parser\document\close(document)
++        Arena\arena\release(arena)
++        if: result = 0
++            Platform\text\line("binding provisional outer: PASS")
++        return: result
++    ---
++    arena_root_to_int:
++        @KernelArena: arena
++        @lmx: root
++        return: int
++        check:
++            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
++            if: group = 0
++                return: 3
++            @lmx: code BindingCheck\arena_group\method(arena group)
++            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
++            if: code = 0 || roots = 0
++                return: 4
++            @@: entries (cast: (@@) roots\storage)
++            entries[0] := (cast: (@) root)
++            @BindingWalk: binding Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
++            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++            int: result 5
++            if: binding != 0 && work != 0 && refusal != 0
++                int: bound Binding\walk_group_code_refusal_work_to_int\provisional(binding group code refusal work)
++                if: bound = 0 && binding\provisional = 1 && binding\deferred_count = 2U
++                    result := P6BindingProvisionalCheck\binding_work_refusal_to_int\grouped(binding work refusal)
++                    if: result = 0
++                        result := P6BindingProvisionalCheck\arena_roots_code_slot_to_int\translation(arena roots code binding\deferred[0]\slot)
++            if: binding != 0
++                Binding\walk_to_int\release(binding)
++            if: work != 0
++                Memory\address\free(work\items)
++            if: refusal != 0
++                Memory\address\free(refusal\path)
++            Memory\address\free(work)
++            Memory\address\free(refusal)
++            return: result
++    ---
++    arena_roots_code_slot_to_int:
++        @KernelArena: arena
++        @lmx: roots
++        @lmx: code
++        @@: slot
++        return: int
++        translation:
++            @TranslationJob: job Translation\arena_roots_target_entries_count_to_ref_job\open(arena roots 0 (cast: (@@) @code) 1U)
++            if: job = 0
++                Platform\text\line("translation open refused")
++                return: 27
++            int: outcome Translation\job_to_int\calls(job)
++            int: result 0
++            @BindingRefusal: refusal job\refusal
++            if: outcome != 1 || job\failed = 0 || job\finished != 0 || job\cursor != 1U || job\work\count != 1U || job\unit\method_count != 0U
++                result := 28
++            if: refusal = 0 || refusal\rule = 0 || refusal\slot != slot
++                result := 29
++            else:
++                if: Memory\text\measure(refusal\rule) != 22U || Memory\left_right_count\compare(refusal\rule "array_address_lowering" 22U) != 0
++                    result := 30
++            if: job\unit\methods_text = 0 || job\unit\methods_text\used != 0U || Translation\job_to_int\finish(job) = 0
++                result := 31
++            if: result != 0
++                Platform\text_code\line("translation outcome" outcome)
++                Platform\text_code\line("translation refusal slot matches" (cast: (int) (refusal != 0 && refusal\slot = slot)))
++                if: refusal != 0 && refusal\rule != 0
++                    Platform\text\line(refusal\rule)
++                if: refusal != 0 && refusal\slot != 0
++                    @lmx: name Names\arena_slot\lookup(arena refusal\slot)
++                    if: name != 0
++                        Platform\text_count\line((cast: (@char) name\storage) length(name))
++            else:
++                Platform\text\line("translation array address lowering: expected refusal")
++            Translation\job\release(job)
++            return: result
++    ---
++    binding_work_refusal_to_int:
++        @BindingWalk: binding
++        @BindingWork: work
++        @BindingRefusal: refusal
++        return: int
++        grouped:
++            @ExpressionWalk: expression Expression\binding_to_ref_walk\make(binding)
++            if: expression = 0
++                return: 6
++            int: result 7
++            @@: first_formal 0
++            @@: second_formal 0
++            @@: third_formal 0
++            int: priority_status Expression\walk_words_to_int\priorities(expression refusal)
++            int: outer_status -1
++            if: priority_status = 0
++                outer_status := Expression\walk_refusal_to_int\provisional_outer(expression refusal)
++            if: priority_status != 0 || outer_status != 0
++                Platform\text_code\line("provisional priorities" priority_status)
++                Platform\text_code\line("provisional outer" outer_status)
++                if: refusal\rule != 0
++                    Platform\text\line(refusal\rule)
++                if: refusal\slot != 0
++                    @lmx: refused_name Names\arena_slot\lookup(binding\arena refusal\slot)
++                    if: refused_name != 0
++                        Platform\text_count\line((cast: (@char) refused_name\storage) length(refused_name))
++                P6BindingProvisionalCheck\binding_expression_to_int\trace(binding expression)
++            if: priority_status = 0 && outer_status = 0
++                result := P6BindingProvisionalCheck\binding_expression_work_to_int\assert_outer(binding expression work)
++                if: result = 0
++                    first_formal := Expression\walk_deferred_to_ref_slot\formal(expression 0U),
++                    second_formal := Expression\walk_deferred_to_ref_slot\formal(expression 1U),
++                    third_formal := Expression\walk_slot_to_ref_formal\square_element(expression binding\addresses[0]\source)
++                    if: first_formal = 0 || second_formal = 0 || third_formal = 0 || Expression\walk_slot_to_ref_formal\square_element(expression binding\addresses[1]\source) != third_formal || LowerSynth\arena_slot_to_int\array(binding\arena first_formal) = 0 || LowerSynth\arena_slot_to_int\array(binding\arena second_formal) = 0 || LowerSynth\arena_slot_to_int\array(binding\arena third_formal) = 0
++                        result := 15
++                if: result = 0
++                    if: Expression\walk_refusal_to_int\group(expression refusal) != 1 || refusal\slot != binding\deferred[0]\slot || Memory\left_right_count\compare(refusal\rule "role_unsupported" 17U) != 0
++                        result := 8
++            Expression\walk_to_int\release(expression)
++            if: result = 0
++                # All formal pointers are saved while outer grouping is alive. Attaching changes list_count.
++                if: Binding\walk_index_formal_to_int\confirm_square(binding 0U third_formal) != 0 || Binding\walk_index_formal_to_int\confirm_square(binding 1U third_formal) != 0
++                    return: 23
++                if: Binding\walk_index_formal_to_int\attach_array(binding 0U first_formal) != 0 || Binding\walk_index_formal_to_int\attach_array(binding 1U second_formal) != 0
++                    return: 16
++                if: binding\deferred[0]\state != Binding\deferred_state\attached || binding\deferred[1]\state != Binding\deferred_state\attached || binding\deferred[0]\formal != first_formal || binding\deferred[1]\formal != second_formal
++                    return: 17
++                # Binding readiness alone does not perform final Expression, Typing or Admission.
++                if: Binding\walk_refusal_to_int\ready(binding refusal) != 0
++                    return: 18
++                result := P6BindingProvisionalCheck\binding_refusal_to_int\final_grouping(binding refusal)
++            return: result
++    ---
++    binding_expression_to_int:
++        @BindingWalk: binding
++        @ExpressionWalk: expression
++        return: int
++        trace:
++            size_t: row 0U
++            while: row < binding\list_count
++                if: binding\lists[row]\class = Binding\classes\actuals || binding\lists[row]\squared != 0
++                    Platform\text_code\line("trace row" (cast: (int) row))
++                    Platform\text_code\line("trace class" binding\lists[row]\class)
++                    Platform\text_code\line("trace square" binding\lists[row]\squared)
++                    Platform\text_code\line("trace opening" binding\lists[row]\opening)
++                    Platform\text_code\line("trace roots" (cast: (int) expression\lists[row]\count))
++                    size_t: owner expression\lists[row]\owner
++                    Platform\text_code\line("trace owner" (cast: (int) owner))
++                    if: owner != 0U && owner <= expression\node_count
++                        Platform\text_code\line("trace owner form" expression\nodes[owner - 1U]\form)
++                    size_t: at 0U
++                    while: at < binding\lists[row]\count
++                        @BindingField: field binding\fields + binding\lists[row]\first + at
++                        @lmx: name Names\arena_slot\lookup(binding\arena field\slot)
++                        Platform\text_code\line("trace field index" (cast: (int) at))
++                        Platform\text_code\line("trace field class" field\class)
++                        Platform\text_code\line("trace field after" field\after)
++                        Platform\text_code\line("trace field deferred" (cast: (int) field\deferred))
++                        if: name != 0
++                            Platform\text_count\line((cast: (@char) name\storage) length(name))
++                        at := at + 1U
++                row := row + 1U
++            return: 0
++    ---
++    binding_refusal_to_int:
++        @BindingWalk: binding
++        @BindingRefusal: refusal
++        return: int
++        final_grouping:
++            refusal\rule := 0,
++            refusal\slot := 0
++            @ExpressionWalk: final Expression\binding_to_ref_walk\make(binding)
++            if: final = 0
++                Platform\text\line("final grouping allocation refused")
++                return: 25
++            int: outcome Expression\walk_words_to_int\priorities(final refusal)
++            if: outcome = 0
++                outcome := Expression\walk_refusal_to_int\group(final refusal)
++            if: outcome = 0
++                Platform\text\line("final grouping: PASS")
++                outcome := Typing\walk_to_int\analyse(final)
++                if: outcome = 0
++                    Platform\text\line("final typing: PASS")
++                else:
++                    Platform\text_code\line("final typing refusal" outcome)
++            else:
++                Platform\text_code\line("final grouping refusal" outcome)
++            if: outcome != 0 && refusal\rule != 0
++                Platform\text\line(refusal\rule)
++            Expression\walk_to_int\release(final)
++            if: outcome != 0
++                return: 26
++            return: 0
++    ---
++    binding_expression_work_to_int:
++        @BindingWalk: binding
++        @ExpressionWalk: expression
++        @BindingWork: work
++        return: int
++        assert_outer:
++            if: work\count != 1U || binding\provisional_address_unresolved != 0 || binding\address_count != 2U
++                return: 9
++            size_t: i 0U
++            while: i < binding\list_count
++                if: binding\lists[i]\class = Binding\classes\actuals && expression\lists[i]\count = 3U
++                    size_t: first expression\lists[i]\first
++                    size_t: a Expression\walk_node_to_size_t\unwrapped(expression expression\roots[first])
++                    size_t: b Expression\walk_node_to_size_t\unwrapped(expression expression\roots[first + 1U])
++                    size_t: c Expression\walk_node_to_size_t\unwrapped(expression expression\roots[first + 2U])
++                    if: a = 0U || b = 0U || c = 0U
++                        return: 10
++                    if: expression\nodes[a - 1U]\slot != binding\deferred[0]\slot || expression\nodes[b - 1U]\slot != binding\deferred[1]\slot || expression\nodes[c - 1U]\slot = binding\deferred[0]\slot || expression\nodes[c - 1U]\slot = binding\deferred[1]\slot
++                        return: 11
++                    if: expression\actuals[first]\place != 1U || expression\actuals[first + 1U]\place != 2U || expression\actuals[first + 2U]\place != 3U
++                        return: 12
++                    size_t: owner expression\lists[i]\owner
++                    if: owner = 0U || owner > expression\node_count
++                        return: 19
++                    @BindingResult: target Binding\walk_slot_to_ref_result\result(binding expression\nodes[owner - 1U]\slot)
++                    if: target = 0
++                        return: 20
++                    @@: expected_first Binding\walk_result_size_t_to_ref\formal(binding target 0U)
++                    @@: expected_second Binding\walk_result_size_t_to_ref\formal(binding target 1U)
++                    @@: expected_third Binding\walk_result_size_t_to_ref\formal(binding target 2U)
++                    if: expected_first = 0 || expected_second = 0 || expected_third = 0 || expected_first = expected_second
++                        return: 21
++                    if: Expression\walk_deferred_to_ref_slot\formal(expression 0U) != expected_first || Expression\walk_deferred_to_ref_slot\formal(expression 1U) != expected_second || Expression\walk_deferred_to_ref_slot\formal(expression 2U) != 0
++                        return: 22
++                    if: binding\addresses[0]\state != Binding\address_state\pending || binding\addresses[1]\state != Binding\address_state\pending || binding\addresses[0]\source = binding\addresses[1]\source || Expression\walk_slot_to_ref_formal\square_element(expression binding\addresses[0]\source) != expected_third || Expression\walk_slot_to_ref_formal\square_element(expression binding\addresses[1]\source) != expected_third
++                        return: 24
++                    if: binding\deferred[0]\state != Binding\deferred_state\pending || binding\deferred[1]\state != Binding\deferred_state\pending || binding\deferred[0]\role != Binding\deferred_role\unknown || binding\deferred[1]\role != Binding\deferred_role\unknown
++                        return: 13
++                    return: 0
++                i := i + 1U
++            return: 14
+diff --git a/lmx-dev/kernel-draft/tests/p6_binding_single.lm2 b/lmx-dev/kernel-draft/tests/p6_binding_single.lm2
+new file mode 100644
+index 000000000..547c25abe
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p6_binding_single.lm2
+@@ -0,0 +1,58 @@
++include: "<stddef.h>"
++
++# The selected method has one Array formal and one unambiguous address group.
++# The current P5 graph-address materializer is deliberately not claimed here.
++P6BindingSingleCheck:
++    return: int
++    run:
++        @char: source "A:\n    int: mark 1\nB:\n    int: mark 2\nTarget:\n    []@: first\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        return: Target\\run(@(@A, @B))\n"
++        @KernelArena: arena Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: result 2
++        if: Types\arena_to_int\start(arena) = 0
++            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document != 0
++                if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
++                    result := P6BindingSingleCheck\arena_root_to_int\check(arena document\root)
++                Parser\document\close(document)
++        Arena\arena\release(arena)
++        return: result
++    ---
++    arena_root_to_int:
++        @KernelArena: arena
++        @lmx: root
++        return: int
++        check:
++            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
++            if: group = 0
++                return: 3
++            @lmx: code BindingCheck\arena_group\method(arena group)
++            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
++            if: code = 0 || roots = 0
++                return: 4
++            @@: entries (cast: (@@) roots\storage)
++            entries[0] := (cast: (@) root)
++            @TranslationJob: job Translation\arena_roots_target_entries_count_to_ref_job\open(arena roots 0 (cast: (@@) @code) 1U)
++            if: job = 0
++                return: 5
++            int: outcome Translation\job_to_int\calls(job)
++            int: result 0
++            if: outcome != 1 || job\failed = 0 || job\unit\method_count != 0U || job\work\count != 1U || job\refusal = 0 || job\refusal\rule = 0
++                result := 6
++            else:
++                if: Memory\text\measure(job\refusal\rule) != 22U || Memory\left_right_count\compare(job\refusal\rule "array_address_lowering" 22U) != 0
++                    result := 7
++            if: result != 0
++                Platform\text_code\line("single address outcome" outcome)
++                if: job\refusal != 0 && job\refusal\rule != 0
++                    Platform\text\line(job\refusal\rule)
++                    if: job\refusal\slot != 0
++                        @lmx: name Names\arena_slot\lookup(arena job\refusal\slot)
++                        if: name != 0
++                            Platform\text_count\line((cast: (@char) name\storage) length(name))
++            else:
++                Platform\text\line("single address group: expected P5 refusal")
++            Translation\job\release(job)
++            return: result
++    ---
+diff --git a/lmx-dev/kernel-draft/tests/p6_binding_square_trace.lm2 b/lmx-dev/kernel-draft/tests/p6_binding_square_trace.lm2
+new file mode 100644
+index 000000000..aeed90701
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p6_binding_square_trace.lm2
+@@ -0,0 +1,71 @@
++include: "<stddef.h>"
++
++# A diagnostic of the ordinary Binding work queue, not a P6 acceptance test.
++P6BindingSquareTrace:
++    return: int
++    run:
++        @char: source "A:\n    int: mark 1\nB:\n    int: mark 2\nTarget:\n    []@: first\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        return: Target\\run([@A, @B])\n"
++        @KernelArena: arena Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: result 2
++        if: Types\arena_to_int\start(arena) = 0
++            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document != 0
++                if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
++                    result := P6BindingSquareTrace\arena_root_to_int\check(arena document\root)
++                Parser\document\close(document)
++        Arena\arena\release(arena)
++        return: result
++    ---
++    arena_root_to_int:
++        @KernelArena: arena
++        @lmx: root
++        return: int
++        check:
++            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena root)
++            if: group = 0
++                return: 3
++            @lmx: code BindingCheck\arena_group\method(arena group)
++            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
++            if: code = 0 || roots = 0
++                return: 3
++            @@: entries (cast: (@@) roots\storage)
++            entries[0] := (cast: (@) root)
++            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
++            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
++            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
++            int: result 4
++            if: walk != 0 && work != 0 && refusal != 0
++                int: bound Binding\walk_group_code_refusal_work_to_int\bind(walk group code refusal work)
++                Platform\text_code\line("square ordinary binding" bound)
++                Platform\text_code\line("square work count" (cast: (int) work\count))
++                if: refusal\rule != 0
++                    Platform\text\line(refusal\rule)
++                if: bound = 0
++                    result := 0
++                    size_t: at 0U
++                    while: at < work\count
++                        @lmx: item (cast: (@lmx) work\items[at])
++                        if: item != 0 && item\parent != 0
++                            @lmx: parent item\parent
++                            @@: cells (cast: (@@) parent\storage)
++                            size_t: index 0U
++                            while: index < length(parent)
++                                if: (cast: (@lmx) cells[index]) = item
++                                    @lmx: name Names\arena_slot\lookup(arena cells + index)
++                                    if: name != 0
++                                        Platform\text_count\line((cast: (@char) name\storage) length(name))
++                                    break
++                                index := index + 1U
++                        at := at + 1U
++            if: walk != 0
++                Binding\walk_to_int\release(walk)
++            if: work != 0
++                Memory\address\free(work\items)
++            if: refusal != 0
++                Memory\address\free(refusal\path)
++            Memory\address\free(work)
++            Memory\address\free(refusal)
++            return: result
++    ---

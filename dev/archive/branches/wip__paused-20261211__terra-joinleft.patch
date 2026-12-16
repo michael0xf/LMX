@@ -1,0 +1,2213 @@
+# branch wip/paused-20261211/terra-joinleft, origin/wip/paused-20261211/terra-joinleft tip a0c70780b5c211d7a32f0ed761f15f9c344d03e3 date 2026-12-11 merge-base afd2be58cba83db9a2a056dbc217131a83a4fed3
+diff --git a/lmx-dev/bootstrap/check_kernel_draft.py b/lmx-dev/bootstrap/check_kernel_draft.py
+index 7cf3a69dd..61e53f522 100644
+--- a/lmx-dev/bootstrap/check_kernel_draft.py
++++ b/lmx-dev/bootstrap/check_kernel_draft.py
+@@ -49,11 +49,15 @@ CASES = {
+     "base": "DraftChecks\\run",
+     "physical": "PhysicalCheck\\run",
+     "names": "NamesCheck\\run",
++    "names_joinleft": "NamesJoinLeftCheck\\run",
+     "conversions": "ConversionCheck\\run",
+     "lexer": "LexerCheck\\run",
+     "parser_output": "ParserOutputCheck\\run",
+     "parser_stream": "ParserStreamCheck\\run",
+     "parser_set": "ParserSetCheck\\run",
++    "parser_joinleft": "ParserJoinLeftCheck\\run",
++    "p0_square_terminal": "P0SquareTerminalCheck\\run",
++    "p0_right_tail": "P0RightTailCheck\\run",
+     "parser_service": "ParserServiceCheck\\run",
+     "printer": "PrinterCheck\\run",
+     "parser_random": "ParserRandomCheck\\run",
+diff --git a/lmx-dev/kernel-draft/kernel/binding.lm2 b/lmx-dev/kernel-draft/kernel/binding.lm2
+index 47d01c113..71dc6825e 100644
+--- a/lmx-dev/kernel-draft/kernel/binding.lm2
++++ b/lmx-dev/kernel-draft/kernel/binding.lm2
+@@ -342,7 +342,17 @@ Binding:
+                     if: Binding\walk_row_to_int\reserved(walk top) != 0
+                         return: -1
+                 @lmx: here top\list
+-                if: top\next >= length(here)
++                size_t: limit length(here)
++                if: top\squared != 0
++                    int: view SquareParts\arena_square_end_to_int\view(arena here @limit)
++                    if: view = SquareParts\status\invalid
++                        @@: where top\opener
++                        if: here\storage != 0 && length(here) != 0U && length(here) <= (cast: (size_t) -1) / sizeof(@)
++                            where := (cast: (@@) here\storage) + (length(here) - 1U)
++                        walk\refusal\rule := "square_invalid",
++                        walk\refusal\slot := where
++                        return: 1
++                if: top\next >= limit
+                     if: walk\depth = 0U
+                         break
+                     walk\depth := walk\depth - 1U
+@@ -962,6 +972,13 @@ Binding:
+             @KernelArena: arena walk\arena
+             @lmx: word Names\arena_slot\lookup(arena slot)
+             int: outcome 0
++            # A selected occurrence after a known path needs its own ROLE and
++            # source-slot provider. Do not treat it as a free square while that
++            # provider is unavailable.
++            if: top\step != 0 && top\before_slot != 0 && SquareParts\arena_square_to_ref_slot\terminal(arena, (cast: (@lmx) \slot)) != 0
++                walk\refusal\rule := "occurrence_role_unsupported",
++                walk\refusal\slot := slot
++                return: 1
+             if: word != 0 && length(word) > 1U
+                 if: top\step != 0
+                     outcome := member()
+@@ -1033,6 +1050,15 @@ Binding:
+         stepping:
+             @KernelArena: arena walk\arena
+             @lmx: body (cast: (@lmx) \slot)
++            # The same selected occurrence can be the sole part of a call's
++            # composite head. Keep unknown/sys paths on their existing route.
++            @lmx: head Names\arena_slot\lookup(arena slot)
++            if: top\before_slot != 0 && head != 0 && Printer\arena_name\composite(arena head) != 0 && length(head) = 1U
++                @@: parts (cast: (@@) head\storage)
++                if: Printer\arena_place_square\square(arena parts) != 0 && SquareParts\arena_square_to_ref_slot\terminal(arena, (cast: (@lmx) \parts)) != 0
++                    walk\refusal\rule := "occurrence_role_unsupported",
++                    walk\refusal\slot := slot
++                    return: 1
+             if: top\pathats != 0
+                 size_t: first Binding\arena_list_at_to_size_t\after(arena body 0U)
+                 if: first < length(body)
+diff --git a/lmx-dev/kernel-draft/kernel/builder.lm2 b/lmx-dev/kernel-draft/kernel/builder.lm2
+index a9898cb3b..d1c24c45b 100644
+--- a/lmx-dev/kernel-draft/kernel/builder.lm2
++++ b/lmx-dev/kernel-draft/kernel/builder.lm2
+@@ -48,6 +48,8 @@ Builder:
+                         else:
+                             # a spelling the parser service read is this context's from here on
+                             @lmx: spelled Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage), length(name))
++                            if: spelled != 0 && spelled != name && Names\arena_slot_to_int\joined(arena slot) != 0
++                                spelled := Names\arena_base_to_ref_lmx\joinleft(arena spelled)
+                             if: spelled = 0 || (spelled != name && Names\arena_slot_record\rename(arena slot spelled) != 0)
+                                 failed := 1
+                             ---
+@@ -96,12 +98,18 @@ Builder:
+                 if: name = 0 || Records\value\type_of((cast: (@byte) slots[i])) != Types\arena_to_ref_lmx\structure(arena)
+                     i := i + 1U
+                     continue
+-                @lmx: type Builder\arena_head\type(arena name)
++                int: type_status 0
++                @lmx: type 0
+                 @lmx: declared 0
+                 @byte: record 0
+-                # a Frame after a \ ends a path, which the translator joins: it declares nothing
+-                if: type != 0 && (i = 0U || Admission\arena_value_name\step(arena, (cast: (@byte) slots[i - 1U]), Names\arena_slot\lookup(arena @slots[i - 1U])) = 0)
+-                    record := Builder\arena_body_type_out_name\record(arena, (cast: (@lmx) slots[i]), type, @declared)
++                # A selected path step is not a TYPE candidate, even if its
++                # terminal spelling is a system TYPE such as ]int.
++                if: i = 0U || Admission\arena_value_name\step(arena, (cast: (@byte) slots[i - 1U]), Names\arena_slot\lookup(arena @slots[i - 1U])) = 0
++                    type := Builder\arena_head_status_to_ref_lmx\classify(arena name @type_status)
++                    if: type_status != 0
++                        return: type_status
++                    if: type != 0
++                        record := Builder\arena_body_type_out_name\record(arena, (cast: (@lmx) slots[i]), type, @declared)
+                 if: record = 0
+                     if: Names\arena_structure_slot\register(arena, (cast: (@lmx) slots[i]), @slots[i]) != 0
+                         return: 1
+@@ -122,17 +130,58 @@ Builder:
+         @KernelArena: arena
+         @lmx: head
+         return: @lmx
+-        # the system TYPE a head writes: a name of the set, or one after @ and [...] of literal extents, the parts read
+-        # from the name outward; 0 for any other head
++        # Compatibility only: 0 conflates an unknown TYPE with an error. A
++        # production consumer that needs a reason calls classify with status.
+         type:
++            int: status 0
++            return: Builder\arena_head_status_to_ref_lmx\classify(arena head @status)
++    ---
++    arena_head_status_to_ref_lmx:
++        @KernelArena: arena
++        @lmx: head
++        @int: status
++        return: @lmx
++        # 0 for a known or genuinely unknown TYPE; 2 invalid square and 3
++        # failure to allocate the terminal's base. The caller must not treat
++        # either nonzero status as an unknown TYPE.
++        classify:
++            if: status = 0
++                return: 0
++            \status := 0
+             if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
+                 return: Builder\arena_word\base(arena head)
+             if: length(head) = 0U
+                 return: 0
+             @@: slots (cast: (@@) head\storage)
+             size_t: i length(head) - 1U
+-            @lmx: made Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
++            @lmx: made 0
++            # In the common square form the base is the ]word terminal of
++            # the final square, not another physical field of the head.
++            if: Builder\arena_slot_to_size_t\type_square(arena @slots[i]) != 0U
++                @lmx: tail 0
++                int: tail_status SquareParts\arena_square_output_to_int\base(arena, (cast: (@lmx) slots[i]), @tail)
++                if: tail_status = SquareParts\status\invalid || tail_status = SquareParts\status\allocation
++                    \status := tail_status
++                    return: 0
++                if: tail_status = 0
++                    made := Builder\arena_word\base(arena tail)
++                    i := length(head)
++            else:
++                made := Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
+             while: made != 0 && i > 0U
++                # @[m]T is a pointer to an Array of m T. Keep this part's
++                # pointer operation outside its own Array, then continue left.
++                size_t: square_kind Builder\arena_slot_to_size_t\type_square(arena @slots[i - 1U])
++                if: square_kind > 1U
++                    size_t: square_end 0U
++                    if: SquareParts\arena_square_end_to_int\view(arena, (cast: (@lmx) slots[i - 1U]), @square_end) = SquareParts\status\invalid
++                        \status := SquareParts\status\invalid
++                        return: 0
++                    made := Builder\arena_element_slots_count\array(arena made @slots[i - 1U] 1U)
++                    if: made != 0
++                        made := Builder\arena_type_count\pointers(arena made square_kind - 1U)
++                    i := i - 1U
++                    continue
+                 size_t: ats Builder\word\ats(Names\arena_slot\lookup(arena @slots[i - 1U]))
+                 if: ats != 0U
+                     made := Builder\arena_type_count\pointers(arena made ats)
+@@ -144,10 +193,33 @@ Builder:
+                     first := first - 1U
+                 if: first = i
+                     return: 0
++                size_t: check first
++                while: check < i
++                    size_t: square_end 0U
++                    if: SquareParts\arena_square_end_to_int\view(arena, (cast: (@lmx) slots[check]), @square_end) = SquareParts\status\invalid
++                        \status := SquareParts\status\invalid
++                        return: 0
++                    check := check + 1U
+                 made := Builder\arena_element_slots_count\array(arena, made, @slots[first], i - first)
+                 i := first
+             return: made
+     ---
++    arena_slot_to_size_t:
++        @KernelArena: arena
++        @@: slot
++        return: size_t
++        # One plus pointer count, only for the confirmed [ and @[ forms.
++        type_square:
++            if: Printer\arena_place_square\square(arena slot) = 0
++                return: 0U
++            @lmx: name Names\arena_slot\lookup(arena slot)
++            if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
++                return: 0U
++            size_t: ats Builder\word\ats(name)
++            if: ats > 1U || length(name) != ats + 1U || ((cast: (@char) name\storage)[ats]) != '['
++                return: 0U
++            return: ats + 1U
++    ---
+     arena_word:
+         @KernelArena: arena
+         @lmx: word
+@@ -223,10 +295,11 @@ Builder:
+         @lmx: square
+         return: @byte
+         extent:
+-            if: length(square) = 0U
++            size_t: count SquareParts\arena_square_to_size_t\index_count(arena square)
++            if: count = 0U
+                 return: Records\arena_description\intern(arena Types\arena_to_ref_lmx\absent_size(arena))
+             # an expression of records alone, [2 * 3] or [sizeof(int)], is a static integer, which the one grouper and Static read
+-            if: length(square) != 1U
++            if: count != 1U
+                 return: Extent\arena_square_to_ref_byte\folded(arena square)
+             @@: only (cast: (@@) square\storage)
+             @byte: written (cast: (@byte) only[0])
+diff --git a/lmx-dev/kernel-draft/kernel/extent.lm2 b/lmx-dev/kernel-draft/kernel/extent.lm2
+index 1213e23fb..502f75a6e 100644
+--- a/lmx-dev/kernel-draft/kernel/extent.lm2
++++ b/lmx-dev/kernel-draft/kernel/extent.lm2
+@@ -64,11 +64,26 @@ Extent:
+             result\slot := 0
+             @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena 0 0)
+             if: context = 0
++                result\state := Static\states\undefined,
++                result\rule := "extent_allocation"
+                 return: result\state
+             @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+             @ExpressionWalk: grouping 0
+-            if: refusal != 0 && Extent\walk_square_size_t_to_int\read(context square first) = 0
+-                grouping := Expression\binding_to_ref_walk\make(context)
++            int: read_status -1
++            if: refusal != 0
++                read_status := Extent\walk_square_size_t_to_int\read(context square first)
++                if: read_status = 0
++                    grouping := Expression\binding_to_ref_walk\make(context)
++                    if: grouping = 0
++                        read_status := -1
++            if: read_status < 0
++                result\state := Static\states\undefined,
++                result\rule := "extent_allocation"
++            if: read_status = 2
++                result\state := Static\states\undefined,
++                result\rule := "square_invalid"
++                if: square != 0 && Records\value\type_of((cast: (@byte) square)) = Types\arena_to_ref_lmx\structure(arena) && square\storage != 0 && length(square) != 0U && length(square) <= (cast: (size_t) -1) / sizeof(@)
++                    result\slot := (cast: (@@) square\storage) + (length(square) - 1U)
+             if: grouping != 0
+                 # a name that sys\priority is asked for and that is no sign is B10, which the value carries as the refusal that made it undefined
+                 int: asked Expression\walk_queries_to_int\queried(grouping refusal)
+@@ -76,10 +91,18 @@ Extent:
+                     result\state := Static\states\undefined
+                     result\rule := refusal\rule
+                     result\slot := refusal\slot
+-                if: asked = 0 && Expression\walk_refusal_to_int\group(grouping refusal) = 0 && grouping\lists[0]\count = 1U
+-                    size_t: root grouping\roots[grouping\lists[0]\first]
+-                    if: Extent\walk_size_t_to_int\tree(grouping root) = 0
+-                        Memory\destination_source_count\copy(result grouping\values + (root - 1U) sizeof(StaticValue))
++                if: asked = 0
++                    int: grouped Expression\walk_refusal_to_int\group(grouping refusal)
++                    if: grouped < 0
++                        result\state := Static\states\undefined,
++                        result\rule := "extent_allocation"
++                    if: grouped = 0 && grouping\lists[0]\count = 1U
++                        size_t: root grouping\roots[grouping\lists[0]\first]
++                        if: Extent\walk_size_t_to_int\tree(grouping root) = 0
++                            Memory\destination_source_count\copy(result grouping\values + (root - 1U) sizeof(StaticValue))
++                        else:
++                            result\state := Static\states\undefined,
++                            result\rule := "extent_allocation"
+                 Expression\walk_to_int\release(grouping)
+             Memory\address\free(refusal)
+             Binding\walk_to_int\release(context)
+@@ -121,13 +144,18 @@ Extent:
+         return: int
+         # the log of the lists of an expression of records alone, as Binding writes it for a method: the list the square is, then the list
+         # of each group and of each sizeof, in the order they are opened, with the class of each field; the walk of a stack, so that no
+-        # depth of the expression overflows. 0 where it is written, 1 where a field is none that such an expression has, or memory is short
++        # depth of the expression overflows. 0 written, 1 non-static, 2 invalid
++        # square view, -1 where allocation fails.
+         read:
+             @KernelArena: arena walk\arena
++            size_t: end 0U
++            int: view SquareParts\arena_square_end_to_int\view(arena square @end)
++            if: view = SquareParts\status\invalid || first > end
++                return: 2
+             size_t: room 8U
+             @BindingFrame: frames (cast: (@BindingFrame) Memory\count_size\allocate(room sizeof(BindingFrame)))
+             if: frames = 0
+-                return: 1
++                return: -1
+             frames\list := square
+             frames\next := first
+             frames\class := Binding\classes\plain
+@@ -135,11 +163,14 @@ Extent:
+             frames\squared := 1
+             if: Binding\walk_row_to_int\reserved(walk frames) != 0
+                 Memory\address\free(frames)
+-                return: 1
++                return: -1
+             size_t: depth 1U
+             while: depth != 0U
+                 @BindingFrame: top frames + (depth - 1U)
+-                if: top\next >= length(top\list)
++                size_t: limit length(top\list)
++                if: depth = 1U
++                    limit := end
++                if: top\next >= limit
+                     depth := depth - 1U
+                     continue
+                 size_t: at top\next
+@@ -160,7 +191,7 @@ Extent:
+                     @BindingFrame: grown (cast: (@BindingFrame) Memory\count_size\allocate(2U * room sizeof(BindingFrame)))
+                     if: grown = 0
+                         Memory\address\free(frames)
+-                        return: 1
++                        return: -1
+                     Memory\destination_source_count\copy(grown frames room * sizeof(BindingFrame))
+                     Memory\address\free(frames)
+                     frames := grown
+@@ -180,7 +211,7 @@ Extent:
+                     inner\opening := Binding\openings\frame
+                 if: Binding\walk_row_to_int\reserved(walk inner) != 0
+                     Memory\address\free(frames)
+-                    return: 1
++                    return: -1
+                 # the table of fields may have moved when the rows were reserved: the field that opens the list is found again
+                 walk\fields[top\first + at]\opens := inner\row + 1U
+                 depth := depth + 1U
+diff --git a/lmx-dev/kernel-draft/kernel/fields.lm2 b/lmx-dev/kernel-draft/kernel/fields.lm2
+index 8629c7bee..d0bf35457 100644
+--- a/lmx-dev/kernel-draft/kernel/fields.lm2
++++ b/lmx-dev/kernel-draft/kernel/fields.lm2
+@@ -40,6 +40,8 @@ Fields:
+         int: comma 128
+         # a Frame written with a colon: it holds the rest of its item, so that no sign continues it
+         int: colon 256
++        # Source adjacency of an independent square, not the word suffix.
++        int: joinleft 512
+     document_body_level_text_count_line_column_to_int:
+         @P0Document: document
+         @P0Body: body
+@@ -347,7 +349,13 @@ Fields:
+             size_t: close 0U
+             if: Scan\document_slice_end_open_out_close_to_int\bracket(document, context\slice, context\end, context\at, @close) = 0
+                 return: 1
+-            return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\square, context\at, close, Fields\then\field)
++            size_t: opening context\at
++            if: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\square, opening, close, Fields\then\field) != 0
++                return: 1
++            @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
++            if: opening != 0U && (context\slice\text[opening - 1U] = ')' || context\slice\text[opening - 1U] = ']')
++                made\joinleft := 1
++            return: 0
+         # a head span and what follows it: a colon Frame, a call, a mark of the reader, or atoms
+         head:
+             @char: text context\slice\text
+@@ -481,6 +489,10 @@ Fields:
+                 suffix := Fields\document_field_to_int\word(document before)
+                 if: suffix = 0 && Fields\document_field_to_int\ats(document before) != 0
+                     suffix := Fields\document_context_at_to_int\based(document context after) = 0
++                    # The confirmed @[m]T form keeps this one @ with the
++                    # square. Other completed prefix forms keep their old path.
++                    if: suffix = 0 && length(before\name) = 1U
++                        suffix := 1
+                 ---
+             int: prefixing suffix = 0 && Fields\document_context_at_to_int\based(document context after) != 0
+             if: context\prefix_chain != 0 && i = context\prefix_end && (context\implicit != 0 || prefixing != 0)
+@@ -493,6 +505,8 @@ Fields:
+             @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
+             made\suffix := suffix
+             made\prefixing := prefixing
++            if: suffix = 0 && prefixing = 0 && i != 0U && (text[i - 1U] = ')' || text[i - 1U] = ']')
++                made\joinleft := 1
+             return: 0
+         # a context ends: what it built goes to the one under it
+         ended:
+@@ -849,12 +863,39 @@ Fields:
+                 if: name = 0
+                     return: Parser\document_to_int\out_of_memory(document)
+                 ---
+-            @lmx: made Parser\document_body_to_ref_lmx\close(document child\body)
++            # Segment the index first: [a;b]field keeps ]field as a final
++            # physical field of the square, outside the nested segment.
++            @P0Body: grouped Fields\document_body_to_ref_P0Body\segmented(document child\body)
++            if: grouped = 0
++                return: Parser\document_to_int\out_of_memory(document)
++            if: child\kind = Fields\kind\square && close + 1U < below\end
++                @char: text below\slice\text
++                size_t: start close + 1U
++                if: text[start] = '`' || Scan\character\is_word_start_byte(text[start]) != 0
++                    size_t: stop start
++                    if: Scan\document_slice_end_start_out_end_to_int\compact_piece(document below\slice below\end start @stop) = 0
++                        return: 1
++                    if: stop <= start
++                        return: 1
++                    # A bare @ run before another bounded part is not the
++                    # final NAME; the complete attached part remains a unit.
++                    size_t: ats start
++                    while: ats < stop && text[ats] = '@'
++                        ats := ats + 1U
++                    int: pending_prefix ats = stop && stop < below\end && (text[stop] = '(' || text[stop] = '[')
++                    if: pending_prefix = 0
++                        if: Parser\document_body_text_count\atom(document, grouped, text + close, stop - close) != 0
++                            return: Parser\document_to_int\out_of_memory(document)
++                        below\at := stop
++                        child\prefixing := 0
++            @lmx: made Parser\document_body_to_ref_lmx\made(document grouped)
+             if: made = 0 || Parser\document_body_value_name\field(document, below\body, (cast: (@byte) made), name) != 0
+                 return: Parser\document_to_int\out_of_memory(document)
+             @P0Field: part below\body\fields + (below\body\count - 1U)
+             if: child\prefixing != 0
+                 part\flags := Fields\flag\prefix
++            if: child\joinleft != 0 && off = 0
++                part\flags := part\flags | Fields\flag\joinleft
+             if: off != 0
+                 part\flags := Fields\flag\inactive
+             if: child\then = Fields\then\field
+diff --git a/lmx-dev/kernel-draft/kernel/graph_transfer.lm2 b/lmx-dev/kernel-draft/kernel/graph_transfer.lm2
+index 6bf3fce25..12206fc11 100644
+--- a/lmx-dev/kernel-draft/kernel/graph_transfer.lm2
++++ b/lmx-dev/kernel-draft/kernel/graph_transfer.lm2
+@@ -306,7 +306,7 @@ GraphTransfer:
+                             \fields\error := 1
+                             return: 0
+                         into[index] := child
+-                        @lmx: named Names\arena_slot\lookup(owner @from[index])
++                        @lmx: named Names\arena_slot\raw(owner @from[index])
+                         if: named != 0
+                             @lmx: carried context_named\carry(session named)
+                             if: carried = 0 || Names\arena_slot_record\bind(destination, @into[index], carried) != 0
+diff --git a/lmx-dev/kernel-draft/kernel/layout.lm2 b/lmx-dev/kernel-draft/kernel/layout.lm2
+index 156fbc9a1..c9d05e445 100644
+--- a/lmx-dev/kernel-draft/kernel/layout.lm2
++++ b/lmx-dev/kernel-draft/kernel/layout.lm2
+@@ -46,6 +46,8 @@ layout:
+         @lmx: hex
+         @lmx: octal
+         @lmx: quoted
++        # Private nominal tag for an occurrence's joined-left square NAME.
++        @lmx: name_joinleft
+         # the TYPE of a literal left as written: a pointer of its own to the characters of its spelling
+         @lmx: literal_spelling
+         @lmx: signed_class
+@@ -167,6 +169,8 @@ layout:
+         # a [...] of a run glued after a word, which belongs to it, and a part of a run that is a prefix of the next one
+         int: suffix
+         int: prefixing
++        # A square immediately following a completed parenthesized/square value.
++        int: joinleft
+         # the Structure a % precedes, which takes the % into its name
+         int: disabled
+     # an open level of a stream: its body, the head of a Frame (0 for an anonymous Structure), and the slot of the owner
+diff --git a/lmx-dev/kernel-draft/kernel/names.lm2 b/lmx-dev/kernel-draft/kernel/names.lm2
+index 275a007ff..f4c43b403 100644
+--- a/lmx-dev/kernel-draft/kernel/names.lm2
++++ b/lmx-dev/kernel-draft/kernel/names.lm2
+@@ -71,6 +71,13 @@ Names:
+         @@: slot
+         return: @lmx
+         lookup:
++            @lmx: named raw()
++            if: Names\arena_name_to_int\joined(arena named) != 0
++                @@: parts (cast: (@@) named\storage)
++                return: (cast: (@lmx) parts[1])
++            return: named
++        # The NAME row itself, including its private occurrence profile.
++        raw:
+             if: arena = 0 || arena\root = 0 || slot = 0
+                 return: 0
+             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+@@ -130,7 +137,7 @@ Names:
+                 return: 1
+             if: Arena\arena_address\held_address(arena, (cast: (@byte) slot)) = 0
+                 return: 1
+-            @lmx: existing Names\arena_slot\lookup(arena slot)
++            @lmx: existing Names\arena_slot\raw(arena slot)
+             if: existing != 0
+                 return: (cast: (int) (existing != record))
+             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+@@ -152,6 +159,81 @@ Names:
+             fields\value := record
+             return: 0
+     ---
++    arena_name_to_int:
++        @KernelArena: arena
++        @lmx: name
++        return: int
++        # Only the kernel's nominal marker distinguishes this from an ordinary
++        # composite NAME. No part refers to the predecessor or its owner.
++        joined:
++            if: arena = 0 || arena\root = 0 || name = 0
++                return: 0
++            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
++            if: roots\name_joinleft = 0
++                return: 0
++            if: Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\structure(arena) || length(name) != 2U || name\storage = 0
++                return: 0
++            @@: parts (cast: (@@) name\storage)
++            if: parts[0] = 0 || parts[1] = 0
++                return: 0
++            if: Records\value\type_of((cast: (@byte) parts[0])) != roots\name_joinleft
++                return: 0
++            @lmx: base (cast: (@lmx) parts[1])
++            return: Printer\arena_name_word\equals(arena base "[")
++    ---
++    arena_slot_to_int:
++        @KernelArena: arena
++        @@: slot
++        return: int
++        joined:
++            return: Names\arena_name_to_int\joined(arena Names\arena_slot\raw(arena slot))
++    ---
++    arena_slot_joined_to_int:
++        @KernelArena: arena
++        @@: slot
++        int: joined
++        return: int
++        # An explicit owner operation on an existing bare-square NAME. Allocate
++        # the complete profile before changing the row. Checkpoint rollback of
++        # a previously existing name row is not provided by this operation.
++        set:
++            if: arena = 0 || arena\root = 0 || slot = 0 || Arena\arena_address\held_address(arena, (cast: (@byte) slot)) = 0
++                return: 1
++            if: \slot = 0 || Records\value\type_of((cast: (@byte) \slot)) != Types\arena_to_ref_lmx\structure(arena)
++                return: 1
++            @lmx: base Names\arena_slot\lookup(arena slot)
++            if: Printer\arena_name_word\equals(arena base "[") = 0
++                return: 1
++            int: was Names\arena_slot_to_int\joined(arena slot)
++            if: (joined != 0) = (was != 0)
++                return: 0
++            if: joined = 0
++                return: Names\arena_slot_record\rename(arena slot base)
++            @lmx: profile Names\arena_base_to_ref_lmx\joinleft(arena base)
++            if: profile = 0
++                return: 1
++            return: Names\arena_slot_record\rename(arena slot profile)
++    ---
++    arena_base_to_ref_lmx:
++        @KernelArena: arena
++        @lmx: base
++        return: @lmx
++        # The complete profile is made before a name row can publish it.
++        joinleft:
++            if: arena = 0 || arena\root = 0 || Printer\arena_name_word\equals(arena base "[") = 0
++                return: 0
++            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
++            if: roots\name_joinleft = 0
++                return: 0
++            @byte: marker Records\arena_description\intern(arena roots\name_joinleft)
++            @lmx: profile Graph\arena_parent_count\create(arena 0 2U)
++            if: marker = 0 || profile = 0
++                return: 0
++            @@: parts (cast: (@@) profile\storage)
++            parts[0] := marker,
++            parts[1] := base
++            return: profile
++    ---
+     arena_structure:
+         @KernelArena: arena
+         @lmx: structure
+diff --git a/lmx-dev/kernel-draft/kernel/parser.lm2 b/lmx-dev/kernel-draft/kernel/parser.lm2
+index 30b5b74ac..c9086c52a 100644
+--- a/lmx-dev/kernel-draft/kernel/parser.lm2
++++ b/lmx-dev/kernel-draft/kernel/parser.lm2
+@@ -464,7 +464,12 @@ Parser:
+                 int: branch type_fields\family = Types\arena_to_ref_lmx\structure(arena)
+                 if: branch != 0 || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                     sys\changeParent((cast: (@lmx) entry\value) made)
+-                if: entry\name != 0 && Names\arena_slot_record\bind(arena @slots[i] entry\name) != 0
++                @lmx: slot_name entry\name
++                if: (entry\flags & Fields\flag\joinleft) != 0
++                    slot_name := Names\arena_base_to_ref_lmx\joinleft(arena slot_name)
++                    if: slot_name = 0
++                        return: 0
++                if: slot_name != 0 && Names\arena_slot_record\bind(arena @slots[i] slot_name) != 0
+                     return: 0
+                 i := i + 1U
+             return: made
+diff --git a/lmx-dev/kernel-draft/kernel/printer.lm2 b/lmx-dev/kernel-draft/kernel/printer.lm2
+index e7aee3ae6..0e754a26c 100644
+--- a/lmx-dev/kernel-draft/kernel/printer.lm2
++++ b/lmx-dev/kernel-draft/kernel/printer.lm2
+@@ -14,9 +14,13 @@ Printer:
+         int: text 3
+         # the line is taken: the next field of its list starts a line of its own
+         int: closed 4
++        # The final ]field atom of a square, after its index has printed.
++        int: square_terminal 5
+     flag:
+         # the first field of the list stands after a space, as after the : of a short form
+         int: led 1
++        # The final terminal NAME is emitted separately after the index.
++        int: square_index 2
+     # what a field is
+     field:
+         int: atom 0
+@@ -74,6 +78,24 @@ Printer:
+                     state\count := state\count - 1U
+                     state\closed := 1
+                     continue
++                if: job\kind = Printer\job\square_terminal
++                    @lmx: square job\list
++                    size_t: column job\column
++                    state\count := state\count - 1U
++                    @@: terminal SquareParts\arena_square_to_ref_slot\terminal(state\arena square)
++                    if: terminal = 0
++                        state\failed := 1
++                    else:
++                        Printer\state_name_column\written(state Names\arena_slot\lookup(state\arena terminal) column)
++                    continue
++                if: job\kind = Printer\job\inline && (job\flags & Printer\flag\square_index) != 0
++                    size_t: end 0U
++                    if: SquareParts\arena_square_end_to_int\view(state\arena job\list @end) != SquareParts\status\present
++                        state\failed := 1
++                        continue
++                    if: job\at >= end
++                        state\count := state\count - 1U
++                        continue
+                 if: job\at >= length(job\list)
+                     state\count := state\count - 1U
+                     continue
+@@ -201,14 +223,21 @@ Printer:
+             if: kind = Printer\field\string_mark
+                 return
+             size_t: before Printer\arena_list_at\previous(arena list at)
++            int: joined Names\arena_slot_to_int\joined(arena slots + at)
++            if: joined != 0 && (before = at || state\closed != 0)
++                state\failed := 1
++                return
+             int: glued 0
+             if: before != at && state\closed = 0 && kind != Printer\field\comment
+                 glued := kind = Printer\field\mark || kind = Printer\field\disabled_mark || Printer\arena_place\operator(arena slots + at) != 0 || Printer\arena_place\operator(arena slots + before) != 0
+             ---
+-            if: glued != 0
+-                Printer\state\space(state)
++            if: joined != 0
++                state\closed := 0
+             else:
+-                Printer\state_column\newline(state column)
++                if: glued != 0
++                    Printer\state\space(state)
++                else:
++                    Printer\state_column\newline(state column)
+             state\closed := 0
+             if: kind = Printer\field\frame || kind = Printer\field\record
+                 ending()
+@@ -224,14 +253,19 @@ Printer:
+             size_t: next Printer\arena_list_at\following(arena list at)
+             int: mark 0
+             int: glued 0
++            int: joined 0
+             if: next < length(list)
+                 int: after Printer\arena_place\field(arena slots + next)
+                 mark := after = Printer\field\mark || after = Printer\field\disabled_mark
+-                glued := mark != 0 || Printer\arena_place\operator(arena slots + next) != 0
++                joined := Names\arena_slot_to_int\joined(arena slots + next)
++                glued := mark != 0 || joined != 0 || Printer\arena_place\operator(arena slots + next) != 0
+             ---
+             if: glued != 0 && Printer\arena_place\callable(arena slots + at) != 0
+                 Printer\state_list_at_column_flags\field(state list at column 0)
+                 return
++            if: joined != 0
++                state\failed := 1
++                return
+             int: kind Printer\arena_place\field(arena slots + at)
+             if: kind = Printer\field\record
+                 Printer\state_place_colon\record(state slots + at 1)
+@@ -268,8 +302,12 @@ Printer:
+             if: kind = Printer\field\string_mark
+                 return
+             size_t: before Printer\arena_list_at\previous(arena list at)
++            int: joined Names\arena_slot_to_int\joined(arena slots + at)
++            if: joined != 0 && before = at
++                state\failed := 1
++                return
+             if: before != at || (flags & Printer\flag\led) != 0
+-                if: kind != Printer\field\skip || before = at
++                if: joined = 0 && (kind != Printer\field\skip || before = at)
+                     Printer\state\space(state)
+                 ---
+             if: kind != Printer\field\skip
+@@ -322,8 +360,17 @@ Printer:
+                 return
+             # a square is written by its name, which ends with its [
+             if: kind = Printer\field\square || kind = Printer\field\disabled_square
+-                Printer\state_text\push(state "]")
+-                Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
++                size_t: end 0U
++                int: view SquareParts\arena_square_end_to_int\view(arena body @end)
++                if: view = SquareParts\status\invalid
++                    state\failed := 1
++                    return
++                if: view = SquareParts\status\present
++                    Printer\state_kind_list_column_flags\push(state Printer\job\square_terminal body inner 0)
++                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner Printer\flag\square_index)
++                else:
++                    Printer\state_text\push(state "]")
++                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
+                 Printer\state_name_column\written(state name column)
+                 return
+             @char: opening "("
+diff --git a/lmx-dev/kernel-draft/kernel/square_parts.lm2 b/lmx-dev/kernel-draft/kernel/square_parts.lm2
+new file mode 100644
+index 000000000..009b69d44
+--- /dev/null
++++ b/lmx-dev/kernel-draft/kernel/square_parts.lm2
+@@ -0,0 +1,109 @@
++include: "<stddef.h>"
++
++# Physical, read-only view of the contents of a square. A trailing NAME atom
++# ]field is metadata of the square, not part of its index expression. A caller
++# keeps the source graph held and unchanged for as long as it uses the slot.
++# These operations do not decide whether the containing occurrence is a TYPE,
++# a path step, an expression, or another use of the square.
++SquareParts:
++    status:
++        int: absent 0
++        int: present 1
++        int: invalid 2
++        int: allocation 3
++    ---
++    arena_square_end_to_int:
++        @KernelArena: arena
++        @lmx: square
++        @size_t: end
++        return: int
++        # A physical [0,end) view. On present the original terminal slot is
++        # storage+end; its lifetime requires a held graph and unchanged storage.
++        # No allocations, semantic grouping, or source mutation occur here.
++        view:
++            if: end = 0
++                return: SquareParts\status\invalid
++            \end := 0U
++            if: arena = 0 || square = 0 || Records\value\type_of((cast: (@byte) square)) != Types\arena_to_ref_lmx\structure(arena)
++                return: SquareParts\status\invalid
++            size_t: count length(square)
++            if: count > (cast: (size_t) -1) / sizeof(@) || (count != 0U && square\storage = 0)
++                return: SquareParts\status\invalid
++            \end := count
++            if: count = 0U
++                return: SquareParts\status\absent
++            @@: slots (cast: (@@) square\storage)
++            @@: last slots + (count - 1U)
++            if: \last = 0 || Records\value\type_of((cast: (@byte) \last)) != Types\arena_to_ref_lmx\name(arena)
++                return: SquareParts\status\absent
++            @lmx: name Names\arena_slot\lookup(arena last)
++            if: name = 0
++                \end := 0U
++                return: SquareParts\status\invalid
++            @lmx: name_type Records\value\type_of((cast: (@byte) name))
++            if: name_type = Types\arena_to_ref_lmx\structure(arena)
++                return: SquareParts\status\absent
++            if: name_type != Types\arena_to_ref_lmx\characters(arena) || length(name) = 0U || name\storage = 0
++                \end := 0U
++                return: SquareParts\status\invalid
++            @char: bytes (cast: (@char) name\storage)
++            if: bytes[0] != ']'
++                return: SquareParts\status\absent
++            if: length(name) < 2U || (bytes[1] != '`' && Scan\character\is_word_start_byte(bytes[1]) = 0)
++                \end := 0U
++                return: SquareParts\status\invalid
++            \end := count - 1U
++            return: SquareParts\status\present
++    ---
++    arena_square_to_ref_slot:
++        @KernelArena: arena
++        @lmx: square
++        return: @@
++        terminal:
++            size_t: end 0U
++            if: SquareParts\arena_square_end_to_int\view(arena square @end) != SquareParts\status\present
++                return: 0
++            return: (cast: (@@) square\storage) + end
++    ---
++    arena_square_to_size_t:
++        @KernelArena: arena
++        @lmx: square
++        return: size_t
++        index_count:
++            size_t: end 0U
++            SquareParts\arena_square_end_to_int\view(arena square @end)
++            return: end
++    ---
++    arena_square_output_to_int:
++        @KernelArena: arena
++        @lmx: square
++        @@lmx: output
++        return: int
++        # 0 ready, 1 absent, 2 invalid, 3 failure to intern the base.
++        base:
++            if: output = 0
++                return: SquareParts\status\invalid
++            \output := 0
++            size_t: end 0U
++            int: status SquareParts\arena_square_end_to_int\view(arena square @end)
++            if: status = SquareParts\status\absent
++                return: 1
++            if: status != SquareParts\status\present
++                return: SquareParts\status\invalid
++            @@: slot (cast: (@@) square\storage) + end
++            @lmx: name Names\arena_slot\lookup(arena slot)
++            @lmx: spelling Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage) + 1U, length(name) - 1U)
++            if: spelling = 0
++                return: SquareParts\status\allocation
++            \output := spelling
++            return: 0
++    ---
++    arena_square_to_ref_lmx:
++        @KernelArena: arena
++        @lmx: square
++        return: @lmx
++        # Compatibility accessor; a caller needing the reason must use base().
++        base:
++            @lmx: spelling 0
++            SquareParts\arena_square_output_to_int\base(arena square @spelling)
++            return: spelling
+diff --git a/lmx-dev/kernel-draft/kernel/types.lm2 b/lmx-dev/kernel-draft/kernel/types.lm2
+index 32dd56f24..a9de1743e 100644
+--- a/lmx-dev/kernel-draft/kernel/types.lm2
++++ b/lmx-dev/kernel-draft/kernel/types.lm2
+@@ -305,7 +305,8 @@ Types:
+             roots\hex := Types\arena_bytes_alignment\primary(arena 0U 1U)
+             roots\octal := Types\arena_bytes_alignment\primary(arena 0U 1U)
+             roots\quoted := Types\arena_bytes_alignment\primary(arena 0U 1U)
+-            if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
++            roots\name_joinleft := Types\arena_bytes_alignment\primary(arena 0U 1U)
++            if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0 || roots\name_joinleft = 0
+                 return: 1
+             roots\types := Graph\arena_parent_count\create(arena arena\root 33U)
+             if: roots\types = 0
+diff --git a/lmx-dev/kernel-draft/kernel/typing.lm2 b/lmx-dev/kernel-draft/kernel/typing.lm2
+index ec03a3f7a..fad59ff48 100644
+--- a/lmx-dev/kernel-draft/kernel/typing.lm2
++++ b/lmx-dev/kernel-draft/kernel/typing.lm2
+@@ -614,7 +614,14 @@ Typing:
+             @lmx: head Names\arena_slot\lookup(arena slot)
+             if: head = 0
+                 return: 0
+-            made\type := Builder\arena_head\type(arena head)
++            int: type_status 0
++            made\type := Builder\arena_head_status_to_ref_lmx\classify(arena head @type_status)
++            if: type_status != 0
++                walk\refusal\rule := "square_invalid"
++                if: type_status = SquareParts\status\allocation
++                    walk\refusal\rule := "square_base_allocation"
++                walk\refusal\slot := slot
++                return: -1
+             if: made\type != 0
+                 return: 0
+             binding\container := container
+@@ -638,7 +645,14 @@ Typing:
+             @@: described Binding\walk_result_to_ref\returned(binding result)
+             if: described = 0
+                 return: 0
+-            made\type := Builder\arena_head\type(arena (cast: (@lmx) \described))
++            int: type_status 0
++            made\type := Builder\arena_head_status_to_ref_lmx\classify(arena, (cast: (@lmx) \described), @type_status)
++            if: type_status != 0
++                walk\refusal\rule := "square_invalid"
++                if: type_status = SquareParts\status\allocation
++                    walk\refusal\rule := "square_base_allocation"
++                walk\refusal\slot := described
++                return: -1
+             return: 0
+     ---
+     made_other_to_int:
+@@ -805,10 +819,10 @@ Typing:
+             @@: parts (cast: (@@) head\storage)
+             size_t: i 0U
+             while: i < length(head)
+-                if: Admission\arena_value_name\square(arena, (cast: (@byte) parts[i]), Names\arena_slot\lookup(arena parts + i)) != 0
++                if: Builder\arena_slot_to_size_t\type_square(arena parts + i) != 0U
+                     @lmx: square (cast: (@lmx) parts[i])
+                     found\rule := 0
+-                    if: length(square) = 1U
++                    if: SquareParts\arena_square_to_size_t\index_count(arena square) = 1U
+                         @byte: only (cast: (@byte) (cast: (@@) square\storage)[0])
+                         if: Admission\arena_value\number(arena only) != 0 && Types\item_to_ref_lmx\numeric(Types\arena_record_to_ref_lmx\numeric(arena only)) = Types\arena_to_ref_lmx\floating_class(arena)
+                             found\rule := "E20"
+@@ -991,7 +1005,14 @@ Typing:
+             size_t: i 0U
+             while: i < length(data)
+                 if: Printer\arena_place\field(arena slots + i) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + i) "return") != 0
+-                    made\type := Builder\arena_head\type(arena (cast: (@lmx) slots[i]))
++                    int: type_status 0
++                    made\type := Builder\arena_head_status_to_ref_lmx\classify(arena, (cast: (@lmx) slots[i]), @type_status)
++                    if: type_status != 0
++                        walk\refusal\rule := "square_invalid"
++                        if: type_status = SquareParts\status\allocation
++                            walk\refusal\rule := "square_base_allocation"
++                        walk\refusal\slot := @slots[i]
++                        return: -1
+                     return: 0
+                 i := i + 1U
+             return: 0
+diff --git a/lmx-dev/kernel-draft/tests/names_joinleft.lm2 b/lmx-dev/kernel-draft/tests/names_joinleft.lm2
+new file mode 100644
+index 000000000..ef31b6b4a
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/names_joinleft.lm2
+@@ -0,0 +1,154 @@
++include: "<stddef.h>"
++
++# The join profile belongs to an occurrence, not to the Structure held in it.
++# This source-only fixture depends on the proposed Names joinleft API.
++NamesJoinLeftCheck:
++    return: int
++    run:
++        @KernelArena: canonical Arena\chunk_size\create(4096U)
++        @KernelArena: source Arena\chunk_size\create(4096U)
++        @KernelArena: destination Arena\chunk_size\create(4096U)
++        int: result 1
++        if: canonical != 0 && source != 0 && destination != 0
++            if: Types\arena_to_int\start(canonical) = 0 && Types\arena_canonical\start(source canonical) = 0 && Types\arena_canonical\start(destination canonical) = 0
++                result := NamesJoinLeftCheck\canonical_source_destination_to_int\type_identity(canonical source destination)
++                if: result = 0
++                    result := NamesJoinLeftCheck\source_to_int\foreign_context(source)
++                if: result = 0
++                    int: prepared 0
++                    @lmx: copied NamesJoinLeftCheck\source_destination_status_to_ref_lmx\prepare(source destination @prepared)
++                    result := prepared
++                    # Inspect the destination only after the source is gone. The
++                    # separate canonical arena stays live for both arenas' TYPEs.
++                    Arena\arena\release(source)
++                    source := 0
++                    if: result = 0
++                        result := NamesJoinLeftCheck\arena_graph_to_int\moved(destination copied)
++        Arena\arena\release(destination)
++        Arena\arena\release(source)
++        Arena\arena\release(canonical)
++        if: result = 0
++            Platform\text\line("names joinleft: PASS")
++        return: result
++    ---
++    canonical_source_destination_to_int:
++        @KernelArena: canonical
++        @KernelArena: source
++        @KernelArena: destination
++        return: int
++        type_identity:
++            if: source\root = 0 || destination\root = 0 || canonical\root = 0 || source\root = destination\root || source\root = canonical\root || destination\root = canonical\root
++                return: 18
++            if: Types\arena_to_ref_KernelArena\canonical(source) != canonical || Types\arena_to_ref_KernelArena\canonical(destination) != canonical
++                return: 19
++            @KernelRootFields: original (cast: (@KernelRootFields) canonical\root\storage)
++            @KernelRootFields: from (cast: (@KernelRootFields) source\root\storage)
++            @KernelRootFields: into (cast: (@KernelRootFields) destination\root\storage)
++            if: original\name_joinleft = 0 || from\name_joinleft != original\name_joinleft || into\name_joinleft != original\name_joinleft
++                return: 20
++            if: Arena\arena_address\owns_value(canonical, (cast: (@byte) original\name_joinleft)) = 0 || Types\item\bytes(original\name_joinleft) != 0U
++                return: 21
++            return: 0
++    ---
++    source_to_int:
++        @KernelArena: source
++        return: int
++        # GraphTransfer does not map TYPEs between unrelated canonical roots.
++        foreign_context:
++            @KernelArena: other Arena\chunk_size\create(4096U)
++            @KernelArena: destination Arena\chunk_size\create(4096U)
++            int: result 22
++            if: other != 0 && destination != 0 && Types\arena_to_int\start(other) = 0 && Types\arena_canonical\start(destination other) = 0
++                @lmx: graph Graph\arena_parent_count\create(source 0 0U)
++                if: graph != 0 && GraphTransfer\source_destination_graph_eternal_roots\copy(source destination graph 0) = 0
++                    result := 0
++            Arena\arena\release(destination)
++            Arena\arena\release(other)
++            return: result
++    ---
++    source_destination_status_to_ref_lmx:
++        @KernelArena: source
++        @KernelArena: destination
++        @int: status
++        return: @lmx
++        prepare:
++            \status := 2
++            @lmx: graph Graph\arena_parent_count\create(source 0 3U)
++            if: graph = 0
++                return: 0
++            @lmx: predecessor Graph\arena_parent_count\create(source graph 0U)
++            @lmx: target Graph\arena_parent_count\create(source graph 0U)
++            if: predecessor = 0 || target = 0
++                return: 0
++            @@: slots (cast: (@@) graph\storage)
++            slots[0] := predecessor,
++            slots[1] := target,
++            slots[2] := target
++            if: Names\arena_slot_bytes_count\bind(source @slots[1] "[" 1U) != 0 || Names\arena_slot_bytes_count\bind(source @slots[2] "[" 1U) != 0
++                return: 0
++            @lmx: base Names\arena_slot\lookup(source @slots[1])
++            if: base = 0 || Names\arena_slot\lookup(source @slots[2]) != base || Names\arena_slot\raw(source @slots[1]) != base || Names\arena_slot\raw(source @slots[2]) != base
++                \status := 3
++                return: 0
++            if: Names\arena_slot_to_int\joined(source @slots[1]) != 0 || Names\arena_slot_to_int\joined(source @slots[2]) != 0
++                \status := 4
++                return: 0
++            if: Names\arena_slot_joined_to_int\set(source @slots[1] 1) != 0
++                \status := 5
++                return: 0
++            @lmx: decorated Names\arena_slot\raw(source @slots[1])
++            if: decorated = 0 || decorated = base || Names\arena_slot\lookup(source @slots[1]) != base || Names\arena_slot_to_int\joined(source @slots[1]) = 0 || Names\arena_slot_to_int\joined(source @slots[2]) != 0
++                \status := 6
++                return: 0
++            # A vanished predecessor does not change the occurrence profile.
++            slots[0] := 0
++            if: slots[1] != target || slots[2] != target || parent(target) != graph || Names\arena_slot\raw(source @slots[1]) != decorated || Names\arena_slot\lookup(source @slots[2]) != base
++                \status := 7
++                return: 0
++            # Value copy leaves each destination slot's own name and profile.
++            if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(source graph 1U graph 2U 1U) != 0 || Names\arena_slot\raw(source @slots[2]) != base || Names\arena_slot_to_int\joined(source @slots[2]) != 0
++                \status := 8
++                return: 0
++            if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(source graph 2U graph 1U 1U) != 0 || Names\arena_slot\raw(source @slots[1]) != decorated || Names\arena_slot_to_int\joined(source @slots[1]) = 0 || slots[1] != target || slots[2] != target
++                \status := 9
++                return: 0
++            @lmx: copied GraphTransfer\source_destination_graph_eternal_roots\copy(source destination graph 0)
++            if: copied = 0
++                \status := 10
++                return: 0
++            \status := 0
++            return: copied
++    ---
++    arena_graph_to_int:
++        @KernelArena: arena
++        @lmx: graph
++        return: int
++        moved:
++            if: graph = 0 || length(graph) != 3U || parent(graph) != 0
++                return: 11
++            @@: slots (cast: (@@) graph\storage)
++            if: slots[0] != 0 || slots[1] = 0 || slots[1] != slots[2]
++                return: 12
++            @lmx: target (cast: (@lmx) slots[1])
++            if: Arena\arena_address\owns_value(arena, (cast: (@byte) target)) = 0 || parent(target) != graph
++                return: 13
++            @lmx: base Names\arena_slot\lookup(arena @slots[1])
++            @lmx: decorated Names\arena_slot\raw(arena @slots[1])
++            if: base = 0 || length(base) != 1U || \(cast: (@char) base\storage) != '[' || Names\arena_slot\lookup(arena @slots[2]) != base || decorated = 0 || decorated = base || Names\arena_slot\raw(arena @slots[2]) != base
++                return: 14
++            if: Names\arena_slot_to_int\joined(arena @slots[1]) = 0 || Names\arena_slot_to_int\joined(arena @slots[2]) != 0
++                return: 15
++            # After source release, both the profile and the interned marker
++            # must be destination-owned; its TYPE is the live canonical TYPE.
++            if: Arena\arena_address\owns_value(arena, (cast: (@byte) decorated)) = 0 || length(decorated) != 2U || decorated\storage = 0
++                return: 23
++            @@: parts (cast: (@@) decorated\storage)
++            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
++            if: parts[0] = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) parts[0])) = 0 || Records\value\type_of((cast: (@byte) parts[0])) != roots\name_joinleft
++                return: 24
++            # Clearing and restoring affects only this slot, not the shared target.
++            if: Names\arena_slot_joined_to_int\set(arena @slots[1] 0) != 0 || Names\arena_slot_to_int\joined(arena @slots[1]) != 0 || Names\arena_slot\lookup(arena @slots[1]) != base || slots[1] != slots[2] || parent(target) != graph
++                return: 16
++            if: Names\arena_slot_joined_to_int\set(arena @slots[1] 1) != 0 || Names\arena_slot_to_int\joined(arena @slots[1]) = 0 || Names\arena_slot_to_int\joined(arena @slots[2]) != 0 || slots[1] != target || slots[2] != target
++                return: 17
++            return: 0
+diff --git a/lmx-dev/kernel-draft/tests/p0_right_tail.lm2 b/lmx-dev/kernel-draft/tests/p0_right_tail.lm2
+new file mode 100644
+index 000000000..ef09af811
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p0_right_tail.lm2
+@@ -0,0 +1,251 @@
++include: "<stddef.h>"
++
++# Source fixture for the editable right-tail P0 graph. This tests parsing and
++# printing, not whether any expression or TYPE is semantically admissible.
++P0RightTailCheck:
++    return: int
++    run:
++        @KernelArena: arena Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: result 2
++        if: Types\arena_to_int\start(arena) = 0
++            result := P0RightTailCheck\arena_source_mode\trip(arena "[k]field\n" 0)
++            if: result = 0
++                result := P0RightTailCheck\arena_source_mode\trip(arena "[k] field\n" 1)
++            if: result = 0
++                result := P0RightTailCheck\arena_source_mode\trip(arena "field[k]\n" 2)
++            if: result = 0
++                result := P0RightTailCheck\arena_source_mode\trip(arena "[myIndex([j])]field\n" 3)
++            if: result = 0
++                result := P0RightTailCheck\arena_source_mode\trip(arena "[a;b]field\n" 4)
++            if: result = 0
++                result := P0RightTailCheck\arena_source_mode\trip(arena "[myIndex() + (j[k])]field\n" 7)
++            if: result = 0
++                result := P0RightTailCheck\arena_source_mode\trip(arena "struct\\ [i]field\n" 5)
++            if: result = 0
++                result := P0RightTailCheck\arena_source_mode\trip(arena "struct[ii] \\ [i] \\ [j] \\ [k]field\n" 6)
++            if: result = 0
++                result := P0RightTailCheck\arena_to_int\edited(arena)
++        Arena\arena\release(arena)
++        if: result = 0
++            Platform\text\line("p0 right tail: PASS")
++        return: result
++    ---
++    arena_source_mode:
++        @KernelArena: arena
++        @char: source
++        int: mode
++        return: int
++        trip:
++            @P0Document: first Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: first = 0
++                return: 3
++            int: result 4
++            if: first\code = 0 && first\root != 0
++                result := P0RightTailCheck\arena_graph_mode\shape(arena first\root mode)
++                if: result = 0
++                    result := P0RightTailCheck\arena_graph\roundtrip(arena first\root)
++            if: result != 0
++                Platform\text\line(source)
++                Platform\text_code\line("right-tail graph failure" result)
++            Parser\document\close(first)
++            return: result
++    ---
++    arena_graph_mode:
++        @KernelArena: arena
++        @lmx: graph
++        int: mode
++        return: int
++        shape:
++            if: graph = 0 || graph\storage = 0
++                return: 10
++            if: mode = 5 || mode = 6
++                return: P0RightTailCheck\arena_graph_mode_path\check(arena graph mode)
++            size_t: wanted 1U
++            if: mode = 1
++                wanted := 2U
++            if: length(graph) != wanted
++                return: 12
++            @@: fields (cast: (@@) graph\storage)
++            if: fields[0] = 0 || Records\value\type_of((cast: (@byte) fields[0])) != Types\arena_to_ref_lmx\structure(arena)
++                return: 13
++            @lmx: square (cast: (@lmx) fields[0])
++            if: parent(square) != graph || Printer\arena_place\field(arena @fields[0]) != Printer\field\square
++                return: 14
++            @char: head "["
++            if: mode = 2
++                head := "field["
++            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @fields[0]) head) = 0
++                return: 15
++            if: square\storage = 0 || length(square) = 0U
++                return: 16
++            @@: parts (cast: (@@) square\storage)
++            size_t: last length(square) - 1U
++            if: mode = 1 || mode = 2
++                if: length(square) != 1U || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "k") = 0
++                    return: 17
++                if: mode = 1 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @fields[1]) "field") = 0
++                    return: 18
++                return: 0
++            if: parts[last] = 0 || Records\value\type_of((cast: (@byte) parts[last])) != Types\arena_to_ref_lmx\name(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[last]) "]field") = 0
++                return: 19
++            if: last = 0U
++                return: 20
++            if: mode = 0 && (last != 1U || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "k") = 0)
++                return: 21
++            if: mode = 3
++                if: last != 1U || parts[0] = 0 || Records\value\type_of((cast: (@byte) parts[0])) != Types\arena_to_ref_lmx\structure(arena)
++                    return: 22
++                @lmx: call (cast: (@lmx) parts[0])
++                if: parent(call) != square || Printer\arena_place\field(arena @parts[0]) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "myIndex") = 0
++                    return: 23
++                if: length(call) != 1U || call\storage = 0
++                    return: 24
++                @@: args (cast: (@@) call\storage)
++                if: args[0] = 0 || Records\value\type_of((cast: (@byte) args[0])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_place\field(arena @args[0]) != Printer\field\square
++                    return: 25
++                @lmx: nested (cast: (@lmx) args[0])
++                if: parent(nested) != call || length(nested) != 1U || nested\storage = 0
++                    return: 26
++                @@: inner (cast: (@@) nested\storage)
++                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @inner[0]) "j") = 0
++                    return: 27
++            if: mode = 4 && (P0RightTailCheck\arena_graph_name\contains(arena square "a") = 0 || P0RightTailCheck\arena_graph_name\contains(arena square "b") = 0)
++                return: 37
++            if: mode = 7 && (P0RightTailCheck\arena_graph_name\contains(arena square "myIndex") = 0 || P0RightTailCheck\arena_graph_name\contains(arena square "+") = 0 || P0RightTailCheck\arena_graph_name\contains(arena square "j[") = 0 || P0RightTailCheck\arena_graph_name\contains(arena square "k") = 0)
++                return: 38
++            return: 0
++    ---
++    arena_graph_name:
++        @KernelArena: arena
++        @lmx: graph
++        @char: name
++        return: int
++        contains:
++            @@lmx: pending (cast: (@@lmx) Memory\count_size\allocate(64U sizeof(@)))
++            if: pending = 0
++                return: 0
++            pending[0] := graph
++            size_t: open 1U
++            int: found 0
++            while: open != 0U && found = 0
++                open := open - 1U
++                @lmx: current pending[open]
++                @@: slots (cast: (@@) current\storage)
++                size_t: i 0U
++                while: i < length(current)
++                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[i]) name) != 0
++                        found := 1
++                        break
++                    if: slots[i] != 0 && Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(arena)
++                        if: open >= 64U
++                            found := 0
++                            open := 0U
++                            break
++                        pending[open] := (cast: (@lmx) slots[i])
++                        open := open + 1U
++                    i := i + 1U
++            Memory\address\free(pending)
++            return: found
++    ---
++    arena_graph_mode_path:
++        @KernelArena: arena
++        @lmx: graph
++        int: mode
++        return: int
++        # Walk actual Structures; do not infer path or actual argument boundaries.
++        check:
++            if: graph = 0 || parent(graph) != 0
++                return: 28
++            @@lmx: pending (cast: (@@lmx) Memory\count_size\allocate(64U sizeof(@)))
++            if: pending = 0
++                return: 29
++            pending[0] := graph
++            size_t: open 1U
++            size_t: found 0U
++            int: seen 0
++            int: result 0
++            while: open != 0U && result = 0
++                open := open - 1U
++                @lmx: current pending[open]
++                @@: slots (cast: (@@) current\storage)
++                size_t: i 0U
++                while: i < length(current)
++                    if: slots[i] != 0 && Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(arena)
++                        @lmx: child (cast: (@lmx) slots[i])
++                        if: parent(child) != current || open >= 64U
++                            result := 35
++                            break
++                        if: Printer\arena_place\field(arena @slots[i]) = Printer\field\square && length(child) != 0U && child\storage != 0
++                            @@: parts (cast: (@@) child\storage)
++                            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[i]) "struct[") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "ii") != 0
++                                seen := seen | 1
++                            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[i]) "[") != 0
++                                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "i") != 0
++                                    seen := seen | 2
++                                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "j") != 0
++                                    seen := seen | 4
++                                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "k") != 0
++                                    seen := seen | 8
++                                size_t: last length(child) - 1U
++                                if: parts[last] != 0 && Records\value\type_of((cast: (@byte) parts[last])) = Types\arena_to_ref_lmx\name(arena) && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[last]) "]field") != 0
++                                    if: last = 0U
++                                        result := 36
++                                        break
++                                    found := found + 1U
++                                ---
++                            ---
++                        pending[open] := child
++                        open := open + 1U
++                        ---
++                    i := i + 1U
++            Memory\address\free(pending)
++            if: result != 0
++                return: result
++            if: found != 1U || (mode = 5 && (seen & 2) = 0) || (mode = 6 && seen != 15)
++                return: 11
++            return: 0
++    ---
++    arena_graph:
++        @KernelArena: arena
++        @lmx: graph
++        return: int
++        roundtrip:
++            @lmx: text Printer\arena_structure\text(arena graph)
++            if: text = 0
++                return: 30
++            @P0Document: second Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
++            if: second = 0
++                return: 31
++            int: equal 0
++            if: second\code = 0 && second\root != 0
++                equal := PrinterCheck\arena_left_right\equal(arena graph second\root)
++            Parser\document\close(second)
++            if: equal = 0
++                return: 32
++            return: 0
++    ---
++    arena_to_int:
++        @KernelArena: arena
++        return: int
++        edited:
++            @char: source "[k]field\n"
++            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                return: 33
++            int: result 34
++            if: document\code = 0 && document\root != 0 && P0RightTailCheck\arena_graph_mode\shape(arena document\root 0) = 0
++                @lmx: root document\root
++                @@: fields (cast: (@@) root\storage)
++                @lmx: square (cast: (@lmx) fields[0])
++                @@: parts (cast: (@@) square\storage)
++                @byte: old_index (cast: (@byte) parts[0])
++                @byte: old_tail (cast: (@byte) parts[1])
++                @lmx: replacement Names\arena_bytes_count\intern(arena "q" 1U)
++                @lmx: tail Names\arena_bytes_count\intern(arena "]other" 6U)
++                if: replacement != 0 && tail != 0 && Names\arena_slot_record\rename(arena @parts[0] replacement) = 0 && Names\arena_slot_record\rename(arena @parts[1] tail) = 0
++                    if: fields[0] = (cast: (@) square) && parts[0] = (cast: (@) old_index) && parts[1] = (cast: (@) old_tail) && parent(square) = root
++                        result := P0RightTailCheck\arena_graph\roundtrip(arena root)
++            Parser\document\close(document)
++            return: result
+diff --git a/lmx-dev/kernel-draft/tests/p0_square_terminal.lm2 b/lmx-dev/kernel-draft/tests/p0_square_terminal.lm2
+new file mode 100644
+index 000000000..041dc1f9b
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/p0_square_terminal.lm2
+@@ -0,0 +1,642 @@
++include: "<stddef.h>"
++
++# TYPE-head regression: inspect actual P0, then run Builder on the same graph.
++# Source graph is held unchanged while SquareParts' physical slots are read.
++P0SquareTerminalCheck:
++    return: int
++    run:
++        @KernelArena: arena Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: result 2
++        if: Types\arena_to_int\start(arena) = 0
++            result := P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[3]int: v\n" "[3]int" 0)
++            int: dynamic P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[n+size()][m]int: v\n" "[n+size()][m]int" 1)
++            int: empty P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[]int: v\n" "[]int" 2)
++            int: pointer P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[]@int: v\n" "[]@int" 3)
++            int: matrix P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[2][3]int: v\n" "[2][3]int" 4)
++            int: dynamic_pointer P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[n]@int: v\n" "[n]@int" 5)
++            int: bare_pointer P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[5]@: v\n" "[5]@" 6)
++            int: counted P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[n]@(N)T: v\n" "[n]@(N)T" 7)
++            int: indexed P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[n]@[m]T: v\n" "[n]@[m]T" 8)
++            int: statuses P0SquareTerminalCheck\arena_to_int\statuses(arena)
++            int: named_square P0SquareTerminalCheck\arena_to_int_named_square\test(arena)
++            int: nested_pointer P0SquareTerminalCheck\arena_to_int_nested_pointer\test(arena)
++            int: spaced_counted P0SquareTerminalCheck\arena_left_right_to_int\spaced(arena "[n]@(N)T\n" "[n] @(N)T\n")
++            int: spaced_indexed P0SquareTerminalCheck\arena_left_right_to_int\spaced(arena "[n]@[m]T\n" "[n] @[m]T\n")
++            if: result = 0 && dynamic != 0
++                result := dynamic
++            if: result = 0 && empty != 0
++                result := empty
++            if: result = 0 && pointer != 0
++                result := pointer
++            if: result = 0 && matrix != 0
++                result := matrix
++            if: result = 0 && dynamic_pointer != 0
++                result := dynamic_pointer
++            if: result = 0 && bare_pointer != 0
++                result := bare_pointer
++            if: result = 0 && counted != 0
++                result := counted
++            if: result = 0 && indexed != 0
++                result := indexed
++            if: result = 0 && statuses != 0
++                result := statuses
++            if: result = 0 && named_square != 0
++                result := named_square
++            if: result = 0 && nested_pointer != 0
++                result := nested_pointer
++            if: result = 0 && spaced_counted != 0
++                result := spaced_counted
++            if: result = 0 && spaced_indexed != 0
++                result := spaced_indexed
++        Arena\arena\release(arena)
++        if: result = 0
++            Platform\text\line("P0 square TYPE heads: PASS")
++        return: result
++    ---
++    arena_source_label_mode_to_int:
++        @KernelArena: arena
++        @char: source
++        @char: label
++        int: mode
++        return: int
++        test:
++            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                Platform\text\line(label)
++                Platform\text\line("P0 allocation failed")
++                return: 3
++            int: result 4
++            if: document\code = 0 && document\root != 0
++                @lmx: graph document\root
++                if: mode >= 7
++                    result := P0SquareTerminalCheck\arena_graph_mode_to_int_prefix\prefix(arena graph mode)
++                    if: result = 0
++                        result := P0SquareTerminalCheck\arena_graph_label_mode_to_int\mutate_trip(arena graph label mode)
++                else:
++                    result := P0SquareTerminalCheck\arena_graph_mode_to_int\p0(arena graph mode)
++                if: result = 0 && mode < 5
++                    @@: slots (cast: (@@) graph\storage)
++                    @: old_value slots[0]
++                    @lmx: old_head Names\arena_slot\lookup(arena @slots[0])
++                    if: mode = 1 && Builder\arena_head\type(arena old_head) != 0
++                        result := 5
++                    if: result = 0 && Builder\arena_root\graph(arena graph) != 0
++                        result := 6
++                    if: result = 0
++                        result := P0SquareTerminalCheck\arena_graph_mode_old_head_value_to_int\built(arena graph mode old_head old_value)
++                if: result != 0
++                    Platform\text\line(label)
++                    Platform\text_code\line("P0/Builder TYPE-head mismatch" result)
++                    @char: dump GraphDump\arena_structure\print(arena graph)
++                    if: dump != 0
++                        Platform\text\line(dump)
++                        Memory\address\free(dump)
++            else:
++                Platform\text\line(label)
++                Platform\text_code\line("P0 parser refusal" (cast: (int) document\code))
++            Parser\document\close(document)
++            return: result
++    ---
++    arena_graph_mode_to_int:
++        @KernelArena: arena
++        @lmx: graph
++        int: mode
++        return: int
++        p0:
++            if: Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena) || parent(graph) != 0 || length(graph) != 1U || graph\storage = 0
++                return: 7
++            @@: slots (cast: (@@) graph\storage)
++            if: slots[0] = 0 || Printer\arena_place\field(arena @slots[0]) != Printer\field\frame || Records\value\type_of((cast: (@byte) slots[0])) != Types\arena_to_ref_lmx\structure(arena)
++                return: 8
++            @lmx: body (cast: (@lmx) slots[0])
++            @lmx: head Names\arena_slot\lookup(arena @slots[0])
++            if: parent(body) != graph || length(body) != 1U || body\storage = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena, (cast: (@@) body\storage), "v") = 0
++                return: 9
++            # The head should contain the original square occurrences. If its
++            # P0 location differs, refuse and print the graph instead of
++            # pretending an unobserved representation was checked.
++            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || length(head) = 0U || head\storage = 0
++                return: 10
++            size_t: rank 1U
++            if: mode = 1 || mode = 4
++                rank := 2U
++            size_t: head_count rank
++            if: length(head) != head_count
++                return: 11
++            @@: parts (cast: (@@) head\storage)
++            size_t: i 0U
++            while: i < rank
++                if: parts[i] = 0 || Records\value\type_of((cast: (@byte) parts[i])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[i]) "[") = 0
++                    return: 12
++                @lmx: square (cast: (@lmx) parts[i])
++                if: parent(square) != head
++                    return: 13
++                int: result P0SquareTerminalCheck\arena_square_mode_axis_to_int\p0_square(arena square mode i)
++                if: result != 0
++                    return: result
++                i := i + 1U
++            return: 0
++    ---
++    arena_square_mode_axis_to_int:
++        @KernelArena: arena
++        @lmx: square
++        int: mode
++        size_t: axis
++        return: int
++        p0_square:
++            size_t: count length(square)
++            @@: slots (cast: (@@) square\storage)
++            @lmx: old_parent parent(square)
++            @@: values (cast: (@@) Memory\count_size\allocate(count + 1U sizeof(@)))
++            @@lmx: names (cast: (@@lmx) Memory\count_size\allocate(count + 1U sizeof(@)))
++            if: values = 0 || names = 0
++                Memory\address\free(values)
++                Memory\address\free(names)
++                return: 15
++            size_t: i 0U
++            while: i < count
++                values[i] := slots[i],
++                names[i] := Names\arena_slot\raw(arena @slots[i])
++                i := i + 1U
++            @@: terminal SquareParts\arena_square_to_ref_slot\terminal(arena square)
++            size_t: indexes SquareParts\arena_square_to_size_t\index_count(arena square)
++            int: result P0SquareTerminalCheck\arena_square_terminal_mode_axis_count_to_int\contents(arena square terminal mode axis indexes)
++            if: square\storage != (cast: (@) slots) || length(square) != count || parent(square) != old_parent
++                result := 16
++            i := 0U
++            while: i < count
++                if: slots[i] != values[i] || Names\arena_slot\raw(arena @slots[i]) != names[i]
++                    result := 17
++                i := i + 1U
++            Memory\address\free(values)
++            Memory\address\free(names)
++            return: result
++    ---
++    arena_square_terminal_mode_axis_count_to_int:
++        @KernelArena: arena
++        @lmx: square
++        @@: terminal
++        int: mode
++        size_t: axis
++        size_t: count
++        return: int
++        contents:
++            @@: slots (cast: (@@) square\storage)
++            int: has_tail (cast: (int) (mode != 1 && mode != 4 || axis = 1U))
++            if: has_tail != 0
++                @char: written "]int"
++                @char: base "int"
++                if: mode = 3 || mode = 5
++                    written := "]@int",
++                    base := "@int"
++                if: mode = 6
++                    written := "]@",
++                    base := "@"
++                if: terminal = 0 || terminal != slots + (length(square) - 1U) || count + 1U != length(square) || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena terminal written) = 0 || Printer\arena_name_word\equals(arena SquareParts\arena_square_to_ref_lmx\base(arena square) base) = 0
++                    return: 18
++            else:
++                if: terminal != 0 || count != length(square)
++                    return: 19
++            if: mode = 0 && (count != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @slots[0] "3") = 0)
++                return: 20
++            if: mode = 5 && (count != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[0] "n") = 0)
++                return: 20
++            if: mode = 6 && (count != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @slots[0] "5") = 0)
++                return: 20
++            if: mode = 2 || mode = 3
++                if: count != 0U
++                    return: 21
++            if: mode = 4
++                if: count != 1U
++                    return: 22
++                if: axis = 0U && P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @slots[0] "2") = 0
++                    return: 23
++                if: axis = 1U && P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @slots[0] "3") = 0
++                    return: 24
++            if: mode = 1 && axis = 0U
++                if: count != 3U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[0] "n") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[1] "+") = 0 || Printer\arena_place\field(arena @slots[2]) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[2]) "size") = 0
++                    return: 25
++                @lmx: body (cast: (@lmx) slots[2])
++                if: length(body) != 0U || parent(body) != square
++                    return: 26
++            if: mode = 1 && axis = 1U && (count != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[0] "m") = 0)
++                return: 27
++            return: 0
++    ---
++    arena_graph_mode_old_head_value_to_int:
++        @KernelArena: arena
++        @lmx: graph
++        int: mode
++        @lmx: old_head
++        @: old_value
++        return: int
++        built:
++            if: length(graph) != 1U || graph\storage = 0
++                return: 28
++            @@: slots (cast: (@@) graph\storage)
++            if: mode = 1
++                # Unknown dynamic axes remain the original declaration graph;
++                # the builder cannot invent a static TYPE or run size().
++                if: slots[0] != old_value || Names\arena_slot\lookup(arena @slots[0]) != old_head || Builder\arena_head\type(arena old_head) != 0 || parent((cast: (@lmx) slots[0])) != graph
++                    return: 29
++                return: 0
++            if: slots[0] = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[0]) "v") = 0
++                return: 30
++            @lmx: description Records\value\type_of((cast: (@byte) slots[0]))
++            @lmx: element Arrays\arena_description\dense(arena description)
++            @lmx: expected Types\arena_to_ref_lmx\integer(arena)
++            if: mode = 3
++                expected := Types\arena_item\pointer(arena expected)
++            if: element = 0 || element != expected
++                return: 31
++            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) description\storage)
++            @lmx: axes (cast: (@lmx) \type_fields\axes)
++            size_t: rank 1U
++            if: mode = 4
++                rank := 2U
++            if: axes = 0 || length(axes) != rank || axes\storage = 0
++                return: 32
++            @@: extents (cast: (@@) axes\storage)
++            size_t: i 0U
++            while: i < rank
++                @lmx: axis_type Records\value\type_of((cast: (@byte) extents[i]))
++                if: mode = 2 || mode = 3
++                    if: axis_type != Types\arena_to_ref_lmx\absent_size(arena)
++                        return: 33
++                else:
++                    if: axis_type != Types\arena_to_ref_lmx\size(arena)
++                        return: 34
++                    size_t: expected_axis 3U
++                    if: mode = 4 && i = 0U
++                        expected_axis := 2U
++                    if: \(cast: (@size_t) extents[i]) != expected_axis
++                        return: 35
++                i := i + 1U
++            @lmx: value (cast: (@lmx) slots[0])
++            if: parent(value) != graph
++                return: 36
++            if: mode = 0 && length(value) != 3U || mode = 4 && length(value) != 6U || (mode = 2 || mode = 3) && length(value) != 0U
++                return: 37
++            return: 0
++    ---
++    arena_slot_text_to_int:
++        @KernelArena: arena
++        @@: slot
++        @char: text
++        return: int
++        atom:
++            return: \slot != 0 && Records\value\type_of((cast: (@byte) \slot)) = Types\arena_to_ref_lmx\name(arena) && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) text) != 0
++        literal:
++            if: \slot = 0 || Records\value\type_of((cast: (@byte) \slot)) != Types\arena_to_ref_lmx\literal_spelling(arena)
++                return: 0
++            @@: held (cast: (@@) \slot)
++            @lmx: spelling (cast: (@lmx) \held)
++            return: spelling != 0 && length(spelling) = Memory\text\measure(text) && Memory\left_right_count\compare(spelling\storage text length(spelling)) = 0
++    ---
++    arena_graph_mode_to_ref_slot:
++        @KernelArena: arena
++        @lmx: graph
++        int: mode
++        @char: wanted
++        return: @@
++        # Return the physical N/m occurrence, with the graph held unchanged.
++        # A different representation is a diagnostic refusal, not success.
++        prefix_target:
++            if: graph = 0 || length(graph) != 1U || graph\storage = 0
++                return: 0
++            @@: outer (cast: (@@) graph\storage)
++            @lmx: head Names\arena_slot\lookup(arena @outer[0])
++            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || length(head) = 0U || head\storage = 0
++                return: 0
++            @@: parts (cast: (@@) head\storage)
++            if: parts[0] = 0 || Records\value\type_of((cast: (@byte) parts[0])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "[") = 0
++                return: 0
++            @lmx: first (cast: (@lmx) parts[0])
++            if: parent(first) != head || SquareParts\arena_square_to_ref_slot\terminal(arena first) != 0 || SquareParts\arena_square_to_size_t\index_count(arena first) != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena, (cast: (@@) first\storage), "n") = 0
++                return: 0
++            if: mode = 7
++                if: length(head) != 4U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @parts[1] "@") = 0 || parts[2] = 0 || Records\value\type_of((cast: (@byte) parts[2])) != Types\arena_to_ref_lmx\structure(arena) || Names\arena_slot\lookup(arena @parts[2]) != 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @parts[3] "T") = 0
++                    return: 0
++                @lmx: group (cast: (@lmx) parts[2])
++                if: parent(group) != head || length(group) != 1U || group\storage = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena, (cast: (@@) group\storage), wanted) = 0
++                    return: 0
++                return: (cast: (@@) group\storage)
++            if: mode != 8 || length(head) != 2U || parts[1] = 0 || Records\value\type_of((cast: (@byte) parts[1])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[1]) "@[") = 0
++                return: 0
++            @lmx: next (cast: (@lmx) parts[1])
++            if: parent(next) != head || next\storage = 0 || SquareParts\arena_square_to_size_t\index_count(arena next) != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena, (cast: (@@) next\storage), wanted) = 0
++                return: 0
++            @@: terminal SquareParts\arena_square_to_ref_slot\terminal(arena next)
++            if: terminal = 0 || terminal != (cast: (@@) next\storage) + 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena terminal "]T") = 0
++                return: 0
++            return: (cast: (@@) next\storage)
++    ---
++    arena_graph_mode_to_int_prefix:
++        @KernelArena: arena
++        @lmx: graph
++        int: mode
++        return: int
++        prefix:
++            @char: expected "N"
++            if: mode = 8
++                expected := "m"
++            return: P0SquareTerminalCheck\arena_graph_mode_to_ref_slot\prefix_target(arena graph mode expected) = 0
++    ---
++    arena_graph_label_mode_to_int:
++        @KernelArena: arena
++        @lmx: graph
++        @char: label
++        int: mode
++        return: int
++        mutate_trip:
++            @char: before "N"
++            @char: after "M"
++            if: mode = 8
++                before := "m",
++                after := "q"
++            @@: slot P0SquareTerminalCheck\arena_graph_mode_to_ref_slot\prefix_target(arena graph mode before)
++            @lmx: replacement Names\arena_bytes_count\intern(arena after 1U)
++            if: slot = 0 || replacement = 0 || Names\arena_slot_record\rename(arena slot replacement) != 0
++                return: 38
++            @lmx: text Printer\arena_structure\text(arena graph)
++            if: text = 0
++                return: 39
++            P0SquareTerminalCheck\text_label\printed(text label)
++            @P0Document: reread Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
++            if: reread = 0
++                return: 40
++            int: result 41
++            if: reread\code = 0 && reread\root != 0
++                if: P0SquareTerminalCheck\arena_graph_mode_to_ref_slot\prefix_target(arena reread\root mode after) != 0 && PrinterCheck\arena_left_right\equal(arena graph reread\root) != 0
++                    result := 0
++                else:
++                    @char: dump GraphDump\arena_structure\print(arena reread\root)
++                    if: dump != 0
++                        Platform\text\line("mutation: reparsed graph")
++                        Platform\text\line(dump)
++                        Memory\address\free(dump)
++            else:
++                Platform\text_code\line("mutation: reparse refusal" (cast: (int) reread\code))
++            Parser\document\close(reread)
++            return: result
++    ---
++    arena_left_right_to_int:
++        @KernelArena: arena
++        @char: left
++        @char: right
++        return: int
++        # Compare actual glued/spaced graph output without deciding here what
++        # the language must admit or requiring them to be equal/unequal.
++        spaced:
++            @P0Document: first Parser\arena_source_count\parse(arena left Memory\text\measure(left))
++            @P0Document: second Parser\arena_source_count\parse(arena right Memory\text\measure(right))
++            int: result 42
++            if: first != 0 && second != 0
++                if: first\code = 0 && second\code = 0 && first\root != 0 && second\root != 0
++                    Platform\text\line(left)
++                    Platform\text\line(right)
++                    Platform\text_code\line("glued/spaced graphs equal" PrinterCheck\arena_left_right\equal(arena first\root second\root))
++                    @char: a GraphDump\arena_structure\print(arena first\root)
++                    @char: b GraphDump\arena_structure\print(arena second\root)
++                    if: a != 0 && b != 0
++                        Platform\text\line(a)
++                        Platform\text\line(b)
++                        result := 0
++                    Memory\address\free(a)
++                    Memory\address\free(b)
++                else:
++                    Platform\text_code\line("glued parse code" (cast: (int) first\code))
++                    Platform\text_code\line("spaced parse code" (cast: (int) second\code))
++            if: first != 0
++                Parser\document\close(first)
++            if: second != 0
++                Parser\document\close(second)
++            return: result
++    ---
++    text_label:
++        @lmx: text
++        @char: label
++        printed:
++            @char: copy (cast: (@char) Memory\count_size\allocate(length(text) + 1U 1U))
++            if: copy != 0
++                Memory\destination_source_count\copy(copy text\storage length(text))
++                Platform\text\line(label)
++                Platform\text\line(copy)
++                Memory\address\free(copy)
++    ---
++    arena_to_int:
++        @KernelArena: arena
++        return: int
++        # Physical allocation refusal (status 3) needs actual injection and is
++        # deliberately not claimed by this source-level fixture.
++        statuses:
++            @lmx: empty Graph\arena_parent_count\create(arena 0 0U)
++            @lmx: ordinary Graph\arena_parent_count\create(arena 0 1U)
++            @lmx: malformed Graph\arena_parent_count\create(arena 0 1U)
++            @lmx: present Graph\arena_parent_count\create(arena 0 2U)
++            @lmx: sentinel Names\arena_bytes_count\intern(arena "sentinel" 8U)
++            @byte: atom Records\arena_description\intern(arena Types\arena_to_ref_lmx\name(arena))
++            if: empty = 0 || ordinary = 0 || malformed = 0 || present = 0 || sentinel = 0 || atom = 0
++                return: 43
++            @@: one (cast: (@@) ordinary\storage)
++            @@: bad (cast: (@@) malformed\storage)
++            @@: valid (cast: (@@) present\storage)
++            one[0] := atom,
++            bad[0] := atom,
++            valid[0] := atom,
++            valid[1] := atom
++            if: Names\arena_slot_bytes_count\bind(arena @one[0] "i" 1U) != 0 || Names\arena_slot_bytes_count\bind(arena @bad[0] "]" 1U) != 0 || Names\arena_slot_bytes_count\bind(arena @valid[0] "i" 1U) != 0 || Names\arena_slot_bytes_count\bind(arena @valid[1] "]field" 6U) != 0
++                return: 44
++            @lmx: ordinary_raw Names\arena_slot\raw(arena @one[0])
++            @lmx: malformed_raw Names\arena_slot\raw(arena @bad[0])
++            @lmx: first_raw Names\arena_slot\raw(arena @valid[0])
++            @lmx: tail_raw Names\arena_slot\raw(arena @valid[1])
++            size_t: end 88U
++            @lmx: output sentinel
++            if: SquareParts\arena_square_end_to_int\view(arena empty @end) != SquareParts\status\absent || end != 0U || SquareParts\arena_square_output_to_int\base(arena empty @output) != 1 || output != 0
++                return: 45
++            # For a nonempty square without a tail, absent still returns the
++            # full physical end, not zero; it is a successful prefix view.
++            end := 88U,
++            output := sentinel
++            if: SquareParts\arena_square_end_to_int\view(arena ordinary @end) != SquareParts\status\absent || end != 1U || SquareParts\arena_square_output_to_int\base(arena ordinary @output) != 1 || output != 0
++                return: 46
++            end := 88U,
++            output := sentinel
++            if: SquareParts\arena_square_end_to_int\view(arena malformed @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(arena malformed @output) != SquareParts\status\invalid || output != 0
++                return: 47
++            end := 88U,
++            output := sentinel
++            if: SquareParts\arena_square_end_to_int\view(arena present @end) != SquareParts\status\present || end != 1U || SquareParts\arena_square_output_to_int\base(arena present @output) != 0 || output = 0 || Printer\arena_name_word\equals(arena output "field") = 0
++                return: 48
++            end := 88U,
++            output := sentinel
++            if: SquareParts\arena_square_end_to_int\view(arena 0 @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(arena 0 @output) != SquareParts\status\invalid || output != 0
++                return: 49
++            end := 88U,
++            output := sentinel
++            if: SquareParts\arena_square_end_to_int\view(0 present @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(0 present @output) != SquareParts\status\invalid || output != 0
++                return: 50
++            if: SquareParts\arena_square_end_to_int\view(arena present 0) != SquareParts\status\invalid || SquareParts\arena_square_output_to_int\base(arena present 0) != SquareParts\status\invalid
++                return: 51
++            if: length(empty) != 0U || length(ordinary) != 1U || length(malformed) != 1U || length(present) != 2U || ordinary\storage != (cast: (@) one) || malformed\storage != (cast: (@) bad) || present\storage != (cast: (@) valid) || parent(empty) != 0 || parent(ordinary) != 0 || parent(malformed) != 0 || parent(present) != 0
++                return: 52
++            if: one[0] != atom || bad[0] != atom || valid[0] != atom || valid[1] != atom || Names\arena_slot\raw(arena @one[0]) != ordinary_raw || Names\arena_slot\raw(arena @bad[0]) != malformed_raw || Names\arena_slot\raw(arena @valid[0]) != first_raw || Names\arena_slot\raw(arena @valid[1]) != tail_raw
++                return: 53
++            Platform\text\line("SquareParts statuses: PASS")
++            return: 0
++    ---
++    arena_to_int_named_square:
++        @KernelArena: arena
++        return: int
++        test:
++            @char: source "struct[ii]field\n"
++            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                Platform\text\line("struct[ii]field: P0 allocation failed")
++                return: 54
++            int: result 55
++            if: document\code = 0 && document\root != 0
++                result := P0SquareTerminalCheck\arena_graph_to_int_named_square\inspect(arena document\root)
++                if: result != 0
++                    Platform\text_code\line("struct[ii]field: graph mismatch" result)
++                    @char: dump GraphDump\arena_structure\print(arena document\root)
++                    if: dump != 0
++                        Platform\text\line(dump)
++                        Memory\address\free(dump)
++            else:
++                Platform\text_code\line("struct[ii]field: P0 refusal" (cast: (int) document\code))
++            Parser\document\close(document)
++            return: result
++    ---
++    arena_graph_to_int_named_square:
++        @KernelArena: arena
++        @lmx: graph
++        return: int
++        inspect:
++            if: Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena) || parent(graph) != 0 || length(graph) != 1U || graph\storage = 0
++                return: 56
++            @@: outer (cast: (@@) graph\storage)
++            if: outer[0] = 0 || Records\value\type_of((cast: (@byte) outer[0])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @outer[0]) "struct[") = 0
++                return: 57
++            @lmx: square (cast: (@lmx) outer[0])
++            if: parent(square) != graph || length(square) != 2U || square\storage = 0
++                return: 58
++            @@: slots (cast: (@@) square\storage)
++            @: first slots[0]
++            @: last slots[1]
++            @lmx: first_name Names\arena_slot\raw(arena @slots[0])
++            @lmx: last_name Names\arena_slot\raw(arena @slots[1])
++            @lmx: outer_name Names\arena_slot\raw(arena @outer[0])
++            if: P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[0] "ii") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[1] "]field") = 0
++                return: 59
++            size_t: end 99U
++            @lmx: base 0
++            if: SquareParts\arena_square_end_to_int\view(arena square @end) != SquareParts\status\present || end != 1U || SquareParts\arena_square_to_ref_slot\terminal(arena square) != @slots[1] || SquareParts\arena_square_to_size_t\index_count(arena square) != 1U
++                return: 60
++            if: SquareParts\arena_square_output_to_int\base(arena square @base) != 0 || Printer\arena_name_word\equals(arena base "field") = 0
++                return: 61
++            if: outer[0] != square || Names\arena_slot\raw(arena @outer[0]) != outer_name || parent(square) != graph || square\storage != (cast: (@) slots) || length(square) != 2U || slots[0] != first || slots[1] != last || Names\arena_slot\raw(arena @slots[0]) != first_name || Names\arena_slot\raw(arena @slots[1]) != last_name
++                return: 62
++            return: 0
++    ---
++    arena_to_int_nested_pointer:
++        @KernelArena: arena
++        return: int
++        test:
++            @char: source "[2]@[3]int: v\n"
++            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: document = 0
++                Platform\text\line("[2]@[3]int: P0 allocation failed")
++                return: 63
++            int: result 64
++            if: document\code = 0 && document\root != 0
++                result := P0SquareTerminalCheck\arena_graph_to_int_nested_pointer\p0(arena document\root)
++                if: result = 0
++                    if: Builder\arena_root\graph(arena document\root) != 0
++                        result := 65
++                    else:
++                        result := P0SquareTerminalCheck\arena_graph_to_int_nested_pointer\built(arena document\root)
++                if: result != 0
++                    Platform\text_code\line("[2]@[3]int: P0/Builder mismatch" result)
++                    @char: dump GraphDump\arena_structure\print(arena document\root)
++                    if: dump != 0
++                        Platform\text\line(dump)
++                        Memory\address\free(dump)
++            else:
++                Platform\text_code\line("[2]@[3]int: P0 refusal" (cast: (int) document\code))
++            Parser\document\close(document)
++            return: result
++    ---
++    arena_graph_to_int_nested_pointer:
++        @KernelArena: arena
++        @lmx: graph
++        return: int
++        p0:
++            if: graph = 0 || length(graph) != 1U || graph\storage = 0 || parent(graph) != 0
++                return: 66
++            @@: outer (cast: (@@) graph\storage)
++            @lmx: head Names\arena_slot\lookup(arena @outer[0])
++            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || length(head) != 2U || head\storage = 0
++                return: 67
++            @@: parts (cast: (@@) head\storage)
++            if: parts[0] = 0 || parts[1] = 0 || Records\value\type_of((cast: (@byte) parts[0])) != Types\arena_to_ref_lmx\structure(arena) || Records\value\type_of((cast: (@byte) parts[1])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "[") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[1]) "@[") = 0
++                return: 68
++            @lmx: first (cast: (@lmx) parts[0])
++            @lmx: second (cast: (@lmx) parts[1])
++            if: parent(first) != head || parent(second) != head || length(first) != 1U || length(second) != 2U || first\storage = 0 || second\storage = 0
++                return: 69
++            @@: before (cast: (@@) first\storage)
++            @@: after (cast: (@@) second\storage)
++            @: first_value before[0]
++            @: second_value after[0]
++            @: terminal_value after[1]
++            @lmx: first_name Names\arena_slot\raw(arena @parts[0])
++            @lmx: second_name Names\arena_slot\raw(arena @parts[1])
++            @lmx: terminal_name Names\arena_slot\raw(arena @after[1])
++            if: P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @before[0] "2") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @after[0] "3") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @after[1] "]int") = 0
++                return: 70
++            if: SquareParts\arena_square_to_ref_slot\terminal(arena first) != 0 || SquareParts\arena_square_to_size_t\index_count(arena first) != 1U || SquareParts\arena_square_to_ref_slot\terminal(arena second) != @after[1] || SquareParts\arena_square_to_size_t\index_count(arena second) != 1U || Printer\arena_name_word\equals(arena SquareParts\arena_square_to_ref_lmx\base(arena second) "int") = 0
++                return: 71
++            if: first\storage != (cast: (@) before) || second\storage != (cast: (@) after) || before[0] != first_value || after[0] != second_value || after[1] != terminal_value || Names\arena_slot\raw(arena @parts[0]) != first_name || Names\arena_slot\raw(arena @parts[1]) != second_name || Names\arena_slot\raw(arena @after[1]) != terminal_name || parent(first) != head || parent(second) != head
++                return: 72
++            return: 0
++        built:
++            if: graph = 0 || length(graph) != 1U || graph\storage = 0
++                return: 73
++            @@: slots (cast: (@@) graph\storage)
++            if: slots[0] = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[0]) "v") = 0
++                return: 74
++            @lmx: outer_type Records\value\type_of((cast: (@byte) slots[0]))
++            @lmx: pointer Arrays\arena_description\dense(arena outer_type)
++            if: pointer = 0
++                return: 75
++            @KernelTypeFields: pointer_fields (cast: (@KernelTypeFields) pointer\storage)
++            if: pointer_fields\family != Types\arena_to_ref_lmx\pointer(arena)
++                return: 76
++            @lmx: inner_type (cast: (@lmx) \pointer_fields\target)
++            if: inner_type = 0 || Arrays\arena_description\dense(arena inner_type) != Types\arena_to_ref_lmx\integer(arena)
++                return: 77
++            if: P0SquareTerminalCheck\arena_type_extent_to_int\one_axis(arena outer_type 2U) = 0 || P0SquareTerminalCheck\arena_type_extent_to_int\one_axis(arena inner_type 3U) = 0
++                return: 78
++            @lmx: value (cast: (@lmx) slots[0])
++            if: parent(value) != graph || length(value) != 2U
++                return: 79
++            return: 0
++    ---
++    arena_type_extent_to_int:
++        @KernelArena: arena
++        @lmx: type
++        size_t: extent
++        return: int
++        one_axis:
++            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
++            if: fields\family != Types\arena_to_ref_lmx\characters(arena)
++                return: 0
++            @lmx: axes (cast: (@lmx) \fields\axes)
++            if: axes = 0 || length(axes) != 1U || axes\storage = 0
++                return: 0
++            @@: values (cast: (@@) axes\storage)
++            return: values[0] != 0 && Records\value\type_of((cast: (@byte) values[0])) = Types\arena_to_ref_lmx\size(arena) && \(cast: (@size_t) values[0]) = extent
+diff --git a/lmx-dev/kernel-draft/tests/parser_joinleft.lm2 b/lmx-dev/kernel-draft/tests/parser_joinleft.lm2
+new file mode 100644
+index 000000000..4ba1424e8
+--- /dev/null
++++ b/lmx-dev/kernel-draft/tests/parser_joinleft.lm2
+@@ -0,0 +1,242 @@
++include: "<stddef.h>"
++
++# Source-only fixture for the proposed occurrence-owned joinleft profile.
++# No hand-built graph or mocked printer is used. A shape refusal prints the
++# actual graph, rather than treating the assumed two slots as established.
++ParserJoinLeftCheck:
++    return: int
++    run:
++        @KernelArena: arena Arena\chunk_size\create(4096U)
++        if: arena = 0
++            return: 1
++        int: result 2
++        if: Types\arena_to_int\start(arena) = 0
++            result := ParserJoinLeftCheck\arena_source_label_kind_joined_to_int\trip(arena "f()[i]\n" "f()[i]" 0 1)
++            int: spaced_call ParserJoinLeftCheck\arena_source_label_kind_joined_to_int\trip(arena "f() [i]\n" "f() [i]" 0 0)
++            int: tight_square ParserJoinLeftCheck\arena_source_label_kind_joined_to_int\trip(arena "[][i]\n" "[][i]" 1 1)
++            int: spaced_square ParserJoinLeftCheck\arena_source_label_kind_joined_to_int\trip(arena "[] [i]\n" "[] [i]" 1 0)
++            int: path_result ParserJoinLeftCheck\arena_to_int\path_trip(arena)
++            if: result = 0 && spaced_call != 0
++                result := spaced_call
++            if: result = 0 && tight_square != 0
++                result := tight_square
++            if: result = 0 && spaced_square != 0
++                result := spaced_square
++            if: result = 0 && path_result != 0
++                result := path_result
++        Arena\arena\release(arena)
++        if: result = 0
++            Platform\text\line("parser joinleft: PASS")
++        return: result
++    ---
++    arena_source_label_kind_joined_to_int:
++        @KernelArena: arena
++        @char: source
++        @char: label
++        int: kind
++        int: joined
++        return: int
++        trip:
++            @P0Document: first Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: first = 0
++                return: 3
++            int: result 4
++            @lmx: original first\root
++            if: first\code = 0 && original != 0 && Builder\arena_root\graph(arena original) = 0
++                result := ParserJoinLeftCheck\arena_graph_kind_joined_to_int\shape(arena original kind joined)
++                if: result != 0
++                    ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena original label result)
++                else:
++                    @lmx: text Printer\arena_structure\text(arena original)
++                    if: text = 0
++                        result := 5
++                    else:
++                        ParserJoinLeftCheck\text_label\printed(text label)
++                        @P0Document: second Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
++                        if: second = 0
++                            result := 6
++                        else:
++                            result := 7
++                            if: second\code = 0 && second\root != 0 && Builder\arena_root\graph(arena second\root) = 0
++                                result := ParserJoinLeftCheck\arena_graph_kind_joined_to_int\shape(arena second\root kind joined)
++                                if: result = 0
++                                    result := ParserJoinLeftCheck\arena_left_right_to_int\profile(arena original second\root)
++                                if: result != 0
++                                    ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena second\root label result)
++                            else:
++                                Platform\text_code\line("reparse error" (cast: (int) second\code))
++                            Parser\document\close(second)
++            else:
++                Platform\text\line(label)
++                Platform\text_code\line("parse error" (cast: (int) first\code))
++            Parser\document\close(first)
++            return: result
++    ---
++    arena_graph_kind_joined_to_int:
++        @KernelArena: arena
++        @lmx: graph
++        int: kind
++        int: joined
++        return: int
++        shape:
++            if: graph = 0 || Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena) || length(graph) != 2U || parent(graph) != 0 || graph\storage = 0
++                return: 10
++            @@: slots (cast: (@@) graph\storage)
++            if: slots[0] = 0 || slots[1] = 0 || Records\value\type_of((cast: (@byte) slots[0])) != Types\arena_to_ref_lmx\structure(arena) || Records\value\type_of((cast: (@byte) slots[1])) != Types\arena_to_ref_lmx\structure(arena)
++                return: 11
++            @lmx: left (cast: (@lmx) slots[0])
++            @lmx: square (cast: (@lmx) slots[1])
++            if: parent(left) != graph || parent(square) != graph || length(left) != 0U || length(square) != 1U || square\storage = 0
++                return: 12
++            if: kind = 0
++                if: Printer\arena_place\field(arena @slots[0]) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[0]) "f") = 0
++                    return: 13
++            else:
++                if: Printer\arena_place\field(arena @slots[0]) != Printer\field\square || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[0]) "[") = 0
++                    return: 14
++            if: Printer\arena_place\field(arena @slots[1]) != Printer\field\square || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[1]) "[") = 0
++                return: 15
++            int: actual Names\arena_slot_to_int\joined(arena @slots[1])
++            if: (joined != 0 && actual = 0) || (joined = 0 && actual != 0)
++                return: 16
++            @lmx: raw Names\arena_slot\raw(arena @slots[1])
++            @lmx: base Names\arena_slot\lookup(arena @slots[1])
++            if: raw = 0 || base = 0 || (joined != 0 && raw = base) || (joined = 0 && raw != base)
++                return: 17
++            @@: parts (cast: (@@) square\storage)
++            if: parts[0] = 0 || Records\value\type_of((cast: (@byte) parts[0])) != Types\arena_to_ref_lmx\name(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "i") = 0
++                return: 18
++            return: 0
++    ---
++    arena_to_int:
++        @KernelArena: arena
++        return: int
++        # No guessed root or slot count. Compare the real parsed graph and
++        # its occurrence profiles after print and reparse, including a path
++        # whose backslashes are followed by spaces.
++        path_trip:
++            @char: source "struct[ii] \\ [i] \\ [j] \\ [k]\n"
++            @char: label "struct[ii] \\ [i] \\ [j] \\ [k]"
++            @P0Document: first Parser\arena_source_count\parse(arena source Memory\text\measure(source))
++            if: first = 0
++                Platform\text\line("path: initial parser allocation failed")
++                return: 21
++            @lmx: original first\root
++            int: result 22
++            if: first\code = 0 && original != 0 && Builder\arena_root\graph(arena original) = 0
++                @lmx: text Printer\arena_structure\text(arena original)
++                if: text = 0
++                    ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena original label 23)
++                    result := 23
++                else:
++                    ParserJoinLeftCheck\text_label\printed(text label)
++                    @P0Document: second Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
++                    if: second = 0
++                        ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena original label 24)
++                        result := 24
++                    else:
++                        if: second\code = 0 && second\root != 0 && Builder\arena_root\graph(arena second\root) = 0
++                            result := ParserJoinLeftCheck\arena_left_right_to_int\all_profiles(arena original second\root)
++                            if: result != 0
++                                ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena original "path: original graph" result)
++                                ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena second\root "path: reparsed graph" result)
++                        else:
++                            Platform\text_code\line("path: reparse error" (cast: (int) second\code))
++                            ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena original label 25)
++                            result := 25
++                        Parser\document\close(second)
++            else:
++                Platform\text\line(label)
++                Platform\text_code\line("path: parse or build error" (cast: (int) first\code))
++                if: original != 0 && first\code = 0
++                    ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena original label 22)
++            Parser\document\close(first)
++            return: result
++    ---
++    arena_left_right_to_int:
++        @KernelArena: arena
++        @lmx: left
++        @lmx: right
++        return: int
++        profile:
++            if: PrinterCheck\arena_left_right\equal(arena left right) = 0
++                return: 19
++            @@: before (cast: (@@) left\storage)
++            @@: after (cast: (@@) right\storage)
++            @lmx: before_raw Names\arena_slot\raw(arena @before[1])
++            @lmx: after_raw Names\arena_slot\raw(arena @after[1])
++            if: before_raw = 0 || after_raw = 0 || Records\value\type_of((cast: (@byte) before_raw)) != Records\value\type_of((cast: (@byte) after_raw)) || Names\arena_slot\lookup(arena @before[1]) != Names\arena_slot\lookup(arena @after[1]) || Names\arena_slot_to_int\joined(arena @before[1]) != Names\arena_slot_to_int\joined(arena @after[1])
++                return: 20
++            return: 0
++        # PrinterCheck compares the ordinary graph including names and TYPEs.
++        # Its ordinary name equality does not by itself compare raw profiles.
++        # This bounded iterative pass checks each graph slot's raw record TYPE
++        # and joined flag without assuming a particular path representation.
++        all_profiles:
++            if: PrinterCheck\arena_left_right\equal(arena left right) = 0
++                return: 26
++            size_t: room 256U
++            @@lmx: lefts (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
++            @@lmx: rights (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
++            if: lefts = 0 || rights = 0
++                Memory\address\free(lefts)
++                Memory\address\free(rights)
++                return: 27
++            lefts[0] := left,
++            rights[0] := right
++            size_t: open 1U
++            int: outcome 0
++            while: open != 0U && outcome = 0
++                open := open - 1U
++                @lmx: x lefts[open]
++                @lmx: y rights[open]
++                if: x = 0 || y = 0 || length(x) != length(y)
++                    outcome := 28
++                    break
++                @@: xs (cast: (@@) x\storage)
++                @@: ys (cast: (@@) y\storage)
++                size_t: i 0U
++                while: i < length(x)
++                    @lmx: a Names\arena_slot\raw(arena @xs[i])
++                    @lmx: b Names\arena_slot\raw(arena @ys[i])
++                    if: (a = 0 && b != 0) || (a != 0 && b = 0) || Names\arena_slot_to_int\joined(arena @xs[i]) != Names\arena_slot_to_int\joined(arena @ys[i])
++                        outcome := 29
++                        break
++                    if: a != 0 && Records\value\type_of((cast: (@byte) a)) != Records\value\type_of((cast: (@byte) b))
++                        outcome := 30
++                        break
++                    if: xs[i] != 0 && Records\value\type_of((cast: (@byte) xs[i])) = Types\arena_to_ref_lmx\structure(arena)
++                        if: open >= room
++                            outcome := 31
++                            break
++                        lefts[open] := (cast: (@lmx) xs[i]),
++                        rights[open] := (cast: (@lmx) ys[i]),
++                        open := open + 1U
++                    i := i + 1U
++            Memory\address\free(lefts)
++            Memory\address\free(rights)
++            return: outcome
++    ---
++    arena_graph_label_code:
++        @KernelArena: arena
++        @lmx: graph
++        @char: label
++        int: code
++        diagnostic:
++            Platform\text\line(label)
++            Platform\text_code\line("graph shape/profile refusal" code)
++            @char: dump GraphDump\arena_structure\print(arena graph)
++            if: dump != 0
++                Platform\text\line(dump)
++                Memory\address\free(dump)
++    ---
++    text_label:
++        @lmx: text
++        @char: label
++        printed:
++            @char: bytes (cast: (@char) Memory\count_size\allocate(length(text) + 1U 1U))
++            if: bytes != 0
++                Memory\destination_source_count\copy(bytes text\storage length(text))
++                Platform\text\line(label)
++                Platform\text\line(bytes)
++                Memory\address\free(bytes)

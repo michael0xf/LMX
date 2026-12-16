@@ -1,0 +1,1093 @@
+# branch wip/paused-20261211/lmx_opus_interp, origin/wip/paused-20261211/lmx_opus_interp tip ddf6bf539a854d14bcf66f2257e41255ef228e26 date 2026-12-11 merge-base afd2be58cba83db9a2a056dbc217131a83a4fed3
+diff --git a/dev/l2src_sandbox/lmx_interp.h.lm1 b/dev/l2src_sandbox/lmx_interp.h.lm1
+index 50c91f0b1..9343d4183 100644
+--- a/dev/l2src_sandbox/lmx_interp.h.lm1
++++ b/dev/l2src_sandbox/lmx_interp.h.lm1
+@@ -12,18 +12,13 @@ define: LMX_INTERP_NO_GRAPH 2
+ define: LMX_INTERP_RETURN 3
+ # Walk LMX_WALK_NOT_CALLABLE (descriptor-only / ready but unwalkable).
+ define: LMX_INTERP_NOT_CALLABLE 4
+-# Item 3 of the interpreter-throw closure (steps/interpreter-throw-20261010.md): a throw the walk did not catch
+-# leaves the interpreter as the WALKER'S OWN STATUS -- LMX_WALK_THROWN + the key of the thrown name (lmx_walk.h,
+-# THROWN and LMX_WALK_NAME_*), the same channel and the same numbering, no second one -- so a host tells an
+-# uncaught throw (THROWN + key >= LMX_INTERP_THROWN) from a malformed graph or a kernel error (INVALID) and from the
+-# codes above.  The payload is in `out` as lmx_walk_run hands it back.
+-define: LMX_INTERP_THROWN 8
+ 
+ define: LMX_OP_RETURN 1
+ define: LMX_OP_CALL 2
+ 
+ prototype:
+     fn: lmx_interp_callable (@: LmxArena arena; @: Lmx node) int
++    fn: lmx_interp_method (@: LmxArena arena; @: Lmx node) @: LmxMethod
+     fn: lmx_interp_run (@: LmxWalkContext context; @: Lmx node) int
+     fn: lmx_interp_apply (@: LmxWalkContext context; @: Lmx node; @@: void args; size_t: nargs) int
+     # The same activation, and the callable's returned value is handed back in `out` exactly as
+diff --git a/dev/l2src_sandbox/lmx_interp.lm1 b/dev/l2src_sandbox/lmx_interp.lm1
+index e772777e6..9fa8bcbf2 100644
+--- a/dev/l2src_sandbox/lmx_interp.lm1
++++ b/dev/l2src_sandbox/lmx_interp.lm1
+@@ -2,12 +2,17 @@ predef: "l2src/lmx_interp.h.lm1"
+ predef: "l2src/lmx_walk.lm1"
+ predef: "l2src/lmx_call.lm1"
+ 
+-# L3 graph entry: recognises a Structure, then one walk activation.  k.4: no plan, no
+-# descriptor home -- lmx_walk_enter needs nothing beyond the Structure itself.
++# L3 graph entry: recognises a callable, then one walk activation.
++# Never METHOD.addr. Body nodes are walk roles (physical refs), not L3_NODE tags.
++# Prepare names the descriptor's home (lmx_plan_home), not always context.arena:
++# a store-resident LmxCallable is INVALID if the plan is built in the Message arena.
+ 
+ fn: lmx_interp_callable (@: LmxArena arena; @: Lmx node) int
+ return: lmx_call_ready(arena, node)
+ 
++fn: lmx_interp_method (@: LmxArena arena; @: Lmx node) @: LmxMethod
++return: lmx_call_method(arena, node)
++
+ fn: lmx_interp_map (int: st) int
+     if: st = c.LMX_WALK_OK
+         return: c.LMX_INTERP_OK
+@@ -17,12 +22,8 @@ fn: lmx_interp_map (int: st) int
+         return: c.LMX_INTERP_NOT_CALLABLE
+     if: st = c.LMX_WALK_UNSUPPORTED
+         return: c.LMX_INTERP_INVALID
+-    if: st = c.LMX_WALK_INVALID || st = c.LMX_WALK_NOMEM
++    if: st = c.LMX_WALK_INVALID || st = c.LMX_WALK_CHECKPOINT || st = c.LMX_WALK_NOMEM
+         return: c.LMX_INTERP_INVALID
+-    # Item 3 (interpreter-throw closure): an uncaught throw is the walker's own status, THROWN + key, passed through
+-    # unchanged -- the same channel and numbering (LMX_INTERP_THROWN = LMX_WALK_THROWN), never INVALID.
+-    if: st >= c.LMX_WALK_THROWN
+-        return: st
+ return: c.LMX_INTERP_INVALID
+ 
+ fn: lmx_interp_apply (@: LmxWalkContext context; @: Lmx node; @@: void args; size_t: nargs) int
+@@ -31,13 +32,29 @@ return: lmx_interp_apply_value(context, node, args, nargs, 0)
+ # The callable's returned value goes to `out` as lmx_walk_run reports it; a refusal before the
+ # walk leaves `out` empty, which is the same answer lmx_walk_run gives when it refuses.
+ fn: lmx_interp_apply_value (@: LmxWalkContext context; @: Lmx node; @@: void args; size_t: nargs; @: LmxWalkValue out) int
++    int: st
++    @: LmxCallable info 0
++    @: LmxArena home 0
+     if: out != 0
+-        lmx_walk_value_clear(out)
++        out\ref: 0
++        out\number: 0
++        out\present: 0
+     ---
+     if: context = 0 || node = 0 || context\arena = 0
+         return: c.LMX_INTERP_INVALID
+     if: lmx_interp_callable(context\arena, node) != c.LMX_CALL_OK
+         return: c.LMX_INTERP_INVALID
++    info: lmx_call_callable(context\arena, node)
++    if: info = 0
++        return: c.LMX_INTERP_INVALID
++    # Walk builds the plan in the descriptor's home and publishes through context.arena.
++    # context.arena is the occurrence; the LmxCallable may live in the bound store.
++    home: lmx_plan_home(context\arena, (cast: (@: void) info))
++    if: home = 0
++        return: c.LMX_INTERP_INVALID
++    st: lmx_walk_prepare(context, home, context\plan_roles, node)
++    if: st != c.LMX_WALK_OK
++        return: lmx_interp_map(st)
+ return: lmx_interp_map(lmx_walk_run(context, node, args, nargs, out))
+ 
+ fn: lmx_interp_run (@: LmxWalkContext context; @: Lmx node) int
+diff --git a/dev/l2src_sandbox/tests/lmx_interp_walk_selftest.lm1 b/dev/l2src_sandbox/tests/lmx_interp_walk_selftest.lm1
+index 061220ba2..c2b95f233 100644
+--- a/dev/l2src_sandbox/tests/lmx_interp_walk_selftest.lm1
++++ b/dev/l2src_sandbox/tests/lmx_interp_walk_selftest.lm1
+@@ -1,6 +1,5 @@
+ predef: "l2src/lmx_interp.lm1"
+-predef: "l2src/lmx_thread.lm1"
+-predef: "l2src/lmx_schedule.lm1"
++predef: "l2src/lmx_pool.lm1"
+ predef: "l2src/lmx_arena.lm1"
+ predef: "l2src/lmx_arena_blocks.lm1"
+ predef: "l2src/lmx_implements.lm1"
+@@ -8,18 +7,15 @@ predef: "l2src/lmx_chars_owned.lm1"
+ predef: "l2src/lmx_array_owned.lm1"
+ predef: "l2src/lmx_array_ref_owned.lm1"
+ predef: "l2src/lmx_graph_copy_owned.lm1"
+-predef: "l2src/lmx_pool.lm1"
+-predef: "l2src/lmx_range.lm1"
+ predef: "l1src/libc_abi.lm1"
+ include: "<stdio.h>" "<stdlib.h>" "<string.h>"
+ 
+-# lmx_interp_run is the L3 entry: lmx_walk_run over a Structure (k.4: no prepare, no plan,
+-# no descriptor -- next_core_tasks.md §3 item 9, "nothing beyond the Structure itself").
++# lmx_interp_run is the L3 entry: prepare + lmx_walk_run. No METHOD.addr.
++# A translation-known descriptor in a sealed imported range already carries its plan; this
++# focused test covers the ordinary local preparation path rather than recreating that producer ABI.
+ 
+ int: checks 0
+ int: failures 0
+-@: Lmx copy_seen_self 0
+-@: Lmx copy_seen_parent 0
+ 
+ sub: check (int: ok; const: @(char label))
+     checks: checks + 1
+@@ -32,242 +28,21 @@ end: check
+ # A callable occurrence under `unit` at `slot` whose body is `return: <value>` (RET over LIT).
+ fn: mk_int_entry (@: LmxArena ga; @: Lmx roles; @: Lmx unit; size_t: slot; int: value) @: Lmx
+     @: Lmx m
++    @: LmxCallable info
+     @: Lmx ret
+     @: Lmx lit
+-    m: lmx_walk_plain(ga, unit, 1U)
+-    if: m = 0 || lmx_arena_ref_store(unit, slot, (cast: (@: void) m)) != 0
++    m: lmx_walk_plain(ga, unit, 2U)
++    info: lmx_callable_new_owned(ga)
++    if: m = 0 || info = 0 || lmx_arena_ref_store(unit, slot, (cast: (@: void) m)) != 0 || lmx_arena_ref_store(m, 0U, (cast: (@: void) info)) != 0
+         return: 0
+     ret: lmx_walk_frame(ga, roles, m, c.LMX_WALK_OP_RET, 2U)
+-    if: ret = 0 || lmx_arena_ref_store(m, 0U, (cast: (@: void) ret)) != 0
++    if: ret = 0 || lmx_arena_ref_store(m, 1U, (cast: (@: void) ret)) != 0
+         return: 0
+     lit: lmx_walk_frame(ga, roles, ret, c.LMX_WALK_OP_LIT, 2U)
+     if: lit = 0 || lmx_arena_ref_store(ret, 1U, (cast: (@: void) lit)) != 0 || lmx_walk_store_int(ga, lit, 1U, value) != c.LMX_WALK_OK
+         return: 0
+ return: m
+ 
+-# A real native entry uses only its selected occurrence and copied lexical tree.
+-# The two globals observe the call boundary, not any persistent graph metadata.
+-fn: copied_native_entry (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
+-    @: Lmx self (cast: (@: Lmx) owner)
+-    @: Lmx lexical_holder lmx_call_node(self)
+-    @: Lmx target lmx_arena_ref_struct(lexical_holder, 0U)
+-    copy_seen_self: self
+-    copy_seen_parent: lexical_holder
+-    lmx_int_store_known(dest, lmx_int_value_known(lmx_arena_ref_value(target, 0U)) + lmx_int_value_known(lmx_arena_ref_value(self, 0U)))
+-    \out: dest
+-return: 0
+-
+-# Copy a used tree across arenas: applications, cells, lexical parents and repeated
+-# edges and OP records must belong to the destination. The native entry of an
+-# unchanged body remains valid. Closing the source, including its role builder,
+-# must not invalidate the copied execution tree.
+-fn: check_copy_closed_source (@: LmxWalkContext parent_context) int
+-    LmxArena: source_arena
+-    LmxArena: destination_arena
+-    LmxWalkContext: context
+-    LmxWalkValue: value
+-    @: LmxArena source @ source_arena
+-    @: LmxArena destination @ destination_arena
+-    @: Lmx source_roles 0
+-    @: Lmx destination_roles 0
+-    @: Lmx unit 0
+-    @: Lmx target 0
+-    @: Lmx runner 0
+-    @: Lmx native_entry 0
+-    @: Lmx put 0
+-    @: Lmx put_at 0
+-    @: Lmx put_lit 0
+-    @: Lmx ret 0
+-    @: Lmx add 0
+-    @: Lmx ret_at 0
+-    @: Lmx ret_lit 0
+-    @: Lmx copied 0
+-    @: Lmx copied_unit 0
+-    @: Lmx copied_target 0
+-    @: Lmx copied_native 0
+-    @: Lmx partial_native 0
+-    @: Lmx copied_put 0
+-    @: Lmx copied_put_at 0
+-    @: Lmx copied_put_lit 0
+-    @: Lmx copied_ret 0
+-    @: Lmx copied_add 0
+-    @: Lmx copied_ret_at 0
+-    @: Lmx copied_ret_lit 0
+-    int: status 0
+-    int: result 0
+-    int: isolation_failures
+-    memset((cast: (@: void) source), 0, c.sizeof(c.LmxArena))
+-    memset((cast: (@: void) destination), 0, c.sizeof(c.LmxArena))
+-    memset((cast: (@: void) (@ context)), 0, c.sizeof(c.LmxWalkContext))
+-    if: lmx_arena_open(source) != 0 || lmx_arena_open(destination) != 0
+-        check(0, "cross-arena copy owners open")
+-        lmx_arena_release(source)
+-        lmx_arena_release(destination)
+-        return: 2
+-    ---
+-    source_roles: lmx_walk_roles_open(source)
+-    destination_roles: lmx_walk_roles_open(destination)
+-    if: source_roles = 0 || destination_roles = 0
+-        check(0, "independent source and destination role builders open")
+-        lmx_arena_release(source)
+-        lmx_arena_release(destination)
+-        return: 2
+-    ---
+-    context.arena: destination
+-    context.scratch: parent_context\scratch
+-    context.roles: destination_roles
+-    unit: lmx_node_new_owned(source)
+-    if: unit = 0 || lmx_arena_refs_open_owned(source, unit, 4U) != 0
+-        check(0, "cross-arena source root is built")
+-        lmx_arena_release(source)
+-        lmx_arena_release(destination)
+-        return: 2
+-    ---
+-    target: lmx_walk_plain(source, unit, 1U)
+-    runner: lmx_walk_plain(source, unit, 2U)
+-    native_entry: lmx_walk_plain(source, unit, 1U)
+-    put: lmx_walk_frame(source, source_roles, runner, c.LMX_WALK_OP_PUT, 3U)
+-    put_at: lmx_walk_frame(source, source_roles, put, c.LMX_WALK_OP_AT, 3U)
+-    put_lit: lmx_walk_frame(source, source_roles, put, c.LMX_WALK_OP_LIT, 2U)
+-    ret: lmx_walk_frame(source, source_roles, runner, c.LMX_WALK_OP_RET, 2U)
+-    add: lmx_walk_frame(source, source_roles, ret, c.LMX_WALK_OP_ADD, 3U)
+-    ret_at: lmx_walk_frame(source, source_roles, add, c.LMX_WALK_OP_AT, 3U)
+-    ret_lit: lmx_walk_frame(source, source_roles, add, c.LMX_WALK_OP_LIT, 2U)
+-    if: target = 0 || runner = 0 || native_entry = 0 || put = 0 || put_at = 0 || put_lit = 0 || ret = 0 || add = 0 || ret_at = 0 || ret_lit = 0
+-        check(0, "cross-arena source applications are built")
+-        lmx_arena_release(source)
+-        lmx_arena_release(destination)
+-        return: 2
+-    ---
+-    native_entry\native: (cast: (LmxEntry) copied_native_entry)
+-    if: lmx_arena_ref_store(unit, 0U, (cast: (@: void) target)) != 0 || lmx_arena_ref_store(unit, 1U, (cast: (@: void) runner)) != 0 || lmx_arena_ref_store(unit, 2U, (cast: (@: void) target)) != 0 || lmx_arena_ref_store(unit, 3U, (cast: (@: void) native_entry)) != 0 || lmx_walk_store_int(source, target, 0U, 17) != c.LMX_WALK_OK || lmx_walk_store_int(source, native_entry, 0U, 2) != c.LMX_WALK_OK
+-        check(0, "cross-arena source alias and native state are stored")
+-        lmx_arena_release(source)
+-        lmx_arena_release(destination)
+-        return: 2
+-    ---
+-    if: lmx_arena_ref_store(runner, 0U, (cast: (@: void) put)) != 0 || lmx_arena_ref_store(put, 1U, (cast: (@: void) put_at)) != 0 || lmx_arena_ref_store(put, 2U, (cast: (@: void) put_lit)) != 0 || lmx_arena_ref_store(put_at, 1U, (cast: (@: void) target)) != 0 || lmx_walk_store_size(source, put_at, 2U, 0U) != c.LMX_WALK_OK || lmx_walk_store_int(source, put_lit, 1U, 42) != c.LMX_WALK_OK
+-        check(0, "cross-arena explicit-holder PUT is stored")
+-        lmx_arena_release(source)
+-        lmx_arena_release(destination)
+-        return: 2
+-    ---
+-    if: lmx_arena_ref_store(runner, 1U, (cast: (@: void) ret)) != 0 || lmx_arena_ref_store(ret, 1U, (cast: (@: void) add)) != 0 || lmx_arena_ref_store(add, 1U, (cast: (@: void) ret_at)) != 0 || lmx_arena_ref_store(add, 2U, (cast: (@: void) ret_lit)) != 0 || lmx_arena_ref_store(ret_at, 1U, (cast: (@: void) target)) != 0 || lmx_walk_store_size(source, ret_at, 2U, 0U) != c.LMX_WALK_OK || lmx_walk_store_int(source, ret_lit, 1U, 1) != c.LMX_WALK_OK
+-        check(0, "cross-arena RET over typed operands is stored")
+-        lmx_arena_release(source)
+-        lmx_arena_release(destination)
+-        return: 2
+-    ---
+-    status: lmx_graph_copy_owned(runner, source, destination, @ copied)
+-    check(status = c.LMX_GRAPH_COPY_OK && copied != 0 && copied != runner, "cross-arena runner is copied")
+-    if: status != c.LMX_GRAPH_COPY_OK || copied = 0
+-        lmx_arena_release(source)
+-        lmx_arena_release(destination)
+-        return: 2
+-    ---
+-    status: lmx_graph_copy_part_used_owned(native_entry, source, destination, 0, 0U, 0, 0, 0, 0, 0U, 0U, @ partial_native)
+-    check(status = c.LMX_GRAPH_COPY_OK && partial_native != 0 && partial_native != native_entry && (partial_native\native) = 0 && lmx_arena_ref_value(partial_native, 0U) = 0, "a partial lexical copy has no old executable body or native entry")
+-    copied_unit: copied\parent
+-    copied_target: lmx_arena_ref_struct(copied_unit, 0U)
+-    copied_native: lmx_arena_ref_struct(copied_unit, 3U)
+-    copied_put: lmx_arena_ref_struct(copied, 0U)
+-    copied_put_at: lmx_arena_ref_struct(copied_put, 1U)
+-    copied_put_lit: lmx_arena_ref_struct(copied_put, 2U)
+-    copied_ret: lmx_arena_ref_struct(copied, 1U)
+-    copied_add: lmx_arena_ref_struct(copied_ret, 1U)
+-    copied_ret_at: lmx_arena_ref_struct(copied_add, 1U)
+-    copied_ret_lit: lmx_arena_ref_struct(copied_add, 2U)
+-    if: copied_unit = 0 || copied_target = 0 || copied_native = 0 || copied_put = 0 || copied_put_at = 0 || copied_put_lit = 0 || copied_ret = 0 || copied_add = 0 || copied_ret_at = 0 || copied_ret_lit = 0
+-        check(0, "copied applications and lexical tree exist")
+-        lmx_arena_release(source)
+-        lmx_arena_release(destination)
+-        return: 2
+-    ---
+-    isolation_failures: failures
+-    check(copied_unit != unit && (copied_unit\parent) = 0 && lmx_arena_ref_struct(copied_unit, 1U) = copied, "copy owns the complete lexical root")
+-    check(copied_target != target && (copied_target\parent) = copied_unit && lmx_arena_ref_struct(copied_unit, 2U) = copied_target, "both root aliases name one copied target")
+-    check(lmx_arena_ref_struct(copied_put_at, 1U) = copied_target && lmx_arena_ref_struct(copied_ret_at, 1U) = copied_target, "both explicit-holder edges name that same copied target")
+-    check(copied_put != put && copied_put_at != put_at && copied_put_lit != put_lit && copied_ret != ret && copied_add != add && copied_ret_at != ret_at && copied_ret_lit != ret_lit, "all reached application Structures have fresh addresses")
+-    check((copied_put\parent) = copied && (copied_ret\parent) = copied && (copied_put_at\parent) = copied_put && (copied_put_lit\parent) = copied_put && (copied_add\parent) = copied_ret && (copied_ret_at\parent) = copied_add && (copied_ret_lit\parent) = copied_add, "all copied operand parents are restored")
+-    check(lmx_arena_ref_value(copied_put, 0U) != lmx_arena_ref_value(put, 0U) && lmx_arena_ref_value(copied_put_at, 0U) != lmx_arena_ref_value(put_at, 0U) && lmx_arena_ref_value(copied_ret, 0U) != lmx_arena_ref_value(ret, 0U) && ((lmx_arena_ref_value(copied_ret_at, 0U) = lmx_arena_ref_value(copied_put_at, 0U)) = (lmx_arena_ref_value(ret_at, 0U) = lmx_arena_ref_value(put_at, 0U))), "all copied applications use destination-owned OP records with their actual source alias relation")
+-    check(lmx_range_home(destination, lmx_arena_ref_value(copied_put, 0U)) = destination && lmx_range_home(destination, lmx_arena_ref_value(copied_ret, 0U)) = destination && (cast: (@: LmxOp) lmx_arena_ref_value(copied_put, 0U))\code = c.LMX_WALK_OP_PUT && (cast: (@: LmxOp) lmx_arena_ref_value(copied_ret, 0U))\code = c.LMX_WALK_OP_RET, "copied OP codes and ownership survive the source role arena")
+-    check(lmx_arena_ref_value(copied_target, 0U) != lmx_arena_ref_value(target, 0U) && lmx_arena_ref_value(copied_put_at, 2U) != lmx_arena_ref_value(put_at, 2U) && lmx_arena_ref_value(copied_ret_at, 2U) != lmx_arena_ref_value(ret_at, 2U) && lmx_arena_ref_value(copied_put_lit, 1U) != lmx_arena_ref_value(put_lit, 1U) && lmx_arena_ref_value(copied_ret_lit, 1U) != lmx_arena_ref_value(ret_lit, 1U), "typed field, index and literal cells are distinct copies")
+-    check(lmx_arena_ref_value(copied_put_at, 2U) != lmx_arena_ref_value(copied_ret_at, 2U), "two distinct equal index cells do not collapse into one")
+-    check(lmx_range_home(destination, (cast: (@: void) copied_ret)) = destination && lmx_range_home(destination, (cast: (@: void) copied_put_at)) = destination && lmx_range_home(destination, lmx_arena_ref_value(copied_target, 0U)) = destination, "copied operations and data have destination ownership")
+-    check(copied_native != native_entry && (copied_native\parent) = copied_unit && (copied_native\native) != 0 && (copied_native\native) = (native_entry\native) && lmx_arena_ref_value(copied_native, 0U) != lmx_arena_ref_value(native_entry, 0U), "native occurrence and state copy while its real implementation stays shared")
+-    # A broken copy is a failed test setup, not permission to execute dangling
+-    # source frames. In particular the old sharing mutant must stop here.
+-    if: failures != isolation_failures
+-        lmx_arena_release(source)
+-        lmx_arena_release(destination)
+-        return: 2
+-    ---
+-    status: lmx_interp_apply_value(@ context, copied, 0, 0U, @ value)
+-    check(status = c.LMX_INTERP_OK && (value.present) != 0 && (value.type) = c.LMX_TYPE_INT && (value.number) = 43, "copied explicit-holder write and RET execute before source release")
+-    check(lmx_int_value_known(lmx_arena_ref_value(copied_target, 0U)) = 42 && lmx_int_value_known(lmx_arena_ref_value(target, 0U)) = 17, "copied execution changes only its copied target")
+-    result: lmx_call0(destination, copied_native)
+-    check(result = 44 && copy_seen_self = copied_native && copy_seen_parent = copied_unit, "real native entry receives copied self and copied lexical parent")
+-    lmx_int_store_known(lmx_arena_ref_value(copied_target, 0U), 17)
+-    check(lmx_arena_release(source) = 0, "source owner is released before copied re-execution")
+-    # No source address is dereferenced or inspected after its owner is released.
+-    status: lmx_interp_apply_value(@ context, copied, 0, 0U, @ value)
+-    check(status = c.LMX_INTERP_OK && (value.present) != 0 && (value.type) = c.LMX_TYPE_INT && (value.number) = 43, "copied graph executes after its source owner is released")
+-    check(lmx_int_value_known(lmx_arena_ref_value(lmx_arena_ref_struct(copied_unit, 2U), 0U)) = 42, "copied alias still observes the explicit-holder write after source release")
+-    context.roles: 0
+-    lmx_int_store_known(lmx_arena_ref_value(copied_target, 0U), 17)
+-    status: lmx_interp_apply_value(@ context, copied, 0, 0U, @ value)
+-    check(status = c.LMX_INTERP_OK && (value.present) != 0 && (value.number) = 43 && lmx_int_value_known(lmx_arena_ref_value(copied_target, 0U)) = 42, "copied graph executes without any builder role table")
+-    result: lmx_call0(destination, copied_native)
+-    check(result = 44 && copy_seen_self = copied_native && copy_seen_parent = copied_unit, "real native entry still uses copied self and parent after source release")
+-    lmx_arena_release(destination)
+-    copy_seen_self: 0
+-    copy_seen_parent: 0
+-return: 0
+-
+-# A zero-operand application owns a Structure just like an application with
+-# operands. Its role must not become the first direct child of a plain body.
+-sub: check_ret_holder (@: LmxArena ga; @: Lmx roles; @: Lmx unit; @: LmxWalkContext context)
+-    @: Lmx holder lmx_walk_plain(ga, unit, 2U)
+-    @: Lmx ret 0
+-    @: Lmx copied 0
+-    @: Lmx reader 0
+-    @: Lmx result 0
+-    @: Lmx read 0
+-    @: Lmx copied_ret 0
+-    LmxWalkValue: value
+-    int: status
+-    check(holder != 0, "return holder exists")
+-    if: holder = 0
+-        return
+-    ret: lmx_walk_frame(ga, roles, holder, c.LMX_WALK_OP_RET, 1U)
+-    if: ret = 0 || lmx_arena_ref_store(unit, 3U, (cast: (@: void) holder)) != 0 || lmx_arena_ref_store(holder, 0U, (cast: (@: void) ret)) != 0 || lmx_walk_store_int(ga, holder, 1U, 73) != c.LMX_WALK_OK
+-        check(0, "return holder is built")
+-        return
+-    ---
+-    status: lmx_graph_copy_owned(holder, ga, ga, @ copied)
+-    check(status = c.LMX_GRAPH_COPY_OK && copied != 0 && copied != holder, "plain return-first body is copied, not mistaken for code")
+-    if: copied != 0
+-        copied_ret: lmx_arena_ref_struct(copied, 0U)
+-        check(copied_ret != 0 && (copied_ret\array.size) = 1U && lmx_arena_ref_value(copied_ret, 0U) != lmx_arena_ref_value(ret, 0U) && (cast: (@: LmxOp) lmx_arena_ref_value(copied_ret, 0U))\code = c.LMX_WALK_OP_RET, "copy retains the owned return application's shape and code")
+-        check(copied_ret != ret && (copied_ret\parent) = copied, "copy owns its zero-operand return application and parent")
+-        check(lmx_arena_ref_value(copied, 1U) != lmx_arena_ref_value(holder, 1U) && lmx_int_value_known(lmx_arena_ref_value(copied, 1U)) = 73, "copy retains a distinct typed cell after return")
+-    ---
+-    reader: lmx_walk_plain(ga, unit, 1U)
+-    result: lmx_walk_frame(ga, roles, reader, c.LMX_WALK_OP_RET, 2U)
+-    read: lmx_walk_frame(ga, roles, result, c.LMX_WALK_OP_AT, 3U)
+-    if: reader = 0 || result = 0 || read = 0 || lmx_arena_ref_store(unit, 4U, (cast: (@: void) reader)) != 0 || lmx_arena_ref_store(reader, 0U, (cast: (@: void) result)) != 0 || lmx_arena_ref_store(result, 1U, (cast: (@: void) read)) != 0 || lmx_arena_ref_store(read, 1U, (cast: (@: void) holder)) != 0 || lmx_walk_store_size(ga, read, 2U, 1U) != c.LMX_WALK_OK
+-        check(0, "return-first body read is built")
+-        return
+-    ---
+-    status: lmx_interp_apply_value(context, reader, 0, 0U, @ value)
+-    check(status = c.LMX_INTERP_OK && (value.present) != 0 && (value.type) = c.LMX_TYPE_INT && (value.number) = 73, "a plain body remains an addressable holder after return")
+-    # A real graph-side negative control recreates the former generated shape.
+-    lmx_arena_ref_store(holder, 0U, lmx_arena_ref_value(roles, (cast: (size_t) c.LMX_WALK_OP_RET)))
+-    status: lmx_interp_apply_value(context, reader, 0, 0U, @ value)
+-    check(status = c.LMX_INTERP_INVALID, "bare role mutation is rejected as a holder")
+-    lmx_arena_ref_store(holder, 0U, (cast: (@: void) ret))
+-end: check_ret_holder
+-
+ fn: main () int
+     LmxArena: arena
+     LmxArena: context_arena
+@@ -276,15 +51,14 @@ fn: main () int
+     LmxWalkContext: context
+     @: LmxArena ga 0
+     @: Lmx roles 0
++    @: Lmx plan_roles 0
+     @: Lmx unit 0
+     @: Lmx m 0
++    @: LmxCallable info 0
+     @: Lmx ret 0
++    @: Lmx header 0
+     @: Lmx m7 0
+     @: Lmx m0 0
+-    @: Lmx unit2 0
+-    @: Lmx thrower 0
+-    @: Lmx eqn 0
+-    @: Lmx lit 0
+     LmxWalkValue: value
+     @: void got 0
+     int: present 0
+@@ -300,6 +74,7 @@ fn: main () int
+     ---
+     ga: @ arena
+     roles: lmx_walk_roles_open(ga)
++    plan_roles: lmx_plan_roles_open(ga)
+     if: lmx_arena_open(@ context_arena) != 0 || lmx_scratch_open(@ store, @ context_arena, @ context_cells, 16U) != c.LMX_SCRATCH_OK
+         fputs("lmx_interp_walk: context\n", l1_stdout())
+         return: 2
+@@ -307,21 +82,30 @@ fn: main () int
+     context.arena: ga
+     context.scratch: @ store
+     context.roles: roles
++    context.plan_roles: plan_roles
+     unit: lmx_node_new_owned(ga)
+-    if: roles = 0 || unit = 0 || lmx_arena_refs_open_owned(ga, unit, 5U) != 0
++    if: roles = 0 || plan_roles = 0 || unit = 0 || lmx_arena_refs_open_owned(ga, unit, 3U) != 0
+         fputs("lmx_interp_walk: unit\n", l1_stdout())
+         return: 2
+     ---
+-    m: lmx_walk_plain(ga, unit, 1U)
+-    if: m = 0 || lmx_arena_ref_store(unit, 0U, (cast: (@: void) m)) != 0
++    m: lmx_walk_plain(ga, unit, 2U)
++    info: lmx_callable_new_owned(ga)
++    if: m = 0 || info = 0 || lmx_arena_ref_store(unit, 0U, (cast: (@: void) m)) != 0
++        return: 2
++    ---
++    if: lmx_arena_ref_store(m, 0U, (cast: (@: void) info)) != 0
+         return: 2
+     ---
+     ret: lmx_walk_frame(ga, roles, m, c.LMX_WALK_OP_RET, 1U)
+-    if: ret = 0 || lmx_arena_ref_store(m, 0U, (cast: (@: void) ret)) != 0
++    if: ret = 0 || lmx_arena_ref_store(m, 1U, (cast: (@: void) ret)) != 0
+         return: 2
+     ---
+     check(lmx_interp_run(0, m) = c.LMX_INTERP_INVALID, "no context")
+     check(lmx_interp_run(@ context, m) = c.LMX_INTERP_OK, "void return through walk")
++    header: info\header
++    check(header != 0, "prepare published the plan")
++    check(lmx_plan_home(ga, (cast: (@: void) info)) = ga, "Message-local descriptor lives in the graph arena")
++    check(lmx_plan_home(ga, (cast: (@: void) header)) = ga, "Message-local plan lives with the descriptor")
+     # The entry's own result reaches the host through lmx_interp_apply_value: `return: 7` is
+     # observed as 7 and `return: 0` as 0; the void return above carries no value.
+     m7: mk_int_entry(ga, roles, unit, 1U, 7)
+@@ -329,50 +113,20 @@ fn: main () int
+     check(m7 != 0 && m0 != 0, "two int entries are built")
+     memset((cast: (@: void) (@ value)), 0, c.sizeof(c.LmxWalkValue))
+     status: lmx_interp_apply_value(@ context, m7, 0, 0U, @ value)
+-    got: (value.ref)
+-    present: (value.present)
+-    check(status = c.LMX_INTERP_OK && present != 0 && (value.type) = c.LMX_TYPE_INT && (value.number) = 7, "an entry returning 7 is observed as 7")
++    got: value.ref
++    present: value.present
++    check(status = c.LMX_INTERP_OK && present != 0 && got != 0 && lmx_int_value_known(got) = 7, "an entry returning 7 is observed as 7")
+     status: lmx_interp_apply_value(@ context, m0, 0, 0U, @ value)
+-    got: (value.ref)
+-    present: (value.present)
+-    check(status = c.LMX_INTERP_OK && present != 0 && (value.type) = c.LMX_TYPE_INT && (value.number) = 0, "an entry returning 0 is observed as 0")
++    got: value.ref
++    present: value.present
++    check(status = c.LMX_INTERP_OK && present != 0 && got != 0 && lmx_int_value_known(got) = 0, "an entry returning 0 is observed as 0")
+     status: lmx_interp_apply_value(@ context, m, 0, 0U, @ value)
+-    present: (value.present)
++    present: value.present
+     check(status = c.LMX_INTERP_OK && present = 0, "a void return carries no value")
+     status: lmx_interp_apply_value(0, m7, 0, 0U, @ value)
+-    got: (value.ref)
+-    present: (value.present)
++    got: value.ref
++    present: value.present
+     check(status = c.LMX_INTERP_INVALID && present = 0 && got = 0, "a refusal leaves the value empty")
+-    # Item 3 (interpreter-throw closure): a body faulting in the walker -- 12 / 0, the interpreter name -- leaves
+-    # lmx_interp_apply_value as the walker's own status, THROWN + the key of interpreter, with no value; it is not
+-    # INVALID, which stays the answer for a refusal and a malformed graph (the checks above).
+-    unit2: lmx_node_new_owned(ga)
+-    if: unit2 = 0 || lmx_arena_refs_open_owned(ga, unit2, 1U) != 0
+-        fputs("lmx_interp_walk: unit2\n", l1_stdout())
+-        return: 2
+-    ---
+-    thrower: lmx_walk_plain(ga, unit2, 1U)
+-    if: thrower = 0 || lmx_arena_ref_store(unit2, 0U, (cast: (@: void) thrower)) != 0
+-        return: 2
+-    ret: lmx_walk_frame(ga, roles, thrower, c.LMX_WALK_OP_RET, 2U)
+-    if: ret = 0 || lmx_arena_ref_store(thrower, 0U, (cast: (@: void) ret)) != 0
+-        return: 2
+-    eqn: lmx_walk_frame(ga, roles, ret, c.LMX_WALK_OP_DIV, 3U)
+-    if: eqn = 0 || lmx_arena_ref_store(ret, 1U, (cast: (@: void) eqn)) != 0
+-        return: 2
+-    lit: lmx_walk_frame(ga, roles, eqn, c.LMX_WALK_OP_LIT, 2U)
+-    if: lit = 0 || lmx_arena_ref_store(eqn, 1U, (cast: (@: void) lit)) != 0 || lmx_walk_store_int(ga, lit, 1U, 12) != c.LMX_WALK_OK
+-        return: 2
+-    lit: lmx_walk_frame(ga, roles, eqn, c.LMX_WALK_OP_LIT, 2U)
+-    if: lit = 0 || lmx_arena_ref_store(eqn, 2U, (cast: (@: void) lit)) != 0 || lmx_walk_store_int(ga, lit, 1U, 0) != c.LMX_WALK_OK
+-        return: 2
+-    memset((cast: (@: void) (@ value)), 0, c.sizeof(c.LmxWalkValue))
+-    status: lmx_interp_apply_value(@ context, thrower, 0, 0U, @ value)
+-    present: (value.present)
+-    check(status = c.LMX_INTERP_THROWN + c.LMX_WALK_NAME_INTERPRETER, "an uncaught walker fault leaves as THROWN + the key of interpreter, not INVALID")
+-    check(status != c.LMX_INTERP_INVALID && present != 0 && (value.kind) = c.LMX_WALK_VALUE_REFERENCE && (value.ref) = 0, "an uncaught throw hands back its payload reference as the walk does -- null for a walker fault -- and its status tells it from a malformed graph")
+-    check_ret_holder(ga, roles, unit, @ context)
+-    check(check_copy_closed_source(@ context) = 0, "cross-arena copy and closed-source witness completes")
+     if: failures != 0
+         c.printf("%d failed of %d\n", failures, checks)
+         return: 1
+diff --git a/dev/l3_interp/l3_thread.h.lm1 b/dev/l3_interp/l3_thread.h.lm1
+index abef680b5..f546ec220 100644
+--- a/dev/l3_interp/l3_thread.h.lm1
++++ b/dev/l3_interp/l3_thread.h.lm1
+@@ -3,7 +3,7 @@ predef: "l2src/lmx_thread.h.lm1"
+ # NOT predef'd here: l3_interp/l3_recv.h.lm1 (FABLE-L3-TYPE-BUDGET-SHED-20260921-36).  Nothing in
+ # this header or in l3_thread.lm1 names a symbol of it -- the Thread path is lmx_interp_apply ->
+ # lmx_walk, not l3_exec -- and it cost four header type names (L3Frame, L3Result, L3Seen, and
+-# L3Frame types) in a translation unit whose table of 64 was already full.  A
++# LmxOwn through lmx_own.h.lm1) in a translation unit whose table of 64 was already full.  A
+ # unit that needs the receiver's types predefs that header itself.  The budget is CHECKED:
+ # tools/l3_type_budget.py.
+ 
+@@ -13,7 +13,11 @@ prototype:
+     # prefix cast upward. Bind validates it before reading any Thread tail.
+     fn: l3_thread_bind (@: LmxArena arena; @: LmxThread t) int
+     fn: l3_thread_roles (@: LmxThread t) @: Lmx
++    fn: l3_thread_plan_roles (@: LmxThread t) @: Lmx
+     fn: l3_thread_mail_count_prim (@: LmxThread t) @: Lmx
+     fn: l3_thread_mail_take_prim (@: LmxThread t) @: Lmx
+     fn: l3_thread_success_prim (@: LmxThread t) @: Lmx
++    # The host's exit value (E1): 1 and the int when the bound Thread's last interpreted entry
++    # returned an int, 0 otherwise.  The turn's status is not this value.
++    fn: l3_thread_result (@: LmxThread t; @: int out) int
+ end: prototype
+diff --git a/dev/l3_interp/l3_thread.lm1 b/dev/l3_interp/l3_thread.lm1
+index eb8e8954c..e871d7eac 100644
+--- a/dev/l3_interp/l3_thread.lm1
++++ b/dev/l3_interp/l3_thread.lm1
+@@ -1,17 +1,18 @@
+ predef: "l3_interp/l3_thread.h.lm1"
+ predef: "l2src/lmx_interp.lm1"
+ predef: "l2src/lmx_walk.lm1"
++predef: "l2src/lmx_plan.lm1"
+ predef: "l2src/lmx_scratch.lm1"
+ predef: "l2src/lmx_pool.lm1"
+ predef: "l2src/lmx_arena.lm1"
+ predef: "l2src/lmx_primitive.lm1"
+-include: "<string.h>"
++include: "<string.h>" "<limits.h>"
+ 
+-# Thread interpreted path: lmx_interp_apply -> lmx_walk_run.
++# Thread interpreted path: lmx_interp_apply_value -> lmx_walk_run.
+ # Dispatch receives only the Thread. Per-turn L2 scratch/context are automatic.
+-# A turn activates its one complete Thread graph with no source arguments.
+-# Its returned value is discarded; the exit letter/success and walk status remain
+-# the existing Thread turn protocol. There is no persistent data companion.
++# args[0] = subject = message.graph (same pointer).  The entry callable's returned int is the
++# program's VALUE (the host's exit value), kept for the host in l3_bound_result and read with
++# l3_thread_result; it never becomes the turn's status, which stays the walk's status.
+ #
+ # Role records and mail primitives live in ordinary sealed typed ranges of the
+ # bound Thread's own arena. Every such range carries the same exact physical
+@@ -25,10 +26,14 @@ include: "<string.h>"
+ @: LmxArena l3_bound_owner 0
+ @: Lmx l3_bound_profile 0
+ @: Lmx l3_bound_roles 0
++@: Lmx l3_bound_plan 0
+ @: Lmx l3_bound_prim_reg 0
+ @: Lmx l3_bound_mail_count 0
+ @: Lmx l3_bound_mail_take 0
+ @: Lmx l3_bound_success 0
++# The int the bound Thread's last interpreted entry returned, and whether it returned one.
++int: l3_bound_result 0
++int: l3_bound_result_present 0
+ 
+ # The physical profile itself is an ordinary one-cell Structure range in the owner
+ # arena. Its pool is distinct from the mutable graph's Structure pool and is sealed
+@@ -40,12 +45,12 @@ fn: l3_profile_open (@: LmxArena arena) @: Lmx
+     if: arena = 0
+         return: 0
+     pool: lmx_pool_make(arena, c.sizeof(c.Lmx), c.sizeof(c.Lmx), c.LMX_KIND_STRUCT, c.LMX_TYPE_STRUCT)
+-    if: pool = 0 || pool\head = 0 || lmx_chunk_data(pool\head) = 0
++    if: pool = 0 || pool\head = 0 || pool\head\base = 0
+         return: 0
+-    profile: (cast: (@: Lmx) lmx_chunk_data(pool\head))
++    profile: (cast: (@: Lmx) pool\head\base)
+     profile\parent: 0
+-    profile\array.size: 0U
+-    profile\array.data: 0
++    profile\len: 0
++    profile\data: 0
+     # Bootstrap without a wrapper: before publication the one-cell pool can name the
+     # very graph value it contains. From this store onward even the profile identity's
+     # own range carries that exact physical identity, and the ordinary profile=0
+@@ -65,12 +70,12 @@ fn: l3_profile_node_new (@: LmxArena arena; @: Lmx profile) @: Lmx
+     if: arena = 0 || profile = 0
+         return: 0
+     pool: lmx_pool_make_profiled(arena, c.sizeof(c.Lmx), c.sizeof(c.Lmx), c.LMX_KIND_STRUCT, c.LMX_TYPE_STRUCT, profile)
+-    if: pool = 0 || pool\head = 0 || lmx_chunk_data(pool\head) = 0
++    if: pool = 0 || pool\head = 0 || pool\head\base = 0
+         return: 0
+-    value: (cast: (@: Lmx) lmx_chunk_data(pool\head))
++    value: (cast: (@: Lmx) pool\head\base)
+     value\parent: 0
+-    value\array.size: 0U
+-    value\array.data: 0
++    value\len: 0
++    value\data: 0
+ return: value
+ 
+ # Child slots are storage too. Keeping them in the exact profile avoids an
+@@ -81,16 +86,16 @@ fn: l3_profile_refs_open (@: LmxArena arena; @: Lmx parent; size_t: children; @:
+     size_t: bytes 0U
+     if: arena = 0 || parent = 0 || profile = 0 || children = 0U
+         return: 1
+-    if: parent\array.data != 0 || parent\array.size != 0U
++    if: parent\data != 0 || parent\len != 0 || children > (cast: (size_t) c.INT_MAX)
+         return: 1
+     if: children > ((cast: (size_t) -1) / slot)
+         return: 1
+     bytes: children * slot
+     refs: lmx_pool_make_profiled(arena, bytes, slot, c.LMX_KIND_CHILDREN, c.LMX_TYPE_REFS, profile)
+-    if: refs = 0 || refs\head = 0 || lmx_chunk_data(refs\head) = 0
++    if: refs = 0 || refs\head = 0 || refs\head\base = 0
+         return: 1
+-    parent\array.data: lmx_chunk_data(refs\head)
+-    parent\array.size: children
++    parent\data: refs\head\base
++    parent\len: (cast: (int) children)
+ return: 0
+ 
+ fn: l3_walk_roles_open_profiled (@: LmxArena arena; @: Lmx profile) @: Lmx
+@@ -111,46 +116,39 @@ fn: l3_walk_roles_open_profiled (@: LmxArena arena; @: Lmx profile) @: Lmx
+     ---
+ return: roles
+ 
+-fn: l3_primitive_registry_open_profiled (@: LmxArena arena; size_t: count; @: Lmx profile) @: Lmx
+-    @: Lmx registry l3_profile_node_new(arena, profile)
+-    if: registry = 0 || count = 0U || l3_profile_refs_open(arena, registry, count, profile) != 0
+-        return: 0
+-return: registry
+-
+-# The ordinary physical args/return parts, complete before the profile is sealed.
+-# Witnesses are supplied from declared callback contracts, never inferred from a
+-# callback address, operand payload or the set of inputs its body happens to use.
+-fn: l3_primitive_contract_profiled (@: LmxArena arena; @: Lmx profile; size_t: count; @@: void witnesses; @: void result) @: Lmx
+-    @: Lmx contract l3_profile_node_new(arena, profile)
+-    @: Lmx inputs l3_profile_node_new(arena, profile)
+-    @: Lmx returns l3_profile_node_new(arena, profile)
++fn: l3_plan_roles_open_profiled (@: LmxArena arena; @: Lmx profile) @: Lmx
++    @: Lmx roles 0
++    @@: void record 0
+     size_t: k 0U
+-    if: contract = 0 || inputs = 0 || returns = 0 || l3_profile_refs_open(arena, contract, 2U, profile) != 0
+-        return: 0
+-    if: count != 0U && (witnesses = 0 || l3_profile_refs_open(arena, inputs, count, profile) != 0)
+-        return: 0
+-    if: result != 0 && l3_profile_refs_open(arena, returns, 1U, profile) != 0
++    roles: l3_profile_node_new(arena, profile)
++    if: roles = 0 || l3_profile_refs_open(arena, roles, (cast: (size_t) c.LMX_PLAN_ROLE_COUNT), profile) != 0
+         return: 0
+-    while: k < count
+-        if: lmx_arena_ref_store(inputs, k, witnesses[k]) != 0
++    while: k < (cast: (size_t) c.LMX_PLAN_ROLE_COUNT)
++        record: (cast: (@@: void) lmx_arena_take_profiled(arena, c.sizeof(@: void), c.LMX_DOMAIN_KIND_ROLE, c.LMX_DOMAIN_ROLE, profile))
++        if: record = 0
++            return: 0
++        \record: 0
++        if: lmx_arena_ref_store(roles, k, (cast: (@: void) record)) != 0
+             return: 0
+         k: k + 1U
+     ---
+-    if: result != 0 && lmx_arena_ref_store(returns, 0U, result) != 0
+-        return: 0
+-    if: lmx_arena_ref_store(contract, 0U, (cast: (@: void) inputs)) != 0 || lmx_arena_ref_store(contract, 1U, (cast: (@: void) returns)) != 0
++return: roles
++
++fn: l3_primitive_registry_open_profiled (@: LmxArena arena; size_t: count; @: Lmx profile) @: Lmx
++    @: Lmx registry l3_profile_node_new(arena, profile)
++    if: registry = 0 || count = 0U || l3_profile_refs_open(arena, registry, count, profile) != 0
+         return: 0
+-return: contract
++return: registry
+ 
+-fn: l3_primitive_register_profiled (@: LmxArena arena; @: Lmx registry; size_t: slot; LmxPrimitiveEntry: fn; @: Lmx signature; @: Lmx owner; @: Lmx profile) @: Lmx
++fn: l3_primitive_register_profiled (@: LmxArena arena; @: Lmx registry; size_t: slot; LmxPrimitiveEntry: fn; @: Lmx owner; @: Lmx profile) @: Lmx
+     @: LmxPrimitive record 0
+-    if: arena = 0 || registry = 0 || fn = 0 || signature = 0 || profile = 0 || slot >= registry\array.size
++    if: arena = 0 || registry = 0 || fn = 0 || profile = 0 || slot >= (cast: (size_t) registry\len)
+         return: 0
+     record: (cast: (@: LmxPrimitive) lmx_arena_take_profiled(arena, c.sizeof(c.LmxPrimitive), c.LMX_DOMAIN_KIND_PRIMITIVE, c.LMX_DOMAIN_PRIMITIVE, profile))
+     if: record = 0
+         return: 0
+     record\fn: fn
+-    record\signature: signature
++    record\signature: 0
+     record\owner: owner
+     if: lmx_arena_ref_store(registry, slot, (cast: (@: void) record)) != 0
+         return: 0
+@@ -176,6 +174,11 @@ fn: l3_thread_roles (@: LmxThread t) @: Lmx
+         return: 0
+ return: l3_bound_roles
+ 
++fn: l3_thread_plan_roles (@: LmxThread t) @: Lmx
++    if: t = 0 || t != l3_bound_t
++        return: 0
++return: l3_bound_plan
++
+ fn: l3_thread_mail_count_prim (@: LmxThread t) @: Lmx
+     if: t = 0 || t != l3_bound_t
+         return: 0
+@@ -191,8 +194,13 @@ fn: l3_thread_success_prim (@: LmxThread t) @: Lmx
+         return: 0
+ return: l3_bound_success
+ 
+-# Lane is declared INT value storage, possibly caller/scratch-owned. INBOX is 0,
+-# so an invalid owner or lane value is reported as -1.
++fn: l3_thread_result (@: LmxThread t; @: int out) int
++    if: t = 0 || t != l3_bound_t || out = 0 || l3_bound_result_present = 0
++        return: 0
++    \out: l3_bound_result
++return: 1
++
++# Lane is one int cell. INBOX is 0, so a decode failure is -1.
+ fn: l3_prim_lane (@: void owner; @@: void refs; size_t: nargs) int
+     @: LmxThread t 0
+     @: LmxArena arena 0
+@@ -207,12 +215,16 @@ fn: l3_prim_lane (@: void owner; @@: void refs; size_t: nargs) int
+     ---
+     if: arena = 0
+         return: -1
++    if: lmx_range_classify(arena, refs[0]) != c.LMX_KIND_PRIMITIVE
++        return: -1
++    if: lmx_range_type_of(arena, refs[0]) != c.LMX_TYPE_INT
++        return: -1
+     lane: lmx_int_value_known(refs[0])
+     if: lane != c.LMX_POST_INBOX && lane != c.LMX_POST_OUTBOX && lane != c.LMX_POST_STAGED
+         return: -1
+ return: lane
+ 
+-fn: l3_prim_mail_count (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
++fn: l3_prim_mail_count (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out) int
+     @: LmxThread t 0
+     int: lane 0
+     size_t: n 0U
+@@ -231,7 +243,7 @@ return: c.LMX_PRIMITIVE_OK
+ 
+ # One operand: int lane. The letter's address is the primitive's out.
+ # Destructive: a later failure does not put the letter back.
+-fn: l3_prim_mail_take (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
++fn: l3_prim_mail_take (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out) int
+     @: LmxThread t 0
+     @: void letter 0
+     int: lane 0
+@@ -248,7 +260,7 @@ return: c.LMX_PRIMITIVE_OK
+ 
+ # No operands. The act is t.message.success = 1. A zero VALUE is not this primitive:
+ # success is the Message flag, not dest.
+-fn: l3_prim_success (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code) int
++fn: l3_prim_success (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out) int
+     @: LmxThread t 0
+     @: LmxMsg message 0
+     \out: 0
+@@ -263,31 +275,28 @@ fn: l3_prim_success (@: void owner; @@: void refs; size_t: nargs; @: void dest;
+     message\success: 1
+ return: c.LMX_PRIMITIVE_OK
+ 
+-# call0 walk hook installed by l3_thread_bind: one turn shape (no Thread mode).
+-fn: l3_thread_call0_walk (@: LmxArena arena; @: Lmx callable) int
+-    @: LmxThread t l3_bound_t
+-    if: t = 0 || arena = 0
+-        return: c.LMX_INTERP_INVALID
+-    ---
+-    # callable is the Message graph tip (may be non-CALLABLE L3 IR).
+-return: l3_thread_dispatch(t)
+-
+ fn: l3_thread_dispatch (@: LmxThread t) int
+     @: LmxMsg message 0
+     @: Lmx graph
+     @: LmxArena arena
++    @: void subject
++    @@: void args
+     LmxArena: sa
+     LmxPool: cells
+     LmxScratch: scratch
+     LmxWalkContext: ctx
++    LmxWalkValue: result
++    @: void value 0
+     int: st
+     if: t = 0 || t != l3_bound_t
+         return: c.LMX_INTERP_INVALID
++    l3_bound_result: 0
++    l3_bound_result_present: 0
+     message: lmx_thread_message(t)
+     if: message = 0
+         return: c.LMX_INTERP_INVALID
+     graph: message\graph
+-    if: graph = 0 || l3_bound_roles = 0
++    if: graph = 0 || l3_bound_roles = 0 || l3_bound_plan = 0
+         return: c.LMX_INTERP_INVALID
+     arena: 0
+     if: t\slot != 0
+@@ -308,9 +317,27 @@ fn: l3_thread_dispatch (@: LmxThread t) int
+     ctx.arena: arena
+     ctx.scratch: @ scratch
+     ctx.roles: l3_bound_roles
++    ctx.plan_roles: l3_bound_plan
+     ctx.classified: 0U
+-    # The complete Thread graph is activated with no arguments.
+-    st: lmx_interp_apply(@ ctx, graph, 0, 0U)
++    subject: (cast: (@: void) graph)
++    args: @ subject
++    memset((cast: (@: void) (@ result)), 0, c.sizeof(c.LmxWalkValue))
++    st: lmx_interp_apply_value(@ ctx, graph, args, 1U, @ result)
++    # An int the activation computed comes back AT result.number; an int field of the graph
++    # comes back as a reference that the arena classifies as an int cell.  Any other value is
++    # not an int result.  Read before the per-turn scratch is closed.
++    value: result.ref
++    if: st = c.LMX_INTERP_OK && result.present != 0 && value != 0
++        if: value = (cast: (@: void) (@ result.number))
++            l3_bound_result: result.number
++            l3_bound_result_present: 1
++        else:
++            if: lmx_range_classify(arena, value) = c.LMX_KIND_PRIMITIVE && lmx_range_type_of(arena, value) = c.LMX_TYPE_INT
++                l3_bound_result: lmx_int_value_known(value)
++                l3_bound_result_present: 1
++            ---
++        ---
++    ---
+     lmx_scratch_close(@ scratch)
+     lmx_arena_release(@ sa)
+ return: st
+@@ -319,15 +346,11 @@ fn: l3_thread_bind (@: LmxArena arena; @: LmxThread t) int
+     @: LmxArenaBlock mark 0
+     @: Lmx profile 0
+     @: Lmx roles 0
++    @: Lmx plan_roles 0
+     @: Lmx registry 0
+     @: Lmx mail_count 0
+     @: Lmx mail_take 0
+     @: Lmx success 0
+-    @: void lane_witness 0
+-    @: void message_witness 0
+-    @: Lmx count_contract 0
+-    @: Lmx take_contract 0
+-    @: Lmx success_contract 0
+     if: arena = 0 || t = 0
+         return: c.LMX_THREAD_INVALID
+     # Thread and its embedded Message prefix have one address, but the reverse
+@@ -339,9 +362,8 @@ fn: l3_thread_bind (@: LmxArena arena; @: LmxThread t) int
+     if: t\slot = 0 || t\slot\arena != arena
+         return: c.LMX_THREAD_INVALID
+     if: l3_bound_t != 0
+-        if: l3_bound_t = t && l3_bound_owner = arena && l3_bound_profile != 0 && l3_bound_roles != 0 && l3_bound_mail_count != 0 && l3_bound_mail_take != 0 && l3_bound_success != 0
+-            lmx_call_install_walk_status((cast: (LmxCallWalkFn) l3_thread_call0_walk))
+-            return: c.LMX_THREAD_OK
++        if: l3_bound_t = t && l3_bound_owner = arena && l3_bound_profile != 0 && l3_bound_roles != 0 && l3_bound_plan != 0 && l3_bound_mail_count != 0 && l3_bound_mail_take != 0 && l3_bound_success != 0
++            return: lmx_thread_interpreter_set(t, l3_thread_dispatch)
+         ---
+         return: c.LMX_THREAD_INVALID
+     mark: lmx_arena_mark(arena)
+@@ -350,27 +372,21 @@ fn: l3_thread_bind (@: LmxArena arena; @: LmxThread t) int
+         roles: l3_walk_roles_open_profiled(arena, profile)
+     ---
+     if: roles != 0
++        plan_roles: l3_plan_roles_open_profiled(arena, profile)
++    ---
++    if: plan_roles != 0
+         registry: l3_primitive_registry_open_profiled(arena, 3U, profile)
+     ---
+     if: registry != 0
+-        lane_witness: lmx_arena_take_profiled(arena, c.sizeof(int), c.LMX_KIND_PRIMITIVE, c.LMX_TYPE_INT, profile)
+-        message_witness: lmx_pointer_new_profiled(c.LMX_TYPE_MSG_REF, arena, profile)
+-    ---
+-    if: lane_witness != 0 && message_witness != 0
+-        count_contract: l3_primitive_contract_profiled(arena, profile, 1U, @ lane_witness, lane_witness)
+-        take_contract: l3_primitive_contract_profiled(arena, profile, 1U, @ lane_witness, message_witness)
+-        success_contract: l3_primitive_contract_profiled(arena, profile, 0U, 0, 0)
+-    ---
+-    if: count_contract != 0 && take_contract != 0 && success_contract != 0
+-        mail_count: l3_primitive_register_profiled(arena, registry, 0U, l3_prim_mail_count, count_contract, (cast: (@: Lmx) t), profile)
++        mail_count: l3_primitive_register_profiled(arena, registry, 0U, l3_prim_mail_count, (cast: (@: Lmx) t), profile)
+     ---
+     if: mail_count != 0
+-        mail_take: l3_primitive_register_profiled(arena, registry, 1U, l3_prim_mail_take, take_contract, (cast: (@: Lmx) t), profile)
++        mail_take: l3_primitive_register_profiled(arena, registry, 1U, l3_prim_mail_take, (cast: (@: Lmx) t), profile)
+     ---
+     if: mail_take != 0
+-        success: l3_primitive_register_profiled(arena, registry, 2U, l3_prim_success, success_contract, (cast: (@: Lmx) t), profile)
++        success: l3_primitive_register_profiled(arena, registry, 2U, l3_prim_success, (cast: (@: Lmx) t), profile)
+     ---
+-    if: profile = 0 || roles = 0 || registry = 0 || mail_count = 0 || mail_take = 0 || success = 0 || l3_profile_seal(arena, profile) != 0
++    if: profile = 0 || roles = 0 || plan_roles = 0 || registry = 0 || mail_count = 0 || mail_take = 0 || success = 0 || l3_profile_seal(arena, profile) != 0
+         lmx_arena_revert(arena, mark)
+         return: c.LMX_THREAD_INVALID
+     ---
+@@ -380,9 +396,9 @@ fn: l3_thread_bind (@: LmxArena arena; @: LmxThread t) int
+     l3_bound_owner: arena
+     l3_bound_profile: profile
+     l3_bound_roles: roles
++    l3_bound_plan: plan_roles
+     l3_bound_prim_reg: registry
+     l3_bound_mail_count: mail_count
+     l3_bound_mail_take: mail_take
+     l3_bound_success: success
+-    lmx_call_install_walk_status((cast: (LmxCallWalkFn) l3_thread_call0_walk))
+-return: c.LMX_THREAD_OK
++return: lmx_thread_interpreter_set(t, l3_thread_dispatch)
+diff --git a/dev/l3_interp/tests/l3_thread_bind_selftest.lm1 b/dev/l3_interp/tests/l3_thread_bind_selftest.lm1
+index 78395687a..9aec91519 100644
+--- a/dev/l3_interp/tests/l3_thread_bind_selftest.lm1
++++ b/dev/l3_interp/tests/l3_thread_bind_selftest.lm1
+@@ -19,6 +19,7 @@ predef: "l2src/lmx_array_owned.lm1"
+ predef: "l2src/lmx_array_ref_owned.lm1"
+ predef: "l2src/lmx_graph_copy_owned.lm1"
+ predef: "l2src/lmx_clock.lm1"
++predef: "l2src/lmx_plan.lm1"
+ predef: "l2src/lmx_scratch.lm1"
+ predef: "l2src/lmx_walk.lm1"
+ predef: "l1src/libc_abi.lm1"
+@@ -41,39 +42,32 @@ fn: native_noop (@: Lmx node) int
+     native_hits: native_hits + 1
+ return: 0
+ 
+-# Q35 / D-90: a graph whose native word answers a value -- the value the handler writes to its
+-# destination (lmx_call0), no throw.  Under the L3 bind the turn does not read it.
+-int: prim_hits 0
+-int: prim_value 0
+-
+-fn: native_value (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out) int
+-    @: int d (cast: (@: int) dest)
+-    prim_hits: prim_hits + 1
+-    if: d != 0
+-        \d: prim_value
+-return: 0
+-
+-# k.4 (c.3): a plain occurrence, slot 0 reserved/unused, same convention as the L2
+-# kernel selftests (dispatch is \native, 0 = walked).
+ fn: mk_dummy (@: LmxArena a) @: Lmx
+     @: Lmx m
++    @: LmxCallable info
+     m: lmx_node_new_owned(a)
+-    if: m = 0 || lmx_arena_refs_open_owned(a, m, 1U) != 0
++    info: lmx_callable_new_owned(a)
++    if: m = 0 || info = 0 || lmx_arena_refs_open_owned(a, m, 1U) != 0
+         return: 0
++    lmx_arena_ref_store(m, 0U, (cast: (@: void) info))
+ return: m
+ 
+ fn: mk_walk_void (@: LmxArena a; @: Lmx roles) @: Lmx
+     @: Lmx unit
+     @: Lmx m
++    @: LmxCallable info
+     @: Lmx ret
+     unit: lmx_node_new_owned(a)
+     if: unit = 0 || lmx_arena_refs_open_owned(a, unit, 1U) != 0
+         return: 0
+     m: lmx_walk_plain(a, unit, 2U)
+-    if: m = 0 || roles = 0
++    info: lmx_callable_new_owned(a)
++    if: m = 0 || info = 0 || roles = 0
+         return: 0
+     if: lmx_arena_ref_store(unit, 0U, (cast: (@: void) m)) != 0
+         return: 0
++    if: lmx_arena_ref_store(m, 0U, (cast: (@: void) info)) != 0
++        return: 0
+     ret: lmx_walk_frame(a, roles, m, c.LMX_WALK_OP_RET, 1U)
+     if: ret = 0 || lmx_arena_ref_store(m, 1U, (cast: (@: void) ret)) != 0
+         return: 0
+@@ -95,25 +89,6 @@ fn: mk_walk_int (@: LmxArena a; @: Lmx roles; int: value) @: Lmx
+         return: 0
+ return: m
+ 
+-# q40: an entry whose body is `return: <its argument 0>` (RET over ARG 0).  The turn passes no
+-# argument, so reading a declared input without a supplied value or fallback is refused.
+-fn: mk_walk_arg0 (@: LmxArena a; @: Lmx roles) @: Lmx
+-    @: Lmx m
+-    @: Lmx ret
+-    @: Lmx arg
+-    m: mk_walk_void(a, roles)
+-    if: m = 0
+-        return: 0
+-    ret: lmx_walk_frame(a, roles, m, c.LMX_WALK_OP_RET, 2U)
+-    if: ret = 0 || lmx_arena_ref_store(m, 1U, (cast: (@: void) ret)) != 0
+-        return: 0
+-    arg: lmx_walk_frame(a, roles, ret, c.LMX_WALK_OP_ARG, 4U)
+-    if: arg = 0 || lmx_arena_ref_store(ret, 1U, (cast: (@: void) arg)) != 0 || lmx_walk_store_size(a, arg, 1U, 0U) != c.LMX_WALK_OK
+-        return: 0
+-    if: lmx_walk_store_int(a, arg, 3U, 0) != c.LMX_WALK_OK
+-        return: 0
+-return: m
+-
+ fn: mk_thread (@: LmxArena arena; @: Lmx graph; @@: LmxThread out_t) int
+     @: LmxThread t
+     @: LmxPost mail
+@@ -146,6 +121,7 @@ fn: main () int
+     @: LmxMsg plain_message 0
+     @: LmxMsg msg 0
+     @: Lmx roles 0
++    @: Lmx plan_roles 0
+     @: Lmx profile 0
+     @: LmxPool profile_pool 0
+     @: LmxPool roles_pool 0
+@@ -183,21 +159,24 @@ fn: main () int
+     ---
+     forged_t: (cast: (@: LmxThread) plain_message)
+     forged_t\slot: unbound_t\slot
+-    # Without a bound walker, a host entry still runs (single turn shape, no mode).
+-    fail(counts, lmx_thread_turn(t, native_noop, 1U) = c.LMX_THREAD_OK, "host entry runs when no walker is bound")
+-    fail(counts, native_hits = 1, "native handler ran once before bind")
+-    fail(counts, lmx_thread_turn(t, 0, 2U) = c.LMX_THREAD_OK, "call0 with no walker and no entry is a quiet empty body")
++    fail(counts, lmx_thread_request_mode(t, c.LMX_THREAD_MODE_INTERPRETED) = c.LMX_THREAD_OK, "request interpreted")
++    fail(counts, lmx_thread_turn(t, native_noop, 1U) = c.LMX_THREAD_OK, "first turn is still native until endturn")
++    fail(counts, native_hits = 1, "native handler ran once to commit the request")
++    fail(counts, lmx_thread_mode(t) = c.LMX_THREAD_MODE_INTERPRETED, "endturn committed interpreted")
++    fail(counts, lmx_thread_turn(t, 0, 2U) = c.LMX_THREAD_INVALID, "interpreted without bind is not native fallback")
+     fail(counts, l3_thread_bind(a, 0) = c.LMX_THREAD_INVALID && l3_thread_bind(0, t) = c.LMX_THREAD_INVALID, "null bind input is refused before assignment")
+     fail(counts, l3_thread_bind(@ unbound_arena, forged_t) = c.LMX_THREAD_INVALID && l3_thread_roles(forged_t) = 0, "a standalone Message cast upward cannot bind as a Thread")
+-    fail(counts, l3_thread_roles(unbound_t) = 0, "before bind no other Thread owns tables")
++    fail(counts, l3_thread_roles(unbound_t) = 0 && l3_thread_plan_roles(unbound_t) = 0, "before bind no other Thread owns tables")
+     fail(counts, l3_thread_bind(a, t) = c.LMX_THREAD_OK, "bind walk dispatch")
+     roles: l3_thread_roles(t)
++    plan_roles: l3_thread_plan_roles(t)
+     profile: lmx_range_profile(a, (cast: (@: void) roles))
+     profile_pool: lmx_range_pool(a, (cast: (@: void) profile))
+     roles_pool: lmx_range_pool(a, (cast: (@: void) roles))
+     refs_pool: lmx_range_pool(a, (cast: (@: void) lmx_arena_ref_cell(roles, 0U)))
+-    fail(counts, roles != 0 && profile != 0, "standard walk roles have one physical profile")
++    fail(counts, roles != 0 && plan_roles != 0 && profile != 0, "standard walk roles have one physical profile")
+     fail(counts, lmx_range_home(a, (cast: (@: void) roles)) = a && roles_pool != 0 && lmx_pool_is_sealed(roles_pool) != 0, "role table is a sealed owner-arena range")
++    fail(counts, lmx_range_home(a, (cast: (@: void) plan_roles)) = a && lmx_range_profile(a, (cast: (@: void) plan_roles)) = profile && lmx_pool_is_sealed(lmx_range_pool(a, (cast: (@: void) plan_roles))) != 0, "plan roles share the exact sealed physical profile")
+     fail(counts, lmx_range_home(a, (cast: (@: void) profile)) = a && profile_pool != 0 && lmx_pool_is_sealed(profile_pool) != 0, "profile is an ordinary sealed owner-arena graph value")
+     fail(counts, refs_pool != 0 && lmx_range_profile(a, (cast: (@: void) lmx_arena_ref_cell(roles, 0U))) = profile && lmx_pool_is_sealed(refs_pool) != 0, "role reference storage has the same sealed profile")
+     ret_record: lmx_arena_ref_value(roles, (cast: (size_t) c.LMX_WALK_OP_RET))
+@@ -205,53 +184,40 @@ fn: main () int
+     fail(counts, lmx_range_import_profile(@ other_arena, a, profile) = 0 && lmx_range_home(@ other_arena, ret_record) = a && lmx_range_pool(@ other_arena, ret_record) = 0, "another arena imports an owner-preserving exact-profile view")
+     # Sharing physical records does not transfer the singleton dispatch owner.
+     fail(counts, l3_thread_bind(@ other_arena, other_t) = c.LMX_THREAD_INVALID, "a second Thread is refused")
+-    fail(counts, l3_thread_roles(other_t) = 0 && l3_thread_roles(t) = roles, "the refused bind left the bound thread and its tables alone")
++    fail(counts, l3_thread_roles(other_t) = 0 && l3_thread_roles(t) = roles && l3_thread_plan_roles(t) = plan_roles, "the refused bind left the bound thread and its tables alone")
+     fail(counts, l3_thread_bind(@ unbound_arena, unbound_t) = c.LMX_THREAD_INVALID && l3_thread_roles(t) = roles, "another refused bind unbinds nothing")
+     # The sealed tables are opened once for this binding.
+-    fail(counts, l3_thread_bind(a, t) = c.LMX_THREAD_OK && l3_thread_roles(t) = roles, "a repeated bind hands out the same tables")
++    fail(counts, l3_thread_bind(a, t) = c.LMX_THREAD_OK && l3_thread_roles(t) = roles && l3_thread_plan_roles(t) = plan_roles, "a repeated bind hands out the same tables")
+     fail(counts, lmx_arena_ref_value(l3_thread_roles(t), (cast: (size_t) c.LMX_WALK_OP_RET)) = ret_record, "and the same RET record")
+     graph: mk_walk_void(a, l3_thread_roles(t))
+     msg: lmx_thread_message(t)
+     fail(counts, graph != 0 && msg != 0, "walk body")
+     msg\graph: graph
+     fail(counts, msg\graph = graph, "graph pointer installed, not copied")
+-    fail(counts, lmx_thread_turn(t, 0, 3U) = c.LMX_THREAD_OK, "interpreted turn via lmx_walk")
++    fail(counts, lmx_thread_turn(t, native_noop, 3U) = c.LMX_THREAD_OK, "interpreted turn via lmx_walk")
+     fail(counts, native_hits = 1, "native handler not used on interpreted turn")
+-    fail(counts, lmx_thread_turn(t, 0, 4U) = c.LMX_THREAD_OK, "second interpreted turn")
++    fail(counts, lmx_thread_mode(t) = c.LMX_THREAD_MODE_INTERPRETED, "one mode for the turn")
++    fail(counts, lmx_thread_turn(t, native_noop, 4U) = c.LMX_THREAD_OK, "second interpreted turn")
+     fail(counts, native_hits = 1, "still no native fallback")
+     # Two turn boundaries have collected the arena. Sealed owner ranges survive unchanged.
+-    fail(counts, l3_thread_roles(t) = roles, "two turns later the table is the same table")
+-    fail(counts, lmx_range_classify(a, (cast: (@: void) roles)) = c.LMX_KIND_STRUCT, "and still a Structure by the arena's ranges")
++    fail(counts, l3_thread_roles(t) = roles && l3_thread_plan_roles(t) = plan_roles, "two turns later the tables are the same tables")
++    fail(counts, lmx_range_classify(a, (cast: (@: void) roles)) = c.LMX_KIND_STRUCT && lmx_range_classify(a, (cast: (@: void) plan_roles)) = c.LMX_KIND_STRUCT, "and still Structures by the arena's ranges")
+     fail(counts, lmx_arena_ref_value(roles, (cast: (size_t) c.LMX_WALK_OP_RET)) = ret_record && lmx_range_classify(a, ret_record) = c.LMX_DOMAIN_KIND_OP, "and RET is the same live OP record")
+-    # q40: the int an interpreted entry returns is kept nowhere (E1 was cancelled; the exit is R0's
+-    # exit letter or its success) and is no status -- a nonzero one does not fail the turn.
++    # E1: the int the interpreted entry returns is the host's exit value, and it is a VALUE --
++    # a nonzero one does not fail the turn.  The void entry above returned none.
++    result: 99
++    fail(counts, l3_thread_result(t, @ result) = 0 && result = 99, "a void entry leaves no exit value")
+     graph: mk_walk_int(a, l3_thread_roles(t), 7)
+     fail(counts, graph != 0, "entry returning 7")
+     msg\graph: graph
+-    fail(counts, lmx_thread_turn(t, 0, 5U) = c.LMX_THREAD_OK, "an entry returning 7 is an ordinary successful turn")
++    fail(counts, lmx_thread_turn(t, native_noop, 5U) = c.LMX_THREAD_OK, "an entry returning 7 is an ordinary successful turn")
++    fail(counts, l3_thread_result(t, @ result) = 1 && result = 7, "the entry's 7 is observed as the host's exit value")
+     graph: mk_walk_int(a, l3_thread_roles(t), 0)
+     fail(counts, graph != 0, "entry returning 0")
+     msg\graph: graph
+-    fail(counts, lmx_thread_turn(t, 0, 6U) = c.LMX_THREAD_OK, "an entry returning 0 is an ordinary successful turn")
+-    # q40: the turn executes the graph as (graph, graph) with no argument -- an entry that reads its
+-    # argument 0 finds none, and the walk refuses it: a failed turn.  (With the graph passed as a
+-    # "subject" argument, as before, it read the graph and the turn was ordinary.)
+-    graph: mk_walk_arg0(a, l3_thread_roles(t))
+-    fail(counts, graph != 0, "entry reading argument 0")
+-    msg\graph: graph
+-    fail(counts, lmx_thread_turn(t, 0, 9U) != c.LMX_THREAD_OK, "q40: the turn passes the graph no argument")
+-    # Q35 (author, 2026-09-27; D-90): the value a graph returned is no status of the turn.  A graph
+-    # with a native word, under the L3 bind: its handler's value 1 and 2 -- ordinary turns both.
+-    # (The old branch failed the turn on 1 and passed 2 only by its NOT_CALLABLE code.)
+-    graph: mk_dummy(a)
+-    fail(counts, graph != 0, "native graph")
+-    graph\native: (cast: (LmxEntry) native_value)
+-    msg\graph: graph
+-    prim_value: 1
+-    fail(counts, lmx_thread_turn(t, 0, 7U) = c.LMX_THREAD_OK, "Q35: a native handler's value 1 is not the turn's status")
+-    prim_value: 2
+-    fail(counts, lmx_thread_turn(t, 0, 8U) = c.LMX_THREAD_OK, "Q35: a native handler's value 2 is not the turn's status")
+-    fail(counts, prim_hits = 2, "the native word ran on both turns")
++    fail(counts, lmx_thread_turn(t, native_noop, 6U) = c.LMX_THREAD_OK, "an entry returning 0 is an ordinary successful turn")
++    fail(counts, l3_thread_result(t, @ result) = 1 && result = 0, "the entry's 0 is observed as 0")
++    fail(counts, l3_thread_result(other_t, @ result) = 0, "an unbound Thread has no exit value")
+ 
+     if: counts[1] != 0
+         c.printf("%d failed of %d\n", counts[1], counts[0])

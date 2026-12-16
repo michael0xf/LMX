@@ -1,0 +1,229 @@
+# branch origin/wip/stage3-callback-owner-20261211 tip 0c622c2f7c767fef0ccead94577d52ae90a945d6 date 2026-12-11 merge-base b309b59dfb5b90dcb749b0fc2da95f90b563a0f4
+diff --git a/lmx-dev/kernel-draft/kernel/callback.lm2 b/lmx-dev/kernel-draft/kernel/callback.lm2
+index bac694a06..393caff80 100644
+--- a/lmx-dev/kernel-draft/kernel/callback.lm2
++++ b/lmx-dev/kernel-draft/kernel/callback.lm2
+@@ -1,8 +1,5 @@
+-# The LMX side of the native callback carrier (design note design/stage-3-translator/P2-CALLBACK-CARRIER.md, decisions Q1-Q7).
+-# A carrier is an item of the arena of the Thread that runs it (Q4). Its three fields are references, as in RunningWork: the
+-# typed entry, the payload that entry gets, and the int outcome. A run keeps no mark and rewinds nothing (CORE section 7);
+-# release drops the references the carrier holds, and collection reclaims the item with its arena. The C thread entries that
+-# call enter, and the printing of sys\c\callback, belong to the receiver of that form and are not here.
++# A callback packet belongs to the Thread whose arena is passed to its maker. An execution root holds it while its address
++# is outside the LMX graph. The owner calls release after the last possible entry and, for an OS thread, after joining it.
+ 
+ Callback:
+     Entry :: @Callback\arguments
+@@ -15,42 +12,73 @@ Callback:
+         @: argument
+         return: @lmx
+         make:
++            if: arena = 0 || arena\root = 0 || entry = 0
++                return: 0
++            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
++            @lmx: owner (cast: (@lmx) \roots\thread)
++            if: owner = 0 || Thread\item_to_ref_KernelArena\arena(owner) != arena
++                return: 0
+             @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(CallbackFields) / sizeof(@))
+             if: item = 0
+                 return: 0
+             @CallbackFields: fields (cast: (@CallbackFields) item\storage)
+             fields\entry := RuntimeRecords\arena_value_to_ref_ref\make(arena entry)
+             fields\argument := RuntimeRecords\arena_value_to_ref_ref\make(arena argument)
++            fields\owner := RuntimeRecords\arena_value_to_ref_ref\make(arena owner)
++            fields\root_token := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+             fields\status := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+             if: RuntimeRecords\item\complete(item) = 0
+                 return: 0
++            @lmx: token ExecutionRoots\arena_value\retain(arena, (cast: (@byte) item))
++            if: token = 0
++                return: 0
++            \fields\root_token := token
+             return: item
+         ---
+     ---
++    packet_to_ref_CallbackFields:
++        @lmx: packet
++        return: @CallbackFields
++        fields:
++            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
++                return: 0
++            return: (cast: (@CallbackFields) packet\storage)
++        ---
+     packet:
+         @lmx: packet
+         return: int
+         enter:
+-            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
++            @CallbackFields: fields packet_to_ref_CallbackFields\fields(packet)
++            if: fields = 0 || \fields\entry = 0 || \fields\owner = 0
+                 return: 1
+-            @CallbackFields: fields (cast: (@CallbackFields) packet\storage)
+             @Entry: callee (cast: (@Entry) \fields\entry)
++            @lmx: previous Thread\ref_lmx\current()
++            Thread\item\make_current((cast: (@lmx) \fields\owner))
+             int: answer callee(\fields\argument)
++            Thread\item\make_current(previous)
+             Memory\flag_value\store(fields\status answer)
+             return: 0
+         ---
+         read:
+-            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
++            @CallbackFields: fields packet_to_ref_CallbackFields\fields(packet)
++            if: fields = 0
+                 return: 1
+-            @CallbackFields: fields (cast: (@CallbackFields) packet\storage)
+-            return: \fields\status
++            return: Memory\flag\load(fields\status)
+         ---
+         release:
+-            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
++            @CallbackFields: fields packet_to_ref_CallbackFields\fields(packet)
++            if: fields = 0
+                 return: 1
+-            @CallbackFields: fields (cast: (@CallbackFields) packet\storage)
++            @lmx: token (cast: (@lmx) \fields\root_token)
++            if: token != 0
++                @KernelArena: arena Thread\item_to_ref_KernelArena\arena((cast: (@lmx) \fields\owner))
++                if: ExecutionRoots\arena_token\release(arena token) != 0
++                    return: 1
++                \fields\root_token := 0
++                ---
+             \fields\entry := 0,
+-            \fields\argument := 0
++            \fields\argument := 0,
++            \fields\owner := 0
+             return: 0
+         ---
+     ---
+diff --git a/lmx-dev/kernel-draft/kernel/layout.lm2 b/lmx-dev/kernel-draft/kernel/layout.lm2
+index 41dbaae1b..6dc8729b6 100644
+--- a/lmx-dev/kernel-draft/kernel/layout.lm2
++++ b/lmx-dev/kernel-draft/kernel/layout.lm2
+@@ -557,6 +557,8 @@ layout:
+     CallbackFields:
+         @@: entry
+         @@: argument
++        @@: owner
++        @@: root_token
+         @int: status
+     RetentionVisitFields:
+         @@: value
+diff --git a/lmx-dev/kernel-draft/kernel/thread.lm2 b/lmx-dev/kernel-draft/kernel/thread.lm2
+index 27e9b1d29..203399106 100644
+--- a/lmx-dev/kernel-draft/kernel/thread.lm2
++++ b/lmx-dev/kernel-draft/kernel/thread.lm2
+@@ -597,7 +597,14 @@ Thread:
+                 return: 1
+             context\item := item
+             @Enter: target @payload\run
+-            context\packet := sys\c\callback(target context)
++            @lmx: previous ref_lmx\current()
++            Thread\item\make_current(item)
++            @: packet sys\c\callback(target context)
++            Thread\item\make_current(previous)
++            if: packet = 0
++                Memory\address\free(context)
++                return: 1
++            context\packet := packet
+             arena\context := context
+             return: 0
+         ---
+diff --git a/lmx-dev/kernel-draft/tests/callback.lm2 b/lmx-dev/kernel-draft/tests/callback.lm2
+index 02c4d8e0e..a69c0807c 100644
+--- a/lmx-dev/kernel-draft/tests/callback.lm2
++++ b/lmx-dev/kernel-draft/tests/callback.lm2
+@@ -1,14 +1,33 @@
+-# A check of the LMX side of the native callback carrier (kernel/callback.lm2): a carrier is made as an item of an arena, entered
+-# synchronously, its outcome is read, and it is released. No thread is started here: the C thread entries of a carrier belong
+-# to the receiver of sys\c\callback.
++# The LMX packet keeps its owner across collection and nested entry. The two arenas have distinct native rows for one key.
+ 
+ CallbackCheck:
++    owner:
++        @lmx: owner
++        return: @
++        bridge:
++            @KernelArena: arena Thread\item_to_ref_KernelArena\arena(owner)
++            @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
++            return: Lowered\reference_to_ref\bridge(canonical\root)
++        ---
+     probe:
+         @: argument
+         return: int
+-        run:
+-            if: argument != 0
+-                return: 8
++        inner:
++            @lmx: owner (cast: (@lmx) argument)
++            @Callback\Entry: target @probe\inner
++            if: Thread\ref_lmx\current() != owner || CallbackCheck\owner\bridge(owner) != (cast: (@) target)
++                return: 1
++            return: 8
++        outer:
++            @lmx: owner Thread\ref_lmx\current()
++            @Callback\Entry: target @probe\outer
++            if: owner = 0 || CallbackCheck\owner\bridge(owner) != (cast: (@) target)
++                return: 1
++            @lmx: nested (cast: (@lmx) argument)
++            if: Callback\packet\enter(nested) != 0 || Callback\packet\read(nested) != 8
++                return: 2
++            if: Thread\ref_lmx\current() != owner
++                return: 3
+             return: 23
+         ---
+     check:
+@@ -17,28 +36,38 @@ CallbackCheck:
+             @KernelArena: canonical Message\chunk_size\open(4096U)
+             if: canonical = 0
+                 return: 1
+-            @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+-            if: arena = 0
++            @KernelArena: first Message\canonical_chunk_size\open(canonical 4096U)
++            @KernelArena: second Message\canonical_chunk_size\open(canonical 4096U)
++            if: first = 0 || second = 0
+                 return: 2
+-            @lmx: graph Graph\arena_parent_count\create(arena 0 0U)
+-            if: graph = 0
++            @lmx: outer_owner Thread\arena_graph_limit\create(first, Graph\arena_parent_count\create(first 0 0U), 1000U)
++            @lmx: inner_owner Thread\arena_graph_limit\create(second, Graph\arena_parent_count\create(second 0 0U), 1000U)
++            if: outer_owner = 0 || inner_owner = 0
+                 return: 3
+-            @Callback\Entry: target @probe\run
+-            @: marker Memory\count_size\allocate(1U 1U)
+-            if: marker = 0
++            @Callback\Entry: outer_entry @probe\outer
++            @Callback\Entry: inner_entry @probe\inner
++            if: Lowered\arena_key_pointer_to_int\row(first, canonical\root, (cast: (@) outer_entry)) != 0 || Lowered\arena_key_pointer_to_int\row(second, canonical\root, (cast: (@) inner_entry)) != 0
+                 return: 4
+-            @lmx: packet Callback\maker\make(arena target marker)
+-            if: packet = 0
++            @lmx: inner Callback\maker\make(second, inner_entry, (cast: (@) inner_owner))
++            Thread\item\make_current(inner_owner)
++            @lmx: outer Callback\maker\make(first, outer_entry, (cast: (@) inner))
++            if: inner = 0 || outer = 0
+                 return: 5
+-            if: Callback\packet\enter(packet) != 0
++            if: Ownership\arena\releasable(first) != Ownership\status\refused || Ownership\arena\releasable(second) != Ownership\status\refused
+                 return: 6
+-            if: Callback\packet\read(packet) != 8
++            if: Collection\arena_thread\collect(first 0) != 0 || Collection\arena_thread\collect(second 0) != 0
+                 return: 7
+-            if: Callback\packet\release(packet) != 0
++            if: Callback\packet\enter(outer) != 0 || Callback\packet\read(outer) != 23 || Thread\ref_lmx\current() != inner_owner
+                 return: 8
+-            Memory\address\free(marker)
+-            Arena\arena\release(arena)
+-            Arena\arena\release(canonical)
++            Thread\item\make_current(0)
++            if: Callback\packet\enter(outer) != 0 || Callback\packet\read(outer) != 23 || Thread\ref_lmx\current() != 0
++                return: 9
++            if: Callback\packet\release(outer) != 0 || Callback\packet\release(inner) != 0
++                return: 10
++            if: ThreadMail\arena_item\close(first outer_owner) != 0 || ThreadMail\arena_item\close(second inner_owner) != 0
++                return: 11
++            if: Ownership\arena\release(first) != 0 || Ownership\arena\release(second) != 0 || Ownership\arena\release(canonical) != 0
++                return: 12
+             Platform\text\line("kernel callback: PASS")
+             return: 0
+         ---

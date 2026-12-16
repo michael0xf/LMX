@@ -1,0 +1,337 @@
+# branch origin/wip/stage3-scalar-floating-20261211 tip 8acc2f4e48d5d8f3e87470abcf9ab1e9d5b0e0ae date 2026-12-11 merge-base 27d94febb98bb6456e07146436b5cc8d0be1cc91
+diff --git a/lmx-dev/kernel-draft/kernel/builder.lm2 b/lmx-dev/kernel-draft/kernel/builder.lm2
+index a9898cb3b..e6b31f78c 100644
+--- a/lmx-dev/kernel-draft/kernel/builder.lm2
++++ b/lmx-dev/kernel-draft/kernel/builder.lm2
+@@ -50,11 +50,18 @@ Builder:
+                             @lmx: spelled Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage), length(name))
+                             if: spelled = 0 || (spelled != name && Names\arena_slot_record\rename(arena slot spelled) != 0)
+                                 failed := 1
++                            else:
++                                name := spelled
+                             ---
+                         ---
++                    if: failed != 0
++                        continue
+                     if: Records\value\type_of((cast: (@byte) \slot)) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                         failed := Builder\arena_structure_slot\literal(arena at slot)
+                     if: Records\value\type_of((cast: (@byte) \slot)) = Types\arena_to_ref_lmx\structure(arena)
++                        if: name != 0 && Builder\arena_structure_slot_head\floating_initializer(arena at slot name) != 0
++                            failed := 1
++                            continue
+                         steps[count]\structure := (cast: (@lmx) \slot)
+                         steps[count]\next := 0U
+                         count := count + 1U
+@@ -82,6 +89,38 @@ Builder:
+                 sys\changeParent((cast: (@lmx) made) structure)
+             return: 0
+     ---
++    arena_structure_slot_head:
++        @KernelArena: arena
++        @lmx: structure
++        @@: slot
++        @lmx: head
++        return: int
++        # Use the declared precision while the scalar initializer still has its original spelling.
++        floating_initializer:
++            if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
++                return: 0
++            @lmx: type Types\arena_spelling\system(arena head)
++            if: type = 0 || Types\item_to_ref_lmx\numeric(type) != Types\arena_to_ref_lmx\floating_class(arena)
++                return: 0
++            @@: first (cast: (@@) structure\storage)
++            if: slot != first && Admission\arena_value_name\step(arena, (cast: (@byte) \(slot - 1U)), Names\arena_slot\lookup(arena slot - 1U)) != 0
++                return: 0
++            @lmx: body (cast: (@lmx) \slot)
++            if: length(body) < 2U || length(body) > 3U
++                return: 0
++            @@: names (cast: (@@) body\storage)
++            if: Builder\arena_value_name\declared_name(arena, (cast: (@byte) \names), Names\arena_slot\lookup(arena names)) = 0
++                return: 0
++            int: negate 0
++            @@: initial Builder\arena_body_negate\initializer(arena body @negate)
++            if: initial = 0 || Records\value\type_of((cast: (@byte) \initial)) != Types\arena_to_ref_lmx\literal_spelling(arena)
++                return: 0
++            @byte: made Literal\arena_literal_type\floating_initializer(arena, (cast: (@byte) \initial), type)
++            if: made = 0
++                return: 1
++            \initial := made
++            return: 0
++    ---
+     arena_structure:
+         @KernelArena: arena
+         @lmx: structure
+@@ -272,10 +311,9 @@ Builder:
+             \out_name := declared
+             if: length(body) = 1U
+                 return: Admission\arena_type\uninitialized(arena type)
+-            size_t: written 1U
+-            @lmx: written_name Names\arena_slot\lookup(arena @slots[1])
+             if: length(body) = 2U
+                 @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
++                @lmx: written_name Names\arena_slot\lookup(arena @slots[1])
+                 int: listed Admission\arena_value_name\square(arena, (cast: (@byte) slots[1]), written_name)
+                 if: listed = 0 && type_fields\family = Types\arena_to_ref_lmx\characters(arena) && written_name = 0
+                     listed := Records\value\type_of((cast: (@byte) slots[1])) = Types\arena_to_ref_lmx\structure(arena)
+@@ -283,38 +321,30 @@ Builder:
+                     return: Admission\arena_type_square\elements(arena, type, (cast: (@lmx) slots[1]))
+                 ---
+             int: negate 0
+-            if: length(body) = 3U
+-                if: Admission\arena_value_name\minus(arena, (cast: (@byte) slots[1]), written_name) = 0
+-                    return: 0
+-                negate := 1
+-                written := 2U
+-                written_name := Names\arena_slot\lookup(arena @slots[2])
+-            ---
+-            @byte: literal Builder\arena_value_name_negate\literal_value(arena, (cast: (@byte) slots[written]), written_name, @negate)
+-            if: literal = 0
++            @@: initial Builder\arena_body_negate\initializer(arena body @negate)
++            if: initial = 0
+                 return: 0
+-            return: Admission\arena_type_literal_negate\record(arena type literal negate)
++            return: Admission\arena_type_literal_negate\record(arena, type, (cast: (@byte) \initial), negate)
+     ---
+-    arena_value_name_negate:
++    arena_body_negate:
+         @KernelArena: arena
+-        @byte: value
+-        @lmx: name
++        @lmx: body
+         @int: negate
+-        return: @byte
+-        # the literal a value writes: a literal record, or one inside a group (which is transparent), after one minus at
+-        # most
+-        literal_value:
+-            @byte: written value
+-            @lmx: written_name name
+-            # into the groups, one by one
+-            while: written_name = 0
+-                @lmx: type Records\value\type_of(written)
++        return: @@
++        # The innermost slot of a scalar initializer, after at most one minus and any transparent groups.
++        initializer:
++            @@: written (cast: (@@) body\storage) + 1U
++            if: length(body) = 3U
++                if: Admission\arena_value_name\minus(arena, (cast: (@byte) \written), Names\arena_slot\lookup(arena written)) = 0
++                    return: 0
++                \negate := 1
++                written := written + 1U
++            while: Names\arena_slot\lookup(arena written) = 0
++                @lmx: type Records\value\type_of((cast: (@byte) \written))
+                 @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+-                if: Admission\arena_value\number(arena written) != 0 || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
+-                    return: written
+                 if: type_fields\family != Types\arena_to_ref_lmx\structure(arena)
+-                    break
+-                @lmx: group (cast: (@lmx) written)
++                    return: written
++                @lmx: group (cast: (@lmx) \written)
+                 if: length(group) = 0U || length(group) > 2U
+                     break
+                 @@: slots (cast: (@@) group\storage)
+@@ -325,7 +355,6 @@ Builder:
+                     \negate := 1
+                     at := 1U
+                 ---
+-                written := (cast: (@byte) slots[at])
+-                written_name := Names\arena_slot\lookup(arena @slots[at])
++                written := slots + at
+             return: 0
+ end: Builder
+diff --git a/lmx-dev/kernel-draft/kernel/literal.lm2 b/lmx-dev/kernel-draft/kernel/literal.lm2
+index b35bb1234..9a4d3a467 100644
+--- a/lmx-dev/kernel-draft/kernel/literal.lm2
++++ b/lmx-dev/kernel-draft/kernel/literal.lm2
+@@ -37,13 +37,14 @@ Literal:
+                 i := i + 1U
+             return: 0
+     ---
+-    text_count_value:
++    text_count_format_value:
+         const: @char: text
+         size_t: count
++        char: format
+         @ldouble: value
+         return: int
+-        # a floating number as written, read by its suffix: 1 where its value is finite, 2 where it is not, 0 where the
+-        # word is none, -1 without memory
++        # A floating literal read in the requested precision, with any written suffix removed.
++        # 1 if finite, 2 if infinite, 0 if malformed, -1 if allocation fails.
+         floating:
+             char: suffix text[count - 1U]
+             size_t: stop count
+@@ -64,10 +65,10 @@ Literal:
+             copy[stop] := 0
+             @char: end 0
+             ldouble: read 0
+-            if: suffix = 'f' || suffix = 'F'
++            if: format = 'f' || format = 'F'
+                 read := (cast: (ldouble) Memory\text_end_to_float\parse(copy @end))
+             else:
+-                if: suffix = 'l' || suffix = 'L'
++                if: format = 'l' || format = 'L'
+                     read := Memory\text_end_to_ldouble\parse(copy @end)
+                 else:
+                     read := (cast: (ldouble) Memory\text_end_to_double\parse(copy @end))
+@@ -222,12 +223,72 @@ Literal:
+             size_t: count length(characters)
+             if: Scan\text_end_index_start_to_int\number_at(text count 0U) != 0
+                 if: Literal\text_count\floating_form(text count) != 0
+-                    return: Literal\arena_literal_text_count\floating(arena literal text count)
++                    return: Literal\arena_literal_text_count_precision\floating(arena literal text count 0)
+                 return: Literal\arena_literal_text_count\integer(arena literal text count)
+             if: text[count - 1U] = '\''
+                 return: Literal\arena_literal_text_count\character(arena literal text count)
+             return: Literal\arena_literal_text_count\wide(arena literal text count)
+     ---
++    arena_literal_type:
++        @KernelArena: arena
++        @byte: literal
++        @lmx: type
++        return: @byte
++        # A written, unsuffixed initializer of a scalar floating place is read in that place's precision.
++        # Returning the original spelling lets the ordinary literal pass handle every other form.
++        floating_initializer:
++            @lmx: characters (cast: (@lmx) \(cast: (@@) literal))
++            const: @char: text (cast: (@char) characters\storage)
++            size_t: count length(characters)
++            if: count = 0U || Scan\text_end_index_start_to_int\number_at(text count 0U) = 0 || Literal\text_count\floating_form(text count) = 0
++                return: literal
++            char: suffix text[count - 1U]
++            if: suffix = 'f' || suffix = 'F' || suffix = 'l' || suffix = 'L'
++                return: literal
++            char: precision 'd'
++            if: type = Literal\arena_spelled\system(arena "float")
++                precision := 'f'
++            if: type = Literal\arena_spelled\system(arena "ldouble")
++                precision := 'L'
++            return: Literal\arena_literal_text_count_precision\floating(arena literal text count precision)
++    ---
++    arena_literal_text_count_precision:
++        @KernelArena: arena
++        @byte: literal
++        const: @char: text
++        size_t: count
++        char: precision
++        return: @byte
++        floating:
++            char: format precision
++            if: format = 0
++                format := text[count - 1U]
++            ldouble: value 0
++            int: read Literal\text_count_format_value\floating(text count format @value)
++            if: read < 0
++                return: 0
++            if: read != 1
++                return: literal
++            float: single 0
++            double: twice 0
++            @lmx: type Literal\arena_spelled\system(arena "double")
++            @: source @twice
++            if: format = 'f' || format = 'F'
++                single := (cast: (float) value)
++                type := Literal\arena_spelled\system(arena "float")
++                source := @single
++            else:
++                if: format = 'l' || format = 'L'
++                    type := Literal\arena_spelled\system(arena "ldouble")
++                    source := @value
++                else:
++                    twice := (cast: (double) value)
++                ---
++            @lmx: family Types\arena_to_ref_lmx\decimal(arena)
++            if: count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
++                family := Types\arena_to_ref_lmx\hex(arena)
++            return: Literal\arena_family_type_source\record(arena family type source)
++    ---
+     arena_literal_text_count:
+         @KernelArena: arena
+         @byte: literal
+@@ -266,33 +327,6 @@ Literal:
+                     ---
+                 index := index + 1U
+             return: literal
+-        floating:
+-            ldouble: value 0
+-            int: read Literal\text_count_value\floating(text count @value)
+-            if: read < 0
+-                return: 0
+-            if: read != 1
+-                return: literal
+-            char: suffix text[count - 1U]
+-            float: single 0
+-            double: twice 0
+-            @lmx: type Literal\arena_spelled\system(arena "double")
+-            @: source @twice
+-            if: suffix = 'f' || suffix = 'F'
+-                single := (cast: (float) value)
+-                type := Literal\arena_spelled\system(arena "float")
+-                source := @single
+-            else:
+-                if: suffix = 'l' || suffix = 'L'
+-                    type := Literal\arena_spelled\system(arena "ldouble")
+-                    source := @value
+-                else:
+-                    twice := (cast: (double) value)
+-                ---
+-            @lmx: family Types\arena_to_ref_lmx\decimal(arena)
+-            if: count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
+-                family := Types\arena_to_ref_lmx\hex(arena)
+-            return: Literal\arena_family_type_source\record(arena family type source)
+         character:
+             int: universal 0
+             long: code Literal\text_count_universal\character(text count @universal)
+diff --git a/lmx-dev/kernel-draft/tests/printer.lm2 b/lmx-dev/kernel-draft/tests/printer.lm2
+index 0ee58dd43..eae8054c2 100644
+--- a/lmx-dev/kernel-draft/tests/printer.lm2
++++ b/lmx-dev/kernel-draft/tests/printer.lm2
+@@ -27,6 +27,8 @@ PrinterCheck:
+             return: 4
+         Thread\item\make_current(thread)
+         int: result PrinterCheck\arena_root\from_lmx(arena root)
++        if: result = 0
++            result := PrinterCheck\arena_root\floating_initializers(arena root)
+         if: result = 0
+             result := PrinterCheck\arena_root\literals(arena root) = 1
+         if: result = 0
+@@ -143,6 +145,39 @@ PrinterCheck:
+         literals:
+             @char: source "f(1.5f 100L 0x1FU 017 1.0e3 0x1p3 2.5L 'a' '\\'' '\\001' L'w' \"q\\\"\\n\\001{m}\" L\"w\\u0436\")\nfloat: x 0.1f\ndouble: y -2\nuint: u 5\nulonglong: v 18446744073709551615U\nchar: c 65\nint: n -2147483647\n[2][2]int: m [[1 -2] [3 4]]\n[]char: s \"ab\"\n@char: p \"ab\"\n@: q 4096\nint: z\nldouble: w 2\n[2]ldouble: v [1.5L -3]\n"
+             return: PrinterCheck\arena_source_count_label\trip(arena source Memory\text\measure(source) "literals")
++        floating_initializers:
++            @char: source "ldouble: direct 0.1\nldouble: grouped (-0.1)\nldouble: explicit 0.1f\n0.1\nos:\n    win:\n        ldouble: pending 1e100000\n    default:\n        ldouble: selected 0.1\n"
++            @lmx: graph sys\fromLmx(PrinterCheck\arena_text\made(arena source))
++            if: graph = 0 || length(graph) != 5U
++                return: 42
++            @@: values (cast: (@@) graph\storage)
++            @lmx: wide Literal\arena_spelled\system(arena "ldouble")
++            if: Records\value\type_of((cast: (@byte) values[0])) != wide || Records\value\type_of((cast: (@byte) values[1])) != wide
++                return: 43
++            if: \(cast: (@ldouble) values[0]) != 0.1L || \(cast: (@ldouble) values[1]) != -0.1L
++                return: 44
++            if: Records\value\type_of((cast: (@byte) values[2])) != wide || \(cast: (@ldouble) values[2]) != (cast: (ldouble) 0.1f)
++                return: 45
++            @lmx: real Types\arena_to_ref_lmx\real(arena)
++            @lmx: literal Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) real)
++            if: Records\value\type_of((cast: (@byte) values[3])) != literal || \(cast: (@double) values[3]) != 0.1
++                return: 46
++            if: PrinterCheck\arena_slot\holds_structure(arena @values[4]) = 0
++                return: 47
++            @lmx: branches (cast: (@lmx) values[4])
++            @@: alternatives (cast: (@@) branches\storage)
++            if: length(branches) != 2U || PrinterCheck\arena_slot\holds_structure(arena alternatives) = 0
++                return: 47
++            @lmx: unselected (cast: (@lmx) \alternatives)
++            @@: declarations (cast: (@@) unselected\storage)
++            # The unselected branch is still DATA, including the declaration whose literal is out of range.
++            if: length(unselected) != 1U || PrinterCheck\arena_slot\holds_structure(arena declarations) = 0
++                return: 48
++            @lmx: declaration (cast: (@lmx) \declarations)
++            @@: data (cast: (@@) declaration\storage)
++            if: length(declaration) != 2U || Records\value\type_of((cast: (@byte) data[1])) != Types\arena_to_ref_lmx\literal_spelling(arena)
++                return: 48
++            return: 0
+         # the sources the parser set reads
+         set:
+             size_t: count 0U

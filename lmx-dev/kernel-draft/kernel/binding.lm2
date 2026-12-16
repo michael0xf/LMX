@@ -779,20 +779,11 @@ Binding:
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: name = 0
                 return: 0
-            # the word @ alone is one positional rule (the lead's ruling of 16 December 2026): the data grammar makes @ a word byte, no sign, and spacing never changes a sign, so in a VALUE
-            # position it is the sign of the operation, the suffix behind a value, (x)@, and the prefix where no value stands before it and a value follows, @ x; in a TYPE position (the TYPE
-            # of a cast, of a sizeof) and where it stands alone, sizeof(@) or return: @, it is the TYPE of the bare pointer
+            # the word @ alone is the TYPE @, void * (the grammar, 3.2: «a standalone @ is the type @»; fable_pc, RULINGS-1216, A): the data grammar makes @ a word byte, no sign, and a unary operation adjoins its operand, so @ x is
+            # that TYPE and a value, never the address of x, and x @ is a word and that TYPE. In a VALUE position it is the postfix dereference only right after a field that ends with ) or with the closing backtick of an exact name,
+            # or after a postfix ++ or --, (p)@ (a word takes a glued @ into its own atom, x@); in a TYPE position (the TYPE of a cast, of a sizeof) and everywhere else it is the TYPE, which an operation refuses (E7) or an actual list counts
             if: walk\typing = 0 && Printer\arena_name_word\equals(arena name "@") != 0
-                signing :int 0
-                if: top\prev = Operand\class\value
-                    signing := 1
-                following_at :size_t Binding\arena_list_at_to_size_t\after(arena top\list top\next)
-                if: signing = 0 && following_at < length(top\list)
-                    following :@@ ((cast: (@@) top\list\storage) + following_at)
-                    following_shape :int Printer\arena_place\field(arena following)
-                    if: following_shape = Printer\field\literal || following_shape = Printer\field\group || following_shape = Printer\field\frame || (following_shape = Printer\field\atom && Printer\arena_place\operator(arena following) = 0)
-                        signing := 1
-                if: signing != 0
+                if: Binding\arena_list_at_to_int\suffix(arena top\list Binding\arena_list_slot_to_size_t\index(arena top\list slot)) != 0
                     return: sign()
             # a word written with a prefix of its own (@(N)x, [3]int) is read by what it is a TYPE of: nothing in it is a reference
             if: Printer\arena_name\composite(arena name) != 0
@@ -1567,6 +1558,22 @@ Binding:
                 return: 0
             name :@KernelLmx Names\arena_slot\lookup(arena place)
             return: Printer\arena_name\composite(arena name) = 0 && length(name) != 0U && ((cast: (@char) name\storage))@ = '#'
+        # a field that ends with ) or with the closing backtick of an exact name, or is a postfix ++ or --, so that a @ after it is the postfix dereference of it (the grammar, 3.2; fable_pc, RULINGS-1216, A): a group, a Frame written as a
+        # call, f(x), or an atom whose spelling ends with a backtick or is ++ or --
+        ends:
+            kind :int Printer\arena_place\field(arena place)
+            if: kind = Printer\field\group
+                return: 1
+            if: kind = Printer\field\frame
+                return: Printer\arena_place\callable(arena place)
+            if: kind != Printer\field\atom
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena place)
+            if: name = 0 || Printer\arena_name\composite(arena name) != 0
+                return: 0
+            if: Printer\arena_name_word\equals(arena name "++") != 0 || Printer\arena_name_word\equals(arena name "--") != 0
+                return: 1
+            return: (cast: (int) (length(name) > 1U && ((cast: (@char) name\storage))[length(name) - 1U] = '`'))
         # the sign \ alone, which joins the steps of a path
         backslash:
             return: Printer\arena_place\field(arena place) = Printer\field\atom && Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena place), "\\") != 0
@@ -1724,6 +1731,15 @@ Binding:
             while: i < length(list) && Binding\arena_place_to_int\skipped(arena slots + i) != 0
                 i := i + 1U
             return: i
+        # the number of the last field of list before from that is no comment, mark, skipped position or disabled Structure: the length of the list where there is none
+        before:
+            slots :@@ (cast: (@@) list\storage)
+            i :size_t from
+            while: i != 0U
+                i := i - 1U
+                if: Binding\arena_place_to_int\skipped(arena slots + i) = 0
+                    return: i
+            return: length(list)
         # past the expression that starts at the first field from there on: where the next field is a value and the one before it is
         # one too, a second expression begins (EXPRESSION_GROUPING); a depth modifier is the field of the operation after it, and
         # begins none. The length of the list where it goes to the end
@@ -1736,11 +1752,31 @@ Binding:
                     i := Binding\arena_list_at_to_size_t\after(arena list i + 1U)
                     continue
                 sign :int Printer\arena_place\operator(arena slots + i)
+                # a @ that is the postfix dereference of the value before it divides nothing: it leaves that value
+                if: sign = 0 && value != 0 && Binding\arena_list_at_to_int\suffix(arena list i) != 0
+                    i := Binding\arena_list_at_to_size_t\after(arena list i + 1U)
+                    continue
                 if: sign = 0 && value != 0
                     break
                 value := (cast: (int) (sign = 0))
                 i := Binding\arena_list_at_to_size_t\after(arena list i + 1U)
             return: i
+    ---
+    arena_list_at_to_int:
+        arena :@KernelArena
+        list :@KernelLmx
+        at :size_t
+        return: int
+        # whether the field at at of list is the atom @ alone and the postfix dereference of the field before it: that one ends with ) or with the closing backtick of an exact name, or is a postfix ++ or -- (rule A of
+        # fable_pc, RULINGS-1216); 0 for the TYPE @ and for every other field
+        suffix:
+            slots :@@ (cast: (@@) list\storage)
+            if: at >= length(list) || Printer\arena_place\field(arena slots + at) != Printer\field\atom || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + at) "@") = 0
+                return: 0
+            behind :size_t Binding\arena_list_at_to_size_t\before(arena list at)
+            if: behind >= length(list)
+                return: 0
+            return: Binding\arena_place_to_int\ends(arena slots + behind)
     ---
     walk_receiver_to_ref:
         walk :@BindingWalk

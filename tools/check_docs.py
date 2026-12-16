@@ -78,9 +78,10 @@ def main():
     ids=[s['id'] for s in data['sections']]
     assert len(ids)==len(set(ids))
     check_preface(data)
-    source=Path(data['source']['path'])
+    recorded=Path(data['source']['path'])
+    source=recorded if recorded.is_absolute() else ROOT/recorded
     lines=None
-    if source.is_file():
+    if source.is_file() and source.resolve().is_relative_to(ROOT):
         assert hashlib.sha256(source.read_bytes()).hexdigest()==data['source']['sha256'],'Source changed since extraction'
         lines=source.read_text(encoding='utf-8-sig').splitlines()
     count=0

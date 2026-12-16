@@ -22,6 +22,12 @@ semantics source is `provenance/semantics-book.md`. Their generators update the
 specification editions. Reader chapters have their own explanatory prose and
 must be checked against the same decisions.
 
+Those generators read only files in this repository. Historical excerpts marked
+in the book are taken from `provenance/semantics-sources/l1.txt` and
+`older.txt`, the copies already stored here. A `Lingvamyxa_spec.txt` outside
+the repository is not an input. The generators must not open it, compare
+against it, or refuse to write because it differs.
+
 ## Current forms
 
 A single declaration is `a :int 5`; a published field is addressed as `S\a`.

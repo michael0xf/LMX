@@ -743,6 +743,16 @@ or implicit compilation on a failed native lookup. The current
 [call-frame contract](../../html/LMX_semantics.en.md#call-frame-20261115) and
 [editing API](../../html/LMX_semantics.en.md#edit-api) define the detailed boundary.
 
+<a id="no-graph-as-code"></a>
+**The graph is data, never code.** The program graph is built once from its source and then only walked.
+The generated C holds one function per method, whose lines follow the written operations. It never
+contains code that creates, checks and links graph nodes one by one, and no static mirror of the graph
+([one graph, methods in the binary](../../html/LMX_semantics.en.md#graph-and-methods-binary)). A translation
+whose output grows with the size of the graph instead of the size of the methods is a defect. Translating
+the kernel, tens of thousands of lines, takes seconds, as a single-pass compiler does; minutes mean a walk
+repeated where one pass suffices, and that walk is found and removed
+([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-graph-is-data-not-code.md)).
+
 `sys.compile([@S])` passes the address of Structure `S` as the sole element of its one Array argument. `sys.compile` and `sys.translate` each take one Array of entrypoint addresses. Compile explicitly checks/prepares the selected graph, translates through L1/C, runs its required
 build/test phase in interpretation mode on the graph being accepted, and only after the tests pass invokes the host toolchain and installs
 successful native descriptors in the call tables. That check phase may execute

@@ -659,11 +659,32 @@ layout:
         slot :@@
         path :@size_t
         count :size_t
+    # one field of a level of a DATA that declares something, as the scan that counts the declarations of the level found it: its slot and the container it stands in, whether it is a variable of the
+    # level, and the name that it declares where it declares one
+    BindingDeclared:
+        slot :@@
+        container :@KernelLmx
+        name :@KernelLmx
+        variable :int, named :int
+    # the declarations of one level of a DATA in the order of the scan that counts them (Binding walk_level_word_occurrence), made once from the graph for the whole translation and kept by the address of
+    # the level and the coded flag of the scan: the fields that declare, the numbers of those that are variables, and the containers the scan read (the level and the bodies of its modifiers), of which none
+    # may be an open list of the walk where the index is made or read
+    BindingLevelIndex:
+        level :@KernelLmx
+        coded :int, guarded :int
+        target :@KernelLmx
+        count :size_t, variables :size_t, containers :size_t
+        entries :@BindingDeclared
+        positions :@size_t
+        opened :@@
     # the Structures a call tree reaches, and, for the gate of Expression, how many actuals of the calls it grouped were matched with
-    # the inputs of what they call, how many nodes it made and how many of them are of a TYPE that is known
+    # the inputs of what they call, how many nodes it made and how many of them are of a TYPE that is known; the index of the levels
+    # of the DATA that the translation counted (a table of BindingLevelIndex, open addressing, a power of two of slots, at most half held), derived from the graph and given back with the work
     BindingWork:
         items :@@
         count :size_t, room :size_t, matched :size_t, nodes :size_t, known :size_t
+        levels :@@
+        level_count :size_t, level_mask :size_t
     # the walk of Binding over the graph of a method: what it reads, the open lists, the levels of the word it looks up, what it found,
     # its results, and the log of the lists it opened and of the fields of each, which Expression groups; the root of the declarations
     # of an L1 text, whose `struct:` items name records (0 for a program of L2), which the driver that binds an L1 text names

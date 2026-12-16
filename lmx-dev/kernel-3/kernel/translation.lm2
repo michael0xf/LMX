@@ -38,6 +38,7 @@ Translation:
             if: job = 0
                 return
             if: job\work != 0
+                Binding\work_level_to_int\forget(job\work)
                 Memory\address\free(job\work\items)
             if: job\refusal != 0
                 Memory\address\free(job\refusal\path)

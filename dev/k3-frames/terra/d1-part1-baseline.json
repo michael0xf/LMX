@@ -1,12 +1,12 @@
 {
-  "main": "1aaf2e0210fab9a5dde31dc08ede51f09661b2fc",
-  "kernelBaseline": "36194735b093dc3c4e95df5fa20603698f1a97f8",
+  "main": "b570d0bb3f387e036e0127919220d42fa082cef2",
+  "kernelBaseline": "2a3ed814bc69b936ca788a87d442a982b9b705dd",
   "evidence": [
-    "20261216-054200-88aac77ebfd5"
+    "20261216-062542-c78944af90a7"
   ],
   "lowerRunReference": {
     "path": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
-    "sha256": "6cc01d23e365e6951d7fcb9ffdcbaabd1265603d8e72efa62decf71f270a864a"
+    "sha256": "592b0ed8aa4a521c404392c4a83d6cb5775caf8b59a783febeee434365a15818"
   },
   "cases": {
     "binding": {
@@ -40,24 +40,27 @@
       "note": "exit 3: the marker line; the stages that print «translation check failed at stage: N» (stage 4 and the owner packet lines) are the stale item, not read by the comparer."
     },
     "lower_run": {
-      "exit": 4,
+      "exit": 7,
       "failures": [
         "ref_call_through_a_reference",
         "ref_default_address",
         "ref_assignment_and_actual",
-        "ref_bare_method"
+        "ref_bare_method",
+        "group_item_address",
+        "group_first_item_address",
+        "group_middle_item_address"
       ],
-      "note": "D1 part 2 S6, 16 December 2026 (tree 36194735b, run 20261216-054200-88aac77ebfd5 for the translation): 34 cases, 30 lowered and right (the printed C compiled and run, every value as the case says; the three record cases record_formal_in_the_shape 7, record_result_through_a_call 5 and record_declared_after_its_use 7, pointer_head_local 5, pointer_head_local_of_a_record_result 5 and double_pointer_head_local_with_a_group 5 among them), 4 refused with their exact rule: ref_call_through_a_reference and ref_bare_method kernel3_reference_call_pending, ref_assignment_and_actual and ref_default_address target_shape_unknown:formal_head_signature (slice S4). Strict comparer rule: a name that leaves this list is a case that turned green, and is told."
+      "note": "D1 part 2 S7 and S8, 16 December 2026 (tree 2a3ed814b, run 20261216-062542-c78944af90a7 for the translation): 46 cases, 39 lowered and right (the printed C compiled and run, every value as the case says; the three record cases record_formal_in_the_shape 7, record_result_through_a_call 5 and record_declared_after_its_use 7, the pointer head cases of S6 and, of S7, group_two_names_with_values 21, group_names_then_assigned 20, group_item_uses_the_earlier_one 6, group_with_a_call_value 7, group_multiline 6 and group_of_record_pointers 5, and, of S8, indexed_input_pointer 121 and indexed_input_written_through 9 among them), 7 refused with their exact rule: ref_call_through_a_reference and ref_bare_method kernel3_reference_call_pending, ref_assignment_and_actual and ref_default_address target_shape_unknown:formal_head_signature (slice S4), and group_item_address kernel3_group_array_pending (by design: the address of an item of a group of two names observes the layout). Strict comparer rule: a name that leaves this list is a case that turned green, and is told."
     },
     "lower_case": {
       "exit": 0,
       "failures": [],
-      "note": "D1 part 2 S1: rec_text, rec_number and rec_refuse_reserved_prefix; exit 0 on the tree of S6 as well."
+      "note": "D1 part 2 S1: rec_text, rec_number and rec_refuse_reserved_prefix; exit 0 on the tree of S7 and S8 as well."
     },
     "collision": {
       "exit": 0,
       "failures": [],
-      "note": "D1 part 2 S1b: CollisionAssertions (Terra's four control programs and the Entry-against-door case); exit 0, text «kernel l1_emit_fn: PASS», run on the tree of S6 as well (translation of the same run)."
+      "note": "D1 part 2 S1b: CollisionAssertions (Terra's four control programs and the Entry-against-door case); exit 0, text «kernel l1_emit_fn: PASS», run on the tree of S7 and S8 as well (translation of the same run)."
     }
   }
 }

@@ -180,8 +180,6 @@ Binding:
             walk\arena := arena
             walk\roots := roots
             walk\operators := 0
-            walk\case_cell := 0
-            walk\case_head := @(walk\case_cell)
             walk\target := target
             walk\layout := Names\arena_bytes_count\intern(arena "layout" 6U)
             walk\capacity := 16U
@@ -658,12 +656,6 @@ Binding:
                 Memory\destination_source_count\copy(grown walk\frames (walk\depth + 1U) * sizeof(BindingFrame))
                 Memory\address\free(walk\frames)
                 walk\frames := grown
-            # the direct children of a case modifier are its branches, whatever their words (semantics 2115): their list is marked once when it is opened
-            if: members != 0 && slot != 0 && list != 0
-                opened :@KernelLmx Names\arena_slot\lookup(walk\arena slot)
-                if: opened != 0 && Printer\arena_name_word\equals(walk\arena opened "case") != 0
-                    if: Modifiers\arena_head_children\mark(walk\arena walk\case_head list) != 0
-                        return: -1
             pushed :@BindingFrame (walk\frames + (walk\depth + 1U))
             pushed\list := list
             pushed\next := 0U
@@ -2021,9 +2013,6 @@ Binding:
             if: kind != Printer\field\frame
                 return: 0
             head :@KernelLmx Names\arena_slot\lookup(arena place)
-            # a direct child of a case modifier is an ordinary branch Structure, whatever its word (semantics 2115): its nested declarations are read as before
-            if: Modifiers\head_address\contains(walk\case_head slots[at]) != 0
-                return: 2
             if: Printer\arena_name_word\equals(arena head "os") != 0
                 return: 5
             # a bare pointer group in an operand position is the address of its operand, and declares nothing

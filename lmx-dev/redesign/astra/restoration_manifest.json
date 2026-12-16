@@ -1969,7 +1969,7 @@
       "target": "lmx-dev/kernel-3/kernel/binding.lm2",
       "sourceSha256": "5a909f8aa9c03e390fd1c3ecec42cfa1681fa8a0e0614b7ea7011a92811dbd37",
       "action": "copied_for_migration",
-      "activeSha256": "ccd6ae879329f559fb8798a1bfde83f9c5f1260c2a01213b571c01ca8f92c99f",
+      "activeSha256": "caa0f37b823ee0ebde9a2f5da26f90fee357282539a8090f12f0bedede4cd6b3",
       "activeDiffersFromArchive": true
     },
     {
@@ -2257,7 +2257,7 @@
       "target": "lmx-dev/kernel-3/kernel/layout.lm2",
       "sourceSha256": "a118de825850361900521b57519743b5bb2c5b9148e281d781c7751ad55fc079",
       "action": "copied_for_migration",
-      "activeSha256": "60bfc40d58ef1a0ceba5eb2393a7ee229a84a4d4561461ba125a2249a3e31fe2",
+      "activeSha256": "f13dcf3ff01be9c9c83f827e24892c9f0f3ce9ad6ae41a4bf089aeda9a4e7bcf",
       "activeDiffersFromArchive": true
     },
     {
@@ -2745,7 +2745,7 @@
       "target": "lmx-dev/kernel-3/tests/binding-reference.txt",
       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
       "action": "copied_for_migration",
-      "activeSha256": "fd7171f2d085c25a9c9fad16a646f0183986f06e3c68464a174fc61657023ea9",
+      "activeSha256": "0e081fa8f7c387e353ecf1cbdde133de21b3e09720c0dfaf9a4cdda0f605e264",
       "activeDiffersFromArchive": true
     },
     {
@@ -3657,7 +3657,7 @@
       "target": "lmx-dev/kernel-draft/kernel/binding.lm2",
       "sourceSha256": "e86be6173bcbd88277c24ac032ffc6638eab274ee8d4b4bac1c9db6395a67541",
       "action": "copied_for_migration",
-      "activeSha256": "ccd6ae879329f559fb8798a1bfde83f9c5f1260c2a01213b571c01ca8f92c99f",
+      "activeSha256": "caa0f37b823ee0ebde9a2f5da26f90fee357282539a8090f12f0bedede4cd6b3",
       "activeDiffersFromArchive": true
     },
     {
@@ -3945,7 +3945,7 @@
       "target": "lmx-dev/kernel-draft/kernel/layout.lm2",
       "sourceSha256": "759f70f3af23735032d644b050b685c0a1be00f0d684d32a9bfa186087510523",
       "action": "copied_for_migration",
-      "activeSha256": "60bfc40d58ef1a0ceba5eb2393a7ee229a84a4d4561461ba125a2249a3e31fe2",
+      "activeSha256": "f13dcf3ff01be9c9c83f827e24892c9f0f3ce9ad6ae41a4bf089aeda9a4e7bcf",
       "activeDiffersFromArchive": true
     },
     {
@@ -4433,7 +4433,7 @@
       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
       "sourceSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
       "action": "copied_for_migration",
-      "activeSha256": "fd7171f2d085c25a9c9fad16a646f0183986f06e3c68464a174fc61657023ea9",
+      "activeSha256": "0e081fa8f7c387e353ecf1cbdde133de21b3e09720c0dfaf9a4cdda0f605e264",
       "activeDiffersFromArchive": true
     },
     {
@@ -5449,7 +5449,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2",
       "sourceSha256": "9330b006052c80a93ba0bc5bf587d94e1469f4a418c944dbeebfc30d984c3d37",
       "action": "copied_for_migration",
-      "activeSha256": "ccd6ae879329f559fb8798a1bfde83f9c5f1260c2a01213b571c01ca8f92c99f",
+      "activeSha256": "caa0f37b823ee0ebde9a2f5da26f90fee357282539a8090f12f0bedede4cd6b3",
       "activeDiffersFromArchive": true
     },
     {
@@ -5737,7 +5737,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2",
       "sourceSha256": "a118de825850361900521b57519743b5bb2c5b9148e281d781c7751ad55fc079",
       "action": "copied_for_migration",
-      "activeSha256": "60bfc40d58ef1a0ceba5eb2393a7ee229a84a4d4561461ba125a2249a3e31fe2",
+      "activeSha256": "f13dcf3ff01be9c9c83f827e24892c9f0f3ce9ad6ae41a4bf089aeda9a4e7bcf",
       "activeDiffersFromArchive": true
     },
     {
@@ -6225,7 +6225,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
       "sourceSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
       "action": "copied_for_migration",
-      "activeSha256": "fd7171f2d085c25a9c9fad16a646f0183986f06e3c68464a174fc61657023ea9",
+      "activeSha256": "0e081fa8f7c387e353ecf1cbdde133de21b3e09720c0dfaf9a4cdda0f605e264",
       "activeDiffersFromArchive": true
     },
     {

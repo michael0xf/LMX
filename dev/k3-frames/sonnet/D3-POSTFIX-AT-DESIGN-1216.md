@@ -117,3 +117,16 @@ exactly, and the rest is left to the front and to the C compiler:
 - what stays open, for the lead: a WORD of a C function pointer TYPE that is dereferenced without a call. Its `[0]` is rejected by the C compiler (a visible failure, no silent miscompile) and it can
   only come from hand-written L1 text, since the lowered text of the kernel names its references by `@KernelLmx`; the TYPE of such a word is Typing's to refuse (a `suffix` of kind address over a
   function pointer TYPE has no target TYPE), which is a change of Haiku's file and is not made here.
+
+## 8. One rule for the address before a step (the lead's ruling of 16 December, after the first publication of this note)
+
+In a VALUE the address binds before the step: `@x\y` is `(@x)\y`, the step from the address, exactly as the spaced `@ x\y` (point 1 above: the threshold 160 of the prefix row). The place of a selected
+path is addressed by `@(S\p)` and the whole selected path is dereferenced by `(S\p)@` (LMX_semantics 2091, LMX_grammar 1097). Two places of the kernel read it otherwise and are made to follow it:
+- **Typing** read the pointer marks of the first word of a path as taken of the WHOLE path at every step (`leading`: `@x\y` typed `@T`). That reading is right for a TYPE path only: `@Calls\Body` is
+  the pointer TYPE, one form. The step now applies it only where its sort is a TYPE; in a value the step has the TYPE of its right side. **The one existing expectation that moves** is typing
+  `path_address` (`@q\m`): `(\ @q<@@Rec> m<int>)<@int>` becomes `(\ @q<@@Rec> m<int>)<int>`; it is the only value path with a leading mark among the 204 binding, 188 expression and 232 typing cases
+  (the other `@Name\Name` of the references are TYPE paths in a declaration or a cast, which keep the whole-path reading because their step is a TYPE).
+- **The lowerer**: the hunk of S4-B that wrote the address of a stepped place, `@Holder\place`, as `@(place)` followed the old reading. No source used it (none of the 26 methods that S4-B lowered
+  or touched writes such a step), and it is replaced by the exact refusal `kernel3_step_from_address_pending` until the step from an address is lowered.
+- Cases (expected texts written from the rules, not filled from a run): expression `address_glued_then_step` (`(\ @inner m)`), `address_apart_then_step` (`(\ (pre @ inner) m)`, which the old
+  threshold 140 grouped as `(pre @ (\ inner m))`); typing `path_address_apart` (`@ q\m`, `<int>`, as the glued `path_address`).

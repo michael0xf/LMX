@@ -94,14 +94,14 @@ class ComparePart1SixTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare(self.report, self.baseline, self.head)
 
-    def test_lower_run_reference_is_tiled_to_its_22_cases(self):
+    def test_lower_run_reference_is_tiled_to_its_25_cases(self):
         names, sha = lower_run_reference(REPO_ROOT / self.baseline["lowerRunReference"]["path"])
-        self.assertEqual(len(names), 22)
+        self.assertEqual(len(names), 25)
         self.assertEqual(sha, self.baseline["lowerRunReference"]["sha256"])
         passing = sorted(set(names) - set(self.baseline["cases"]["lower_run"]["failures"]))
-        self.assertEqual(passing, ["char_literals", "float_literal", "hex_and_octal", "string_literal"])
+        self.assertEqual(passing, ["bump_leaves_the_caller_place", "char_literals", "declared_value_in_the_entry", "fact_keeps_the_caller_place", "float_literal", "hex_and_octal", "lexical_place_without_a_frame", "ref_default_in_the_entry", "string_literal", "sum_literals", "sum_nested_actual", "sum_through_doubled"])
         result = compare(self.report, self.baseline, self.head)
-        self.assertEqual(result["lowerRunReference"], {"cases": 22, "sha256": sha})
+        self.assertEqual(result["lowerRunReference"], {"cases": 25, "sha256": sha})
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ include: "<stddef.h>"
 # (lmx-dev/redesign/sonnet/parser-port/parser_set_samples.py) names a source of tests/parser; it is parsed and its graph
 # printed as the former P0 printed trees, or its refusal as `REFUSED code line:column` -- read whole, in every split of
 # parts, or waiting at the written place. Every failing source is printed with its record number and its entry of the
-# no-space catalogue if it has one, the first three with what was read. Then the whole set goes through the parser
+# no-space catalogue if it has one, the first forty with what was read. Then the whole set goes through the parser
 # service, each graph that of the parser called in place and built; then a[i] and a [i] are one graph, and the comma
 # rule, .(E), the squares and heads give theirs.
 ParserSetCheck:
@@ -20,16 +20,19 @@ ParserSetCheck:
         reference :@char TestFile\root_path_out_count\read(root "lmx-dev/kernel-3/tests/parser-set-reference.txt" @count)
         if: reference = 0
             return: 3
+        # every part runs whether or not an earlier one failed, so that a record of the reference that is out of date does not hide the parts after it; the code returned is that of the first part that failed
         result :int arena_root_reference_count\cases(arena root reference count)
-        if: result = 0
-            result := arena_root_reference_count\served(arena root reference count)
+        through :int arena_root_reference_count\served(arena root reference count)
         Memory\address\free(reference)
+        attached :int arena_to_int\attachments(arena)
+        ruled :int arena_to_int\rules(arena)
         if: result != 0
             return: result
-        attached :int arena_to_int\attachments(arena)
+        if: through != 0
+            return: through
         if: attached != 0
             return: attached
-        return: arena_to_int\rules(arena)
+        return: ruled
     arena_root_reference_count:
         arena :@KernelArena
         @char: root reference
@@ -74,7 +77,7 @@ ParserSetCheck:
                     Platform\text_code\line(path (cast: (int) record))
                     if: entry != 0U
                         Platform\text_code\line("  in the no-space catalogue as NS" (cast: (int) entry))
-                    if: failed < 3U
+                    if: failed < 40U
                         printed :@char ParserSetCheck\source_size_first_each_to_ref_char\printed(source size size 0U)
                         if: printed != 0
                             Platform\text\line(printed)

@@ -98,3 +98,26 @@ value of the active `fill`), P02, and the static refusals of an unsupplied read 
 S0: binding/typing/static/s3a_machine/expression/data_contract unchanged (byte-equal to the published run), lower 3, lower_run 18 with the nine C6 names showing the frame refusal.
 S1: lower_run 14 failing (the 18 minus four) with the two new cases (24 in the file) passing; the lower entry still exit 3. Each slice also needs a static check (names, copies, manifests, call graph) and the translation
 of `lower`, `lower_run`, `lower_case` in the batch, which is where a nested-run flow cycle showed up last time (the printer, `891178ffe`).
+
+## 5. State after the writing of S0 and S1 (16 December 2026, 01:50; Opus's answer of the same hour)
+
+S0 and S1 are written and statically checked, NOT run: tree k3-rb, main `9f5e5e771` plus `f528def67` (S0), `222167b85` (S1, the protocol), `c3e5603b9` (S1, review fixes and the `lower_run` cases), `cc6e27d94` (S1,
+the expected text of `rec_text`) and the comment commit that follows. Opus read it and accepted four choices of mine, with one condition:
+
+1. **The cell publication of the Entry stays in S1 and is TEMPORARY until S2.** The Entry saves `e\cells[N-1]`, publishes its record there, calls the body and restores the cell, as the old frames did, so that the
+   lexical places (`lm_x<N>\formal_<i>`) and `lexical_place_without_a_frame` keep working; S2 replaces it by the chain of the active activations. No new mechanism is added (comment in `LowerPlan unit_arena_to_int entries`).
+   This corrects the sentence of S1 above that says the publication is empty in S1.
+2. **The C-name collision check is S1b, right after the S1 batch, and S1 and S1b are PUBLISHED TOGETHER** after the batch of S1b: S1 removes the member-name clash check of the old frame record, so main must never
+   hold the protocol without the collision refusal. (The refusal already exists in the L1 emitter for two definitions of one C name, `l1_emit_fn.lm2` 86; S1b adds the generated names `S_`, `LmEntry_`, `LmInit_` and the user TYPEs
+   of Terra's controls to what it checks before the unit is published.)
+3. `recursion_with_a_copy` (`n\check(1)`, 1201) is in S1: it has only places of its own.
+4. **Every method has the parameter `s`, also the method of an owner without places** (its shape still carries `result`): the uniform protocol, not a special case. So the lowering case `rec_text` of
+   `tests/lower-reference.txt`, which `lower_case` runs in its no-entry mode and which passes on main, changes its expected texts: declarations 50 -> 103 bytes (`struct: S_l_probe_f97691246db266f1` with `result :int 0`
+   after `struct: Ctx`), methods 99 -> 134 bytes (`s :@S_l_probe_f97691246db266f1` after `e :@Ctx`). Rule: one signature record per shape and one parameter for it in every method; the name is `S_` + the C name of the
+   path `probe` (FNV-1a-64 of the path, checked against the names of `tests/l1_cname`). If the hash is wrong the failing case prints the real texts, and they are frozen only after reading that they differ ONLY in the hash.
+
+**Corrected expectation of the S1 batch** (the entries `lower`, `lower_run`, `lower_case`; no binding, typing, printer or l1 file changed): `lower_case` 0; `lower` 3 with ONE line different (the refusal of the translation test,
+`kernel3_incomplete_call_pending` instead of `kernel3_separate_invocation_frames_pending`: its call `Bad\read()` omits two places, which is S3's flow, and the other 63 cases of `lower-reference.txt` stay masked behind it);
+`lower_run` 25 cases (22 + `fact_keeps_the_caller_place` 120, `bump_leaves_the_caller_place` 106, `declared_value_in_the_entry` 5), exit **12**: green 13 = the old five + `sum_literals`, `sum_nested_actual`, `sum_through_doubled`,
+`recursion_on_the_shared_place` (120), `recursion_with_a_copy`, and the three new ones; red 12 = `named_actual_effect_order`, `fill_shares_the_frame`, the four or/and cases, `lexical_place_with_the_frame`, the five `ref_*` cases.
+The comparer and `d1-part1-baseline.json` are pinned from the real result, after reading it.

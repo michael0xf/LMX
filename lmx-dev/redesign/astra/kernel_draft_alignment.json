@@ -288,7 +288,7 @@
       "target": "lmx-dev/kernel-draft/kernel/lower_call.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/lower_call.lm2",
       "previousActiveSha256": "d6a2e21f568c9f8c9cdf4abfc4637b3ad518387ab05b3a44bea2b7859df6f4c7",
-      "sha256": "6d537cebe6a7e0d9c022ed05bd624f5198ca11d086585aeb670af55bddca25d2"
+      "sha256": "e4fe21052dd186ed7baa8a0f1f0137866ed54b143f69dfe2cd7fdbb092b101f6"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/lower_callback.lm2",
@@ -935,7 +935,7 @@
       "target": "lmx-dev/kernel-draft/tests/lower-run-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
       "previousActiveSha256": "3a983c4a70de2effc50069194a7cdb59006eef6d9df868e3380459d527994fe2",
-      "sha256": "2e2bafec11433758637f496675c9ae57e865574bde1150947a11157974703107"
+      "sha256": "84ea72cb30b3a6a839bc9af789b9e246ccf15f86c986f7b6e1f654e4c28b0fd0"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/lower.lm2",
@@ -1571,7 +1571,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/lower_call.lm2",
       "previousActiveSha256": "0a4992c6a99d132296c2f171c3cfec041be1a142dbd941f8c9b123fb86f4da13",
-      "sha256": "6d537cebe6a7e0d9c022ed05bd624f5198ca11d086585aeb670af55bddca25d2"
+      "sha256": "e4fe21052dd186ed7baa8a0f1f0137866ed54b143f69dfe2cd7fdbb092b101f6"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_callback.lm2",
@@ -2218,7 +2218,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/lower-run-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/lower-run-reference.txt",
       "previousActiveSha256": "3a983c4a70de2effc50069194a7cdb59006eef6d9df868e3380459d527994fe2",
-      "sha256": "2e2bafec11433758637f496675c9ae57e865574bde1150947a11157974703107"
+      "sha256": "84ea72cb30b3a6a839bc9af789b9e246ccf15f86c986f7b6e1f654e4c28b0fd0"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/lower.lm2",

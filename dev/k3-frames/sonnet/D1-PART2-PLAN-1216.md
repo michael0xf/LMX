@@ -168,3 +168,31 @@ lexical_place_without_a_frame 5). The probes write the CALL FIRST (`fact(n - 1) 
   `declaration`); (3) for count 2 writes the prelude of the value root, then the line. A declaration with more than two roots keeps its refusal `declaration_form`. The reserved prefix refusal covers the name.
 - *Tests.* The stored cases need no change: `recursion_on_the_shared_place` (120), `recursion_with_a_copy` (1201), the declaration forms of `fact` and `bump` can come back as two more cases next to the call-first
   ones (`rest :int fact(n - 1)` is the form that decides whether a call may stand as a value of a declaration), and `named_actual_effect_order` needs the lexical `Counter\step\next` chain (S2). One batch of its own.
+
+## 8. Result of the S3a, S1c and S2 batches (16 December 2026, 03:51)
+
+**The stack** (six commits on `c0f91fdbd`, tip `3cba6116f` in the development tree): `73f5d916c` S3a, `82ebe7a6f` S1c, `08ad0f09d` the repaired counter sources and the new cases, `7b10dfa3a` S2 (the owner rule in Binding),
+`cb5e9a9fa` the diagnostic of the translation test (squashed), `3cba6116f` the pinned comparer baseline. Translation runs `20261216-032459-4543f495a7f7` (tree `f068bd644`: lower, lower_run, lower_case) and
+`20261216-033506-e0a88a751999` (tree `cb5e9a9fa`: lower); the two trees differ in `tests/translation.lm2` only.
+
+**The numbers.** `lower_run` exit 4: 28 cases, **24 lowered and all 24 values right** (the printed C compiled and run: sum_literals 3, sum_nested_actual 31, sum_through_doubled 11, fact_keeps_the_caller_place 120,
+bump_leaves_the_caller_place 106, fact_through_a_declaration 120, bump_through_a_declaration 106, recursion_on_the_shared_place 120, recursion_with_a_copy 1201, fill_shares_the_frame 11,
+omitted_input_takes_the_active_value 120, lexical_place_with_the_frame 7, lexical_place_without_a_frame 5, declared_value_in_the_entry 5, ref_default_in_the_entry 7, the five counter cases 11, 12, 1, 12 and 0, and the
+four literal cases); 4 refused with their rule: ref_call_through_a_reference and ref_bare_method `kernel3_reference_call_pending`, ref_assignment_and_actual and ref_default_address `target_shape_unknown` (S4).
+`lower_case` exit 0. `lower` exit 3: its first stage passes since S3a (the selected tree reaches the Binding refusal B5 that stage expects).
+
+**What the batches taught** (the lessons are rules for the next slices):
+1. *«Lowered» is not «right».* The first S3 natives lowered 24 cases, and five of them gave wrong values: the write of a nested method to the counter of an outer Structure was lost. Only compiling and running the
+   printed C showed it. **Every lowered case of lower_run is run before its slice is called done.**
+2. *The owner of a place has one source.* `calls` was declared `int: calls`, a declaration group of the DATA of `tick`; Binding gives the word that group as its container, and the lowerer took the container for the
+   owner, which made a second owner with another frame number than the one the Entry publishes in `lm_e\cells`. The rule «the owner is the first Structure at or above the container that is the group of the walk or one of
+   the groups above it» is **`Binding walk_result_to_lmx owner`**, called by the lowerer at its two sites; no copy of it stands in the lowerer.
+3. *A diagnostic is code.* My first change of `tests/translation.lm2` numbered the silent exits by a script and turned the last `return: result` of `platform`, the normal result, into a failure, with a message that said
+   «no condition changed». Every instrumentation change is read as a diff before the claim is made; the correction and the squash keep main free of the false message.
+4. *A test that stops at its first failure hides the stages behind it.* After S3a made stage 1 pass, the other seven stages ran for the first time since D1. Each now runs by itself and says its stage.
+
+**Stale items that `lower` now shows** (listed, not fixed in this publication): stage 4 (`TranslationResultCheck`) fails with no point inside it; 69 lines «translation service: owner packet failed» (the helper
+`arena_asker_service packets` of `tests/translation_service_start.lm2:50`) are printed while stages 6, 7 and 8 report no failure; the 63 stale cases of `lower-reference.txt` stay masked behind them.
+
+**Next.** S3b (the translator refuses a read of a place that has no source when it can know it, and the F cells), S4 (the references: the four refused cases, the bridges, the synthetic calls, the callbacks, the C7 writer),
+the numbered exits of stage 4, and the refresh of the 63 references. The profile of `binding_draft` (gdb sampling; gprof gives no samples on this MinGW) runs in the first gap.

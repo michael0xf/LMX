@@ -868,6 +868,10 @@ layout:
         references :@@
         reference_count :size_t, reference_room :size_t, reference_done :size_t
         synthetic :@LowerText
+        # the record of each typed declaration group of two or more names that the methods wrote: `struct: LmG_<k>`, one field of the TYPE of the group for each item (S4-A); the text is
+        # written into the declarations after the records of the layouts and of the shapes, and group_records counts them
+        groups :@LowerText
+        group_records :size_t
         natives :int, callback_release :int
         # the methods that a call of the unit names, each once: the unit ends with the group LmEntry_<cname> of each (LowerPlan unit_arena_to_int entries)
         entries :@@

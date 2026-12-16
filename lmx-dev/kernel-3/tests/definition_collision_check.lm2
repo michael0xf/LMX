@@ -1,0 +1,124 @@
+# A generated L1 group and a user group can have exactly the same path.
+# The unit must reject two definitions while allowing their prototypes.
+# The group LmEntry_<cname> that the lowerer writes for a target stands against a door-declared C name of the same spelling too: L1 refuses it (the case entry).
+DefinitionCollisionCheck:
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 101
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            Ownership\arena\release(canonical)
+            return: 102
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 103
+        if: ParserService\arena_thread\start(arena thread) != 0
+            ThreadMail\arena_item\close(arena thread)
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 104
+        previous :@KernelLmx Thread\ref_lmx\current()
+        Thread\item\make_current(thread)
+        result :int DefinitionCollisionCheck\arena_to_int\check(arena)
+        Thread\item\make_current(previous)
+        if: Settle\item_arena_deadline\one_level(thread arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 105
+        return: result
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        check:
+            generated :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "LmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\nLmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\n" "duplicate C name 'l_LmPrepare_l_T_f_6cd5dc19e1f7c6b1_run_328d54a145eb289e' for paths 'LmPrepare_l_T_f_6cd5dc19e1f7c6b1\\run' and 'LmPrepare_l_T_f_6cd5dc19e1f7c6b1\\run' (P2-C-BODIES section 7n)" 0)
+            if: generated != 0
+                return: generated
+            plain :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "Plain:\n    run:\n        return\nPlain:\n    run:\n        return\n" "duplicate C name 'l_Plain_run_8db7e2e8404d060e' for paths 'Plain\\run' and 'Plain\\run' (P2-C-BODIES section 7n)" 0)
+            if: plain != 0
+                return: plain + 20
+            exported :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "external:\n    same:\n        return\nexternal:\n    same:\n        return\n" "duplicate C name 'same' for paths 'external\\same' and 'external\\same' (P2-C-BODIES section 7n)" 0)
+            if: exported != 0
+                return: exported + 40
+            mixed :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "Plain:\n    run:\n        return\nexternal:\n    l_Plain_run_8db7e2e8404d060e:\n        return\n" "duplicate C name 'l_Plain_run_8db7e2e8404d060e' for paths 'Plain\\run' and 'external\\l_Plain_run_8db7e2e8404d060e' (P2-C-BODIES section 7n)" 1)
+            if: mixed != 0
+                return: mixed + 60
+            entry :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "LmEntry_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\nexternal:\n    l_LmEntry_l_T_f_6cd5dc19e1f7c6b1_run_2c9e274bc55e34ff:\n        return\n" "duplicate C name 'l_LmEntry_l_T_f_6cd5dc19e1f7c6b1_run_2c9e274bc55e34ff' for paths 'LmEntry_l_T_f_6cd5dc19e1f7c6b1\\run' and 'external\\l_LmEntry_l_T_f_6cd5dc19e1f7c6b1_run_2c9e274bc55e34ff' (P2-C-BODIES section 7n)" 1)
+            if: entry != 0
+                return: entry + 80
+            return: 0
+    ---
+    arena_source_expected_to_int:
+        arena :@KernelArena
+        @char: source expected
+        prototype_collision :int
+        return: int
+        check:
+            parsed :@P0Document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: parsed = 0
+                Platform\text\line("parser: could not create document")
+                return: 12
+            if: parsed\code != 0
+                Platform\text_code\line("parser refusal", parsed\code)
+                if: parsed\message != 0
+                    Platform\text\line(parsed\message)
+                Parser\document\close(parsed)
+                return: 13
+            Parser\document\close(parsed)
+            body :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
+            if: body = 0
+                Platform\text\line("L1Graph returned no graph after successful direct parsing")
+                return: 3
+            first_group_cell :@@ L1Graph\slot_at\address(body 0U)
+            second_group_cell :@@ L1Graph\slot_at\address(body 1U)
+            if: first_group_cell = 0 || second_group_cell = 0
+                return: 4
+            first_group :@KernelLmx first_group_cell@
+            second_group :@KernelLmx second_group_cell@
+            if: first_group = 0 || second_group = 0
+                return: 4
+            first_cell :@@ L1Graph\slot_at\address(first_group 0U)
+            second_cell :@@ L1Graph\slot_at\address(second_group 0U)
+            if: first_cell = 0 || second_cell = 0
+                return: 5
+            first :@KernelLmx first_cell@
+            second :@KernelLmx second_cell@
+            if: first = 0 || second = 0 || first = second
+                return: 5
+            work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: work = 0
+                return: 6
+            result :int 0
+            if: Binding\work_method\add(work first) < 0 || Binding\work_method\add(work second) < 0
+                result := 7
+            detail :@char 0
+            culprit :@KernelLmx 0
+            if: result = 0
+                prototypes :@char L1EmitFn\unit_text(arena := arena, unit_body := body, prototypes := 1, work := work, refused_rule := @detail, refused_node := @culprit)
+                if: prototypes = 0
+                    if: prototype_collision = 0 || detail = 0 || culprit = 0
+                        result := 8
+                    else:
+                        if: Memory\left_right\compare(detail expected) != 0
+                            result := 11
+                else:
+                    Memory\address\free(prototypes)
+                    if: prototype_collision != 0
+                        result := 8
+            if: result = 0 && prototype_collision = 0
+                emitted :@char L1EmitFn\unit_text(arena := arena, unit_body := body, work := work, refused_rule := @detail, refused_node := @culprit)
+                if: emitted != 0
+                    Memory\address\free(emitted)
+                    result := 9
+                else:
+                    if: detail = 0 || culprit = 0
+                        result := 10
+                    else:
+                        if: Memory\left_right\compare(detail expected) != 0
+                            result := 11
+            if: work\items != 0
+                Memory\address\free(work\items)
+            Memory\address\free(work)
+            return: result

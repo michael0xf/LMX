@@ -62,8 +62,8 @@ QUIET = """Q:
 # one callee that reads an uninitialized field, and entries that reach it and entries that do not
 SHARED = """Probe:
     cell:
-        int: value 3
-        int: bare
+        value :int 3
+        bare :int
         return: int
         good:
             return: value
@@ -81,8 +81,8 @@ SHARED = """Probe:
     runBad:
         return: cell\\bad()
     runOther:
-        int: x cell\\good()
-        int: y cell\\twice()
+        x :int cell\\good()
+        y :int cell\\twice()
         return: x + y
 """
 

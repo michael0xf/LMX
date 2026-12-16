@@ -599,7 +599,7 @@ Lower:
             # the signature record of the shape of the owner: its formals are the places of the DATA, its result the value the method gives
             shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit owner)
             if: shape_owner = 0
-                return: Lower\job_slot_rule_to_int\refuse(job 0 "owner_shape_unknown")
+                return: Lower\job_slot_rule_to_int\refuse(job unit\owners[owner]\shape_why_slot LowerRef\int_int_to_ref_char\rule(0 unit\owners[owner]\shape_why))
             if: LowerOut\text_word_to_int\add(out "lm_s :@") != 0
                 return: 2
             named :int LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_")

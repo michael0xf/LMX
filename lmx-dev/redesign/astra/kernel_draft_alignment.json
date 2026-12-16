@@ -270,7 +270,7 @@
       "target": "lmx-dev/kernel-draft/kernel/layout.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
       "previousActiveSha256": "38f46640968bc850b604ee001e79226b2711691cb3aa7ff48c83a03fd355f469",
-      "sha256": "c947736abc26a10bc57b2164f794b24c1743b1de4fb5c71f69f6a94950d749a1"
+      "sha256": "62bdc77d3252d7d117c793c68cbf6afd33962d0ac804e357ec891944169291df"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/literal.lm2",
@@ -282,7 +282,7 @@
       "target": "lmx-dev/kernel-draft/kernel/lower.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/lower.lm2",
       "previousActiveSha256": "8b679472850274ef4331417957591239c46a41306a8d5c81d24d5d612ca07f13",
-      "sha256": "2cc39b95e4bdcfe62eb60bd9959488c7b87519ac346da8a3dd4ab32b5909a489"
+      "sha256": "f112b1264c4e2241d4afe07a0701204cfcbe143445d0d4e25067a27d9ed88e64"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/lower_call.lm2",
@@ -306,7 +306,7 @@
       "target": "lmx-dev/kernel-draft/kernel/lower_ref.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/lower_ref.lm2",
       "previousActiveSha256": "8f28b0026f83a61abe621b4410f1e15fcaccd2d1c2653796e146230d41c5485f",
-      "sha256": "cf27535bf19b1125afc438405844b3fa5592b7637b8399653632a78dc5b24b19"
+      "sha256": "7a14095e3b40847a3c99a9a50dab80c71cfc96821a163e0528f5af901890d08a"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/lower_synth.lm2",
@@ -1553,7 +1553,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
       "previousActiveSha256": "adb7c180a4d2019835310712564468e353a188bf729bfaa41d4eed0ca4ca7486",
-      "sha256": "c947736abc26a10bc57b2164f794b24c1743b1de4fb5c71f69f6a94950d749a1"
+      "sha256": "62bdc77d3252d7d117c793c68cbf6afd33962d0ac804e357ec891944169291df"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/literal.lm2",
@@ -1565,7 +1565,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/lower.lm2",
       "previousActiveSha256": "fbb9666a81d8368915ef018a6ec51aefd5f8c3d09f32ca81a6c0289048483794",
-      "sha256": "2cc39b95e4bdcfe62eb60bd9959488c7b87519ac346da8a3dd4ab32b5909a489"
+      "sha256": "f112b1264c4e2241d4afe07a0701204cfcbe143445d0d4e25067a27d9ed88e64"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_call.lm2",
@@ -1589,7 +1589,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_ref.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/lower_ref.lm2",
       "previousActiveSha256": "f7892472c486b9912de58733b6beaee09ac9116502e915989fee6d0f27df9bce",
-      "sha256": "cf27535bf19b1125afc438405844b3fa5592b7637b8399653632a78dc5b24b19"
+      "sha256": "7a14095e3b40847a3c99a9a50dab80c71cfc96821a163e0528f5af901890d08a"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/lower_synth.lm2",

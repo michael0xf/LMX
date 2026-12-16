@@ -849,6 +849,9 @@ layout:
         # 3 allocation failed. No separate table of spelling facts exists.
         shape_spelling :int
         shape_representative :size_t
+        # why the shape could not be captured, kept for the refusal that names it (LowerRef job_data_code_slot_to_int why): 0 none, else the cause code of that method, and the slot it blames
+        shape_why :int
+        shape_why_slot :@@
     # a method lowered into the unit: its Structure, and where its text (the line of its name, then its lines) stands in the bodies text
     LowerMethod:
         code :@KernelLmx

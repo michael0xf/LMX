@@ -140,3 +140,31 @@ The rule (Opus: «no silent collision; impossible by construction where we can, 
    which must refuse through L1's text.
 
 S1, S1b and the controls are PUBLISHED TOGETHER (Opus's condition); the S1 batch runs the tip with the rename (`686a6c0ae`), and its expected results are those of section 5.
+
+## 7. Result of the S1 batch (16 December 2026, 02:51) and the plan of S1c
+
+**The batch.** Tree `3087423c2` (main `9f5e5e771`, S0, S1, S1b, the controls, two commits of test data; `622e3d695` pins the strict comparer on top). Translation runs `20261216-023524-7276bacca8c7` (lower, lower_run,
+collision) and `20261216-022816-b8efe4b74923` (lower_case); the first attempt on `bdfd2c5a9` was refused by the resolver of the bootstrap for one variable of mine declared in a block and used after it. Natives 02:49 to 02:51.
+Results against the predictions: `lower` 3 (one changed line, as predicted), `collision` 0 (as predicted), `lower_case` 0 after `rec_number` was moved to the signature record (the reference holds THREE `rec_` cases,
+the file packs its cases with no line feed between them), `lower_run` **13** (25 cases, 12 lowered and every value right when the C is compiled and run: sum_literals 3, sum_nested_actual 31, sum_through_doubled 11,
+fact_keeps_the_caller_place 120, bump_leaves_the_caller_place 106, declared_value_in_the_entry 5, ref_default_in_the_entry 7, string_literal 5, char_literals 75, hex_and_octal 39, float_literal 10,
+lexical_place_without_a_frame 5). The probes write the CALL FIRST (`fact(n - 1) * n`, `bump(5) + x`) so that the place of the caller is read after the callee ran: with one frame shared by the calls they give 1 and 12.
+**My prediction was wrong about `recursion_*`**: they and `named_actual_effect_order` and the ref_ cases are refused by `statement_field`, which is not about frames (below).
+
+**S1c, a CODE declaration whose value is an expression with calls** (`product :int shared(n - 1)`; all over the kernel, the self-lowering needs it everywhere, and it unlocks `recursion_on_the_shared_place`,
+`recursion_with_a_copy`, `named_actual_effect_order` and three ref_ cases).
+- *What stops it.* `Lower job_root_indent_to_int statement` writes a CODE statement of the field kinds group, record (a declaration with a LITERAL value, written as toLmx prints it), atom and frame, and refuses
+  every other with `statement_field`. A declaration with a non-literal value is the field kind `declaration` of the printer: a Structure named by the variable it declares, whose first cell is the head of its TYPE
+  (`Builder arena_place_declared_to_ref_lmx head` is the one reader), and one value after it.
+- *Which walk owns the value.* The Expression walk already does: its list for a declaration (class `declared` or `declaring`) has the first field and ONE value as roots (E17, `Expression walk contract`: a
+  declaration of one cell is the head of its TYPE and one value, count at most 2), Typing types the value against the head (`typing.lm2` 56 to 61), and the calls inside the value are nodes of that walk like the
+  calls of any statement. So nothing new is walked: the lowerer reads the list.
+- *How its result fills the place.* The local IS the place: the line `name :TYPE <value>` declares it with the value as its initial value. The value is written exactly as the existing writer of the declaration whose
+  TYPE is a path does (`Lower job_root_indent_to_int declaration`, count 2): `LowerCall job_root_indent_discard_to_int prelude` first writes the lines of the calls of the value root (prepare, actuals, Entry, the
+  result `lm_r<k>`) at the indent of the statement and marks the call nodes as substituted, then the line `name :TYPE` + the value expression (`Lower job_node_to_int expression`, which writes `lm_r<k>` for a call)
+  + a line feed. The admission of the value to the place (`LowerRef job_slot_node_to_int admit`) is the same.
+- *The change.* One branch in `statement`: `if: field = Printer\field\declaration` calls a method `declared` of the same group, which (1) takes the list of the item and its roots, count 1 (a local with no value:
+  `name :TYPE`) or 2; (2) reads the name and the TYPE head with the shared reader (name through its declared out parameter, the head as written, `@KernelLmx` where the head names a reference description as in
+  `declaration`); (3) for count 2 writes the prelude of the value root, then the line. A declaration with more than two roots keeps its refusal `declaration_form`. The reserved prefix refusal covers the name.
+- *Tests.* The stored cases need no change: `recursion_on_the_shared_place` (120), `recursion_with_a_copy` (1201), the declaration forms of `fact` and `bump` can come back as two more cases next to the call-first
+  ones (`rest :int fact(n - 1)` is the form that decides whether a call may stand as a value of a declaration), and `named_actual_effect_order` needs the lexical `Counter\step\next` chain (S2). One batch of its own.

@@ -1410,7 +1410,7 @@ LowerRef:
             if: result\place = Binding\stands\input || result\place = Binding\stands\group || result\place = Binding\stands\module
                 holder :@KernelLmx job\grouping\binding\group
                 if: result\place != Binding\stands\input
-                    holder := result\container
+                    holder := Binding\walk_result_to_lmx\owner(job\grouping\binding result)
                 failed := Lower\job_slot_result_holder_to_int\place(job slot result holder)
             else:
                 if: result\place != Binding\stands\local && result\place != Binding\stands\field

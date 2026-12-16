@@ -1,0 +1,379 @@
+# One-pass reader and one walk per method: design (sonnet, 16 December 2026)
+
+**Status.** A design for Opus and fable_pc. Nothing here is implemented. The facts about the present kernel are read from
+`lmx-dev/kernel-3` at `8e4654584` (published `main`); what I did not read is listed in section 9. Rules are quoted from
+[CORE §8 #one-pass-reader](../../../docs/spec/CORE.md#one-pass-reader), the
+[author's words of 16 December](../../../LMX_blog/2026-12-16-elementary-structures-one-pass-reader.md) and
+[grammar §3.2](../../../html/LMX_grammar.en.md#operators) ("Operator forms and spacing").
+
+## 0. The order, and its limits
+
+CORE §8: "Data in memory are elementary Structures (`parent`, `length`, `storage`) and `{type value}` records. The reader is one
+pass with visibility back (the elements already read) and up (the stack of open lists). Each element goes to the end of the open
+list: a value fills the empty operand of the last operation or is appended; a prefix sign appends an operation with an empty
+operand; a postfix sign wraps the last operand in place; a binary sign descends the right side of the open expression while the
+operation there has a lower priority (also an equal one for a right-associative sign) and wraps what it reached as its left
+operand; a comma or the end of the list closes the expression. [...] One walk over the finished graph then writes a method,
+looking names up back and up and returning each node's TYPE to its caller. There is no working graph, no log beside the graph,
+no second grouping, and no code that writes code that builds the graph."
+
+The limits on checks (fable_pc, FABLE-SONNET-CHECKS-1216, the author's words): the reader refuses only what it cannot read; the
+walk refuses only where it cannot write; native L2 checks nothing; interpreted L2 and L3 check no more than the JVM does
+(null, index, cast, stored element type, division by zero, array size) and need only the operation and the TYPE in the record.
+Opus's addition: compiled L3 refuses at compilation what the JVM refuses at linking (a write to a constant by name, once).
+
+The rule as the MCP gives it (`docs/spec/LMX_semantics.en.md#automatic-check-limit`, lines 83 to 91, section hash `98f7216d...`):
+"Native L2 checks nothing automatically. Interpreted L2 and L3 check no more than the JVM does; this is the maximum." While
+running, an operation checks only its own operands, at its own place (a null pointer, an array index, a type that does not fit
+in a cast or in an element written to an array, integer division by zero, a negative array size, the end of the stack or memory).
+"The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked by
+compiled L3 once, when the code is compiled. [...] The interpreter checks them when it reaches the operation." "There are no
+other automatic checks. A check is no separate pass, leaves no record and sends no message." And: "A check that the program
+itself writes (`satisfies`, `required`, `test`) is its own code and keeps its rules."
+
+So the design below **leaves no room for L3's checks**: no field, flag or hook for them in the graph or in the walk. What the
+walk keeps (`place`, `sort`, `static`) is what writing needs.
+
+Acceptance (work_plan, 16 December): the `expression-`, `binding-` and `forms-reference` trees, and the lowered count does not
+fall below **2366** (87 refused at `8e4654584`). Nothing new is repaired in Binding or Expression meanwhile.
+
+**Version 3** (19:50): Opus approved this as the plan (Q1, Q4, Q6 answered, stage 0 and stage 1 to start for the built-in signs, window Q first on the
+machine); fable_pc ruled on the rest (FABLE-ONE-PASS-RULINGS-1216: five answers, five corrections); both are written into the sections below and recorded in section 8.
+
+## 1. What the kernel does now (read, not guessed)
+
+| Stage | Module (lines) | What it holds while it runs |
+| --- | --- | --- |
+| field reader | `fields.lm2` (1447), `parser.lm2` (1772) | a stack of contexts (`Fields kind`: item, list, colon, group, call, square, depth, run, mix, quoted) so that the depth of the source never takes the C stack; **flat fields** in each list; the comma never reaches the graph |
+| settle | `builder.lm2` (852) | after the whole graph is read, every Structure after those inside it: `name :T value` whose TYPE admits the value becomes a `{type value}` record under the name; else it stays ONE cell (`declaration`) that "THE reader" (`Builder arena_place_declared_to_ref_lmx`) reads |
+| Binding | `binding.lm2` (4708), 25 records in `layout.lm2` | a walk of each method over the flat fields; a frame (`BindingFrame`, about 40 fields) per open list; a **log**: `BindingList`, `BindingField {slot, class, after, opens}`, `BindingResult` rows keyed by slot; level indexes; the name index (window N) |
+| Expression | `expression.lm2` (1467) | groups the LOG of each list into `ExpressionNode`s (forms `operand infix prefix suffix subscript conditional separator head`), roots per list, two stacks (`operands`, `steps` with a strength), 64 rows of signs; refusals E1 to E21 |
+| Typing | `typing.lm2` (1297) | a post-order pass over those nodes: TYPE, owner, levels, kind, sort and the static integer of each node |
+| Lowerer | `lower*.lm2` (about 6000) | reads the nodes through about 230 accessor calls (`Expression walk_node_*`: slot 69, form 41, right 25, left 24, root 22, opened 11, roots 11, ...) and about 130 reads of Binding's rows, and writes L1 text with a stack of what is left to write |
+
+Four walks over every expression (Binding's scan, Expression's grouping, Typing's post-order, the Lowerer's write), and a working
+graph beside the graph. The measured cost (P2, 35 gdb samples of the census exe): Binding 26 of 35 samples inclusive, Names 16,
+Printer 12, Operand 9, Lower 8; the census takes 145 to 154 s for 2453 methods.
+
+**Why the repairs keep coming.** Expression groups a *log*: it never sees the characters. Everything the reader knew while it read
+(what stands before, whether a sign adjoins its operand, whether the field before it ended a group) has to be rebuilt from
+`class`, `after`, `yields`, `suffixed` and `before_kind`. Rule A, the postfix role from the table of signs (h3) and the address
+Frame (`addr`) of today are three such rebuilds. grammar §3.2 says the grouper "determines operation boundaries from adjacency,
+spacing and registered forms"; the reader has adjacency and spacing in hand, and the log has lost them.
+
+## 2. The reader
+
+### 2.1 Data (no new record type)
+
+* Everything is `KernelLmx {parent, length, storage}` and `{type value}` records. An **operation** is a Structure **named by its
+  sign** (the name bound to the address by `Names arena_address_record bind`) with one or two slots: this is exactly what
+  `SyntaxGraph arena_parent_name_left_right_count operation` already builds, and grammar §3.2: "The operation head retains its name
+  and its body retains one or two operands. Thus `counter++` has head `++` and one field `counter`."
+* A conditional is the Structure `?` with three slots (condition, first arm, second arm). A path `a\b\c` is ONE Structure named `\`
+  whose slots are its members (`SyntaxGraph arena_parent_items_count path`: "A single path Structure, named backslash"), not a
+  nest of binary nodes. A leading `\` selects the lexical scope (`\state`) and a standalone `\` denotes it (grammar 6.1); the prefix
+  dereference is withdrawn (rules §6, §7), so a one-slot `\` node is the scope step, never a dereference. A call is the Frame it already is (head and body list); a user operator word `a plus b` is a Structure named
+  `plus` with the two operands, the shape of `plus: a b` (semantics 7.6.1: one common argument sequence for every operation).
+* An operand is whatever the reader appends today (atom, literal record, group, square, Frame, `declaration` cell). Only
+  operations are new.
+* `parent` is the one link both readers and walks use: the parent of a completed operand is the operation that holds it, or the
+  list. The chain upward from the last operand is the right spine; no stack of pending operations is kept.
+
+### 2.2 State: the stack of contexts, nothing beside the graph
+
+The stack of contexts exists (`fields.lm2`, "a stack of contexts, so the depth of a source never takes the depth of the C stack").
+A context for a list gets three more fields, freed with the context: `last` (the most recently completed operand, 0 at the start
+of an expression), `hole` (the node and the index of the one empty operand that waits, 0 when none waits), `wait_depth` (a `.(E)`
+modifier waiting for its operation). Where a path grows by a step the hole is a (node, index) pair, not a raw pointer, because the
+storage of a path is reallocated.
+
+### 2.3 The append rules (each from the table of signs: priority, rightward, threshold, uses)
+
+The strength of a node on the spine is a function of its name and its slot count, so no flag is stored in the graph: an infix
+node (two slots) has the priority of its sign; a prefix node (one slot) has the threshold of its sign; a conditional has 15. A
+one-slot node among the proper ancestors of the last operand is always a prefix node (a suffix node is complete when it is made,
+and becomes the last operand, never an ancestor of it). The rule "ascend through the parent while it pops" below is the loop
+`Expression walk_priority_rightward_to_int reduced`, written on parents instead of a stack.
+
+```text
+pops(p, sign):  strength(p) > priority(sign)
+                or (strength(p) = priority(sign) and sign is left-associative and p is an infix node);
+                an open conditional (its second slot is empty) is never popped by a sign, only closed by its colon.
+
+value v        hole waits  ->  fill the hole;  v.parent := the node
+               nothing waits -> v is appended to the list as the root of a NEW expression   ("a value after a value")
+               last := v
+
+prefix sign    like a value: an operation with one empty operand; hole := its slot 0
+               (a prefix sign when nothing waits begins a new expression: f(a -b) has two actuals, a and (-b))
+
+suffix sign    needs last and nothing waiting (else E7);   t := last
+               ascend:  while parent(t) is not the list and strength(parent(t)) >= priority(sign):  t := parent(t)
+               wrap t in a new one-slot node in place of t;  last := the new node
+
+infix sign     needs last and nothing waiting (else E7);   t := last
+               ascend:  while parent(t) is not the list and pops(parent(t), sign):  t := parent(t)
+               make n with slot0 := t, put n where t was (in its parent's slot, or as the root in the list), hole := slot 1 of n
+
+?              ascend while strength(parent) > 15 (a right-associative sign, so an equal one does not pop);
+               n := conditional with slot0 := t;   hole := slot 1
+:              ascend from last through every ancestor until a conditional whose slot 2 is empty;
+               none in the list: in a square it separates the parts of a slice, elsewhere E5; an empty first arm is E3;
+               hole := slot 2 of that conditional
+step \          as an infix sign (it adjoins both sides), after the ascent: if t is a path node, the next member is appended to it (no new
+               node); else a path is made with t as its first member; hole := the next member. A leading \ glued to a word is the
+               lexical-scope step (`\state`): a one-slot node named \, no dereference.
+, or the end   nothing may wait (else E7, a conditional with an empty second arm E4, an open one E1);
+               the ascent closes every ancestor (this is where a built-in sign over finished records is folded, 2.5)
+```
+
+Worked, with the priorities of `Expression binding_to_ref_walk make` (`+ -` 100, `*` 110, `**` 131 right-associative, prefix `-`
+threshold 130, prefix `@` 160, suffix `@` 155, `:=` 10 right-associative, `?` 15):
+
+* `a + b * c - d`: `+` wraps `a`; `b` fills; `*` finds the parent `+` (100) not popping (110) and wraps `b` inside it; `c` fills; `-`
+  ascends through `*` (110 > 100) and through `+` (100 = 100, left-associative, infix) to the list and wraps the whole: `((a + (b * c)) - d)`.
+* `-a * b` is `((-a) * b)` (threshold 130 pops for 110); `-a ** b` is `(-(a ** b))` (130 does not pop for 131). Both are what the stacks give today.
+* `@x@`: the suffix `@` (155) ascends through the prefix `@` (threshold 160), so the result is `((@x)@)`, as the comment in `make` has it.
+* `c ? a : b + 1`: `?` makes the conditional with `c`; `a` fills slot 1; `:` finds the open conditional and aims the hole at slot 2; `b + 1` builds under it.
+* `x := y := z` nests to the right (equal priority, right-associative: no pop): `(x := (y := z))`.
+
+**Fixity comes from adjacency, not from what follows.** The use of a sign (prefix, suffix, infix) is told by the characters:
+glued to the next operand only: prefix; glued to the one before only: suffix; spaced on both sides (or a line break that lets the
+expression continue): infix; glued on both sides: refused (`a-b`, `x:=5`: "are errors"). The contexts already look at such
+neighbours (`Fields leading`: a colon after a blank; `based`: a base after the square; `squared`: a square glued after a word). This removes the class of what *follows* (`Expression walk_from_to_int ahead`,
+`Operand left_right_allowed_to_int usage` with its `right` argument) from the sign decision altogether: the sign decision then needs the use the characters
+tell and the uses the table allows for the sign (E7 where it allows none). A standalone `@` is the TYPE `@` except as the postfix
+after a group, a call, an element, an exact name or `++`/`--` (rule A, unchanged).
+
+**Four exceptions** (fable_pc, from the grammar; the author: «Унарные операторы примыкают всегда. Двусторонние всегда с пробелом» and
+«Точней не с пробелом а с допускающим продолжение выражения разделителем»):
+
+1. The step `\` adjoins on both sides and is no error: "The entire path is attached" (grammar 6.1).
+2. `.(E)` belongs to the sign after it: the adjacency of the sign is measured from the dot (`a .(2)+ b`); the result is "one Structure
+   headed `.` with two fields", the depth expression and the operation (grammar 5.6).
+3. A sign alone in its list stays an atom, not E7: `[*]` is "Structure `[` with the atom `*`", and so is `[*(1:0)]` (grammar 5.7).
+4. A Frame headed by a sign directly in a square keeps its fields as written, without grouping or folding: in `[/: 0=0]` the `0=0` is a
+   pair of axes, not a comparison (grammar 5.7). The context of such a body is a **raw list**: the append rules are not applied in it.
+
+### 2.4 The other forms
+
+* **Declaration `x :T value`.** `:T` after a name finds `T` back and up: system TYPEs and pointer heads at once, TYPEs read earlier,
+  and the enclosing Structures (a record that names itself: `next :@Node` inside `Node`). Where `T` is found, a `{T value}` record is
+  written under the name and the declared value fills its slot as an operand (`hole`). Otherwise the declaration stays the ONE cell it
+  is today and **the walk decides by the role** (fable_pc, from semantics 7.1): in CODE a later sibling is allowed ("A method
+  described earlier in DATA can use a later sibling after that DATA has been completed"); in DATA it is refused ("An unresolved word
+  does not retroactively become a reference because a matching declaration later appears"). The author's general rule for records
+  (`LMX_blog/2026-12-08-record-when-it-compiles.md`): a record is written only where it can be, otherwise the form stays a tree.
+  One rare case: `T` is found at an outer level while a nearer level, still open, declares `T` later; the corpus count of it is
+  printed, and at 0 no rule is needed. The number of cells that stay is printed too.
+* **Groups, calls, squares, Frames** are lists of their own on the stack of contexts; a finished one is a completed operand of the
+  context below (`Fields ended`/`hand`). A square **glued to the expression before it** is its index (`arr[`, `f(a)[i]`, `m[i][j]`);
+  a separated square is a value of its own (`a [i]` and `f(a) [i]` are two values; grammar 2.5). `f(x)` and `.(E)` (a depth modifier
+  waits in `wait_depth` for the operation after it; none follows: E9) keep the shapes the parser gives them.
+* **User operators** (fable_pc, from semantics line 1504: "The walker uses only declarations already encountered"): a registration is an
+  ordinary declaration, effective from its place onward, in its list and below. A use before it is an ordinary name: `a plus b` is
+  three values, and the reader refuses nothing. No kernel module uses one; only `tests/registry_check.lm2` does, so they are the
+  last form (F6).
+* **Comma, semicolon, blank line, `;`**: as today (`Fields separator`, `commaed`): they close the expression and are never stored.
+
+### 2.5 Closing and folding
+
+An operation is **sealed** when the ascent passes it (a sign that pops it arrives) or when its list ends. At that moment, if the sign
+is built in and every operand is a finished `{type value}` record, the node is replaced by the record of its value (`x :int (2 + 2)`
+is `{int 4}` under the name `x`). That is `Static` (588 lines) moved to where the operation closes. A fold that has no value
+(division or remainder by zero, a shift by a count out of range) is not folded and not refused: the node stays, and L3 or the
+interpreter meets it at the operation (JVM: division by zero). Where the walk needs a static value and the operation has none
+(an extent), it cannot write the array TYPE: that refusal is the walk's (3.5).
+
+### 2.6 What the reader refuses (only what it cannot read)
+
+E1 a `?` without its `:`, E2 a `?` without a condition, E3 an empty first arm, E4 an empty second arm, E5 a `:` closing no `?`
+outside a square, E6 a third slice separator, E7 a sign that no use of it fits here (nothing before, or a waiting operand: `a * * b`; a sign alone in its list is an atom, not E7), E9 a `.(E)` with no operation.
+That is eight of the rules Expression carries; each has a record in `expression-reference.txt`. Besides them, **a literal that cannot be
+written as a finished value of its TYPE** (`x :uint8_t 300`) is refused by the reader: it cannot write the record (fable_pc).
+
+## 3. The walk
+
+### 3.1 Contract
+
+```text
+walk(node) -> WalkType      WalkType { type, owner, levels, kind, sort, static, place, start }
+```
+
+`type`, `owner`, `levels`, `kind` and `sort` are what Typing assigns today (`ExpressionNode`: `type`, `owner`, `levels`, `kind`,
+`sort`, `done`); `static` is `StaticValue` (state, sign, magnitude) for what is a static integer without being a literal
+(`sizeof`, `sys alignof`, a name of a constant); `place` tells whether the node denotes a place (a variable, a member, a
+dereference, an index): the one thing assignment and address need to write their text; `start` is the offset in the L1 buffer
+where the text of this node began, so that a parent which needs a conversion around a child inserts it there, once. A node
+returns its `WalkType` into the frame of its caller; no node stores a TYPE in a table.
+
+The walk is **plain recursion that returns the `WalkType` to its caller** (fable_pc; the explicit stacks of the present Lowerer came
+from the bootstrap, and the author asked since when the bootstrap shapes the architecture). The reader keeps its stack of contexts,
+because the depth of its input is the depth of the source. Before the walk is written one probe checks that the bootstrap carries
+recursion through two methods of one group: `recursive_group_cycle.lm2` (`k3-flow` `c3cc0ac72`, window Q2). The walk replaces Typing's
+pass, the Lowerer's stack of "what is left to write", Expression's tables and the numbering of nodes.
+
+### 3.2 Names, back and up
+
+One lookup, `Visible find(walk, name)`, replaces Binding's scans: **back** along the preceding slots of the list the word stands
+in (CODE: a local is seen after its declaration; DATA: the whole level is seen from a method body, and only the earlier fields
+from a declared value inside the DATA), **up** along `parent` through the lists, the Frame, the group, the module and the roots;
+then system words, doors (`c.x`) and `sys` forms. The rules are P3 §3.1 (`design/stage-3-translator/P3-BINDING.md`), the repeated
+declarations of 13 December (an explicit `(i)` prefix, B5) included. The level index (`BindingLevelIndex`) and the name index
+of window N are caches derived from the graph, not logs of the walk, and stay. Operation nodes hold no declarations, so a
+lookup passes them on the way up; the extra hops are the nesting of one expression.
+
+### 3.3 Statements and forms
+
+The statement forms are those the Lowerer writes today: declarations, `if`/`else`/`while`/`until`, `break`/`continue`, `return`,
+calls and assignments as statements, `os:`, `sys` forms. The plan of frames, places and owners (`LowerOwner`, `LowerShapeFact`) is
+made from the DATA before the body is written, as now; the walk reads it. **Calls**: the actuals of a call are matched with the
+inputs of what it calls by the one counter of positions (semantics 7.6) while the call is walked: the named and positional actuals
+fill the next position, a default stands where none is given. **Receivers** (`cast`, `sizeof`, `length`, `parent`, `os`,
+...) are read by their word through the contract table (`BindingContract`), unchanged.
+
+### 3.4 What it writes
+
+The L1 text the Lowerer writes today, by the writers it has (`lower_text.lm2`, `lower_ref.lm2`, `lower_call.lm2`,
+`lower_synth.lm2`), fed by the `WalkType` of the children instead of the node accessors. Where C does the conversion itself no
+text is written; where L1 needs an explicit `cast:` the parent inserts it at the child's `start`. *I have not yet read how every
+conversion is written in `lower.lm2`; section 9.*
+
+### 3.5 What the walk refuses (only where it cannot write)
+
+| Cannot write because | Rules now |
+| --- | --- |
+| a name leads to no address | B1, B2 (a path step with no member), B3 (a step through a value that is no Structure), B5 (an ambiguous reference: which address?), B10 |
+| a head is not callable, a signature is no description | B6, B7 |
+| no branch of `os:` can be chosen | B8 |
+| a call cannot be written: an actual names no input, fills one twice, too many, a positional after a named | E10, E11, E12, E13 |
+| a form takes a fixed number of expressions and has another number | E17 |
+| the TYPE of an array cannot be written: an extent is not a static non-negative integer or is a slice | E14, E18, E20, E21 |
+| a form this walk does not write yet | B9 (and the form's own refusal, until it is written) |
+| a left side of `:=`, or the operand of `@`, is no place: there is no address to write to | E8 |
+| the conversion table has no way from the TYPE of the value to the TYPE of the place; the value is not examined; a TYPE is a value of TYPE `lmx`, so E15 needs no rule of its own | E16, E15 |
+| a direct call does not supply a `required` input: the source shows it (author, 5 December: «"required" требует чтобы аргумент передавался _явно_ _в любом_ случае»); nothing is emitted for it; through a reference compiled L3 and the interpreter check before CODE, native L2 does not | E22 |
+
+## 4. What goes, what stays
+
+**Goes**, in this order and only when the old path is no longer used for any method: the Binding log (`BindingList`,
+`BindingField`, `BindingFrame` class/after/yields/suffixed/before_kind, `BindingResult` rows); Expression (`ExpressionNode`,
+`ExpressionRoots`, `ExpressionStep`, `ExpressionWalk`, the grouping and E1 to E21 as a list); Typing as a pass; Static as a pass;
+`Operand` classes as the decision of a sign; the **pass of Builder over the finished graph** (`Builder graph`, `settle`, `literal`: the reader writes the literal records and the declared values itself, 2.4; the classification of a TYPE head stays as a helper of the reader and the walk); and **`Flatten`**, the temporary adapter of stage 1 that feeds the old path from the new graph, which is deleted with the old path at stage 4 (it is no part of the design, only of the transition).
+
+**What the limit takes out of native L2**: the flow pass (a read of a place that has no value yet: `automatic-check-limit`, second
+bullet; out of the bootstrap's translation today) and every check that would only run when an operation is reached. **What it does
+not take out**, by fable_pc's reading: "The translator rejects known incompatibility" (CORE §4) means every translation, L2 included
+(the author, 29 November: «транслятору придется пользоваться тем что есть, то есть ругаться на любой найденный satisfies=0»). That is
+no check in native code; there is nothing to write. So E8 (a left side that is no place has no address), E16 (the conversion table
+has no way from the TYPE of the value to the TYPE of the place; the value is not examined) and E15 (dissolved into the table) stay
+as refusals of the walk, and E22 stays for a direct call (3.5). The walk keeps `place` where it writes an assignment or an
+address: information for writing. The reference cases that expect E16, E15, E8 (25, 10, 8 records of `typing-reference.txt`) are
+read against these rulings, not rewritten wholesale.
+
+**Stays**: Names, Types, the registry of operators, the Lowerer's text writers and its plan of frames and places, Printer (which
+prints operation nodes in operator form, so text to graph to text is the identity), the level and name indexes.
+
+## 5. The plan, beside the old path
+
+There are two seams. The reader changes the **graph**; the walk changes the **writer**. Each is landed with the old path alive.
+
+**Stage 0 (days).** Measure, before writing, from the sources: for each form the number of methods that use it, from the census
+(how many expressions of each node form and receiver). A first estimate by pattern from the sources of `kernel/` and `tests/`
+(2430 methods with a body; counts by a pattern, so approximate): a call in 2114, a path step in 2220, `if`/`while` in 2023,
+`cast`/`sizeof`/`length` in 1337, `:=` in 1511, an address `@x` in 1257, a square in 807, a postfix dereference in 674. By the *rarest form in the method*:
+84 methods use only names, literals, signs, `:=` and `return`; 67 add control and paths; 689 add calls; 253 add squares; 1337 use
+`cast`, `sizeof` or `length` with the rest. So the measure of progress is **the share of expressions written by the new walk**, not
+the share of methods, until calls, paths and the three receivers are in.
+
+**Stage 1a: the reader builds operations (the main line).**
+1. A module `Operations` holds the append rules of 2.3 (about 400 lines) and is called by `Fields` when a field is appended.
+2. `Flatten`: the in-order text of an operation graph back into the flat fields the old Binding reads (a composite name for a glued
+   prefix, the atoms of a path, the squares), built per method only for the methods the old path still writes. About 150 lines.
+3. Printer prints operations in operator form.
+4. Acceptance, all on the corpus and with no machine other than the usual windows:
+   (a) the **round trip**: for every list of the 192 modules and for the 1100 + 150 + 10 records of `parser-set-`, `parser-stream-`
+   and `parser-output-reference.txt`, `Flatten` of the new graph prints equal to what the old reader printed (the old references
+   are the oracle of the flatten, byte for byte);
+   (b) the **grouping**: for every expression of the corpus the tree of the reader equals the tree of Expression (a canonical
+   bracketed text compared in a test, `tests/onepass_check.lm2`), E1 to E9 on the same cases; a difference is decided from the rule
+   (grammar §3.2, the table of signs), never from the output;
+   (c) the 213 of 1100 records of `parser-set-reference.txt` that print a sign as an atom (and 4 of 10 of `parser-output-`, 15 of
+   150 of `parser-stream-`) print an operation node and are **rewritten from the rule**, each with the quote, the flatten of the
+   new text being the old text.
+   Lowered count: 2366 or more, text of the L1 unit unchanged (the old path is fed by `Flatten`).
+   Not in 1a: the raw list of exception 4 and the depth modifier are written with the first form that needs them, with their own cases.
+
+**Stage 1b: the reader writes the records.** The reader writes the literal records, the `{T value}` records and the declared values
+itself (2.4), and the pass of Builder over the finished graph (`graph`, `settle`, `literal`) goes, so that there are not two passes.
+Acceptance: the printed graph of the corpus unchanged where the TYPE is known back and up, the cells that stay counted and printed
+with the rare nearer-level case, the reference cases of the Builder (`BUILDER-CASES.md`) unchanged.
+
+**Stage 2: the walk in shadow beside the old Lowerer, by forms.** For every expression the old path lowers, the new walk types it
+and writes its text; the two texts and TYPEs are compared; a difference is a finding (and is decided from the rule); the old text
+is still the one used. Forms in the order of what unlocks the most expressions: (F1) names, literals, signs of all kinds, `:=`,
+conditional, groups, `return`; (F2) `if`/`while`/`break`, paths over records, `@`, postfix `@`, `++`/`--`; (F3) calls (the counter
+of positions, defaults, named actuals), `Group\method`, doors; (F4) squares (index, slice, Array literal); (F5) `cast`, `sizeof`,
+`length`; (F6) the rest: callbacks, synthetic calls, user operators, `::`, `depth`. Each form is accepted when the shadow compares
+equal over **all** 192 modules, and the number of compared expressions, the number refused as "not written yet", and the census
+time are printed with the census.
+
+**Stage 3: the switch.** Per method, where every expression is written by the new walk and the shadow has had no difference over
+the corpus for that form, the new text is the text. The number of methods switched rises with the forms; the lowered count must
+not fall below 2366, and a method the new walk refuses and the old path writes is counted.
+
+**Stage 4: the removal** (section 4). The references of Binding, Expression and Typing are retired or rewritten for the walk; the
+references of the parser stay (stage 1). The census must time at a fraction of today's: no log, no second grouping, one walk.
+**`Flatten` is removed: a condition of acceptance** (Opus, fable_pc).
+
+## 6. Why this order
+
+* The reader first, with `Flatten`, because it gives a differential test at the scale of the whole corpus **without any
+  semantics**: the grouping of every expression in the kernel is compared with Expression's before anything else is touched, and
+  the round trip is checked against the old references.
+* The walk in shadow, because the L1 text of the whole kernel is the oracle of the migration, not of the language: a difference
+  is read against the rules, and the references are written from the rules.
+* Nothing in Binding or Expression is repaired in the meantime: each is read, not changed, until its removal.
+
+## 7. Cost and risks
+
+* **Stage 1a** is small in code (about 600 lines) and large in references (232 records rewritten by hand from the rule); **1b** moves Builder's passes (about 850 lines) into the reader.
+* **Stage 2** is the bulk: the lookup (about 1500 of Binding's 4708 lines), Typing's rules (about 900 of 1297), the writers' inputs
+  (about 230 accessor calls and 130 reads of rows). It is the only stage where the old code is not just moved.
+* **Forward references of TYPE names** cannot be settled at read time; they stay cells and the walk decides by the role (2.4: CODE
+  allows, DATA refuses). The count of cells that stay is a number to print.
+* **Adjacency** is only as good as what the contexts keep of it. Today a glued prefix and its word are ONE field with a composite
+  name; the reader must see the sign and the word separately at read time (it sees the characters), and `Flatten` must rebuild the
+  composite for the old path.
+* **User operators**: a use before the registration is an ordinary name (ruled), so a forward use is no problem of the one pass.
+* **Time**: the old path and the walk run together during stages 2 and 3, so the census is slower than today until stage 4.
+
+## 8. Rulings, and what is open
+
+Opus: Q1 the operation named by its sign with one or two operands (grammar §3.2); Q4 a record only where it can be written, otherwise the
+form stays a tree and the walk resolves a forward TYPE (the author's rule of 8 December), printing the number of cells that stay; Q6
+zero differences per form over the whole corpus, lower_run values unchanged and the lowered count at least 2366 at every switch; user
+operators (F6) come last; window Q first.
+
+fable_pc (FABLE-ONE-PASS-RULINGS-1216): (1) fixity from adjacency alone, with the four exceptions of 2.3; (2) `?` with three slots and
+the path as ONE `\` Structure (rules §1, §6); (3) a user operator's registration is an ordinary declaration effective from its place
+onward; (4) a forward TYPE: the record where `T` is visible back and up, else the cell, and the walk decides by the role; (5) E22
+refused for a direct call; (6) E8, E15, E16 are translation refusals because "the translator rejects known incompatibility"
+means every translation, E16 by the conversion table, a literal out of its TYPE by the reader. Corrections A to E are in the text:
+a separated square is not an index (2.4); the prefix `\` is no dereference and the doubled backslash is gone (2.1, 2.3); Builder's
+pass goes (4, stage 1b); the walk is plain recursion (3.1); `Flatten` is removed at stage 4 as a condition of acceptance.
+
+**Open**: the shape of the depth modifier in the graph (`.(E)op` is one Structure headed `.`: does the infix operation keep its operands
+inside it, or stand beside it?); whether the members of a path hold the names as written or ready pointer records at read time (9).
+
+## 9. Not verified
+
+* How `lower.lm2` writes each conversion (where a cast is inserted and where C converts alone): 3.4 rests on `start` and has to be checked against the writers.
+* The exact set of fields the contexts keep about adjacency (`leading`, `based`, `squared`, the `Fields flag` group): 2.3 needs the neighbours of every sign, and I read the names and comments of the methods, not all their bodies.
+* `::` and `.:` in the append rules: stated for the other signs only.
+* The members of a path at read time: grammar 6.1 says the ordinary slots of its `storage` "contain pointers"; I keep the names as
+  written and leave the pointers to the walk. `SyntaxGraph path` takes ready pointer records "or expression Structures that will
+  produce pointers in frame"; whether the reader should write them is open.
+* How a glued prefix is stored today (composite name) in every case; `Flatten` has to rebuild exactly that.
+* The share of expressions per form: estimated by pattern from the sources (stage 0), not counted by the kernel.
+* Whether any consumer other than the Lowerer reads Expression's nodes (the census, the L1 checks): I counted accessor calls in `lower*.lm2` only.

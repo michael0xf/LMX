@@ -98,26 +98,34 @@ class NewSourceTests(unittest.TestCase):
             answer = self.check(phase, entry="run")
             self.assertEqual((answer["execution"], answer["result"]), ("unavailable", "notRun"), answer)
 
-    def test_nested_single_declaration_reports_emitter_limit_in_all_source_routes(self):
+    def test_nested_single_declaration_is_bound_in_all_source_routes(self):
+        # ed2786628 (Bind nested single declarations and addresses of indexed places) binds this form on
+        # purpose: a single declaration inside if: is no longer refused by the emitter. The refusal
+        # "physical TYPE-head field place is not bound" remains in graph.py for other forms (lines 1176,
+        # 1243, 1304), so this test expects no diagnostic for this one.
+        achieved = {"static": "Python bootstrap validation (C lowering in memory)",
+                    "translate": "Python bootstrap C translation"}
         self.source.write_text("Check:\n    return: int\n    run:\n        if: 1\n"
                                "            value :int 3\n            return: value\n        return: 0\n")
         for phase in ("static", "translate"):
             with self.subTest(route="check_file", phase=phase):
                 answer = self.check(phase)
-                self.assertEqual((answer["execution"], answer["result"]), ("unavailable", "notRun"), answer)
-                self.assertEqual(answer["diagnostics"][0]["message"], "physical TYPE-head field place is not bound")
-                self.assertEqual(answer["diagnostics"][0]["line"], 5)
+                self.assertEqual((answer["execution"], answer["result"]), ("completed", "passed"), answer)
+                self.assertEqual(answer["achievedPhase"], achieved[phase], answer)
                 self.assertFalse(answer["stale"])
-                self.assertFalse((Path(answer["runDirectory"]) / "output.c").exists())
+                self.assertFalse(answer["executesProgram"])
+                self.assertEqual(answer["diagnostics"], [], answer)
+                self.assertEqual((Path(answer["runDirectory"]) / "output.c").exists(), phase == "translate")
             with self.subTest(route="catalogue_build", phase=phase):
                 tools = GraphTools(self.root)
                 # This temporary source tree has no Git history; the actual
                 # parser/lowering worker and catalogue ingestion remain real.
                 with patch.object(tools, "_revision", return_value="fixture-without-git-history"):
                     answer = tools.catalogue_build("lmx-dev/kernel-3", phase=phase)
-                self.assertEqual((answer["execution"], answer["result"]), ("unavailable", "notRun"), answer)
-                self.assertEqual(answer["items"][0]["phase"], "syntax")
-                self.assertEqual(answer["diagnostics"][0]["message"], "physical TYPE-head field place is not bound")
+                self.assertEqual((answer["execution"], answer["result"]), ("completed", "passed"), answer)
+                self.assertEqual(answer["items"][0]["phase"], phase)
+                self.assertEqual(answer["producer"], self.check(phase)["bootstrapProducerSha256"], answer)
+                self.assertEqual(answer["diagnostics"], [], answer)
 
     def test_manifest_is_complete_closure_and_cannot_escape_repository(self):
         lib = self.area / "lib.lm2"

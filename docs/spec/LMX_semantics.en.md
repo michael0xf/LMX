@@ -80,6 +80,15 @@ L3 supports graph mutation, structural calls, arrays, pointers, tables, messages
 | L3 | Checks through L3 wrappers. | The same checks through L3 wrappers. |
 | L2 | The same wrappers; for `c.*`, interpreter checks on the calling side. | Operations without these checks, as in C. |
 
+<a id="automatic-check-limit"></a>
+**The limit of automatic checks.** Native L2 checks nothing automatically. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
+
+- While running, an operation checks only its own operands, at its own place: a null pointer, an array index, a type that does not fit in a cast or in an element written to an array, integer division by zero, a negative array size, and the end of the stack or memory.
+- The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked by compiled L3 once, when the code is compiled. The JVM has no interpreter of the graph; this is the difference. The interpreter checks them when it reaches the operation.
+- There are no other automatic checks. A check is no separate pass, leaves no record and sends no message. The failure arises in the operation itself.
+
+A check that the program itself writes (`satisfies`, `required`, `test`) is its own code and keeps its rules.
+
 <a id="native-l2-addresses"></a>
 **Native L2.** The translator resolves names, applies declaration modifiers and checks known requirements before emitting code. Once compiled, L2 operates on addresses, offsets and ready values. It performs no runtime name lookup, modifier handling or automatic checks. For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its `const` modifier.
 

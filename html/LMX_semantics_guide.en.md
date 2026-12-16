@@ -1515,8 +1515,8 @@ The complete program consists of the clean graph and its compiled binary. Native
 | --- | --- |
 | Compilation | Checks the calls in use and caches the results |
 | Compiled L2 | Only when explicitly called by user code; no automatic repeat checks |
-| Interpreted L2 or L3 | Full checks, using cached results |
-| Compiled L3 | Full checks, using cached results |
+| Interpreted L2 or L3 | Check when an operation is reached, within the [limit of automatic checks](LMX_semantics.en.md#automatic-check-limit) |
+| Compiled L3 | Check once at compilation what is known there, and the rest when the operation runs, within the same limit |
 
 A zero result means the value failed the check. The first failing `test` ends it; remaining tests do not run. An explicit `satisfies` remains an ordinary predicate in every mode. Value conversion follows the actor's table whether the check uses a cached result or a fresh one.
 

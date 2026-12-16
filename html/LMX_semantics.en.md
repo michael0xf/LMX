@@ -1425,9 +1425,18 @@ The address mapping refers to particular fields. It does not track graph changes
 | --- | --- |
 | Compilation | Check the affected calls and their data; cache `satisfies` results. Run specified `test` checks in the build-test phase. |
 | Compiled L2 | No subsequent automatic `satisfies` call. User code invokes it explicitly. |
-| L2 and L3 interpretation | Perform the full checks, using cached results. |
-| Compiled L3 | Retain the full operation checks, using cached results. |
+| L2 and L3 interpretation | Check when an operation is reached, within the [limit of automatic checks](#automatic-check-limit). |
+| Compiled L3 | Check once at compilation what is known there, and the rest when the operation runs, within the same limit. |
 | Explicit `satisfies` | Check the stated requirement and return 1 or 0. |
+
+<a id="automatic-check-limit"></a>
+**The limit of automatic checks.** Native L2 checks nothing automatically. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
+
+- While running, an operation checks only its own operands, at its own place: a null pointer, an array index, a type that does not fit in a cast or in an element written to an array, integer division by zero, a negative array size, and the end of the stack or memory.
+- The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked by compiled L3 once, when the code is compiled. The JVM has no interpreter of the graph; this is the difference. The interpreter checks them when it reaches the operation.
+- There are no other automatic checks. A check is no separate pass, leaves no record and sends no message. The failure arises in the operation itself.
+
+A check that the program itself writes (`satisfies`, `required`, `test`) is its own code and keeps its rules.
 
 For AOT, the `test` phase follows L1/C generation and precedes machine compilation. It starts in the interpreter; nested calls choose native execution or interpretation normally. A required `test` returning 0 stops the build.
 
@@ -1565,7 +1574,7 @@ Stored CODE executes later under its own contract, for example reading mutable e
 
 Checking finishes before the entire immutable result is published. Failure publishes no partial result; earlier effects and writes are not rolled back. Ordinary `throw`/`catch` handles the failure.
 
-The interpreter and L3 reject an immutable write before changing the value. Compiled L2 adds no automatic check; such a write has undefined behavior if the compiler did not reject it.
+The interpreter rejects an immutable write before changing the value. Compiled L3 rejects a write by name once, when the code is compiled, and does not check a write through an address. Compiled L2 adds no automatic check; such a write has undefined behavior if the compiler did not reject it.
 
 #### 9.3.3. `independent`
 

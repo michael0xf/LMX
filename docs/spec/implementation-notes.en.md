@@ -251,7 +251,7 @@ context as another source, and separate operations do not share an implicit comb
 The interpreter consumes the current source graph under the ordinary role and namespace rules;
 it does not depend on saved translator preparation. Construction establishes known candidate
 interface facts without executing bodies, initializers, or `test`. Reached interpreted calls
-invoke standard `satisfies`. Prepared machine code reuses established matches within their scope. Supplying a typed place follows ordinary admission rules. The translator rejects known incompatibility. The L2/L3 interpreter and native L3 check outstanding requirements when the operation is reached. Compiled L2 uses addresses and performs no automatic checks. An explicit call to `satisfies` remains an ordinary program operation.
+invoke standard `satisfies`. Prepared machine code reuses established matches within their scope. Supplying a typed place follows ordinary admission rules. The translator rejects known incompatibility. The L2/L3 interpreter and native L3 check the operands of the operation they reach, within the [limit of automatic checks](LMX_semantics.en.md#automatic-check-limit). Compiled L2 uses addresses and performs no automatic checks. An explicit call to `satisfies` remains an ordinary program operation.
 Reused admission facts remain within their established operation/reception scope, not a second
 persistent namespace or admission store.
 Candidate selection does not speculatively run assignments/defaults/converters/tests once per

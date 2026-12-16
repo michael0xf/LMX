@@ -782,7 +782,7 @@ Lower:
                     letter :char 'r'
                     if: (job\subs[item] & 1U) != 0U
                         letter := 's'
-                    if: LowerCall\lm_name_text_to_int\write(out letter job\subs[item] / 2U 0U 0) != 0
+                    if: LowerCall\call_name_text_to_int\write(out letter job\subs[item] / 2U 0U 0) != 0
                         return: 2
                     continue
                 form :int Expression\walk_node_to_int\form(grouping item)

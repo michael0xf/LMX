@@ -995,7 +995,7 @@ Binding:
             if: selects < 0
                 return: -1
             # a member declared with the TYPE lmx is dynamic: the steps through it are not checked at bind, and they bind no name
-            if: selects = 1 && Binding\walk_slot_to_int\lmx(walk top\before_slot) != 0
+            if: selects = 1 && Binding\walk_slot_to_int\lmx_typed(walk top\before_slot) != 0
                 return: 2
             if: selects = 0
                 # sys read as the word of the language (the program holds no module of that name): the steps under it are those the language tells, any other is no member of it, B2
@@ -2798,7 +2798,7 @@ Binding:
                     current := (cast: (@KernelLmx) step@)
                 # a member declared with the TYPE lmx is dynamic: the steps after it are not checked at bind, and they are accepted
                 if: current = 0 && made != 0U && made != (cast: (size_t) -1) && step != 0
-                    if: Binding\walk_slot_to_int\lmx(walk step) != 0
+                    if: Binding\walk_slot_to_int\lmx_typed(walk step) != 0
                         dynamic := 1
                 if: current = 0 && missing = 0 && dynamic = 0
                     missing := items + i
@@ -2840,7 +2840,7 @@ Binding:
         # whether the TYPE of the variable declared at a slot is a language Array: of a record, its description (the absence taken off) is one with an element TYPE; of any other
         # place, its head is a head of parts that opens with a plain square, [n]int, [](2)int, [][]int. 1, or 0
         # whether the variable declared at slot is declared with the TYPE lmx, whose members are not known at bind: 1, or 0; -1 where memory is short
-        lmx:
+        lmx_typed:
             arena :@KernelArena walk\arena
             if: Printer\arena_place\field(arena slot) != Printer\field\declaration
                 return: 0

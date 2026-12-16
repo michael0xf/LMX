@@ -18,7 +18,7 @@ LowerCall:
         unresolved :int 4
     ---
     # a name the lines of a call are written with: lm_ then a letter, a number, and where a second is given an underscore and it
-    lm_name_text_to_int:
+    call_name_text_to_int:
         out :@LowerText
         letter :char
         size_t: first second
@@ -55,17 +55,17 @@ LowerCall:
             LowerOut\text_to_int\release(temporary)
             return: status
         lines:
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'v' site 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 'v' site 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
                 return: 1
             named :int LowerCall\arena_target_text_prefix_to_int\generated(arena owner\data out "S_")
             if: named != 0
                 return: named
-            if: LowerOut\text_char_to_int\put(out '\n') != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 's' site 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :@") != 0
+            if: LowerOut\text_char_to_int\put(out '\n') != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 's' site 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :@") != 0
                 return: 1
             named := LowerCall\arena_target_text_prefix_to_int\generated(arena owner\data out "S_")
             if: named != 0
                 return: named
-            if: LowerOut\text_word_to_int\add(out " @") != 0 || LowerCall\lm_name_text_to_int\write(out 'v' site 0U 0) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'v' site 0U 0) != 0 || LowerOut\text_word_to_int\add(out " := sys\\c\\zero(c.") != 0
+            if: LowerOut\text_word_to_int\add(out " @") != 0 || LowerCall\call_name_text_to_int\write(out 'v' site 0U 0) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 'v' site 0U 0) != 0 || LowerOut\text_word_to_int\add(out " := sys\\c\\zero(c.") != 0
                 return: 1
             named := LowerCall\arena_target_text_prefix_to_int\generated(arena owner\data out "S_")
             if: named != 0
@@ -413,7 +413,7 @@ LowerCall:
                 admitted :int LowerRef\job_slot_node_to_int\admit(job formal actual)
                 if: admitted != 0
                     return: admitted
-                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 't' k which 1) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 't' k which 1) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
                     return: 2
                 spelled :int LowerPlan\arena_fact_text_to_int\type(arena unit\owners[at]\shape_facts + (cast: (size_t) place) out)
                 if: spelled = 1
@@ -438,7 +438,7 @@ LowerCall:
                 which := 0U
                 while: which < actuals
                     if: LowerCall\job_node_which_to_int\place(job at held which) = (cast: (int) bound)
-                        if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0 || LowerOut\text_number_to_int\write(out bound) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0 || LowerCall\lm_name_text_to_int\write(out 't' k which 1) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                        if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0 || LowerOut\text_number_to_int\write(out bound) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0 || LowerCall\call_name_text_to_int\write(out 't' k which 1) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
                             return: 2
                     which := which + 1U
                 bound := bound + 1U
@@ -455,7 +455,7 @@ LowerCall:
                 shape_owner :@LowerOwner LowerPlan\unit_index_to_ref_owner\representative(unit at)
                 if: shape_owner = 0
                     return: Lower\job_slot_rule_to_int\refuse(job slot "target_shape_unknown")
-                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'a' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :@") != 0
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 'a' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :@") != 0
                     return: 2
                 shaped :int LowerCall\arena_target_text_prefix_to_int\generated(arena shape_owner\data out "S_")
                 if: shaped = 1
@@ -464,12 +464,12 @@ LowerCall:
                     return: Lower\job_slot_rule_to_int\refuse(job slot "owner_shape_name")
                 if: LowerOut\text_word_to_int\add(out " lm_e\\cells[") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number - 1U) != 0 || LowerOut\text_word_to_int\add(out "]\n") != 0
                     return: 2
-                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "if: ") != 0 || LowerCall\lm_name_text_to_int\write(out 'a' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " != 0\n") != 0
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "if: ") != 0 || LowerCall\call_name_text_to_int\write(out 'a' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " != 0\n") != 0
                     return: 2
                 bound := 0U
                 while: bound < unit\owners[at]\count
                     if: LowerCall\job_size_t_size_t_size_t_to_int\supplied(job at held bound) = 0
-                        if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\lm_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0 || LowerOut\text_number_to_int\write(out bound) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0 || LowerCall\lm_name_text_to_int\write(out 'a' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0 || LowerOut\text_number_to_int\write(out bound) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                        if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\call_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0 || LowerOut\text_number_to_int\write(out bound) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0 || LowerCall\call_name_text_to_int\write(out 'a' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0 || LowerOut\text_number_to_int\write(out bound) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
                             return: 2
                     bound := bound + 1U
                 # no instance is active: the declared value of a place is its source
@@ -484,7 +484,7 @@ LowerCall:
                         if: LowerRef\job_slot_to_ref_lmx\referred(job given_slot) != 0
                             return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_default_reference_pending")
                         line_start :size_t out\used
-                        if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\lm_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0 || LowerOut\text_number_to_int\write(out bound) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
+                        if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\call_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\formal_") != 0 || LowerOut\text_number_to_int\write(out bound) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
                             return: 2
                         value_start :size_t out\used
                         if: Lower\arena_slot_to_int\value_text(arena given_slot out) != 0
@@ -517,17 +517,17 @@ LowerCall:
                 return: 2
             if: named != 0
                 return: Lower\job_slot_rule_to_int\refuse(job slot "callee_name")
-            if: LowerOut\text_word_to_int\add(out "\\run(lm_e, ") != 0 || LowerCall\lm_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out ")\n") != 0
+            if: LowerOut\text_word_to_int\add(out "\\run(lm_e, ") != 0 || LowerCall\call_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out ")\n") != 0
                 return: 2
             if: has_result = 1 && discard = 0
-                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
                     return: 2
                 spelled :int LowerPlan\arena_fact_text_to_int\type(arena unit\owners[at]\shape_facts + unit\owners[at]\count out)
                 if: spelled = 1
                     return: 2
                 if: spelled != 0
                     return: Lower\job_slot_rule_to_int\refuse(job slot "result_type")
-                if: LowerOut\text_char_to_int\put(out ' ') != 0 || LowerCall\lm_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\result\n") != 0
+                if: LowerOut\text_char_to_int\put(out ' ') != 0 || LowerCall\call_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\result\n") != 0
                     return: 2
                 job\subs[call] := 2U * k
             return: 0
@@ -559,7 +559,7 @@ LowerCall:
             out :@LowerText job\body
             job\call_count := job\call_count + 1U
             job\sites[start] := job\call_count
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 's' job\call_count 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :int 0\n") != 0
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 's' job\call_count 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :int 0\n") != 0
                 return: 2
             return: 0
         branch:
@@ -574,7 +574,7 @@ LowerCall:
             if: LowerOut\text_char_to_int\put(out '\n') != 0
                 return: 2
             if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping start)) "||") != 0
-                if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\lm_name_text_to_int\write(out 's' job\sites[start] 0U 0) != 0 || LowerOut\text_word_to_int\add(out " := 1,\n") != 0
+                if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\call_name_text_to_int\write(out 's' job\sites[start] 0U 0) != 0 || LowerOut\text_word_to_int\add(out " := 1,\n") != 0
                     return: 2
                 if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "else:\n") != 0
                     return: 2
@@ -584,7 +584,7 @@ LowerCall:
             arena :@KernelArena grouping\binding\arena
             out :@LowerText job\body
             right :size_t Expression\walk_node_to_size_t\right(grouping start)
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 's' job\sites[start] 0U 0) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 's' job\sites[start] 0U 0) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
                 return: 2
             # the value of the right side is 1 or 0: as it stands where it is a comparison or a logical operation, which C gives as 1 or 0, else compared
             # with 0, in brackets where it binds looser than that
@@ -676,7 +676,7 @@ LowerCall:
             out :@LowerText job\body
             job\call_count := job\call_count + 1U
             k :size_t job\call_count
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 's' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
                 return: 2
             type :@KernelLmx Expression\walk_node_to_lmx\type(grouping start)
             if: type != 0
@@ -921,26 +921,26 @@ LowerCall:
             LowerOut\text_to_int\release(temporary)
             return: status
         unresolved_lines:
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'f' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 'f' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
                 return: 1
             named :int LowerCall\unit_owner_formal_arena_text_to_int\fcell(unit owner_index formal_index arena out)
             if: named != 0
                 return: named
-            if: LowerOut\text_char_to_int\put(out '\n') != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'f' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out " := sys\\c\\zero(c.") != 0
+            if: LowerOut\text_char_to_int\put(out '\n') != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 'f' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out " := sys\\c\\zero(c.") != 0
                 return: 1
             named := LowerCall\unit_owner_formal_arena_text_to_int\fcell(unit owner_index formal_index arena out)
             if: named != 0
                 return: named
-            if: LowerOut\text_word_to_int\add(out "),\n") != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'q' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out " :@") != 0
+            if: LowerOut\text_word_to_int\add(out "),\n") != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 'q' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out " :@") != 0
                 return: 1
             named := LowerCall\unit_owner_formal_arena_text_to_int\fcell(unit owner_index formal_index arena out)
             if: named != 0
                 return: named
-            if: LowerOut\text_word_to_int\add(out " @") != 0 || LowerCall\lm_name_text_to_int\write(out 'f' site formal_index 1) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'h' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out " :@LmFCellHead @") != 0 || LowerCall\lm_name_text_to_int\write(out 'q' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out "\\head\n") != 0
+            if: LowerOut\text_word_to_int\add(out " @") != 0 || LowerCall\call_name_text_to_int\write(out 'f' site formal_index 1) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 'h' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out " :@LmFCellHead @") != 0 || LowerCall\call_name_text_to_int\write(out 'q' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out "\\head\n") != 0
                 return: 1
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'h' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out "\\state := ") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) LowerCall\fcell_state\unresolved)) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 'h' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out "\\state := ") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) LowerCall\fcell_state\unresolved)) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
                 return: 1
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 's' site 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\fcell_") != 0 || LowerOut\text_number_to_int\write(out formal_index) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0 || LowerCall\lm_name_text_to_int\write(out 'h' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\call_name_text_to_int\write(out 's' site 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\fcell_") != 0 || LowerOut\text_number_to_int\write(out formal_index) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0 || LowerCall\call_name_text_to_int\write(out 'h' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
                 return: 1
             return: 0
     ---

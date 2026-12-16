@@ -481,3 +481,30 @@ g:
         return: f2()
     f2:
         return: i * 10
+== fact_through_a_declaration 120 194
+probe:
+    return: int
+    run:
+        return: f\fact(5)
+f:
+    int: n
+    return: int
+    fact:
+        if: n <= 1
+            return: 1
+        rest :int fact(n - 1)
+        return: rest * n
+== bump_through_a_declaration 106 190
+probe:
+    return: int
+    run:
+        return: g\run(100)
+g:
+    int: x
+    return: int
+    bump:
+        x := x + 1
+        return: x
+    run:
+        r :int bump(5)
+        return: r + x

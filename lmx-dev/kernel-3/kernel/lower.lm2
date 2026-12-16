@@ -1286,6 +1286,9 @@ Lower:
                 if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_lmx_to_int\add(out word) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
                     return: 2
                 return: 0
+            # a declaration whose value is no literal, `name :TYPE value`: the Structure named by the variable it declares, whose first cell is the head of its TYPE
+            if: field = Printer\field\declaration
+                return: Lower\job_root_indent_to_int\valued(job item indent)
             if: field != Printer\field\frame
                 return: Lower\job_slot_rule_to_int\refuse(job slot "statement_field")
             return: Lower\job_root_indent_to_int\frame(job item indent)
@@ -1487,6 +1490,54 @@ Lower:
                     return: 2
                 return: 0
             return: Lower\job_slot_rule_to_int\refuse(job slot "frame_head")
+        # a local with a value that is no literal, `name :TYPE value`, the field kind declaration of the printer: the Structure named by the variable, whose first cell is the head of its TYPE
+        # (Builder arena_place_declared_to_ref_lmx head, the one reader of it, gives the head and the declared name) and one value after it. The list of the item holds the head and the value
+        # as its roots (E17: a declaration of one cell is the head of its TYPE and one value, at most two): the value is written as the declaration of a local whose TYPE is a path writes it,
+        # the lines of the calls of its root first (the prelude marks the call nodes as substituted by their results), then the line `name :TYPE value`, so that the local is the place the
+        # value fills. A declaration with no value is the line `name :TYPE`. 0 written, 1 where it is refused, 2 where memory is short
+        valued:
+            grouping :@ExpressionWalk job\grouping
+            arena :@KernelArena grouping\binding\arena
+            out :@LowerText job\body
+            slot :@@ Expression\walk_node_to_ref\slot(grouping root)
+            size_t:
+                list := Expression\walk_node_to_size_t\opened(grouping root) - 1U
+                count := Expression\walk_index_to_size_t\roots(grouping list)
+            if: count < 1U || count > 2U
+                return: Lower\job_slot_rule_to_int\refuse(job slot "declaration_form")
+            declared_name :@KernelLmx 0
+            head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared_name)
+            if: head = 0 || declared_name = 0
+                return: Lower\job_slot_rule_to_int\refuse(job slot "declaration_name")
+            # the head of a TYPE of several parts (a path) is not written here
+            if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena) && Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\name(arena)
+                return: Lower\job_slot_rule_to_int\refuse(job slot "declaration_type")
+            if: count = 2U
+                prepared :int LowerCall\job_root_indent_discard_to_int\prelude(job Expression\walk_index_number_to_size_t\root(grouping list 1U) indent 0)
+                if: prepared != 0
+                    return: prepared
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_lmx_to_int\add(out declared_name) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
+                return: 2
+            # A native graph-record pointer is @KernelLmx, distinct from lmx.
+            if: LowerRef\job_slot_to_ref_lmx\description(job slot) != 0
+                if: LowerOut\text_word_to_int\add(out "@KernelLmx") != 0
+                    return: 2
+            else:
+                if: LowerOut\text_lmx_to_int\add(out head) != 0
+                    return: 2
+            if: count = 2U
+                if: LowerOut\text_char_to_int\put(out ' ') != 0
+                    return: 2
+                value_node :size_t Expression\walk_index_number_to_size_t\root(grouping list 1U)
+                admitted :int LowerRef\job_slot_node_to_int\admit(job slot value_node)
+                if: admitted != 0
+                    return: admitted
+                value :int Lower\job_node_to_int\expression(job value_node)
+                if: value != 0
+                    return: value
+            if: LowerOut\text_char_to_int\put(out '\n') != 0
+                return: 2
+            return: 0
         # a local with an expression for its initializer: the head as written, the NAME, then the initializer lowered
         declaration:
             grouping :@ExpressionWalk job\grouping

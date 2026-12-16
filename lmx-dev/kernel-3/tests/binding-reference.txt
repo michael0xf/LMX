@@ -2239,19 +2239,21 @@ probe:
 declaration @int: -> variable input 0 0
 declaration p -> variable input 0 0 0
 name p -> variable input 0 0 0
-== bare_group_name_after_sign 86 232 0
+== bare_group_name_after_sign 97 259 0
 probe:
     return: int
     run:
+        x :int 0
         @: p q
-        r :int p + 1
-        return: r
-declaration @: -> variable local 0 1 0
-declaration p -> variable local 0 1 0 0
-declaration q -> variable local 0 1 0 1
-declaration r :int p + 1 -> variable local 0 1 1
-name p -> variable local 0 1 0 0
-name r -> variable local 0 1 1
+        x := p
+        return: x
+declaration x :int 0 -> variable local 0 1 0
+declaration @: -> variable local 0 1 1
+declaration p -> variable local 0 1 1 0
+declaration q -> variable local 0 1 1 1
+name x -> variable local 0 1 0
+name p -> variable local 0 1 1 0
+name x -> variable local 0 1 0
 == bare_group_address_after_sign 103 184 0
 probe:
     return: int
@@ -2308,7 +2310,7 @@ declaration @Rec: -> variable input 1 0
 declaration r -> variable input 1 0 0
 name r -> variable input 1 0 0
 name count -> variable field 0 0 0 0
-== path_index_then_step_missing 146 128 0
+== path_index_then_step_missing 146 19 0
 layout:
     Item:
         int: count
@@ -2319,7 +2321,4 @@ probe:
     return: int
     run:
         return: r\items[0]\nothere
-declaration @Rec: -> variable input 1 0
-declaration r -> variable input 1 0 0
-name r -> variable input 1 0 0
 refused B2 1 2 0 4

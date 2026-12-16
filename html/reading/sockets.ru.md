@@ -478,7 +478,8 @@ net.enet\enet_host_service(host event 0)
 payload содержит четыре bytes PING. Flags 0 выбирают обычный packet без флага reliable.
 
 ```lmx
-net.enet\enet_packet_create(payload 4 0)
+payload :[]uchar [80 73 78 71]
+net.enet\enet_packet_create(@payload[0] 4 0)
 ```
 
 Проверенный ненулевой result — packet. Граница этого message задана library; её нельзя автоматически переносить на произвольный TCP stream.

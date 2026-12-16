@@ -419,9 +419,9 @@ SoftFloat: mode и flags сохранены, flags очищены, выбран 
 a\v := 0x3ff0000000000000
 b\v := 0x3ca0000000000000
 sum := number.float\f64_add(a b)
-Standard\assert(sum\v = a\v && SoftFloatNative\exceptionFlags() = SoftFloatNative\inexactFlag())
-SoftFloatNative\setRoundingMode(old_mode)
-SoftFloatNative\setExceptionFlags(old_flags)
+Standard\assert(sum\v = a\v && SoftFloatNative.exceptionFlags() = SoftFloatNative.inexactFlag())
+SoftFloatNative.setRoundingMode(old_mode)
+SoftFloatNative.setExceptionFlags(old_flags)
 ```
 
 ULP — шаг между соседними значениями; 1 + 2⁻⁵³ округляется к 1 с Inexact.
@@ -479,7 +479,7 @@ Half precision, 16-bit floating point, уменьшает storage ценой д�
 ctx и decDouble a, b, total объявлены; text имеет 25 bytes.
 
 ```lmx
-number.decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
+number.decimal\decContextDefault(@ctx DecNumberNative.decimal64Context())
 number.decimal\decDoubleFromString(@a "0.10" @ctx)
 number.decimal\decDoubleFromString(@b "0.20" @ctx)
 number.decimal\decDoubleAdd(@total @a @b @ctx)

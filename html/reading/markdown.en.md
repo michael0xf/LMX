@@ -94,7 +94,9 @@ Inline parsing recognizes emphasis, links and code spans within a text block. Bl
 source contains the six bytes *moon*; output_callback receives output chunks, and userdata is its live context.
 
 ```lmx
-document.markup\md4c\md_html(source 6 output_callback userdata 0 0)
+source :[]char "*moon*\0"
+Md4cNative.OutputBuffer: output
+document.markup\md4c\md_html(@source[0] 6 Md4cNative.outputCallback() @output 0 0)
 ```
 
 MD4C emits HTML with em inside a paragraph. Output may arrive in multiple chunks; the callback uses their lengths rather than assuming one NUL-terminated string.
@@ -112,7 +114,9 @@ The reader sees emphasized moon rather than the delimiters.
 source contains the eight bytes `*moon*`, including two backticks; callback and userdata are configured as above.
 
 ```lmx
-document.markup\md4c\md_html(source 8 output_callback userdata 0 0)
+source :[]char "`*moon*`\0"
+Md4cNative.OutputBuffer: output
+document.markup\md4c\md_html(@source[0] 8 Md4cNative.outputCallback() @output 0 0)
 ```
 
 Now *moon* belongs to a code span, an inline-code fragment. Its asterisks remain visible instead of marking emphasis.

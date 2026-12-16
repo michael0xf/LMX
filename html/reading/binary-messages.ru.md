@@ -1360,7 +1360,10 @@ MessagePack и CBOR помечают types внутри сообщения. Prot
 writer — cmp_ctx_t с настроенным write callback и живым output buffer.
 
 ```lmx
-document.binary\cmp\cmp_write_array(writer 2)
+file :@Standard\File Standard\tmpfile()
+writer :document.binary\cmp\cmp_ctx_t
+document.binary\cmp_init(@writer file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())
+document.binary\cmp\cmp_write_array(@writer 2)
 ```
 
 Вызов записывает header array из двух элементов. Сами два значения ещё не записаны; возврат сообщает, удалось ли передать header.
@@ -1378,8 +1381,12 @@ Header задаёт договор для следующего чтения; о�
 Для writer уже успешно записан header array длины 2.
 
 ```lmx
-document.binary\cmp\cmp_write_u32(writer 42)
-document.binary\cmp\cmp_write_u32(writer 7)
+file :@Standard\File Standard\tmpfile()
+writer :document.binary\cmp\cmp_ctx_t
+document.binary\cmp_init(@writer file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())
+document.binary\cmp\cmp_write_array(@writer 2)
+document.binary\cmp\cmp_write_u32(@writer 42)
+document.binary\cmp\cmp_write_u32(@writer 7)
 ```
 
 Проверив успех обоих вызовов, получаем MessagePack array [42,7]. В wire format, последовательности передаваемых bytes, есть type markers, поэтому это не простая копия двух C integers.
@@ -1401,7 +1408,11 @@ Container header сообщает длину или число элементо�
 reader настроен на тот же MessagePack stream; header уже прочитан. value указывает на writable uint32_t.
 
 ```lmx
-document.binary\cmp\cmp_read_u32(reader value)
+file :@Standard\File Standard\tmpfile()
+reader :document.binary\cmp\cmp_ctx_t
+value :uint32_t 0
+document.binary\cmp_init(@reader file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())
+document.binary\cmp\cmp_read_u32(@reader @value)
 ```
 
 Первое значение становится 42 только при успешном чтении. Ошибка type или конец input не должны превращаться в «успешный ноль».

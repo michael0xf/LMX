@@ -650,7 +650,7 @@ The prepared data is mono PCM16 [−1000,0,1000,2000] at 8 kHz.
 ```lmx
 Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
 Standard\assert(audio.dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
-Standard\assert(audio.dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+Standard\assert(audio.dr_wav\drwav_uninit(@writer) = DrWavNative.DRWAV_SUCCESS())
 Standard\assert(audio.dr_wav\drwav_init_memory(@reader bytes size 0))
 Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
 Standard\assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)

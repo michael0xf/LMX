@@ -370,7 +370,8 @@ A C string ends with a NUL byte: it marks the end of the text but also occupies 
 word points to the C string “orbit”: five ASCII bytes followed by a NUL byte.
 
 ```lmx
-text.ea_libc\lmx_ea_strlen(word)
+word :[]char "orbit"
+text.ea_libc\lmx_ea_strlen(@word[0])
 ```
 
 The length is 5 although the buffer occupies at least 6 bytes. This operation does not count Unicode graphemes, the characters perceived by a reader.
@@ -388,6 +389,9 @@ The terminator is stored but excluded from the five counted bytes.
 src points to the first four bytes ABCD; dst points one byte later in the same writable buffer ABCDE.
 
 ```lmx
+buffer :[]char "ABCDE"
+src :@char @buffer[0]
+dst :@char @buffer[1]
 os.memory\ea_libc\lmx_ea_memmove(dst src 4)
 ```
 

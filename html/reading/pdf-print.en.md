@@ -512,7 +512,10 @@ A point is a page unit equal to 1/72 inch. Font size, baseline coordinates and l
 pdf and page are an initialized PDFGen document and page; label is the C string Moon; colour is a chosen PDFGen colour.
 
 ```lmx
-document.pdf\pdfgen\pdf_add_text(pdf page label 12.0 50.0 20.0 colour)
+pdf :@document.pdf\pdfgen\struct_pdf_doc document.pdf\pdf_create(200 100 0)
+page :@document.pdf\pdfgen\struct_pdf_object document.pdf\pdf_append_page(pdf)
+label :[]char "Moon\0"
+document.pdf\pdfgen\pdf_add_text(pdf page @label[0] 12.0 50.0 20.0 PdfgenNative.PDF_BLACK())
 ```
 
 Text at size 12 is positioned at coordinates (50,20). These are page positions measured in points, not character offsets in a text stream.

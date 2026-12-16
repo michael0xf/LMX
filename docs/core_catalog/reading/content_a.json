@@ -802,7 +802,7 @@
             "ru": "Все пользователи block уже закончили работу. pool — тот самый TLSF allocator, который выделил этот блок.",
             "en": "Every user of block has finished. pool is the same TLSF allocator that allocated this block."
           },
-          "code": "os.memory\\tlsf\\tlsf_free(pool block)",
+          "code": "storage :@ Standard\\malloc(8192)\npool :os.memory\\tlsf\\tlsf_t os.memory\\tlsf\\tlsf_create_with_pool(storage 8192)\nblock :@char os.memory\\tlsf\\tlsf_malloc(pool 16)\nos.memory\\tlsf\\tlsf_free(pool block)",
           "explanation": {
             "ru": "После вызова прежний pointer больше не разрешает чтение или запись. Внешняя переменная может всё ещё хранить адрес: освобождение не стирает все его копии.",
             "en": "After this call, the old pointer no longer permits reads or writes. A variable may still contain the address: releasing memory does not erase every copy."
@@ -1648,7 +1648,7 @@
             "ru": "word указывает на C string «orbit»: пять ASCII bytes и завершающий NUL byte.",
             "en": "word points to the C string “orbit”: five ASCII bytes followed by a NUL byte."
           },
-          "code": "text.ea_libc\\lmx_ea_strlen(word)",
+          "code": "word :[]char \"orbit\"\ntext.ea_libc\\lmx_ea_strlen(@word[0])",
           "explanation": {
             "ru": "Длина равна 5, хотя buffer занимает хотя бы 6 bytes. Эта операция не считает Unicode graphemes — воспринимаемые читателем символы.",
             "en": "The length is 5 although the buffer occupies at least 6 bytes. This operation does not count Unicode graphemes, the characters perceived by a reader."
@@ -1679,7 +1679,7 @@
             "ru": "src указывает на первые четыре bytes ABCD; dst — на следующий byte того же writable buffer ABCDE.",
             "en": "src points to the first four bytes ABCD; dst points one byte later in the same writable buffer ABCDE."
           },
-          "code": "os.memory\\ea_libc\\lmx_ea_memmove(dst src 4)",
+          "code": "buffer :[]char \"ABCDE\"\nsrc :@char @buffer[0]\ndst :@char @buffer[1]\nos.memory\\ea_libc\\lmx_ea_memmove(dst src 4)",
           "explanation": {
             "ru": "В результате пять bytes равны AABCD. memmove допускает перекрытие; границы обоих участков всё равно должны оставаться внутри живой памяти.",
             "en": "The five bytes become AABCD. memmove permits overlap; both regions must still stay inside live storage."
@@ -2382,7 +2382,7 @@
             "ru": "compiler больше не нужен для генерации. Ранее полученный executable code учитывается как отдельный ресурс.",
             "en": "compiler is no longer needed for generation. Previously produced executable code is tracked as a separate resource."
           },
-          "code": "code.jit\\sljit\\sljit_free_compiler(compiler)",
+          "code": "compiler :@code.jit\\sljit\\struct_sljit_compiler code.jit\\sljit\\sljit_create_compiler(0)\ncode.jit\\sljit\\sljit_free_compiler(compiler)",
           "explanation": {
             "ru": "Вызов освобождает compiler. У выпущенного code buffer свой lifetime и соответствующая операция освобождения: освобождение workspace не заменяет её.",
             "en": "The call releases the compiler. The generated code buffer has its own lifetime and matching release operation; releasing the workspace does not replace it."
@@ -3220,7 +3220,7 @@
             "ru": "text — шесть bytes banana; suffixes — writable array из шести saidx_t. Завершающий NUL не входит в n.",
             "en": "text contains the six bytes banana; suffixes is a writable six-element saidx_t array. A terminating NUL is not included in n."
           },
-          "code": "text.search\\libdivsufsort\\divsufsort(text suffixes 6)",
+          "code": "sourceText :[]char \"banana\"\nsuffixes :[6]int32_t\ntext.search\\libdivsufsort\\divsufsort((cast: (const: @(text.search\\libdivsufsort\\sauchar_t)) @sourceText[0]) @suffixes[0] 6)",
           "explanation": {
             "ru": "При успехе suffixes содержит 5, 3, 1, 0, 4, 2: позиции суффиксов в лексикографическом порядке. Сначала проверяется код возврата.",
             "en": "On success, suffixes contains 5, 3, 1, 0, 4, 2: suffix positions in lexicographic order. Check the return code first."
@@ -3251,7 +3251,7 @@
             "ru": "text и suffixes — тот же текст и уже заполненный suffix array. Последний аргумент выключает подробный вывод.",
             "en": "text and suffixes are the same text and its completed suffix array. The last argument disables verbose output."
           },
-          "code": "text.search\\libdivsufsort\\sufcheck(text suffixes 6 0)",
+          "code": "sourceText :[]char \"banana\"\nsuffixes :[6]int32_t\ntext.search\\libdivsufsort\\divsufsort((cast: (const: @(text.search\\libdivsufsort\\sauchar_t)) @sourceText[0]) @suffixes[0] 6)\ntext.search\\libdivsufsort\\sufcheck((cast: (const: @(text.search\\libdivsufsort\\sauchar_t)) @sourceText[0]) @suffixes[0] 6 0)",
           "explanation": {
             "ru": "Проверяется соответствие index тексту и порядок суффиксов. После изменения text прежний index нельзя автоматически считать актуальным.",
             "en": "This checks the index against the text and its suffix ordering. Editing text does not automatically update the old index."
@@ -3282,7 +3282,7 @@
             "ru": "pattern содержит три bytes ana; left — pointer на writable saidx_t для начала найденного интервала. Остальные buffers — из предыдущего примера.",
             "en": "pattern contains the three bytes ana; left points to a writable saidx_t for the found interval’s start. Other buffers are from the previous example."
           },
-          "code": "text.search\\libdivsufsort\\sa_search(text 6 pattern 3 suffixes 6 left)",
+          "code": "sourceText :[]char \"banana\"\npattern :[]char \"ana\"\nsuffixes :[6]int32_t\nleft :int32_t -1\ntext.search\\libdivsufsort\\divsufsort((cast: (const: @(text.search\\libdivsufsort\\sauchar_t)) @sourceText[0]) @suffixes[0] 6)\ntext.search\\libdivsufsort\\sa_search((cast: (const: @(text.search\\libdivsufsort\\sauchar_t)) @sourceText[0]) 6 (cast: (const: @(text.search\\libdivsufsort\\sauchar_t)) @pattern[0]) 3 @suffixes[0] 6 @left)",
           "explanation": {
             "ru": "Два подходящих суффикса стоят рядом в index: ana и anana. Их исходные позиции — 3 и 1; порядок index не равен порядку в тексте.",
             "en": "Two matching suffixes are adjacent in the index: ana and anana. Their original positions are 3 and 1; index order differs from text order."
@@ -4810,7 +4810,7 @@
             "ru": "available — pointer на semaphore, счётчик разрешений; producer закончил подготовку одного элемента.",
             "en": "available points to a semaphore, a count of permits; the producer has finished preparing one item."
           },
-          "code": "os.thread\\cute_sync\\cute_semaphore_post(available)",
+          "code": "available :os.thread\\cute_sync\\cute_semaphore_t os.thread\\cute_sync\\cute_semaphore_create(2)\nos.thread\\cute_sync\\cute_semaphore_post(@available)",
           "explanation": {
             "ru": "Успешный post возвращает 1 и добавляет разрешение; 0 сообщает ошибку. Consumer отдельно вызывает wait, забирая разрешение или ожидая его; данными queue управляет согласованный protocol.",
             "en": "A successful post returns 1 and adds a permit; 0 reports failure. The consumer separately calls wait to take a permit or wait; a coordinated protocol manages queue data."
@@ -5483,7 +5483,7 @@
             "ru": "Dyad инициализирован, streams созданы, callbacks зарегистрированы. Callback — функция, которую library вызывает при событии.",
             "en": "Dyad is initialized, streams exist, and callbacks are registered. A callback is a function the library invokes when an event occurs."
           },
-          "code": "net.dyad\\dyad_update()",
+          "code": "net.dyad\\dyad_init()\nstream :@net.dyad\\dyad_Stream net.dyad\\dyad_newStream()\nnet.dyad\\dyad_update()",
           "explanation": {
             "ru": "Update обслуживает события. Долгая работа внутри callback задержит другие события того же loop; async не означает автоматически parallel.",
             "en": "Update services events. Long work inside a callback delays other events on that loop; async does not automatically mean parallel."
@@ -7630,7 +7630,7 @@
             "ru": "Все чтения закончены; root — исходный owning root, а item лишь заимствован из его дерева.",
             "en": "All reads have finished; root is the original owning root, while item is merely borrowed from its tree."
           },
-          "code": "document.json\\cjson\\Delete(root)",
+          "code": "root :@document.json\\cjson\\cJSON document.json\\CreateObject()\ndocument.json\\cjson\\Delete(root)",
           "explanation": {
             "ru": "Удаление root освобождает принадлежащие ему children. Item после этого недействителен; удалять его отдельно как второй owner нельзя.",
             "en": "Deleting root releases the children it owns. Item becomes invalid afterwards; do not delete it separately as a second owner."
@@ -8257,7 +8257,7 @@
             "ru": "writer — cmp_ctx_t с настроенным write callback и живым output buffer.",
             "en": "writer is a cmp_ctx_t with a configured write callback and a live output buffer."
           },
-          "code": "document.binary\\cmp\\cmp_write_array(writer 2)",
+          "code": "file :@Standard\\File Standard\\tmpfile()\nwriter :document.binary\\cmp\\cmp_ctx_t\ndocument.binary\\cmp_init(@writer file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())\ndocument.binary\\cmp\\cmp_write_array(@writer 2)",
           "explanation": {
             "ru": "Вызов записывает header array из двух элементов. Сами два значения ещё не записаны; возврат сообщает, удалось ли передать header.",
             "en": "The call writes a header for a two-element array. The two values have not yet been written; the return value reports whether the header was written."
@@ -8288,7 +8288,7 @@
             "ru": "Для writer уже успешно записан header array длины 2.",
             "en": "A two-element array header was successfully written through writer."
           },
-          "code": "document.binary\\cmp\\cmp_write_u32(writer 42)\ndocument.binary\\cmp\\cmp_write_u32(writer 7)",
+          "code": "file :@Standard\\File Standard\\tmpfile()\nwriter :document.binary\\cmp\\cmp_ctx_t\ndocument.binary\\cmp_init(@writer file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())\ndocument.binary\\cmp\\cmp_write_array(@writer 2)\ndocument.binary\\cmp\\cmp_write_u32(@writer 42)\ndocument.binary\\cmp\\cmp_write_u32(@writer 7)",
           "explanation": {
             "ru": "Проверив успех обоих вызовов, получаем MessagePack array [42,7]. В wire format, последовательности передаваемых bytes, есть type markers, поэтому это не простая копия двух C integers.",
             "en": "After checking both results, the MessagePack array is [42,7]. Its wire format, the transmitted byte representation, contains type markers rather than a raw copy of two C integers."
@@ -8319,7 +8319,7 @@
             "ru": "reader настроен на тот же MessagePack stream; header уже прочитан. value указывает на writable uint32_t.",
             "en": "reader is configured for the same MessagePack stream; its array header has been consumed. value points to a writable uint32_t."
           },
-          "code": "document.binary\\cmp\\cmp_read_u32(reader value)",
+          "code": "file :@Standard\\File Standard\\tmpfile()\nreader :document.binary\\cmp\\cmp_ctx_t\nvalue :uint32_t 0\ndocument.binary\\cmp_init(@reader file CmpNative.readerCallback() CmpNative.skipCallback() CmpNative.writerCallback())\ndocument.binary\\cmp\\cmp_read_u32(@reader @value)",
           "explanation": {
             "ru": "Первое значение становится 42 только при успешном чтении. Ошибка type или конец input не должны превращаться в «успешный ноль».",
             "en": "The first value becomes 42 only on a successful read. A type mismatch or end of input must not turn into a “successful zero”."
@@ -9611,7 +9611,7 @@
             "ru": "root — разобранный XML element `<sky><moon name=\"Io\"/></sky>`; child_name — C string moon.",
             "en": "root is the parsed XML element `<sky><moon name=\"Io\"/></sky>`; child_name is the C string moon."
           },
-          "code": "document.markup\\ezxml\\ezxml_child(root child_name)",
+          "code": "source :[]char \"<sky><moon name=\\\"Io\\\"/></sky>\\0\"\nchild_name :[]char \"moon\\0\"\nroot :document.markup\\ezxml\\ezxml_t document.markup\\ezxml_parse_str(@source[0] Standard\\strlen(@source[0]))\ndocument.markup\\ezxml\\ezxml_child(root @child_name[0])",
           "explanation": {
             "ru": "Lookup возвращает первый подходящий child или null. Это один шаг по дереву, а не исполнение XPath expression.",
             "en": "The lookup returns the first matching child or null. It is one tree step, not evaluation of an XPath expression."
@@ -9642,7 +9642,7 @@
             "ru": "moon — ненулевой child из предыдущего шага; attribute_name — C string name.",
             "en": "moon is the non-null child from the previous step; attribute_name is the C string name."
           },
-          "code": "document.markup\\ezxml\\ezxml_attr(moon attribute_name)",
+          "code": "source :[]char \"<sky><moon name=\\\"Io\\\"/></sky>\\0\"\nchild_name :[]char \"moon\\0\"\nattribute_name :[]char \"name\\0\"\nroot :document.markup\\ezxml\\ezxml_t document.markup\\ezxml_parse_str(@source[0] Standard\\strlen(@source[0]))\nmoon :document.markup\\ezxml\\ezxml_t document.markup\\ezxml_child(root @child_name[0])\ndocument.markup\\ezxml\\ezxml_attr(moon @attribute_name[0])",
           "explanation": {
             "ru": "Возвращённая строка содержит Io. Это borrowed view, доступ к данным дерева; её нельзя сохранять после уничтожения соответствующего XML document.",
             "en": "The returned string contains Io. It is a borrowed view into the tree; do not retain it after destroying the corresponding XML document."
@@ -9673,7 +9673,7 @@
             "ru": "root — handle, возвращённый parser; проверка ошибок выполняется до использования содержимого дерева.",
             "en": "root is the handle returned by the parser; error checking happens before tree contents are used."
           },
-          "code": "document.markup\\ezxml\\ezxml_error(root)",
+          "code": "source :[]char \"<sky><moon name=\\\"Io\\\"/></sky>\\0\"\nroot :document.markup\\ezxml\\ezxml_t document.markup\\ezxml_parse_str(@source[0] Standard\\strlen(@source[0]))\ndocument.markup\\ezxml\\ezxml_error(root)",
           "explanation": {
             "ru": "Diagnostic объясняет проблему разбора. Пустая diagnostic string означает отсутствие parser error, но не подтверждает schema или бизнес-правила.",
             "en": "The diagnostic describes a parsing problem. An empty diagnostic string means no parser error, not successful schema or business-rule validation."
@@ -10244,7 +10244,7 @@
             "ru": "source — C string `<ul><li>Io<li>Europa</ul>`. Gumbo использует правила HTML parsing.",
             "en": "source is the C string `<ul><li>Io<li>Europa</ul>`. Gumbo applies HTML parsing rules."
           },
-          "code": "document.markup\\gumbo\\gumbo_parse(source)",
+          "code": "source :[]char \"<ul><li>Io<li>Europa</ul>\\0\"\noutput :@document.markup\\gumbo\\GumboOutput document.markup\\gumbo_parse(@source[0])",
           "explanation": {
             "ru": "В дереве у ul будут два li siblings, соседних elements. Отсутствие отдельных `</li>` здесь не означает вложение Europa внутрь Io.",
             "en": "The tree gives ul two li siblings, neighbouring elements. Missing individual `</li>` tags here do not nest Europa inside Io."
@@ -10306,7 +10306,7 @@
             "ru": "output — ранее возвращённый GumboOutput; options указывает на те же default options, с которыми выполнялся gumbo_parse.",
             "en": "output is the previously returned GumboOutput; options points to the same default options used by gumbo_parse."
           },
-          "code": "document.markup\\gumbo\\gumbo_destroy_output(options output)",
+          "code": "source :[]char \"<ul><li>Io<li>Europa</ul>\\0\"\noutput :@document.markup\\gumbo\\GumboOutput document.markup\\gumbo_parse(@source[0])\noptions :@document.markup\\gumbo\\GumboOptions GumboNative.defaultOptions()\ndocument.markup\\gumbo_destroy_output(options output)",
           "explanation": {
             "ru": "После уничтожения output сохранённые pointers на nodes недействительны. HTML parser не является browser: этот вызов не завершает CSS layout или JavaScript execution.",
             "en": "Saved node pointers become invalid after output is destroyed. An HTML parser is not a browser; this call does not finish CSS layout or JavaScript execution."
@@ -10953,7 +10953,7 @@
             "ru": "source содержит шесть bytes *moon*; output_callback принимает output chunks, userdata — его живой context.",
             "en": "source contains the six bytes *moon*; output_callback receives output chunks, and userdata is its live context."
           },
-          "code": "document.markup\\md4c\\md_html(source 6 output_callback userdata 0 0)",
+          "code": "source :[]char \"*moon*\\0\"\nMd4cNative.OutputBuffer: output\ndocument.markup\\md4c\\md_html(@source[0] 6 Md4cNative.outputCallback() @output 0 0)",
           "explanation": {
             "ru": "MD4C выдаёт HTML с em внутри paragraph. Output может приходить несколькими chunks: callback использует их длины, не предполагая одну NUL-terminated string.",
             "en": "MD4C emits HTML with em inside a paragraph. Output may arrive in multiple chunks; the callback uses their lengths rather than assuming one NUL-terminated string."
@@ -10984,7 +10984,7 @@
             "ru": "source содержит восемь bytes `*moon*`, включая два backticks; callback и userdata настроены как выше.",
             "en": "source contains the eight bytes `*moon*`, including two backticks; callback and userdata are configured as above."
           },
-          "code": "document.markup\\md4c\\md_html(source 8 output_callback userdata 0 0)",
+          "code": "source :[]char \"`*moon*`\\0\"\nMd4cNative.OutputBuffer: output\ndocument.markup\\md4c\\md_html(@source[0] 8 Md4cNative.outputCallback() @output 0 0)",
           "explanation": {
             "ru": "Теперь *moon* оказывается внутри code span, фрагмента inline code. Внутренние звёздочки видны читателю и не обозначают emphasis.",
             "en": "Now *moon* belongs to a code span, an inline-code fragment. Its asterisks remain visible instead of marking emphasis."
@@ -11750,7 +11750,7 @@
             "ru": "pdf и page — созданные PDFGen document и page; label — C string Moon; colour — выбранный PDFGen colour.",
             "en": "pdf and page are an initialized PDFGen document and page; label is the C string Moon; colour is a chosen PDFGen colour."
           },
-          "code": "document.pdf\\pdfgen\\pdf_add_text(pdf page label 12.0 50.0 20.0 colour)",
+          "code": "pdf :@document.pdf\\pdfgen\\struct_pdf_doc document.pdf\\pdf_create(200 100 0)\npage :@document.pdf\\pdfgen\\struct_pdf_object document.pdf\\pdf_append_page(pdf)\nlabel :[]char \"Moon\\0\"\ndocument.pdf\\pdfgen\\pdf_add_text(pdf page @label[0] 12.0 50.0 20.0 PdfgenNative.PDF_BLACK())",
           "explanation": {
             "ru": "Текст размера 12 размещается в coordinates (50,20). Это элементы страницы в points, а не позиции characters в потоке текста.",
             "en": "Text at size 12 is positioned at coordinates (50,20). These are page positions measured in points, not character offsets in a text stream."
@@ -12543,7 +12543,7 @@
             "ru": "sheet — открытый XLSXIO read handle; приложение обходит worksheet по rows.",
             "en": "sheet is an open XLSXIO read handle; the application traverses a worksheet by rows."
           },
-          "code": "document.sheet\\xlsxio\\xlsxioread_sheet_next_row(sheet)",
+          "code": "writer :document.sheet\\xlsxio\\xlsxiowriter document.sheet\\xlsxiowrite_open(\"values.xlsx\" \"Measures\")\ndocument.sheet\\xlsxiowrite_add_cell_int(writer 12)\ndocument.sheet\\xlsxiowrite_next_row(writer)\ndocument.sheet\\xlsxiowrite_close(writer)\nreader :document.sheet\\xlsxio\\xlsxioreader document.sheet\\xlsxioread_open(\"values.xlsx\")\nsheet :document.sheet\\xlsxio\\xlsxioreadersheet document.sheet\\xlsxioread_sheet_open(reader \"Measures\" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_row(sheet)",
           "explanation": {
             "ru": "Ненулевой результат сообщает, что доступна следующая row. Параметры пропуска пустых cells выбирают заранее: они влияют на сохранение column positions.",
             "en": "A nonzero result means another row is available. Choose empty-cell skipping options beforehand; they affect preservation of column positions."
@@ -12574,7 +12574,7 @@
             "ru": "Следующая cell содержит 12; amount указывает на writable int64_t.",
             "en": "The next cell contains 12; amount points to a writable int64_t."
           },
-          "code": "document.sheet\\xlsxio\\xlsxioread_sheet_next_cell_int(sheet amount)",
+          "code": "writer :document.sheet\\xlsxio\\xlsxiowriter document.sheet\\xlsxiowrite_open(\"values.xlsx\" \"Measures\")\ndocument.sheet\\xlsxiowrite_add_cell_int(writer 12)\ndocument.sheet\\xlsxiowrite_next_row(writer)\ndocument.sheet\\xlsxiowrite_close(writer)\nreader :document.sheet\\xlsxio\\xlsxioreader document.sheet\\xlsxioread_open(\"values.xlsx\")\nsheet :document.sheet\\xlsxio\\xlsxioreadersheet document.sheet\\xlsxioread_sheet_open(reader \"Measures\" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_row(sheet)\namount :int64_t 0\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_cell_int(sheet @amount)",
           "explanation": {
             "ru": "После проверки успеха amount получает 12. Прикладной смысл — количество, номер или часть даты — задаётся schema таблицы, а не самим integer type.",
             "en": "After checking success, amount holds 12. Whether it means a quantity, identifier or part of a date comes from the table’s schema, not the integer type."
@@ -12605,7 +12605,7 @@
             "ru": "text_out указывает на writable variable text типа XLSXIOCHAR pointer. Показан путь успешного чтения: между read и free приложение использует полученную text.",
             "en": "text_out points to the writable XLSXIOCHAR pointer variable text. This is the successful-read path: the application uses the returned text between read and free."
           },
-          "code": "document.sheet\\xlsxio\\xlsxioread_sheet_next_cell_string(sheet text_out)\ndocument.sheet\\xlsxio\\xlsxioread_free(text)",
+          "code": "reader :document.sheet\\xlsxio\\xlsxioreader document.sheet\\xlsxioread_open(\"values.xlsx\")\nsheet :document.sheet\\xlsxio\\xlsxioreadersheet document.sheet\\xlsxioread_sheet_open(reader \"Measures\" XlsxioNative.XLSXIOREAD_SKIP_EMPTY_ROWS())\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_row(sheet)\ntext :@char 0\ndocument.sheet\\xlsxio\\xlsxioread_sheet_next_cell_string(sheet @text)\ndocument.sheet\\xlsxio\\xlsxioread_free(text)",
           "explanation": {
             "ru": "String освобождается после использования. Освобождение не выполняют для неуспешного чтения, а borrowed pointers на characters не сохраняют дольше строки.",
             "en": "Release the string after use. Do not free a failed read result, and do not retain borrowed character pointers beyond the string’s lifetime."
@@ -13975,7 +13975,7 @@
             "ru": "tar — открытый для записи microtar handle; name — C string moon.txt. Payload будет состоять из пяти bytes hello.",
             "en": "tar is an open microtar write handle; name is the C string moon.txt. The payload will contain the five bytes hello."
           },
-          "code": "archive.microtar\\mtar_write_file_header(tar name 5)",
+          "code": "tar :archive.microtar\\mtar_t\nname :[]char \"moon.txt\\0\"\narchive.microtar\\mtar_open(@tar \"notes.tar\" \"w\")\narchive.microtar\\mtar_write_file_header(@tar @name[0] 5)",
           "explanation": {
             "ru": "Header сохраняет имя и длину payload. Значение 5 относится к содержимому файла, а не ко всему размеру archive.",
             "en": "The header records the name and payload length. The number 5 describes file contents, not the complete archive size."
@@ -14006,7 +14006,7 @@
             "ru": "Предыдущий header записан успешно; payload указывает на пять bytes hello.",
             "en": "The preceding header was written successfully; payload points to the five bytes hello."
           },
-          "code": "archive.microtar\\mtar_write_data(tar payload 5)",
+          "code": "tar :archive.microtar\\mtar_t\npayload :[]char \"hello\"\narchive.microtar\\mtar_open(@tar \"notes.tar\" \"w\")\narchive.microtar\\mtar_write_file_header(@tar \"moon.txt\" 5)\narchive.microtar\\mtar_write_data(@tar @payload[0] 5)",
           "explanation": {
             "ru": "После успеха записано ровно заявленное содержимое. Tar дополняет запись до границы block; padding не является частью извлекаемого hello.",
             "en": "On success the declared contents have been written. Tar pads the entry to a block boundary; padding is not part of the extracted hello."
@@ -14037,7 +14037,7 @@
             "ru": "Все tar members уже записаны успешно; новых файлов не будет.",
             "en": "All tar members have been written successfully; no further files will be added."
           },
-          "code": "archive.microtar\\mtar_finalize(tar)",
+          "code": "tar :archive.microtar\\mtar_t\npayload :[]char \"hello\"\narchive.microtar\\mtar_open(@tar \"notes.tar\" \"w\")\narchive.microtar\\mtar_write_file_header(@tar \"moon.txt\" 5)\narchive.microtar\\mtar_write_data(@tar @payload[0] 5)\narchive.microtar\\mtar_finalize(@tar)",
           "explanation": {
             "ru": "Finalize добавляет завершающие blocks. Затем проверяют результат и отдельно закрывают handle; формирование конца archive и освобождение ресурса — разные шаги.",
             "en": "Finalize appends end blocks. Check the result, then close the handle separately; marking the archive end and releasing the resource are different steps."
@@ -14608,7 +14608,7 @@
             "ru": "data содержит bytes MOON, size = 4. Для нового Adler-32 берётся initial value 1.",
             "en": "data contains the bytes MOON, with size = 4. A new Adler-32 uses initial value 1."
           },
-          "code": "archive.zlib\\adler32(1 data 4)",
+          "code": "data :[]uchar [77 79 79 78]\narchive.zlib\\adler32(1 @data[0] 4)",
           "explanation": {
             "ru": "Результат — checksum этих четырёх bytes. Продолжение получает этот результат как первый аргумент и следующие bytes как второй.",
             "en": "The result is the checksum of these four bytes. To continue, pass that result as the first argument and the next bytes as the second."
@@ -14639,7 +14639,7 @@
             "ru": "data содержит те же четыре bytes MOON. Для нового zlib CRC-32 initial value равен 0.",
             "en": "data contains the same four bytes MOON. A new zlib CRC-32 uses initial value 0."
           },
-          "code": "archive.zlib\\crc32(0 data 4)",
+          "code": "data :[]uchar [77 79 79 78]\narchive.zlib\\crc32(0 @data[0] 4)",
           "explanation": {
             "ru": "Здесь initial value отличается от Adler-32. Algorithm и параметры — часть checksum contract; одинаковая длина результата не делает algorithms взаимозаменяемыми.",
             "en": "Its initial value differs from Adler-32. Algorithm and parameters belong to the checksum contract; equal result width does not make algorithms interchangeable."
@@ -14670,7 +14670,7 @@
             "ru": "first_crc — CRC-32 bytes MO; second_crc — CRC-32 bytes ON. Вторая часть имеет длину 2.",
             "en": "first_crc is the CRC-32 of MO; second_crc is the CRC-32 of ON. The second part has length 2."
           },
-          "code": "archive.zlib\\crc32_combine(first_crc second_crc 2)",
+          "code": "[]uchar:\n    first := [77 79]\n    second := [79 78]\nfirst_crc :archive.zlib\\uLong archive.zlib\\crc32(0 @first[0] 2)\nsecond_crc :archive.zlib\\uLong archive.zlib\\crc32(0 @second[0] 2)\narchive.zlib\\crc32_combine(first_crc second_crc 2)",
           "explanation": {
             "ru": "Итог равен CRC-32 последовательности MOON. Нужны порядок частей и длина второй: простое XOR двух checksums не выполняет эту задачу.",
             "en": "The result equals CRC-32 of MOON. Part order and the second part’s length matter; simply XORing the two checksums does not perform this operation."
@@ -15309,7 +15309,7 @@
             "ru": "path содержит /sky/./moon.txt; output — writable buffer на 64 bytes; style — UNIX.",
             "en": "path contains /sky/./moon.txt; output is a writable 64-byte buffer; the style is UNIX."
           },
-          "code": "os.path\\cwalk\\cwk_path_normalize(path output 64)",
+          "code": "path :[]char \"/sky/./moon.txt\\0\"\noutput :@char Standard\\malloc(64)\nos.path\\cwk_path_set_style(CwalkNative.CWK_STYLE_UNIX())\nos.path\\cwk_path_normalize(@path[0] output 64)",
           "explanation": {
             "ru": "Получается /sky/moon.txt. Это lexical normalization: преобразование записи. Разрешение symbolic links и проверка доступа требуют обращения к filesystem.",
             "en": "The result is /sky/moon.txt. This is lexical normalization, a spelling transformation. Resolving symbolic links and checking access require filesystem operations."
@@ -15864,7 +15864,7 @@
             "ru": "db — открытый SQLite connection; sql — C string SELECT name FROM moons WHERE radius > ?1. stmt_out и tail_out указывают на writable output variables.",
             "en": "db is an open SQLite connection; sql is the C string SELECT name FROM moons WHERE radius > ?1. stmt_out and tail_out point to writable output variables."
           },
-          "code": "db.sql\\sqlite3\\prepare_v2(db sql -1 stmt_out tail_out)",
+          "code": "connection :@db.sql\\sqlite3\\sqlite3 0\nstmt_out :@db.sql\\sqlite3\\sqlite3_stmt 0\ntail_out :@char 0\nsql :[]char \"SELECT name FROM moons WHERE radius > ?1\\0\"\ndb.sql\\open(\":memory:\" @connection)\ndb.sql\\sqlite3\\prepare_v2(connection @sql[0] -1 @stmt_out @tail_out)",
           "explanation": {
             "ru": "После успешной подготовки stmt_out содержит statement handle. Placeholder ?1 остаётся местом для value; SQL grammar уже разобрана.",
             "en": "After successful preparation, stmt_out holds the statement handle. The ?1 placeholder remains a slot for a value; the SQL grammar has already been parsed."
@@ -15895,7 +15895,7 @@
             "ru": "stmt — успешно подготовленный statement из предыдущего примера. Первый parameter имеет index 1.",
             "en": "stmt is the successfully prepared statement from the previous example. The first parameter has index 1."
           },
-          "code": "db.sql\\sqlite3\\bind_int(stmt 1 100)",
+          "code": "connection :@db.sql\\sqlite3\\sqlite3 0\nstmt :@db.sql\\sqlite3\\sqlite3_stmt 0\ntail_out :@char 0\nsql :[]char \"SELECT name FROM moons WHERE radius > ?1\\0\"\ndb.sql\\open(\":memory:\" @connection)\ndb.sql\\sqlite3\\prepare_v2(connection @sql[0] -1 @stmt @tail_out)\ndb.sql\\sqlite3\\bind_int(stmt 1 100)",
           "explanation": {
             "ru": "Число 100 становится значением условия radius > ?1. Binding передаёт value; он не превращает это число в новый fragment SQL text.",
             "en": "The number 100 becomes the value in radius > ?1. Binding passes a value rather than turning the number into a new SQL-text fragment."
@@ -15926,7 +15926,7 @@
             "ru": "stmt подготовлен, binding успешен. Один вызов делает один шаг выполнения.",
             "en": "stmt is prepared and binding succeeded. One call takes one execution step."
           },
-          "code": "db.sql\\sqlite3\\step(stmt)",
+          "code": "connection :@db.sql\\sqlite3\\sqlite3 0\nstmt :@db.sql\\sqlite3\\sqlite3_stmt 0\ntail_out :@char 0\nsql :[]char \"SELECT name FROM moons WHERE radius > ?1\\0\"\ndb.sql\\open(\":memory:\" @connection)\ndb.sql\\sqlite3\\prepare_v2(connection @sql[0] -1 @stmt @tail_out)\ndb.sql\\sqlite3\\bind_int(stmt 1 100)\ndb.sql\\sqlite3\\step(stmt)",
           "explanation": {
             "ru": "SQLITE_ROW означает доступную row; SQLITE_DONE — завершение; прочие результаты проверяют как status. После окончания statement освобождают через finalize.",
             "en": "SQLITE_ROW means a row is available; SQLITE_DONE means completion; inspect other results as status values. Finalize the statement after finishing."
@@ -18018,7 +18018,7 @@
             "ru": "file_id — открытый netCDF dataset; name — C string temperature; variable_out указывает на writable int.",
             "en": "file_id is an open netCDF dataset; name is the C string temperature; variable_out points to a writable int."
           },
-          "code": "document.netcdf\\netcdf\\nc_inq_varid(file_id name variable_out)",
+          "code": "file_id :int 0\nvariable_out :int 0\nname :[]char \"temperature\\0\"\ndocument.netcdf\\nc_open(\"readings.nc\" NetcdfNative.NC_NOWRITE() @file_id)\ndocument.netcdf\\nc_inq_varid(file_id @name[0] @variable_out)",
           "explanation": {
             "ru": "При успехе получаем variable_id. Identifier даёт доступ к variable, но не сообщает её units, порядок dimensions или missing-value convention.",
             "en": "Success supplies variable_id. The identifier locates a variable without explaining its units, dimension order or missing-value convention."
@@ -18080,7 +18080,7 @@
             "ru": "Все reads закончены; file_id больше не понадобится.",
             "en": "All reads are finished and file_id is no longer needed."
           },
-          "code": "document.netcdf\\netcdf\\nc_close(file_id)",
+          "code": "file_id :int 0\ndocument.netcdf\\nc_open(\"readings.nc\" NetcdfNative.NC_NOWRITE() @file_id)\ndocument.netcdf\\nc_close(file_id)",
           "explanation": {
             "ru": "После успешного close identifier недействителен. Уже скопированные в caller-owned output числа могут жить дольше dataset; pointers во внутреннее состояние — нет.",
             "en": "After successful close the identifier is invalid. Numbers already copied into caller-owned output can outlive the dataset; pointers into internal state cannot."
@@ -18807,7 +18807,7 @@
             "ru": "payload содержит четыре bytes PING. Flags 0 выбирают обычный packet без флага reliable.",
             "en": "payload contains the four bytes PING. Flags 0 select an ordinary packet without the reliable flag."
           },
-          "code": "net.enet\\enet_packet_create(payload 4 0)",
+          "code": "payload :[]uchar [80 73 78 71]\nnet.enet\\enet_packet_create(@payload[0] 4 0)",
           "explanation": {
             "ru": "Проверенный ненулевой result — packet. Граница этого message задана library; её нельзя автоматически переносить на произвольный TCP stream.",
             "en": "A checked non-null result is a packet. The library defines this message boundary; an arbitrary TCP stream does not inherit it."
@@ -22872,10 +22872,10 @@
             "en": "Encrypt a message and bind its header"
           },
           "lead": {
-            "ru": "key и nonce — готовые native buffers на 32 и 24 bytes; nonce новый для этого key. tag вмещает 16 bytes, ciphertext — message_size bytes. header — открытые associated data, данные, подлинность которых тоже проверяется.",
-            "en": "key and nonce are prepared 32- and 24-byte native buffers; nonce is fresh for this key. tag holds 16 bytes and ciphertext holds message_size bytes. header is public associated data, whose authenticity is checked too."
+            "ru": "Сначала появляются сами buffers. key занимает 32 bytes, nonce — 24 bytes, и для этого key он новый. header — 4 открытых bytes, message — 14 bytes открытого текста. ciphertext и tag — места для результата, 14 и 16 bytes. В вызов идут адреса этих buffers, а 4 и 14 — их длины.",
+            "en": "The buffers come first. key holds 32 bytes and nonce holds 24 bytes, fresh for this key. header is 4 public bytes and message is 14 bytes of plaintext. ciphertext and tag are the result storage, 14 and 16 bytes. The call receives their addresses; 4 and 14 are their lengths."
           },
-          "code": "crypto.monocypher\\crypto_aead_lock(ciphertext tag key nonce header header_size plaintext message_size)",
+          "code": "key :[32]uint8_t\nnonce :[24]uint8_t\ntag :[16]uint8_t\n[]uint8_t:\n    header := [1 0 2 0]\n    message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]\n[14]uint8_t: ciphertext\ni :size_t 0\nwhile: i < 32\n    key[i] := i\n    i += 1\ni := 0\nwhile: i < 24\n    nonce[i] := 80 + i\n    i += 1\ncrypto.monocypher\\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)",
           "explanation": {
             "ru": "Получаются ciphertext и authentication tag. Header не шифруется, но его изменение будет обнаружено при проверке вместе с message.",
             "en": "The call produces ciphertext and an authentication tag. The header is not encrypted, but altering it is detected when verifying the message."
@@ -22903,10 +22903,10 @@
             "en": "Accept plaintext only after verification"
           },
           "lead": {
-            "ru": "key, nonce, header, tag и ciphertext относятся к одному сообщению; plaintext — writable buffer нужного размера. Фрагмент находится в операции с результатом int и возвращает ненулевой status при отказе.",
-            "en": "key, nonce, header, tag and ciphertext belong to one message; plaintext is writable storage of the required size. The surrounding operation returns int and propagates nonzero status on failure."
+            "ru": "Проверка использует те же key, nonce и header, которыми сообщение запечатали, плюс полученные tag и ciphertext. plaintext — пустой buffer той же длины, что и message. status — результат int: 0 значит, что проверка прошла.",
+            "en": "Verification uses the same key, nonce and header that sealed the message, plus the tag and ciphertext just produced. plaintext is an empty buffer of the message length. status is the int result: 0 means the check passed."
           },
-          "code": "status :int crypto.monocypher\\crypto_aead_unlock(plaintext tag key nonce header header_size ciphertext message_size)\nif: status != 0\n    return: status",
+          "code": "key :[32]uint8_t\nnonce :[24]uint8_t\ntag :[16]uint8_t\n[]uint8_t:\n    header := [1 0 2 0]\n    message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]\n[14]uint8_t: ciphertext plaintext\ni :size_t 0\nwhile: i < 32\n    key[i] := i\n    i += 1\ni := 0\nwhile: i < 24\n    nonce[i] := 80 + i\n    i += 1\ncrypto.monocypher\\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)\nstatus :int crypto.monocypher\\crypto_aead_unlock(@plaintext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14)\nif: status != 0\n    return: status",
           "explanation": {
             "ru": "Дальше операция идёт только при status = 0: проверка подлинности прошла. При любом другом результате она завершается, не используя plaintext как данные сообщения.",
             "en": "The operation continues only when status = 0, after successful authentication. Any other result ends the operation before plaintext is used as message data."
@@ -22934,10 +22934,10 @@
             "en": "Wipe an unneeded secret copy"
           },
           "lead": {
-            "ru": "key — принадлежащий caller writable buffer на 32 bytes; все cryptographic operations с этой copy завершены.",
-            "en": "key is a caller-owned writable 32-byte buffer; all cryptographic operations using this copy have finished."
+            "ru": "Стирается конкретная copy. key — тот же массив из 32 bytes, который только что участвовал в вызове. 32 в wipe — длина этого массива, не «какой-нибудь ключ».",
+            "en": "One concrete copy is cleared. key is the same 32-byte array that the call just used. The 32 passed to wipe is that array's length, not an unspecified key."
           },
-          "code": "crypto.monocypher\\crypto_wipe(key 32)",
+          "code": "key :[32]uint8_t\ni :size_t 0\nwhile: i < 32\n    key[i] := i\n    i += 1\ncrypto.monocypher\\crypto_wipe(@key[0] 32)",
           "explanation": {
             "ru": "Wipe очищает указанный buffer. Другие copies key, если они существовали, требуют собственного lifetime management: очистка одной области не находит их автоматически.",
             "en": "Wipe clears the specified buffer. Other key copies, if any, need their own lifetime management; clearing one region does not find them automatically."
@@ -25219,7 +25219,7 @@
             "ru": "key — тот же writable buffer на 32 bytes; эта copy больше не нужна.",
             "en": "key is the same writable 32-byte buffer; this copy is no longer needed."
           },
-          "code": "crypto.libsodium\\memzero(key 32)",
+          "code": "key :[32]uchar\ni :uint 0\nwhile: i < 32\n    key[i] := i\n    i += 1\ncrypto.libsodium\\memzero(@key[0] 32)",
           "explanation": {
             "ru": "Очищается выбранная область. Временные copies и logs не исчезают от этого вызова; удобнее не создавать лишних copies secret material.",
             "en": "The specified region is cleared. Temporary copies and logs do not disappear because of this call; avoid unnecessary copies of secret material."

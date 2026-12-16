@@ -657,7 +657,8 @@ HTML parsing constructs the DOM, Document Object Model, using rules for tags, im
 source is the C string `<ul><li>Io<li>Europa</ul>`. Gumbo applies HTML parsing rules.
 
 ```lmx
-document.markup\gumbo\gumbo_parse(source)
+source :[]char "<ul><li>Io<li>Europa</ul>\0"
+output :@document.markup\gumbo\GumboOutput document.markup\gumbo_parse(@source[0])
 ```
 
 The tree gives ul two li siblings, neighbouring elements. Missing individual `</li>` tags here do not nest Europa inside Io.
@@ -697,7 +698,10 @@ The CSS cascade chooses final style rules from those that match; layout combines
 output is the previously returned GumboOutput; options points to the same default options used by gumbo_parse.
 
 ```lmx
-document.markup\gumbo\gumbo_destroy_output(options output)
+source :[]char "<ul><li>Io<li>Europa</ul>\0"
+output :@document.markup\gumbo\GumboOutput document.markup\gumbo_parse(@source[0])
+options :@document.markup\gumbo\GumboOptions GumboNative.defaultOptions()
+document.markup\gumbo_destroy_output(options output)
 ```
 
 Saved node pointers become invalid after output is destroyed. An HTML parser is not a browser; this call does not finish CSS layout or JavaScript execution.

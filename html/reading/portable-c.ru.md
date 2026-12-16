@@ -366,7 +366,8 @@ C string заканчивается NUL byte: он указывает конец
 word указывает на C string «orbit»: пять ASCII bytes и завершающий NUL byte.
 
 ```lmx
-text.ea_libc\lmx_ea_strlen(word)
+word :[]char "orbit"
+text.ea_libc\lmx_ea_strlen(@word[0])
 ```
 
 Длина равна 5, хотя buffer занимает хотя бы 6 bytes. Эта операция не считает Unicode graphemes — воспринимаемые читателем символы.
@@ -384,6 +385,9 @@ NUL хранится отдельно от пяти учитываемых bytes
 src указывает на первые четыре bytes ABCD; dst — на следующий byte того же writable buffer ABCDE.
 
 ```lmx
+buffer :[]char "ABCDE"
+src :@char @buffer[0]
+dst :@char @buffer[1]
 os.memory\ea_libc\lmx_ea_memmove(dst src 4)
 ```
 

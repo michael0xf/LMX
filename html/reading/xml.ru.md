@@ -104,7 +104,10 @@ XPath описывает выбор узлов по структуре и усл
 root — разобранный XML element `<sky><moon name="Io"/></sky>`; child_name — C string moon.
 
 ```lmx
-document.markup\ezxml\ezxml_child(root child_name)
+source :[]char "<sky><moon name=\"Io\"/></sky>\0"
+child_name :[]char "moon\0"
+root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] Standard\strlen(@source[0]))
+document.markup\ezxml\ezxml_child(root @child_name[0])
 ```
 
 Lookup возвращает первый подходящий child или null. Это один шаг по дереву, а не исполнение XPath expression.
@@ -122,7 +125,12 @@ Child lookup выбирает прямого child, а не произвольн
 moon — ненулевой child из предыдущего шага; attribute_name — C string name.
 
 ```lmx
-document.markup\ezxml\ezxml_attr(moon attribute_name)
+source :[]char "<sky><moon name=\"Io\"/></sky>\0"
+child_name :[]char "moon\0"
+attribute_name :[]char "name\0"
+root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] Standard\strlen(@source[0]))
+moon :document.markup\ezxml\ezxml_t document.markup\ezxml_child(root @child_name[0])
+document.markup\ezxml\ezxml_attr(moon @attribute_name[0])
 ```
 
 Возвращённая строка содержит Io. Это borrowed view, доступ к данным дерева; её нельзя сохранять после уничтожения соответствующего XML document.
@@ -144,6 +152,8 @@ XML Schema и RELAX NG описывают допустимую структур�
 root — handle, возвращённый parser; проверка ошибок выполняется до использования содержимого дерева.
 
 ```lmx
+source :[]char "<sky><moon name=\"Io\"/></sky>\0"
+root :document.markup\ezxml\ezxml_t document.markup\ezxml_parse_str(@source[0] Standard\strlen(@source[0]))
 document.markup\ezxml\ezxml_error(root)
 ```
 

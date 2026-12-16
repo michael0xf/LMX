@@ -310,6 +310,7 @@ A parse tree is the tree built by the parser. A lookup provides access to part o
 All reads have finished; root is the original owning root, while item is merely borrowed from its tree.
 
 ```lmx
+root :@document.json\cjson\cJSON document.json\CreateObject()
 document.json\cjson\Delete(root)
 ```
 

@@ -306,6 +306,7 @@ Parse tree — дерево, построенное parser. Lookup возвра�
 Все чтения закончены; root — исходный owning root, а item лишь заимствован из его дерева.
 
 ```lmx
+root :@document.json\cjson\cJSON document.json\CreateObject()
 document.json\cjson\Delete(root)
 ```
 

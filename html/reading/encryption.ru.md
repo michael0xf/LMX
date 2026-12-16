@@ -138,10 +138,25 @@ AEAD, Authenticated Encryption with Associated Data, объединяет confid
 
 ### Зашифровать message и связать header
 
-key и nonce — готовые native buffers на 32 и 24 bytes; nonce новый для этого key. tag вмещает 16 bytes, ciphertext — message_size bytes. header — открытые associated data, данные, подлинность которых тоже проверяется.
+Сначала появляются сами buffers. key занимает 32 bytes, nonce — 24 bytes, и для этого key он новый. header — 4 открытых bytes, message — 14 bytes открытого текста. ciphertext и tag — места для результата, 14 и 16 bytes. В вызов идут адреса этих buffers, а 4 и 14 — их длины.
 
 ```lmx
-crypto.monocypher\crypto_aead_lock(ciphertext tag key nonce header header_size plaintext message_size)
+key :[32]uint8_t
+nonce :[24]uint8_t
+tag :[16]uint8_t
+[]uint8_t:
+    header := [1 0 2 0]
+    message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
+[14]uint8_t: ciphertext
+i :size_t 0
+while: i < 32
+    key[i] := i
+    i += 1
+i := 0
+while: i < 24
+    nonce[i] := 80 + i
+    i += 1
+crypto.monocypher\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
 ```
 
 Получаются ciphertext и authentication tag. Header не шифруется, но его изменение будет обнаружено при проверке вместе с message.
@@ -156,10 +171,26 @@ crypto.monocypher\crypto_aead_lock(ciphertext tag key nonce header header_size p
 
 ### Принять plaintext только после проверки
 
-key, nonce, header, tag и ciphertext относятся к одному сообщению; plaintext — writable buffer нужного размера. Фрагмент находится в операции с результатом int и возвращает ненулевой status при отказе.
+Проверка использует те же key, nonce и header, которыми сообщение запечатали, плюс полученные tag и ciphertext. plaintext — пустой buffer той же длины, что и message. status — результат int: 0 значит, что проверка прошла.
 
 ```lmx
-status :int crypto.monocypher\crypto_aead_unlock(plaintext tag key nonce header header_size ciphertext message_size)
+key :[32]uint8_t
+nonce :[24]uint8_t
+tag :[16]uint8_t
+[]uint8_t:
+    header := [1 0 2 0]
+    message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
+[14]uint8_t: ciphertext plaintext
+i :size_t 0
+while: i < 32
+    key[i] := i
+    i += 1
+i := 0
+while: i < 24
+    nonce[i] := 80 + i
+    i += 1
+crypto.monocypher\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
+status :int crypto.monocypher\crypto_aead_unlock(@plaintext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14)
 if: status != 0
     return: status
 ```
@@ -180,10 +211,15 @@ AES и ChaCha20 обозначают разные encryption primitives; без�
 
 ### Стереть больше не нужную secret copy
 
-key — принадлежащий caller writable buffer на 32 bytes; все cryptographic operations с этой copy завершены.
+Стирается конкретная copy. key — тот же массив из 32 bytes, который только что участвовал в вызове. 32 в wipe — длина этого массива, не «какой-нибудь ключ».
 
 ```lmx
-crypto.monocypher\crypto_wipe(key 32)
+key :[32]uint8_t
+i :size_t 0
+while: i < 32
+    key[i] := i
+    i += 1
+crypto.monocypher\crypto_wipe(@key[0] 32)
 ```
 
 Wipe очищает указанный buffer. Другие copies key, если они существовали, требуют собственного lifetime management: очистка одной области не находит их автоматически.

@@ -407,9 +407,9 @@ This excerpt initializes mp_int and a text buffer.
 ```lmx
 value :number.bigint\libtommath\mp_int
 text :[32]char
-Standard\assert(number.bigint\init(@value) = LibTomMathNative\okay())
-Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative\okay())
-Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+Standard\assert(number.bigint\init(@value) = LibTomMathNative.okay())
+Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative.okay())
+Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative.okay())
 Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
 ```
 
@@ -441,10 +441,10 @@ Its decimal representation needs 31 digits plus a terminating buffer byte.
 a, b and sum are allocated with mp_rat_alloc; text holds 32 bytes.
 
 ```lmx
-Standard\assert(number.bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
-Standard\assert(number.bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
-Standard\assert(number.bigint\mp_rat_add(a b sum) = ImathNative\okay())
-Standard\assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
+Standard\assert(number.bigint\mp_rat_set_value(a 1 6) = ImathNative.okay())
+Standard\assert(number.bigint\mp_rat_set_value(b 1 3) = ImathNative.okay())
+Standard\assert(number.bigint\mp_rat_add(a b sum) = ImathNative.okay())
+Standard\assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative.okay())
 Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
 ```
 
@@ -469,8 +469,8 @@ The greatest common divisor, GCD, helps reduce fractions: 1/6 + 1/3 = 1/2. The l
 value is initialized and text has 32 bytes.
 
 ```lmx
-Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative\okay())
-Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative.okay())
+Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative.okay())
 Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
 number.bigint\clear(@value)
 ```

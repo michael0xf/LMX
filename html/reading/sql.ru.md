@@ -427,7 +427,12 @@ Prepared statement — разобранный query с местами для п�
 db — открытый SQLite connection; sql — C string SELECT name FROM moons WHERE radius > ?1. stmt_out и tail_out указывают на writable output variables.
 
 ```lmx
-db.sql\sqlite3\prepare_v2(db sql -1 stmt_out tail_out)
+connection :@db.sql\sqlite3\sqlite3 0
+stmt_out :@db.sql\sqlite3\sqlite3_stmt 0
+tail_out :@char 0
+sql :[]char "SELECT name FROM moons WHERE radius > ?1\0"
+db.sql\open(":memory:" @connection)
+db.sql\sqlite3\prepare_v2(connection @sql[0] -1 @stmt_out @tail_out)
 ```
 
 После успешной подготовки stmt_out содержит statement handle. Placeholder ?1 остаётся местом для value; SQL grammar уже разобрана.
@@ -445,6 +450,12 @@ Grammar фиксируется при prepare, а значение приход�
 stmt — успешно подготовленный statement из предыдущего примера. Первый parameter имеет index 1.
 
 ```lmx
+connection :@db.sql\sqlite3\sqlite3 0
+stmt :@db.sql\sqlite3\sqlite3_stmt 0
+tail_out :@char 0
+sql :[]char "SELECT name FROM moons WHERE radius > ?1\0"
+db.sql\open(":memory:" @connection)
+db.sql\sqlite3\prepare_v2(connection @sql[0] -1 @stmt @tail_out)
 db.sql\sqlite3\bind_int(stmt 1 100)
 ```
 
@@ -467,6 +478,13 @@ Transaction объединяет изменения в одну принимае
 stmt подготовлен, binding успешен. Один вызов делает один шаг выполнения.
 
 ```lmx
+connection :@db.sql\sqlite3\sqlite3 0
+stmt :@db.sql\sqlite3\sqlite3_stmt 0
+tail_out :@char 0
+sql :[]char "SELECT name FROM moons WHERE radius > ?1\0"
+db.sql\open(":memory:" @connection)
+db.sql\sqlite3\prepare_v2(connection @sql[0] -1 @stmt @tail_out)
+db.sql\sqlite3\bind_int(stmt 1 100)
 db.sql\sqlite3\step(stmt)
 ```
 

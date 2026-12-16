@@ -325,7 +325,7 @@ The WAV writer uses mono 8 kHz 16-bit PCM; samples are [−1000,0,1000,2000].
 ```lmx
 Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
 Standard\assert(audio.dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
-Standard\assert(audio.dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+Standard\assert(audio.dr_wav\drwav_uninit(@writer) = DrWavNative.DRWAV_SUCCESS())
 Standard\assert(audio.dr_wav\drwav_init_memory(@reader bytes size 0))
 Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
 Standard\assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
@@ -363,8 +363,8 @@ The output has room for six mono frames.
 samples :[]short [10 20 30 40]
 output :[6]short
 buffer :audio.miniaudio\ma_audio_buffer_ref
-Standard\assert(audio.miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
-Standard\assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
+Standard\assert(audio.miniaudio\ma_audio_buffer_ref_init(MiniaudioNative.ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative.MA_SUCCESS())
+Standard\assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative.MA_TRUE()) = 6)
 ```
 
 Looping produces 10, 20, 30, 40, 10, 20.

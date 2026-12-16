@@ -243,6 +243,8 @@ An event loop selects ready events and calls their handlers. It does not run all
 Dyad is initialized, streams exist, and callbacks are registered. A callback is a function the library invokes when an event occurs.
 
 ```lmx
+net.dyad\dyad_init()
+stream :@net.dyad\dyad_Stream net.dyad\dyad_newStream()
 net.dyad\dyad_update()
 ```
 

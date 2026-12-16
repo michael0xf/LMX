@@ -135,10 +135,10 @@ svgSource contains a 10 × 20 rectangle at (1, 2) in a 100 × 50 SVG.
 ```lmx
 diagram :@image.svg\libsvgtiny\struct_svgtiny_diagram image.svg\svgtiny_create()
 Standard\assert(diagram != 0)
-Standard\assert(image.svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
+Standard\assert(image.svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative.svgtiny_OK())
 Standard\assert(diagram\width = 100 && diagram\height = 50 && diagram\shape_count = 1)
-Standard\assert(diagram\shape[0]\fill = SvgtinyNative\rgb(255, 0, 0))
-Standard\assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = SvgtinyNative\svgtiny_PATH_MOVE())
+Standard\assert(diagram\shape[0]\fill = SvgtinyNative.rgb(255, 0, 0))
+Standard\assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = SvgtinyNative.svgtiny_PATH_MOVE())
 ```
 
 The parser returns geometry and fill; no screen pixels are drawn yet.
@@ -200,7 +200,7 @@ contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
 tess :@geo.tessellation\libtess2\TESStesselator geo.tessellation\tessNewTess(0)
 Standard\assert(tess != 0)
 geo.tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
-Standard\assert(geo.tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
+Standard\assert(geo.tessellation\tessTesselate(tess LibTess2Native.oddWinding() LibTess2Native.polygonElements() 3 2 0))
 count :int geo.tessellation\tessGetElementCount(tess)
 Standard\assert(count = 2)
 ```

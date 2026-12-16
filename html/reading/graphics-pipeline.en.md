@@ -1854,8 +1854,8 @@ A mesh contains vertices and their connections. The small OBJ has three position
 JSON supplies one node translated by [2, 3, 4]; options are zeroed and matrix allocated.
 
 ```lmx
-Standard\assert(image.scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative\cgltf_result_success())
-Standard\assert(image.scene\cgltf_validate(data) = CgltfNative\cgltf_result_success() && data\nodes_count = 1)
+Standard\assert(image.scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative.cgltf_result_success())
+Standard\assert(image.scene\cgltf_validate(data) = CgltfNative.cgltf_result_success() && data\nodes_count = 1)
 image.scene\cgltf_node_transform_world(@(data\nodes[0]), @matrix[0])
 Standard\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)
 Standard\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)

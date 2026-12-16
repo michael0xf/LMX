@@ -239,6 +239,8 @@ Event loop выбирает готовые события и вызывает и
 Dyad инициализирован, streams созданы, callbacks зарегистрированы. Callback — функция, которую library вызывает при событии.
 
 ```lmx
+net.dyad\dyad_init()
+stream :@net.dyad\dyad_Stream net.dyad\dyad_newStream()
 net.dyad\dyad_update()
 ```
 

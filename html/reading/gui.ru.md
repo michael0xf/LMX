@@ -2259,9 +2259,9 @@ context :ui.microui\mu_Context
 ui.microui\mu_init(@context)
 ui.microui\mu_input_text(@context "hel")
 ui.microui\mu_input_text(@context "lo")
-ui.microui\mu_input_keydown(@context MicrouiNative\MU_KEY_SHIFT())
-ui.microui\mu_input_keydown(@context MicrouiNative\MU_KEY_CTRL())
-ui.microui\mu_input_keyup(@context MicrouiNative\MU_KEY_SHIFT())
+ui.microui\mu_input_keydown(@context MicrouiNative.MU_KEY_SHIFT())
+ui.microui\mu_input_keydown(@context MicrouiNative.MU_KEY_CTRL())
+ui.microui\mu_input_keyup(@context MicrouiNative.MU_KEY_SHIFT())
 ```
 
 Text становится hello; Ctrl остаётся held, а Shift отпущен.

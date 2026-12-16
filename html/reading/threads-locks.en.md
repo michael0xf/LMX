@@ -336,7 +336,8 @@ A semaphore stores the number of available permits. A producer adds a permit aft
 available points to a semaphore, a count of permits; the producer has finished preparing one item.
 
 ```lmx
-os.thread\cute_sync\cute_semaphore_post(available)
+available :os.thread\cute_sync\cute_semaphore_t os.thread\cute_sync\cute_semaphore_create(2)
+os.thread\cute_sync\cute_semaphore_post(@available)
 ```
 
 A successful post returns 1 and adds a permit; 0 reports failure. The consumer separately calls wait to take a permit or wait; a coordinated protocol manages queue data.

@@ -423,9 +423,9 @@ SoftFloat: the mode and flags are saved, flags cleared, and ties-to-even selecte
 a\v := 0x3ff0000000000000
 b\v := 0x3ca0000000000000
 sum := number.float\f64_add(a b)
-Standard\assert(sum\v = a\v && SoftFloatNative\exceptionFlags() = SoftFloatNative\inexactFlag())
-SoftFloatNative\setRoundingMode(old_mode)
-SoftFloatNative\setExceptionFlags(old_flags)
+Standard\assert(sum\v = a\v && SoftFloatNative.exceptionFlags() = SoftFloatNative.inexactFlag())
+SoftFloatNative.setRoundingMode(old_mode)
+SoftFloatNative.setExceptionFlags(old_flags)
 ```
 
 An ULP is the gap between adjacent values; 1 + 2⁻⁵³ rounds to 1 with Inexact.
@@ -483,7 +483,7 @@ Half precision uses 16-bit floating point to save storage at the cost of range a
 ctx and decDouble a, b, total are declared; text has 25 bytes.
 
 ```lmx
-number.decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
+number.decimal\decContextDefault(@ctx DecNumberNative.decimal64Context())
 number.decimal\decDoubleFromString(@a "0.10" @ctx)
 number.decimal\decDoubleFromString(@b "0.20" @ctx)
 number.decimal\decDoubleAdd(@total @a @b @ctx)

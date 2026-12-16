@@ -275,7 +275,7 @@ A=[0,1]², B=[3,4]², query=[0.5,1.5]²; tree и callback готовы.
 Standard\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
 Standard\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
 Standard\assert(geo.rtree_count(tree) = 2)
-geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative.collectMatchedIds() @result[0])
 Standard\assert(result[0] = 1 && result[1] = 7)
 geo.rtree_free(tree)
 ```
@@ -308,11 +308,11 @@ geo.rtree_free(tree)
 cell, parent и text buffer уже объявлены.
 
 ```lmx
-Standard\assert(geo.stringToH3("8928308280fffff" @cell) = H3Native\success())
+Standard\assert(geo.stringToH3("8928308280fffff" @cell) = H3Native.success())
 Standard\assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)
-Standard\assert(geo.cellToParent(cell 7 @parent) = H3Native\success())
+Standard\assert(geo.cellToParent(cell 7 @parent) = H3Native.success())
 Standard\assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)
-Standard\assert(geo.h3ToString(parent @text[0] 17) = H3Native\success())
+Standard\assert(geo.h3ToString(parent @text[0] 17) = H3Native.success())
 Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
 ```
 

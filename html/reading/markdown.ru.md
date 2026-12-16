@@ -90,7 +90,9 @@ Inline parsing разбирает emphasis, links и code spans внутри т�
 source содержит шесть bytes *moon*; output_callback принимает output chunks, userdata — его живой context.
 
 ```lmx
-document.markup\md4c\md_html(source 6 output_callback userdata 0 0)
+source :[]char "*moon*\0"
+Md4cNative.OutputBuffer: output
+document.markup\md4c\md_html(@source[0] 6 Md4cNative.outputCallback() @output 0 0)
 ```
 
 MD4C выдаёт HTML с em внутри paragraph. Output может приходить несколькими chunks: callback использует их длины, не предполагая одну NUL-terminated string.
@@ -108,7 +110,9 @@ Reader видит выделенное moon, а не сами delimiters.
 source содержит восемь bytes `*moon*`, включая два backticks; callback и userdata настроены как выше.
 
 ```lmx
-document.markup\md4c\md_html(source 8 output_callback userdata 0 0)
+source :[]char "`*moon*`\0"
+Md4cNative.OutputBuffer: output
+document.markup\md4c\md_html(@source[0] 8 Md4cNative.outputCallback() @output 0 0)
 ```
 
 Теперь *moon* оказывается внутри code span, фрагмента inline code. Внутренние звёздочки видны читателю и не обозначают emphasis.

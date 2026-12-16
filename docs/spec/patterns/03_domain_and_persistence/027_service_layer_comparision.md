@@ -21,7 +21,7 @@ Checkout:
         account\debit(amount := amount)
         repository\save(account := account)
     execute:
-        db\atomic(@body)
+        db.atomic(@body)
 ```
 
 `atomic` принимает адрес `body` и вызывает метод до возврата из `execute`. Входы общей шапки заполняются значениями активного вызова. `load` даёт свежую копию счёта. `debit` проверяет сумму, затем `save` сохраняет результат.

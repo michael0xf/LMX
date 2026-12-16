@@ -1285,12 +1285,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\qoi\\qoi_encode",
+              "symbol": "image.qoi\\qoi_encode",
               "line": 70639
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\qoi\\qoi_decode",
+              "symbol": "image.qoi\\qoi_decode",
               "line": 70624
             }
           ]
@@ -1320,7 +1320,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\lodepng_decode32",
+              "symbol": "image.lodepng_decode32",
               "line": 69383
             }
           ]
@@ -1350,17 +1350,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\olive\\olivec_canvas",
+              "symbol": "image.olive\\olivec_canvas",
               "line": 70495
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\olive\\olivec_fill",
+              "symbol": "image.olive\\olivec_fill",
               "line": 70439
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\olive\\olivec_rect",
+              "symbol": "image.olive\\olivec_rect",
               "line": 70413
             }
           ]
@@ -2171,7 +2171,7 @@
             "ru": "svgSource содержит rectangle (1, 2), размер 10 × 20 внутри SVG 100 × 50.",
             "en": "svgSource contains a 10 × 20 rectangle at (1, 2) in a 100 × 50 SVG."
           },
-          "code": "diagram :@image.svg\\libsvgtiny\\struct_svgtiny_diagram image.svg\\svgtiny_create()\nStandard\\assert(diagram != 0)\nStandard\\assert(image.svg\\svgtiny_parse(diagram, @svgSource[0], Standard\\strlen(@svgSource[0]), \"file:///rectangle.svg\", 100, 50) = SvgtinyNative\\svgtiny_OK())\nStandard\\assert(diagram\\width = 100 && diagram\\height = 50 && diagram\\shape_count = 1)\nStandard\\assert(diagram\\shape[0]\\fill = SvgtinyNative\\rgb(255, 0, 0))\nStandard\\assert(diagram\\shape[0]\\path_length > 0 && diagram\\shape[0]\\path[0] = SvgtinyNative\\svgtiny_PATH_MOVE())",
+          "code": "diagram :@image.svg\\libsvgtiny\\struct_svgtiny_diagram image.svg\\svgtiny_create()\nStandard\\assert(diagram != 0)\nStandard\\assert(image.svg\\svgtiny_parse(diagram, @svgSource[0], Standard\\strlen(@svgSource[0]), \"file:///rectangle.svg\", 100, 50) = SvgtinyNative.svgtiny_OK())\nStandard\\assert(diagram\\width = 100 && diagram\\height = 50 && diagram\\shape_count = 1)\nStandard\\assert(diagram\\shape[0]\\fill = SvgtinyNative.rgb(255, 0, 0))\nStandard\\assert(diagram\\shape[0]\\path_length > 0 && diagram\\shape[0]\\path[0] = SvgtinyNative.svgtiny_PATH_MOVE())",
           "explanation": {
             "ru": "Parser возвращает geometry и fill; screen pixels здесь ещё не рисуются.",
             "en": "The parser returns geometry and fill; no screen pixels are drawn yet."
@@ -2186,12 +2186,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\svg\\svgtiny_create",
+              "symbol": "image.svg\\svgtiny_create",
               "line": 76906
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\svg\\svgtiny_parse",
+              "symbol": "image.svg\\svgtiny_parse",
               "line": 76896
             }
           ]
@@ -2221,17 +2221,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\olive\\olivec_canvas",
+              "symbol": "image.olive\\olivec_canvas",
               "line": 70495
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\olive\\olivec_fill",
+              "symbol": "image.olive\\olivec_fill",
               "line": 70439
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\olive\\olivec_rect",
+              "symbol": "image.olive\\olivec_rect",
               "line": 70413
             }
           ]
@@ -2246,7 +2246,7 @@
             "ru": "Contour перечисляет четыре угла square 2 × 2.",
             "en": "The contour lists four corners of a 2 × 2 square."
           },
-          "code": "contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]\ntess :@geo.tessellation\\libtess2\\TESStesselator geo.tessellation\\tessNewTess(0)\nStandard\\assert(tess != 0)\ngeo.tessellation\\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)\nStandard\\assert(geo.tessellation\\tessTesselate(tess LibTess2Native\\oddWinding() LibTess2Native\\polygonElements() 3 2 0))\ncount :int geo.tessellation\\tessGetElementCount(tess)\nStandard\\assert(count = 2)",
+          "code": "contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]\ntess :@geo.tessellation\\libtess2\\TESStesselator geo.tessellation\\tessNewTess(0)\nStandard\\assert(tess != 0)\ngeo.tessellation\\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)\nStandard\\assert(geo.tessellation\\tessTesselate(tess LibTess2Native.oddWinding() LibTess2Native.polygonElements() 3 2 0))\ncount :int geo.tessellation\\tessGetElementCount(tess)\nStandard\\assert(count = 2)",
           "explanation": {
             "ru": "Tessellator возвращает две triangles; полная программа также проверяет суммарную площадь 4.",
             "en": "The tessellator returns two triangles; the full example also checks total area 4."
@@ -2261,22 +2261,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\tessellation\\tessNewTess",
+              "symbol": "geo.tessellation\\tessNewTess",
               "line": 5403
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\tessellation\\tessAddContour",
+              "symbol": "geo.tessellation\\tessAddContour",
               "line": 5354
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\tessellation\\tessTesselate",
+              "symbol": "geo.tessellation\\tessTesselate",
               "line": 5391
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\tessellation\\tessGetElementCount",
+              "symbol": "geo.tessellation\\tessGetElementCount",
               "line": 5428
             }
           ]
@@ -3319,12 +3319,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\scene\\fast_obj_read",
+              "symbol": "image.scene\\fast_obj_read",
               "line": 71575
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\scene\\fast_obj_destroy",
+              "symbol": "image.scene\\fast_obj_destroy",
               "line": 71599
             }
           ]
@@ -3339,7 +3339,7 @@
             "ru": "JSON задаёт один node с translation [2, 3, 4]; options обнулены, matrix выделена.",
             "en": "JSON supplies one node translated by [2, 3, 4]; options are zeroed and matrix allocated."
           },
-          "code": "Standard\\assert(image.scene\\cgltf_parse(@options, @json[0], Standard\\strlen(@json[0]), @data) = CgltfNative\\cgltf_result_success())\nStandard\\assert(image.scene\\cgltf_validate(data) = CgltfNative\\cgltf_result_success() && data\\nodes_count = 1)\nimage.scene\\cgltf_node_transform_world(@(data\\nodes[0]), @matrix[0])\nStandard\\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)\nStandard\\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)\nimage.scene\\cgltf_free(data)",
+          "code": "Standard\\assert(image.scene\\cgltf_parse(@options, @json[0], Standard\\strlen(@json[0]), @data) = CgltfNative.cgltf_result_success())\nStandard\\assert(image.scene\\cgltf_validate(data) = CgltfNative.cgltf_result_success() && data\\nodes_count = 1)\nimage.scene\\cgltf_node_transform_world(@(data\\nodes[0]), @matrix[0])\nStandard\\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)\nStandard\\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)\nimage.scene\\cgltf_free(data)",
           "explanation": {
             "ru": "World matrix содержит translation в элементах 12, 13 и 14.",
             "en": "The world matrix stores translation in elements 12, 13 and 14."
@@ -3354,22 +3354,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\scene\\cgltf_parse",
+              "symbol": "image.scene\\cgltf_parse",
               "line": 71097
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\scene\\cgltf_validate",
+              "symbol": "image.scene\\cgltf_validate",
               "line": 71157
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\scene\\cgltf_node_transform_world",
+              "symbol": "image.scene\\cgltf_node_transform_world",
               "line": 71032
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\scene\\cgltf_free",
+              "symbol": "image.scene\\cgltf_free",
               "line": 71166
             }
           ]
@@ -3399,17 +3399,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\mat4x4_translate",
+              "symbol": "math.linear\\mat4x4_translate",
               "line": 33116
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\mat4x4_mul_vec4",
+              "symbol": "math.linear\\mat4x4_mul_vec4",
               "line": 33601
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\mat4x4_invert",
+              "symbol": "math.linear\\mat4x4_invert",
               "line": 33195
             }
           ]
@@ -4406,22 +4406,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\linmath\\vec3_sub",
+              "symbol": "math.linear\\linmath\\vec3_sub",
               "line": 25681
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\vec3_len",
+              "symbol": "math.linear\\vec3_len",
               "line": 33735
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\linmath\\vec3_norm",
+              "symbol": "math.linear\\linmath\\vec3_norm",
               "line": 26166
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\linmath\\vec3_scale",
+              "symbol": "math.linear\\linmath\\vec3_scale",
               "line": 20642
             }
           ]
@@ -4451,22 +4451,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\linmath\\vec3_sub",
+              "symbol": "math.linear\\linmath\\vec3_sub",
               "line": 25681
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\vec3_mul_cross",
+              "symbol": "math.linear\\vec3_mul_cross",
               "line": 33550
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\vec3_len",
+              "symbol": "math.linear\\vec3_len",
               "line": 33735
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\linmath\\vec3_norm",
+              "symbol": "math.linear\\linmath\\vec3_norm",
               "line": 26166
             }
           ]
@@ -4496,17 +4496,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\linmath\\quat_rotate",
+              "symbol": "math.linear\\linmath\\quat_rotate",
               "line": 18111
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\quat_mul_vec3",
+              "symbol": "math.linear\\quat_mul_vec3",
               "line": 33483
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ]
@@ -5285,12 +5285,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\collision\\cute_c2\\c2CircletoCircle",
+              "symbol": "geo.collision\\cute_c2\\c2CircletoCircle",
               "line": 198
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\collision\\cute_c2\\c2CircletoCircleManifold",
+              "symbol": "geo.collision\\cute_c2\\c2CircletoCircleManifold",
               "line": 612
             }
           ]
@@ -5320,32 +5320,32 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\collision\\ccdVec3Set",
+              "symbol": "geo.collision\\ccdVec3Set",
               "line": 1537
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\collision\\ccdVec3PointSegmentDist2",
+              "symbol": "geo.collision\\ccdVec3PointSegmentDist2",
               "line": 1639
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\collision\\ccdVec3X",
+              "symbol": "geo.collision\\ccdVec3X",
               "line": 1735
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\collision\\ccdVec3Y",
+              "symbol": "geo.collision\\ccdVec3Y",
               "line": 1740
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\collision\\ccdVec3Z",
+              "symbol": "geo.collision\\ccdVec3Z",
               "line": 1745
             }
           ]
@@ -5360,7 +5360,7 @@
             "ru": "Четыре угла задают square площадью 4.",
             "en": "Four corners describe a square of area 4."
           },
-          "code": "contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]\ntess :@geo.tessellation\\libtess2\\TESStesselator geo.tessellation\\tessNewTess(0)\nStandard\\assert(tess != 0)\ngeo.tessellation\\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)\nStandard\\assert(geo.tessellation\\tessTesselate(tess LibTess2Native\\oddWinding() LibTess2Native\\polygonElements() 3 2 0))\ncount :int geo.tessellation\\tessGetElementCount(tess)\nStandard\\assert(count = 2)",
+          "code": "contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]\ntess :@geo.tessellation\\libtess2\\TESStesselator geo.tessellation\\tessNewTess(0)\nStandard\\assert(tess != 0)\ngeo.tessellation\\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)\nStandard\\assert(geo.tessellation\\tessTesselate(tess LibTess2Native.oddWinding() LibTess2Native.polygonElements() 3 2 0))\ncount :int geo.tessellation\\tessGetElementCount(tess)\nStandard\\assert(count = 2)",
           "explanation": {
             "ru": "Две triangles описывают ту же область, без расчёта движения.",
             "en": "Two triangles describe the same region, without simulating motion."
@@ -5375,22 +5375,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\tessellation\\tessNewTess",
+              "symbol": "geo.tessellation\\tessNewTess",
               "line": 5403
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\tessellation\\tessAddContour",
+              "symbol": "geo.tessellation\\tessAddContour",
               "line": 5354
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\tessellation\\tessTesselate",
+              "symbol": "geo.tessellation\\tessTesselate",
               "line": 5391
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\tessellation\\tessGetElementCount",
+              "symbol": "geo.tessellation\\tessGetElementCount",
               "line": 5428
             }
           ]
@@ -6133,17 +6133,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\sprite\\cute_spritebatch\\spritebatch_push",
+              "symbol": "image.sprite\\cute_spritebatch\\spritebatch_push",
               "line": 73582
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\sprite\\cute_spritebatch\\spritebatch_flush",
+              "symbol": "image.sprite\\cute_spritebatch\\spritebatch_flush",
               "line": 73617
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\sprite\\cute_spritebatch\\spritebatch_term",
+              "symbol": "image.sprite\\cute_spritebatch\\spritebatch_term",
               "line": 73634
             }
           ]
@@ -6173,12 +6173,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\stbrp_init_target",
+              "symbol": "image.stbrp_init_target",
               "line": 75496
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\stbrp_pack_rects",
+              "symbol": "image.stbrp_pack_rects",
               "line": 75511
             }
           ]
@@ -6208,12 +6208,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\sprite\\cute_aseprite\\cute_aseprite_load_from_memory",
+              "symbol": "image.sprite\\cute_aseprite\\cute_aseprite_load_from_memory",
               "line": 73425
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\sprite\\cute_aseprite\\cute_aseprite_free",
+              "symbol": "image.sprite\\cute_aseprite\\cute_aseprite_free",
               "line": 73434
             }
           ]
@@ -7296,12 +7296,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/document.lm2",
-              "symbol": "document\\map\\cute_tiled\\cute_tiled_load_map_from_memory",
+              "symbol": "document.map\\cute_tiled\\cute_tiled_load_map_from_memory",
               "line": 66071
             },
             {
               "path": "docs/core_catalog/bindings/document.lm2",
-              "symbol": "document\\map\\cute_tiled\\cute_tiled_free_map",
+              "symbol": "document.map\\cute_tiled\\cute_tiled_free_map",
               "line": 66111
             }
           ]
@@ -7331,12 +7331,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\stbrp_init_target",
+              "symbol": "image.stbrp_init_target",
               "line": 75496
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\stbrp_pack_rects",
+              "symbol": "image.stbrp_pack_rects",
               "line": 75511
             }
           ]
@@ -7366,12 +7366,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\sdl\\GetRectIntersection",
+              "symbol": "image.sdl\\GetRectIntersection",
               "line": 72990
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\sdl\\HasRectIntersection",
+              "symbol": "image.sdl\\HasRectIntersection",
               "line": 73193
             }
           ]
@@ -8282,7 +8282,7 @@
             "ru": "Создаётся MicroUI context для событий из примера.",
             "en": "A MicroUI context is created for the example events."
           },
-          "code": "context :ui.microui\\mu_Context\nui.microui\\mu_init(@context)\nui.microui\\mu_input_text(@context \"hel\")\nui.microui\\mu_input_text(@context \"lo\")\nui.microui\\mu_input_keydown(@context MicrouiNative\\MU_KEY_SHIFT())\nui.microui\\mu_input_keydown(@context MicrouiNative\\MU_KEY_CTRL())\nui.microui\\mu_input_keyup(@context MicrouiNative\\MU_KEY_SHIFT())",
+          "code": "context :ui.microui\\mu_Context\nui.microui\\mu_init(@context)\nui.microui\\mu_input_text(@context \"hel\")\nui.microui\\mu_input_text(@context \"lo\")\nui.microui\\mu_input_keydown(@context MicrouiNative.MU_KEY_SHIFT())\nui.microui\\mu_input_keydown(@context MicrouiNative.MU_KEY_CTRL())\nui.microui\\mu_input_keyup(@context MicrouiNative.MU_KEY_SHIFT())",
           "explanation": {
             "ru": "Text становится hello; Ctrl остаётся held, а Shift отпущен.",
             "en": "The text becomes hello; Ctrl remains held and Shift is released."
@@ -8297,22 +8297,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\microui\\mu_init",
+              "symbol": "ui.microui\\mu_init",
               "line": 671
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\microui\\mu_input_text",
+              "symbol": "ui.microui\\mu_input_text",
               "line": 86
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\microui\\mu_input_keydown",
+              "symbol": "ui.microui\\mu_input_keydown",
               "line": 239
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\microui\\mu_input_keyup",
+              "symbol": "ui.microui\\mu_input_keyup",
               "line": 245
             }
           ]
@@ -8342,32 +8342,32 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\nuklear\\nk_str_init_fixed",
+              "symbol": "ui.nuklear\\nk_str_init_fixed",
               "line": 7301
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\nuklear\\nk_str_append_text_utf8",
+              "symbol": "ui.nuklear\\nk_str_append_text_utf8",
               "line": 7115
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\nuklear\\nk_str_len",
+              "symbol": "ui.nuklear\\nk_str_len",
               "line": 7851
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\nuklear\\nk_str_len_char",
+              "symbol": "ui.nuklear\\nk_str_len_char",
               "line": 7857
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\nuklear\\nk_str_delete_runes",
+              "symbol": "ui.nuklear\\nk_str_delete_runes",
               "line": 7238
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\nuklear\\nk_str_get_const",
+              "symbol": "ui.nuklear\\nk_str_get_const",
               "line": 7841
             }
           ]
@@ -8397,12 +8397,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\tinyfiledialogs\\tinyfd_getGlobalInt",
+              "symbol": "ui.tinyfiledialogs\\tinyfd_getGlobalInt",
               "line": 13415
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\tinyfiledialogs\\tinyfd_setGlobalInt",
+              "symbol": "ui.tinyfiledialogs\\tinyfd_setGlobalInt",
               "line": 13644
             }
           ]
@@ -9165,7 +9165,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
-              "symbol": "text\\font\\stbtt_GetFontVMetrics",
+              "symbol": "text.font\\stbtt_GetFontVMetrics",
               "line": 2312
             }
           ]
@@ -9195,7 +9195,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
-              "symbol": "text\\font\\stbtt_ScaleForPixelHeight",
+              "symbol": "text.font\\stbtt_ScaleForPixelHeight",
               "line": 1823
             }
           ]
@@ -9225,7 +9225,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/text.lm2",
-              "symbol": "text\\font\\stbtt_GetCodepointHMetrics",
+              "symbol": "text.font\\stbtt_GetCodepointHMetrics",
               "line": 2159
             }
           ]
@@ -10003,22 +10003,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\terminal\\libvterm\\vterm_new",
+              "symbol": "ui.terminal\\libvterm\\vterm_new",
               "line": 12277
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\terminal\\libvterm\\vterm_obtain_screen",
+              "symbol": "ui.terminal\\libvterm\\vterm_obtain_screen",
               "line": 12930
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\terminal\\libvterm\\vterm_screen_reset",
+              "symbol": "ui.terminal\\libvterm\\vterm_screen_reset",
               "line": 12413
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\terminal\\libvterm\\vterm_input_write",
+              "symbol": "ui.terminal\\libvterm\\vterm_input_write",
               "line": 12611
             }
           ]
@@ -10048,17 +10048,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\terminal\\libvterm\\vterm_state_get_cursorpos",
+              "symbol": "ui.terminal\\libvterm\\vterm_state_get_cursorpos",
               "line": 12899
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\terminal\\libvterm\\vterm_obtain_state",
+              "symbol": "ui.terminal\\libvterm\\vterm_obtain_state",
               "line": 12939
             },
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\terminal\\libvterm\\vterm_free",
+              "symbol": "ui.terminal\\libvterm\\vterm_free",
               "line": 12947
             }
           ]
@@ -10088,7 +10088,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/ui.lm2",
-              "symbol": "ui\\terminal\\isocline\\ic_next_char",
+              "symbol": "ui.terminal\\isocline\\ic_next_char",
               "line": 11188
             }
           ]
@@ -11508,7 +11508,7 @@
             "ru": "payload содержит текст; work и code выделены по qrcodegen_BUFFER_LEN_MAX.",
             "en": "payload contains text; work and code use qrcodegen_BUFFER_LEN_MAX storage."
           },
-          "code": "if: image.code\\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\\qrcodegen_Mask_0() 0) = 0\n    return: 1\nsize :int image.code\\qrcodegen_getSize(@code[0])\nif: size != 21 || image.code\\qrcodegen_getModule(@code[0] 0 0) = 0\n    return: 1\nif: image.code\\qrcodegen_getModule(@code[0] 1 1) != 0 || image.code\\qrcodegen_getModule(@code[0] 3 3) = 0\n    return: 1",
+          "code": "if: image.code\\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative.qrcodegen_Mask_0() 0) = 0\n    return: 1\nsize :int image.code\\qrcodegen_getSize(@code[0])\nif: size != 21 || image.code\\qrcodegen_getModule(@code[0] 0 0) = 0\n    return: 1\nif: image.code\\qrcodegen_getModule(@code[0] 1 1) != 0 || image.code\\qrcodegen_getModule(@code[0] 3 3) = 0\n    return: 1",
           "explanation": {
             "ru": "Проверяются размер и несколько modules finder pattern.",
             "en": "The checks inspect size and several finder-pattern modules."
@@ -11523,17 +11523,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\code\\qrcodegen_encodeText",
+              "symbol": "image.code\\qrcodegen_encodeText",
               "line": 1825
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\code\\qrcodegen_getSize",
+              "symbol": "image.code\\qrcodegen_getSize",
               "line": 1775
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\code\\qrcodegen_getModule",
+              "symbol": "image.code\\qrcodegen_getModule",
               "line": 1886
             }
           ]
@@ -11548,7 +11548,7 @@
             "ru": "data и code — разные buffers ёмкостью qrcodegen_BUFFER_LEN_MAX; первые 40 bytes data содержат payload.",
             "en": "data and code are separate qrcodegen_BUFFER_LEN_MAX-capacity buffers; the first forty data bytes hold the payload."
           },
-          "code": "if: image.code\\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\\qrcodegen_Mask_1() 0) = 0\n    return: 1\nif: image.code\\qrcodegen_getSize(@code[0]) != 29\n    return: 1",
+          "code": "if: image.code\\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative.qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative.qrcodegen_Mask_1() 0) = 0\n    return: 1\nif: image.code\\qrcodegen_getSize(@code[0]) != 29\n    return: 1",
           "explanation": {
             "ru": "Encoder выбирает 29 × 29 modules; data используется как scratch и изменяется во время вызова.",
             "en": "The encoder selects 29 × 29 modules; data is writable scratch and changes during the call."
@@ -11563,12 +11563,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\code\\qrcodegen_encodeBinary",
+              "symbol": "image.code\\qrcodegen_encodeBinary",
               "line": 1958
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\code\\qrcodegen_getSize",
+              "symbol": "image.code\\qrcodegen_getSize",
               "line": 1775
             }
           ]
@@ -11583,7 +11583,7 @@
             "ru": "input содержит шесть bytes box-42.",
             "en": "input contains the six bytes box-42."
           },
-          "code": "encoder :@image.barcode\\libdmtx\\DmtxEncode image.barcode\\dmtxEncodeCreate()\nStandard\\assert(encoder != 0)\nStandard\\assert(image.barcode\\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\\DmtxFalse()) = DmtxNative\\DmtxPass())\ndecoder :@image.barcode\\libdmtx\\DmtxDecode image.barcode\\dmtxDecodeCreate(encoder\\image, 1)\nStandard\\assert(decoder != 0)",
+          "code": "encoder :@image.barcode\\libdmtx\\DmtxEncode image.barcode\\dmtxEncodeCreate()\nStandard\\assert(encoder != 0)\nStandard\\assert(image.barcode\\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative.DmtxFalse()) = DmtxNative.DmtxPass())\ndecoder :@image.barcode\\libdmtx\\DmtxDecode image.barcode\\dmtxDecodeCreate(encoder\\image, 1)\nStandard\\assert(decoder != 0)",
           "explanation": {
             "ru": "Data Matrix создаёт собственный symbol; полный пример читает его обратно.",
             "en": "Data Matrix creates its own symbol; the full example decodes it back."
@@ -11598,17 +11598,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\barcode\\dmtxEncodeCreate",
+              "symbol": "image.barcode\\dmtxEncodeCreate",
               "line": 1057
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\barcode\\dmtxEncodeDataMatrix",
+              "symbol": "image.barcode\\dmtxEncodeDataMatrix",
               "line": 729
             },
             {
               "path": "docs/core_catalog/bindings/image.lm2",
-              "symbol": "image\\barcode\\dmtxDecodeCreate",
+              "symbol": "image.barcode\\dmtxDecodeCreate",
               "line": 771
             }
           ]
@@ -12560,7 +12560,7 @@
             "ru": "WAV writer настроен на PCM mono, 8000 Hz, 16-bit; samples = [−1000,0,1000,2000].",
             "en": "The WAV writer uses mono 8 kHz 16-bit PCM; samples are [−1000,0,1000,2000]."
           },
-          "code": "Standard\\assert(audio.dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nStandard\\assert(audio.dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nStandard\\assert(audio.dr_wav\\drwav_uninit(@writer) = DrWavNative\\DRWAV_SUCCESS())\nStandard\\assert(audio.dr_wav\\drwav_init_memory(@reader bytes size 0))\nStandard\\assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nStandard\\assert(audio.dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nStandard\\assert(Standard\\memcmp(@samples[0] @restored[0] 8) = 0)",
+          "code": "Standard\\assert(audio.dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nStandard\\assert(audio.dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nStandard\\assert(audio.dr_wav\\drwav_uninit(@writer) = DrWavNative.DRWAV_SUCCESS())\nStandard\\assert(audio.dr_wav\\drwav_init_memory(@reader bytes size 0))\nStandard\\assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nStandard\\assert(audio.dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nStandard\\assert(Standard\\memcmp(@samples[0] @restored[0] 8) = 0)",
           "explanation": {
             "ru": "Четыре frames занимают восемь PCM bytes; WAV header сюда не входит.",
             "en": "Four frames occupy eight PCM bytes, excluding the WAV header."
@@ -12575,27 +12575,27 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_wav\\drwav_init_memory_write",
+              "symbol": "audio.dr_wav\\drwav_init_memory_write",
               "line": 4126
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_wav\\drwav_write_pcm_frames",
+              "symbol": "audio.dr_wav\\drwav_write_pcm_frames",
               "line": 3610
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_wav\\drwav_uninit",
+              "symbol": "audio.dr_wav\\drwav_uninit",
               "line": 4334
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_wav\\drwav_init_memory",
+              "symbol": "audio.dr_wav\\drwav_init_memory",
               "line": 3384
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_wav\\drwav_read_pcm_frames_s16",
+              "symbol": "audio.dr_wav\\drwav_read_pcm_frames_s16",
               "line": 3680
             }
           ]
@@ -12610,7 +12610,7 @@
             "ru": "Output имеет место для шести mono frames.",
             "en": "The output has room for six mono frames."
           },
-          "code": "samples :[]short [10 20 30 40]\noutput :[6]short\nbuffer :audio.miniaudio\\ma_audio_buffer_ref\nStandard\\assert(audio.miniaudio\\ma_audio_buffer_ref_init(MiniaudioNative\\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\\MA_SUCCESS())\nStandard\\assert(audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\\MA_TRUE()) = 6)",
+          "code": "samples :[]short [10 20 30 40]\noutput :[6]short\nbuffer :audio.miniaudio\\ma_audio_buffer_ref\nStandard\\assert(audio.miniaudio\\ma_audio_buffer_ref_init(MiniaudioNative.ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative.MA_SUCCESS())\nStandard\\assert(audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative.MA_TRUE()) = 6)",
           "explanation": {
             "ru": "Loop даёт 10, 20, 30, 40, 10, 20.",
             "en": "Looping produces 10, 20, 30, 40, 10, 20."
@@ -12625,12 +12625,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\miniaudio\\ma_audio_buffer_ref_init",
+              "symbol": "audio.miniaudio\\ma_audio_buffer_ref_init",
               "line": 40131
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\miniaudio\\ma_audio_buffer_ref_read_pcm_frames",
+              "symbol": "audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames",
               "line": 43963
             }
           ]
@@ -12660,7 +12660,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_mp3\\drmp3dec_f32_to_s16",
+              "symbol": "audio.dr_mp3\\drmp3dec_f32_to_s16",
               "line": 2279
             }
           ]
@@ -13764,7 +13764,7 @@
             "ru": "Подготовлены PCM16 mono samples [−1000,0,1000,2000], 8 kHz.",
             "en": "The prepared data is mono PCM16 [−1000,0,1000,2000] at 8 kHz."
           },
-          "code": "Standard\\assert(audio.dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nStandard\\assert(audio.dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nStandard\\assert(audio.dr_wav\\drwav_uninit(@writer) = DrWavNative\\DRWAV_SUCCESS())\nStandard\\assert(audio.dr_wav\\drwav_init_memory(@reader bytes size 0))\nStandard\\assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nStandard\\assert(audio.dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nStandard\\assert(Standard\\memcmp(@samples[0] @restored[0] 8) = 0)",
+          "code": "Standard\\assert(audio.dr_wav\\drwav_init_memory_write(@writer @bytes @size @format 0))\nStandard\\assert(audio.dr_wav\\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)\nStandard\\assert(audio.dr_wav\\drwav_uninit(@writer) = DrWavNative.DRWAV_SUCCESS())\nStandard\\assert(audio.dr_wav\\drwav_init_memory(@reader bytes size 0))\nStandard\\assert(reader\\channels = 1 && reader\\sampleRate = 8000 && reader\\totalPCMFrameCount = 4)\nStandard\\assert(audio.dr_wav\\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)\nStandard\\assert(Standard\\memcmp(@samples[0] @restored[0] 8) = 0)",
           "explanation": {
             "ru": "Writer и reader сохраняют все восемь bytes исходного PCM.",
             "en": "The writer and reader preserve all eight original PCM bytes."
@@ -13779,27 +13779,27 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_wav\\drwav_init_memory_write",
+              "symbol": "audio.dr_wav\\drwav_init_memory_write",
               "line": 4126
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_wav\\drwav_write_pcm_frames",
+              "symbol": "audio.dr_wav\\drwav_write_pcm_frames",
               "line": 3610
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_wav\\drwav_uninit",
+              "symbol": "audio.dr_wav\\drwav_uninit",
               "line": 4334
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_wav\\drwav_init_memory",
+              "symbol": "audio.dr_wav\\drwav_init_memory",
               "line": 3384
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_wav\\drwav_read_pcm_frames_s16",
+              "symbol": "audio.dr_wav\\drwav_read_pcm_frames_s16",
               "line": 3680
             }
           ]
@@ -13829,17 +13829,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_flac\\drflac_open_memory",
+              "symbol": "audio.dr_flac\\drflac_open_memory",
               "line": 1596
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_flac\\drflac_read_pcm_frames_s16",
+              "symbol": "audio.dr_flac\\drflac_read_pcm_frames_s16",
               "line": 1926
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_flac\\drflac_close",
+              "symbol": "audio.dr_flac\\drflac_close",
               "line": 2007
             }
           ]
@@ -13869,7 +13869,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dr_mp3\\drmp3dec_f32_to_s16",
+              "symbol": "audio.dr_mp3\\drmp3dec_f32_to_s16",
               "line": 2279
             }
           ]
@@ -14549,7 +14549,7 @@
             "ru": "SystemsFixtures содержит MIDI с одной нотой.",
             "en": "SystemsFixtures contains MIDI with one note."
           },
-          "code": "first :@audio.TinySoundFont\\tml_message audio.TinySoundFont\\tml_load_memory(@(SystemsFixtures\\midi[0]) length(SystemsFixtures\\midi))\nStandard\\assert(first != 0 && first\\type = TinySoundFontNative\\TML_NOTE_ON() && first\\time = 0)\nStandard\\assert(first\\data\\bytes\\first\\key = 60 && first\\data\\bytes\\second\\velocity = 100)\nStandard\\assert(first\\next != 0 && first\\next\\type = TinySoundFontNative\\TML_NOTE_OFF() && first\\next\\time = 500)\nStandard\\assert(first\\next\\data\\bytes\\first\\key = 60 && first\\next\\next = 0)",
+          "code": "first :@audio.TinySoundFont\\tml_message audio.TinySoundFont\\tml_load_memory(@(SystemsFixtures\\midi[0]) length(SystemsFixtures\\midi))\nStandard\\assert(first != 0 && first\\type = TinySoundFontNative.TML_NOTE_ON() && first\\time = 0)\nStandard\\assert(first\\data\\bytes\\first\\key = 60 && first\\data\\bytes\\second\\velocity = 100)\nStandard\\assert(first\\next != 0 && first\\next\\type = TinySoundFontNative.TML_NOTE_OFF() && first\\next\\time = 500)\nStandard\\assert(first\\next\\data\\bytes\\first\\key = 60 && first\\next\\next = 0)",
           "explanation": {
             "ru": "Key 60 звучит по событиям от 0 до 500 ms; waveform здесь отсутствует.",
             "en": "Key 60 has events at zero and 500 ms; no waveform is stored here."
@@ -14564,7 +14564,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\TinySoundFont\\tml_load_memory",
+              "symbol": "audio.TinySoundFont\\tml_load_memory",
               "line": 127
             }
           ]
@@ -14594,12 +14594,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\TinySoundFont\\tml_get_info",
+              "symbol": "audio.TinySoundFont\\tml_get_info",
               "line": 199
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\TinySoundFont\\tml_free",
+              "symbol": "audio.TinySoundFont\\tml_free",
               "line": 652
             }
           ]
@@ -14629,12 +14629,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\tsf_note_on",
+              "symbol": "audio.tsf_note_on",
               "line": 486
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\tsf_render_short",
+              "symbol": "audio.tsf_render_short",
               "line": 597
             }
           ]
@@ -15974,12 +15974,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\transform\\kiss_fftr_alloc",
+              "symbol": "math.transform\\kiss_fftr_alloc",
               "line": 39071
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\transform\\kiss_fftr",
+              "symbol": "math.transform\\kiss_fftr",
               "line": 39201
             }
           ]
@@ -16009,12 +16009,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\transform\\kiss_fftri",
+              "symbol": "math.transform\\kiss_fftri",
               "line": 39186
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ]
@@ -16044,22 +16044,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\transform\\wave_init",
+              "symbol": "math.transform\\wave_init",
               "line": 40039
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\transform\\wt_init",
+              "symbol": "math.transform\\wt_init",
               "line": 40217
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\transform\\dwt",
+              "symbol": "math.transform\\dwt",
               "line": 40469
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\transform\\idwt",
+              "symbol": "math.transform\\idwt",
               "line": 40495
             }
           ]
@@ -16952,7 +16952,7 @@
             "ru": "Это один dot product для одного положения sliding window.",
             "en": "This is one dot product at one sliding-window position."
           },
-          "code": "[3]float:\n    weights := [0.25, 0.5, 0.25]\n    samples := [2, 4, 6]\nresult :float\nfilter :audio.dsp\\liquid_dsp\\dotprod_rrrf audio.dsp\\dotprod_rrrf_create(@weights[0] 3)\nStandard\\assert(filter != 0)\nStandard\\assert(audio.dsp\\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\\okay())\nStandard\\assert(result = 4)\nStandard\\assert(audio.dsp\\dotprod_rrrf_destroy(filter) = LiquidDspNative\\okay())",
+          "code": "[3]float:\n    weights := [0.25, 0.5, 0.25]\n    samples := [2, 4, 6]\nresult :float\nfilter :audio.dsp\\liquid_dsp\\dotprod_rrrf audio.dsp\\dotprod_rrrf_create(@weights[0] 3)\nStandard\\assert(filter != 0)\nStandard\\assert(audio.dsp\\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative.okay())\nStandard\\assert(result = 4)\nStandard\\assert(audio.dsp\\dotprod_rrrf_destroy(filter) = LiquidDspNative.okay())",
           "explanation": {
             "ru": "Weights [0.25,0.5,0.25] дают 0.5 + 2 + 1.5 = 4.",
             "en": "Weights [0.25,0.5,0.25] give 0.5 + 2 + 1.5 = 4."
@@ -16967,17 +16967,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dsp\\dotprod_rrrf_create",
+              "symbol": "audio.dsp\\dotprod_rrrf_create",
               "line": 19372
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dsp\\dotprod_rrrf_execute",
+              "symbol": "audio.dsp\\dotprod_rrrf_execute",
               "line": 11138
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\dsp\\dotprod_rrrf_destroy",
+              "symbol": "audio.dsp\\dotprod_rrrf_destroy",
               "line": 6245
             }
           ]
@@ -17007,7 +17007,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\transform\\kiss_fft",
+              "symbol": "math.transform\\kiss_fft",
               "line": 39108
             }
           ]
@@ -17022,7 +17022,7 @@
             "ru": "Buffer содержит четыре mono samples [10,20,30,40].",
             "en": "The buffer contains four mono samples [10,20,30,40]."
           },
-          "code": "Standard\\assert(audio.miniaudio\\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative\\MA_SUCCESS())\nStandard\\assert(audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative\\MA_FALSE()) = 1 && output[0] = 40)\naudio.miniaudio\\ma_audio_buffer_ref_uninit(@buffer)",
+          "code": "Standard\\assert(audio.miniaudio\\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative.MA_SUCCESS())\nStandard\\assert(audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative.MA_FALSE()) = 1 && output[0] = 40)\naudio.miniaudio\\ma_audio_buffer_ref_uninit(@buffer)",
           "explanation": {
             "ru": "Read без loop после позиции 3 получает один frame, хотя запрошено два.",
             "en": "A nonlooping read at position three gets one frame, although two were requested."
@@ -17037,17 +17037,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\miniaudio\\ma_audio_buffer_ref_seek_to_pcm_frame",
+              "symbol": "audio.miniaudio\\ma_audio_buffer_ref_seek_to_pcm_frame",
               "line": 43944
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\miniaudio\\ma_audio_buffer_ref_read_pcm_frames",
+              "symbol": "audio.miniaudio\\ma_audio_buffer_ref_read_pcm_frames",
               "line": 43963
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\miniaudio\\ma_audio_buffer_ref_uninit",
+              "symbol": "audio.miniaudio\\ma_audio_buffer_ref_uninit",
               "line": 50945
             }
           ]
@@ -17864,27 +17864,27 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\modem\\quiet_encoder_create",
+              "symbol": "audio.modem\\quiet_encoder_create",
               "line": 56118
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\modem\\quiet_decoder_create",
+              "symbol": "audio.modem\\quiet_decoder_create",
               "line": 56102
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\modem\\quiet_decoder_set_nonblocking",
+              "symbol": "audio.modem\\quiet_decoder_set_nonblocking",
               "line": 56767
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\modem\\quiet_encoder_send",
+              "symbol": "audio.modem\\quiet_encoder_send",
               "line": 56338
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\modem\\quiet_encoder_close",
+              "symbol": "audio.modem\\quiet_encoder_close",
               "line": 56785
             }
           ]
@@ -17914,22 +17914,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\modem\\quiet_decoder_flush",
+              "symbol": "audio.modem\\quiet_decoder_flush",
               "line": 56759
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\modem\\quiet_decoder_recv",
+              "symbol": "audio.modem\\quiet_decoder_recv",
               "line": 56286
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\modem\\quiet_decoder_destroy",
+              "symbol": "audio.modem\\quiet_decoder_destroy",
               "line": 56734
             },
             {
               "path": "docs/core_catalog/bindings/audio.lm2",
-              "symbol": "audio\\modem\\quiet_encoder_destroy",
+              "symbol": "audio.modem\\quiet_encoder_destroy",
               "line": 56793
             }
           ]
@@ -17959,17 +17959,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/code.lm2",
-              "symbol": "code\\channel\\libcorrect\\correct_reed_solomon_encode",
+              "symbol": "code.channel\\libcorrect\\correct_reed_solomon_encode",
               "line": 404
             },
             {
               "path": "docs/core_catalog/bindings/code.lm2",
-              "symbol": "code\\channel\\libcorrect\\correct_reed_solomon_decode",
+              "symbol": "code.channel\\libcorrect\\correct_reed_solomon_decode",
               "line": 385
             },
             {
               "path": "docs/core_catalog/bindings/code.lm2",
-              "symbol": "code\\channel\\libcorrect\\correct_reed_solomon_destroy",
+              "symbol": "code.channel\\libcorrect\\correct_reed_solomon_destroy",
               "line": 520
             }
           ]
@@ -18629,7 +18629,7 @@
             "ru": "SoftFloat: mode и flags сохранены, flags очищены, выбран ties-to-even; a и b — binary64 values.",
             "en": "SoftFloat: the mode and flags are saved, flags cleared, and ties-to-even selected; a and b are binary64 values."
           },
-          "code": "a\\v := 0x3ff0000000000000\nb\\v := 0x3ca0000000000000\nsum := number.float\\f64_add(a b)\nStandard\\assert(sum\\v = a\\v && SoftFloatNative\\exceptionFlags() = SoftFloatNative\\inexactFlag())\nSoftFloatNative\\setRoundingMode(old_mode)\nSoftFloatNative\\setExceptionFlags(old_flags)",
+          "code": "a\\v := 0x3ff0000000000000\nb\\v := 0x3ca0000000000000\nsum := number.float\\f64_add(a b)\nStandard\\assert(sum\\v = a\\v && SoftFloatNative.exceptionFlags() = SoftFloatNative.inexactFlag())\nSoftFloatNative.setRoundingMode(old_mode)\nSoftFloatNative.setExceptionFlags(old_flags)",
           "explanation": {
             "ru": "ULP — шаг между соседними значениями; 1 + 2⁻⁵³ округляется к 1 с Inexact.",
             "en": "An ULP is the gap between adjacent values; 1 + 2⁻⁵³ rounds to 1 with Inexact."
@@ -18644,7 +18644,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\float\\f64_add",
+              "symbol": "number.float\\f64_add",
               "line": 13581
             }
           ]
@@ -18674,12 +18674,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\float\\fp16_ieee_from_fp32_value",
+              "symbol": "number.float\\fp16_ieee_from_fp32_value",
               "line": 12929
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\float\\fp16_ieee_to_fp32_value",
+              "symbol": "number.float\\fp16_ieee_to_fp32_value",
               "line": 12977
             }
           ]
@@ -18694,7 +18694,7 @@
             "ru": "ctx и decDouble a, b, total объявлены; text имеет 25 bytes.",
             "en": "ctx and decDouble a, b, total are declared; text has 25 bytes."
           },
-          "code": "number.decimal\\decContextDefault(@ctx DecNumberNative\\decimal64Context())\nnumber.decimal\\decDoubleFromString(@a \"0.10\" @ctx)\nnumber.decimal\\decDoubleFromString(@b \"0.20\" @ctx)\nnumber.decimal\\decDoubleAdd(@total @a @b @ctx)\nnumber.decimal\\decDoubleToString(@total @text[0])\nStandard\\assert(Standard\\strcmp(@text[0] \"0.30\") = 0)\nStandard\\assert(ctx\\status = 0)",
+          "code": "number.decimal\\decContextDefault(@ctx DecNumberNative.decimal64Context())\nnumber.decimal\\decDoubleFromString(@a \"0.10\" @ctx)\nnumber.decimal\\decDoubleFromString(@b \"0.20\" @ctx)\nnumber.decimal\\decDoubleAdd(@total @a @b @ctx)\nnumber.decimal\\decDoubleToString(@total @text[0])\nStandard\\assert(Standard\\strcmp(@text[0] \"0.30\") = 0)\nStandard\\assert(ctx\\status = 0)",
           "explanation": {
             "ru": "Decimal context сохраняет сумму 0.10 + 0.20 как 0.30.",
             "en": "The decimal context preserves 0.10 + 0.20 as 0.30."
@@ -18709,22 +18709,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\decimal\\decContextDefault",
+              "symbol": "number.decimal\\decContextDefault",
               "line": 4200
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\decimal\\decDoubleFromString",
+              "symbol": "number.decimal\\decDoubleFromString",
               "line": 4278
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\decimal\\decDoubleAdd",
+              "symbol": "number.decimal\\decDoubleAdd",
               "line": 4443
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\decimal\\decDoubleToString",
+              "symbol": "number.decimal\\decDoubleToString",
               "line": 3690
             }
           ]
@@ -19448,7 +19448,7 @@
             "ru": "mp_int и text buffer инициализируются в этом фрагменте.",
             "en": "This excerpt initializes mp_int and a text buffer."
           },
-          "code": "value :number.bigint\\libtommath\\mp_int\ntext :[32]char\nStandard\\assert(number.bigint\\init(@value) = LibTomMathNative\\okay())\nStandard\\assert(number.bigint\\op_2expt(@value 100) = LibTomMathNative\\okay())\nStandard\\assert(number.bigint\\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\\okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1267650600228229401496703205376\") = 0)",
+          "code": "value :number.bigint\\libtommath\\mp_int\ntext :[32]char\nStandard\\assert(number.bigint\\init(@value) = LibTomMathNative.okay())\nStandard\\assert(number.bigint\\op_2expt(@value 100) = LibTomMathNative.okay())\nStandard\\assert(number.bigint\\to_radix(@value @text[0] 32 0 10) = LibTomMathNative.okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1267650600228229401496703205376\") = 0)",
           "explanation": {
             "ru": "Десятичная запись содержит 31 цифру и завершающий ноль buffer.",
             "en": "Its decimal representation needs 31 digits plus a terminating buffer byte."
@@ -19463,17 +19463,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\bigint\\init",
+              "symbol": "number.bigint\\init",
               "line": 3041
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\bigint\\op_2expt",
+              "symbol": "number.bigint\\op_2expt",
               "line": 2510
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\bigint\\to_radix",
+              "symbol": "number.bigint\\to_radix",
               "line": 1991
             }
           ]
@@ -19488,7 +19488,7 @@
             "ru": "a, b, sum выделены через mp_rat_alloc; text содержит 32 bytes.",
             "en": "a, b and sum are allocated with mp_rat_alloc; text holds 32 bytes."
           },
-          "code": "Standard\\assert(number.bigint\\mp_rat_set_value(a 1 6) = ImathNative\\okay())\nStandard\\assert(number.bigint\\mp_rat_set_value(b 1 3) = ImathNative\\okay())\nStandard\\assert(number.bigint\\mp_rat_add(a b sum) = ImathNative\\okay())\nStandard\\assert(number.bigint\\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\\okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1/2\") = 0)",
+          "code": "Standard\\assert(number.bigint\\mp_rat_set_value(a 1 6) = ImathNative.okay())\nStandard\\assert(number.bigint\\mp_rat_set_value(b 1 3) = ImathNative.okay())\nStandard\\assert(number.bigint\\mp_rat_add(a b sum) = ImathNative.okay())\nStandard\\assert(number.bigint\\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative.okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1/2\") = 0)",
           "explanation": {
             "ru": "Результат нормализован до 1/2, а не приблизительного decimal.",
             "en": "The result reduces to 1/2 rather than an approximate decimal."
@@ -19503,17 +19503,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\bigint\\mp_rat_set_value",
+              "symbol": "number.bigint\\mp_rat_set_value",
               "line": 700
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\bigint\\mp_rat_add",
+              "symbol": "number.bigint\\mp_rat_add",
               "line": 1247
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\bigint\\mp_rat_to_string",
+              "symbol": "number.bigint\\mp_rat_to_string",
               "line": 670
             }
           ]
@@ -19528,7 +19528,7 @@
             "ru": "value уже инициализирован; text имеет 32 bytes.",
             "en": "value is initialized and text has 32 bytes."
           },
-          "code": "Standard\\assert(number.bigint\\op_2expt(@value 100) = LibTomMathNative\\okay())\nStandard\\assert(number.bigint\\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\\okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1267650600228229401496703205376\") = 0)\nnumber.bigint\\clear(@value)",
+          "code": "Standard\\assert(number.bigint\\op_2expt(@value 100) = LibTomMathNative.okay())\nStandard\\assert(number.bigint\\to_radix(@value @text[0] 32 0 10) = LibTomMathNative.okay())\nStandard\\assert(Standard\\strcmp(@text[0] \"1267650600228229401496703205376\") = 0)\nnumber.bigint\\clear(@value)",
           "explanation": {
             "ru": "to_radix выбирает систему счисления 10; clear завершает lifetime большого integer.",
             "en": "to_radix selects base ten; clear ends the big integer’s lifetime."
@@ -19543,17 +19543,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\bigint\\op_2expt",
+              "symbol": "number.bigint\\op_2expt",
               "line": 2510
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\bigint\\to_radix",
+              "symbol": "number.bigint\\to_radix",
               "line": 1991
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\bigint\\clear",
+              "symbol": "number.bigint\\clear",
               "line": 3062
             }
           ]
@@ -20478,17 +20478,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\log1p",
+              "symbol": "math.log1p",
               "line": 406
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\expm1",
+              "symbol": "math.expm1",
               "line": 321
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ]
@@ -20518,7 +20518,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\polevl",
+              "symbol": "math.polevl",
               "line": 656
             }
           ]
@@ -20548,17 +20548,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\linmath\\quat_rotate",
+              "symbol": "math.linear\\linmath\\quat_rotate",
               "line": 18111
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\quat_mul_vec3",
+              "symbol": "math.linear\\quat_mul_vec3",
               "line": 33483
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ]
@@ -22127,17 +22127,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\gamma",
+              "symbol": "math.gamma",
               "line": 336
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\sqrt",
+              "symbol": "math.sqrt",
               "line": 441
             }
           ]
@@ -22167,17 +22167,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\ndtri",
+              "symbol": "math.ndtri",
               "line": 528
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\ndtr",
+              "symbol": "math.ndtr",
               "line": 36
             }
           ]
@@ -22207,12 +22207,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\j0",
+              "symbol": "math.j0",
               "line": 361
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ]
@@ -23743,7 +23743,7 @@
             "ru": "Control array хранит две 2D points, не четыре 1D points.",
             "en": "The control array stores two 2D points, not four 1D points."
           },
-          "code": "spline :math.spline\\tinyspline\\tsBSpline math.spline\\ts_bspline_init()\nnet :math.spline\\tinyspline\\tsDeBoorNet math.spline\\ts_deboornet_init()\ncontrol :[4]double [0, 0, 4, 8]\nStandard\\assert(math.spline\\ts_bspline_new(2 2 1 TinySplineNative\\clampedSpline() @spline 0) = TinySplineNative\\success())\nStandard\\assert(math.spline\\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\\success())",
+          "code": "spline :math.spline\\tinyspline\\tsBSpline math.spline\\ts_bspline_init()\nnet :math.spline\\tinyspline\\tsDeBoorNet math.spline\\ts_deboornet_init()\ncontrol :[4]double [0, 0, 4, 8]\nStandard\\assert(math.spline\\ts_bspline_new(2 2 1 TinySplineNative.clampedSpline() @spline 0) = TinySplineNative.success())\nStandard\\assert(math.spline\\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative.success())",
           "explanation": {
             "ru": "Degree 1 соединяет (0,0) с (4,8) прямым segment.",
             "en": "Degree one connects (0,0) and (4,8) with a straight segment."
@@ -23758,22 +23758,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\spline\\ts_bspline_init",
+              "symbol": "math.spline\\ts_bspline_init",
               "line": 38283
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\spline\\ts_deboornet_init",
+              "symbol": "math.spline\\ts_deboornet_init",
               "line": 38293
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\spline\\ts_bspline_new",
+              "symbol": "math.spline\\ts_bspline_new",
               "line": 38272
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\spline\\ts_bspline_set_control_points",
+              "symbol": "math.spline\\ts_bspline_set_control_points",
               "line": 38104
             }
           ]
@@ -23788,7 +23788,7 @@
             "ru": "spline подготовлен предыдущим setup; net инициализирован.",
             "en": "The spline has the preceding setup and net is initialized."
           },
-          "code": "Standard\\assert(math.spline\\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\\success())\nconst: point :@double math.spline\\ts_deboornet_result_ptr(@net)\nStandard\\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)\nmath.spline\\ts_deboornet_free(@net)\nmath.spline\\ts_bspline_free(@spline)",
+          "code": "Standard\\assert(math.spline\\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative.success())\nconst: point :@double math.spline\\ts_deboornet_result_ptr(@net)\nStandard\\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)\nmath.spline\\ts_deboornet_free(@net)\nmath.spline\\ts_bspline_free(@spline)",
           "explanation": {
             "ru": "Parameter 0.25 даёт (1,2); result pointer используется до освобождения net.",
             "en": "Parameter 0.25 gives (1,2); the result pointer is used before freeing net."
@@ -23803,27 +23803,27 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\spline\\ts_bspline_eval",
+              "symbol": "math.spline\\ts_bspline_eval",
               "line": 37708
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\spline\\ts_deboornet_result_ptr",
+              "symbol": "math.spline\\ts_deboornet_result_ptr",
               "line": 38405
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\spline\\ts_deboornet_free",
+              "symbol": "math.spline\\ts_deboornet_free",
               "line": 38525
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\spline\\ts_bspline_free",
+              "symbol": "math.spline\\ts_bspline_free",
               "line": 38503
             }
           ]
@@ -23853,12 +23853,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\smoothstep",
+              "symbol": "math.linear\\smoothstep",
               "line": 9004
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\lerp",
+              "symbol": "math.linear\\lerp",
               "line": 9102
             }
           ]
@@ -25265,12 +25265,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\integrate\\lmx_sparse_gqu",
+              "symbol": "math.integrate\\lmx_sparse_gqu",
               "line": 3912
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ]
@@ -25300,12 +25300,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\integrate\\lmx_stroud_cn_leg_03_1_size",
+              "symbol": "math.integrate\\lmx_stroud_cn_leg_03_1_size",
               "line": 4873
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\integrate\\lmx_stroud_cn_leg_03_1",
+              "symbol": "math.integrate\\lmx_stroud_cn_leg_03_1",
               "line": 6279
             }
           ]
@@ -25320,7 +25320,7 @@
             "ru": "Callback exponentialIntegrand вычисляет exp(−x).",
             "en": "The exponentialIntegrand callback computes exp(−x)."
           },
-          "code": "error :double\nint: evaluations status\nintegral :double math.integrate\\lmx_quadpack_dqagi(QuadpackNative\\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)\nStandard\\assert(status = 0 && evaluations > 0)\nStandard\\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)",
+          "code": "error :double\nint: evaluations status\nintegral :double math.integrate\\lmx_quadpack_dqagi(QuadpackNative.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)\nStandard\\assert(status = 0 && evaluations > 0)\nStandard\\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)",
           "explanation": {
             "ru": "Integral на [0,+∞) равен 1; отдельно проверяются status и error estimate.",
             "en": "The integral on [0,+∞) is one; status and error estimate are checked separately."
@@ -25335,12 +25335,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\integrate\\lmx_quadpack_dqagi",
+              "symbol": "math.integrate\\lmx_quadpack_dqagi",
               "line": 3530
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ]
@@ -26356,7 +26356,7 @@
             "ru": "x выделен через lbfgs_malloc(2) и начинается с (0,0); callback задаёт (x₀−3)²+(x₁+2)² и gradient.",
             "en": "x is allocated with lbfgs_malloc(2), starts at (0,0), and the callback supplies (x₀−3)²+(x₁+2)² and its gradient."
           },
-          "code": "parameters :math.optimize\\liblbfgs\\lbfgs_parameter_t\nmath.optimize\\lbfgs_parameter_init(@parameters)\nstatus :int math.optimize\\lbfgs(2 x @value LbfgsNative\\quadraticObjective() 0 0 @parameters)\nStandard\\assert(status = LbfgsNative\\success())\nStandard\\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)\nStandard\\assert(value < 1e-12)\nmath.optimize\\lbfgs_free(x)",
+          "code": "parameters :math.optimize\\liblbfgs\\lbfgs_parameter_t\nmath.optimize\\lbfgs_parameter_init(@parameters)\nstatus :int math.optimize\\lbfgs(2 x @value LbfgsNative.quadraticObjective() 0 0 @parameters)\nStandard\\assert(status = LbfgsNative.success())\nStandard\\assert(math.fabs(x[0] - 3) < 1e-6 && math.fabs(x[1] + 2) < 1e-6)\nStandard\\assert(value < 1e-12)\nmath.optimize\\lbfgs_free(x)",
           "explanation": {
             "ru": "Получается (3,−2); маленький objective проверяется отдельно от success status.",
             "en": "The result is (3,−2); the objective is checked independently of success status."
@@ -26371,22 +26371,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\optimize\\lbfgs_parameter_init",
+              "symbol": "math.optimize\\lbfgs_parameter_init",
               "line": 36557
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\optimize\\lbfgs",
+              "symbol": "math.optimize\\lbfgs",
               "line": 36547
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\optimize\\lbfgs_free",
+              "symbol": "math.optimize\\lbfgs_free",
               "line": 36567
             }
           ]
@@ -26401,7 +26401,7 @@
             "ru": "calibrationResidual содержит четыре точки из полной программы.",
             "en": "calibrationResidual supplies the full program’s four observations."
           },
-          "code": "parameters :[2]double [0, 0]\nresult :math.fit\\cmpfit\\mp_result\nStandard\\memset(@result 0 sizeof(result))\nstatus :int math.fit\\mpfit(CmpfitNative\\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)\nStandard\\assert(status >= CmpfitNative\\chiConverged() && status <= CmpfitNative\\directionConverged())\nStandard\\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)\nStandard\\assert(result\\bestnorm < 1e-18)",
+          "code": "parameters :[2]double [0, 0]\nresult :math.fit\\cmpfit\\mp_result\nStandard\\memset(@result 0 sizeof(result))\nstatus :int math.fit\\mpfit(CmpfitNative.calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)\nStandard\\assert(status >= CmpfitNative.chiConverged() && status <= CmpfitNative.directionConverged())\nStandard\\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)\nStandard\\assert(result\\bestnorm < 1e-18)",
           "explanation": {
             "ru": "Parameters становятся [1,2], то есть y = 1 + 2x.",
             "en": "Parameters become [1,2], meaning y = 1 + 2x."
@@ -26416,12 +26416,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fit\\mpfit",
+              "symbol": "math.fit\\mpfit",
               "line": 2784
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ],
@@ -26439,7 +26439,7 @@
             "ru": "Callback squareRootResidual вычисляет x² − 2.",
             "en": "The squareRootResidual callback computes x² − 2."
           },
-          "code": "[1]double:\n    x := [1]\n    residual\nwork :[8]double\nstatus :int math.fit\\hybrd1(CminpackNative\\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)\nStandard\\assert(status = 1)\nStandard\\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)\nStandard\\assert(math.fabs(residual[0]) < 1e-12)",
+          "code": "[1]double:\n    x := [1]\n    residual\nwork :[8]double\nstatus :int math.fit\\hybrd1(CminpackNative.squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)\nStandard\\assert(status = 1)\nStandard\\assert(math.fabs(x[0] - math.sqrt(2.0)) < 1e-10)\nStandard\\assert(math.fabs(residual[0]) < 1e-12)",
           "explanation": {
             "ru": "Starting point 1 приводит к положительному root √2; это другая задача, чем общий minimum.",
             "en": "Starting at one finds the positive root √2, a different task from general minimization."
@@ -26454,17 +26454,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fit\\hybrd1",
+              "symbol": "math.fit\\hybrd1",
               "line": 2178
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\sqrt",
+              "symbol": "math.sqrt",
               "line": 441
             }
           ]
@@ -27613,7 +27613,7 @@
             "ru": "context и options обнулены; rtol=[10⁻⁹], atol=[10⁻¹¹], state=[1], time=0.",
             "en": "context and options are zeroed; rtol=[10⁻⁹], atol=[10⁻¹¹], state=[1], time=0."
           },
-          "code": "context\\function := LsodaNative\\decayDerivative()\ncontext\\neq := 1\ncontext\\state := 1\noptions\\itask := 1\noptions\\rtol := @rtol[0]\noptions\\atol := @atol[0]\nStandard\\assert(math.ode\\lsoda_prepare(@context @options))",
+          "code": "context\\function := LsodaNative.decayDerivative()\ncontext\\neq := 1\ncontext\\state := 1\noptions\\itask := 1\noptions\\rtol := @rtol[0]\noptions\\atol := @atol[0]\nStandard\\assert(math.ode\\lsoda_prepare(@context @options))",
           "explanation": {
             "ru": "Callback задаёт y′=−y; подготовка solver ещё не продвигает time.",
             "en": "The callback supplies y′=−y; preparing the solver does not yet advance time."
@@ -27628,7 +27628,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\ode\\lsoda_prepare",
+              "symbol": "math.ode\\lsoda_prepare",
               "line": 36424
             }
           ]
@@ -27658,22 +27658,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\ode\\lsoda",
+              "symbol": "math.ode\\lsoda",
               "line": 36409
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\exp",
+              "symbol": "math.exp",
               "line": 306
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\ode\\lsoda_free",
+              "symbol": "math.ode\\lsoda_free",
               "line": 36436
             }
           ]
@@ -27688,7 +27688,7 @@
             "ru": "Это другой вопрос: integral exp(−t) на [0,+∞), а не value в t=2.",
             "en": "This asks a different question: the integral of exp(−t) on [0,+∞), not its value at t=2."
           },
-          "code": "error :double\nint: evaluations status\nintegral :double math.integrate\\lmx_quadpack_dqagi(QuadpackNative\\exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)\nStandard\\assert(status = 0 && evaluations > 0)\nStandard\\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)",
+          "code": "error :double\nint: evaluations status\nintegral :double math.integrate\\lmx_quadpack_dqagi(QuadpackNative.exponentialIntegrand() 0 1 1e-10 1e-10 @error @evaluations @status 0)\nStandard\\assert(status = 0 && evaluations > 0)\nStandard\\assert(math.fabs(integral - 1) < 1e-9 && error < 1e-9)",
           "explanation": {
             "ru": "Finite total area 1 сосуществует с бесконечным временем затухания.",
             "en": "A finite total area of one coexists with decay over infinite time."
@@ -27703,12 +27703,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\integrate\\lmx_quadpack_dqagi",
+              "symbol": "math.integrate\\lmx_quadpack_dqagi",
               "line": 3530
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ]
@@ -28524,12 +28524,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/random.lm2",
-              "symbol": "random\\pcg_setseq_64_srandom_r",
+              "symbol": "random.pcg_setseq_64_srandom_r",
               "line": 1638
             },
             {
               "path": "docs/core_catalog/bindings/random.lm2",
-              "symbol": "random\\pcg_setseq_64_xsh_rr_32_boundedrand_r",
+              "symbol": "random.pcg_setseq_64_xsh_rr_32_boundedrand_r",
               "line": 1586
             }
           ]
@@ -28559,12 +28559,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/random.lm2",
-              "symbol": "random\\pcg_setseq_64_srandom_r",
+              "symbol": "random.pcg_setseq_64_srandom_r",
               "line": 1638
             },
             {
               "path": "docs/core_catalog/bindings/random.lm2",
-              "symbol": "random\\pcg_setseq_64_xsh_rr_32_random_r",
+              "symbol": "random.pcg_setseq_64_xsh_rr_32_random_r",
               "line": 2357
             }
           ]
@@ -28594,7 +28594,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/random.lm2",
-              "symbol": "random\\lmx_sobol_i4_sobol",
+              "symbol": "random.lmx_sobol_i4_sobol",
               "line": 3328
             }
           ]
@@ -29374,17 +29374,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\geod_init",
+              "symbol": "geo.geod_init",
               "line": 2297
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\geod_inverse",
+              "symbol": "geo.geod_inverse",
               "line": 2059
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ]
@@ -29414,12 +29414,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\geod_direct",
+              "symbol": "geo.geod_direct",
               "line": 2040
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ]
@@ -29449,22 +29449,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\minmea_check",
+              "symbol": "geo.minmea_check",
               "line": 3714
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\minmea_parse_rmc",
+              "symbol": "geo.minmea_parse_rmc",
               "line": 3827
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\minmea_tocoord",
+              "symbol": "geo.minmea_tocoord",
               "line": 3897
             }
           ]
@@ -30275,7 +30275,7 @@
             "ru": "A=[0,1]², B=[3,4]², query=[0.5,1.5]²; tree и callback готовы.",
             "en": "A=[0,1]², B=[3,4]², query=[0.5,1.5]²; tree and callback are prepared."
           },
-          "code": "Standard\\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))\nStandard\\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))\nStandard\\assert(geo.rtree_count(tree) = 2)\ngeo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative\\collectMatchedIds() @result[0])\nStandard\\assert(result[0] = 1 && result[1] = 7)\ngeo.rtree_free(tree)",
+          "code": "Standard\\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))\nStandard\\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))\nStandard\\assert(geo.rtree_count(tree) = 2)\ngeo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative.collectMatchedIds() @result[0])\nStandard\\assert(result[0] = 1 && result[1] = 7)\ngeo.rtree_free(tree)",
           "explanation": {
             "ru": "Результат содержит один match с ID 7.",
             "en": "The result contains one match with ID seven."
@@ -30290,22 +30290,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\rtree_insert",
+              "symbol": "geo.rtree_insert",
               "line": 4172
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\rtree_count",
+              "symbol": "geo.rtree_count",
               "line": 4236
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\rtree_search",
+              "symbol": "geo.rtree_search",
               "line": 4106
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\rtree_free",
+              "symbol": "geo.rtree_free",
               "line": 4256
             }
           ]
@@ -30320,7 +30320,7 @@
             "ru": "cell, parent и text buffer уже объявлены.",
             "en": "cell, parent and the text buffer are declared."
           },
-          "code": "Standard\\assert(geo.stringToH3(\"8928308280fffff\" @cell) = H3Native\\success())\nStandard\\assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)\nStandard\\assert(geo.cellToParent(cell 7 @parent) = H3Native\\success())\nStandard\\assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)\nStandard\\assert(geo.h3ToString(parent @text[0] 17) = H3Native\\success())\nStandard\\assert(Standard\\strcmp(@text[0] \"872830828ffffff\") = 0)",
+          "code": "Standard\\assert(geo.stringToH3(\"8928308280fffff\" @cell) = H3Native.success())\nStandard\\assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)\nStandard\\assert(geo.cellToParent(cell 7 @parent) = H3Native.success())\nStandard\\assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)\nStandard\\assert(geo.h3ToString(parent @text[0] 17) = H3Native.success())\nStandard\\assert(Standard\\strcmp(@text[0] \"872830828ffffff\") = 0)",
           "explanation": {
             "ru": "Resolution 9 получает parent resolution 7; это связь hierarchy.",
             "en": "Resolution nine maps to a resolution-seven parent, a hierarchy relationship."
@@ -30335,27 +30335,27 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\stringToH3",
+              "symbol": "geo.stringToH3",
               "line": 3178
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\isValidCell",
+              "symbol": "geo.isValidCell",
               "line": 2683
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\getResolution",
+              "symbol": "geo.getResolution",
               "line": 2668
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\cellToParent",
+              "symbol": "geo.cellToParent",
               "line": 2834
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\h3ToString",
+              "symbol": "geo.h3ToString",
               "line": 3085
             }
           ]
@@ -30385,32 +30385,32 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\collision\\ccdVec3Set",
+              "symbol": "geo.collision\\ccdVec3Set",
               "line": 1537
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\collision\\ccdVec3PointSegmentDist2",
+              "symbol": "geo.collision\\ccdVec3PointSegmentDist2",
               "line": 1639
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\collision\\ccdVec3X",
+              "symbol": "geo.collision\\ccdVec3X",
               "line": 1735
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\collision\\ccdVec3Y",
+              "symbol": "geo.collision\\ccdVec3Y",
               "line": 1740
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\collision\\ccdVec3Z",
+              "symbol": "geo.collision\\ccdVec3Z",
               "line": 1745
             }
           ]
@@ -31168,7 +31168,7 @@
             "ru": "Пример создаёт свой временный attributes.dbf.",
             "en": "The example creates its own temporary attributes.dbf."
           },
-          "code": "table :geo.shapelib\\DBFHandle geo.DBFCreate(\"attributes.dbf\")\nStandard\\assert(table != 0)\nStandard\\assert(geo.DBFAddField(table \"HEIGHT\" ShapelibNative\\doubleField() 10 2) = 0)\nStandard\\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))\ngeo.DBFClose(table)",
+          "code": "table :geo.shapelib\\DBFHandle geo.DBFCreate(\"attributes.dbf\")\nStandard\\assert(table != 0)\nStandard\\assert(geo.DBFAddField(table \"HEIGHT\" ShapelibNative.doubleField() 10 2) = 0)\nStandard\\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))\ngeo.DBFClose(table)",
           "explanation": {
             "ru": "Field width 10 и precision 2 позволяют сохранить 31.25.",
             "en": "Field width ten and precision two store 31.25."
@@ -31183,22 +31183,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\DBFCreate",
+              "symbol": "geo.DBFCreate",
               "line": 4542
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\DBFAddField",
+              "symbol": "geo.DBFAddField",
               "line": 4570
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\DBFWriteDoubleAttribute",
+              "symbol": "geo.DBFWriteDoubleAttribute",
               "line": 4770
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\DBFClose",
+              "symbol": "geo.DBFClose",
               "line": 4459
             }
           ]
@@ -31228,27 +31228,27 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\DBFOpen",
+              "symbol": "geo.DBFOpen",
               "line": 4523
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\DBFGetRecordCount",
+              "symbol": "geo.DBFGetRecordCount",
               "line": 4511
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\DBFGetFieldCount",
+              "symbol": "geo.DBFGetFieldCount",
               "line": 4506
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\DBFReadDoubleAttribute",
+              "symbol": "geo.DBFReadDoubleAttribute",
               "line": 4679
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\DBFClose",
+              "symbol": "geo.DBFClose",
               "line": 4459
             }
           ]
@@ -31278,17 +31278,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\geod_init",
+              "symbol": "geo.geod_init",
               "line": 2297
             },
             {
               "path": "docs/core_catalog/bindings/geo.lm2",
-              "symbol": "geo\\geod_inverse",
+              "symbol": "geo.geod_inverse",
               "line": 2059
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ]
@@ -32130,7 +32130,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/astro.lm2",
-              "symbol": "astro\\eraCal2jd",
+              "symbol": "astro.eraCal2jd",
               "line": 3133
             }
           ]
@@ -32160,7 +32160,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/astro.lm2",
-              "symbol": "astro\\eraJd2cal",
+              "symbol": "astro.eraJd2cal",
               "line": 2961
             }
           ]
@@ -32190,12 +32190,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/orbit.lm2",
-              "symbol": "orbit\\parseLines",
+              "symbol": "orbit.parseLines",
               "line": 256
             },
             {
               "path": "docs/core_catalog/bindings/orbit.lm2",
-              "symbol": "orbit\\getRV",
+              "symbol": "orbit.getRV",
               "line": 229
             }
           ]
@@ -33069,17 +33069,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\filter\\kalman_correct",
+              "symbol": "math.filter\\kalman_correct",
               "line": 1658
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             },
             {
               "path": "docs/core_catalog/bindings/number.lm2",
-              "symbol": "number\\fixed\\fix16_to_dbl",
+              "symbol": "number.fixed\\fix16_to_dbl",
               "line": 12359
             }
           ]
@@ -33109,12 +33109,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/sensor.lm2",
-              "symbol": "sensor\\FusionQuaternionToEuler",
+              "symbol": "sensor.FusionQuaternionToEuler",
               "line": 280
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabsf",
+              "symbol": "math.fabsf",
               "line": 36891
             }
           ]
@@ -33129,7 +33129,7 @@
             "ru": "Q16.16 matrix a=diag(2,3), b=(4,5); output обнулён.",
             "en": "The Q16.16 matrix a=diag(2,3), b=(4,5); output is zeroed."
           },
-          "code": "math.linear\\mf16_mul(@out @a @b)\nStandard\\assert(out\\rows = 2 && out\\columns = 1 && out\\errors = 0)\nStandard\\assert(out\\data[0][0] = 8 * LibFixMathNative\\one() && out\\data[1][0] = 15 * LibFixMathNative\\one())",
+          "code": "math.linear\\mf16_mul(@out @a @b)\nStandard\\assert(out\\rows = 2 && out\\columns = 1 && out\\errors = 0)\nStandard\\assert(out\\data[0][0] = 8 * LibFixMathNative.one() && out\\data[1][0] = 15 * LibFixMathNative.one())",
           "explanation": {
             "ru": "Matrix multiplication даёт (8,15); это linear transform, а не Kalman measurement update.",
             "en": "Matrix multiplication gives (8,15); this applies a linear transform, not a Kalman measurement update."
@@ -33144,7 +33144,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\mf16_mul",
+              "symbol": "math.linear\\mf16_mul",
               "line": 32525
             }
           ]
@@ -34019,7 +34019,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/control.lm2",
-              "symbol": "control\\PIDController_Init",
+              "symbol": "control.PIDController_Init",
               "line": 37
             }
           ]
@@ -34049,7 +34049,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/control.lm2",
-              "symbol": "control\\PIDController_Update",
+              "symbol": "control.PIDController_Update",
               "line": 27
             }
           ]
@@ -34079,7 +34079,7 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/control.lm2",
-              "symbol": "control\\PIDController_Update",
+              "symbol": "control.PIDController_Update",
               "line": 27
             }
           ]
@@ -35077,12 +35077,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
-              "symbol": "ml\\forward_propagation",
+              "symbol": "ml.forward_propagation",
               "line": 132
             },
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
-              "symbol": "ml\\free_network",
+              "symbol": "ml.free_network",
               "line": 185
             }
           ],
@@ -35115,17 +35115,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
-              "symbol": "ml\\genann_run",
+              "symbol": "ml.genann_run",
               "line": 341
             },
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
-              "symbol": "ml\\genann_train",
+              "symbol": "ml.genann_train",
               "line": 356
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabs",
+              "symbol": "math.fabs",
               "line": 326
             }
           ]
@@ -35140,7 +35140,7 @@
             "ru": "operation уже связывает float tensors [-2,0,3,-0.5] и output shape [4].",
             "en": "operation already connects float tensor [-2,0,3,-0.5] to output shape [4]."
           },
-          "code": "Standard\\assert(ml.nnabla\\allocate_relu_local_context(@operation) = NnablaNative\\success())\nStandard\\assert(ml.nnabla\\exec_relu(@operation) = NnablaNative\\success())\ni :int 0\nwhile: i < 4\n    Standard\\assert(result[i] = expected[i])\n    i := i + 1\nStandard\\assert(ml.nnabla\\free_relu_local_context(@operation) = NnablaNative\\success())",
+          "code": "Standard\\assert(ml.nnabla\\allocate_relu_local_context(@operation) = NnablaNative.success())\nStandard\\assert(ml.nnabla\\exec_relu(@operation) = NnablaNative.success())\ni :int 0\nwhile: i < 4\n    Standard\\assert(result[i] = expected[i])\n    i := i + 1\nStandard\\assert(ml.nnabla\\free_relu_local_context(@operation) = NnablaNative.success())",
           "explanation": {
             "ru": "Expected [0,0,3,0] проверяется по всем четырём элементам.",
             "en": "Expected [0,0,3,0] is checked across all four elements."
@@ -35155,17 +35155,17 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
-              "symbol": "ml\\nnabla\\allocate_relu_local_context",
+              "symbol": "ml.nnabla\\allocate_relu_local_context",
               "line": 2474
             },
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
-              "symbol": "ml\\nnabla\\exec_relu",
+              "symbol": "ml.nnabla\\exec_relu",
               "line": 2846
             },
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
-              "symbol": "ml\\nnabla\\free_relu_local_context",
+              "symbol": "ml.nnabla\\free_relu_local_context",
               "line": 3218
             }
           ]
@@ -36003,7 +36003,7 @@
             "ru": "table содержит vectors (3,0),(0,3); ids=[0,1], dimension=2.",
             "en": "table contains vectors (3,0),(0,3); ids=[0,1], dimension=2."
           },
-          "code": "out :[2]float\nStandard\\assert(ml.embedding\\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\\okay())\nStandard\\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)\nStandard\\assert(math.fabsf(out[1] - out[0]) < 1e-6)\nStandard\\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)",
+          "code": "out :[2]float\nStandard\\assert(ml.embedding\\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative.okay())\nStandard\\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)\nStandard\\assert(math.fabsf(out[1] - out[0]) < 1e-6)\nStandard\\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)",
           "explanation": {
             "ru": "Output (1/√2,1/√2) имеет длину 1.",
             "en": "The output (1/√2,1/√2) has length one."
@@ -36018,12 +36018,12 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/ml.lm2",
-              "symbol": "ml\\embedding\\lmx_static_embeddings_encode_ids",
+              "symbol": "ml.embedding\\lmx_static_embeddings_encode_ids",
               "line": 244
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\fabsf",
+              "symbol": "math.fabsf",
               "line": 36891
             }
           ]
@@ -36038,7 +36038,7 @@
             "ru": "database и query объявлены; sqlite-vec extension подключается к этой database.",
             "en": "database and query are declared; sqlite-vec is initialized for this database."
           },
-          "code": "Standard\\assert(db.sql\\open(\":memory:\", @database) = SqliteNative\\SQLITE_OK())\nStandard\\assert(db.sql\\vector\\sqlite3_vec_init(database, 0, 0) = SqliteNative\\SQLITE_OK())\nStandard\\assert(db.sql\\prepare_v2(database, \"SELECT vec_distance_L2('[1,2]', '[4,6]')\", -1, @query, 0) = SqliteNative\\SQLITE_OK())\nStandard\\assert(db.sql\\step(query) = SqliteNative\\SQLITE_ROW() && db.sql\\column_double(query, 0) = 5.0)\nStandard\\assert(db.sql\\step(query) = SqliteNative\\SQLITE_DONE())\nStandard\\assert(db.sql\\finalize(query) = SqliteNative\\SQLITE_OK() && db.sql\\close(database) = SqliteNative\\SQLITE_OK())",
+          "code": "Standard\\assert(db.sql\\open(\":memory:\", @database) = SqliteNative.SQLITE_OK())\nStandard\\assert(db.sql\\vector\\sqlite3_vec_init(database, 0, 0) = SqliteNative.SQLITE_OK())\nStandard\\assert(db.sql\\prepare_v2(database, \"SELECT vec_distance_L2('[1,2]', '[4,6]')\", -1, @query, 0) = SqliteNative.SQLITE_OK())\nStandard\\assert(db.sql\\step(query) = SqliteNative.SQLITE_ROW() && db.sql\\column_double(query, 0) = 5.0)\nStandard\\assert(db.sql\\step(query) = SqliteNative.SQLITE_DONE())\nStandard\\assert(db.sql\\finalize(query) = SqliteNative.SQLITE_OK() && db.sql\\close(database) = SqliteNative.SQLITE_OK())",
           "explanation": {
             "ru": "L2 distance между (1,2) и (4,6) равен 5.",
             "en": "The L2 distance between (1,2) and (4,6) is five."
@@ -36053,37 +36053,37 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/db.lm2",
-              "symbol": "db\\sql\\open",
+              "symbol": "db.sql\\open",
               "line": 24497
             },
             {
               "path": "docs/core_catalog/bindings/db.lm2",
-              "symbol": "db\\sql\\vector\\sqlite3_vec_init",
+              "symbol": "db.sql\\vector\\sqlite3_vec_init",
               "line": 31117
             },
             {
               "path": "docs/core_catalog/bindings/db.lm2",
-              "symbol": "db\\sql\\prepare_v2",
+              "symbol": "db.sql\\prepare_v2",
               "line": 25593
             },
             {
               "path": "docs/core_catalog/bindings/db.lm2",
-              "symbol": "db\\sql\\step",
+              "symbol": "db.sql\\step",
               "line": 28921
             },
             {
               "path": "docs/core_catalog/bindings/db.lm2",
-              "symbol": "db\\sql\\column_double",
+              "symbol": "db.sql\\column_double",
               "line": 27460
             },
             {
               "path": "docs/core_catalog/bindings/db.lm2",
-              "symbol": "db\\sql\\finalize",
+              "symbol": "db.sql\\finalize",
               "line": 29011
             },
             {
               "path": "docs/core_catalog/bindings/db.lm2",
-              "symbol": "db\\sql\\close",
+              "symbol": "db.sql\\close",
               "line": 28372
             }
           ]
@@ -36113,22 +36113,22 @@
           "uses": [
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\linmath\\vec3_sub",
+              "symbol": "math.linear\\linmath\\vec3_sub",
               "line": 25681
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\vec3_len",
+              "symbol": "math.linear\\vec3_len",
               "line": 33735
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\linmath\\vec3_norm",
+              "symbol": "math.linear\\linmath\\vec3_norm",
               "line": 26166
             },
             {
               "path": "docs/core_catalog/bindings/math.lm2",
-              "symbol": "math\\linear\\linmath\\vec3_scale",
+              "symbol": "math.linear\\linmath\\vec3_scale",
               "line": 20642
             }
           ]

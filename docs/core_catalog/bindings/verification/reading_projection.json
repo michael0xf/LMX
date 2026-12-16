@@ -514,7 +514,7 @@
     "docs/core_catalog/reading/collection-bookmarks.json": "03b031dd361560e76e36b47b83622c3f552982e8401c37463bc4fa2018f0d0cc",
     "docs/core_catalog/reading/connections.json": "d936ab3778876727e0fda407f328356c14d0679968c66a786f8b9009a1086869",
     "docs/core_catalog/reading/content_a.json": "54065d91445fc7413c1f1359e6bc62a04494a84e9d92c3ff2b1472630253fc61",
-    "docs/core_catalog/reading/content_b.json": "40132a897ede045a7891baed945c9b2cc386700cbc46fdf0c617a5ba87ad5266",
+    "docs/core_catalog/reading/content_b.json": "50c5f08b8501dda8efd0e759761facf30c260e4603da0054653c197f3d7d9359",
     "docs/core_catalog/reading/content_c.json": "9241025dc3a3b4e06fdab949f246655f491cf08325550457311204dab263a57b",
     "docs/core_catalog/reading/topics.json": "ed5d92f50b6b1cecfa675c32a5fd07a41ada0046d1ef9c74059221c99dfddd37",
     "docs/core_catalog/tools/build_method_help.py": "6b89756515df867f1f3958dd32c33a1aec89402edbd04ce2a3f72172ef1bfc95",
@@ -541,8 +541,8 @@
     "tools/build_site_index.py": "6b0f3bd459f84fa9e9197df4a7e51e3c422a5a0b8569a6d493fed7f7afc7285e"
   },
   "metadata_outputs": {
-    "docs/core_catalog/bindings/index.json.gz": "4f0a2f35e6d339a8c7cfdb0a6d80923bd2a7837059054d7569787c4f82b304ab",
-    "docs/core_catalog/bindings/verification/help_translations.json": "5e92c2f007b9f99eb9cb2ab6156e6022042d842c0a68b354814ee666655acbbf"
+    "docs/core_catalog/bindings/index.json.gz": "bdd8194c669f315c3e6f8ad13e795edf8ee2a4550e77c533fe46b5c3e6e4ad64",
+    "docs/core_catalog/bindings/verification/help_translations.json": "1ca829a32a7ba1d23e3fabc5c34f5d566317acffceb5530e501e64345d441863"
   },
   "projected_files": {
     "docs/core_catalog/bindings/help/acoustic_jansson.md": "09dac6c1d70883746a476a947b93bb460415fa0f16841db7a669dac900d51972",

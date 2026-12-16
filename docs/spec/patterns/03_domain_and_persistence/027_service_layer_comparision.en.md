@@ -21,7 +21,7 @@ Checkout:
         account\debit(amount := amount)
         repository\save(account := account)
     execute:
-        db\atomic(@body)
+        db.atomic(@body)
 ```
 
 `atomic` accepts the address of `body` and calls it before `execute` returns. The common header supplies the active call’s input values. `load` gives a fresh account copy. `debit` checks the amount before `save` stores the result.

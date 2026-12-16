@@ -7,7 +7,7 @@ XxhashCanonical128:
     run:
         name :[]char "asset/texture.png"
         value :hash.xxhash_modern\XXH128_hash_t hash.XXH3_128bits(@name[0] 17)
-        XxhashNative\Canonical128: bytes
+        XxhashNative.Canonical128: bytes
         hash.XXH128_canonicalFromHash(@bytes value)
         restored :hash.xxhash_modern\XXH128_hash_t hash.XXH128_hashFromCanonical(@bytes)
         if: restored\low64 != value\low64 || restored\high64 != value\high64

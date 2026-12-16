@@ -22,12 +22,12 @@ YxmlStream:
         while: input[i] != 0
             event := document.markup\yxml_parse(@parser, input[i])
             Standard\assert(event >= 0)
-            if: event = YxmlNative\YXML_ELEMSTART()
+            if: event = YxmlNative.YXML_ELEMSTART()
                 starts := starts + 1
-            if: event = YxmlNative\YXML_ELEMEND()
+            if: event = YxmlNative.YXML_ELEMEND()
                 ends := ends + 1
             i := i + 1
-        Standard\assert(document.markup\yxml_eof(@parser) = YxmlNative\YXML_OK())
+        Standard\assert(document.markup\yxml_eof(@parser) = YxmlNative.YXML_OK())
         Standard\assert(starts = 3 && ends = 3)
         document.markup\yxml_init(@parser, stack, 512)
         i := 0

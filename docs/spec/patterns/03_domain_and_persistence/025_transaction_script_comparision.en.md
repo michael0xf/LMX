@@ -18,14 +18,14 @@ Transfer:
     int: fromId toId amount
     body:
         throws: Funds
-        int: a := db\readLocked(fromId), b := db\readLocked(toId)
+        int: a := db.readLocked(fromId), b := db.readLocked(toId)
         if: amount < 0 || fromId = toId || a < amount
             throw: Funds()
-        db\write(fromId, a - amount)
-        db\write(toId, b + amount)
+        db.write(fromId, a - amount)
+        db.write(toId, b + amount)
     execute:
         throws: Funds
-        db\atomic(@body)
+        db.atomic(@body)
 ```
 
 `atomic` calls `body()` synchronously. Omitted inputs take their values from the active `execute` frame with the same header. `readLocked` holds the locks until the transaction ends. This case assumes `fromId < toId`. General transfers need a consistent locking order.

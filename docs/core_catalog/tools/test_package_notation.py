@@ -35,13 +35,74 @@ name :[]char "math\\cephes\\sqrt"
         self.assertEqual(package_code(code, local_roots=("net",)),
                          r"ml.forward_propagation(net\layers[1]\weights)")
 
+    def test_standard_adapter_keeps_backslash_not_kernel_package_dot(self):
+        code = "Standard\\assert(x != 0)\nStandard\\puts(\"ok\")\n"
+        self.assertEqual(package_code(code), code)
+
+    def test_extension_native_root_uses_package_boundary_dot(self):
+        code = r"@GumboNative\Node:\nreturn: GumboNative\defaultOptions()\n"
+        expected = r"@GumboNative.Node:\nreturn: GumboNative.defaultOptions()\n"
+        self.assertEqual(package_code(code), expected)
+
+    def test_local_math_root_does_not_undo_math_sdl_package_path(self):
+        code = r"SDL_double_x :: math.sdl\case\double\x\nmath\T\n"
+        self.assertEqual(package_code(code, local_roots=("math",)), code)
+
+    def test_local_result_is_not_the_result_package(self):
+        code = r"result :@ (merge(@RecordModel, @RecordPatch))\nreturn: result\width * result\height\n"
+        self.assertEqual(package_code(code, local_roots=("result",)), code)
+
+    def test_local_control_is_not_the_control_package(self):
+        code = "control:\n    enabled :int 0\nnotify:\n    control\\enabled := 0\n"
+        self.assertEqual(package_code(code, local_roots=("control",)), code)
+
+    def test_copy_binds_a_local_without_the_source_nearby(self):
+        code = "db :@ (copy(@Store))\nreturn: db\\writeWithLease(id)\n"
+        self.assertEqual(package_code(code), code)
+
+    def test_local_c_is_not_the_c_package(self):
+        code = "c := Registry\\get(key := 1)\nreturn: b\\value * 10 + c\\value\n"
+        self.assertEqual(package_code(code), code)
+
+    def test_c_door_atoms_keep_their_dot(self):
+        code = "sqrt:\n    return: c.sqrt(x)\n    return: c.sqrtf(x)\n"
+        self.assertEqual(package_code(code), code)
+
+    def test_path_step_named_c_is_not_a_door(self):
+        code = r"@(os.gb\case\char\c\char_to_upper)"
+        self.assertEqual(package_code(code), code)
+
+    def test_repairs_mistaken_c_door_backslash_not_local_fields(self):
+        wrong = (
+            "return: c\\sqrt(x)\n"
+            "return: c\\apr_random_secure_bytes(g random bytes)\n"
+            "c\\value := 1\n"
+        )
+        expected = (
+            "return: c.sqrt(x)\n"
+            "return: c.apr_random_secure_bytes(g random bytes)\n"
+            "c\\value := 1\n"
+        )
+        self.assertEqual(package_code(wrong), expected)
+
+    def test_restores_mistaken_result_dot_and_blocks_assignment(self):
+        wrong = "result.kind := kind\nresult.attempts := job\\attempts\n"
+        right = "result\\kind := kind\nresult\\attempts := job\\attempts\n"
+        self.assertEqual(package_code(wrong), right)
+
     def test_type_prefixes_and_imports(self):
         self.assertEqual(package_type(r"[]@audio\modem\quiet\quiet_encoder"),
                          r"[]@audio.modem\quiet\quiet_encoder")
-        self.assertEqual(package_code(r"import: math\*"), "import: math.*")
+        for root in ("math", "sys", "crypto", "document", "control", "GumboNative"):
+            with self.subTest(root=root):
+                self.assertEqual(package_code(f"import: {root}\\*"), f"import: {root}.*")
+                opened = f"import: {root}.*\ncall()\n"
+                self.assertEqual(package_code(opened), opened)
+        self.assertEqual(package_code(r"import: Library\*"), r"import: Library\*")
+        self.assertEqual(package_code("import: @cycles\n"), "import: @cycles\n")
         self.assertEqual(package_code(r"import: net\*", local_roots=("net",)), r"import: net\*")
-        self.assertEqual(package_code("import: math.*\nreturn: math.sqrt(81.0)\n"),
-                         "import: math.*\nreturn: math.sqrt(81.0)\n")
+        self.assertEqual(package_code("import: sys.*\ncheck(@S)\n"),
+                         "import: sys.*\ncheck(@S)\n")
 
 
 if __name__ == "__main__":

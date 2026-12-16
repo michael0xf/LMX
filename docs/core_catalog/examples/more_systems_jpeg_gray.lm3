@@ -7,7 +7,7 @@ MoreSystemsJpegGray:
     return: int
     run:
         image.nanojpeg\njInit()
-        Standard\assert(image.nanojpeg\njDecode(@(SystemsFixtures\jpeg[0]) length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
+        Standard\assert(image.nanojpeg\njDecode(@(SystemsFixtures\jpeg[0]) length(SystemsFixtures\jpeg)) = NanojpegNative.NJ_OK())
         Standard\assert(image.nanojpeg\njGetWidth() = 8 && image.nanojpeg\njGetHeight() = 8 && image.nanojpeg\njIsColor() = 0)
         Standard\assert(image.nanojpeg\njGetImageSize() = 64)
         pixels :@uchar image.nanojpeg\njGetImage()

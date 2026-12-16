@@ -20,7 +20,7 @@ Edit:
     acquire:
         return: locks\reserve(id session)
     save:
-        return: db\writeWithLease(id session token cents)
+        return: db.writeWithLease(id session token cents)
     release:
         return: locks\release(id session token)
 ```

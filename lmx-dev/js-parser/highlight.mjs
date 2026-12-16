@@ -22,9 +22,15 @@ export function highlightSource(text) {
       following += 1;
     }
     const next = spans[following];
-    if (next?.kind !== "punctuation" || next.end !== next.start + 1) continue;
-    if (text[next.start] === ":" && next.start === current.end) current.kind = "head";
-    else if ((text[next.start] === "(" || text[next.start] === "[") && next.start === current.end) current.kind = "call";
+    if (next?.kind !== "punctuation" && next?.kind !== "operator") continue;
+    const punct = text.slice(next.start, next.end);
+    if (punct === "::" && next.start >= current.end) {
+      current.kind = "signature";
+      continue;
+    }
+    if (next.end !== next.start + 1) continue;
+    if (text[next.start] === ":" && next.start >= current.end) current.kind = "head";
+    else if ((text[next.start] === "(" || text[next.start] === "[") && next.start >= current.end) current.kind = "call";
   }
 
   // Classification needs token boundaries; after it, adjacent same-color

@@ -18,9 +18,9 @@ Accounts:
     int: id cents
     return: int
     balance:
-        return: db\scalar("SELECT cents FROM account WHERE id = ?" id)
+        return: db.scalar("SELECT cents FROM account WHERE id = ?" id)
     update:
-        return: db\execute("UPDATE account SET cents = ? WHERE id = ?" cents id)
+        return: db.execute("UPDATE account SET cents = ? WHERE id = ?" cents id)
 ```
 
 db.scalar(sql,id) и db.execute(sql,cents,id) — явно переданный драйвер параметризованных запросов. Текст SQL одинаков для всех трёх вариантов.

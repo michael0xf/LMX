@@ -18,7 +18,7 @@ DbDao:
     id :int
     return: int
     readBalance:
-        return: db\scalar("SELECT cents FROM account WHERE id = ?" id)
+        return: db.scalar("SELECT cents FROM account WHERE id = ?" id)
 
 FixedDao:
     id :int

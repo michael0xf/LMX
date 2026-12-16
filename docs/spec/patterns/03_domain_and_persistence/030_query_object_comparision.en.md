@@ -21,7 +21,7 @@ RangeQuery:
         throws: Range
         if: minimum > maximum
             throw: Range()
-        return: db\query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)
+        return: db.query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)
 ```
 
 The query fields are ordinary data; execute interprets them. db.query(sql,min,max) is an explicit adapter; the result is an array of rows.

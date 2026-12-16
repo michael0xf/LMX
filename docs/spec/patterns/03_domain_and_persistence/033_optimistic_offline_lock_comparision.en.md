@@ -18,7 +18,7 @@ Save:
     int: id version cents
     execute:
         throws: Conflict
-        if: db\compareAndSet(id version cents) != 1
+        if: db.compareAndSet(id version cents) != 1
             throw: Conflict()
 ```
 

@@ -17,11 +17,11 @@ ReactorMessage:
     fd :int
     @: io sink
     ready:
-        n :int io\readReady(fd)
+        n :int io.readReady(fd)
         if: n > 0
             sink\write(n)
         if: n < 0
-            io\unregister(fd)
+            io.unregister(fd)
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.

@@ -417,7 +417,7 @@ RxTextPrepareSource:
     make:
         throws: copy(@(FxThrows\pattern))
         text :@ RxPrepare\make(source)
-        return: RxSourceMake\make(source, text\units, @RxTextDomain, text)
+        return: RxSourceMake\make(source, text.units, @RxTextDomain, text)
 ```
 
 `units` у Array указывает на исходную типизированную последовательность; преобразование всех элементов в `int` или все плотные Arrays в `[]@` не выполняется. `int position` — координата, а не тип содержимого. Пустой `RxArrayProfile` — явное состояние профиля, а не отсутствие источника.

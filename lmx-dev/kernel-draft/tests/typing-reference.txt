@@ -10311,7 +10311,7 @@ probe:
 refused E7 1 22 1
 == named_actuals_out_of_order 155 194
 Mixed:
-    lmx: Kind
+    Kind :lmx
     Kind: a
     double: d
     return: Kind
@@ -10377,7 +10377,7 @@ list code
   (addPercent 200<int> 2.5<double>)<double>
 == named_actuals_in_order 155 194
 Mixed:
-    lmx: Kind
+    Kind :lmx
     Kind: a
     double: d
     return: Kind
@@ -10398,7 +10398,7 @@ list group
   (:= d<?> 3.5<double>)<double>
 == named_actual_only_a 145 88
 Mixed:
-    lmx: Kind
+    Kind :lmx
     Kind: a
     double: d
     return: Kind
@@ -10414,7 +10414,7 @@ list frame m
   (:= a<?> 2<int>)<int> => a value 2
 == named_actual_only_d 147 18
 Mixed:
-    lmx: Kind
+    Kind :lmx
     Kind: a
     double: d
     return: Kind
@@ -10427,7 +10427,7 @@ probe:
 refused E24 1 1 2
 == named_actual_by_type 160 214
 Mixed:
-    lmx: Kind
+    Kind :lmx
     Kind: a
     double: d
     return: Kind
@@ -10448,7 +10448,7 @@ list group
   (:= Kind<?> int<TYPE int>)<int>
 == named_actual_by_type_call 177 228
 Mixed:
-    lmx: Kind
+    Kind :lmx
     Kind: a
     double: d
     return: Kind

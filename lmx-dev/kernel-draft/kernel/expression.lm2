@@ -566,6 +566,19 @@ Expression:
                 i := i + 1U
             return: 0
     ---
+    walk_slot_to_int:
+        arena :@KernelArena
+        slot :@@
+        return: int
+        # a declaration of the TYPE kind written as a record, `T :lmx`, is an automatic input: it takes no position in an ordinary call
+        automatic:
+            if: Printer\arena_place\field(arena slot) != Printer\field\record
+                return: 0
+            head :@KernelLmx Printer\arena_value\head(arena (cast: (@byte) slot@))
+            if: head = 0
+                return: 0
+            return: Types\arena_word_lmx_to_int\test(arena head)
+    ---
     walk_result_to_int:
         walk :@ExpressionWalk
         result :@BindingResult
@@ -582,13 +595,20 @@ Expression:
             if: Expression\walk_size_t_to_int\reserved(walk total) != 0
                 return: -2
             position :size_t 0U
+            ordinal :size_t 0U
             while: position < total
                 declared :@@ Binding\walk_result_size_t_to_ref\formal(binding result position)
                 row :@ExpressionFormal (walk\formals + position)
                 row\filled := 0
                 row\name := 0
+                row\automatic := 0
                 if: declared != 0
                     row\name := Binding\walk_container_at_to_lmx\declared(binding binding\container Binding\arena_list_slot_to_size_t\index(arena binding\container declared))
+                    row\automatic := Expression\walk_slot_to_int\automatic(arena declared)
+                row\position := 0U
+                if: row\automatic = 0
+                    row\position := ordinal
+                    ordinal := ordinal + 1U
                 position := position + 1U
             return: known
     ---
@@ -912,6 +932,9 @@ Expression:
             lost :int 0
             at :size_t 0U
             while: at < count
+                # an automatic input takes no position: the counter passes over it
+                while: counter < total && walk\formals[counter]\automatic != 0
+                    counter := counter + 1U
                 size_t:
                     written := walk\roots[first + at]
                     root := Expression\walk_node_to_size_t\unwrapped(walk written)
@@ -922,11 +945,15 @@ Expression:
                     if: Expression\walk_total_name_slot_to_int\give(walk total name label) != 0
                         return: 1
                     place :size_t Expression\walk_name_total_to_size_t\input(walk name total)
-                    if: lost = 0 && place - 1U = counter
-                        counter := counter + 1U
+                    # a named automatic input neither takes the next position nor loses the counter
+                    if: walk\formals[place - 1U]\automatic = 0
+                        if: lost = 0 && place - 1U = counter
+                            counter := counter + 1U
+                        else:
+                            lost := 1
+                        given\place := walk\formals[place - 1U]\position + 1U
                     else:
-                        lost := 1
-                    given\place := place
+                        given\place := 0U
                     given\label := label
                 else:
                     start :@@ Expression\walk_node_to_ref\first(walk written)
@@ -935,7 +962,7 @@ Expression:
                     if: counter >= total
                         return: Expression\walk_rule_slot_to_int\refused(walk "E12" start)
                     walk\formals[counter]\filled := 1
-                    given\place := counter + 1U
+                    given\place := walk\formals[counter]\position + 1U
                     counter := counter + 1U
                 at := at + 1U
             return: Expression\walk_result_total_slot_depth_to_int\finish(walk result total owner\slot owner\depth)

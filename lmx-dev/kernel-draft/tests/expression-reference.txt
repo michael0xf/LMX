@@ -2346,8 +2346,8 @@ Wrap:
             a plus b * c
             c * a plus b
 list code
-  (plus a (* b c))
-  (plus (* c a) b)
+  (* (plus a b) c)
+  (* c (plus a b))
 == word_prefix 334 42
 Forms:
     prefix:
@@ -2421,7 +2421,7 @@ probe:
 list code
   return:
 list frame return
-  (addPercent 200 (* 5 2))
+  (* (addPercent 200 5) 2)
 == path_operation_prefix 294 24
 Forms:
     prefix:
@@ -2486,7 +2486,7 @@ probe:
     run:
         x Outer\Inner\plus 2 * 3
 list code
-  (plus x (* 2 3))
+  (* (plus x 2) 3)
 == refuse_priority_of_an_unknown_name 88 20
 probe:
     limit :int sys.priority("nosuch")
@@ -7484,7 +7484,7 @@ probe:
     return: int
     run:
         Actions\accelerate 8
-refused E22 1 1 2
+refused E22 3 1 2
 == required_right_absent 361 18
 Forms:
     suffix:
@@ -7506,7 +7506,7 @@ probe:
     return: int
     run:
         8 Actions\accelerate
-refused E22 1 1 3
+refused E22 3 1 3
 == required_left_suffix 362 32
 Forms:
     suffix:
@@ -7580,7 +7580,7 @@ probe:
     return: int
     run:
         (8 Actions\accelerate 3) (Actions\accelerate 8)
-refused E22 1 1 1 2
+refused E22 3 1 1 2
 == one_data_concrete_type 322 31
 Forms:
     prefix:
@@ -7668,7 +7668,7 @@ probe:
     return: int
     run:
         8 .(2)Actions\accelerate 3
-refused E10 1 1 1
+refused E10 3 1 1
 == required_call_missing 145 18
 Single:
     int: value
@@ -7803,3 +7803,379 @@ list code
   (pre - (a + b))
 list group
   (+ a b)
+== suffix_deref_group 622 47
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := (p)@
+list code
+  (:= x (post @ (p)))
+list group
+  p
+== suffix_deref_word 620 22
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p@
+list code
+  (:= x p@)
+== address_then_deref_word 621 23
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := @a@
+list code
+  (:= x @a@)
+== suffix_deref_before_add 626 53
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := (p)@ + 1
+list code
+  (:= x (+ (post @ (p)) 1))
+list group
+  p
+== suffix_deref_after_add 626 53
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := 1 + (p)@
+list code
+  (:= x (+ 1 (post @ (p))))
+list group
+  p
+== suffix_deref_under_not 623 55
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := !(p)@
+list code
+  (:= x (pre ! (post @ (p))))
+list group
+  p
+== address_glued_then_step 626 32
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := @inner\m
+list code
+  (:= x (\ @inner m))
+== address_apart_then_step 627 39
+probe:
+    a :int 1
+    b :int 2
+    c :int 3
+    d :int 4
+    e :int 5
+    v :int 6
+    w :int 7
+    x :int 8
+    y :int 9
+    @int: p
+    depth :int 0
+    inner:
+        m :int 1
+        n :int 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := @ inner\m
+list code
+  (:= x (\ (pre @ inner) m))

@@ -672,6 +672,9 @@ Lower:
             word :@KernelLmx Names\arena_slot\lookup(arena slot)
             if: word = 0 || length(word) < 2U || Builder\word\ats(word) != 1U
                 return: 0
+            # `@p@` is the value of p (the address, then the dereference), no address
+            if: ((cast: (@char) word\storage)[length(word) - 1U]) = '@'
+                return: 0
             result :@BindingResult Binding\walk_slot_to_ref_result\result(binding slot)
             if: result = 0 || result\kind != Binding\denotes\variable
                 return: 0
@@ -835,6 +838,9 @@ Lower:
                     step_slot :@@ 0
                     framed :int 0
                     left_slot :@@ Expression\walk_node_to_ref\slot(grouping stepped)
+                    # the address binds before the step: @ x\y written apart is the step from the address of x, (@x)\y, as the word @x\y is, which is not lowered yet
+                    if: Expression\walk_node_to_int\form(grouping stepped) = Expression\forms\prefix && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena left_slot) "@") != 0
+                        return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_step_from_address_pending")
                     if: Expression\walk_node_to_int\form(grouping stepped) = Expression\forms\operand && Printer\arena_place\field(arena left_slot) = Printer\field\atom
                         owned := Binding\walk_slot_to_ref_result\result(binding left_slot)
                         if: owned != 0 && (owned\kind != Binding\denotes\structure || owned\target = 0)
@@ -853,21 +859,16 @@ Lower:
                                 step_slot := right_slot
                     if: framed != 0
                         left_name :@KernelLmx Names\arena_slot\lookup(arena left_slot)
-                        stepped_marks :size_t 0U
-                        if: left_name != 0 && length(left_name) > 1U
-                            stepped_marks := Builder\word\ats(left_name)
-                        if: stepped_marks > 1U
-                            return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_place_address_pending")
+                        # the address binds before the step: @x\y is the step from the address of x, (@x)\y, which is no place of the DATA, and the address of a selected place is written @(x\y)
+                        # (LMX_semantics 2091, LMX_grammar 1097): a step whose left word starts with an @ is refused until the step from an address is lowered
+                        if: left_name != 0 && Builder\word\ats(left_name) != 0U
+                            return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_step_from_address_pending")
                         # the target of a result is the slot of the Structure; the Structure is what the slot holds. The place the step selects is written whole, the word of
-                        # the right side included; with the @ the word of the Structure starts with, it is the address of that place, @(place)
+                        # the right side included
                         holder :@KernelLmx (cast: (@KernelLmx) (owned\target)@)
-                        if: stepped_marks = 1U && LowerOut\text_word_to_int\add(out "@(") != 0
-                            return: 2
                         stepped_place :int Lower\job_slot_result_holder_to_int\place(job step_slot step_row holder)
                         if: stepped_place != 0
                             return: stepped_place
-                        if: stepped_marks = 1U && LowerOut\text_char_to_int\put(out ')') != 0
-                            return: 2
                         continue
                     # the pushes are made backwards: the right side, the step between them, and the left side in its brackets
                     if: Lower\job_item_to_int\push(job Expression\walk_node_to_size_t\right(grouping item)) != 0 || Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) '\\')) != 0
@@ -949,6 +950,32 @@ Lower:
                     continue
                 if: form = Expression\forms\suffix
                     under :size_t Expression\walk_node_to_size_t\left(grouping item)
+                    # the dereference written apart, (x)@, is the element 0 of what x is, x[0]: the same C, and the form that the head of an assignment reads (names joined by steps, and a square glued to the
+                    # last word). The brackets of the group come off where what stands in them is a word or a path of words whose first word carries no @; any other expression keeps them, (a + b)[0]
+                    if: Printer\arena_name_word\equals(arena sign "@") != 0
+                        dereferenced :size_t Expression\walk_node_to_size_t\unwrapped(grouping under)
+                        walked :size_t dereferenced
+                        unbracketed :int 1
+                        while: Expression\walk_node_to_int\form(grouping walked) = Expression\forms\infix && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping walked)) "\\") != 0
+                            stepper :size_t Expression\walk_node_to_size_t\right(grouping walked)
+                            if: Expression\walk_node_to_int\form(grouping stepper) != Expression\forms\operand || Printer\arena_place\field(arena Expression\walk_node_to_ref\slot(grouping stepper)) != Printer\field\atom
+                                unbracketed := 0
+                            walked := Expression\walk_node_to_size_t\left(grouping walked)
+                        if: Expression\walk_node_to_int\form(grouping walked) != Expression\forms\operand || Printer\arena_place\field(arena Expression\walk_node_to_ref\slot(grouping walked)) != Printer\field\atom
+                            unbracketed := 0
+                        if: unbracketed != 0
+                            lead_word :@KernelLmx Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping walked))
+                            if: lead_word = 0 || Builder\word\ats(lead_word) != 0U
+                                unbracketed := 0
+                        if: Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ']')) != 0 || Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) '0')) != 0 || Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) '[')) != 0
+                            return: 2
+                        if: unbracketed = 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0
+                            return: 2
+                        if: Lower\job_item_to_int\push(job dereferenced) != 0
+                            return: 2
+                        if: unbracketed = 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) '(')) != 0
+                            return: 2
+                        continue
                     if: Lower\job_lmx_to_int\push(job sign) != 0
                         return: 2
                     if: Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0
@@ -1031,6 +1058,11 @@ Lower:
             ats :size_t Builder\word\ats(spelled)
             if: ats > 1U
                 return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_group_item_marks")
+            # a dereference written glued behind the word, item@, is the element 0 of the field, lm_gp<k>\item_<i>[0]; with the address in front, (@(lm_gp<k>\item_<i>))[0]
+            trailing :int (cast: (int) (square = 0 && length(spelled) > 1U && ((cast: (@char) spelled\storage)[length(spelled) - 1U]) = '@'))
+            bracketed :int (cast: (int) (trailing != 0 && ats = 1U))
+            if: bracketed != 0 && LowerOut\text_char_to_int\put(out '(') != 0
+                return: 2
             if: ats = 1U && LowerOut\text_word_to_int\add(out "@(") != 0
                 return: 2
             if: LowerOut\text_word_to_int\add(out "lm_gp") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) Lower\job_slot_to_int\group_number(job slot))) != 0
@@ -1038,6 +1070,10 @@ Lower:
             if: LowerOut\text_word_to_int\add(out "\\item_") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) Lower\job_slot_to_int\item_number(job slot))) != 0
                 return: 2
             if: ats = 1U && square = 0 && LowerOut\text_char_to_int\put(out ')') != 0
+                return: 2
+            if: bracketed != 0 && LowerOut\text_char_to_int\put(out ')') != 0
+                return: 2
+            if: trailing != 0 && LowerOut\text_word_to_int\add(out "[0]") != 0
                 return: 2
             return: 0
     ---
@@ -1261,12 +1297,27 @@ Lower:
                     holder :@KernelLmx binding\group
                     if: result\place != Binding\stands\input
                         holder := Binding\walk_result_to_lmx\owner(binding result)
+                    # a dereference written glued behind the word is the dereference of the whole selected path: the element 0 of the place, place[0], the C of *place, which the head of an assignment
+                    # reads as it reads items[i]; with the address in front, (@(place))[0]
+                    trailing :int (cast: (int) (spelled != 0 && length(spelled) > 1U && ((cast: (@char) spelled\storage)[length(spelled) - 1U]) = '@'))
+                    # a place that holds a reference to a method is dereferenced by the bridge (the call through a reference, S4-E), not by an index: the head of its declaration says so
+                    if: trailing != 0 && result\target != 0
+                        declared :@BindingResult Binding\walk_slot_to_ref_result\result(binding result\target)
+                        if: declared != 0 && declared\head_kind = Binding\kinds\signature
+                            return: Lower\job_slot_rule_to_int\refuse(job slot "kernel3_reference_deref_pending")
+                    bracketed :int (cast: (int) (trailing != 0 && addressed != 0))
+                    if: bracketed != 0 && LowerOut\text_char_to_int\put(out '(') != 0
+                        return: 2
                     if: addressed != 0 && LowerOut\text_word_to_int\add(out "@(") != 0
                         return: 2
                     placed :int Lower\job_slot_result_holder_to_int\place(job slot result holder)
                     if: placed != 0
                         return: placed
                     if: addressed != 0 && LowerOut\text_char_to_int\put(out ')') != 0
+                        return: 2
+                    if: bracketed != 0 && LowerOut\text_char_to_int\put(out ')') != 0
+                        return: 2
+                    if: trailing != 0 && LowerOut\text_word_to_int\add(out "[0]") != 0
                         return: 2
                     return: 0
                 if: result\place != Binding\stands\local && result\place != Binding\stands\field
@@ -1275,6 +1326,11 @@ Lower:
                 # semantics: lm_gp<k>\item_<i>, and the address of it, whose layout is the one of the group, is the address of that field
                 if: result\target != 0 && Lower\job_slot_to_int\grouped(job result\target) != 0
                     return: Lower\job_slot_lmx_to_int\item(job result\target spelled 0)
+                # a dereference written glued behind a local, p@, is the element 0 of it, p[0], where no @ stands before the word (@p@ is written as it stands) and no second one behind it
+                if: spelled != 0 && length(spelled) > 1U && Builder\word\ats(spelled) = 0U && ((cast: (@char) spelled\storage)[length(spelled) - 1U]) = '@' && ((cast: (@char) spelled\storage)[length(spelled) - 2U]) != '@'
+                    if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) spelled\storage) length(spelled) - 1U) != 0 || LowerOut\text_word_to_int\add(out "[0]") != 0
+                        return: 2
+                    return: 0
             if: LowerOut\text_lmx_to_int\add(out spelled) != 0
                 return: 2
             return: 0

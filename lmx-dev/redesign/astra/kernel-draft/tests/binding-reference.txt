@@ -2173,3 +2173,69 @@ probe:
         return: (@v)\anything
 declaration v :int 1 -> variable input 0 0
 name @v -> variable input 0 0
+== pointer_marks_three 61 41 0
+probe:
+    return: int
+    run:
+        return: 0
+    p :@@@
+declaration p :@@@ -> variable input 0 2
+== s9_code_name_refused 72 17 0
+probe:
+    return: int
+    run:
+        имя :int 1
+        return: 0
+refused S9 0 1 0
+== s9_guard_pointer_declaration_bound 72 50 0
+probe:
+    return: int
+    run:
+        arena :@int 0
+        return: 0
+declaration arena :@int 0 -> variable local 0 1 0
+== postfix_word 63 110 0
+probe:
+    @int: p
+    return: int
+    run:
+        return: p@
+declaration @int: -> variable input 0 0
+declaration p -> variable input 0 0 0
+name p@ -> variable input 0 0 0
+== postfix_address_word 64 111 0
+probe:
+    @int: p
+    return: int
+    run:
+        return: @p@
+declaration @int: -> variable input 0 0
+declaration p -> variable input 0 0 0
+name @p@ -> variable input 0 0 0
+== postfix_unknown_word 51 19 0
+probe:
+    return: int
+    run:
+        return: q@
+refused B1 0 1 0 0
+== postfix_local 81 180 0
+probe:
+    @int: p
+    return: int
+    run:
+        y :@int p
+        return: y@
+declaration @int: -> variable input 0 0
+declaration p -> variable input 0 0 0
+declaration y: -> variable local 0 2 0
+name p -> variable input 0 0 0
+name y@ -> variable local 0 2 0
+== postfix_group 65 109 0
+probe:
+    @int: p
+    return: int
+    run:
+        return: (p)@
+declaration @int: -> variable input 0 0
+declaration p -> variable input 0 0 0
+name p -> variable input 0 0 0

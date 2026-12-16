@@ -287,7 +287,11 @@ Typing:
                 made\sort := Expression\sorts\value
                 if: Typing\walk_made_slot_container_to_int\declared(walk made result\target result\container) < 0
                     return: -1
-                return: Typing\arena_made_size_t_to_int\pointered(arena made ats)
+                Typing\arena_made_size_t_to_int\pointered(arena made ats)
+                # a dereference written glued behind the word comes after the address its leading marks take (@int_value@ is an int, @ptr@ is of the TYPE of ptr)
+                if: length(name) > 1U && ats < length(name) && ((cast: (@char) name\storage)[length(name) - 1U]) = '@'
+                    return: Typing\arena_made_to_int\target(arena made)
+                return: 0
             if: result\kind = Binding\denotes\type || (result\kind = Binding\denotes\structure && made\sort = Expression\sorts\type)
                 made\sort := Expression\sorts\type
                 made\type := Builder\arena_word\base(arena name)
@@ -354,6 +358,11 @@ Typing:
             @ExpressionNode: made := walk\nodes + (number - 1U), held := walk\nodes + (made\left - 1U)
             made\sort := Expression\sorts\value
             Typing\made_other_to_int\copy(made held)
+            # the suffix of the sign @ is the dereference: one level of pointer less (++ and -- keep the TYPE)
+            arena :@KernelArena walk\binding\arena
+            sign :@ExpressionSign Expression\walk_slot_to_ref_sign\of(walk made\slot)
+            if: sign != 0 && sign\kind = Expression\kinds\address
+                return: Typing\arena_made_to_int\target(arena made)
             return: 0
         # a free square after a value: the element of what the value is. A square that carries the occurrence of a member,
         # S\[N]f, is the member the number selects: its TYPE is the TYPE of that member (declared, without the element), and the
@@ -418,7 +427,11 @@ Typing:
             if: sign\kind = Expression\kinds\step
                 Typing\made_other_to_int\copy(made right)
                 made\sort := right\sort
-                return: Typing\arena_made_size_t_to_int\pointered(arena made Typing\walk_size_t_to_size_t\leading(walk made\left))
+                # the pointers a path of a TYPE starts with belong to the whole path, @Calls\Body is the pointer TYPE; in a VALUE the address binds before the step, so @x\y is (@x)\y as @ x\y is
+                # (LMX_semantics 2091; the place of a selected path is addressed by @(S\p), LMX_grammar 1097): the step has the TYPE of its right side
+                if: right\sort = Expression\sorts\type
+                    return: Typing\arena_made_size_t_to_int\pointered(arena made Typing\walk_size_t_to_size_t\leading(walk made\left))
+                return: 0
             made\sort := Expression\sorts\value
             if: sign\kind = Expression\kinds\assignment
                 Typing\made_other_to_int\copy(made left)
@@ -620,8 +633,8 @@ Typing:
             if: here\form != Expression\forms\operand || here\opens = 0U || Printer\arena_place\field(arena here\slot) != Printer\field\group
                 return: 1U
             return: walk\lists[here\opens - 1U]\count
-        # the @ that the first word of the path ending at a node starts with, which are pointers taken of the whole path (@x\y is the
-        # address of x\y); 0 where the node is no path and starts with none
+        # the @ that the first word of the path ending at a node starts with, which are pointers taken of the whole path of a TYPE (@Calls\Body is the pointer TYPE; in a value the address
+        # binds before the step, @x\y is (@x)\y); 0 where the node is no path and starts with none
         leading:
             arena :@KernelArena walk\binding\arena
             at :size_t number
@@ -1147,6 +1160,10 @@ Typing:
             here :@ExpressionNode (walk\nodes + (at - 1U))
             if: here\form = Expression\forms\subscript
                 return: 1
+            # the dereference written behind its operand, (x)@, is a place as the one written before it is
+            if: here\form = Expression\forms\suffix
+                behind :@ExpressionSign Expression\walk_slot_to_ref_sign\of(walk here\slot)
+                return: (cast: (int) (behind != 0 && behind\kind = Expression\kinds\address))
             if: here\form = Expression\forms\prefix || here\form = Expression\forms\infix
                 sign :@ExpressionSign Expression\walk_slot_to_ref_sign\of(walk here\slot)
                 if: sign = 0 || sign\kind != Expression\kinds\step

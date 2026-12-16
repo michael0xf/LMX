@@ -1102,7 +1102,7 @@ light\(choose(type(pixel)))\white()
 
 `choose` resolves in the current frame; the current path Structure is supplied implicitly. It considers only direct `case` branches and returns a pointer to the first match: `satisfies` for Structures, base-type agreement for primitives. `switch` selects by names. Both accept a value or an array of values. `dispatch(methods, code, args)` returns the result of invoking the selected method.
 
-`@p` addresses the variable place; `p@` dereferences. `@p@` restores the value of `p`. To dereference the whole selected path, use `(S\p)@`; to address its place, use `@(S\p)`.
+`@p` addresses the variable place; `p@` dereferences. `@p@` restores the value of `p`. To dereference the whole selected path, use `(S\p)@`; to address its place, use `@(S\p)`. Postfix `@` adjoins its operand like every unary operation: a word (`p@`), a group or a call (`(S\p)@`, `f(x)@`), an element (`a[i]@`), an exact name, or a postfix `++` or `--`. A separate `@` anywhere else is the type `@`; in a TYPE position `@` is always the type, also after a group: `x -> ((int -> int) @)`. `@\` takes the address of the lexical scope. A quoted text takes no postfix `@`, because a closing ordinary quote must be followed by a field boundary.
 
 #### Path notation
 

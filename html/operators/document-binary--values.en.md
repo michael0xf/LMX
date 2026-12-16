@@ -6,7 +6,7 @@ Types and values — the CMP, MPack, QCBOR, SDL 3 and TinyCBOR libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\binary`.
+Group: `document.binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -29,12 +29,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 | `buffer`, `buffer_size` | A container index/count or result buffer with its length. In TinyCBOR, next receives the position after the string/value that was read. |
 | `num`, `d`, `arg1`, `i`, `x`, `b`, `f`, `u` | A scalar used to build a tag, or a number whose bytes are swapped. For SDL_Swap*, arg1 is the number itself, not an array address. |
 
-- [`document\binary\Swap16`](../../docs/core_catalog/bindings/document.lm2#L15244)
+- [`document.binary\Swap16`](../../docs/core_catalog/bindings/document.lm2#L15244)
 
   **Call shape [`SDL_Swap16`](../../docs/core_catalog/bindings/document.lm2#L15244):**
 
   ```lm2
-  document\binary\sdl\Swap16(input_arg1)
+  document.binary\sdl\Swap16(input_arg1)
   ```
 
   <details>
@@ -57,12 +57,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`document\binary\Swap32`](../../docs/core_catalog/bindings/document.lm2#L15254)
+- [`document.binary\Swap32`](../../docs/core_catalog/bindings/document.lm2#L15254)
 
   **Call shape [`SDL_Swap32`](../../docs/core_catalog/bindings/document.lm2#L15254):**
 
   ```lm2
-  document\binary\sdl\Swap32(input_arg1)
+  document.binary\sdl\Swap32(input_arg1)
   ```
 
   <details>
@@ -85,12 +85,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`document\binary\Swap64`](../../docs/core_catalog/bindings/document.lm2#L15264)
+- [`document.binary\Swap64`](../../docs/core_catalog/bindings/document.lm2#L15264)
 
   **Call shape [`SDL_Swap64`](../../docs/core_catalog/bindings/document.lm2#L15264):**
 
   ```lm2
-  document\binary\sdl\Swap64(input_arg1)
+  document.binary\sdl\Swap64(input_arg1)
   ```
 
   **Implementation in header — source variants:** [SDL_endian.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-344) · [LMX adapter: document.lm2:15259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15259) · [SDL_endian.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-359) · [LMX adapter: document.lm2:15259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15259) · [SDL_endian.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-373) · [LMX adapter: document.lm2:15259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15259) · [SDL_endian.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-489) · [LMX adapter: document.lm2:15259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15259)
@@ -103,7 +103,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`document\binary\SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L15276)
+- [`document.binary\SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L15276)
 
   Byte-swap a floating point number.
 
@@ -112,7 +112,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`SDL_SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L15276):**
 
   ```lm2
-  document\binary\sdl\SwapFloat(input_x)
+  document.binary\sdl\SwapFloat(input_x)
   ```
 
   <a id="worked-capi_fe01c7bc3ced75fa"></a>
@@ -121,7 +121,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   Measure how far the result of `SwapFloat` lies from `reference`.
 
   ```lm2
-  float: observed := document\binary\sdl\SwapFloat(x), difference := observed - reference
+  float: observed := document.binary\sdl\SwapFloat(x), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -154,14 +154,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L16270)
+- [`document.binary\cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L16270)
 
   Booleans
 
   **Call shape [`cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L16270):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_boolean(input_value)
+  document.binary\tinycbor\cbor_value_is_boolean(input_value)
   ```
 
   **Implementation in header:** [cbor.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-391) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -174,12 +174,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L16281)
+- [`document.binary\cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L16281)
 
   **Call shape [`cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L16281):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_double(input_value)
+  document.binary\tinycbor\cbor_value_is_double(input_value)
   ```
 
   **Implementation in header:** [cbor.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-624) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -192,12 +192,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L16286)
+- [`document.binary\cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L16286)
 
   **Call shape [`cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L16286):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_float(input_value)
+  document.binary\tinycbor\cbor_value_is_float(input_value)
   ```
 
   **Implementation in header:** [cbor.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-612) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -210,14 +210,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L16292)
+- [`document.binary\cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L16292)
 
   Floating point
 
   **Call shape [`cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L16292):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_half_float(input_value)
+  document.binary\tinycbor\cbor_value_is_half_float(input_value)
   ```
 
   **Implementation in header:** [cbor.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-599) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -230,14 +230,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L16298)
+- [`document.binary\cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L16298)
 
   Integers
 
   **Call shape [`cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L16298):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_integer(input_value)
+  document.binary\tinycbor\cbor_value_is_integer(input_value)
   ```
 
   **Implementation in header:** [cbor.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-411) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -250,12 +250,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L16313)
+- [`document.binary\cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L16313)
 
   **Call shape [`cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L16313):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
+  document.binary\tinycbor\cbor_value_is_negative_integer(input_value)
   ```
 
   **Implementation in header:** [cbor.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-415) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -268,12 +268,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L16346)
+- [`document.binary\cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L16346)
 
   **Call shape [`cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L16346):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
+  document.binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
   ```
 
   **Implementation in header:** [cbor.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-413) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -286,12 +286,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2193)
+- [`document.binary\cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2193)
 
   **Call shape [`cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2193):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_bool(input_obj input_b)
+  document.binary\cmp\cmp_object_as_bool(input_obj input_b)
   ```
 
   **C implementation:** [cmp.c:3429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3429)
@@ -304,12 +304,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L2096)
+- [`document.binary\cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L2096)
 
   **Call shape [`cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L2096):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_double(input_obj input_d)
+  document.binary\cmp\cmp_object_as_double(input_obj input_d)
   ```
 
   **C implementation:** [cmp.c:3419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3419)
@@ -322,12 +322,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L2108)
+- [`document.binary\cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L2108)
 
   **Call shape [`cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L2108):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_float(input_obj input_f)
+  document.binary\cmp\cmp_object_as_float(input_obj input_f)
   ```
 
   **C implementation:** [cmp.c:3410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3410)
@@ -340,12 +340,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L2134)
+- [`document.binary\cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L2134)
 
   **Call shape [`cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L2134):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_int(input_obj input_i)
+  document.binary\cmp\cmp_object_as_int(input_obj input_i)
   ```
 
   **C implementation:** [cmp.c:3269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3269)
@@ -358,12 +358,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2154)
+- [`document.binary\cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2154)
 
   **Call shape [`cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2154):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_sinteger(input_obj input_d)
+  document.binary\cmp\cmp_object_as_sinteger(input_obj input_d)
   ```
 
   **C implementation:** [cmp.c:3339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3339)
@@ -376,12 +376,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L2219)
+- [`document.binary\cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L2219)
 
   **Call shape [`cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L2219):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_uint(input_obj input_i)
+  document.binary\cmp\cmp_object_as_uint(input_obj input_i)
   ```
 
   **C implementation:** [cmp.c:3368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3368)
@@ -394,12 +394,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2261)
+- [`document.binary\cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2261)
 
   **Call shape [`cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2261):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_uinteger(input_obj input_u)
+  document.binary\cmp\cmp_object_as_uinteger(input_obj input_u)
   ```
 
   **C implementation:** [cmp.c:3405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3405)
@@ -412,12 +412,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L2368)
+- [`document.binary\cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L2368)
 
   **Call shape [`cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L2368):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_bool(input_obj)
+  document.binary\cmp\cmp_object_is_bool(input_obj)
   ```
 
   **C implementation:** [cmp.c:3155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3155)
@@ -430,12 +430,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L2378)
+- [`document.binary\cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L2378)
 
   **Call shape [`cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L2378):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_double(input_obj)
+  document.binary\cmp\cmp_object_is_double(input_obj)
   ```
 
   **C implementation:** [cmp.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3141)
@@ -448,12 +448,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L2388)
+- [`document.binary\cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L2388)
 
   **Call shape [`cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L2388):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_float(input_obj)
+  document.binary\cmp\cmp_object_is_float(input_obj)
   ```
 
   **C implementation:** [cmp.c:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3134)
@@ -466,12 +466,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L2393)
+- [`document.binary\cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L2393)
 
   **Call shape [`cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L2393):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_int(input_obj)
+  document.binary\cmp\cmp_object_is_int(input_obj)
   ```
 
   **C implementation:** [cmp.c:3054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3054)
@@ -484,12 +484,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2424)
+- [`document.binary\cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2424)
 
   **Call shape [`cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L2424):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_sinteger(input_obj)
+  document.binary\cmp\cmp_object_is_sinteger(input_obj)
   ```
 
   **C implementation:** [cmp.c:3079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3079)
@@ -502,12 +502,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L2439)
+- [`document.binary\cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L2439)
 
   **Call shape [`cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L2439):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_uint(input_obj)
+  document.binary\cmp\cmp_object_is_uint(input_obj)
   ```
 
   **C implementation:** [cmp.c:3105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3105)
@@ -520,12 +520,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2444)
+- [`document.binary\cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2444)
 
   **Call shape [`cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2444):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_uinteger(input_obj)
+  document.binary\cmp\cmp_object_is_uinteger(input_obj)
   ```
 
   **C implementation:** [cmp.c:3130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3130)
@@ -538,14 +538,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L5894)
+- [`document.binary\mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L5894)
 
   Returns the bool value of the node. If this node is not of the correct type, false is returned and mpack_error_type is raised.
 
   **Call shape [`mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L5894):**
 
   ```lm2
-  document\binary\mpack\mpack_node_bool(input_node)
+  document.binary\mpack\mpack_node_bool(input_node)
   ```
 
   **C implementation:** [mpack-node.c:1970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1970)
@@ -558,14 +558,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L5752)
+- [`document.binary\mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L5752)
 
   Returns the double value of the node. The underlying value can be an integer, float or double; the value is converted to a double.
 
   **Call shape [`mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L5752):**
 
   ```lm2
-  document\binary\mpack\mpack_node_double(input_node)
+  document.binary\mpack\mpack_node_double(input_node)
   ```
 
   <details>
@@ -588,14 +588,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L5759)
+- [`document.binary\mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L5759)
 
   Returns the double value of the node. The underlying value must be a float or double, not an integer. This ensures no loss of precision can occur.
 
   **Call shape [`mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L5759):**
 
   ```lm2
-  document\binary\mpack\mpack_node_double_strict(input_node)
+  document.binary\mpack\mpack_node_double_strict(input_node)
   ```
 
   <details>
@@ -615,14 +615,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L5770)
+- [`document.binary\mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L5770)
 
   Returns the float value of the node. The underlying value can be an integer, float or double; the value is converted to a float.
 
   **Call shape [`mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L5770):**
 
   ```lm2
-  document\binary\mpack\mpack_node_float(input_node)
+  document.binary\mpack\mpack_node_float(input_node)
   ```
 
   <details>
@@ -645,14 +645,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L5777)
+- [`document.binary\mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L5777)
 
   Returns the float value of the node. The underlying value must be a float, not a double or an integer. This ensures no loss of precision can occur.
 
   **Call shape [`mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L5777):**
 
   ```lm2
-  document\binary\mpack\mpack_node_float_strict(input_node)
+  document.binary\mpack\mpack_node_float_strict(input_node)
   ```
 
   <details>
@@ -672,14 +672,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L5798)
+- [`document.binary\mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L5798)
 
   Returns the 16-bit signed value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
   **Call shape [`mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L5798):**
 
   ```lm2
-  document\binary\mpack\mpack_node_i16(input_node)
+  document.binary\mpack\mpack_node_i16(input_node)
   ```
 
   **C implementation:** [mpack-node.c:2039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2039)
@@ -692,14 +692,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L5809)
+- [`document.binary\mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L5809)
 
   Returns the 32-bit signed value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
   **Call shape [`mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L5809):**
 
   ```lm2
-  document\binary\mpack\mpack_node_i32(input_node)
+  document.binary\mpack\mpack_node_i32(input_node)
   ```
 
   **C implementation:** [mpack-node.c:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2071)
@@ -712,14 +712,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L5820)
+- [`document.binary\mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L5820)
 
   Returns the 64-bit signed value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
   **Call shape [`mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L5820):**
 
   ```lm2
-  document\binary\mpack\mpack_node_i64(input_node)
+  document.binary\mpack\mpack_node_i64(input_node)
   ```
 
   **C implementation:** [mpack-node.c:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2102)
@@ -732,14 +732,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L5843)
+- [`document.binary\mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L5843)
 
   Returns the 8-bit signed value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
   **Call shape [`mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L5843):**
 
   ```lm2
-  document\binary\mpack\mpack_node_i8(input_node)
+  document.binary\mpack\mpack_node_i8(input_node)
   ```
 
   **C implementation:** [mpack-node.c:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2007)
@@ -752,14 +752,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L5787)
+- [`document.binary\mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L5787)
 
   Returns the int value of the node.
 
   **Call shape [`mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L5787):**
 
   ```lm2
-  document\binary\mpack\mpack_node_int(input_node)
+  document.binary\mpack\mpack_node_int(input_node)
   ```
 
   <details>
@@ -781,14 +781,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3220)
+- [`document.binary\mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3220)
 
   Returns true if the given node map contains exactly one entry with the given integer key.
 
   **Call shape [`mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3220):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
+  document.binary\mpack\mpack_node_map_contains_int(input_node input_num)
   ```
 
   <details>
@@ -812,14 +812,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3427)
+- [`document.binary\mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3427)
 
   Returns true if the given node map contains exactly one entry with the given unsigned integer key.
 
   **Call shape [`mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3427):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
+  document.binary\mpack\mpack_node_map_contains_uint(input_node input_num)
   ```
 
   <details>
@@ -843,7 +843,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3198)
+- [`document.binary\mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3198)
 
   Returns the value node in the given map for the given integer key.
 
@@ -852,7 +852,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3198):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_int(input_node input_num)
+  document.binary\mpack\mpack_node_map_int(input_node input_num)
   ```
 
   <details>
@@ -879,7 +879,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3208)
+- [`document.binary\mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3208)
 
   Returns the value node in the given map for the given integer key, or a missing node if the map does not contain the given key.
 
@@ -889,7 +889,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3208):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
+  document.binary\mpack\mpack_node_map_int_optional(input_node input_num)
   ```
 
   <details>
@@ -915,7 +915,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3405)
+- [`document.binary\mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3405)
 
   Returns the value node in the given map for the given unsigned integer key.
 
@@ -924,7 +924,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3405):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_uint(input_node input_num)
+  document.binary\mpack\mpack_node_map_uint(input_node input_num)
   ```
 
   <details>
@@ -951,7 +951,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3415)
+- [`document.binary\mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3415)
 
   Returns the value node in the given map for the given unsigned integer key, or a missing node if the map does not contain the given key.
 
@@ -961,7 +961,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3415):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
+  document.binary\mpack\mpack_node_map_uint_optional(input_node input_num)
   ```
 
   <details>
@@ -987,14 +987,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L6056)
+- [`document.binary\mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L6056)
 
   Deprecated.
 
   **Call shape [`mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L6056):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print(input_node)
+  document.binary\mpack\mpack_node_print(input_node)
   ```
 
   <details>
@@ -1014,14 +1014,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3274)
+- [`document.binary\mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3274)
 
   Converts a node to a pseudo-JSON string for debugging purposes, placing the result in the given buffer with a null-terminator.
 
   **Call shape [`mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3274):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
+  document.binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
   ```
 
   <details>
@@ -1045,14 +1045,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3247)
+- [`document.binary\mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3247)
 
   Converts a node to pseudo-JSON for debugging purposes, calling the given callback as many times as is necessary to output the character data.
 
   **Call shape [`mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3247):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
+  document.binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
   ```
 
   <details>
@@ -1075,14 +1075,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3259)
+- [`document.binary\mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3259)
 
   Converts a node to pseudo-JSON for debugging purposes and pretty-prints it to the given file.
 
   **Call shape [`mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3259):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print_to_file(input_node input_file)
+  document.binary\mpack\mpack_node_print_to_file(input_node input_file)
   ```
 
   <details>
@@ -1103,14 +1103,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L6062)
+- [`document.binary\mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L6062)
 
   Converts a node to pseudo-JSON for debugging purposes and pretty-prints it to stdout.
 
   **Call shape [`mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L6062):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print_to_stdout(input_node)
+  document.binary\mpack\mpack_node_print_to_stdout(input_node)
   ```
 
   <details>
@@ -1131,14 +1131,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5999)
+- [`document.binary\mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5999)
 
   Returns the double value of the node as a raw uint64_t. The underlying value must be a double, not a float or an integer.
 
   **Call shape [`mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5999):**
 
   ```lm2
-  document\binary\mpack\mpack_node_raw_double(input_node)
+  document.binary\mpack\mpack_node_raw_double(input_node)
   ```
 
   <details>
@@ -1158,14 +1158,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5974)
+- [`document.binary\mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5974)
 
   Returns the float value of the node as a raw uint32_t. The underlying value must be a float, not a double or an integer.
 
   **Call shape [`mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5974):**
 
   ```lm2
-  document\binary\mpack\mpack_node_raw_float(input_node)
+  document.binary\mpack\mpack_node_raw_float(input_node)
   ```
 
   <details>
@@ -1185,14 +1185,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L5957)
+- [`document.binary\mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L5957)
 
   Returns the 16-bit unsigned value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
   **Call shape [`mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L5957):**
 
   ```lm2
-  document\binary\mpack\mpack_node_u16(input_node)
+  document.binary\mpack\mpack_node_u16(input_node)
   ```
 
   **C implementation:** [mpack-node.c:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2023)
@@ -1205,14 +1205,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L5988)
+- [`document.binary\mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L5988)
 
   Returns the 32-bit unsigned value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
   **Call shape [`mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L5988):**
 
   ```lm2
-  document\binary\mpack\mpack_node_u32(input_node)
+  document.binary\mpack\mpack_node_u32(input_node)
   ```
 
   **C implementation:** [mpack-node.c:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2055)
@@ -1225,14 +1225,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L6006)
+- [`document.binary\mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L6006)
 
   Returns the 64-bit unsigned value of the node. If this node is not of a compatible type, `mpack_error_type` is raised, and zero is returned.
 
   **Call shape [`mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L6006):**
 
   ```lm2
-  document\binary\mpack\mpack_node_u64(input_node)
+  document.binary\mpack\mpack_node_u64(input_node)
   ```
 
   **C implementation:** [mpack-node.c:2087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2087)
@@ -1245,14 +1245,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L6017)
+- [`document.binary\mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L6017)
 
   Returns the 8-bit unsigned value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
   **Call shape [`mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L6017):**
 
   ```lm2
-  document\binary\mpack\mpack_node_u8(input_node)
+  document.binary\mpack\mpack_node_u8(input_node)
   ```
 
   **C implementation:** [mpack-node.c:1991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1991)
@@ -1265,14 +1265,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L5946)
+- [`document.binary\mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L5946)
 
   Returns the unsigned int value of the node.
 
   **Call shape [`mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L5946):**
 
   ```lm2
-  document\binary\mpack\mpack_node_uint(input_node)
+  document.binary\mpack\mpack_node_uint(input_node)
   ```
 
   <details>
@@ -1294,14 +1294,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L6858)
+- [`document.binary\mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L6858)
 
   Performs a manual shortening conversion on the raw 64-bit representation of a double. This is useful for parsing doubles on platforms that only support floats (such as AVR.)
 
   **Call shape [`mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L6858):**
 
   ```lm2
-  document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
+  document.binary\mpack\mpack_shorten_raw_double_to_float(input_d)
   ```
 
   <details>
@@ -1323,12 +1323,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L6114)
+- [`document.binary\mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L6114)
 
   **Call shape [`mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L6114):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bool(input_value)
+  document.binary\mpack\mpack_tag_bool(input_value)
   ```
 
   <details>
@@ -1348,14 +1348,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6517)
+- [`document.binary\mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6517)
 
   Gets the boolean value of a bool-type tag. The tag must be of type @ref mpack_type_bool.
 
   **Call shape [`mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6517):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bool_value(input_tag)
+  document.binary\mpack\mpack_tag_bool_value(input_tag)
   ```
 
   <details>
@@ -1376,12 +1376,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L2893)
+- [`document.binary\mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L2893)
 
   **Call shape [`mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L2893):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_double(input_value)
+  document.binary\mpack\mpack_tag_double(input_value)
   ```
 
   <details>
@@ -1401,12 +1401,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L2903)
+- [`document.binary\mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L2903)
 
   **Call shape [`mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L2903):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_float(input_value)
+  document.binary\mpack\mpack_tag_float(input_value)
   ```
 
   <details>
@@ -1426,12 +1426,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2942)
+- [`document.binary\mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2942)
 
   **Call shape [`mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2942):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_int(input_value)
+  document.binary\mpack\mpack_tag_int(input_value)
   ```
 
   <details>
@@ -1451,14 +1451,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6487)
+- [`document.binary\mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6487)
 
   Gets the signed integer value of an int-type tag.
 
   **Call shape [`mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6487):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_int_value(input_tag)
+  document.binary\mpack\mpack_tag_int_value(input_tag)
   ```
 
   <details>
@@ -1486,14 +1486,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L6120)
+- [`document.binary\mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L6120)
 
   Generates a bool tag.
 
   **Call shape [`mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L6120):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_bool(input_value)
+  document.binary\mpack\mpack_tag_make_bool(input_value)
   ```
 
   **Implementation in header:** [mpack-common.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-306) · [LMX adapter: document.lm2:6109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6109)
@@ -1506,14 +1506,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2948)
+- [`document.binary\mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2948)
 
   Generates a signed int tag.
 
   **Call shape [`mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2948):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_int(input_value)
+  document.binary\mpack\mpack_tag_make_int(input_value)
   ```
 
   **Implementation in header:** [mpack-common.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-330) · [LMX adapter: document.lm2:2937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2937)
@@ -1526,7 +1526,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_raw_double`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0c7a5455d2d7880a)
+- [`document.binary\mpack_tag_make_raw_double`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0c7a5455d2d7880a)
 
   Generates a double tag from a raw uint64_t.
 
@@ -1542,7 +1542,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_raw_float`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d228c55915d190b9)
+- [`document.binary\mpack_tag_make_raw_float`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d228c55915d190b9)
 
   Generates a float tag from a raw uint32_t.
 
@@ -1558,14 +1558,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L6868)
+- [`document.binary\mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L6868)
 
   Generates an unsigned int tag.
 
   **Call shape [`mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L6868):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_uint(input_value)
+  document.binary\mpack\mpack_tag_make_uint(input_value)
   ```
 
   **Implementation in header:** [mpack-common.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-338) · [LMX adapter: document.lm2:6862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6862)
@@ -1578,7 +1578,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_raw_double_value`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_69d5efcc0ccbab75)
+- [`document.binary\mpack_tag_raw_double_value`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_69d5efcc0ccbab75)
 
   **Call form `mpack_tag_raw_double_value`:** result: parenthesized declarator has no target
 
@@ -1592,7 +1592,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_tag_raw_float_value`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_035698215d372cec)
+- [`document.binary\mpack_tag_raw_float_value`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_035698215d372cec)
 
   **Call form `mpack_tag_raw_float_value`:** result: parenthesized declarator has no target
 
@@ -1606,12 +1606,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L6873)
+- [`document.binary\mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L6873)
 
   **Call shape [`mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L6873):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_uint(input_value)
+  document.binary\mpack\mpack_tag_uint(input_value)
   ```
 
   <details>
@@ -1631,14 +1631,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6567)
+- [`document.binary\mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6567)
 
   Gets the unsigned integer value of a uint-type tag.
 
   **Call shape [`mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6567):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_uint_value(input_tag)
+  document.binary\mpack\mpack_tag_uint_value(input_tag)
   ```
 
   <details>
@@ -1674,14 +1674,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 | `node`, `it`, `obj`, `value`, `tag`, `map`, `element`, `child` | A format node, value or tag. An iterator selects the current item; child/element identifies a nested item during traversal. |
 | `count`, `size`, `buffer`, `index`, `maxsize`, `length`, `bufsize`, `out` | A container index/count or result buffer with its length. In TinyCBOR, next receives the position after the string/value that was read. |
 
-- [`document\binary\cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L16165)
+- [`document.binary\cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L16165)
 
   Advances the CBOR value `it` by one element, skipping over containers. Unlike cbor_value_advance_fixed(), this function can be called on a CBOR value of any type. However, if the type is a container (map or array) or a string with a chunked payload, this function will not run in constant time and will recurse into itself (it will run on O(n) time for the number of elements or chunks and will use O(n) memory for the number of nested containers).
 
   **Call shape [`cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L16165):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_advance(input_it)
+  document.binary\tinycbor\cbor_value_advance(input_it)
   ```
 
   <details>
@@ -1704,14 +1704,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L16172)
+- [`document.binary\cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L16172)
 
   Advances the CBOR value `it` by one fixed-size position. Fixed-size types are: integers, tags, simple types (including boolean, null and undefined values) and floating point types.
 
   **Call shape [`cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L16172):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_advance_fixed(input_it)
+  document.binary\tinycbor\cbor_value_advance_fixed(input_it)
   ```
 
   <details>
@@ -1739,14 +1739,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L15875)
+- [`document.binary\cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L15875)
 
   Creates a CborValue iterator pointing to the first element of the container represented by `it` and saves it in `recursed.` The `it` container object needs to be kept and passed again to cbor_value_leave_container() in order to continue iterating past this container.
 
   **Call shape [`cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L15875):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
+  document.binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
   ```
 
   <details>
@@ -1768,14 +1768,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L16264)
+- [`document.binary\cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L16264)
 
   Maps and arrays
 
   **Call shape [`cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L16264):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_array(input_value)
+  document.binary\tinycbor\cbor_value_is_array(input_value)
   ```
 
   **Implementation in header:** [cbor.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-565) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -1788,12 +1788,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L16245)
+- [`document.binary\cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L16245)
 
   **Call shape [`cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L16245):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_container(input_it)
+  document.binary\tinycbor\cbor_value_is_container(input_it)
   ```
 
   **Implementation in header:** [cbor.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-367) · [LMX adapter: document.lm2:16235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16235)
@@ -1806,12 +1806,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L16308)
+- [`document.binary\cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L16308)
 
   **Call shape [`cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L16308):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_map(input_value)
+  document.binary\tinycbor\cbor_value_is_map(input_value)
   ```
 
   **Implementation in header:** [cbor.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-567) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -1824,14 +1824,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15717)
+- [`document.binary\cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15717)
 
   Updates `it` to point to the next element after the container. The \a recursed object needs to point to the element obtained either by advancing the last element of the container (via cbor_value_advance(), cbor_value_advance_fixed(), a nested cbor_value_leave_container(), or the \c next pointer from cbor_value_copy_string() or cbor_value_dup_string()).
 
   **Call shape [`cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15717):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
+  document.binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
   ```
 
   <details>
@@ -1854,14 +1854,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L15803)
+- [`document.binary\cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L15803)
 
   Attempts to find the value in map `map` that corresponds to the text string entry `string.` If the iterator `value` does not point to a CBOR map, the behaviour is undefined, so checking with `cbor_value_get_type` or \ref cbor_value_is_map is recommended.
 
   **Call shape [`cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L15803):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
+  document.binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
   ```
 
   <details>
@@ -1891,14 +1891,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15731)
+- [`document.binary\cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15731)
 
   Converts the current CBOR type pointed to by `value` to its textual representation and writes it to the `out` stream. If an error occurs, this function returns an error code similar to CborParsing.
 
   **Call shape [`cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15731):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
+  document.binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
   ```
 
   <details>
@@ -1923,14 +1923,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15746)
+- [`document.binary\cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15746)
 
   The following API requires a hosted C implementation (uses FILE*)
 
   **Call shape [`cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15746):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
+  document.binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
   ```
 
   <details>
@@ -1962,12 +1962,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L2230)
+- [`document.binary\cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L2230)
 
   **Call shape [`cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L2230):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_array(input_obj input_size)
+  document.binary\cmp\cmp_object_as_array(input_obj input_size)
   ```
 
   **C implementation:** [cmp.c:3467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3467)
@@ -1980,12 +1980,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L2242)
+- [`document.binary\cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L2242)
 
   **Call shape [`cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L2242):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_map(input_obj input_size)
+  document.binary\cmp\cmp_object_as_map(input_obj input_size)
   ```
 
   **C implementation:** [cmp.c:3479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3479)
@@ -1998,12 +1998,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L2358)
+- [`document.binary\cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L2358)
 
   **Call shape [`cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L2358):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_array(input_obj)
+  document.binary\cmp\cmp_object_is_array(input_obj)
   ```
 
   **C implementation:** [cmp.c:3185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3185)
@@ -2016,12 +2016,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L2409)
+- [`document.binary\cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L2409)
 
   **Call shape [`cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L2409):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_map(input_obj)
+  document.binary\cmp\cmp_object_is_map(input_obj)
   ```
 
   **C implementation:** [cmp.c:3196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3196)
@@ -2034,14 +2034,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3348)
+- [`document.binary\mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3348)
 
   Returns the node in the given array at the given index. If the node is not an array, `mpack_error_type` is raised and a nil node is returned. If the given index is out of bounds, `mpack_error_data` is raised and a nil node is returned.
 
   **Call shape [`mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3348):**
 
   ```lm2
-  document\binary\mpack\mpack_node_array_at(input_node input_index)
+  document.binary\mpack\mpack_node_array_at(input_node input_index)
   ```
 
   **C implementation:** [mpack-node.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2347)
@@ -2054,14 +2054,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L5917)
+- [`document.binary\mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L5917)
 
   Returns the length of the given array node. Raises mpack_error_type and returns 0 if the given node is not an array.
 
   **Call shape [`mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L5917):**
 
   ```lm2
-  document\binary\mpack\mpack_node_array_length(input_node)
+  document.binary\mpack\mpack_node_array_length(input_node)
   ```
 
   **C implementation:** [mpack-node.c:2335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2335)
@@ -2074,14 +2074,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L5729)
+- [`document.binary\mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L5729)
 
   Returns a pointer to the data contained by this bin node.
 
   **Call shape [`mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L5729):**
 
   ```lm2
-  document\binary\mpack\mpack_node_bin_data(input_node)
+  document.binary\mpack\mpack_node_bin_data(input_node)
   ```
 
   <details>
@@ -2104,14 +2104,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L5923)
+- [`document.binary\mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L5923)
 
   Returns the number of bytes in the given bin node.
 
   **Call shape [`mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L5923):**
 
   ```lm2
-  document\binary\mpack\mpack_node_bin_size(input_node)
+  document.binary\mpack\mpack_node_bin_size(input_node)
   ```
 
   <a id="worked-capi_af3c39b2306fc97e"></a>
@@ -2120,7 +2120,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   Compare the result of `mpack_node_bin_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t document\binary\mpack\mpack_node_bin_size(givenNode)
+  measured :size_t document.binary\mpack\mpack_node_bin_size(givenNode)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2145,14 +2145,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L6026)
+- [`document.binary\mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L6026)
 
   Checks that the given node contains a valid UTF-8 string.
 
   **Call shape [`mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L6026):**
 
   ```lm2
-  document\binary\mpack\mpack_node_check_utf8(input_node)
+  document.binary\mpack\mpack_node_check_utf8(input_node)
   ```
 
   <details>
@@ -2182,14 +2182,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L6032)
+- [`document.binary\mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L6032)
 
   Checks that the given node contains a valid UTF-8 string with no NUL bytes.
 
   **Call shape [`mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L6032):**
 
   ```lm2
-  document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
+  document.binary\mpack\mpack_node_check_utf8_cstr(input_node)
   ```
 
   <details>
@@ -2223,12 +2223,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3334)
+- [`document.binary\mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3334)
 
   **Call shape [`mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3334):**
 
   ```lm2
-  document\binary\mpack\mpack_node_child(input_node input_child)
+  document.binary\mpack\mpack_node_child(input_node input_child)
   ```
 
   **Implementation in header:** [mpack-node.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-284) · [LMX adapter: document.lm2:3327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3327)
@@ -2241,14 +2241,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3313)
+- [`document.binary\mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3313)
 
   Checks that the given node contains a string with no NUL bytes, copies the string into the given buffer, and adds a null terminator.
 
   **Call shape [`mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3313):**
 
   ```lm2
-  document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
+  document.binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
   ```
 
   <details>
@@ -2271,7 +2271,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3289)
+- [`document.binary\mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3289)
 
   Copies the bytes contained by this node into the given buffer, returning the number of bytes in the node.
 
@@ -2280,7 +2280,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3289):**
 
   ```lm2
-  document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
+  document.binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
   ```
 
   <details>
@@ -2301,7 +2301,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3299)
+- [`document.binary\mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3299)
 
   Checks that the given node contains a valid UTF-8 string and copies the string into the given buffer, returning the number of bytes in the string.
 
@@ -2310,7 +2310,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3299):**
 
   ```lm2
-  document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
+  document.binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
   ```
 
   <details>
@@ -2331,14 +2331,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3322)
+- [`document.binary\mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3322)
 
   Checks that the given node contains a valid UTF-8 string with no NUL bytes, copies the string into the given buffer, and adds a null terminator.
 
   **Call shape [`mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3322):**
 
   ```lm2
-  document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
+  document.binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
   ```
 
   <details>
@@ -2361,7 +2361,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3375)
+- [`document.binary\mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3375)
 
   Allocates a new null-terminated string using MPACK_MALLOC() with the string contained by this node.
 
@@ -2370,7 +2370,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3375):**
 
   ```lm2
-  document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
+  document.binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
   ```
 
   <details>
@@ -2396,14 +2396,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L5735)
+- [`document.binary\mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L5735)
 
   Returns a pointer to the data contained by this node.
 
   **Call shape [`mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L5735):**
 
   ```lm2
-  document\binary\mpack\mpack_node_data(input_node)
+  document.binary\mpack\mpack_node_data(input_node)
   ```
 
   <details>
@@ -2433,7 +2433,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3383)
+- [`document.binary\mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3383)
 
   Allocates a new chunk of data using MPACK_MALLOC() with the bytes contained by this node.
 
@@ -2442,7 +2442,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3383):**
 
   ```lm2
-  document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
+  document.binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
   ```
 
   <details>
@@ -2468,14 +2468,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L5967)
+- [`document.binary\mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L5967)
 
   Returns the length of the given str, bin or ext node.
 
   **Call shape [`mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L5967):**
 
   ```lm2
-  document\binary\mpack\mpack_node_data_len(input_node)
+  document.binary\mpack\mpack_node_data_len(input_node)
   ```
 
   <details>
@@ -2498,7 +2498,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L3133)
+- [`document.binary\mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L3133)
 
   Searches the given string array for a string matching the given node and returns its index.
 
@@ -2516,7 +2516,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L3133):**
 
   ```lm2
-  document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
+  document.binary\mpack\mpack_node_enum(input_node input_strings input_count)
   ```
 
   <details>
@@ -2546,7 +2546,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3143)
+- [`document.binary\mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3143)
 
   Searches the given string array for a string matching the given node, returning its index or `count` if no strings match.
 
@@ -2564,7 +2564,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3143):**
 
   ```lm2
-  document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
+  document.binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
   ```
 
   <details>
@@ -2593,14 +2593,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L5853)
+- [`document.binary\mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L5853)
 
   Returns the error state of the node's tree.
 
   **Call shape [`mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L5853):**
 
   ```lm2
-  document\binary\mpack\mpack_node_error(input_node)
+  document.binary\mpack\mpack_node_error(input_node)
   ```
 
   **Implementation in header:** [mpack-node.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-619) · [LMX adapter: document.lm2:5847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-5847)
@@ -2613,14 +2613,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L5836)
+- [`document.binary\mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L5836)
 
   Returns the extension type of the given ext node.
 
   **Call shape [`mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L5836):**
 
   ```lm2
-  document\binary\mpack\mpack_node_exttype(input_node)
+  document.binary\mpack\mpack_node_exttype(input_node)
   ```
 
   <details>
@@ -2642,14 +2642,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L6038)
+- [`document.binary\mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L6038)
 
   Checks if the given node is of bool type with value false, raising mpack_error_type otherwise.
 
   **Call shape [`mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L6038):**
 
   ```lm2
-  document\binary\mpack\mpack_node_false(input_node)
+  document.binary\mpack\mpack_node_false(input_node)
   ```
 
   **C implementation:** [mpack-node.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1986)
@@ -2662,14 +2662,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3232)
+- [`document.binary\mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3232)
 
   Places the node's tree in the given error state, calling the error callback if one is set.
 
   **Call shape [`mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3232):**
 
   ```lm2
-  document\binary\mpack\mpack_node_flag_error(input_node input_error)
+  document.binary\mpack\mpack_node_flag_error(input_node input_error)
   ```
 
   <details>
@@ -2695,14 +2695,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L5900)
+- [`document.binary\mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L5900)
 
   Returns true if the given node handle indicates a missing node; false otherwise.
 
   **Call shape [`mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L5900):**
 
   ```lm2
-  document\binary\mpack\mpack_node_is_missing(input_node)
+  document.binary\mpack\mpack_node_is_missing(input_node)
   ```
 
   <details>
@@ -2723,14 +2723,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L5906)
+- [`document.binary\mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L5906)
 
   Returns true if the given node is a nil node; false otherwise.
 
   **Call shape [`mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L5906):**
 
   ```lm2
-  document\binary\mpack\mpack_node_is_nil(input_node)
+  document.binary\mpack\mpack_node_is_nil(input_node)
   ```
 
   <details>
@@ -2751,14 +2751,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L3117)
+- [`document.binary\mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L3117)
 
   Returns true if the given node map contains exactly one entry with the given null-terminated string key.
 
   **Call shape [`mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L3117):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
+  document.binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
   ```
 
   <details>
@@ -2782,14 +2782,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3184)
+- [`document.binary\mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3184)
 
   Returns true if the given node map contains exactly one entry with the given string key.
 
   **Call shape [`mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3184):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
+  document.binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
   ```
 
   <details>
@@ -2813,14 +2813,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L5930)
+- [`document.binary\mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L5930)
 
   Returns the number of key/value pairs in the given map node. Raises mpack_error_type and returns 0 if the given node is not a map.
 
   **Call shape [`mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L5930):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_count(input_node)
+  document.binary\mpack\mpack_node_map_count(input_node)
   ```
 
   **C implementation:** [mpack-node.c:2364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2364)
@@ -2833,7 +2833,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L3095)
+- [`document.binary\mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L3095)
 
   Returns the value node in the given map for the given null-terminated string key.
 
@@ -2842,7 +2842,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L3095):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
+  document.binary\mpack\mpack_node_map_cstr(input_node input_cstr)
   ```
 
   <details>
@@ -2886,29 +2886,29 @@ A value has a type and the corresponding payload. Inspect the type before readin
               nameKey := "name\0"
               personName := "Ada\0"
               retriesKey := "retries\0"
-          writer :document\binary\mpack\mpack_writer_t
-          tree :document\binary\mpack\mpack_tree_t
+          writer :document.binary\mpack\mpack_writer_t
+          tree :document.binary\mpack\mpack_tree_t
           data :@char 0
           bytes :size_t 0
-          document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
-          document\binary\mpack_start_map(@writer, 2)
-          document\binary\mpack_write_cstr(@writer, @nameKey[0])
-          document\binary\mpack_write_cstr(@writer, @personName[0])
-          document\binary\mpack_write_cstr(@writer, @retriesKey[0])
-          document\binary\mpack_write_u32(@writer, 4)
-          document\binary\mpack_finish_map(@writer)
-          Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
+          document.binary\mpack_writer_init_growable(@writer, @data, @bytes)
+          document.binary\mpack_start_map(@writer, 2)
+          document.binary\mpack_write_cstr(@writer, @nameKey[0])
+          document.binary\mpack_write_cstr(@writer, @personName[0])
+          document.binary\mpack_write_cstr(@writer, @retriesKey[0])
+          document.binary\mpack_write_u32(@writer, 4)
+          document.binary\mpack_finish_map(@writer)
+          Standard\assert(document.binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
           Standard\assert(data != 0 && bytes > 0)
-          document\binary\mpack_tree_init_data(@tree, data, bytes)
-          document\binary\mpack_tree_parse(@tree)
-          Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-          document\binary\mpack\mpack_node_t:
-              root := document\binary\mpack_tree_root(@tree)
-              name := document\binary\mpack_node_map_cstr(root, @nameKey[0])
-          Standard\assert(document\binary\mpack_node_strlen(name) = 3)
-          Standard\assert(Standard\memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
-          Standard\assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
-          Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+          document.binary\mpack_tree_init_data(@tree, data, bytes)
+          document.binary\mpack_tree_parse(@tree)
+          Standard\assert(document.binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
+          document.binary\mpack\mpack_node_t:
+              root := document.binary\mpack_tree_root(@tree)
+              name := document.binary\mpack_node_map_cstr(root, @nameKey[0])
+          Standard\assert(document.binary\mpack_node_strlen(name) = 3)
+          Standard\assert(Standard\memcmp(document.binary\mpack_node_str(name), "Ada", 3) = 0)
+          Standard\assert(document.binary\mpack_node_u32(document.binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
+          Standard\assert(document.binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
           Standard\free(data)
           Standard\puts("record: Ada, retries: 4")
           return: 0
@@ -2918,7 +2918,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.lm3&lang=en&ref=main#line-1)
 
-- [`document\binary\mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L3105)
+- [`document.binary\mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L3105)
 
   Returns the value node in the given map for the given null-terminated string key, or a missing node if the map does not contain the given key.
 
@@ -2928,7 +2928,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L3105):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
+  document.binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
   ```
 
   <details>
@@ -2954,14 +2954,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3355)
+- [`document.binary\mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3355)
 
   Returns the key node in the given map at the given index.
 
   **Call shape [`mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3355):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_key_at(input_node input_index)
+  document.binary\mpack\mpack_node_map_key_at(input_node input_index)
   ```
 
   <details>
@@ -2984,7 +2984,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L3159)
+- [`document.binary\mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L3159)
 
   Returns the value node in the given map for the given string key.
 
@@ -2993,7 +2993,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L3159):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
+  document.binary\mpack\mpack_node_map_str(input_node input_str input_length)
   ```
 
   <details>
@@ -3020,7 +3020,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L3170)
+- [`document.binary\mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L3170)
 
   Returns the value node in the given map for the given string key, or a missing node if the map does not contain the given key.
 
@@ -3030,7 +3030,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L3170):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
+  document.binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
   ```
 
   <details>
@@ -3056,14 +3056,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3362)
+- [`document.binary\mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3362)
 
   Returns the value node in the given map at the given index.
 
   **Call shape [`mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3362):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_value_at(input_node input_index)
+  document.binary\mpack\mpack_node_map_value_at(input_node input_index)
   ```
 
   <details>
@@ -3086,14 +3086,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L6044)
+- [`document.binary\mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L6044)
 
   Checks that the given node indicates a missing node, raising @ref mpack_error_type otherwise.
 
   **Call shape [`mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L6044):**
 
   ```lm2
-  document\binary\mpack\mpack_node_missing(input_node)
+  document.binary\mpack\mpack_node_missing(input_node)
   ```
 
   <details>
@@ -3113,14 +3113,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L6050)
+- [`document.binary\mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L6050)
 
   Checks that the given node is of nil type, raising `mpack_error_type` otherwise.
 
   **Call shape [`mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L6050):**
 
   ```lm2
-  document\binary\mpack\mpack_node_nil(input_node)
+  document.binary\mpack\mpack_node_nil(input_node)
   ```
 
   <details>
@@ -3140,14 +3140,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L5741)
+- [`document.binary\mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L5741)
 
   Returns a pointer to the data contained by this node, ensuring the node is a string.
 
   **Call shape [`mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L5741):**
 
   ```lm2
-  document\binary\mpack\mpack_node_str(input_node)
+  document.binary\mpack\mpack_node_str(input_node)
   ```
 
   <details>
@@ -3176,14 +3176,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L5936)
+- [`document.binary\mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L5936)
 
   Returns the length in bytes of the given string node. This does not include any null-terminator.
 
   **Call shape [`mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L5936):**
 
   ```lm2
-  document\binary\mpack\mpack_node_strlen(input_node)
+  document.binary\mpack\mpack_node_strlen(input_node)
   ```
 
   <details>
@@ -3205,14 +3205,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L5863)
+- [`document.binary\mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L5863)
 
   Returns a tag describing the given node, or a nil tag if the tree is in an error state.
 
   **Call shape [`mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L5863):**
 
   ```lm2
-  document\binary\mpack\mpack_node_tag(input_node)
+  document.binary\mpack\mpack_node_tag(input_node)
   ```
 
   **C implementation:** [mpack-node.c:1253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1253)
@@ -3225,14 +3225,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5873)
+- [`document.binary\mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5873)
 
   Returns a timestamp.
 
   **Call shape [`mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5873):**
 
   ```lm2
-  document\binary\mpack\mpack_node_timestamp(input_node)
+  document.binary\mpack\mpack_node_timestamp(input_node)
   ```
 
   <details>
@@ -3256,7 +3256,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L5981)
+- [`document.binary\mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L5981)
 
   Returns a timestamp's additional nanoseconds.
 
@@ -3265,7 +3265,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L5981):**
 
   ```lm2
-  document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
+  document.binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
   ```
 
   <details>
@@ -3287,14 +3287,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5826)
+- [`document.binary\mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5826)
 
   Returns a timestamp's (signed) seconds since 1970-01-01T00:00:00Z.
 
   **Call shape [`mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5826):**
 
   ```lm2
-  document\binary\mpack\mpack_node_timestamp_seconds(input_node)
+  document.binary\mpack\mpack_node_timestamp_seconds(input_node)
   ```
 
   <details>
@@ -3316,14 +3316,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L6068)
+- [`document.binary\mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L6068)
 
   Checks if the given node is of bool type with value true, raising mpack_error_type otherwise.
 
   **Call shape [`mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L6068):**
 
   ```lm2
-  document\binary\mpack\mpack_node_true(input_node)
+  document.binary\mpack\mpack_node_true(input_node)
   ```
 
   **C implementation:** [mpack-node.c:1981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1981)
@@ -3336,14 +3336,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L5883)
+- [`document.binary\mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L5883)
 
   Returns the type of the node.
 
   **Call shape [`mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L5883):**
 
   ```lm2
-  document\binary\mpack\mpack_node_type(input_node)
+  document.binary\mpack\mpack_node_type(input_node)
   ```
 
   **C implementation:** [mpack-node.c:1934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1934)
@@ -3356,7 +3356,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3391)
+- [`document.binary\mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3391)
 
   Allocates a new null-terminated string using MPACK_MALLOC() with the UTF-8 string contained by this node.
 
@@ -3365,7 +3365,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Call shape [`mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3391):**
 
   ```lm2
-  document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
+  document.binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
   ```
 
   <details>
@@ -3392,12 +3392,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2913)
+- [`document.binary\mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2913)
 
   **Call shape [`mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2913):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_array(input_count)
+  document.binary\mpack\mpack_tag_array(input_count)
   ```
 
   <details>
@@ -3417,14 +3417,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6527)
+- [`document.binary\mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6527)
 
   Gets the number of elements in an array tag.
 
   **Call shape [`mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6527):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_array_count(input_tag)
+  document.binary\mpack\mpack_tag_array_count(input_tag)
   ```
 
   <details>
@@ -3447,14 +3447,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L6824)
+- [`document.binary\mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L6824)
 
   Generates an array tag.
 
   **Call shape [`mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L6824):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_array(input_count)
+  document.binary\mpack\mpack_tag_make_array(input_count)
   ```
 
   **Implementation in header:** [mpack-common.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-374) · [LMX adapter: document.lm2:6818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6818)
@@ -3467,14 +3467,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L6830)
+- [`document.binary\mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L6830)
 
   Generates a map tag.
 
   **Call shape [`mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L6830):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_map(input_count)
+  document.binary\mpack\mpack_tag_make_map(input_count)
   ```
 
   **Implementation in header:** [mpack-common.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-382) · [LMX adapter: document.lm2:6818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6818)
@@ -3487,12 +3487,12 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2918)
+- [`document.binary\mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2918)
 
   **Call shape [`mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2918):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_map(input_count)
+  document.binary\mpack\mpack_tag_map(input_count)
   ```
 
   <details>
@@ -3512,14 +3512,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6551)
+- [`document.binary\mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6551)
 
   Gets the number of key-value pairs in a map tag.
 
   **Call shape [`mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6551):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_map_count(input_tag)
+  document.binary\mpack\mpack_tag_map_count(input_tag)
   ```
 
   <details>
@@ -3549,10 +3549,10 @@ Read an array header from MessagePack. Once the tag is known to describe an arra
 
 ```lm2
 HasThreeItems:
-    arrayTag :@document\binary\mpack\mpack_tag_t
+    arrayTag :@document.binary\mpack\mpack_tag_t
     return: int
     run:
-        count :uint32_t document\binary\mpack\mpack_tag_array_count(arrayTag)
+        count :uint32_t document.binary\mpack\mpack_tag_array_count(arrayTag)
         return: count = 3
 ```
 
@@ -3574,12 +3574,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 | `length`, `buffer`, `buflen`, `next`, `size`, `result` | A container index/count or result buffer with its length. In TinyCBOR, next receives the position after the string/value that was read. |
 | `data`, `type`, `exttype`, `string`, `flags` | Text/bytes and their type, extension code or semantic tag. Flags and limits select representation and the permitted range. |
 
-- [`document\binary\cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16194)
+- [`document.binary\cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16194)
 
   **Call shape [`cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16194):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
+  document.binary\tinycbor\cbor_value_begin_string_iteration(input_value)
   ```
 
   **Implementation in header:** [cbor.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-533) · [LMX adapter: document.lm2:16189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16189)
@@ -3592,14 +3592,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L16038)
+- [`document.binary\cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L16038)
 
   Calculates the length of the byte or text string that `value` points to and stores it in `len.` If the iterator `value` does not point to a text string or a byte string, the behaviour is undefined, so checking with \ref cbor_value_get_type, with `cbor_value_is_text_string` or \ref cbor_value_is_byte_string is recommended.
 
   **Call shape [`cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L16038):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
+  document.binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
   ```
 
   <details>
@@ -3628,12 +3628,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16103)
+- [`document.binary\cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16103)
 
   **Call shape [`cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16103):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
+  document.binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
   ```
 
   **Implementation in header:** [cbor.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-499) · [LMX adapter: document.lm2:16091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16091)
@@ -3646,12 +3646,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L15892)
+- [`document.binary\cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L15892)
 
   **Call shape [`cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L15892):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
+  document.binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
   ```
 
   **Implementation in header:** [cbor.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-493) · [LMX adapter: document.lm2:15880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15880)
@@ -3664,12 +3664,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16012)
+- [`document.binary\cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16012)
 
   **Call shape [`cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16012):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
+  document.binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
   ```
 
   **Implementation in header:** [cbor.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-512) · [LMX adapter: document.lm2:16001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16001)
@@ -3682,12 +3682,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L15996)
+- [`document.binary\cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L15996)
 
   **Call shape [`cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L15996):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
+  document.binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
   ```
 
   **Implementation in header:** [cbor.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-506) · [LMX adapter: document.lm2:15985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15985)
@@ -3700,14 +3700,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16276)
+- [`document.binary\cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16276)
 
   Strings
 
   **Call shape [`cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L16276):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_byte_string(input_value)
+  document.binary\tinycbor\cbor_value_is_byte_string(input_value)
   ```
 
   **Implementation in header:** [cbor.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-468) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -3720,12 +3720,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L16336)
+- [`document.binary\cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L16336)
 
   **Call shape [`cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L16336):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_text_string(input_value)
+  document.binary\tinycbor\cbor_value_is_text_string(input_value)
   ```
 
   **Implementation in header:** [cbor.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-470) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -3738,12 +3738,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L16356)
+- [`document.binary\cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L16356)
 
   **Call shape [`cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L16356):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
+  document.binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
   ```
 
   **Implementation in header:** [cbor.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-526) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -3756,14 +3756,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L15819)
+- [`document.binary\cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L15819)
 
   Compares the entry `value` with the string `string` and stores the result in `result.` If the value is different from `string` `result` will contain `false.`
 
   **Call shape [`cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L15819):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
+  document.binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
   ```
 
   <details>
@@ -3794,14 +3794,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L15396)
+- [`document.binary\cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L15396)
 
   Converts the current CBOR type pointed by `value` to its textual representation and writes it to the stream by calling the `streamFunction.` If an error occurs, this function returns an error code similar to CborParsing.
 
   **Call shape [`cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L15396):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
+  document.binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
   ```
 
   <details>
@@ -3833,12 +3833,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L2236)
+- [`document.binary\cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L2236)
 
   **Call shape [`cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L2236):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_bin(input_obj input_size)
+  document.binary\cmp\cmp_object_as_bin(input_obj input_size)
   ```
 
   **C implementation:** [cmp.c:3455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3455)
@@ -3851,12 +3851,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L2181)
+- [`document.binary\cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L2181)
 
   **Call shape [`cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L2181):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
+  document.binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
   ```
 
   **C implementation:** [cmp.c:3491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3491)
@@ -3869,12 +3869,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L2248)
+- [`document.binary\cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L2248)
 
   **Call shape [`cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L2248):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_str(input_obj input_size)
+  document.binary\cmp\cmp_object_as_str(input_obj input_size)
   ```
 
   **C implementation:** [cmp.c:3442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3442)
@@ -3887,12 +3887,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L2363)
+- [`document.binary\cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L2363)
 
   **Call shape [`cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L2363):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_bin(input_obj)
+  document.binary\cmp\cmp_object_is_bin(input_obj)
   ```
 
   **C implementation:** [cmp.c:3174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3174)
@@ -3905,12 +3905,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L2383)
+- [`document.binary\cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L2383)
 
   **Call shape [`cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L2383):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_ext(input_obj)
+  document.binary\cmp\cmp_object_is_ext(input_obj)
   ```
 
   **C implementation:** [cmp.c:3207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3207)
@@ -3923,12 +3923,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L2429)
+- [`document.binary\cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L2429)
 
   **Call shape [`cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L2429):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_str(input_obj)
+  document.binary\cmp\cmp_object_is_str(input_obj)
   ```
 
   **C implementation:** [cmp.c:3162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3162)
@@ -3941,12 +3941,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1265)
+- [`document.binary\cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1265)
 
   **Call shape [`cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1265):**
 
   ```lm2
-  document\binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
+  document.binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
   ```
 
   **C implementation:** [cmp.c:3536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3536)
@@ -3959,12 +3959,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1282)
+- [`document.binary\cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1282)
 
   **Call shape [`cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1282):**
 
   ```lm2
-  document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
+  document.binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
   ```
 
   **C implementation:** [cmp.c:3509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3509)
@@ -3977,12 +3977,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2927)
+- [`document.binary\mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2927)
 
   **Call shape [`mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2927):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bin(input_length)
+  document.binary\mpack\mpack_tag_bin(input_length)
   ```
 
   <details>
@@ -4002,14 +4002,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6533)
+- [`document.binary\mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6533)
 
   Gets the length in bytes of a bin-type tag.
 
   **Call shape [`mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6533):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bin_length(input_tag)
+  document.binary\mpack\mpack_tag_bin_length(input_tag)
   ```
 
   <details>
@@ -4032,14 +4032,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6539)
+- [`document.binary\mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6539)
 
   Gets the length in bytes of a str-, bin- or ext-type tag.
 
   **Call shape [`mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6539):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bytes(input_tag)
+  document.binary\mpack\mpack_tag_bytes(input_tag)
   ```
 
   <a id="worked-capi_11dc1d7811d71460"></a>
@@ -4048,7 +4048,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   Compare the result of `mpack_tag_bytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint32_t document\binary\mpack\mpack_tag_bytes(tag)
+  measured :uint32_t document.binary\mpack\mpack_tag_bytes(tag)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -4077,12 +4077,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L3068)
+- [`document.binary\mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L3068)
 
   **Call shape [`mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L3068):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_ext(input_exttype input_length)
+  document.binary\mpack\mpack_tag_ext(input_exttype input_length)
   ```
 
   <details>
@@ -4102,14 +4102,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6497)
+- [`document.binary\mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6497)
 
   Gets the extension type (exttype) of an ext-type tag.
 
   **Call shape [`mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6497):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_ext_exttype(input_tag)
+  document.binary\mpack\mpack_tag_ext_exttype(input_tag)
   ```
 
   <details>
@@ -4134,14 +4134,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6545)
+- [`document.binary\mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6545)
 
   Gets the length in bytes of an ext-type tag.
 
   **Call shape [`mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6545):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_ext_length(input_tag)
+  document.binary\mpack\mpack_tag_ext_length(input_tag)
   ```
 
   <details>
@@ -4166,14 +4166,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L6840)
+- [`document.binary\mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L6840)
 
   Generates a bin tag.
 
   **Call shape [`mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L6840):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_bin(input_length)
+  document.binary\mpack\mpack_tag_make_bin(input_length)
   ```
 
   **Implementation in header:** [mpack-common.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-398) · [LMX adapter: document.lm2:6834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6834)
@@ -4186,14 +4186,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L3081)
+- [`document.binary\mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L3081)
 
   Generates an ext tag.
 
   **Call shape [`mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L3081):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
+  document.binary\mpack\mpack_tag_make_ext(input_exttype input_length)
   ```
 
   <details>
@@ -4213,14 +4213,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L6846)
+- [`document.binary\mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L6846)
 
   Generates a str tag.
 
   **Call shape [`mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L6846):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_str(input_length)
+  document.binary\mpack\mpack_tag_make_str(input_length)
   ```
 
   **Implementation in header:** [mpack-common.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-390) · [LMX adapter: document.lm2:6834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6834)
@@ -4233,12 +4233,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2932)
+- [`document.binary\mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2932)
 
   **Call shape [`mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2932):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_str(input_length)
+  document.binary\mpack\mpack_tag_str(input_length)
   ```
 
   <details>
@@ -4258,14 +4258,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6557)
+- [`document.binary\mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6557)
 
   Gets the length in bytes of a str-type tag.
 
   **Call shape [`mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6557):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_str_length(input_tag)
+  document.binary\mpack\mpack_tag_str_length(input_tag)
   ```
 
   <details>
@@ -4288,14 +4288,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L6104)
+- [`document.binary\mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L6104)
 
   Converts an MPack type to a string. This function returns an empty string when MPACK_DEBUG is not set.
 
   **Call shape [`mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L6104):**
 
   ```lm2
-  document\binary\mpack\mpack_type_to_string(input_type)
+  document.binary\mpack\mpack_type_to_string(input_type)
   ```
 
   **C implementation:** [mpack-common.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-52)
@@ -4317,7 +4317,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 | `buffer`, `buffer_size`, `out` | A container index/count or result buffer with its length. In TinyCBOR, next receives the position after the string/value that was read. |
 | `data`, `uValue`, `prefix`, `prefix_size`, `limit`, `flags` | Text/bytes and their type, extension code or semantic tag. Flags and limits select representation and the permitted range. |
 
-- [`document\binary\UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L8738)
+- [`document.binary\UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L8738)
 
   Check if a `UsefulBuf` is empty or not.
 
@@ -4333,7 +4333,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   **Call shape [`UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L8738):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsEmpty(input_UB)
+  document.binary\qcbor\UsefulBuf_IsEmpty(input_UB)
   ```
 
   <details>
@@ -4355,7 +4355,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8709)
+- [`document.binary\UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8709)
 
   Check if a `UsefulBufC` is empty or not.
 
@@ -4364,7 +4364,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   **Call shape [`UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8709):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsEmptyC(input_UB)
+  document.binary\qcbor\UsefulBuf_IsEmptyC(input_UB)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1800) · [LMX adapter: document.lm2:8702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8702)
@@ -4377,7 +4377,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L8745)
+- [`document.binary\UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L8745)
 
   Check if a `UsefulBuf` is `NULLUsefulBuf` or not.
 
@@ -4386,7 +4386,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   **Call shape [`UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L8745):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsNULL(input_UB)
+  document.binary\qcbor\UsefulBuf_IsNULL(input_UB)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1782) · [LMX adapter: document.lm2:8728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8728)
@@ -4399,7 +4399,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L8716)
+- [`document.binary\UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L8716)
 
   Check if a `UsefulBufC` is `NULLUsefulBufC` or not.
 
@@ -4408,7 +4408,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   **Call shape [`UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L8716):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsNULLC(input_UB)
+  document.binary\qcbor\UsefulBuf_IsNULLC(input_UB)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1788) · [LMX adapter: document.lm2:8702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8702)
@@ -4421,7 +4421,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L8752)
+- [`document.binary\UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L8752)
 
   Check if a `UsefulBuf` is `NULLUsefulBuf` or empty.
 
@@ -4430,7 +4430,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   **Call shape [`UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L8752):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsNULLOrEmpty(input_UB)
+  document.binary\qcbor\UsefulBuf_IsNULLOrEmpty(input_UB)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1806) · [LMX adapter: document.lm2:8728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8728)
@@ -4443,7 +4443,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8723)
+- [`document.binary\UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8723)
 
   Check if a `UsefulBufC` is `NULLUsefulBufC` or empty.
 
@@ -4452,7 +4452,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   **Call shape [`UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L8723):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsNULLOrEmptyC(input_UB)
+  document.binary\qcbor\UsefulBuf_IsNULLOrEmptyC(input_UB)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1812) · [LMX adapter: document.lm2:8702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8702)
@@ -4465,7 +4465,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8993)
+- [`document.binary\UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8993)
 
   Find first byte that is not a particular byte value.
 
@@ -4474,7 +4474,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   **Call shape [`UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8993):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
+  document.binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
   ```
 
   <details>
@@ -4505,7 +4505,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14392)
+- [`document.binary\UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14392)
 
   Returns 1 if buffer given to UsefulOutBuf_Init() was `NULL.`
 
@@ -4517,7 +4517,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   **Call shape [`UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14392):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_IsBufferNULL(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_IsBufferNULL(input_pUOutBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2260) · [LMX adapter: document.lm2:14366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14366)
@@ -4530,12 +4530,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L16240)
+- [`document.binary\cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L16240)
 
   **Call shape [`cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L16240):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_at_end(input_it)
+  document.binary\tinycbor\cbor_value_at_end(input_it)
   ```
 
   **Implementation in header:** [cbor.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-360) · [LMX adapter: document.lm2:16235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16235)
@@ -4548,12 +4548,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L16303)
+- [`document.binary\cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L16303)
 
   **Call shape [`cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L16303):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_length_known(input_value)
+  document.binary\tinycbor\cbor_value_is_length_known(input_value)
   ```
 
   **Implementation in header:** [cbor.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-453) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -4566,14 +4566,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L16319)
+- [`document.binary\cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L16319)
 
   Null & undefined type
 
   **Call shape [`cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L16319):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_null(input_value)
+  document.binary\tinycbor\cbor_value_is_null(input_value)
   ```
 
   **Implementation in header:** [cbor.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-385) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -4586,14 +4586,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16325)
+- [`document.binary\cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16325)
 
   Simple types
 
   **Call shape [`cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L16325):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_simple_type(input_value)
+  document.binary\tinycbor\cbor_value_is_simple_type(input_value)
   ```
 
   **Implementation in header:** [cbor.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-401) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -4606,14 +4606,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L16331)
+- [`document.binary\cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L16331)
 
   Tags
 
   **Call shape [`cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L16331):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_tag(input_value)
+  document.binary\tinycbor\cbor_value_is_tag(input_value)
   ```
 
   **Implementation in header:** [cbor.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-457) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -4626,12 +4626,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L16341)
+- [`document.binary\cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L16341)
 
   **Call shape [`cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L16341):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_undefined(input_value)
+  document.binary\tinycbor\cbor_value_is_undefined(input_value)
   ```
 
   **Implementation in header:** [cbor.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-387) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -4644,12 +4644,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L16351)
+- [`document.binary\cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L16351)
 
   **Call shape [`cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L16351):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_valid(input_value)
+  document.binary\tinycbor\cbor_value_is_valid(input_value)
   ```
 
   **Implementation in header:** [cbor.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-379) · [LMX adapter: document.lm2:16258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-16258)
@@ -4662,14 +4662,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L16178)
+- [`document.binary\cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L16178)
 
   const uint8_t *cbor_value_get_next_byte(const CborValue *it)
 
   **Call shape [`cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L16178):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_reparse(input_it)
+  document.binary\tinycbor\cbor_value_reparse(input_it)
   ```
 
   <details>
@@ -4708,14 +4708,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L16185)
+- [`document.binary\cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L16185)
 
   Advances the CBOR value `it` until it no longer points to a tag. If `it` is already not pointing to a tag, then this function returns it unchanged.
 
   **Call shape [`cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L16185):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_skip_tag(input_it)
+  document.binary\tinycbor\cbor_value_skip_tag(input_it)
   ```
 
   <details>
@@ -4738,12 +4738,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15758)
+- [`document.binary\cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15758)
 
   **Call shape [`cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15758):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
+  document.binary\tinycbor\cbor_value_to_pretty(input_out input_value)
   ```
 
   **Implementation in header:** [cbor.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-712) · [LMX adapter: document.lm2:15751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-15751)
@@ -4756,14 +4756,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L16118)
+- [`document.binary\cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L16118)
 
   Performs a full validation, controlled by the `flags` options, of the CBOR stream pointed by `it` and returns the error it found. If no error was found, it returns CborNoError and the application can iterate over the items with certainty that no errors will appear during parsing.
 
   **Call shape [`cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L16118):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_validate(input_it input_flags)
+  document.binary\tinycbor\cbor_value_validate(input_it input_flags)
   ```
 
   <details>
@@ -4789,14 +4789,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L16222)
+- [`document.binary\cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L16222)
 
   Performs a basic validation of the CBOR stream pointed by `it` and returns the error it found. If no error was found, it returns CborNoError and the application can iterate over the items with certainty that no other errors will appear during parsing.
 
   **Call shape [`cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L16222):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_validate_basic(input_it)
+  document.binary\tinycbor\cbor_value_validate_basic(input_it)
   ```
 
   <details>
@@ -4827,12 +4827,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L2167)
+- [`document.binary\cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L2167)
 
   **Call shape [`cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L2167):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_char(input_obj input_c)
+  document.binary\cmp\cmp_object_as_char(input_obj input_c)
   ```
 
   **C implementation:** [cmp.c:3223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3223)
@@ -4845,12 +4845,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L2147)
+- [`document.binary\cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L2147)
 
   **Call shape [`cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L2147):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_long(input_obj input_d)
+  document.binary\cmp\cmp_object_as_long(input_obj input_d)
   ```
 
   **C implementation:** [cmp.c:3301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3301)
@@ -4863,12 +4863,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L2121)
+- [`document.binary\cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L2121)
 
   **Call shape [`cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L2121):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_short(input_obj input_s)
+  document.binary\cmp\cmp_object_as_short(input_obj input_s)
   ```
 
   **C implementation:** [cmp.c:3243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3243)
@@ -4881,12 +4881,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L2281)
+- [`document.binary\cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L2281)
 
   **Call shape [`cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L2281):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_uchar(input_obj input_c)
+  document.binary\cmp\cmp_object_as_uchar(input_obj input_c)
   ```
 
   **C implementation:** [cmp.c:3343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3343)
@@ -4899,12 +4899,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L2268)
+- [`document.binary\cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L2268)
 
   **Call shape [`cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L2268):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_ulong(input_obj input_u)
+  document.binary\cmp\cmp_object_as_ulong(input_obj input_u)
   ```
 
   **C implementation:** [cmp.c:3385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3385)
@@ -4917,12 +4917,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L2206)
+- [`document.binary\cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L2206)
 
   **Call shape [`cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L2206):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_ushort(input_obj input_s)
+  document.binary\cmp\cmp_object_as_ushort(input_obj input_s)
   ```
 
   **C implementation:** [cmp.c:3354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3354)
@@ -4935,12 +4935,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L2373)
+- [`document.binary\cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L2373)
 
   **Call shape [`cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L2373):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_char(input_obj)
+  document.binary\cmp\cmp_object_is_char(input_obj)
   ```
 
   **C implementation:** [cmp.c:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3033)
@@ -4953,7 +4953,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L2404)
+- [`document.binary\cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L2404)
 
   Inspect the type tag of an already decoded MessagePack object. The predicate accepts the signed integer encodings NEGATIVE_FIXNUM, SINT8, SINT16, SINT32 and SINT64. It does not read bytes from a stream or convert the stored value.
 
@@ -4973,7 +4973,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   **Call shape [`cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L2404):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_long(input_obj)
+  document.binary\cmp\cmp_object_is_long(input_obj)
   ```
 
   <a id="worked-capi_46221a274e9be8e1"></a>
@@ -4983,7 +4983,7 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\cmp\cmp_object_is_long(obj)
+  flag :native_bool document.binary\cmp\cmp_object_is_long(obj)
   if: flag
       matches += 1
   ```
@@ -5000,12 +5000,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2414)
+- [`document.binary\cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2414)
 
   **Call shape [`cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2414):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_nil(input_obj)
+  document.binary\cmp\cmp_object_is_nil(input_obj)
   ```
 
   **C implementation:** [cmp.c:3148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3148)
@@ -5018,12 +5018,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L2419)
+- [`document.binary\cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L2419)
 
   **Call shape [`cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L2419):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_short(input_obj)
+  document.binary\cmp\cmp_object_is_short(input_obj)
   ```
 
   **C implementation:** [cmp.c:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3043)
@@ -5036,12 +5036,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L2434)
+- [`document.binary\cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L2434)
 
   **Call shape [`cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L2434):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_uchar(input_obj)
+  document.binary\cmp\cmp_object_is_uchar(input_obj)
   ```
 
   **C implementation:** [cmp.c:3083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3083)
@@ -5054,12 +5054,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L2449)
+- [`document.binary\cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L2449)
 
   **Call shape [`cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L2449):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_ulong(input_obj)
+  document.binary\cmp\cmp_object_is_ulong(input_obj)
   ```
 
   **C implementation:** [cmp.c:3117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3117)
@@ -5072,12 +5072,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L2454)
+- [`document.binary\cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L2454)
 
   **Call shape [`cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L2454):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_ushort(input_obj)
+  document.binary\cmp\cmp_object_is_ushort(input_obj)
   ```
 
   **C implementation:** [cmp.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-3093)
@@ -5090,14 +5090,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1198)
+- [`document.binary\cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1198)
 
   Skips the next object from the backend. If that object is an array or map, this function will: - If `obj` is not `NULL`, fill in `obj` with that object - Set `ctx->error` to `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Return `false` Otherwise: - (Don't touch `obj`) - Return `true`
 
   **Call shape [`cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1198):**
 
   ```lm2
-  document\binary\cmp\cmp_skip_object(input_ctx input_obj)
+  document.binary\cmp\cmp_skip_object(input_ctx input_obj)
   ```
 
   **C implementation:** [cmp.c:2715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2715)
@@ -5110,14 +5110,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1209)
+- [`document.binary\cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1209)
 
   This is similar to `cmp_skip_object`, except it tolerates flat arrays and maps. If when skipping such an array or map this function encounters another array/map, it will: - If `obj` is not `NULL`, fill in `obj` with that (nested) object - Set `ctx->error` to `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Return `false` Otherwise: - (Don't touch `obj`) - Return `true`
 
   **Call shape [`cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1209):**
 
   ```lm2
-  document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
+  document.binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
   ```
 
   <details>
@@ -5139,14 +5139,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1225)
+- [`document.binary\cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1225)
 
   WARNING: THIS FUNCTION IS DEPRECATED AND WILL BE REMOVED IN A FUTURE RELEASE
 
   **Call shape [`cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1225):**
 
   ```lm2
-  document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
+  document.binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
   ```
 
   <details>
@@ -5182,14 +5182,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2327)
+- [`document.binary\cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2327)
 
   This is similar to `cmp_skip_object`, except it will continually skip nested data structures.
 
   **Call shape [`cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2327):**
 
   ```lm2
-  document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
+  document.binary\cmp\cmp_skip_object_no_limit(input_ctx)
   ```
 
   <details>
@@ -5211,14 +5211,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_node`](../../docs/core_catalog/bindings/document.lm2#L5078)
+- [`document.binary\mpack_node`](../../docs/core_catalog/bindings/document.lm2#L5078)
 
   internal functions
 
   **Call shape [`mpack_node`](../../docs/core_catalog/bindings/document.lm2#L5078):**
 
   ```lm2
-  document\binary\mpack\mpack_node(input_tree input_data)
+  document.binary\mpack\mpack_node(input_tree input_data)
   ```
 
   **Implementation in header:** [mpack-node.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-277) · [LMX adapter: document.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-5069)
@@ -5231,14 +5231,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L6081)
+- [`document.binary\mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L6081)
 
   Compares two tags with an arbitrary fixed ordering. Returns 0 if the tags are equal, a negative integer if left comes before right, or a positive integer otherwise.
 
   **Call shape [`mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L6081):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_cmp(input_left input_right)
+  document.binary\mpack\mpack_tag_cmp(input_left input_right)
   ```
 
   <details>
@@ -5265,14 +5265,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3441)
+- [`document.binary\mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3441)
 
   Generates a debug string description of the given tag into the given buffer.
 
   **Call shape [`mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3441):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
+  document.binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
   ```
 
   <details>
@@ -5293,14 +5293,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3459)
+- [`document.binary\mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3459)
 
   Generates a json-like debug description of the given tag into the given buffer.
 
   **Call shape [`mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3459):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
+  document.binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
   ```
 
   <details>
@@ -5324,14 +5324,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L6093)
+- [`document.binary\mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L6093)
 
   Compares two tags for equality. Tags are considered equal if the types are compatible and the values (for non-compound types) are equal.
 
   **Call shape [`mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L6093):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_equal(input_left input_right)
+  document.binary\mpack\mpack_tag_equal(input_left input_right)
   ```
 
   <details>
@@ -5361,12 +5361,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L6129)
+- [`document.binary\mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L6129)
 
   **Call shape [`mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L6129):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_false()
+  document.binary\mpack\mpack_tag_false()
   ```
 
   <details>
@@ -5386,14 +5386,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L6135)
+- [`document.binary\mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L6135)
 
   Generates a bool tag with value false.
 
   **Call shape [`mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L6135):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_false()
+  document.binary\mpack\mpack_tag_make_false()
   ```
 
   **Implementation in header:** [mpack-common.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-322) · [LMX adapter: document.lm2:6124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6124)
@@ -5406,14 +5406,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L6141)
+- [`document.binary\mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L6141)
 
   Generates a nil tag.
 
   **Call shape [`mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L6141):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_nil()
+  document.binary\mpack\mpack_tag_make_nil()
   ```
 
   **Implementation in header:** [mpack-common.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-299) · [LMX adapter: document.lm2:6124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6124)
@@ -5426,14 +5426,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L6147)
+- [`document.binary\mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L6147)
 
   Generates a bool tag with value true.
 
   **Call shape [`mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L6147):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_true()
+  document.binary\mpack\mpack_tag_make_true()
   ```
 
   **Implementation in header:** [mpack-common.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-314) · [LMX adapter: document.lm2:6124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6124)
@@ -5446,12 +5446,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L6152)
+- [`document.binary\mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L6152)
 
   **Call shape [`mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L6152):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_nil()
+  document.binary\mpack\mpack_tag_nil()
   ```
 
   <details>
@@ -5471,12 +5471,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L6157)
+- [`document.binary\mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L6157)
 
   **Call shape [`mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L6157):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_true()
+  document.binary\mpack\mpack_tag_true()
   ```
 
   <details>
@@ -5496,14 +5496,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6507)
+- [`document.binary\mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6507)
 
   Gets the type of a tag.
 
   **Call shape [`mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6507):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_type(input_tag)
+  document.binary\mpack\mpack_tag_type(input_tag)
   ```
 
   **Implementation in header:** [mpack-common.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-432) · [LMX adapter: document.lm2:6501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6501)
@@ -5516,12 +5516,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6615)
+- [`document.binary\mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6615)
 
   **Call shape [`mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6615):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_missing_node(input_tree)
+  document.binary\mpack\mpack_tree_missing_node(input_tree)
   ```
 
   **Implementation in header:** [mpack-node.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-292) · [LMX adapter: document.lm2:6610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6610)
@@ -5534,12 +5534,12 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6620)
+- [`document.binary\mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6620)
 
   **Call shape [`mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6620):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_nil_node(input_tree)
+  document.binary\mpack\mpack_tree_nil_node(input_tree)
   ```
 
   **Implementation in header:** [mpack-node.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-288) · [LMX adapter: document.lm2:6610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6610)

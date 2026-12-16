@@ -19,8 +19,8 @@
 
 ## Связанные группы
 
-- [Терминал](ui-terminal.ru.md) — `ui\terminal`.
-- [Окна](ui-window.ru.md) — `ui\window`.
+- [Терминал](ui-terminal.ru.md) — `ui.terminal`.
+- [Окна](ui-window.ru.md) — `ui.window`.
 
 ## Операции по назначению
 
@@ -58,7 +58,7 @@
 
 Запросы отчёта проверок, стандартного обработчика и имени платформы вызываются без аргументов.
 
-- [`ui\GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10837)
+- [`ui.GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10837)
 
   Получите текущий обработчик утверждений.
 
@@ -67,7 +67,7 @@
   **Форма вызова [`SDL_GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10837):**
 
   ```lm2
-  ui\sdl\GetAssertionHandler(input_puserdata)
+  ui.sdl\GetAssertionHandler(input_puserdata)
   ```
 
   <a id="worked-capi_73664eb88905c6fc"></a>
@@ -78,9 +78,9 @@
   ```lm2
   ReadGetAssertionHandler:
       puserdata :@@
-      return: ui\sdl\SDL_AssertionHandler
+      return: ui.sdl\SDL_AssertionHandler
       run:
-          return: ui\sdl\GetAssertionHandler(puserdata)
+          return: ui.sdl\GetAssertionHandler(puserdata)
   ```
 
   При вызове `run` получим значение типа `SDL_AssertionHandler`. Его можно передать следующему методу с таким же типом входа.
@@ -110,7 +110,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L10689)
+- [`ui.GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L10689)
 
   Получите список всех ошибок утверждений.
 
@@ -119,7 +119,7 @@
   **Форма вызова [`SDL_GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L10689):**
 
   ```lm2
-  ui\sdl\GetAssertionReport()
+  ui.sdl\GetAssertionReport()
   ```
 
   <details>
@@ -158,7 +158,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10623)
+- [`ui.GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10623)
 
   Получите обработчик утверждений по умолчанию.
 
@@ -167,7 +167,7 @@
   **Форма вызова [`SDL_GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10623):**
 
   ```lm2
-  ui\sdl\GetDefaultAssertionHandler()
+  ui.sdl\GetDefaultAssertionHandler()
   ```
 
   <details>
@@ -193,7 +193,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L10634)
+- [`ui.GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L10634)
 
   Получите название платформы.
 
@@ -202,7 +202,7 @@
   **Форма вызова [`SDL_GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L10634):**
 
   ```lm2
-  ui\sdl\GetPlatform()
+  ui.sdl\GetPlatform()
   ```
 
   <details>
@@ -234,12 +234,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_get_id`](../../docs/core_catalog/bindings/ui.lm2#L206)
+- [`ui.mu_get_id`](../../docs/core_catalog/bindings/ui.lm2#L206)
 
   **Форма вызова [`mu_get_id`](../../docs/core_catalog/bindings/ui.lm2#L206):**
 
   ```lm2
-  ui\microui\mu_get_id(input_ctx input_data input_size)
+  ui.microui\mu_get_id(input_ctx input_data input_size)
   ```
 
   **Реализация C:** [microui.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-230)
@@ -252,12 +252,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L549)
+- [`ui.mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L549)
 
   **Форма вызова [`mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L549):**
 
   ```lm2
-  ui\microui\mu_pool_get(input_ctx input_items input_len input_id)
+  ui.microui\mu_pool_get(input_ctx input_items input_len input_id)
   ```
 
   **Реализация C:** [microui.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-361)
@@ -290,7 +290,7 @@
 | `key`, `len`, `seed` | Murmur hash читает len байтов key; seed задаёт начальное значение хеша. |
 | `x`, `y`, `xy` | Конструкторы vec2 получают две координаты либо читают их из массива xy из двух элементов. |
 
-- [`ui\OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L10300)
+- [`ui.OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L10300)
 
   Откройте URL/URI  в браузере или другом подходящем внешнем приложении.
 
@@ -299,7 +299,7 @@
   **Форма вызова [`SDL_OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L10300):**
 
   ```lm2
-  ui\sdl\OpenURL(input_url)
+  ui.sdl\OpenURL(input_url)
   ```
 
   <a id="worked-capi_b3a20e04451eefcd"></a>
@@ -309,7 +309,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\sdl\OpenURL(url)
+  flag :native_bool ui.sdl\OpenURL(url)
   if: flag
       matches += 1
   ```
@@ -343,7 +343,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L10475)
+- [`ui.ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L10475)
 
   Никогда не звоните сюда напрямую.
 
@@ -352,7 +352,7 @@
   **Форма вызова [`SDL_ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L10475):**
 
   ```lm2
-  ui\sdl\ReportAssertion(input_data input_func input_file input_line)
+  ui.sdl\ReportAssertion(input_data input_func input_file input_line)
   ```
 
   <details>
@@ -376,12 +376,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_next_command`](../../docs/core_catalog/bindings/ui.lm2#L609)
+- [`ui.mu_next_command`](../../docs/core_catalog/bindings/ui.lm2#L609)
 
   **Форма вызова [`mu_next_command`](../../docs/core_catalog/bindings/ui.lm2#L609):**
 
   ```lm2
-  ui\microui\mu_next_command(input_ctx input_cmd)
+  ui.microui\mu_next_command(input_ctx input_cmd)
   ```
 
   **Реализация C:** [microui.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-437)
@@ -394,12 +394,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L533)
+- [`ui.mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L533)
 
   **Форма вызова [`mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L533):**
 
   ```lm2
-  ui\microui\mu_pool_update(input_ctx input_items input_idx)
+  ui.microui\mu_pool_update(input_ctx input_items input_idx)
   ```
 
   **Реализация C:** [microui.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-371)
@@ -412,12 +412,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L691)
+- [`ui.mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L691)
 
   **Форма вызова [`mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L691):**
 
   ```lm2
-  ui\microui\mu_pop_id(input_ctx)
+  ui.microui\mu_pop_id(input_ctx)
   ```
 
   **Реализация C:** [microui.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-244)
@@ -430,14 +430,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L285)
+- [`ui.mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L285)
 
   ========================================================================= * список команд *=========================================================================
 
   **Форма вызова [`mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L285):**
 
   ```lm2
-  ui\microui\mu_push_command(input_ctx input_type input_size)
+  ui.microui\mu_push_command(input_ctx input_type input_size)
   ```
 
   **Реализация C:** [microui.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-427)
@@ -450,12 +450,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_push_id`](../../docs/core_catalog/bindings/ui.lm2#L218)
+- [`ui.mu_push_id`](../../docs/core_catalog/bindings/ui.lm2#L218)
 
   **Форма вызова [`mu_push_id`](../../docs/core_catalog/bindings/ui.lm2#L218):**
 
   ```lm2
-  ui\microui\mu_push_id(input_ctx input_data input_size)
+  ui.microui\mu_push_id(input_ctx input_data input_size)
   ```
 
   **Реализация C:** [microui.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-239)
@@ -468,12 +468,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_vec2`](../../docs/core_catalog/bindings/ui.lm2#L31)
+- [`ui.mu_vec2`](../../docs/core_catalog/bindings/ui.lm2#L31)
 
   **Форма вызова [`mu_vec2`](../../docs/core_catalog/bindings/ui.lm2#L31):**
 
   ```lm2
-  ui\microui\mu_vec2(input_x input_y)
+  ui.microui\mu_vec2(input_x input_y)
   ```
 
   **Реализация C:** [microui.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-76)
@@ -486,7 +486,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk__next`](../../docs/core_catalog/bindings/ui.lm2#L5677)
+- [`ui.nk__next`](../../docs/core_catalog/bindings/ui.lm2#L5677)
 
   Возвращает pointer команды рисования, указывающий на следующую команду в списке команд рисования.
 
@@ -495,7 +495,7 @@
   **Форма вызова [`nk__next`](../../docs/core_catalog/bindings/ui.lm2#L5677):**
 
   ```lm2
-  ui\nuklear\nk__next(input_arg1 input_arg2)
+  ui.nuklear\nk__next(input_arg1 input_arg2)
   ```
 
   <details>
@@ -517,12 +517,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L7877)
+- [`ui.nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L7877)
 
   **Форма вызова [`nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L7877):**
 
   ```lm2
-  ui\nuklear\nk_buffer_clear(input_arg1)
+  ui.nuklear\nk_buffer_clear(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:8792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8792) · [LMX adapter: ui.lm2:7872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872)
@@ -535,12 +535,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7059)
+- [`ui.nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7059)
 
   **Форма вызова [`nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7059):**
 
   ```lm2
-  ui\nuklear\nk_buffer_info(input_arg1 input_arg2)
+  ui.nuklear\nk_buffer_info(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:8812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8812) · [LMX adapter: ui.lm2:7052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7052)
@@ -553,12 +553,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2395)
+- [`ui.nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2395)
 
   **Форма вызова [`nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2395):**
 
   ```lm2
-  ui\nuklear\nk_buffer_mark(input_arg1 input_type)
+  ui.nuklear\nk_buffer_mark(input_arg1 input_type)
   ```
 
   **Реализация в заголовке:** [nuklear.h:8761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8761) · [LMX adapter: ui.lm2:2388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2388)
@@ -571,12 +571,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L7868)
+- [`ui.nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L7868)
 
   **Форма вызова [`nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L7868):**
 
   ```lm2
-  ui\nuklear\nk_buffer_memory(input_arg1)
+  ui.nuklear\nk_buffer_memory(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:8824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8824) · [LMX adapter: ui.lm2:7862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7862)
@@ -589,12 +589,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L7570)
+- [`ui.nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L7570)
 
   **Форма вызова [`nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L7570):**
 
   ```lm2
-  ui\nuklear\nk_buffer_memory_const(input_arg1)
+  ui.nuklear\nk_buffer_memory_const(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:8831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8831) · [LMX adapter: ui.lm2:7564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7564)
@@ -607,12 +607,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2419)
+- [`ui.nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2419)
 
   **Форма вызова [`nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2419):**
 
   ```lm2
-  ui\nuklear\nk_buffer_push(input_arg1 input_type input_memory input_size input_align)
+  ui.nuklear\nk_buffer_push(input_arg1 input_type input_memory input_size input_align)
   ```
 
   **Реализация в заголовке:** [nuklear.h:8753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8753) · [LMX adapter: ui.lm2:2407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2407)
@@ -625,12 +625,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L7580)
+- [`ui.nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L7580)
 
   **Форма вызова [`nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L7580):**
 
   ```lm2
-  ui\nuklear\nk_buffer_total(input_arg1)
+  ui.nuklear\nk_buffer_total(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:8838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8838) · [LMX adapter: ui.lm2:7574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7574)
@@ -643,14 +643,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L7963)
+- [`ui.nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L7963)
 
   Сбрасывает состояние context в конце frame.
 
   **Форма вызова [`nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L7963):**
 
   ```lm2
-  ui\nuklear\nk_clear(input_arg1)
+  ui.nuklear\nk_clear(input_arg1)
   ```
 
   <details>
@@ -674,7 +674,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L6032)
+- [`ui.nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L6032)
 
   Преобразует все внутренние команды рисования в команды рисования vertex и заполняет три buffer vertex, командами рисования vertex и index vertex.
 
@@ -686,7 +686,7 @@
   **Форма вызова [`nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L6032):**
 
   ```lm2
-  ui\nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
+  ui.nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
   ```
 
   <details>
@@ -711,12 +711,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1182)
+- [`ui.nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1182)
 
   **Форма вызова [`nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1182):**
 
   ```lm2
-  ui\nuklear\nk_handle_id(input_arg1)
+  ui.nuklear\nk_handle_id(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24625) · [LMX adapter: ui.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1177)
@@ -729,12 +729,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L7513)
+- [`ui.nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L7513)
 
   **Форма вызова [`nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L7513):**
 
   ```lm2
-  ui\nuklear\nk_handle_ptr(input_arg1)
+  ui.nuklear\nk_handle_ptr(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24618) · [LMX adapter: ui.lm2:7508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7508)
@@ -747,12 +747,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L1392)
+- [`ui.nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L1392)
 
   **Форма вызова [`nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L1392):**
 
   ```lm2
-  ui\nuklear\nk_murmur_hash(input_key input_len input_seed)
+  ui.nuklear\nk_murmur_hash(input_key input_len input_seed)
   ```
 
   **Реализация в заголовке:** [nuklear.h:7788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7788) · [LMX adapter: ui.lm2:1383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1383)
@@ -765,7 +765,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1160)
+- [`ui.nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1160)
 
   **Фрагмент исходного примера:**
 
@@ -790,7 +790,7 @@
   **Форма вызова [`nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1160):**
 
   ```lm2
-  ui\nuklear\nk_vec2(input_x input_y)
+  ui.nuklear\nk_vec2(input_x input_y)
   ```
 
   **Реализация в заголовке:** [nuklear.h:6792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6792) · [LMX adapter: ui.lm2:1154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1154)
@@ -803,12 +803,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L1247)
+- [`ui.nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L1247)
 
   **Форма вызова [`nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L1247):**
 
   ```lm2
-  ui\nuklear\nk_vec2i(input_x input_y)
+  ui.nuklear\nk_vec2i(input_x input_y)
   ```
 
   **Реализация в заголовке:** [nuklear.h:6799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6799) · [LMX adapter: ui.lm2:1241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1241)
@@ -821,12 +821,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L1063)
+- [`ui.nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L1063)
 
   **Форма вызова [`nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L1063):**
 
   ```lm2
-  ui\nuklear\nk_vec2iv(input_xy)
+  ui.nuklear\nk_vec2iv(input_xy)
   ```
 
   **Реализация в заголовке:** [nuklear.h:6812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6812) · [LMX adapter: ui.lm2:1058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1058)
@@ -839,12 +839,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L1008)
+- [`ui.nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L1008)
 
   **Форма вызова [`nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L1008):**
 
   ```lm2
-  ui\nuklear\nk_vec2v(input_xy)
+  ui.nuklear\nk_vec2v(input_xy)
   ```
 
   **Реализация в заголовке:** [nuklear.h:6807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6807) · [LMX adapter: ui.lm2:1003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1003)
@@ -873,14 +873,14 @@
 
 ResetAssertionReport вызывается без аргументов и очищает накопленный отчёт проверок.
 
-- [`ui\ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L10697)
+- [`ui.ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L10697)
 
   Очистите список всех ошибок утверждений.
 
   **Форма вызова [`SDL_ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L10697):**
 
   ```lm2
-  ui\sdl\ResetAssertionReport()
+  ui.sdl\ResetAssertionReport()
   ```
 
   <details>
@@ -906,12 +906,12 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_init`](../../docs/core_catalog/bindings/ui.lm2#L671)
+- [`ui.mu_init`](../../docs/core_catalog/bindings/ui.lm2#L671)
 
   **Форма вызова [`mu_init`](../../docs/core_catalog/bindings/ui.lm2#L671):**
 
   ```lm2
-  ui\microui\mu_init(input_ctx)
+  ui.microui\mu_init(input_ctx)
   ```
 
   **Реализация C:** [microui.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-130)
@@ -937,13 +937,13 @@ ResetAssertionReport вызывается без аргументов и очи�
   MoreSystemsMicrouiInput:
       return: int
       run:
-          context :ui\microui\mu_Context
-          ui\microui\mu_init(@context)
-          ui\microui\mu_input_text(@context "hel")
-          ui\microui\mu_input_text(@context "lo")
-          ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_SHIFT())
-          ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_CTRL())
-          ui\microui\mu_input_keyup(@context MicrouiNative\MU_KEY_SHIFT())
+          context :ui.microui\mu_Context
+          ui.microui\mu_init(@context)
+          ui.microui\mu_input_text(@context "hel")
+          ui.microui\mu_input_text(@context "lo")
+          ui.microui\mu_input_keydown(@context MicrouiNative\MU_KEY_SHIFT())
+          ui.microui\mu_input_keydown(@context MicrouiNative\MU_KEY_CTRL())
+          ui.microui\mu_input_keyup(@context MicrouiNative\MU_KEY_SHIFT())
           Standard\assert(Standard\strcmp(context\input_text "hello") = 0)
           Standard\assert(context\key_down = MicrouiNative\MU_KEY_CTRL())
           Standard\assert(context\key_pressed = (MicrouiNative\MU_KEY_SHIFT() | MicrouiNative\MU_KEY_CTRL()))
@@ -955,14 +955,14 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_microui_input.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_microui_input.lm3&lang=ru&ref=main#line-1)
 
-- [`ui\mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L559)
+- [`ui.mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L559)
 
   ========================================================================= * пул *=========================================================================
 
   **Форма вызова [`mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L559):**
 
   ```lm2
-  ui\microui\mu_pool_init(input_ctx input_items input_len input_id)
+  ui.microui\mu_pool_init(input_ctx input_items input_len input_id)
   ```
 
   **Реализация C:** [microui.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-346)
@@ -975,12 +975,12 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L2448)
+- [`ui.nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L2448)
 
   **Форма вызова [`nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L2448):**
 
   ```lm2
-  ui\nuklear\nk_buffer_init(input_arg1 input_arg2 input_size)
+  ui.nuklear\nk_buffer_init(input_arg1 input_arg2 input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:8602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8602) · [LMX adapter: ui.lm2:2438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2438)
@@ -993,12 +993,12 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L7889)
+- [`ui.nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L7889)
 
   **Форма вызова [`nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L7889):**
 
   ```lm2
-  ui\nuklear\nk_buffer_init_default(input_arg1)
+  ui.nuklear\nk_buffer_init_default(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:8591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8591) · [LMX adapter: ui.lm2:7872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872)
@@ -1011,12 +1011,12 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2433)
+- [`ui.nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2433)
 
   **Форма вызова [`nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2433):**
 
   ```lm2
-  ui\nuklear\nk_buffer_init_fixed(input_arg1 input_memory input_size)
+  ui.nuklear\nk_buffer_init_fixed(input_arg1 input_memory input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:8619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8619) · [LMX adapter: ui.lm2:2424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2424)
@@ -1029,12 +1029,12 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2402)
+- [`ui.nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2402)
 
   **Форма вызова [`nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2402):**
 
   ```lm2
-  ui\nuklear\nk_buffer_reset(input_arg1 input_type)
+  ui.nuklear\nk_buffer_reset(input_arg1 input_type)
   ```
 
   **Реализация в заголовке:** [nuklear.h:8771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8771) · [LMX adapter: ui.lm2:2388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2388)
@@ -1047,7 +1047,7 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_init`](../../docs/core_catalog/bindings/ui.lm2#L5648)
+- [`ui.nk_init`](../../docs/core_catalog/bindings/ui.lm2#L5648)
 
   # nk_init Инициализирует структуру `nk_context` с callback memory allocation, из которых nuklear может выделить memory. Используется внутри `nk_init_default` и обеспечивает интерфейс распределения кухонной мойки для nuklear. Может быть полезно для таких случаев, как мониторинг потребления memory.
 
@@ -1056,7 +1056,7 @@ ResetAssertionReport вызывается без аргументов и очи�
   **Форма вызова [`nk_init`](../../docs/core_catalog/bindings/ui.lm2#L5648):**
 
   ```lm2
-  ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_init(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -1081,7 +1081,7 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L6002)
+- [`ui.nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L6002)
 
   Инициализирует структуру `nk_context` из двух разных фиксированных или растущих buffer.
 
@@ -1090,7 +1090,7 @@ ResetAssertionReport вызывается без аргументов и очи�
   **Форма вызова [`nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L6002):**
 
   ```lm2
-  ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
+  ui.nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
   ```
 
   <details>
@@ -1114,7 +1114,7 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L5893)
+- [`ui.nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L5893)
 
   # nk_init_default Инициализирует структуру `nk_context` с помощью allocator стандартной библиотеки по умолчанию. Следует использовать, если вы не хотите возиться с управлением memory в nuklear.
 
@@ -1123,7 +1123,7 @@ ResetAssertionReport вызывается без аргументов и очи�
   **Форма вызова [`nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L5893):**
 
   ```lm2
-  ui\nuklear\nk_init_default(input_arg1 input_arg2)
+  ui.nuklear\nk_init_default(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_24bfb7f80e50d418"></a>
@@ -1133,7 +1133,7 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   ```lm2
   matches :int 0
-  flag :ui\nuklear\nk_bool ui\nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
+  flag :ui.nuklear\nk_bool ui.nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
   if: flag
       matches += 1
   ```
@@ -1162,7 +1162,7 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L5629)
+- [`ui.nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L5629)
 
   # nk_init_fixed Инициализирует структуру `nk_context` из одного блока memory фиксированного размера. Следует использовать, если вы хотите получить полный контроль над управлением memory nuklear. Особенно рекомендуется для систем с небольшим объемом memory или систем с виртуальной memory. В последнем случае вы можете просто выделить, например, 16 МБ виртуальной memory, и фактически будет выделен только необходимый объем memory.
 
@@ -1171,7 +1171,7 @@ ResetAssertionReport вызывается без аргументов и очи�
   **Форма вызова [`nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L5629):**
 
   ```lm2
-  ui\nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
+  ui.nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
   ```
 
   <details>
@@ -1207,14 +1207,14 @@ ResetAssertionReport вызывается без аргументов и очи�
 | `handler`, `userdata` | SDL получает новый обработчик проверок и данные, которые будет передавать ему. |
 | `arg1` (`ctx`), `handle` | Nk_set_user_data сохраняет handle в контексте Nuklear для последующих команд отрисовки. |
 
-- [`ui\SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10313)
+- [`ui.SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10313)
 
   Установите определяемый приложением обработчик утверждений.
 
   **Форма вызова [`SDL_SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10313):**
 
   ```lm2
-  ui\sdl\SetAssertionHandler(input_handler input_userdata)
+  ui.sdl\SetAssertionHandler(input_handler input_userdata)
   ```
 
   <details>
@@ -1244,14 +1244,14 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L5531)
+- [`ui.nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L5531)
 
   Устанавливает текущие переданные пользовательские данные, передаваемые в каждую команду рисования.
 
   **Форма вызова [`nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L5531):**
 
   ```lm2
-  ui\nuklear\nk_set_user_data(input_arg1 input_handle)
+  ui.nuklear\nk_set_user_data(input_arg1 input_handle)
   ```
 
   <a id="worked-capi_a6ec798f94be84f4"></a>
@@ -1261,7 +1261,7 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   ```lm2
   if: settingsChanged
-      ui\nuklear\nk_set_user_data(inputStructNkContext1 handle)
+      ui.nuklear\nk_set_user_data(inputStructNkContext1 handle)
       settingsChanged := 0
   ```
 
@@ -1292,12 +1292,12 @@ ResetAssertionReport вызывается без аргументов и очи�
 
 Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. Соответствующая функция освобождает принадлежащую объекту память.
 
-- [`ui\nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L7883)
+- [`ui.nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L7883)
 
   **Форма вызова [`nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L7883):**
 
   ```lm2
-  ui\nuklear\nk_buffer_free(input_arg1)
+  ui.nuklear\nk_buffer_free(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:8802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8802) · [LMX adapter: ui.lm2:7872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872)
@@ -1310,14 +1310,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_free`](../../docs/core_catalog/bindings/ui.lm2#L7999)
+- [`ui.nk_free`](../../docs/core_catalog/bindings/ui.lm2#L7999)
 
   Освобождает всю memory, выделенную nuklear; Не требуется, если context был инициализирован с помощью `nk_init_fixed`.
 
   **Форма вызова [`nk_free`](../../docs/core_catalog/bindings/ui.lm2#L7999):**
 
   ```lm2
-  ui\nuklear\nk_free(input_arg1)
+  ui.nuklear\nk_free(input_arg1)
   ```
 
   <a id="worked-capi_8d121012a0f9d66e"></a>
@@ -1327,7 +1327,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   ```lm2
   if: releasePending
-      ui\nuklear\nk_free(inputStructNkContext1)
+      ui.nuklear\nk_free(inputStructNkContext1)
       releasePending := 0
   ```
 
@@ -1370,12 +1370,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `out` (`view`), `row_height`, `row_count`, `arg1` (`view`) | List_view_begin заполняет описание видимой части списка: row_height — высота строки, row_count — общее число строк. List_view_end завершает работу с этим view. |
 | `state`, `cond` | State задаёт collapsed/expanded либо shown/hidden. Форма *_if применяет изменение при ненулевом cond. |
 
-- [`ui\mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L641)
+- [`ui.mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L641)
 
   **Форма вызова [`mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L641):**
 
   ```lm2
-  ui\microui\mu_begin(input_ctx)
+  ui.microui\mu_begin(input_ctx)
   ```
 
   **Реализация C:** [microui.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-138)
@@ -1388,12 +1388,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_begin_popup`](../../docs/core_catalog/bindings/ui.lm2#L55)
+- [`ui.mu_begin_popup`](../../docs/core_catalog/bindings/ui.lm2#L55)
 
   **Форма вызова [`mu_begin_popup`](../../docs/core_catalog/bindings/ui.lm2#L55):**
 
   ```lm2
-  ui\microui\mu_begin_popup(input_ctx input_name)
+  ui.microui\mu_begin_popup(input_ctx input_name)
   ```
 
   **Реализация C:** [microui.c:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1179)
@@ -1406,12 +1406,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L162)
+- [`ui.mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L162)
 
   **Форма вызова [`mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L162):**
 
   ```lm2
-  ui\microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
+  ui.microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
   ```
 
   **Реализация C:** [microui.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1083)
@@ -1424,12 +1424,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L520)
+- [`ui.mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L520)
 
   **Форма вызова [`mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L520):**
 
   ```lm2
-  ui\microui\mu_bring_to_front(input_ctx input_cnt)
+  ui.microui\mu_bring_to_front(input_ctx input_cnt)
   ```
 
   **Реализация C:** [microui.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-337)
@@ -1442,12 +1442,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_end`](../../docs/core_catalog/bindings/ui.lm2#L646)
+- [`ui.mu_end`](../../docs/core_catalog/bindings/ui.lm2#L646)
 
   **Форма вызова [`mu_end`](../../docs/core_catalog/bindings/ui.lm2#L646):**
 
   ```lm2
-  ui\microui\mu_end(input_ctx)
+  ui.microui\mu_end(input_ctx)
   ```
 
   **Реализация C:** [microui.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-156)
@@ -1460,12 +1460,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L656)
+- [`ui.mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L656)
 
   **Форма вызова [`mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L656):**
 
   ```lm2
-  ui\microui\mu_end_popup(input_ctx)
+  ui.microui\mu_end_popup(input_ctx)
   ```
 
   **Реализация C:** [microui.c:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1186)
@@ -1478,12 +1478,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L666)
+- [`ui.mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L666)
 
   **Форма вызова [`mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L666):**
 
   ```lm2
-  ui\microui\mu_end_window(input_ctx)
+  ui.microui\mu_end_window(input_ctx)
   ```
 
   **Реализация C:** [microui.c:1162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1162)
@@ -1496,12 +1496,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_open_popup`](../../docs/core_catalog/bindings/ui.lm2#L76)
+- [`ui.mu_open_popup`](../../docs/core_catalog/bindings/ui.lm2#L76)
 
   **Форма вызова [`mu_open_popup`](../../docs/core_catalog/bindings/ui.lm2#L76):**
 
   ```lm2
-  ui\microui\mu_open_popup(input_ctx input_name)
+  ui.microui\mu_open_popup(input_ctx input_name)
   ```
 
   **Реализация C:** [microui.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1168)
@@ -1514,7 +1514,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L7948)
+- [`ui.nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L7948)
 
   Возвращает iterator списка команд рисования для перебора всех команд рисования, накопленных за один frame.
 
@@ -1523,7 +1523,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L7948):**
 
   ```lm2
-  ui\nuklear\nk__begin(input_arg1)
+  ui.nuklear\nk__begin(input_arg1)
   ```
 
   <a id="worked-capi_4751e2be561dd940"></a>
@@ -1532,7 +1532,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   Сохраним адрес, возвращённый `nk__begin`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@ui\nuklear\struct_nk_command ui\nuklear\nk__begin(inputStructNkContext1)
+  const: address :@ui.nuklear\struct_nk_command ui.nuklear\nk__begin(inputStructNkContext1)
   hasAddress :int (address != 0)
   ```
 
@@ -1557,7 +1557,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L4297)
+- [`ui.nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L4297)
 
   # # nk_begin Запускает новое окно; необходимо вызывать каждый frame для каждого окна (если оно не скрыто), иначе окно будет удалено
 
@@ -1585,7 +1585,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L4297):**
 
   ```lm2
-  ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
+  ui.nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
   ```
 
   <details>
@@ -1610,7 +1610,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L2884)
+- [`ui.nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L2884)
 
   # # nk_begin_titled Расширенное окно начинается с отдельного заголовка и идентификатора, что позволяет разрешить несколько окон с одинаковым заголовком, но без имени.
 
@@ -1619,7 +1619,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L2884):**
 
   ```lm2
-  ui\nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
+  ui.nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
   ```
 
   <details>
@@ -1644,7 +1644,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_end`](../../docs/core_catalog/bindings/ui.lm2#L8157)
+- [`ui.nk_end`](../../docs/core_catalog/bindings/ui.lm2#L8157)
 
   # # nk_end Необходимо вызывать в конце процесса создания окна для обработки масштабирования, полос прокрутки и общей очистки. Все вызовы виджетов после этих function приведут к утверждениям или отсутствию изменений состояния.
 
@@ -1666,7 +1666,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_end`](../../docs/core_catalog/bindings/ui.lm2#L8157):**
 
   ```lm2
-  ui\nuklear\nk_end(input_ctx)
+  ui.nuklear\nk_end(input_ctx)
   ```
 
   <details>
@@ -1691,7 +1691,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L3909)
+- [`ui.nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L3909)
 
   Запускает новую группу виджетов. Требуется предыдущая function макетирования для указания позиции/размера. ```c nk_bool nk_group_begin(struct nk_context*, const char *title, nk_flags); ```
 
@@ -1720,7 +1720,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L3909):**
 
   ```lm2
-  ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
+  ui.nuklear\nk_group_begin(input_arg1 input_title input_arg3)
   ```
 
   <details>
@@ -1741,7 +1741,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L2860)
+- [`ui.nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L2860)
 
   Запускает новую группу виджетов. Требуется предыдущая function макетирования для указания позиции/размера. ```c nk_bool nk_group_begin_titled(struct nk_context*, const char *name, const char *title, nk_flags); ```
 
@@ -1750,7 +1750,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L2860):**
 
   ```lm2
-  ui\nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
+  ui.nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
   ```
 
   **Реализация в заголовке:** [nuklear.h:23496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23496) · [LMX adapter: ui.lm2:2846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2846)
@@ -1763,7 +1763,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L8006)
+- [`ui.nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L8006)
 
   # # nk_group_end Завершает группу виджетов ```c void nk_group_end(struct nk_context*); ```
 
@@ -1790,7 +1790,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L8006):**
 
   ```lm2
-  ui\nuklear\nk_group_end(input_arg1)
+  ui.nuklear\nk_group_end(input_arg1)
   ```
 
   <details>
@@ -1811,14 +1811,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L8022)
+- [`ui.nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L8022)
 
   Начинает процесс зеркального отображения ввода со сброса текста, прокрутки мыши, предыдущего положения и перемещения мыши, а также переходов между состояниями клавиш.
 
   **Форма вызова [`nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L8022):**
 
   ```lm2
-  ui\nuklear\nk_input_begin(input_arg1)
+  ui.nuklear\nk_input_begin(input_arg1)
   ```
 
   <details>
@@ -1840,14 +1840,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L8029)
+- [`ui.nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L8029)
 
   Завершите процесс зеркалирования ввода, сбросив состояние захвата мыши, чтобы гарантировать, что курсор мыши не будет захватываться бесконечно.
 
   **Форма вызова [`nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L8029):**
 
   ```lm2
-  ui\nuklear\nk_input_end(input_arg1)
+  ui.nuklear\nk_input_end(input_arg1)
   ```
 
   <details>
@@ -1869,12 +1869,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L6082)
+- [`ui.nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L6082)
 
   **Форма вызова [`nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L6082):**
 
   ```lm2
-  ui\nuklear\nk_list_view_begin(input_arg1 input_out input_id input_arg4 input_row_height input_row_count)
+  ui.nuklear\nk_list_view_begin(input_arg1 input_out input_id input_arg4 input_row_height input_row_count)
   ```
 
   **Реализация в заголовке:** [nuklear.h:23631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23631) · [LMX adapter: ui.lm2:6067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6067)
@@ -1887,12 +1887,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L8233)
+- [`ui.nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L8233)
 
   **Форма вызова [`nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L8233):**
 
   ```lm2
-  ui\nuklear\nk_list_view_end(input_arg1)
+  ui.nuklear\nk_list_view_end(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:23689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23689) · [LMX adapter: ui.lm2:8229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8229)
@@ -1905,7 +1905,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L4657)
+- [`ui.nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L4657)
 
   **Фрагмент исходного примера:**
 
@@ -1930,7 +1930,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L4657):**
 
   ```lm2
-  ui\nuklear\nk_popup_begin(input_arg1 input_arg2 input_arg3 input_arg4 input_bounds)
+  ui.nuklear\nk_popup_begin(input_arg1 input_arg2 input_arg3 input_arg4 input_bounds)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21468) · [LMX adapter: ui.lm2:4643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4643)
@@ -1943,7 +1943,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L8103)
+- [`ui.nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L8103)
 
   **Фрагмент исходного примера:**
 
@@ -1968,7 +1968,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L8103):**
 
   ```lm2
-  ui\nuklear\nk_popup_end(input_arg1)
+  ui.nuklear\nk_popup_end(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21660) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
@@ -1981,12 +1981,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8115)
+- [`ui.nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8115)
 
   **Форма вызова [`nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8115):**
 
   ```lm2
-  ui\nuklear\nk_style_hide_cursor(input_arg1)
+  ui.nuklear\nk_style_hide_cursor(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:19566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19566) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
@@ -1999,12 +1999,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L7503)
+- [`ui.nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L7503)
 
   **Форма вызова [`nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L7503):**
 
   ```lm2
-  ui\nuklear\nk_style_item_hide()
+  ui.nuklear\nk_style_item_hide()
   ```
 
   **Реализация в заголовке:** [nuklear.h:18790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18790) · [LMX adapter: ui.lm2:7498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7498)
@@ -2017,12 +2017,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8121)
+- [`ui.nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8121)
 
   **Форма вызова [`nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8121):**
 
   ```lm2
-  ui\nuklear\nk_style_show_cursor(input_arg1)
+  ui.nuklear\nk_style_show_cursor(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:19561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19561) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
@@ -2035,14 +2035,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L2985)
+- [`ui.nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L2985)
 
   # # nk_window_collapse Обновляет состояние свертывания окна с именем ```c void nk_window_collapse(struct nk_context*, const char *name, enum nk_collapse_states state); ```.
 
   **Форма вызова [`nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L2985):**
 
   ```lm2
-  ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
+  ui.nuklear\nk_window_collapse(input_ctx input_name input_state)
   ```
 
   <details>
@@ -2063,14 +2063,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3002)
+- [`ui.nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3002)
 
   # # nk_window_collapse_if Обновляет состояние свертывания окна с заданным именем, если данное условие выполняется ```c void nk_window_collapse_if(struct nk_context*, const char *name, enum nk_collapse_states, int cond); ```
 
   **Форма вызова [`nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3002):**
 
   ```lm2
-  ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
+  ui.nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
   ```
 
   <details>
@@ -2091,7 +2091,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L1635)
+- [`ui.nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L1635)
 
   # # nk_window_find Находит и возвращает окно по переданному имени
 
@@ -2100,7 +2100,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L1635):**
 
   ```lm2
-  ui\nuklear\nk_window_find(input_ctx input_name)
+  ui.nuklear\nk_window_find(input_ctx input_name)
   ```
 
   <details>
@@ -2125,14 +2125,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L3017)
+- [`ui.nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L3017)
 
   # # nk_window_show обновляет состояние видимости окна с именем ```c void nk_window_show(struct nk_context*, const char *name, enum nk_show_states); ```
 
   **Форма вызова [`nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L3017):**
 
   ```lm2
-  ui\nuklear\nk_window_show(input_ctx input_name input_state)
+  ui.nuklear\nk_window_show(input_ctx input_name input_state)
   ```
 
   <details>
@@ -2153,14 +2153,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3034)
+- [`ui.nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3034)
 
   # # nk_window_show_if Обновляет состояние видимости окна с заданным именем, если выполняется заданное условие ```c void nk_window_show_if(struct nk_context*, const char *name, enum nk_show_states, int cond); ```
 
   **Форма вызова [`nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3034):**
 
   ```lm2
-  ui\nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
+  ui.nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
   ```
 
   <details>
@@ -2190,12 +2190,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `ctx` | Контекст текущего окна для запроса размеров, области содержимого, фокуса и активности. |
 | `name` | Имя конкретного контейнера или окна для запроса его состояния. |
 
-- [`ui\mu_get_container`](../../docs/core_catalog/bindings/ui.lm2#L66)
+- [`ui.mu_get_container`](../../docs/core_catalog/bindings/ui.lm2#L66)
 
   **Форма вызова [`mu_get_container`](../../docs/core_catalog/bindings/ui.lm2#L66):**
 
   ```lm2
-  ui\microui\mu_get_container(input_ctx input_name)
+  ui.microui\mu_get_container(input_ctx input_name)
   ```
 
   **Реализация C:** [microui.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-331)
@@ -2208,12 +2208,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L633)
+- [`ui.mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L633)
 
   **Форма вызова [`mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L633):**
 
   ```lm2
-  ui\microui\mu_get_current_container(input_ctx)
+  ui.microui\mu_get_current_container(input_ctx)
   ```
 
   **Реализация C:** [microui.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-304)
@@ -2226,7 +2226,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L7666)
+- [`ui.nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L7666)
 
   # # nk_item_is_any_active
 
@@ -2244,7 +2244,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L7666):**
 
   ```lm2
-  ui\nuklear\nk_item_is_any_active(input_ctx)
+  ui.nuklear\nk_item_is_any_active(input_ctx)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21250) · [LMX adapter: ui.lm2:7655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
@@ -2257,7 +2257,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L7752)
+- [`ui.nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L7752)
 
   # # nk_window_get_content_region
 
@@ -2288,7 +2288,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L7752):**
 
   ```lm2
-  ui\nuklear\nk_window_get_content_region(input_ctx)
+  ui.nuklear\nk_window_get_content_region(input_ctx)
   ```
 
   <details>
@@ -2315,7 +2315,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L7765)
+- [`ui.nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L7765)
 
   # # nk_window_get_content_region_max
 
@@ -2326,7 +2326,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L7765):**
 
   ```lm2
-  ui\nuklear\nk_window_get_content_region_max(input_ctx)
+  ui.nuklear\nk_window_get_content_region_max(input_ctx)
   ```
 
   <details>
@@ -2353,7 +2353,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L7775)
+- [`ui.nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L7775)
 
   # # nk_window_get_content_region_min
 
@@ -2362,7 +2362,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L7775):**
 
   ```lm2
-  ui\nuklear\nk_window_get_content_region_min(input_ctx)
+  ui.nuklear\nk_window_get_content_region_min(input_ctx)
   ```
 
   <details>
@@ -2389,7 +2389,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L7644)
+- [`ui.nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L7644)
 
   # # nk_window_get_height
 
@@ -2400,7 +2400,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L7644):**
 
   ```lm2
-  ui\nuklear\nk_window_get_height(input_ctx)
+  ui.nuklear\nk_window_get_height(input_ctx)
   ```
 
   <details>
@@ -2427,7 +2427,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L7651)
+- [`ui.nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L7651)
 
   nk_window_get_width
 
@@ -2438,7 +2438,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L7651):**
 
   ```lm2
-  ui\nuklear\nk_window_get_width(input_ctx)
+  ui.nuklear\nk_window_get_width(input_ctx)
   ```
 
   <a id="worked-capi_7bec1053f7d2c881"></a>
@@ -2447,7 +2447,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   Измерим отклонение результата `nk_window_get_width` от опорного значения `reference`.
 
   ```lm2
-  float: observed := ui\nuklear\nk_window_get_width(ctx), difference := observed - reference
+  float: observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2476,7 +2476,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L7674)
+- [`ui.nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L7674)
 
   # # nk_window_has_focus
 
@@ -2485,7 +2485,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L7674):**
 
   ```lm2
-  ui\nuklear\nk_window_has_focus(input_ctx)
+  ui.nuklear\nk_window_has_focus(input_ctx)
   ```
 
   <details>
@@ -2512,7 +2512,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L1588)
+- [`ui.nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L1588)
 
   # # nk_window_is_active По какой-то причине то же, что и nk_window_has_focus ```c nk_bool nk_window_is_active(struct nk_context *ctx, const char *name); ```
 
@@ -2521,7 +2521,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L1588):**
 
   ```lm2
-  ui\nuklear\nk_window_is_active(input_ctx input_name)
+  ui.nuklear\nk_window_is_active(input_ctx input_name)
   ```
 
   <details>
@@ -2542,7 +2542,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7683)
+- [`ui.nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7683)
 
   # # nk_window_is_any_hovered
 
@@ -2558,7 +2558,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7683):**
 
   ```lm2
-  ui\nuklear\nk_window_is_any_hovered(input_ctx)
+  ui.nuklear\nk_window_is_any_hovered(input_ctx)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21223) · [LMX adapter: ui.lm2:7655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
@@ -2571,7 +2571,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L1610)
+- [`ui.nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L1610)
 
   # # nk_window_is_collapsed
 
@@ -2587,7 +2587,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L1610):**
 
   ```lm2
-  ui\nuklear\nk_window_is_collapsed(input_ctx input_name)
+  ui.nuklear\nk_window_is_collapsed(input_ctx input_name)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21257) · [LMX adapter: ui.lm2:1578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
@@ -2600,7 +2600,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L1621)
+- [`ui.nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L1621)
 
   # # nk_window_is_hidden
 
@@ -2616,7 +2616,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L1621):**
 
   ```lm2
-  ui\nuklear\nk_window_is_hidden(input_ctx input_name)
+  ui.nuklear\nk_window_is_hidden(input_ctx input_name)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21287) · [LMX adapter: ui.lm2:1578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
@@ -2629,7 +2629,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7690)
+- [`ui.nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7690)
 
   # # nk_window_is_hovered Возврат, если текущее окно наведено
 
@@ -2638,7 +2638,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L7690):**
 
   ```lm2
-  ui\nuklear\nk_window_is_hovered(input_ctx)
+  ui.nuklear\nk_window_is_hovered(input_ctx)
   ```
 
   <details>
@@ -2674,12 +2674,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `ctx` | Контекст, в котором меняется фокус. |
 | `id`, `name` | Mu_set_focus выбирает элемент по id; nk_window_set_focus — окно по name. |
 
-- [`ui\mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L371)
+- [`ui.mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L371)
 
   **Форма вызова [`mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L371):**
 
   ```lm2
-  ui\microui\mu_set_focus(input_ctx input_id)
+  ui.microui\mu_set_focus(input_ctx input_id)
   ```
 
   **Реализация C:** [microui.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-213)
@@ -2692,14 +2692,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L2841)
+- [`ui.nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L2841)
 
   # # nk_window_set_focus Устанавливает окно с заданным именем как активное ```c void nk_window_set_focus(struct nk_context*, const char *name); ```
 
   **Форма вызова [`nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L2841):**
 
   ```lm2
-  ui\nuklear\nk_window_set_focus(input_ctx input_name)
+  ui.nuklear\nk_window_set_focus(input_ctx input_name)
   ```
 
   <a id="worked-capi_8ffda1c85d951b9d"></a>
@@ -2709,7 +2709,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   ```lm2
   if: settingsChanged
-      ui\nuklear\nk_window_set_focus(ctx name)
+      ui.nuklear\nk_window_set_focus(ctx name)
       settingsChanged := 0
   ```
 
@@ -2742,7 +2742,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `arg1` (`ctx`), `ctx` | Контекст текущего всплывающего окна либо содержащий именованные окна. |
 | `name` | Имя окна для закрытия или проверки is_closed. |
 
-- [`ui\nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L8097)
+- [`ui.nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L8097)
 
   **Фрагмент исходного примера:**
 
@@ -2767,7 +2767,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L8097):**
 
   ```lm2
-  ui\nuklear\nk_popup_close(input_arg1)
+  ui.nuklear\nk_popup_close(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21648) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
@@ -2780,14 +2780,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L2833)
+- [`ui.nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L2833)
 
   # # nk_window_close Закрывает окно и помечает его для освобождения в конце frame ```c void nk_window_close(struct nk_context *ctx, const char *name); ```
 
   **Форма вызова [`nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L2833):**
 
   ```lm2
-  ui\nuklear\nk_window_close(input_ctx input_name)
+  ui.nuklear\nk_window_close(input_ctx input_name)
   ```
 
   <details>
@@ -2808,7 +2808,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L1599)
+- [`ui.nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L1599)
 
   # # nk_window_is_closed
 
@@ -2839,7 +2839,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L1599):**
 
   ```lm2
-  ui\nuklear\nk_window_is_closed(input_ctx input_name)
+  ui.nuklear\nk_window_is_closed(input_ctx input_name)
   ```
 
   <a id="worked-capi_76a3eaa3ba1ebda7"></a>
@@ -2849,7 +2849,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   ```lm2
   matches :int 0
-  flag :ui\nuklear\nk_bool ui\nuklear\nk_window_is_closed(ctx name)
+  flag :ui.nuklear\nk_bool ui.nuklear\nk_window_is_closed(ctx name)
   if: flag
       matches += 1
   ```
@@ -2883,12 +2883,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `arg2` (`c`), `arg2` (`unicode`) | Ввод одного символа: c — char, unicode — кодовая точка nk_rune. |
 | `rect`, `arg1` (`i`), `arg2` (`id`), `arg3` (`rect`) | Проверки получают сохранённый ввод i, кнопку id и прямоугольник rect. Mu_mouse_over проверяет свой rect в контексте ctx. |
 
-- [`ui\mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L239)
+- [`ui.mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L239)
 
   **Форма вызова [`mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L239):**
 
   ```lm2
-  ui\microui\mu_input_keydown(input_ctx input_key)
+  ui.microui\mu_input_keydown(input_ctx input_key)
   ```
 
   **Реализация C:** [microui.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-404)
@@ -2901,12 +2901,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L245)
+- [`ui.mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L245)
 
   **Форма вызова [`mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L245):**
 
   ```lm2
-  ui\microui\mu_input_keyup(input_ctx input_key)
+  ui.microui\mu_input_keyup(input_ctx input_key)
   ```
 
   **Реализация C:** [microui.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-410)
@@ -2919,12 +2919,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L318)
+- [`ui.mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L318)
 
   **Форма вызова [`mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L318):**
 
   ```lm2
-  ui\microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
+  ui.microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
   ```
 
   **Реализация C:** [microui.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-385)
@@ -2937,14 +2937,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L298)
+- [`ui.mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L298)
 
   ========================================================================= * обработчики ввода *=========================================================================
 
   **Форма вызова [`mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L298):**
 
   ```lm2
-  ui\microui\mu_input_mousemove(input_ctx input_x input_y)
+  ui.microui\mu_input_mousemove(input_ctx input_x input_y)
   ```
 
   **Реализация C:** [microui.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-380)
@@ -2957,12 +2957,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L326)
+- [`ui.mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L326)
 
   **Форма вызова [`mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L326):**
 
   ```lm2
-  ui\microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
+  ui.microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
   ```
 
   **Реализация C:** [microui.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-392)
@@ -2975,12 +2975,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L425)
+- [`ui.mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L425)
 
   **Форма вызова [`mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L425):**
 
   ```lm2
-  ui\microui\mu_mouse_over(input_ctx input_rect)
+  ui.microui\mu_mouse_over(input_ctx input_rect)
   ```
 
   **Реализация C:** [microui.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-672)
@@ -2993,14 +2993,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L2790)
+- [`ui.nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L2790)
 
   Копирует один символ ASCII во внутренний текстовый buffer.
 
   **Форма вызова [`nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L2790):**
 
   ```lm2
-  ui\nuklear\nk_input_char(input_arg1 input_arg2)
+  ui.nuklear\nk_input_char(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_97c6f2dfbb6c9b56"></a>
@@ -3010,7 +3010,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   ```lm2
   if: hasItem
-      ui\nuklear\nk_input_char(inputStructNkContext1 inputChar2)
+      ui.nuklear\nk_input_char(inputStructNkContext1 inputChar2)
       calls += 1
   ```
 
@@ -3039,14 +3039,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L4583)
+- [`ui.nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L4583)
 
   Отражает состояние определенного ключа в Nuklear
 
   **Форма вызова [`nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L4583):**
 
   ```lm2
-  ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
+  ui.nuklear\nk_input_key(input_arg1 input_arg2 input_down)
   ```
 
   <details>
@@ -3068,14 +3068,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L5298)
+- [`ui.nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L5298)
 
   Отражает текущую позицию мыши в Nuklear
 
   **Форма вызова [`nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L5298):**
 
   ```lm2
-  ui\nuklear\nk_input_motion(input_arg1 input_x input_y)
+  ui.nuklear\nk_input_motion(input_arg1 input_x input_y)
   ```
 
   <details>
@@ -3097,7 +3097,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L1973)
+- [`ui.nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L1973)
 
   **Фрагмент исходного примера:**
 
@@ -3122,7 +3122,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L1973):**
 
   ```lm2
-  ui\nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18640) · [LMX adapter: ui.lm2:1939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
@@ -3135,14 +3135,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L5544)
+- [`ui.nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L5544)
 
   Преобразует руну Юникода в UTF-8  и копирует результат во внутренний текстовый buffer.
 
   **Форма вызова [`nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L5544):**
 
   ```lm2
-  ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
+  ui.nuklear\nk_input_unicode(input_arg1 input_arg2)
   ```
 
   <details>
@@ -3175,12 +3175,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `arg1` (`i`) | Сохранённое состояние ввода Nuklear, которое читают проверки. |
 | `arg2` (`id`), `arg2` (`key`) | Id выбирает кнопку мыши, key — клавишу. Pressed/released проверяет переход состояния, down — текущее нажатие. |
 
-- [`ui\nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L1913)
+- [`ui.nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L1913)
 
   **Форма вызова [`nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L1913):**
 
   ```lm2
-  ui\nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
+  ui.nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_f583d75d667aab78"></a>
@@ -3190,7 +3190,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   ```lm2
   matches :int 0
-  flag :ui\nuklear\nk_bool ui\nuklear\nk_input_has_mouse_click(inputStructNkInput1 inputEnumNkButtons2)
+  flag :ui.nuklear\nk_bool ui.nuklear\nk_input_has_mouse_click(inputStructNkInput1 inputEnumNkButtons2)
   if: flag
       matches += 1
   ```
@@ -3207,12 +3207,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2019)
+- [`ui.nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2019)
 
   **Форма вызова [`nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2019):**
 
   ```lm2
-  ui\nuklear\nk_input_is_key_down(input_arg1 input_arg2)
+  ui.nuklear\nk_input_is_key_down(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18695) · [LMX adapter: ui.lm2:2011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011)
@@ -3225,12 +3225,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2026)
+- [`ui.nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2026)
 
   **Форма вызова [`nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2026):**
 
   ```lm2
-  ui\nuklear\nk_input_is_key_pressed(input_arg1 input_arg2)
+  ui.nuklear\nk_input_is_key_pressed(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18675) · [LMX adapter: ui.lm2:2011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011)
@@ -3243,12 +3243,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2033)
+- [`ui.nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2033)
 
   **Форма вызова [`nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2033):**
 
   ```lm2
-  ui\nuklear\nk_input_is_key_released(input_arg1 input_arg2)
+  ui.nuklear\nk_input_is_key_released(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18685) · [LMX adapter: ui.lm2:2011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011)
@@ -3261,7 +3261,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L1920)
+- [`ui.nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L1920)
 
   **Фрагмент исходного примера:**
 
@@ -3286,7 +3286,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L1920):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_down(input_arg1 input_arg2)
+  ui.nuklear\nk_input_is_mouse_down(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18647) · [LMX adapter: ui.lm2:1905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
@@ -3299,12 +3299,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L7820)
+- [`ui.nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L7820)
 
   **Форма вызова [`nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L7820):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_moved(input_arg1)
+  ui.nuklear\nk_input_is_mouse_moved(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18669) · [LMX adapter: ui.lm2:7814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7814)
@@ -3317,7 +3317,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L1927)
+- [`ui.nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L1927)
 
   **Фрагмент исходного примера:**
 
@@ -3342,7 +3342,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L1927):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_pressed(input_arg1 input_arg2)
+  ui.nuklear\nk_input_is_mouse_pressed(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18653) · [LMX adapter: ui.lm2:1905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
@@ -3355,7 +3355,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L1934)
+- [`ui.nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L1934)
 
   **Фрагмент исходного примера:**
 
@@ -3380,7 +3380,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L1934):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
+  ui.nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18663) · [LMX adapter: ui.lm2:1905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
@@ -3412,14 +3412,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `aDefaultHexRGB`, `aDefaultRGB`, `aoResultRGB` | Начальный цвет задаётся строкой #RRGGBB либо тремя RGB-байтами; aoResultRGB принимает три байта выбранного цвета. |
 | `aMbcsString`, `aUtf16string`, `aUtf8string` | Входная строка для преобразования кодировки, указанной именем функции. Функция возвращает преобразованную строку. |
 
-- [`ui\ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L10426)
+- [`ui.ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L10426)
 
   Создайте и запустите диалог файла с указанными свойствами.
 
   **Форма вызова [`SDL_ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L10426):**
 
   ```lm2
-  ui\sdl\ShowFileDialogWithProperties(input_type input_callback input_userdata input_props)
+  ui.sdl\ShowFileDialogWithProperties(input_type input_callback input_userdata input_props)
   ```
 
   <details>
@@ -3462,7 +3462,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L10612)
+- [`ui.ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L10612)
 
   Создайте модальное окно сообщения.
 
@@ -3471,7 +3471,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`SDL_ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L10612):**
 
   ```lm2
-  ui\sdl\ShowMessageBox(input_messageboxdata input_buttonid)
+  ui.sdl\ShowMessageBox(input_messageboxdata input_buttonid)
   ```
 
   <a id="worked-capi_02c36f684424171f"></a>
@@ -3481,7 +3481,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\sdl\ShowMessageBox(messageboxdata buttonid)
+  flag :native_bool ui.sdl\ShowMessageBox(messageboxdata buttonid)
   if: flag
       matches += 1
   ```
@@ -3519,14 +3519,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10409)
+- [`ui.ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10409)
 
   Отображает диалоговое окно, позволяющее пользователю выбрать файл в своей файловой системе.
 
   **Форма вызова [`SDL_ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10409):**
 
   ```lm2
-  ui\sdl\ShowOpenFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location input_allow_many)
+  ui.sdl\ShowOpenFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location input_allow_many)
   ```
 
   <details>
@@ -3564,14 +3564,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L10355)
+- [`ui.ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L10355)
 
   Отображает диалоговое окно, позволяющее пользователю выбрать папку в своей файловой системе.
 
   **Форма вызова [`SDL_ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L10355):**
 
   ```lm2
-  ui\sdl\ShowOpenFolderDialog(input_callback input_userdata input_window input_default_location input_allow_many)
+  ui.sdl\ShowOpenFolderDialog(input_callback input_userdata input_window input_default_location input_allow_many)
   ```
 
   <details>
@@ -3608,14 +3608,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10380)
+- [`ui.ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10380)
 
   Отображает диалоговое окно, позволяющее пользователю выбрать новый или существующий файл в своей файловой системе.
 
   **Форма вызова [`SDL_ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10380):**
 
   ```lm2
-  ui\sdl\ShowSaveFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location)
+  ui.sdl\ShowSaveFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location)
   ```
 
   <details>
@@ -3653,7 +3653,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L10443)
+- [`ui.ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L10443)
 
   Отображение простого модального окна сообщения.
 
@@ -3662,7 +3662,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`SDL_ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L10443):**
 
   ```lm2
-  ui\sdl\ShowSimpleMessageBox(input_flags input_title input_message input_window)
+  ui.sdl\ShowSimpleMessageBox(input_flags input_title input_message input_window)
   ```
 
   <details>
@@ -3702,7 +3702,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L13741)
+- [`ui.tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L13741)
 
   если вы передадите "tinyfd_query" как aTitle, function не будут отображать диалоговые окна, но вернут 0 для консольного режима, 1 для графического режима. Затем tinyfd_response заполняется удерживающим раствором. возможные значения для tinyfd_response (все строчные) для графического режима: windows_wchar windows applescript kdialog zenity zenity3 yad matedialog shelementary qarma shanty boxer python2-tkinter python3-tkinter python-dbus perl-dbus gxmessage gmessage xmessage xdialog gdialog dunst для режима консоли: диалог Whiptail базовый ввод no_solution
 
@@ -3729,7 +3729,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L13741):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_beep()
+  ui.tinyfiledialogs\tinyfd_beep()
   ```
 
   **Реализация C — варианты исходников:** [tinyfiledialogs.c:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-738) · [tinyfiledialogs.c:4713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-4713)
@@ -3742,7 +3742,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L13583)
+- [`ui.tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L13583)
 
   возвращает NULL при отмене
 
@@ -3769,7 +3769,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L13583):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
+  ui.tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
   ```
 
   **Реализация C — варианты исходников:** [tinyfiledialogs.c:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-3572) · [tinyfiledialogs.c:8063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-8063)
@@ -3782,7 +3782,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L13664)
+- [`ui.tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L13664)
 
   только для Windows — версия utf-16
 
@@ -3809,7 +3809,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L13664):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
+  ui.tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-2234)
@@ -3822,7 +3822,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L13459)
+- [`ui.tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L13459)
 
   0 для отмены/нет, 1 для ок/да, 2 для нет в YesnoCancel
 
@@ -3849,7 +3849,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L13459):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
+  ui.tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
   ```
 
   **Реализация C — варианты исходников:** [tinyfiledialogs.c:3249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-3249) · [tinyfiledialogs.c:6074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-6074)
@@ -3862,7 +3862,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L13518)
+- [`ui.tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L13518)
 
   только для Windows — версия utf-16
 
@@ -3889,7 +3889,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L13518):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
+  ui.tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:1734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-1734)
@@ -3902,12 +3902,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L13433)
+- [`ui.tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L13433)
 
   **Форма вызова [`tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L13433):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
+  ui.tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-644)
@@ -3920,12 +3920,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L13424)
+- [`ui.tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L13424)
 
   **Форма вызова [`tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L13424):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
+  ui.tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-730)
@@ -3938,7 +3938,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L13563)
+- [`ui.tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L13563)
 
   return имеет значение только для tinyfd_query
 
@@ -3965,7 +3965,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L13563):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
+  ui.tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
   ```
 
   **Реализация C — варианты исходников:** [tinyfiledialogs.c:3108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-3108) · [tinyfiledialogs.c:4784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-4784)
@@ -3978,7 +3978,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L13682)
+- [`ui.tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L13682)
 
   только для Windows — версия utf-16
 
@@ -4005,7 +4005,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L13682):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
+  ui.tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-1069)
@@ -4018,7 +4018,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L13472)
+- [`ui.tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L13472)
 
   "info" "warning" "error"
 
@@ -4045,7 +4045,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L13472):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
+  ui.tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
   ```
 
   **Реализация C — варианты исходников:** [tinyfiledialogs.c:3229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-3229) · [tinyfiledialogs.c:5819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-5819)
@@ -4058,7 +4058,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L13531)
+- [`ui.tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L13531)
 
   только для Windows — версия utf-16
 
@@ -4085,7 +4085,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L13531):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
+  ui.tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-1545)
@@ -4098,7 +4098,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L13630)
+- [`ui.tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L13630)
 
   возвращает NULL при отмене
 
@@ -4125,7 +4125,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L13630):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
+  ui.tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
   ```
 
   **Реализация C — варианты исходников:** [tinyfiledialogs.c:3457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-3457) · [tinyfiledialogs.c:7146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-7146)
@@ -4138,7 +4138,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13707)
+- [`ui.tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13707)
 
   только для Windows — версия utf-16
 
@@ -4165,7 +4165,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13707):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
+  ui.tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-1986)
@@ -4178,7 +4178,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L13605)
+- [`ui.tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L13605)
 
   возвращает NULL при отмене
 
@@ -4205,7 +4205,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L13605):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
+  ui.tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
   ```
 
   **Реализация C — варианты исходников:** [tinyfiledialogs.c:3387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-3387) · [tinyfiledialogs.c:6672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-6672)
@@ -4218,7 +4218,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13729)
+- [`ui.tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13729)
 
   только для Windows — версия utf-16
 
@@ -4245,7 +4245,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13729):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
+  ui.tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-1884)
@@ -4258,7 +4258,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L13445)
+- [`ui.tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L13445)
 
   возвращает NULL при отмене
 
@@ -4285,7 +4285,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L13445):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
+  ui.tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
   ```
 
   **Реализация C — варианты исходников:** [tinyfiledialogs.c:3522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-3522) · [tinyfiledialogs.c:7736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-7736)
@@ -4298,7 +4298,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13504)
+- [`ui.tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13504)
 
   только для Windows — версия utf-16
 
@@ -4325,7 +4325,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13504):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
+  ui.tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-2183)
@@ -4338,12 +4338,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L13540)
+- [`ui.tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L13540)
 
   **Форма вызова [`tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L13540):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
+  ui.tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-712)
@@ -4356,12 +4356,12 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L13545)
+- [`ui.tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L13545)
 
   **Форма вызова [`tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L13545):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
+  ui.tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-686)
@@ -4374,7 +4374,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L13491)
+- [`ui.tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L13491)
 
   **Фрагмент исходного примера:**
 
@@ -4399,7 +4399,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   **Форма вызова [`tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L13491):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
+  ui.tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-662)
@@ -4412,14 +4412,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L13482)
+- [`ui.tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L13482)
 
   Вот несколько function, которые помогут вам конвертировать UTF-16 UTF-8 MBSC
 
   **Форма вызова [`tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L13482):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
+  ui.tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-704)
@@ -4438,14 +4438,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 ACharVariableName или aIntVariableName — имя глобального строкового или целочисленного параметра tinyfiledialogs, значение которого запрашивается.
 
-- [`ui\tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L13404)
+- [`ui.tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L13404)
 
   ********** Функции 3 для C# (вам это не нужно в C или C++):
 
   **Форма вызова [`tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L13404):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
+  ui.tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
   ```
 
   <a id="worked-capi_2f500e747cc363d4"></a>
@@ -4454,7 +4454,7 @@ ACharVariableName или aIntVariableName — имя глобального ст
   Сохраним адрес, возвращённый `tinyfd_getGlobalChar`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName)
+  const: address :@char ui.tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName)
   hasAddress :int (address != 0)
   ```
 
@@ -4470,14 +4470,14 @@ ACharVariableName или aIntVariableName — имя глобального ст
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L13415)
+- [`ui.tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L13415)
 
   возвращает -1 при ошибке
 
   **Форма вызова [`tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L13415):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
+  ui.tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
   ```
 
   **Реализация C:** [tinyfiledialogs.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-498)
@@ -4502,13 +4502,13 @@ ACharVariableName или aIntVariableName — имя глобального ст
   MoreSystemsTinyfdConsoleSettings:
       return: int
       run:
-          original :int ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
+          original :int ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
           Standard\assert(original >= 0)
-          Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
-          Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
-          Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
-          Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
-          Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = original)
+          Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
+          Standard\assert(ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
+          Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
+          Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
+          Standard\assert(ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = original)
           Standard\puts("dialog console preference set and restored")
           return: 0
   ```
@@ -4527,7 +4527,7 @@ UnknownOption:
     const: name :@char
     return: int
     run:
-        option :int ui\tinyfiledialogs\tinyfd_getGlobalInt(name)
+        option :int ui.tinyfiledialogs\tinyfd_getGlobalInt(name)
         return: option = -1
 ```
 
@@ -4545,14 +4545,14 @@ UnknownOption:
 
 AIntVariableName — имя глобального целочисленного параметра tinyfiledialogs; aValue — новое значение.
 
-- [`ui\tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L13644)
+- [`ui.tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L13644)
 
   возвращает -1 при ошибке
 
   **Форма вызова [`tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L13644):**
 
   ```lm2
-  ui\tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
+  ui.tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
   ```
 
   <a id="worked-capi_320c029b6afce95d"></a>
@@ -4562,7 +4562,7 @@ AIntVariableName — имя глобального целочисленного 
 
   ```lm2
   int:
-      observed := ui\tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName aValue)
+      observed := ui.tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName aValue)
       matches := observed = expected
   ```
 
@@ -4590,7 +4590,7 @@ AIntVariableName — имя глобального целочисленного 
 | `num_mime_types`, `mime_types` | При SetClipboardData это входной список форматов и число элементов. В GetClipboardMimeTypes num_mime_types — выходная длина возвращённого списка. |
 | `text` | Входной текст, помещаемый в буфер обмена или primary selection. |
 
-- [`ui\ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10644)
+- [`ui.ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10644)
 
   Очистите данные буфера обмена.
 
@@ -4599,7 +4599,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10644):**
 
   ```lm2
-  ui\sdl\ClearClipboardData()
+  ui.sdl\ClearClipboardData()
   ```
 
   <details>
@@ -4623,7 +4623,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10458)
+- [`ui.GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10458)
 
   Получите данные из буфера обмена для данного type mime.
 
@@ -4632,7 +4632,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10458):**
 
   ```lm2
-  ui\sdl\GetClipboardData(input_mime_type input_size)
+  ui.sdl\GetClipboardData(input_mime_type input_size)
   ```
 
   <details>
@@ -4659,7 +4659,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L10850)
+- [`ui.GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L10850)
 
   Получите список type mime, доступных в буфере обмена.
 
@@ -4668,7 +4668,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L10850):**
 
   ```lm2
-  ui\sdl\GetClipboardMimeTypes(input_num_mime_types)
+  ui.sdl\GetClipboardMimeTypes(input_num_mime_types)
   ```
 
   <details>
@@ -4692,7 +4692,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10669)
+- [`ui.GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10669)
 
   Получите текст UTF-8  из буфера обмена.
 
@@ -4701,7 +4701,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10669):**
 
   ```lm2
-  ui\sdl\GetClipboardText()
+  ui.sdl\GetClipboardText()
   ```
 
   <details>
@@ -4728,7 +4728,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10677)
+- [`ui.GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10677)
 
   Получите UTF-8 text из основного выбора.
 
@@ -4737,7 +4737,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10677):**
 
   ```lm2
-  ui\sdl\GetPrimarySelectionText()
+  ui.sdl\GetPrimarySelectionText()
   ```
 
   <details>
@@ -4764,7 +4764,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10271)
+- [`ui.HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10271)
 
   Запросить, есть ли в буфере обмена данные для указанного type mime.
 
@@ -4773,7 +4773,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10271):**
 
   ```lm2
-  ui\sdl\HasClipboardData(input_mime_type)
+  ui.sdl\HasClipboardData(input_mime_type)
   ```
 
   <a id="worked-capi_e638e5dbaeef4456"></a>
@@ -4783,7 +4783,7 @@ AIntVariableName — имя глобального целочисленного 
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\sdl\HasClipboardData(mime_type)
+  flag :native_bool ui.sdl\HasClipboardData(mime_type)
   if: flag
       matches += 1
   ```
@@ -4812,7 +4812,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10651)
+- [`ui.HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10651)
 
   Запросить, существует ли буфер обмена и содержит ли он непустую текстовую string.
 
@@ -4821,7 +4821,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10651):**
 
   ```lm2
-  ui\sdl\HasClipboardText()
+  ui.sdl\HasClipboardText()
   ```
 
   <details>
@@ -4846,7 +4846,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10658)
+- [`ui.HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10658)
 
   Запросить, существует ли основной выбор и содержит ли он непустую текстовую string.
 
@@ -4855,7 +4855,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10658):**
 
   ```lm2
-  ui\sdl\HasPrimarySelectionText()
+  ui.sdl\HasPrimarySelectionText()
   ```
 
   <details>
@@ -4880,7 +4880,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10333)
+- [`ui.SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10333)
 
   Предоставьте данные буфера обмена OS.
 
@@ -4889,7 +4889,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10333):**
 
   ```lm2
-  ui\sdl\SetClipboardData(input_callback input_cleanup input_userdata input_mime_types input_num_mime_types)
+  ui.sdl\SetClipboardData(input_callback input_cleanup input_userdata input_mime_types input_num_mime_types)
   ```
 
   <details>
@@ -4919,7 +4919,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10282)
+- [`ui.SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10282)
 
   Поместите UTF-8 text в буфер обмена.
 
@@ -4928,7 +4928,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10282):**
 
   ```lm2
-  ui\sdl\SetClipboardText(input_text)
+  ui.sdl\SetClipboardText(input_text)
   ```
 
   <details>
@@ -4953,7 +4953,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10289)
+- [`ui.SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10289)
 
   Поместите UTF-8 text в основной выбор.
 
@@ -4962,7 +4962,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10289):**
 
   ```lm2
-  ui\sdl\SetPrimarySelectionText(input_text)
+  ui.sdl\SetPrimarySelectionText(input_text)
   ```
 
   <details>
@@ -5003,14 +5003,14 @@ AIntVariableName — имя глобального целочисленного 
 | `entry` | Пункт системного tray menu для вызова действия или удаления. |
 | `menu`, `pos`, `label`, `flags` | Menu — назначение нового пункта; pos — индекс вставки, -1 добавляет в конец. Label — UTF-8 подпись либо NULL для разделителя; flags задаёт вид и состояние пункта. |
 
-- [`ui\ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L10795)
+- [`ui.ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L10795)
 
   Имитировать щелчок по входу в лоток.
 
   **Форма вызова [`SDL_ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L10795):**
 
   ```lm2
-  ui\sdl\ClickTrayEntry(input_entry)
+  ui.sdl\ClickTrayEntry(input_entry)
   ```
 
   <a id="worked-capi_230a5b09d3b76da9"></a>
@@ -5020,7 +5020,7 @@ AIntVariableName — имя глобального целочисленного 
 
   ```lm2
   if: hasItem
-      ui\sdl\ClickTrayEntry(entry)
+      ui.sdl\ClickTrayEntry(entry)
       calls += 1
   ```
 
@@ -5045,7 +5045,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L10558)
+- [`ui.InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L10558)
 
   Вставьте запись лотка в заданное положение.
 
@@ -5054,7 +5054,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L10558):**
 
   ```lm2
-  ui\sdl\InsertTrayEntryAt(input_menu input_pos input_label input_flags)
+  ui.sdl\InsertTrayEntryAt(input_menu input_pos input_label input_flags)
   ```
 
   <details>
@@ -5085,14 +5085,14 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L10801)
+- [`ui.RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L10801)
 
   Удаляет запись в лотке.
 
   **Форма вызова [`SDL_RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L10801):**
 
   ```lm2
-  ui\sdl\RemoveTrayEntry(input_entry)
+  ui.sdl\RemoveTrayEntry(input_entry)
   ```
 
   <details>
@@ -5117,14 +5117,14 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L10703)
+- [`ui.UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L10703)
 
   Обновите лотки.
 
   **Форма вызова [`SDL_UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L10703):**
 
   ```lm2
-  ui\sdl\UpdateTrays()
+  ui.sdl\UpdateTrays()
   ```
 
   <details>
@@ -5157,7 +5157,7 @@ AIntVariableName — имя глобального целочисленного 
 | `icon`, `tooltip` | Изображение и подсказка нового значка в системном tray. |
 | `tray`, `entry` | Tray владеет корневым menu, entry — создаваемым submenu. |
 
-- [`ui\CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L10490)
+- [`ui.CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L10490)
 
   Создайте значок для размещения на панели задач операционной системы или аналогичный.
 
@@ -5166,7 +5166,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L10490):**
 
   ```lm2
-  ui\sdl\CreateTray(input_icon input_tooltip)
+  ui.sdl\CreateTray(input_icon input_tooltip)
   ```
 
   <details>
@@ -5196,7 +5196,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L10715)
+- [`ui.CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L10715)
 
   Создайте меню для системного трея.
 
@@ -5205,7 +5205,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L10715):**
 
   ```lm2
-  ui\sdl\CreateTrayMenu(input_tray)
+  ui.sdl\CreateTrayMenu(input_tray)
   ```
 
   <a id="worked-capi_edf31518af32e891"></a>
@@ -5214,7 +5214,7 @@ AIntVariableName — имя глобального целочисленного 
   Сохраним адрес, возвращённый `CreateTrayMenu`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ui\sdl\SDL_TrayMenu ui\sdl\CreateTrayMenu(tray)
+  address :@ui.sdl\SDL_TrayMenu ui.sdl\CreateTrayMenu(tray)
   hasAddress :int (address != 0)
   ```
 
@@ -5249,7 +5249,7 @@ AIntVariableName — имя глобального целочисленного 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L10772)
+- [`ui.CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L10772)
 
   Создайте подменю для записи на панели задач.
 
@@ -5258,7 +5258,7 @@ AIntVariableName — имя глобального целочисленного 
   **Форма вызова [`SDL_CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L10772):**
 
   ```lm2
-  ui\sdl\CreateTraySubmenu(input_entry)
+  ui.sdl\CreateTraySubmenu(input_entry)
   ```
 
   <details>
@@ -5296,14 +5296,14 @@ AIntVariableName — имя глобального целочисленного 
 
 Tray — значок системного tray; DestroyTray освобождает его вместе с принадлежащими ему menu и пунктами.
 
-- [`ui\DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L10731)
+- [`ui.DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L10731)
 
   Уничтожает object лотка.
 
   **Форма вызова [`SDL_DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L10731):**
 
   ```lm2
-  ui\sdl\DestroyTray(input_tray)
+  ui.sdl\DestroyTray(input_tray)
   ```
 
   <a id="worked-capi_3799887095b125bf"></a>
@@ -5313,7 +5313,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   ```lm2
   if: releasePending
-      ui\sdl\DestroyTray(tray)
+      ui.sdl\DestroyTray(tray)
       releasePending := 0
   ```
 
@@ -5351,7 +5351,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 | `menu`, `entry`, `tray` | Объект, чьи подпись, состояние, родитель или вложенное menu запрашиваются. |
 | `count` | Выходное число пунктов в массиве, возвращаемом GetTrayEntries. |
 
-- [`ui\GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L10573)
+- [`ui.GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L10573)
 
   Возвращает список записей в меню по порядку.
 
@@ -5360,7 +5360,7 @@ Tray — значок системного tray; DestroyTray освобожда�
   **Форма вызова [`SDL_GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L10573):**
 
   ```lm2
-  ui\sdl\GetTrayEntries(input_menu input_count)
+  ui.sdl\GetTrayEntries(input_menu input_count)
   ```
 
   <details>
@@ -5385,7 +5385,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L10754)
+- [`ui.GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L10754)
 
   Проверяет, проверена ли запись.
 
@@ -5394,7 +5394,7 @@ Tray — значок системного tray; DestroyTray освобожда�
   **Форма вызова [`SDL_GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L10754):**
 
   ```lm2
-  ui\sdl\GetTrayEntryChecked(input_entry)
+  ui.sdl\GetTrayEntryChecked(input_entry)
   ```
 
   <a id="worked-capi_0a2d477ff57362d6"></a>
@@ -5404,7 +5404,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\sdl\GetTrayEntryChecked(entry)
+  flag :native_bool ui.sdl\GetTrayEntryChecked(entry)
   if: flag
       matches += 1
   ```
@@ -5436,7 +5436,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L10761)
+- [`ui.GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L10761)
 
   Проверяет, включена ли запись.
 
@@ -5445,7 +5445,7 @@ Tray — значок системного tray; DestroyTray освобожда�
   **Форма вызова [`SDL_GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L10761):**
 
   ```lm2
-  ui\sdl\GetTrayEntryEnabled(input_entry)
+  ui.sdl\GetTrayEntryEnabled(input_entry)
   ```
 
   <details>
@@ -5471,7 +5471,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L10743)
+- [`ui.GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L10743)
 
   Получает метку записи.
 
@@ -5480,7 +5480,7 @@ Tray — значок системного tray; DestroyTray освобожда�
   **Форма вызова [`SDL_GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L10743):**
 
   ```lm2
-  ui\sdl\GetTrayEntryLabel(input_entry)
+  ui.sdl\GetTrayEntryLabel(input_entry)
   ```
 
   <details>
@@ -5508,7 +5508,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L10779)
+- [`ui.GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L10779)
 
   Получает меню, содержащее определенную запись в трее.
 
@@ -5517,7 +5517,7 @@ Tray — значок системного tray; DestroyTray освобожда�
   **Форма вызова [`SDL_GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L10779):**
 
   ```lm2
-  ui\sdl\GetTrayEntryParent(input_entry)
+  ui.sdl\GetTrayEntryParent(input_entry)
   ```
 
   <details>
@@ -5541,7 +5541,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L10722)
+- [`ui.GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L10722)
 
   Получает ранее созданное меню панели задач.
 
@@ -5550,7 +5550,7 @@ Tray — значок системного tray; DestroyTray освобожда�
   **Форма вызова [`SDL_GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L10722):**
 
   ```lm2
-  ui\sdl\GetTrayMenu(input_tray)
+  ui.sdl\GetTrayMenu(input_tray)
   ```
 
   <details>
@@ -5581,7 +5581,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L10824)
+- [`ui.GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L10824)
 
   Получает запись, для которой меню является подменю, если текущее меню является подменю.
 
@@ -5590,7 +5590,7 @@ Tray — значок системного tray; DestroyTray освобожда�
   **Форма вызова [`SDL_GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L10824):**
 
   ```lm2
-  ui\sdl\GetTrayMenuParentEntry(input_menu)
+  ui.sdl\GetTrayMenuParentEntry(input_menu)
   ```
 
   <details>
@@ -5617,7 +5617,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L10813)
+- [`ui.GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L10813)
 
   Получает область, для которой это меню является меню первого уровня, если текущее меню не является подменю.
 
@@ -5626,7 +5626,7 @@ Tray — значок системного tray; DestroyTray освобожда�
   **Форма вызова [`SDL_GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L10813):**
 
   ```lm2
-  ui\sdl\GetTrayMenuParentTray(input_menu)
+  ui.sdl\GetTrayMenuParentTray(input_menu)
   ```
 
   <details>
@@ -5653,7 +5653,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L10786)
+- [`ui.GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L10786)
 
   Получает ранее созданное подменю записи лотка.
 
@@ -5662,7 +5662,7 @@ Tray — значок системного tray; DestroyTray освобожда�
   **Форма вызова [`SDL_GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L10786):**
 
   ```lm2
-  ui\sdl\GetTraySubmenu(input_entry)
+  ui.sdl\GetTraySubmenu(input_entry)
   ```
 
   <details>
@@ -5703,14 +5703,14 @@ Tray — значок системного tray; DestroyTray освобожда�
 | `callback`, `userdata` | Обработчик выбора пункта и данные для его вызова. |
 | `tray`, `icon`, `tooltip` | Tray — изменяемый значок; icon заменяет изображение, tooltip — текст подсказки. |
 
-- [`ui\SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L10504)
+- [`ui.SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L10504)
 
   Устанавливает callback, который будет вызываться при выборе записи.
 
   **Форма вызова [`SDL_SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L10504):**
 
   ```lm2
-  ui\sdl\SetTrayEntryCallback(input_entry input_callback input_userdata)
+  ui.sdl\SetTrayEntryCallback(input_entry input_callback input_userdata)
   ```
 
   <details>
@@ -5735,14 +5735,14 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L10528)
+- [`ui.SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L10528)
 
   Устанавливает, проверяется ли запись.
 
   **Форма вызова [`SDL_SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L10528):**
 
   ```lm2
-  ui\sdl\SetTrayEntryChecked(input_entry input_checked)
+  ui.sdl\SetTrayEntryChecked(input_entry input_checked)
   ```
 
   <a id="worked-capi_389d3166311dabee"></a>
@@ -5752,7 +5752,7 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   ```lm2
   if: settingsChanged
-      ui\sdl\SetTrayEntryChecked(entry checked)
+      ui.sdl\SetTrayEntryChecked(entry checked)
       settingsChanged := 0
   ```
 
@@ -5783,14 +5783,14 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L10539)
+- [`ui.SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L10539)
 
   Устанавливает, включена ли запись.
 
   **Форма вызова [`SDL_SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L10539):**
 
   ```lm2
-  ui\sdl\SetTrayEntryEnabled(input_entry input_enabled)
+  ui.sdl\SetTrayEntryEnabled(input_entry input_enabled)
   ```
 
   <details>
@@ -5816,14 +5816,14 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L10516)
+- [`ui.SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L10516)
 
   Устанавливает метку записи.
 
   **Форма вызова [`SDL_SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L10516):**
 
   ```lm2
-  ui\sdl\SetTrayEntryLabel(input_entry input_label)
+  ui.sdl\SetTrayEntryLabel(input_entry input_label)
   ```
 
   <details>
@@ -5851,14 +5851,14 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L10597)
+- [`ui.SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L10597)
 
   Обновляет значок значка на панели задач.
 
   **Форма вызова [`SDL_SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L10597):**
 
   ```lm2
-  ui\sdl\SetTrayIcon(input_tray input_icon)
+  ui.sdl\SetTrayIcon(input_tray input_icon)
   ```
 
   <details>
@@ -5882,14 +5882,14 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L10585)
+- [`ui.SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L10585)
 
   Обновляет подсказку значка на панели задач.
 
   **Форма вызова [`SDL_SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L10585):**
 
   ```lm2
-  ui\sdl\SetTrayTooltip(input_tray input_tooltip)
+  ui.sdl\SetTrayTooltip(input_tray input_tooltip)
   ```
 
   <details>

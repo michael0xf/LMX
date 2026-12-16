@@ -32,8 +32,8 @@ C99Help_bundles_extra_cute_c2:
     ---
     Fixture:
         entry :[]char "capi_c7c06695b6a0cf60"
-        adapter :[]char "geo\\collision\\c2CircletoCircle"
-        call :[]char "geo\\collision\\c2CircletoCircle"
+        adapter :[]char "geo.collision\\c2CircletoCircle"
+        call :[]char "geo.collision\\c2CircletoCircle"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "A"
@@ -44,10 +44,10 @@ C99Help_bundles_extra_cute_c2:
     ---
     Examples:
         usage:
-            geo\collision\cute_c2\c2Circle: A B
+            geo.collision\cute_c2\c2Circle: A B
             return: int
             run:
-                return: geo\collision\c2CircletoCircle(A B)
+                return: geo.collision\c2CircletoCircle(A B)
     ---
     Tests:
         file :[]char "bundles_extra_cute_c2.help.lm2"
@@ -57,10 +57,10 @@ C99Help_bundles_extra_cute_c2:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Test overlap of two unit circles whose centers are one unit apart."
         behavior:
-            geo\collision\cute_c2\c2Circle: A B
+            geo.collision\cute_c2\c2Circle: A B
             return: int
             check:
-                geo\collision\cute_c2\c2Circle:
+                geo.collision\cute_c2\c2Circle:
                     input00_00 := A
                     input00_01 := B
                 actual00 :int C99Help_bundles_extra_cute_c2\Examples\usage\run(input00_00 input00_01)

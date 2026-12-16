@@ -188,7 +188,7 @@ python docs/core_catalog/tools/refresh_binding_aliases.py --catalog-root docs/co
 ```
 
 For colliding available methods, each library retains a package-level prefixed
-reference such as `math\sdl_sqrt` or `math\cephes_sqrt`. The common `math\sqrt`
+reference such as `math.sdl_sqrt` or `math.cephes_sqrt`. The common `math.sqrt`
 reference points to the selected prefixed reference. Library-specific paths and
 original bodies remain available.
 

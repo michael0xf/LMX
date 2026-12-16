@@ -33,8 +33,8 @@ C99Help_archives_kuba_zip:
     ---
     Fixture:
         entry :[]char "capi_f65ca532064869ff"
-        adapter :[]char "archive\\zip_entry_size"
-        call :[]char "archive\\zip_entry_size"
+        adapter :[]char "archive.zip_entry_size"
+        call :[]char "archive.zip_entry_size"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "zip"
@@ -42,10 +42,10 @@ C99Help_archives_kuba_zip:
     ---
     Examples:
         usage:
-            zip :@archive\kuba_zip\struct_zip_t
+            zip :@archive.kuba_zip\struct_zip_t
             return: ulonglong
             run:
-                return: archive\zip_entry_size(zip)
+                return: archive.zip_entry_size(zip)
     ---
     Tests:
         file :[]char "archives_kuba_zip.help.lm2"
@@ -55,10 +55,10 @@ C99Help_archives_kuba_zip:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Read the uncompressed size of an in-memory ZIP entry containing abc."
         behavior:
-            zip :@archive\kuba_zip\struct_zip_t
+            zip :@archive.kuba_zip\struct_zip_t
             return: int
             check:
-                input00_00 :@archive\kuba_zip\struct_zip_t zip
+                input00_00 :@archive.kuba_zip\struct_zip_t zip
                 actual00 :ulonglong C99Help_archives_kuba_zip\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

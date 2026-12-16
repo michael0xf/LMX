@@ -3275,10 +3275,10 @@
   "whole_collection_link": "NOT_RUN",
   "metadata_roundtrip": "NOT_RECHECKED_FROM_INVENTORY",
   "generated_bytes": {
-    "bindings": 47357920,
-    "reference": 427796,
+    "bindings": 410822312,
+    "reference": 427865,
     "c_shims": 5403,
-    "catalog_index.json.gz": 1222405
+    "catalog_index.json.gz": 1222418
   },
   "component_metadata_roundtrip": "PASS",
   "header_coverage_roundtrip": "PASS",
@@ -3440,12 +3440,13 @@
     "runtime": "NOT_RUN"
   },
   "native_bindings": {
-    "entries": 32707,
-    "unavailable": 549,
-    "source_candidates": 33256,
-    "data_groups": 22257,
-    "package_files": 26,
+    "data_groups": 22292,
     "default_choices": 84,
+    "entries": 32707,
+    "package_files": 26,
+    "prefixed_aliases": 162,
+    "source_candidates": 33256,
+    "unavailable": 549,
     "index": "bindings/index.json.gz",
     "declarations": "bindings/native/*.lmx",
     "help": "bindings/help/",

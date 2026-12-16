@@ -35,8 +35,8 @@ C99Help_systems_jsmn:
     ---
     Fixture:
         entry :[]char "capi_b68087f984a35ebb"
-        adapter :[]char "document\\json\\jsmn_parse"
-        call :[]char "document\\json\\jsmn_parse"
+        adapter :[]char "document.json\\jsmn_parse"
+        call :[]char "document.json\\jsmn_parse"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "parser"
@@ -57,26 +57,26 @@ C99Help_systems_jsmn:
             valueNotation :[]char "3"
     ---
     Contracts:
-        ObserveTokens0Type :: (input0 :@document\json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document\json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
-        ObserveTokens0Start :: (input0 :@document\json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document\json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
-        ObserveTokens0End :: (input0 :@document\json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document\json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
-        ObserveTokens1Type :: (input0 :@document\json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document\json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
-        ObserveTokens1Start :: (input0 :@document\json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document\json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
-        ObserveTokens1End :: (input0 :@document\json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document\json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
-        ObserveTokens2Type :: (input0 :@document\json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document\json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
-        ObserveTokens2Start :: (input0 :@document\json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document\json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
-        ObserveTokens2End :: (input0 :@document\json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document\json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
+        ObserveTokens0Type :: (input0 :@document.json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document.json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
+        ObserveTokens0Start :: (input0 :@document.json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document.json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
+        ObserveTokens0End :: (input0 :@document.json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document.json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
+        ObserveTokens1Type :: (input0 :@document.json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document.json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
+        ObserveTokens1Start :: (input0 :@document.json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document.json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
+        ObserveTokens1End :: (input0 :@document.json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document.json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
+        ObserveTokens2Type :: (input0 :@document.json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document.json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
+        ObserveTokens2Start :: (input0 :@document.json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document.json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
+        ObserveTokens2End :: (input0 :@document.json\jsmn\jsmn_parser; const: input1 :@char; const: input2 :size_t; input3 :@document.json\jsmn\jsmntok_t; const: input4 :uint; nativeResult :int; return: int)
     ---
     Examples:
         usage:
-            parser :@document\json\jsmn\jsmn_parser
+            parser :@document.json\jsmn\jsmn_parser
             const: js :@char
             const: len :size_t
-            tokens :@document\json\jsmn\jsmntok_t
+            tokens :@document.json\jsmn\jsmntok_t
             const: num_tokens :uint
             return: int
             run:
-                return: document\json\jsmn_parse(parser js len tokens num_tokens)
+                return: document.json\jsmn_parse(parser js len tokens num_tokens)
     ---
     Tests:
         file :[]char "systems_jsmn.help.lm2"
@@ -131,10 +131,10 @@ C99Help_systems_jsmn:
             resultType :[]char "int"
             expected :[]char "6"
         behavior:
-            parser :@document\json\jsmn\jsmn_parser
+            parser :@document.json\jsmn\jsmn_parser
             const: js :@char
             const: len :size_t
-            tokens :@document\json\jsmn\jsmntok_t
+            tokens :@document.json\jsmn\jsmntok_t
             const: num_tokens :uint
             observeTokens0Type :@C99Help_systems_jsmn\Contracts\ObserveTokens0Type
             observeTokens0Start :@C99Help_systems_jsmn\Contracts\ObserveTokens0Start
@@ -157,10 +157,10 @@ C99Help_systems_jsmn:
                 savedTokens2Type :@C99Help_systems_jsmn\Contracts\ObserveTokens2Type observeTokens2Type
                 savedTokens2Start :@C99Help_systems_jsmn\Contracts\ObserveTokens2Start observeTokens2Start
                 savedTokens2End :@C99Help_systems_jsmn\Contracts\ObserveTokens2End observeTokens2End
-                input00_00 :@document\json\jsmn\jsmn_parser parser
+                input00_00 :@document.json\jsmn\jsmn_parser parser
                 const: input00_01 :@char js
                 const: input00_02 :size_t len
-                input00_03 :@document\json\jsmn\jsmntok_t tokens
+                input00_03 :@document.json\jsmn\jsmntok_t tokens
                 const: input00_04 :uint num_tokens
                 actual00 :int C99Help_systems_jsmn\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: actual00 != (3)

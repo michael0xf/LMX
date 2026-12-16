@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `code\channel`.
+Группа: `code.channel`.
 
 Кодирование добавляет к данным избыточность, по которой декодер обнаруживает и исправляет ошибки передачи. Сначала выбирают параметры кода и создают рабочее состояние, затем кодируют или декодируют блоки; функции размера помогают заранее выделить выходной массив.
 
@@ -32,14 +32,14 @@
 | `encoded`, `parity` | `encoded` получает кодовый блок, `parity` — проверочные байты Reed–Solomon. `encode_len` свёрточного кодера возвращает биты; ёмкость `encoded` в байтах округляют вверх. |
 | `x` | Слово для `parity`: результат 1 при нечётном числе единичных битов, иначе 0. |
 
-- [`code\channel\correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L237)
+- [`code.channel\correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L237)
 
   correct_convolutional_encode использует данный instance conv для кодирования блока данных и записи его в закодированный. Длина закодированного значения должна быть достаточно длинной, чтобы вместить результирующую закодированную длину, которую можно вычислить, вызвав correct_convolutional_encode_len. Однако эту длину сначала следует преобразовать в byte, поскольку эта function возвращает длину в bit.
 
   **Форма вызова [`correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L237):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
+  code.channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
   <details>
@@ -63,14 +63,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L275)
+- [`code.channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L275)
 
   correct_convolutional_encode_len возвращает количество *bit* в msg_len заданного размера в *byte*. Чтобы преобразовать полученную длину в byte, сохраните результат длины по модулю 8. Если оно не равно нулю, то длина в byte равна длине/8 + 1. . Если оно равно нулю, то длина равна просто длине/8.
 
   **Форма вызова [`correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L275):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
+  code.channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
   ```
 
   <a id="worked-capi_7417b0b7eb49a01f"></a>
@@ -79,7 +79,7 @@
   Сравним результат `correct_convolutional_encode_len` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t code\channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
+  measured :size_t code.channel\libcorrect\correct_convolutional_encode_len(conv msg_len)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -95,12 +95,12 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L309)
+- [`code.channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L309)
 
   **Форма вызова [`correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L309):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
+  code.channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
   Источник: [correct-sse.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-20) · [LMX adapter: code.lm2:297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-297)
@@ -111,12 +111,12 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L341)
+- [`code.channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L341)
 
   **Форма вызова [`correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L341):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
+  code.channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
   ```
 
   Источник: [correct-sse.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-18) · [LMX adapter: code.lm2:333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-333)
@@ -127,14 +127,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L404)
+- [`code.channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L404)
 
   correct_reed_solomon_encode использует instance rs для кодирования информации о четности в блок данных. msg_length не должен превышать размер payload для одного блока, например не более 223 для (255, 223) code. Более короткие блоки будут закодированы с виртуальным заполнением, где дополнение не создается.
 
   **Форма вызова [`correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L404):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
+  code.channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
   ```
 
   <details>
@@ -158,12 +158,12 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L66)
+- [`code.channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L66)
 
   **Форма вызова [`encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L66):**
 
   ```lm2
-  code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
+  code.channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
   ```
 
   **Реализация C:** [fec_shim.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-45)
@@ -176,14 +176,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\parity`](../../docs/core_catalog/bindings/code.lm2#L531)
+- [`code.channel\parity`](../../docs/core_catalog/bindings/code.lm2#L531)
 
   Разное другое
 
   **Пример LMX:**
 
   ```lm2
-  code\channel\libcorrect\parity(7)
+  code.channel\libcorrect\parity(7)
   ```
 
   Ожидаемый результат — `1`.
@@ -191,7 +191,7 @@
   **Форма вызова [`parity`](../../docs/core_catalog/bindings/code.lm2#L531):**
 
   ```lm2
-  code\channel\libcorrect\parity(input_x)
+  code.channel\libcorrect\parity(input_x)
   ```
 
   **Реализация в заголовке:** [fec_shim.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65) · [LMX adapter: code.lm2:525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-525)
@@ -214,7 +214,7 @@ OddBitCount:
     return: int
     run:
         word :uint 7
-        return: code\channel\libcorrect\parity(word)
+        return: code.channel\libcorrect\parity(word)
 ```
 
 Три единицы дают результат 1. Для числа 3 с двумя единицами результат равен 0.
@@ -239,14 +239,14 @@ OddBitCount:
 
 В soft-варианте `encoded` содержит оценки 0…255: 0 обозначает бит 0, 255 — бит 1, 128 — стирание. Декодеры `correct_*` возвращают число записанных байтов либо −1 при ошибке. Обёртка `decode_rs_char` в libcorrect возвращает `void` и записывает восстановленные данные в начало `block`. Целостность восстановленного сообщения проверяют отдельно.
 
-- [`code\channel\correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L218)
+- [`code.channel\correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L218)
 
   correct_convolutional_decode использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode. Этот вызов может справиться с повреждением некоторых bit. Однако эта function не может обнаружить, если повреждено слишком много bit, и все равно запишет сообщение, даже если оно не будет восстановлено правильно. Пользователь должен выполнить контрольные суммы или CRC, чтобы гарантировать целостность декодированного сообщения.
 
   **Форма вызова [`correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L218):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
+  code.channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   <details>
@@ -273,14 +273,14 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L259)
+- [`code.channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L259)
 
   correct_convolutional_decode_soft использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode, а затем модулированного/демодулированного в битовые символы 8. Эта function ожидает, что 1 сопоставлен с 255, а 0 — с 0. Стертый символ должен быть установлен на 128. Декодированное сообщение может содержать ошибки.
 
   **Форма вызова [`correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L259):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
+  code.channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   <details>
@@ -305,12 +305,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L293)
+- [`code.channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L293)
 
   **Форма вызова [`correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L293):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
+  code.channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   Источник: [correct-sse.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-23) · [LMX adapter: code.lm2:280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-280)
@@ -321,12 +321,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L328)
+- [`code.channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L328)
 
   **Форма вызова [`correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L328):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
+  code.channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
   Источник: [correct-sse.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-26) · [LMX adapter: code.lm2:314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-314)
@@ -337,14 +337,14 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L385)
+- [`code.channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L385)
 
   correct_reed_solomon_decode использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Эта function может восстановиться, несмотря на повреждение некоторых byte.
 
   **Форма вызова [`correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L385):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
+  code.channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
   ```
 
   <a id="worked-capi_bb61b7190aef74af"></a>
@@ -354,13 +354,13 @@ OddBitCount:
 
   ```lm2
   ReadCorrectReedSolomonDecode:
-      rs :@code\channel\libcorrect\correct_reed_solomon
+      rs :@code.channel\libcorrect\correct_reed_solomon
       const: encoded :@uint8_t
       encoded_length :size_t
       msg :@uint8_t
       return: native_ssize_t
       run:
-          return: code\channel\libcorrect\correct_reed_solomon_decode(rs encoded encoded_length msg)
+          return: code.channel\libcorrect\correct_reed_solomon_decode(rs encoded encoded_length msg)
   ```
 
   При вызове `run` получим значение типа `native_ssize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -386,14 +386,14 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L366)
+- [`code.channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L366)
 
   correct_reed_solomon_decode_with_erasures использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Кроме того, пользователь может предоставить index byte, которые предположительно повреждены. Эта информация об удалении обычно предоставляется демодулирующим или приемным устройством. Эта function может восстанавливаться с некоторыми дополнительными ошибками помимо стираний.
 
   **Форма вызова [`correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L366):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
+  code.channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
   ```
 
   <details>
@@ -422,12 +422,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L153)
+- [`code.channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L153)
 
   **Форма вызова [`decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L153):**
 
   ```lm2
-  code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
+  code.channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
   ```
 
   **Реализация C:** [fec_shim.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-51)
@@ -456,12 +456,12 @@ OddBitCount:
 | `decoded`, `n_decoded_bits` | Выходные восстановленные байты и требуемое число декодированных битов. |
 | `_mystery` | Параметр совместимости интерфейса `chainback`; эта обёртка его игнорирует, передавайте 0. |
 
-- [`code\channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L169)
+- [`code.channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L169)
 
   **Форма вызова [`chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L169):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
+  code.channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   **Реализация C:** [fec_shim.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-179)
@@ -474,12 +474,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L178)
+- [`code.channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L178)
 
   **Форма вызова [`chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L178):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
+  code.channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   **Реализация C:** [fec_shim.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-203)
@@ -492,12 +492,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L187)
+- [`code.channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L187)
 
   **Форма вызова [`chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L187):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
+  code.channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   **Реализация C:** [fec_shim.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-227)
@@ -510,12 +510,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L196)
+- [`code.channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L196)
 
   **Форма вызова [`chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L196):**
 
   ```lm2
-  code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
+  code.channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
   ```
 
   **Реализация C:** [fec_shim.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-251)
@@ -528,12 +528,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L471)
+- [`code.channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L471)
 
   **Форма вызова [`delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L471):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi27(input_vit)
+  code.channel\libcorrect\delete_viterbi27(input_vit)
   ```
 
   <a id="worked-capi_6f40a0da46ff3025"></a>
@@ -543,7 +543,7 @@ OddBitCount:
 
   ```lm2
   if: releasePending
-      code\channel\libcorrect\delete_viterbi27(vit)
+      code.channel\libcorrect\delete_viterbi27(vit)
       releasePending := 0
   ```
 
@@ -559,12 +559,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L476)
+- [`code.channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L476)
 
   **Форма вызова [`delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L476):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi29(input_vit)
+  code.channel\libcorrect\delete_viterbi29(input_vit)
   ```
 
   **Реализация C:** [fec_shim.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-190)
@@ -577,12 +577,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L481)
+- [`code.channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L481)
 
   **Форма вызова [`delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L481):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi39(input_vit)
+  code.channel\libcorrect\delete_viterbi39(input_vit)
   ```
 
   **Реализация C:** [fec_shim.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-214)
@@ -595,12 +595,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L486)
+- [`code.channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L486)
 
   **Форма вызова [`delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L486):**
 
   ```lm2
-  code\channel\libcorrect\delete_viterbi615(input_vit)
+  code.channel\libcorrect\delete_viterbi615(input_vit)
   ```
 
   **Реализация C:** [fec_shim.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-238)
@@ -613,12 +613,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L111)
+- [`code.channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L111)
 
   **Форма вызова [`update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L111):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
+  code.channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   **Реализация C:** [fec_shim.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-173)
@@ -631,12 +631,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L119)
+- [`code.channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L119)
 
   **Форма вызова [`update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L119):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
+  code.channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   **Реализация C:** [fec_shim.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-197)
@@ -649,12 +649,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L127)
+- [`code.channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L127)
 
   **Форма вызова [`update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L127):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
+  code.channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   **Реализация C:** [fec_shim.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-221)
@@ -667,12 +667,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L135)
+- [`code.channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L135)
 
   **Форма вызова [`update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L135):**
 
   ```lm2
-  code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
+  code.channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)
   ```
 
   **Реализация C:** [fec_shim.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-245)
@@ -696,14 +696,14 @@ OddBitCount:
 | `symbol_size`, `pad` | `init_rs_char` получает `symbol_size` = 8; `pad` сокращает блок с 255 до 255 − `pad` байтов. |
 | `num_decoded_bits`, `vit`, `_mystery` | `create_viterbi` получает ёмкость декодируемого сообщения в битах. `init_viterbi` сбрасывает состояние `vit`; `_mystery` — совместимый параметр интерфейса, его передают как 0. |
 
-- [`code\channel\create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L17)
+- [`code.channel\create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L17)
 
   Сверточные method
 
   **Форма вызова [`create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L17):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
+  code.channel\libcorrect\create_viterbi27(input_num_decoded_bits)
   ```
 
   <a id="worked-capi_054767d4a3f7c150"></a>
@@ -712,7 +712,7 @@ OddBitCount:
   Сохраним адрес, возвращённый `create_viterbi27`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ code\channel\libcorrect\create_viterbi27(num_decoded_bits)
+  address :@ code.channel\libcorrect\create_viterbi27(num_decoded_bits)
   hasAddress :int (address != 0)
   ```
 
@@ -735,14 +735,14 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L23)
+- [`code.channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L23)
 
   Курс 1/2, k = 9
 
   **Форма вызова [`create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L23):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
+  code.channel\libcorrect\create_viterbi29(input_num_decoded_bits)
   ```
 
   **Реализация C:** [fec_shim.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-186)
@@ -755,14 +755,14 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L29)
+- [`code.channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L29)
 
   Курс 1/3, k = 9
 
   **Форма вызова [`create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L29):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
+  code.channel\libcorrect\create_viterbi39(input_num_decoded_bits)
   ```
 
   **Реализация C:** [fec_shim.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-210)
@@ -775,14 +775,14 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L35)
+- [`code.channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L35)
 
   Курс 1/6, k = 15
 
   **Форма вызова [`create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L35):**
 
   ```lm2
-  code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
+  code.channel\libcorrect\create_viterbi615(input_num_decoded_bits)
   ```
 
   **Реализация C:** [fec_shim.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-234)
@@ -795,14 +795,14 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L52)
+- [`code.channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L52)
 
   Рид-Соломон
 
   **Форма вызова [`init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L52):**
 
   ```lm2
-  code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
+  code.channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
   ```
 
   **Реализация C:** [fec_shim.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-16)
@@ -815,12 +815,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L78)
+- [`code.channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L78)
 
   **Форма вызова [`init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L78):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
+  code.channel\libcorrect\init_viterbi27(input_vit input__mystery)
   ```
 
   **Реализация C:** [fec_shim.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-168)
@@ -833,12 +833,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L84)
+- [`code.channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L84)
 
   **Форма вызова [`init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L84):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
+  code.channel\libcorrect\init_viterbi29(input_vit input__mystery)
   ```
 
   **Реализация C:** [fec_shim.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-192)
@@ -851,12 +851,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L90)
+- [`code.channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L90)
 
   **Форма вызова [`init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L90):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
+  code.channel\libcorrect\init_viterbi39(input_vit input__mystery)
   ```
 
   **Реализация C:** [fec_shim.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-216)
@@ -869,12 +869,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L96)
+- [`code.channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L96)
 
   **Форма вызова [`init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L96):**
 
   ```lm2
-  code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
+  code.channel\libcorrect\init_viterbi615(input_vit input__mystery)
   ```
 
   **Реализация C:** [fec_shim.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-240)
@@ -887,14 +887,14 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L421)
+- [`code.channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L421)
 
   correct_convolutional_create выделяет и инициализирует кодер/декодер для сверточного кода с заданными parameter. Эта function ожидает, что поли будет содержать элементы inv_rate. Например, чтобы создать конв. instance кода со скоростью 1/2, order 7 и полиномами 0161, 0127, call correct_convolutional_create(2, 7, []correct_convolutional_polynomial_t{0161, 0127});
 
   **Форма вызова [`correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L421):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
+  code.channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
   ```
 
   <details>
@@ -914,14 +914,14 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L436)
+- [`code.channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L436)
 
   SSE версии сверточного кодера/декодера libcorrect. Эти instance не следует использовать с function, отличными от sse, а instance, отличные от sse, не следует использовать с function sse.
 
   **Форма вызова [`correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L436):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
+  code.channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
   ```
 
   Источник: [correct-sse.h:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-8) · [LMX adapter: code.lm2:425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-425) · [correct-sse.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-13) · [LMX adapter: code.lm2:425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-425)
@@ -932,14 +932,14 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L453)
+- [`code.channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L453)
 
   correct_reed_solomon_create выделяет и инициализирует кодер/декодер для данного кода коррекции ошибок Рида-Соломона. Размер блока должен составлять 255 byte с 8-битовыми символами.
 
   **Форма вызова [`correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L453):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
+  code.channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
   ```
 
   <details>
@@ -981,14 +981,14 @@ OddBitCount:
               i += 1
           encoded :[255]uchar
           restored :[247]uchar
-          codec :@code\channel\libcorrect\correct_reed_solomon code\channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
+          codec :@code.channel\libcorrect\correct_reed_solomon code.channel\libcorrect\correct_reed_solomon_create(CorrectNative\correct_rs_primitive_polynomial_8_4_3_2_0() 1 1 8)
           Standard\assert(codec != 0)
-          Standard\assert(code\channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
+          Standard\assert(code.channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
           encoded[1] := encoded[1] ^ 0x55
           encoded[249] := encoded[249] ^ 0xa3
-          Standard\assert(code\channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
+          Standard\assert(code.channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
           Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
-          code\channel\libcorrect\correct_reed_solomon_destroy(codec)
+          code.channel\libcorrect\correct_reed_solomon_destroy(codec)
           Standard\puts("Reed-Solomon: 2 corrupted bytes repaired")
           return: 0
   ```
@@ -1003,12 +1003,12 @@ OddBitCount:
 
 `conv` или `rs` — объект, созданный соответствующей create/init-функцией. Destroy/free освобождает его; дальнейшие обращения используют новый объект.
 
-- [`code\channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L463)
+- [`code.channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L463)
 
   **Форма вызова [`free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L463):**
 
   ```lm2
-  code\channel\libcorrect\free_rs_char(input_rs)
+  code.channel\libcorrect\free_rs_char(input_rs)
   ```
 
   **Реализация C:** [fec_shim.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-37)
@@ -1021,14 +1021,14 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L498)
+- [`code.channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L498)
 
   correct_convolutional_destroy освобождает все ресурсы, связанные с конв. Этот pointer не следует использовать для дальнейших вызовов после вызова уничтожения.
 
   **Форма вызова [`correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L498):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_destroy(input_conv)
+  code.channel\libcorrect\correct_convolutional_destroy(input_conv)
   ```
 
   **Реализация C:** [convolutional.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=ru#line-56)
@@ -1041,12 +1041,12 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L508)
+- [`code.channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L508)
 
   **Форма вызова [`correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L508):**
 
   ```lm2
-  code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
+  code.channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
   ```
 
   Источник: [correct-sse.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=ru#line-16) · [LMX adapter: code.lm2:503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-503)
@@ -1057,14 +1057,14 @@ OddBitCount:
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`code\channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L520)
+- [`code.channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L520)
 
   correct_reed_solomon_destroy освобождает ресурсы, связанные с rs. Этот pointer не следует использовать ни для каких function после этого вызова.
 
   **Форма вызова [`correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L520):**
 
   ```lm2
-  code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
+  code.channel\libcorrect\correct_reed_solomon_destroy(input_rs)
   ```
 
   <a id="worked-capi_b72530ca8e8be5f3"></a>
@@ -1074,7 +1074,7 @@ OddBitCount:
 
   ```lm2
   if: releasePending
-      code\channel\libcorrect\correct_reed_solomon_destroy(rs)
+      code.channel\libcorrect\correct_reed_solomon_destroy(rs)
       releasePending := 0
   ```
 

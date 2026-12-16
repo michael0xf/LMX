@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/extras_quirc.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\code](../bindings/image.lm2#L2026).
+Адаптеры: [image.code](../bindings/image.lm2#L2026).
 
 Версия: `v1.2`.
 Записей: **11**; кандидатов вызова: **11**; scalar prototypes: **0**.
 
-Пакеты: `image\code`.
+Пакеты: `image.code`.
 CMake: `LMX::quirc`.
 
 | Категория | Записи |

@@ -1,68 +1,6 @@
 <details>
-<summary>Related materials (300)</summary>
+<summary>Related materials (238)</summary>
 
-- [LMX adapter: audio.lm2:1509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1509)
-- [LMX adapter: audio.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1527)
-- [LMX adapter: audio.lm2:1545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1545)
-- [LMX adapter: audio.lm2:1601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1601)
-- [LMX adapter: audio.lm2:1621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1621)
-- [LMX adapter: audio.lm2:1641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1641)
-- [LMX adapter: audio.lm2:1784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1784)
-- [LMX adapter: audio.lm2:1808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1808)
-- [LMX adapter: audio.lm2:1833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1833)
-- [LMX adapter: audio.lm2:1903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1903)
-- [LMX adapter: audio.lm2:1916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1916)
-- [LMX adapter: audio.lm2:1931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1931)
-- [LMX adapter: audio.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1946)
-- [LMX adapter: audio.lm2:2237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2237)
-- [LMX adapter: audio.lm2:2253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2253)
-- [LMX adapter: audio.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2270)
-- [LMX adapter: audio.lm2:2284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2284)
-- [LMX adapter: audio.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2302)
-- [LMX adapter: audio.lm2:2321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2321)
-- [LMX adapter: audio.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2343)
-- [LMX adapter: audio.lm2:2528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2528)
-- [LMX adapter: audio.lm2:2542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2542)
-- [LMX adapter: audio.lm2:2558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2558)
-- [LMX adapter: audio.lm2:2591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2591)
-- [LMX adapter: audio.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2649)
-- [LMX adapter: audio.lm2:2921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2921)
-- [LMX adapter: audio.lm2:2938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2938)
-- [LMX adapter: audio.lm2:2956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2956)
-- [LMX adapter: audio.lm2:2974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2974)
-- [LMX adapter: audio.lm2:2994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2994)
-- [LMX adapter: audio.lm2:3013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3013)
-- [LMX adapter: audio.lm2:3033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3033)
-- [LMX adapter: audio.lm2:3050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3050)
-- [LMX adapter: audio.lm2:3067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3067)
-- [LMX adapter: audio.lm2:3085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3085)
-- [LMX adapter: audio.lm2:3110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3110)
-- [LMX adapter: audio.lm2:3135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3135)
-- [LMX adapter: audio.lm2:3266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3266)
-- [LMX adapter: audio.lm2:3445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3445)
-- [LMX adapter: audio.lm2:3584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3584)
-- [LMX adapter: audio.lm2:3598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3598)
-- [LMX adapter: audio.lm2:3633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3633)
-- [LMX adapter: audio.lm2:3668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3668)
-- [LMX adapter: audio.lm2:3703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3703)
-- [LMX adapter: audio.lm2:3738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3738)
-- [LMX adapter: audio.lm2:3773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3773)
-- [LMX adapter: audio.lm2:3787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3787)
-- [LMX adapter: audio.lm2:3801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3801)
-- [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
-- [LMX adapter: audio.lm2:3868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3868)
-- [LMX adapter: audio.lm2:3882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3882)
-- [LMX adapter: audio.lm2:3935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3935)
-- [LMX adapter: audio.lm2:4036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4036)
-- [LMX adapter: audio.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4049)
-- [LMX adapter: audio.lm2:4062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4062)
-- [LMX adapter: audio.lm2:4162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4162)
-- [LMX adapter: audio.lm2:4176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4176)
-- [LMX adapter: audio.lm2:4190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4190)
-- [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
-- [LMX adapter: audio.lm2:4263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4263)
-- [LMX adapter: audio.lm2:4318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4318)
-- [LMX adapter: audio.lm2:55432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55432)
 - [C source: dr\_flac.h:1009 (dr\_flac: drflac\_seek\_to\_pcm\_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1009)
 - [C source: dr\_flac.h:1173 (dr\_flac: drflac\_open\_and\_read\_pcm\_frames\_s32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1173)
 - [C source: dr\_flac.h:1176 (dr\_flac: drflac\_open\_and\_read\_pcm\_frames\_s16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1176)
@@ -385,18 +323,18 @@ All illustrated blocks have equal duration, and the new sound is at the queue's 
 The WAV writer uses mono 8 kHz 16-bit PCM; samples are [−1000,0,1000,2000].
 
 ```lmx
-Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
-Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
-Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
-Standard\assert(audio\dr_wav\drwav_init_memory(@reader bytes size 0))
+Standard\assert(audio.dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+Standard\assert(audio.dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+Standard\assert(audio.dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+Standard\assert(audio.dr_wav\drwav_init_memory(@reader bytes size 0))
 Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
-Standard\assert(audio\dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+Standard\assert(audio.dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
 Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
 ```
 
 Four frames occupy eight PCM bytes, excluding the WAV header.
 
-Example and operations: [more\_systems\_wav\_memory.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.lm3&lang=en#line-19) · [audio\\dr\_wav\\drwav\_init\_memory\_write](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4126) · [audio\\dr\_wav\\drwav\_write\_pcm\_frames](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3610) · [audio\\dr\_wav\\drwav\_uninit](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4334) · [audio\\dr\_wav\\drwav\_init\_memory](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3384) · [audio\\dr\_wav\\drwav\_read\_pcm\_frames\_s16](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3680).
+Full example: [more\_systems\_wav\_memory.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.lm3&lang=en#line-19).
 
 <a id="reading-figure-4"></a>
 
@@ -424,14 +362,14 @@ The output has room for six mono frames.
 ```lmx
 samples :[]short [10 20 30 40]
 output :[6]short
-buffer :audio\miniaudio\ma_audio_buffer_ref
-Standard\assert(audio\miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
-Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
+buffer :audio.miniaudio\ma_audio_buffer_ref
+Standard\assert(audio.miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
+Standard\assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
 ```
 
 Looping produces 10, 20, 30, 40, 10, 20.
 
-Example and operations: [more\_systems\_audio\_buffer\_loop.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_audio_buffer_loop.lm3&lang=en#line-8) · [audio\\miniaudio\\ma\_audio\_buffer\_ref\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40131) · [audio\\miniaudio\\ma\_audio\_buffer\_ref\_read\_pcm\_frames](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43963).
+Full example: [more\_systems\_audio\_buffer\_loop.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_audio_buffer_loop.lm3&lang=en#line-8).
 
 <a id="reading-figure-5"></a>
 
@@ -452,14 +390,14 @@ Five amplitudes span −1 through +1.
 ```lmx
 samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
 pcm :[5]short
-audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
+audio.dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
 Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
 Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
 ```
 
 The endpoints are −32768 and 32767, not symmetric integers.
 
-Example and operations: [more\_systems\_mp3\_pcm\_quantize.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.lm3&lang=en#line-7) · [audio\\dr\_mp3\\drmp3dec\_f32\_to\_s16](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2279).
+Full example: [more\_systems\_mp3\_pcm\_quantize.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.lm3&lang=en#line-7).
 
 <a id="reading-figure-6"></a>
 
@@ -2433,70 +2371,8 @@ Sources, translations and rights
 3. miniaudio: frames and samples — [A "frame" is one sample for each channel…](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.).
 
 <details>
-<summary>Related materials (300)</summary>
+<summary>Related materials (238)</summary>
 
-- [LMX adapter: audio.lm2:1509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1509)
-- [LMX adapter: audio.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1527)
-- [LMX adapter: audio.lm2:1545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1545)
-- [LMX adapter: audio.lm2:1601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1601)
-- [LMX adapter: audio.lm2:1621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1621)
-- [LMX adapter: audio.lm2:1641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1641)
-- [LMX adapter: audio.lm2:1784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1784)
-- [LMX adapter: audio.lm2:1808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1808)
-- [LMX adapter: audio.lm2:1833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1833)
-- [LMX adapter: audio.lm2:1903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1903)
-- [LMX adapter: audio.lm2:1916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1916)
-- [LMX adapter: audio.lm2:1931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1931)
-- [LMX adapter: audio.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1946)
-- [LMX adapter: audio.lm2:2237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2237)
-- [LMX adapter: audio.lm2:2253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2253)
-- [LMX adapter: audio.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2270)
-- [LMX adapter: audio.lm2:2284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2284)
-- [LMX adapter: audio.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2302)
-- [LMX adapter: audio.lm2:2321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2321)
-- [LMX adapter: audio.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2343)
-- [LMX adapter: audio.lm2:2528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2528)
-- [LMX adapter: audio.lm2:2542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2542)
-- [LMX adapter: audio.lm2:2558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2558)
-- [LMX adapter: audio.lm2:2591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2591)
-- [LMX adapter: audio.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2649)
-- [LMX adapter: audio.lm2:2921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2921)
-- [LMX adapter: audio.lm2:2938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2938)
-- [LMX adapter: audio.lm2:2956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2956)
-- [LMX adapter: audio.lm2:2974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2974)
-- [LMX adapter: audio.lm2:2994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2994)
-- [LMX adapter: audio.lm2:3013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3013)
-- [LMX adapter: audio.lm2:3033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3033)
-- [LMX adapter: audio.lm2:3050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3050)
-- [LMX adapter: audio.lm2:3067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3067)
-- [LMX adapter: audio.lm2:3085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3085)
-- [LMX adapter: audio.lm2:3110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3110)
-- [LMX adapter: audio.lm2:3135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3135)
-- [LMX adapter: audio.lm2:3266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3266)
-- [LMX adapter: audio.lm2:3445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3445)
-- [LMX adapter: audio.lm2:3584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3584)
-- [LMX adapter: audio.lm2:3598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3598)
-- [LMX adapter: audio.lm2:3633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3633)
-- [LMX adapter: audio.lm2:3668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3668)
-- [LMX adapter: audio.lm2:3703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3703)
-- [LMX adapter: audio.lm2:3738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3738)
-- [LMX adapter: audio.lm2:3773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3773)
-- [LMX adapter: audio.lm2:3787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3787)
-- [LMX adapter: audio.lm2:3801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3801)
-- [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
-- [LMX adapter: audio.lm2:3868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3868)
-- [LMX adapter: audio.lm2:3882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3882)
-- [LMX adapter: audio.lm2:3935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3935)
-- [LMX adapter: audio.lm2:4036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4036)
-- [LMX adapter: audio.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4049)
-- [LMX adapter: audio.lm2:4062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4062)
-- [LMX adapter: audio.lm2:4162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4162)
-- [LMX adapter: audio.lm2:4176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4176)
-- [LMX adapter: audio.lm2:4190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4190)
-- [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
-- [LMX adapter: audio.lm2:4263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4263)
-- [LMX adapter: audio.lm2:4318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4318)
-- [LMX adapter: audio.lm2:55432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55432)
 - [C source: dr\_flac.h:1009 (dr\_flac: drflac\_seek\_to\_pcm\_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1009)
 - [C source: dr\_flac.h:1173 (dr\_flac: drflac\_open\_and\_read\_pcm\_frames\_s32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1173)
 - [C source: dr\_flac.h:1176 (dr\_flac: drflac\_open\_and\_read\_pcm\_frames\_s16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1176)

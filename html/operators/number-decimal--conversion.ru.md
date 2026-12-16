@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `number\decimal`.
+Группа: `number.decimal`.
 
 Выберите исходное и целевое представления: текст, целое число, упакованный десятичный формат или значение с управляемой точностью. Размер выходного буфера и контекст округления относятся к выбранному преобразованию.
 
@@ -27,12 +27,12 @@
 | `arg1` | Контекст для чтения/изменения режима округления и состояния. |
 | `arg2` | Новое округление, флаги состояния либо их текстовое имя согласно `Set*`. |
 
-- [`number\decimal\decContextGetRounding`](../../docs/core_catalog/bindings/number.lm2#L6286)
+- [`number.decimal\decContextGetRounding`](../../docs/core_catalog/bindings/number.lm2#L6286)
 
   **Форма вызова [`decContextGetRounding`](../../docs/core_catalog/bindings/number.lm2#L6286):**
 
   ```lm2
-  number\decimal\decnumber\decContextGetRounding(input_arg1)
+  number.decimal\decnumber\decContextGetRounding(input_arg1)
   ```
 
   **Реализация C:** [decContext.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-137)
@@ -45,12 +45,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decContextGetStatus`](../../docs/core_catalog/bindings/number.lm2#L6295)
+- [`number.decimal\decContextGetStatus`](../../docs/core_catalog/bindings/number.lm2#L6295)
 
   **Форма вызова [`decContextGetStatus`](../../docs/core_catalog/bindings/number.lm2#L6295):**
 
   ```lm2
-  number\decimal\decnumber\decContextGetStatus(input_arg1)
+  number.decimal\decnumber\decContextGetStatus(input_arg1)
   ```
 
   **Реализация C:** [decContext.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-149)
@@ -63,12 +63,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decContextSetRounding`](../../docs/core_catalog/bindings/number.lm2#L4187)
+- [`number.decimal\decContextSetRounding`](../../docs/core_catalog/bindings/number.lm2#L4187)
 
   **Форма вызова [`decContextSetRounding`](../../docs/core_catalog/bindings/number.lm2#L4187):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
+  number.decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decContext.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-195)
@@ -81,12 +81,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decContextSetStatus`](../../docs/core_catalog/bindings/number.lm2#L4222)
+- [`number.decimal\decContextSetStatus`](../../docs/core_catalog/bindings/number.lm2#L4222)
 
   **Форма вызова [`decContextSetStatus`](../../docs/core_catalog/bindings/number.lm2#L4222):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
+  number.decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decContext.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-211)
@@ -99,12 +99,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decContextSetStatusFromString`](../../docs/core_catalog/bindings/number.lm2#L4169)
+- [`number.decimal\decContextSetStatusFromString`](../../docs/core_catalog/bindings/number.lm2#L4169)
 
   **Форма вызова [`decContextSetStatusFromString`](../../docs/core_catalog/bindings/number.lm2#L4169):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
+  number.decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decContext.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-230)
@@ -117,12 +117,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decContextSetStatusFromStringQuiet`](../../docs/core_catalog/bindings/number.lm2#L4175)
+- [`number.decimal\decContextSetStatusFromStringQuiet`](../../docs/core_catalog/bindings/number.lm2#L4175)
 
   **Форма вызова [`decContextSetStatusFromStringQuiet`](../../docs/core_catalog/bindings/number.lm2#L4175):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg2)
+  number.decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decContext.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-281)
@@ -135,12 +135,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decContextSetStatusQuiet`](../../docs/core_catalog/bindings/number.lm2#L4230)
+- [`number.decimal\decContextSetStatusQuiet`](../../docs/core_catalog/bindings/number.lm2#L4230)
 
   **Форма вызова [`decContextSetStatusQuiet`](../../docs/core_catalog/bindings/number.lm2#L4230):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
+  number.decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decContext.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-327)
@@ -153,12 +153,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decContextStatusToString`](../../docs/core_catalog/bindings/number.lm2#L5966)
+- [`number.decimal\decContextStatusToString`](../../docs/core_catalog/bindings/number.lm2#L5966)
 
   **Форма вызова [`decContextStatusToString`](../../docs/core_catalog/bindings/number.lm2#L5966):**
 
   ```lm2
-  number\decimal\decnumber\decContextStatusToString(input_arg1)
+  number.decimal\decnumber\decContextStatusToString(input_arg1)
   ```
 
   **Реализация C:** [decContext.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=ru#line-339)
@@ -171,12 +171,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decContextTestEndian`](../../docs/core_catalog/bindings/number.lm2#L6362)
+- [`number.decimal\decContextTestEndian`](../../docs/core_catalog/bindings/number.lm2#L6362)
 
   **Форма вызова [`decContextTestEndian`](../../docs/core_catalog/bindings/number.lm2#L6362):**
 
   ```lm2
-  number\decimal\decnumber\decContextTestEndian(input_arg1)
+  number.decimal\decnumber\decContextTestEndian(input_arg1)
   ```
 
   <a id="worked-capi_ccd6f7c45cce979e"></a>
@@ -185,7 +185,7 @@
   Сверим ответ `decContextTestEndian` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :int32_t number\decimal\decnumber\decContextTestEndian(inputUint8T1)
+  observed :int32_t number.decimal\decnumber\decContextTestEndian(inputUint8T1)
   matches :int (observed = expected)
   ```
 
@@ -209,12 +209,12 @@
 | `arg1`, `arg2` | В `From*` `arg1` — число назначения, `arg2` — исходная строка/число. В `ToString`/`ToEngString` `arg1` — исходное число, `arg2` — выходной текстовый буфер. |
 | `arg3`, `arg4` | Дополнительные параметры представления: контекст/округление либо массив цифр для BCD/packed-форм согласно точной сигнатуре adapter. |
 
-- [`number\decimal\decDoubleClassString`](../../docs/core_catalog/bindings/number.lm2#L5986)
+- [`number.decimal\decDoubleClassString`](../../docs/core_catalog/bindings/number.lm2#L5986)
 
   **Форма вызова [`decDoubleClassString`](../../docs/core_catalog/bindings/number.lm2#L5986):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleClassString(input_arg1)
+  number.decimal\decnumber\decDoubleClassString(input_arg1)
   ```
 
   **Реализация C:** [decBasic.c:1653 (decFloatClassString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1653)
@@ -227,14 +227,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L4353)
+- [`number.decimal\decDoubleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L4353)
 
   Утилиты и конвертации, экстракторы и т.д.)
 
   **Форма вызова [`decDoubleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L4353):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [decCommon.c:577 (decFloatFromBCD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-577)
@@ -247,12 +247,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4305)
+- [`number.decimal\decDoubleFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4305)
 
   **Форма вызова [`decDoubleFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4305):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decBasic.c:2274 (decFloatFromInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2274)
@@ -265,12 +265,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L4323)
+- [`number.decimal\decDoubleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L4323)
 
   **Форма вызова [`decDoubleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L4323):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:664 (decFloatFromPacked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-664)
@@ -283,12 +283,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L4333)
+- [`number.decimal\decDoubleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L4333)
 
   **Форма вызова [`decDoubleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L4333):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:708 (decFloatFromPackedChecked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-708)
@@ -301,12 +301,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleFromString`](../../docs/core_catalog/bindings/number.lm2#L4278)
+- [`number.decimal\decDoubleFromString`](../../docs/core_catalog/bindings/number.lm2#L4278)
 
   **Форма вызова [`decDoubleFromString`](../../docs/core_catalog/bindings/number.lm2#L4278):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:776 (decFloatFromString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-776)
@@ -319,12 +319,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L4737)
+- [`number.decimal\decDoubleFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L4737)
 
   **Форма вызова [`decDoubleFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L4737):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decBasic.c:2309 (decFloatFromUInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2309)
@@ -337,12 +337,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleFromWider`](../../docs/core_catalog/bindings/number.lm2#L4711)
+- [`number.decimal\decDoubleFromWider`](../../docs/core_catalog/bindings/number.lm2#L4711)
 
   **Форма вызова [`decDoubleFromWider`](../../docs/core_catalog/bindings/number.lm2#L4711):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1018 (decFloatFromWider)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1018)
@@ -355,12 +355,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3790)
+- [`number.decimal\decDoubleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3790)
 
   **Форма вызова [`decDoubleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3790):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1058 (decFloatGetCoefficient)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1058)
@@ -373,12 +373,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6005)
+- [`number.decimal\decDoubleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6005)
 
   **Форма вызова [`decDoubleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6005):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleGetExponent(input_arg1)
+  number.decimal\decnumber\decDoubleGetExponent(input_arg1)
   ```
 
   **Реализация C:** [decCommon.c:1078 (decFloatGetExponent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1078)
@@ -391,12 +391,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4293)
+- [`number.decimal\decDoubleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4293)
 
   **Форма вызова [`decDoubleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4293):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1095 (decFloatSetCoefficient)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1095)
@@ -409,12 +409,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L4725)
+- [`number.decimal\decDoubleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L4725)
 
   **Форма вызова [`decDoubleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L4725):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1123 (decFloatSetExponent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1123)
@@ -427,12 +427,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleShow`](../../docs/core_catalog/bindings/number.lm2#L3672)
+- [`number.decimal\decDoubleShow`](../../docs/core_catalog/bindings/number.lm2#L3672)
 
   **Форма вызова [`decDoubleShow`](../../docs/core_catalog/bindings/number.lm2#L3672):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1156 (decFloatShow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1156)
@@ -445,12 +445,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleToBCD`](../../docs/core_catalog/bindings/number.lm2#L3767)
+- [`number.decimal\decDoubleToBCD`](../../docs/core_catalog/bindings/number.lm2#L3767)
 
   **Форма вызова [`decDoubleToBCD`](../../docs/core_catalog/bindings/number.lm2#L3767):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1191 (decFloatToBCD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1191)
@@ -463,12 +463,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleToEngString`](../../docs/core_catalog/bindings/number.lm2#L3684)
+- [`number.decimal\decDoubleToEngString`](../../docs/core_catalog/bindings/number.lm2#L3684)
 
   **Форма вызова [`decDoubleToEngString`](../../docs/core_catalog/bindings/number.lm2#L3684):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1221 (decFloatToEngString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1221)
@@ -481,12 +481,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleToInt32`](../../docs/core_catalog/bindings/number.lm2#L3706)
+- [`number.decimal\decDoubleToInt32`](../../docs/core_catalog/bindings/number.lm2#L3706)
 
   **Форма вызова [`decDoubleToInt32`](../../docs/core_catalog/bindings/number.lm2#L3706):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decBasic.c:3488 (decFloatToInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3488)
@@ -499,12 +499,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3715)
+- [`number.decimal\decDoubleToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3715)
 
   **Форма вызова [`decDoubleToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3715):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decBasic.c:3492 (decFloatToInt32Exact)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3492)
@@ -517,12 +517,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L4679)
+- [`number.decimal\decDoubleToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L4679)
 
   **Форма вызова [`decDoubleToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L4679):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decBasic.c:3512 (decFloatToIntegralExact)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3512)
@@ -535,12 +535,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4697)
+- [`number.decimal\decDoubleToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4697)
 
   **Форма вызова [`decDoubleToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4697):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [decBasic.c:3508 (decFloatToIntegralValue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3508)
@@ -553,12 +553,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleToPacked`](../../docs/core_catalog/bindings/number.lm2#L3777)
+- [`number.decimal\decDoubleToPacked`](../../docs/core_catalog/bindings/number.lm2#L3777)
 
   **Форма вызова [`decDoubleToPacked`](../../docs/core_catalog/bindings/number.lm2#L3777):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1456 (decFloatToPacked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1456)
@@ -571,12 +571,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleToString`](../../docs/core_catalog/bindings/number.lm2#L3690)
+- [`number.decimal\decDoubleToString`](../../docs/core_catalog/bindings/number.lm2#L3690)
 
   **Форма вызова [`decDoubleToString`](../../docs/core_catalog/bindings/number.lm2#L3690):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1500 (decFloatToString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1500)
@@ -589,12 +589,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3730)
+- [`number.decimal\decDoubleToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3730)
 
   **Форма вызова [`decDoubleToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3730):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decBasic.c:3480 (decFloatToUInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3480)
@@ -607,12 +607,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3739)
+- [`number.decimal\decDoubleToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3739)
 
   **Форма вызова [`decDoubleToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3739):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decBasic.c:3484 (decFloatToUInt32Exact)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3484)
@@ -625,12 +625,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decDoubleToWider`](../../docs/core_catalog/bindings/number.lm2#L3751)
+- [`number.decimal\decDoubleToWider`](../../docs/core_catalog/bindings/number.lm2#L3751)
 
   **Форма вызова [`decDoubleToWider`](../../docs/core_catalog/bindings/number.lm2#L3751):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1714 (decFloatToWider)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1714)
@@ -643,14 +643,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal64FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5903)
+- [`number.decimal\decimal64FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5903)
 
   Преобразования decNumber
 
   **Форма вызова [`decimal64FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5903):**
 
   ```lm2
-  number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decimal64.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-80)
@@ -663,14 +663,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal64FromString`](../../docs/core_catalog/bindings/number.lm2#L5887)
+- [`number.decimal\decimal64FromString`](../../docs/core_catalog/bindings/number.lm2#L5887)
 
   Преобразования string
 
   **Форма вызова [`decimal64FromString`](../../docs/core_catalog/bindings/number.lm2#L5887):**
 
   ```lm2
-  number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decimal64.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-439)
@@ -683,12 +683,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal64ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4139)
+- [`number.decimal\decimal64ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4139)
 
   **Форма вызова [`decimal64ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4139):**
 
   ```lm2
-  number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decimal64.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-285)
@@ -701,12 +701,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal64ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4157)
+- [`number.decimal\decimal64ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4157)
 
   **Форма вызова [`decimal64ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4157):**
 
   ```lm2
-  number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_2a15a16da9f5038a"></a>
@@ -715,7 +715,7 @@
   Сохраним адрес, возвращённый `decimal64ToNumber`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
+  address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
   hasAddress :int (address != 0)
   ```
 
@@ -731,12 +731,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal64ToString`](../../docs/core_catalog/bindings/number.lm2#L4145)
+- [`number.decimal\decimal64ToString`](../../docs/core_catalog/bindings/number.lm2#L4145)
 
   **Форма вызова [`decimal64ToString`](../../docs/core_catalog/bindings/number.lm2#L4145):**
 
   ```lm2
-  number\decimal\decnumber\decimal64ToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal64ToString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decimal64.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=ru#line-292)
@@ -761,12 +761,12 @@
 | `ctx` | Контекст определяет десятичную точность, округление и диапазон экспоненты. |
 | `status` | Место для флагов результата у quiet-форм `mpd_q*`; обычные формы обновляют состояние контекста. |
 
-- [`number\decimal\decNumberClassToString`](../../docs/core_catalog/bindings/number.lm2#L3632)
+- [`number.decimal\decNumberClassToString`](../../docs/core_catalog/bindings/number.lm2#L3632)
 
   **Форма вызова [`decNumberClassToString`](../../docs/core_catalog/bindings/number.lm2#L3632):**
 
   ```lm2
-  number\decimal\decnumber\decNumberClassToString(input_arg1)
+  number.decimal\decnumber\decNumberClassToString(input_arg1)
   ```
 
   **Реализация C:** [decNumber.c:3325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3325)
@@ -779,14 +779,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decNumberFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4780)
+- [`number.decimal\decNumberFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4780)
 
   Конверсии
 
   **Форма вызова [`decNumberFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4780):**
 
   ```lm2
-  number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decNumber.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-334)
@@ -799,12 +799,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decNumberFromString`](../../docs/core_catalog/bindings/number.lm2#L4753)
+- [`number.decimal\decNumberFromString`](../../docs/core_catalog/bindings/number.lm2#L4753)
 
   **Форма вызова [`decNumberFromString`](../../docs/core_catalog/bindings/number.lm2#L4753):**
 
   ```lm2
-  number\decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decNumber.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-478)
@@ -817,12 +817,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decNumberFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5214)
+- [`number.decimal\decNumberFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5214)
 
   **Форма вызова [`decNumberFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5214):**
 
   ```lm2
-  number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decNumber.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-347)
@@ -835,12 +835,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decNumberGetBCD`](../../docs/core_catalog/bindings/number.lm2#L3870)
+- [`number.decimal\decNumberGetBCD`](../../docs/core_catalog/bindings/number.lm2#L3870)
 
   **Форма вызова [`decNumberGetBCD`](../../docs/core_catalog/bindings/number.lm2#L3870):**
 
   ```lm2
-  number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decNumber.c:3455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3455)
@@ -853,12 +853,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decNumberSetBCD`](../../docs/core_catalog/bindings/number.lm2#L4767)
+- [`number.decimal\decNumberSetBCD`](../../docs/core_catalog/bindings/number.lm2#L4767)
 
   **Форма вызова [`decNumberSetBCD`](../../docs/core_catalog/bindings/number.lm2#L4767):**
 
   ```lm2
-  number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decNumber.c:3489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3489)
@@ -871,12 +871,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decNumberToEngString`](../../docs/core_catalog/bindings/number.lm2#L3802)
+- [`number.decimal\decNumberToEngString`](../../docs/core_catalog/bindings/number.lm2#L3802)
 
   **Форма вызова [`decNumberToEngString`](../../docs/core_catalog/bindings/number.lm2#L3802):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decNumber.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-453)
@@ -889,12 +889,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decNumberToInt32`](../../docs/core_catalog/bindings/number.lm2#L3846)
+- [`number.decimal\decNumberToInt32`](../../docs/core_catalog/bindings/number.lm2#L3846)
 
   **Форма вызова [`decNumberToInt32`](../../docs/core_catalog/bindings/number.lm2#L3846):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decNumber.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-369)
@@ -907,12 +907,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decNumberToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5194)
+- [`number.decimal\decNumberToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5194)
 
   **Форма вызова [`decNumberToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5194):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decNumber.c:3176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3176)
@@ -925,12 +925,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decNumberToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5202)
+- [`number.decimal\decNumberToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5202)
 
   **Форма вызова [`decNumberToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5202):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decNumber.c:3206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-3206)
@@ -943,12 +943,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decNumberToString`](../../docs/core_catalog/bindings/number.lm2#L3808)
+- [`number.decimal\decNumberToString`](../../docs/core_catalog/bindings/number.lm2#L3808)
 
   **Форма вызова [`decNumberToString`](../../docs/core_catalog/bindings/number.lm2#L3808):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberToString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decNumber.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-448)
@@ -961,12 +961,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decNumberToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3858)
+- [`number.decimal\decNumberToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3858)
 
   **Форма вызова [`decNumberToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3858):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decNumber.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=ru#line-405)
@@ -979,14 +979,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decPackedFromNumber`](../../docs/core_catalog/bindings/number.lm2#L5932)
+- [`number.decimal\decPackedFromNumber`](../../docs/core_catalog/bindings/number.lm2#L5932)
 
   Конверсии
 
   **Форма вызова [`decPackedFromNumber`](../../docs/core_catalog/bindings/number.lm2#L5932):**
 
   ```lm2
-  number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [decPacked.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=ru#line-59)
@@ -999,12 +999,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decPackedToNumber`](../../docs/core_catalog/bindings/number.lm2#L3649)
+- [`number.decimal\decPackedToNumber`](../../docs/core_catalog/bindings/number.lm2#L3649)
 
   **Форма вызова [`decPackedToNumber`](../../docs/core_catalog/bindings/number.lm2#L3649):**
 
   ```lm2
-  number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [decPacked.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=ru#line-147)
@@ -1017,14 +1017,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decShowNum`](../../docs/core_catalog/bindings/number.lm2#L3661)
+- [`number.decimal\decShowNum`](../../docs/core_catalog/bindings/number.lm2#L3661)
 
   Частная универсальная (служебная) процедура
 
   **Форма вызова [`decShowNum`](../../docs/core_catalog/bindings/number.lm2#L3661):**
 
   ```lm2
-  number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
+  number.decimal\decnumber\decShowNum(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1784)
@@ -1037,12 +1037,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\as_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10708)
+- [`number.decimal\as_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10708)
 
   **Форма вызова [`mpd_as_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10708):**
 
   ```lm2
-  number\decimal\mpdecimal\as_uint128_triple(input_a)
+  number.decimal\mpdecimal\as_uint128_triple(input_a)
   ```
 
   **Реализация C:** [mpdecimal.c:9140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-9140)
@@ -1055,14 +1055,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\digits_to_size`](../../docs/core_catalog/bindings/number.lm2#L10527)
+- [`number.decimal\digits_to_size`](../../docs/core_catalog/bindings/number.lm2#L10527)
 
   размер коэффициента, необходимый для хранения 'digits'
 
   **Форма вызова [`mpd_digits_to_size`](../../docs/core_catalog/bindings/number.lm2#L10527):**
 
   ```lm2
-  number\decimal\mpdecimal\digits_to_size(input_digits)
+  number.decimal\mpdecimal\digits_to_size(input_digits)
   ```
 
   <a id="worked-capi_d2ebf9001f6855f8"></a>
@@ -1072,10 +1072,10 @@
 
   ```lm2
   ReadDigitsToSize:
-      digits :number\decimal\mpdecimal\mpd_ssize_t
-      return: number\decimal\mpdecimal\mpd_ssize_t
+      digits :number.decimal\mpdecimal\mpd_ssize_t
+      return: number.decimal\mpdecimal\mpd_ssize_t
       run:
-          return: number\decimal\mpdecimal\digits_to_size(digits)
+          return: number.decimal\mpdecimal\digits_to_size(digits)
   ```
 
   При вызове `run` получим значение типа `mpd_ssize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1097,12 +1097,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\export_u16`](../../docs/core_catalog/bindings/number.lm2#L10416)
+- [`number.decimal\export_u16`](../../docs/core_catalog/bindings/number.lm2#L10416)
 
   **Форма вызова [`mpd_export_u16`](../../docs/core_catalog/bindings/number.lm2#L10416):**
 
   ```lm2
-  number\decimal\mpdecimal\export_u16(input_rdata input_rlen input_base input_src input_ctx)
+  number.decimal\mpdecimal\export_u16(input_rdata input_rlen input_base input_src input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-66)
@@ -1115,12 +1115,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\export_u32`](../../docs/core_catalog/bindings/number.lm2#L10461)
+- [`number.decimal\export_u32`](../../docs/core_catalog/bindings/number.lm2#L10461)
 
   **Форма вызова [`mpd_export_u32`](../../docs/core_catalog/bindings/number.lm2#L10461):**
 
   ```lm2
-  number\decimal\mpdecimal\export_u32(input_rdata input_rlen input_base input_src input_ctx)
+  number.decimal\mpdecimal\export_u32(input_rdata input_rlen input_base input_src input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-77)
@@ -1133,14 +1133,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\format`](../../docs/core_catalog/bindings/number.lm2#L6973)
+- [`number.decimal\format`](../../docs/core_catalog/bindings/number.lm2#L6973)
 
   Сигнальные оболочки для тихих function в mpdecimal.c.
 
   **Форма вызова [`mpd_format`](../../docs/core_catalog/bindings/number.lm2#L6973):**
 
   ```lm2
-  number\decimal\mpdecimal\format(input_dec input_fmt input_ctx)
+  number.decimal\mpdecimal\format(input_dec input_fmt input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-38)
@@ -1153,14 +1153,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\fprint`](../../docs/core_catalog/bindings/number.lm2#L6873)
+- [`number.decimal\fprint`](../../docs/core_catalog/bindings/number.lm2#L6873)
 
   вывод в файл
 
   **Форма вызова [`mpd_fprint`](../../docs/core_catalog/bindings/number.lm2#L6873):**
 
   ```lm2
-  number\decimal\mpdecimal\fprint(input_file input_dec)
+  number.decimal\mpdecimal\fprint(input_file input_dec)
   ```
 
   <details>
@@ -1180,12 +1180,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\from_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10117)
+- [`number.decimal\from_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10117)
 
   **Форма вызова [`mpd_from_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10117):**
 
   ```lm2
-  number\decimal\mpdecimal\from_uint128_triple(input_result input_triple input_status)
+  number.decimal\mpdecimal\from_uint128_triple(input_result input_triple input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:8916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-8916)
@@ -1198,12 +1198,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\get_i32`](../../docs/core_catalog/bindings/number.lm2#L7101)
+- [`number.decimal\get_i32`](../../docs/core_catalog/bindings/number.lm2#L7101)
 
   **Форма вызова [`mpd_get_i32`](../../docs/core_catalog/bindings/number.lm2#L7101):**
 
   ```lm2
-  number\decimal\mpdecimal\get_i32(input_a input_ctx)
+  number.decimal\mpdecimal\get_i32(input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-254)
@@ -1216,12 +1216,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\get_i64`](../../docs/core_catalog/bindings/number.lm2#L7114)
+- [`number.decimal\get_i64`](../../docs/core_catalog/bindings/number.lm2#L7114)
 
   **Форма вызова [`mpd_get_i64`](../../docs/core_catalog/bindings/number.lm2#L7114):**
 
   ```lm2
-  number\decimal\mpdecimal\get_i64(input_a input_ctx)
+  number.decimal\mpdecimal\get_i64(input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-266)
@@ -1234,14 +1234,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\get_ssize`](../../docs/core_catalog/bindings/number.lm2#L7128)
+- [`number.decimal\get_ssize`](../../docs/core_catalog/bindings/number.lm2#L7128)
 
   преобразовать mpd в integer со знаком
 
   **Форма вызова [`mpd_get_ssize`](../../docs/core_catalog/bindings/number.lm2#L7128):**
 
   ```lm2
-  number\decimal\mpdecimal\get_ssize(input_a input_ctx)
+  number.decimal\mpdecimal\get_ssize(input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-243)
@@ -1254,12 +1254,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\get_u32`](../../docs/core_catalog/bindings/number.lm2#L7163)
+- [`number.decimal\get_u32`](../../docs/core_catalog/bindings/number.lm2#L7163)
 
   **Форма вызова [`mpd_get_u32`](../../docs/core_catalog/bindings/number.lm2#L7163):**
 
   ```lm2
-  number\decimal\mpdecimal\get_u32(input_a input_ctx)
+  number.decimal\mpdecimal\get_u32(input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-300)
@@ -1272,12 +1272,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\get_u64`](../../docs/core_catalog/bindings/number.lm2#L7176)
+- [`number.decimal\get_u64`](../../docs/core_catalog/bindings/number.lm2#L7176)
 
   **Форма вызова [`mpd_get_u64`](../../docs/core_catalog/bindings/number.lm2#L7176):**
 
   ```lm2
-  number\decimal\mpdecimal\get_u64(input_a input_ctx)
+  number.decimal\mpdecimal\get_u64(input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-312)
@@ -1290,12 +1290,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\get_uint`](../../docs/core_catalog/bindings/number.lm2#L7150)
+- [`number.decimal\get_uint`](../../docs/core_catalog/bindings/number.lm2#L7150)
 
   **Форма вызова [`mpd_get_uint`](../../docs/core_catalog/bindings/number.lm2#L7150):**
 
   ```lm2
-  number\decimal\mpdecimal\get_uint(input_a input_ctx)
+  number.decimal\mpdecimal\get_uint(input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-278)
@@ -1308,12 +1308,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\getclamp`](../../docs/core_catalog/bindings/number.lm2#L10633)
+- [`number.decimal\getclamp`](../../docs/core_catalog/bindings/number.lm2#L10633)
 
   **Форма вызова [`mpd_getclamp`](../../docs/core_catalog/bindings/number.lm2#L10633):**
 
   ```lm2
-  number\decimal\mpdecimal\getclamp(input_ctx)
+  number.decimal\mpdecimal\getclamp(input_ctx)
   ```
 
   **Реализация C:** [context.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-184)
@@ -1326,12 +1326,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\getcr`](../../docs/core_catalog/bindings/number.lm2#L10639)
+- [`number.decimal\getcr`](../../docs/core_catalog/bindings/number.lm2#L10639)
 
   **Форма вызова [`mpd_getcr`](../../docs/core_catalog/bindings/number.lm2#L10639):**
 
   ```lm2
-  number\decimal\mpdecimal\getcr(input_ctx)
+  number.decimal\mpdecimal\getcr(input_ctx)
   ```
 
   **Реализация C:** [context.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-190)
@@ -1344,12 +1344,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\getemax`](../../docs/core_catalog/bindings/number.lm2#L10669)
+- [`number.decimal\getemax`](../../docs/core_catalog/bindings/number.lm2#L10669)
 
   **Форма вызова [`mpd_getemax`](../../docs/core_catalog/bindings/number.lm2#L10669):**
 
   ```lm2
-  number\decimal\mpdecimal\getemax(input_ctx)
+  number.decimal\mpdecimal\getemax(input_ctx)
   ```
 
   **Реализация C:** [context.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-154)
@@ -1362,12 +1362,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\getemin`](../../docs/core_catalog/bindings/number.lm2#L10675)
+- [`number.decimal\getemin`](../../docs/core_catalog/bindings/number.lm2#L10675)
 
   **Форма вызова [`mpd_getemin`](../../docs/core_catalog/bindings/number.lm2#L10675):**
 
   ```lm2
-  number\decimal\mpdecimal\getemin(input_ctx)
+  number.decimal\mpdecimal\getemin(input_ctx)
   ```
 
   **Реализация C:** [context.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-160)
@@ -1380,12 +1380,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\getprec`](../../docs/core_catalog/bindings/number.lm2#L10681)
+- [`number.decimal\getprec`](../../docs/core_catalog/bindings/number.lm2#L10681)
 
   **Форма вызова [`mpd_getprec`](../../docs/core_catalog/bindings/number.lm2#L10681):**
 
   ```lm2
-  number\decimal\mpdecimal\getprec(input_ctx)
+  number.decimal\mpdecimal\getprec(input_ctx)
   ```
 
   **Реализация C:** [context.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-148)
@@ -1398,12 +1398,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\getround`](../../docs/core_catalog/bindings/number.lm2#L10645)
+- [`number.decimal\getround`](../../docs/core_catalog/bindings/number.lm2#L10645)
 
   **Форма вызова [`mpd_getround`](../../docs/core_catalog/bindings/number.lm2#L10645):**
 
   ```lm2
-  number\decimal\mpdecimal\getround(input_ctx)
+  number.decimal\mpdecimal\getround(input_ctx)
   ```
 
   **Реализация C:** [context.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-166)
@@ -1416,12 +1416,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\getstatus`](../../docs/core_catalog/bindings/number.lm2#L10691)
+- [`number.decimal\getstatus`](../../docs/core_catalog/bindings/number.lm2#L10691)
 
   **Форма вызова [`mpd_getstatus`](../../docs/core_catalog/bindings/number.lm2#L10691):**
 
   ```lm2
-  number\decimal\mpdecimal\getstatus(input_ctx)
+  number.decimal\mpdecimal\getstatus(input_ctx)
   ```
 
   **Реализация C:** [context.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-178)
@@ -1434,12 +1434,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\gettraps`](../../docs/core_catalog/bindings/number.lm2#L10697)
+- [`number.decimal\gettraps`](../../docs/core_catalog/bindings/number.lm2#L10697)
 
   **Форма вызова [`mpd_gettraps`](../../docs/core_catalog/bindings/number.lm2#L10697):**
 
   ```lm2
-  number\decimal\mpdecimal\gettraps(input_ctx)
+  number.decimal\mpdecimal\gettraps(input_ctx)
   ```
 
   **Реализация C:** [context.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-172)
@@ -1452,12 +1452,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\import_u16`](../../docs/core_catalog/bindings/number.lm2#L7523)
+- [`number.decimal\import_u16`](../../docs/core_catalog/bindings/number.lm2#L7523)
 
   **Форма вызова [`mpd_import_u16`](../../docs/core_catalog/bindings/number.lm2#L7523):**
 
   ```lm2
-  number\decimal\mpdecimal\import_u16(input_result input_srcdata input_srclen input_srcsign input_base input_ctx)
+  number.decimal\mpdecimal\import_u16(input_result input_srcdata input_srclen input_srcsign input_base input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-48)
@@ -1470,12 +1470,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\import_u32`](../../docs/core_catalog/bindings/number.lm2#L7570)
+- [`number.decimal\import_u32`](../../docs/core_catalog/bindings/number.lm2#L7570)
 
   **Форма вызова [`mpd_import_u32`](../../docs/core_catalog/bindings/number.lm2#L7570):**
 
   ```lm2
-  number\decimal\mpdecimal\import_u32(input_result input_srcdata input_srclen input_srcsign input_base input_ctx)
+  number.decimal\mpdecimal\import_u32(input_result input_srcdata input_srclen input_srcsign input_base input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-57)
@@ -1488,14 +1488,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\lsnprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6921)
+- [`number.decimal\lsnprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6921)
 
   условия печати в buffer в виде списка
 
   **Форма вызова [`mpd_lsnprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6921):**
 
   ```lm2
-  number\decimal\mpdecimal\lsnprint_flags(input_dest input_nmemb input_flags input_flag_string)
+  number.decimal\mpdecimal\lsnprint_flags(input_dest input_nmemb input_flags input_flag_string)
   ```
 
   **Реализация C:** [io.c:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-1503)
@@ -1508,14 +1508,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\lsnprint_signals`](../../docs/core_catalog/bindings/number.lm2#L6937)
+- [`number.decimal\lsnprint_signals`](../../docs/core_catalog/bindings/number.lm2#L6937)
 
   вывести сигналы в buffer в виде списка
 
   **Форма вызова [`mpd_lsnprint_signals`](../../docs/core_catalog/bindings/number.lm2#L6937):**
 
   ```lm2
-  number\decimal\mpdecimal\lsnprint_signals(input_dest input_nmemb input_flags input_signal_string)
+  number.decimal\mpdecimal\lsnprint_signals(input_dest input_nmemb input_flags input_signal_string)
   ```
 
   **Реализация C:** [io.c:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-1539)
@@ -1528,12 +1528,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\parse_fmt_str`](../../docs/core_catalog/bindings/number.lm2#L7423)
+- [`number.decimal\parse_fmt_str`](../../docs/core_catalog/bindings/number.lm2#L7423)
 
   **Форма вызова [`mpd_parse_fmt_str`](../../docs/core_catalog/bindings/number.lm2#L7423):**
 
   ```lm2
-  number\decimal\mpdecimal\parse_fmt_str(input_spec input_fmt input_caps)
+  number.decimal\mpdecimal\parse_fmt_str(input_spec input_fmt input_caps)
   ```
 
   **Реализация C:** [io.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-790)
@@ -1546,12 +1546,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\print`](../../docs/core_catalog/bindings/number.lm2#L10964)
+- [`number.decimal\print`](../../docs/core_catalog/bindings/number.lm2#L10964)
 
   **Форма вызова [`mpd_print`](../../docs/core_catalog/bindings/number.lm2#L10964):**
 
   ```lm2
-  number\decimal\mpdecimal\print(input_dec)
+  number.decimal\mpdecimal\print(input_dec)
   ```
 
   **Реализация C:** [io.c:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-1598)
@@ -1564,7 +1564,7 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qexport_u16`](../../docs/core_catalog/bindings/number.lm2#L10440)
+- [`number.decimal\qexport_u16`](../../docs/core_catalog/bindings/number.lm2#L10440)
 
   Преобразуйте integer mpd_t в integer множественной точности с основанием <= 2**16. . Наименьшее значащее слово результата — (*rdata)[0].
 
@@ -1573,7 +1573,7 @@
   **Форма вызова [`mpd_qexport_u16`](../../docs/core_catalog/bindings/number.lm2#L10440):**
 
   ```lm2
-  number\decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src input_status)
+  number.decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src input_status)
   ```
 
   <details>
@@ -1596,7 +1596,7 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qexport_u32`](../../docs/core_catalog/bindings/number.lm2#L10485)
+- [`number.decimal\qexport_u32`](../../docs/core_catalog/bindings/number.lm2#L10485)
 
   Преобразуйте integer mpd_t в integer множественной точности с основанием <= UINT32_MAX. Наименее значимое слово результата — (*rdata)[0].
 
@@ -1605,7 +1605,7 @@
   **Форма вызова [`mpd_qexport_u32`](../../docs/core_catalog/bindings/number.lm2#L10485):**
 
   ```lm2
-  number\decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src input_status)
+  number.decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src input_status)
   ```
 
   <details>
@@ -1628,12 +1628,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qformat`](../../docs/core_catalog/bindings/number.lm2#L6956)
+- [`number.decimal\qformat`](../../docs/core_catalog/bindings/number.lm2#L6956)
 
   **Форма вызова [`mpd_qformat`](../../docs/core_catalog/bindings/number.lm2#L6956):**
 
   ```lm2
-  number\decimal\mpdecimal\qformat(input_dec input_fmt input_ctx input_status)
+  number.decimal\mpdecimal\qformat(input_dec input_fmt input_ctx input_status)
   ```
 
   **Реализация C:** [io.c:1413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-1413)
@@ -1646,14 +1646,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qformat_spec`](../../docs/core_catalog/bindings/number.lm2#L7054)
+- [`number.decimal\qformat_spec`](../../docs/core_catalog/bindings/number.lm2#L7054)
 
   Возвращает строковое представление mpd_t, отформатированное в соответствии с 'spec'. Предполагается, что спецификация format действительна. Ошибки memory отображаются как обычно. Эта function работает тихо.
 
   **Форма вызова [`mpd_qformat_spec`](../../docs/core_catalog/bindings/number.lm2#L7054):**
 
   ```lm2
-  number\decimal\mpdecimal\qformat_spec(input_dec input_spec input_ctx input_status)
+  number.decimal\mpdecimal\qformat_spec(input_dec input_spec input_ctx input_status)
   ```
 
   **Реализация C:** [io.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-1256)
@@ -1666,14 +1666,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qget_i32`](../../docs/core_catalog/bindings/number.lm2#L7191)
+- [`number.decimal\qget_i32`](../../docs/core_catalog/bindings/number.lm2#L7191)
 
   спокойно получить int32_t из десятичной дроби
 
   **Форма вызова [`mpd_qget_i32`](../../docs/core_catalog/bindings/number.lm2#L7191):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_i32(input_dec input_status)
+  number.decimal\mpdecimal\qget_i32(input_dec input_status)
   ```
 
   **Реализация C — варианты исходников:** [mpdecimal.c:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1557) · [mpdecimal.c:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1605)
@@ -1686,14 +1686,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qget_i64`](../../docs/core_catalog/bindings/number.lm2#L7205)
+- [`number.decimal\qget_i64`](../../docs/core_catalog/bindings/number.lm2#L7205)
 
   спокойно получить int64_t из десятичной дроби
 
   **Форма вызова [`mpd_qget_i64`](../../docs/core_catalog/bindings/number.lm2#L7205):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_i64(input_dec input_status)
+  number.decimal\mpdecimal\qget_i64(input_dec input_status)
   ```
 
   **Реализация C — варианты исходников:** [mpdecimal.c:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1531) · [mpdecimal.c:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1587)
@@ -1706,14 +1706,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qget_ssize`](../../docs/core_catalog/bindings/number.lm2#L7219)
+- [`number.decimal\qget_ssize`](../../docs/core_catalog/bindings/number.lm2#L7219)
 
   спокойно получить integer type C из mpd_t
 
   **Форма вызова [`mpd_qget_ssize`](../../docs/core_catalog/bindings/number.lm2#L7219):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_ssize(input_dec input_status)
+  number.decimal\mpdecimal\qget_ssize(input_dec input_status)
   ```
 
   <details>
@@ -1733,14 +1733,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qget_u32`](../../docs/core_catalog/bindings/number.lm2#L7256)
+- [`number.decimal\qget_u32`](../../docs/core_catalog/bindings/number.lm2#L7256)
 
   спокойно получить uint32_t из десятичной дроби
 
   **Форма вызова [`mpd_qget_u32`](../../docs/core_catalog/bindings/number.lm2#L7256):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_u32(input_dec input_status)
+  number.decimal\mpdecimal\qget_u32(input_dec input_status)
   ```
 
   **Реализация C — варианты исходников:** [mpdecimal.c:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1538) · [mpdecimal.c:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1598)
@@ -1753,14 +1753,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qget_u64`](../../docs/core_catalog/bindings/number.lm2#L7270)
+- [`number.decimal\qget_u64`](../../docs/core_catalog/bindings/number.lm2#L7270)
 
   спокойно получить uint64_t из десятичной дроби
 
   **Форма вызова [`mpd_qget_u64`](../../docs/core_catalog/bindings/number.lm2#L7270):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_u64(input_dec input_status)
+  number.decimal\mpdecimal\qget_u64(input_dec input_status)
   ```
 
   **Реализация C — варианты исходников:** [mpdecimal.c:1524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1524) · [mpdecimal.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1577)
@@ -1773,14 +1773,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qget_uint`](../../docs/core_catalog/bindings/number.lm2#L7242)
+- [`number.decimal\qget_uint`](../../docs/core_catalog/bindings/number.lm2#L7242)
 
   Устанавливает Invalid_operation для: - специальных чисел - отрицательных чисел (кроме отрицательного нуля) - нецелых чисел - переполнения
 
   **Форма вызова [`mpd_qget_uint`](../../docs/core_catalog/bindings/number.lm2#L7242):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_uint(input_dec input_status)
+  number.decimal\mpdecimal\qget_uint(input_dec input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1398)
@@ -1793,14 +1793,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qimport_u16`](../../docs/core_catalog/bindings/number.lm2#L7502)
+- [`number.decimal\qimport_u16`](../../docs/core_catalog/bindings/number.lm2#L7502)
 
   Преобразует integer множественной точности с основанием <= UINT16_MAX+1  в mpd_t. Наименее значимое слово источника — srcdata[0].
 
   **Форма вызова [`mpd_qimport_u16`](../../docs/core_catalog/bindings/number.lm2#L7502):**
 
   ```lm2
-  number\decimal\mpdecimal\qimport_u16(input_result input_srcdata input_srclen input_srcsign input_srcbase input_ctx input_status)
+  number.decimal\mpdecimal\qimport_u16(input_result input_srcdata input_srclen input_srcsign input_srcbase input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:8684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-8684)
@@ -1813,14 +1813,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qimport_u32`](../../docs/core_catalog/bindings/number.lm2#L7549)
+- [`number.decimal\qimport_u32`](../../docs/core_catalog/bindings/number.lm2#L7549)
 
   Преобразует integer множественной точности с основанием <= UINT32_MAX в mpd_t. Наименее значимое слово источника — srcdata[0].
 
   **Форма вызова [`mpd_qimport_u32`](../../docs/core_catalog/bindings/number.lm2#L7549):**
 
   ```lm2
-  number\decimal\mpdecimal\qimport_u32(input_result input_srcdata input_srclen input_srcsign input_srcbase input_ctx input_status)
+  number.decimal\mpdecimal\qimport_u32(input_result input_srcdata input_srclen input_srcsign input_srcbase input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:8738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-8738)
@@ -1833,12 +1833,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qround_to_int`](../../docs/core_catalog/bindings/number.lm2#L8793)
+- [`number.decimal\qround_to_int`](../../docs/core_catalog/bindings/number.lm2#L8793)
 
   **Форма вызова [`mpd_qround_to_int`](../../docs/core_catalog/bindings/number.lm2#L8793):**
 
   ```lm2
-  number\decimal\mpdecimal\qround_to_int(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qround_to_int(input_result input_a input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:7483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-7483)
@@ -1851,12 +1851,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qround_to_intx`](../../docs/core_catalog/bindings/number.lm2#L8805)
+- [`number.decimal\qround_to_intx`](../../docs/core_catalog/bindings/number.lm2#L8805)
 
   **Форма вызова [`mpd_qround_to_intx`](../../docs/core_catalog/bindings/number.lm2#L8805):**
 
   ```lm2
-  number\decimal\mpdecimal\qround_to_intx(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qround_to_intx(input_result input_a input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:7476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-7476)
@@ -1869,14 +1869,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qset_i32`](../../docs/core_catalog/bindings/number.lm2#L7589)
+- [`number.decimal\qset_i32`](../../docs/core_catalog/bindings/number.lm2#L7589)
 
   спокойно установите десятичную дробь из int32_t
 
   **Форма вызова [`mpd_qset_i32`](../../docs/core_catalog/bindings/number.lm2#L7589):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_i32(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qset_i32(input_result input_a input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1183)
@@ -1889,14 +1889,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qset_i64`](../../docs/core_catalog/bindings/number.lm2#L7646)
+- [`number.decimal\qset_i64`](../../docs/core_catalog/bindings/number.lm2#L7646)
 
   спокойно установите десятичную дробь из int64_t
 
   **Форма вызова [`mpd_qset_i64`](../../docs/core_catalog/bindings/number.lm2#L7646):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_i64(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qset_i64(input_result input_a input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1262)
@@ -1909,14 +1909,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qset_i64_exact`](../../docs/core_catalog/bindings/number.lm2#L7700)
+- [`number.decimal\qset_i64_exact`](../../docs/core_catalog/bindings/number.lm2#L7700)
 
   спокойно установите десятичную дробь из int64_t, используйте maxcontext для преобразования
 
   **Форма вызова [`mpd_qset_i64_exact`](../../docs/core_catalog/bindings/number.lm2#L7700):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_i64_exact(input_result input_a input_status)
+  number.decimal\mpdecimal\qset_i64_exact(input_result input_a input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1274)
@@ -1929,14 +1929,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7734)
+- [`number.decimal\qset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7734)
 
   спокойно присвойте integer type C mpd_t
 
   **Форма вызова [`mpd_qset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7734):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_ssize(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qset_ssize(input_result input_a input_ctx input_status)
   ```
 
   <details>
@@ -1956,14 +1956,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qset_string`](../../docs/core_catalog/bindings/number.lm2#L7443)
+- [`number.decimal\qset_string`](../../docs/core_catalog/bindings/number.lm2#L7443)
 
   присвоение из string
 
   **Форма вызова [`mpd_qset_string`](../../docs/core_catalog/bindings/number.lm2#L7443):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_string(input_dec input_s input_ctx input_status)
+  number.decimal\mpdecimal\qset_string(input_dec input_s input_ctx input_status)
   ```
 
   <details>
@@ -1983,14 +1983,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qset_string_exact`](../../docs/core_catalog/bindings/number.lm2#L7476)
+- [`number.decimal\qset_string_exact`](../../docs/core_catalog/bindings/number.lm2#L7476)
 
   преобразовать string символов в десятичную дробь, использовать maxcontext для преобразования
 
   **Форма вызова [`mpd_qset_string_exact`](../../docs/core_catalog/bindings/number.lm2#L7476):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_string_exact(input_dec input_s input_status)
+  number.decimal\mpdecimal\qset_string_exact(input_dec input_s input_status)
   ```
 
   **Реализация C:** [io.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-330)
@@ -2003,14 +2003,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qset_u32`](../../docs/core_catalog/bindings/number.lm2#L10193)
+- [`number.decimal\qset_u32`](../../docs/core_catalog/bindings/number.lm2#L10193)
 
   спокойно установите десятичную дробь из uint32_t
 
   **Форма вызова [`mpd_qset_u32`](../../docs/core_catalog/bindings/number.lm2#L10193):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_u32(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qset_u32(input_result input_a input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1191)
@@ -2023,14 +2023,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qset_u64`](../../docs/core_catalog/bindings/number.lm2#L10267)
+- [`number.decimal\qset_u64`](../../docs/core_catalog/bindings/number.lm2#L10267)
 
   спокойно установите десятичную дробь из uint64_t
 
   **Форма вызова [`mpd_qset_u64`](../../docs/core_catalog/bindings/number.lm2#L10267):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_u64(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qset_u64(input_result input_a input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1295)
@@ -2043,14 +2043,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qset_u64_exact`](../../docs/core_catalog/bindings/number.lm2#L10321)
+- [`number.decimal\qset_u64_exact`](../../docs/core_catalog/bindings/number.lm2#L10321)
 
   спокойно установите десятичную дробь из uint64_t, используйте maxcontext для преобразования
 
   **Форма вызова [`mpd_qset_u64_exact`](../../docs/core_catalog/bindings/number.lm2#L10321):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_u64_exact(input_result input_a input_status)
+  number.decimal\mpdecimal\qset_u64_exact(input_result input_a input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1307)
@@ -2063,14 +2063,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qset_uint`](../../docs/core_catalog/bindings/number.lm2#L7860)
+- [`number.decimal\qset_uint`](../../docs/core_catalog/bindings/number.lm2#L7860)
 
   спокойно установите десятичную дробь из mpd_uint_t
 
   **Форма вызова [`mpd_qset_uint`](../../docs/core_catalog/bindings/number.lm2#L7860):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_uint(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qset_uint(input_result input_a input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1174)
@@ -2083,12 +2083,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsetclamp`](../../docs/core_catalog/bindings/number.lm2#L7309)
+- [`number.decimal\qsetclamp`](../../docs/core_catalog/bindings/number.lm2#L7309)
 
   **Форма вызова [`mpd_qsetclamp`](../../docs/core_catalog/bindings/number.lm2#L7309):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetclamp(input_ctx input_c)
+  number.decimal\mpdecimal\qsetclamp(input_ctx input_c)
   ```
 
   **Реализация C:** [context.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-257)
@@ -2101,12 +2101,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsetcr`](../../docs/core_catalog/bindings/number.lm2#L7316)
+- [`number.decimal\qsetcr`](../../docs/core_catalog/bindings/number.lm2#L7316)
 
   **Форма вызова [`mpd_qsetcr`](../../docs/core_catalog/bindings/number.lm2#L7316):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetcr(input_ctx input_c)
+  number.decimal\mpdecimal\qsetcr(input_ctx input_c)
   ```
 
   **Реализация C:** [context.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-267)
@@ -2119,12 +2119,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsetemax`](../../docs/core_catalog/bindings/number.lm2#L7341)
+- [`number.decimal\qsetemax`](../../docs/core_catalog/bindings/number.lm2#L7341)
 
   **Форма вызова [`mpd_qsetemax`](../../docs/core_catalog/bindings/number.lm2#L7341):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetemax(input_ctx input_emax)
+  number.decimal\mpdecimal\qsetemax(input_ctx input_emax)
   ```
 
   **Реализация C:** [context.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-207)
@@ -2137,12 +2137,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsetemin`](../../docs/core_catalog/bindings/number.lm2#L7353)
+- [`number.decimal\qsetemin`](../../docs/core_catalog/bindings/number.lm2#L7353)
 
   **Форма вызова [`mpd_qsetemin`](../../docs/core_catalog/bindings/number.lm2#L7353):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetemin(input_ctx input_emin)
+  number.decimal\mpdecimal\qsetemin(input_ctx input_emin)
   ```
 
   **Реализация C:** [context.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-217)
@@ -2155,12 +2155,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsetprec`](../../docs/core_catalog/bindings/number.lm2#L7365)
+- [`number.decimal\qsetprec`](../../docs/core_catalog/bindings/number.lm2#L7365)
 
   **Форма вызова [`mpd_qsetprec`](../../docs/core_catalog/bindings/number.lm2#L7365):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetprec(input_ctx input_prec)
+  number.decimal\mpdecimal\qsetprec(input_ctx input_prec)
   ```
 
   **Реализация C:** [context.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-197)
@@ -2173,12 +2173,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsetround`](../../docs/core_catalog/bindings/number.lm2#L7328)
+- [`number.decimal\qsetround`](../../docs/core_catalog/bindings/number.lm2#L7328)
 
   **Форма вызова [`mpd_qsetround`](../../docs/core_catalog/bindings/number.lm2#L7328):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetround(input_ctx input_newround)
+  number.decimal\mpdecimal\qsetround(input_ctx input_newround)
   ```
 
   **Реализация C:** [context.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-227)
@@ -2191,12 +2191,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsetstatus`](../../docs/core_catalog/bindings/number.lm2#L7389)
+- [`number.decimal\qsetstatus`](../../docs/core_catalog/bindings/number.lm2#L7389)
 
   **Форма вызова [`mpd_qsetstatus`](../../docs/core_catalog/bindings/number.lm2#L7389):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetstatus(input_ctx input_flags)
+  number.decimal\mpdecimal\qsetstatus(input_ctx input_flags)
   ```
 
   **Реализация C:** [context.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-247)
@@ -2209,12 +2209,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsettraps`](../../docs/core_catalog/bindings/number.lm2#L7396)
+- [`number.decimal\qsettraps`](../../docs/core_catalog/bindings/number.lm2#L7396)
 
   **Форма вызова [`mpd_qsettraps`](../../docs/core_catalog/bindings/number.lm2#L7396):**
 
   ```lm2
-  number\decimal\mpdecimal\qsettraps(input_ctx input_flags)
+  number.decimal\mpdecimal\qsettraps(input_ctx input_flags)
   ```
 
   **Реализация C:** [context.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-237)
@@ -2227,14 +2227,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsset_i32`](../../docs/core_catalog/bindings/number.lm2#L7602)
+- [`number.decimal\qsset_i32`](../../docs/core_catalog/bindings/number.lm2#L7602)
 
   спокойно установите статическую десятичную дробь из int32_t
 
   **Форма вызова [`mpd_qsset_i32`](../../docs/core_catalog/bindings/number.lm2#L7602):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_i32(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsset_i32(input_result input_a input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1131)
@@ -2247,14 +2247,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsset_i64`](../../docs/core_catalog/bindings/number.lm2#L7659)
+- [`number.decimal\qsset_i64`](../../docs/core_catalog/bindings/number.lm2#L7659)
 
   спокойно установите статическую десятичную дробь из int64_t
 
   **Форма вызова [`mpd_qsset_i64`](../../docs/core_catalog/bindings/number.lm2#L7659):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_i64(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsset_i64(input_result input_a input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1148)
@@ -2267,14 +2267,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7747)
+- [`number.decimal\qsset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7747)
 
   спокойно присвойте integer type C mpd_t со статическим коэффициентом
 
   **Форма вызова [`mpd_qsset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7747):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_ssize(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsset_ssize(input_result input_a input_ctx input_status)
   ```
 
   <details>
@@ -2294,14 +2294,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsset_u32`](../../docs/core_catalog/bindings/number.lm2#L10206)
+- [`number.decimal\qsset_u32`](../../docs/core_catalog/bindings/number.lm2#L10206)
 
   спокойно установите статическую десятичную дробь из uint32_t
 
   **Форма вызова [`mpd_qsset_u32`](../../docs/core_catalog/bindings/number.lm2#L10206):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_u32(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsset_u32(input_result input_a input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1139)
@@ -2314,14 +2314,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsset_u64`](../../docs/core_catalog/bindings/number.lm2#L10280)
+- [`number.decimal\qsset_u64`](../../docs/core_catalog/bindings/number.lm2#L10280)
 
   спокойно установите статическую десятичную дробь из uint64_t
 
   **Форма вызова [`mpd_qsset_u64`](../../docs/core_catalog/bindings/number.lm2#L10280):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_u64(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsset_u64(input_result input_a input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1156)
@@ -2334,14 +2334,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\qsset_uint`](../../docs/core_catalog/bindings/number.lm2#L7873)
+- [`number.decimal\qsset_uint`](../../docs/core_catalog/bindings/number.lm2#L7873)
 
   спокойно установите статическую десятичную дробь из mpd_uint_t
 
   **Форма вызова [`mpd_qsset_uint`](../../docs/core_catalog/bindings/number.lm2#L7873):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_uint(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsset_uint(input_result input_a input_ctx input_status)
   ```
 
   **Реализация C:** [mpdecimal.c:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1122)
@@ -2354,12 +2354,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\round_to_int`](../../docs/core_catalog/bindings/number.lm2#L9806)
+- [`number.decimal\round_to_int`](../../docs/core_catalog/bindings/number.lm2#L9806)
 
   **Форма вызова [`mpd_round_to_int`](../../docs/core_catalog/bindings/number.lm2#L9806):**
 
   ```lm2
-  number\decimal\mpdecimal\round_to_int(input_result input_a input_ctx)
+  number.decimal\mpdecimal\round_to_int(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-921)
@@ -2372,12 +2372,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\round_to_intx`](../../docs/core_catalog/bindings/number.lm2#L9816)
+- [`number.decimal\round_to_intx`](../../docs/core_catalog/bindings/number.lm2#L9816)
 
   **Форма вызова [`mpd_round_to_intx`](../../docs/core_catalog/bindings/number.lm2#L9816):**
 
   ```lm2
-  number\decimal\mpdecimal\round_to_intx(input_result input_a input_ctx)
+  number.decimal\mpdecimal\round_to_intx(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-913)
@@ -2390,14 +2390,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_const_data`](../../docs/core_catalog/bindings/number.lm2#L11054)
+- [`number.decimal\set_const_data`](../../docs/core_catalog/bindings/number.lm2#L11054)
 
   Установить данные в константу
 
   **Форма вызова [`mpd_set_const_data`](../../docs/core_catalog/bindings/number.lm2#L11054):**
 
   ```lm2
-  number\decimal\mpdecimal\set_const_data(input_result)
+  number.decimal\mpdecimal\set_const_data(input_result)
   ```
 
   **Реализация C:** [mpdecimal.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-717)
@@ -2410,14 +2410,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_dynamic`](../../docs/core_catalog/bindings/number.lm2#L11061)
+- [`number.decimal\set_dynamic`](../../docs/core_catalog/bindings/number.lm2#L11061)
 
   Установить динамический
 
   **Форма вызова [`mpd_set_dynamic`](../../docs/core_catalog/bindings/number.lm2#L11061):**
 
   ```lm2
-  number\decimal\mpdecimal\set_dynamic(input_result)
+  number.decimal\mpdecimal\set_dynamic(input_result)
   ```
 
   **Реализация C:** [mpdecimal.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-680)
@@ -2430,14 +2430,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_dynamic_data`](../../docs/core_catalog/bindings/number.lm2#L11068)
+- [`number.decimal\set_dynamic_data`](../../docs/core_catalog/bindings/number.lm2#L11068)
 
   Установите динамические данные
 
   **Форма вызова [`mpd_set_dynamic_data`](../../docs/core_catalog/bindings/number.lm2#L11068):**
 
   ```lm2
-  number\decimal\mpdecimal\set_dynamic_data(input_result)
+  number.decimal\mpdecimal\set_dynamic_data(input_result)
   ```
 
   **Реализация C:** [mpdecimal.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-694)
@@ -2450,14 +2450,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_flags`](../../docs/core_catalog/bindings/number.lm2#L10334)
+- [`number.decimal\set_flags`](../../docs/core_catalog/bindings/number.lm2#L10334)
 
   Установите flag, сохраняющие атрибуты memory.
 
   **Форма вызова [`mpd_set_flags`](../../docs/core_catalog/bindings/number.lm2#L10334):**
 
   ```lm2
-  number\decimal\mpdecimal\set_flags(input_result input_flags)
+  number.decimal\mpdecimal\set_flags(input_result input_flags)
   ```
 
   **Реализация C:** [mpdecimal.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-732)
@@ -2470,12 +2470,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_i32`](../../docs/core_catalog/bindings/number.lm2#L7617)
+- [`number.decimal\set_i32`](../../docs/core_catalog/bindings/number.lm2#L7617)
 
   **Форма вызова [`mpd_set_i32`](../../docs/core_catalog/bindings/number.lm2#L7617):**
 
   ```lm2
-  number\decimal\mpdecimal\set_i32(input_result input_a input_ctx)
+  number.decimal\mpdecimal\set_i32(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-197)
@@ -2488,12 +2488,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_i64`](../../docs/core_catalog/bindings/number.lm2#L7674)
+- [`number.decimal\set_i64`](../../docs/core_catalog/bindings/number.lm2#L7674)
 
   **Форма вызова [`mpd_set_i64`](../../docs/core_catalog/bindings/number.lm2#L7674):**
 
   ```lm2
-  number\decimal\mpdecimal\set_i64(input_result input_a input_ctx)
+  number.decimal\mpdecimal\set_i64(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-206)
@@ -2506,14 +2506,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_infinity`](../../docs/core_catalog/bindings/number.lm2#L11075)
+- [`number.decimal\set_infinity`](../../docs/core_catalog/bindings/number.lm2#L11075)
 
   Установить бесконечность
 
   **Форма вызова [`mpd_set_infinity`](../../docs/core_catalog/bindings/number.lm2#L11075):**
 
   ```lm2
-  number\decimal\mpdecimal\set_infinity(input_result)
+  number.decimal\mpdecimal\set_infinity(input_result)
   ```
 
   **Реализация C:** [mpdecimal.c:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-642)
@@ -2526,14 +2526,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_negative`](../../docs/core_catalog/bindings/number.lm2#L11082)
+- [`number.decimal\set_negative`](../../docs/core_catalog/bindings/number.lm2#L11082)
 
   Установить на отрицательный
 
   **Форма вызова [`mpd_set_negative`](../../docs/core_catalog/bindings/number.lm2#L11082):**
 
   ```lm2
-  number\decimal\mpdecimal\set_negative(input_result)
+  number.decimal\mpdecimal\set_negative(input_result)
   ```
 
   **Реализация C:** [mpdecimal.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-666)
@@ -2546,14 +2546,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_positive`](../../docs/core_catalog/bindings/number.lm2#L11089)
+- [`number.decimal\set_positive`](../../docs/core_catalog/bindings/number.lm2#L11089)
 
   Настройтесь на позитив
 
   **Форма вызова [`mpd_set_positive`](../../docs/core_catalog/bindings/number.lm2#L11089):**
 
   ```lm2
-  number\decimal\mpdecimal\set_positive(input_result)
+  number.decimal\mpdecimal\set_positive(input_result)
   ```
 
   **Реализация C:** [mpdecimal.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-673)
@@ -2566,14 +2566,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_qnan`](../../docs/core_catalog/bindings/number.lm2#L11096)
+- [`number.decimal\set_qnan`](../../docs/core_catalog/bindings/number.lm2#L11096)
 
   Установить qNaN
 
   **Форма вызова [`mpd_set_qnan`](../../docs/core_catalog/bindings/number.lm2#L11096):**
 
   ```lm2
-  number\decimal\mpdecimal\set_qnan(input_result)
+  number.decimal\mpdecimal\set_qnan(input_result)
   ```
 
   **Реализация C:** [mpdecimal.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-650)
@@ -2586,14 +2586,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_shared_data`](../../docs/core_catalog/bindings/number.lm2#L11103)
+- [`number.decimal\set_shared_data`](../../docs/core_catalog/bindings/number.lm2#L11103)
 
   Сделать данные общими
 
   **Форма вызова [`mpd_set_shared_data`](../../docs/core_catalog/bindings/number.lm2#L11103):**
 
   ```lm2
-  number\decimal\mpdecimal\set_shared_data(input_result)
+  number.decimal\mpdecimal\set_shared_data(input_result)
   ```
 
   **Реализация C:** [mpdecimal.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-709)
@@ -2606,14 +2606,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_sign`](../../docs/core_catalog/bindings/number.lm2#L10346)
+- [`number.decimal\set_sign`](../../docs/core_catalog/bindings/number.lm2#L10346)
 
   Установить знак
 
   **Форма вызова [`mpd_set_sign`](../../docs/core_catalog/bindings/number.lm2#L10346):**
 
   ```lm2
-  number\decimal\mpdecimal\set_sign(input_result input_sign)
+  number.decimal\mpdecimal\set_sign(input_result input_sign)
   ```
 
   **Реализация C:** [mpdecimal.c:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-624)
@@ -2626,14 +2626,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_snan`](../../docs/core_catalog/bindings/number.lm2#L11110)
+- [`number.decimal\set_snan`](../../docs/core_catalog/bindings/number.lm2#L11110)
 
   Установить sNaN
 
   **Форма вызова [`mpd_set_snan`](../../docs/core_catalog/bindings/number.lm2#L11110):**
 
   ```lm2
-  number\decimal\mpdecimal\set_snan(input_result)
+  number.decimal\mpdecimal\set_snan(input_result)
   ```
 
   **Реализация C:** [mpdecimal.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-658)
@@ -2646,14 +2646,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_ssize`](../../docs/core_catalog/bindings/number.lm2#L7763)
+- [`number.decimal\set_ssize`](../../docs/core_catalog/bindings/number.lm2#L7763)
 
   установить mpd из integer со знаком
 
   **Форма вызова [`mpd_set_ssize`](../../docs/core_catalog/bindings/number.lm2#L7763):**
 
   ```lm2
-  number\decimal\mpdecimal\set_ssize(input_result input_a input_ctx)
+  number.decimal\mpdecimal\set_ssize(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-189)
@@ -2666,14 +2666,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_static`](../../docs/core_catalog/bindings/number.lm2#L11117)
+- [`number.decimal\set_static`](../../docs/core_catalog/bindings/number.lm2#L11117)
 
   Статический
 
   **Форма вызова [`mpd_set_static`](../../docs/core_catalog/bindings/number.lm2#L11117):**
 
   ```lm2
-  number\decimal\mpdecimal\set_static(input_result)
+  number.decimal\mpdecimal\set_static(input_result)
   ```
 
   **Реализация C:** [mpdecimal.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-687)
@@ -2686,14 +2686,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_static_data`](../../docs/core_catalog/bindings/number.lm2#L11124)
+- [`number.decimal\set_static_data`](../../docs/core_catalog/bindings/number.lm2#L11124)
 
   Установить статические данные
 
   **Форма вызова [`mpd_set_static_data`](../../docs/core_catalog/bindings/number.lm2#L11124):**
 
   ```lm2
-  number\decimal\mpdecimal\set_static_data(input_result)
+  number.decimal\mpdecimal\set_static_data(input_result)
   ```
 
   **Реализация C:** [mpdecimal.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-701)
@@ -2706,12 +2706,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_string`](../../docs/core_catalog/bindings/number.lm2#L7459)
+- [`number.decimal\set_string`](../../docs/core_catalog/bindings/number.lm2#L7459)
 
   **Форма вызова [`mpd_set_string`](../../docs/core_catalog/bindings/number.lm2#L7459):**
 
   ```lm2
-  number\decimal\mpdecimal\set_string(input_result input_s input_ctx)
+  number.decimal\mpdecimal\set_string(input_result input_s input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-118)
@@ -2724,12 +2724,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_u32`](../../docs/core_catalog/bindings/number.lm2#L10221)
+- [`number.decimal\set_u32`](../../docs/core_catalog/bindings/number.lm2#L10221)
 
   **Форма вызова [`mpd_set_u32`](../../docs/core_catalog/bindings/number.lm2#L10221):**
 
   ```lm2
-  number\decimal\mpdecimal\set_u32(input_result input_a input_ctx)
+  number.decimal\mpdecimal\set_u32(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-224)
@@ -2742,12 +2742,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_u64`](../../docs/core_catalog/bindings/number.lm2#L10295)
+- [`number.decimal\set_u64`](../../docs/core_catalog/bindings/number.lm2#L10295)
 
   **Форма вызова [`mpd_set_u64`](../../docs/core_catalog/bindings/number.lm2#L10295):**
 
   ```lm2
-  number\decimal\mpdecimal\set_u64(input_result input_a input_ctx)
+  number.decimal\mpdecimal\set_u64(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-233)
@@ -2760,14 +2760,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\set_uint`](../../docs/core_catalog/bindings/number.lm2#L7889)
+- [`number.decimal\set_uint`](../../docs/core_catalog/bindings/number.lm2#L7889)
 
   установить mpd из unsigned integer
 
   **Форма вызова [`mpd_set_uint`](../../docs/core_catalog/bindings/number.lm2#L7889):**
 
   ```lm2
-  number\decimal\mpdecimal\set_uint(input_result input_a input_ctx)
+  number.decimal\mpdecimal\set_uint(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-216)
@@ -2780,14 +2780,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\setdigits`](../../docs/core_catalog/bindings/number.lm2#L11131)
+- [`number.decimal\setdigits`](../../docs/core_catalog/bindings/number.lm2#L11131)
 
   установить количество десятичных цифр в коэффициенте
 
   **Форма вызова [`mpd_setdigits`](../../docs/core_catalog/bindings/number.lm2#L11131):**
 
   ```lm2
-  number\decimal\mpdecimal\setdigits(input_result)
+  number.decimal\mpdecimal\setdigits(input_result)
   ```
 
   <details>
@@ -2807,14 +2807,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\seterror`](../../docs/core_catalog/bindings/number.lm2#L10248)
+- [`number.decimal\seterror`](../../docs/core_catalog/bindings/number.lm2#L10248)
 
   установлен в NaN с flag ошибок
 
   **Форма вызова [`mpd_seterror`](../../docs/core_catalog/bindings/number.lm2#L10248):**
 
   ```lm2
-  number\decimal\mpdecimal\seterror(input_result input_flags input_status)
+  number.decimal\mpdecimal\seterror(input_result input_flags input_status)
   ```
 
   <details>
@@ -2834,14 +2834,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\setminalloc`](../../docs/core_catalog/bindings/number.lm2#L10548)
+- [`number.decimal\setminalloc`](../../docs/core_catalog/bindings/number.lm2#L10548)
 
   Установите гарантированное минимальное количество слов-коэффициентов. function можно использовать один раз при запуске программы. Установка MPD_MINALLOC значений, выходящих за пределы допустимого диапазона, является катастрофической ошибкой, поэтому в этом случае function завершается, а не полагается на то, что пользователь проверит return value.
 
   **Форма вызова [`mpd_setminalloc`](../../docs/core_catalog/bindings/number.lm2#L10548):**
 
   ```lm2
-  number\decimal\mpdecimal\setminalloc(input_n)
+  number.decimal\mpdecimal\setminalloc(input_n)
   ```
 
   **Реализация C:** [context.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=ru#line-50)
@@ -2854,14 +2854,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\setspecial`](../../docs/core_catalog/bindings/number.lm2#L10360)
+- [`number.decimal\setspecial`](../../docs/core_catalog/bindings/number.lm2#L10360)
 
   установить специальное значение со знаком и type
 
   **Форма вызова [`mpd_setspecial`](../../docs/core_catalog/bindings/number.lm2#L10360):**
 
   ```lm2
-  number\decimal\mpdecimal\setspecial(input_result input_sign input_type)
+  number.decimal\mpdecimal\setspecial(input_result input_sign input_type)
   ```
 
   <details>
@@ -2881,14 +2881,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\snprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6904)
+- [`number.decimal\snprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6904)
 
   условия печати в buffer, разделенные пробелами
 
   **Форма вызова [`mpd_snprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6904):**
 
   ```lm2
-  number\decimal\mpdecimal\snprint_flags(input_dest input_nmemb input_flags)
+  number.decimal\mpdecimal\snprint_flags(input_dest input_nmemb input_flags)
   ```
 
   **Реализация C:** [io.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-1478)
@@ -2901,12 +2901,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\sset_i32`](../../docs/core_catalog/bindings/number.lm2#L7627)
+- [`number.decimal\sset_i32`](../../docs/core_catalog/bindings/number.lm2#L7627)
 
   **Форма вызова [`mpd_sset_i32`](../../docs/core_catalog/bindings/number.lm2#L7627):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_i32(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sset_i32(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-143)
@@ -2919,12 +2919,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\sset_i64`](../../docs/core_catalog/bindings/number.lm2#L7684)
+- [`number.decimal\sset_i64`](../../docs/core_catalog/bindings/number.lm2#L7684)
 
   **Форма вызова [`mpd_sset_i64`](../../docs/core_catalog/bindings/number.lm2#L7684):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_i64(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sset_i64(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-152)
@@ -2937,14 +2937,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\sset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7774)
+- [`number.decimal\sset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7774)
 
   установить статический mpd из integer со знаком
 
   **Форма вызова [`mpd_sset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7774):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_ssize(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sset_ssize(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-135)
@@ -2957,12 +2957,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\sset_u32`](../../docs/core_catalog/bindings/number.lm2#L10231)
+- [`number.decimal\sset_u32`](../../docs/core_catalog/bindings/number.lm2#L10231)
 
   **Форма вызова [`mpd_sset_u32`](../../docs/core_catalog/bindings/number.lm2#L10231):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_u32(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sset_u32(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-170)
@@ -2975,12 +2975,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\sset_u64`](../../docs/core_catalog/bindings/number.lm2#L10305)
+- [`number.decimal\sset_u64`](../../docs/core_catalog/bindings/number.lm2#L10305)
 
   **Форма вызова [`mpd_sset_u64`](../../docs/core_catalog/bindings/number.lm2#L10305):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_u64(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sset_u64(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-179)
@@ -2993,14 +2993,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\sset_uint`](../../docs/core_catalog/bindings/number.lm2#L7900)
+- [`number.decimal\sset_uint`](../../docs/core_catalog/bindings/number.lm2#L7900)
 
   установить статический mpd из unsigned integer
 
   **Форма вызова [`mpd_sset_uint`](../../docs/core_catalog/bindings/number.lm2#L7900):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_uint(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sset_uint(input_result input_a input_ctx)
   ```
 
   **Реализация C:** [mpsignal.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=ru#line-162)
@@ -3013,12 +3013,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\to_eng`](../../docs/core_catalog/bindings/number.lm2#L6986)
+- [`number.decimal\to_eng`](../../docs/core_catalog/bindings/number.lm2#L6986)
 
   **Форма вызова [`mpd_to_eng`](../../docs/core_catalog/bindings/number.lm2#L6986):**
 
   ```lm2
-  number\decimal\mpdecimal\to_eng(input_dec input_fmt)
+  number.decimal\mpdecimal\to_eng(input_dec input_fmt)
   ```
 
   **Реализация C:** [io.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-660)
@@ -3031,12 +3031,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\to_eng_size`](../../docs/core_catalog/bindings/number.lm2#L10387)
+- [`number.decimal\to_eng_size`](../../docs/core_catalog/bindings/number.lm2#L10387)
 
   **Форма вызова [`mpd_to_eng_size`](../../docs/core_catalog/bindings/number.lm2#L10387):**
 
   ```lm2
-  number\decimal\mpdecimal\to_eng_size(input_res input_dec input_fmt)
+  number.decimal\mpdecimal\to_eng_size(input_res input_dec input_fmt)
   ```
 
   **Реализация C:** [io.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-680)
@@ -3049,14 +3049,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\to_sci`](../../docs/core_catalog/bindings/number.lm2#L6994)
+- [`number.decimal\to_sci`](../../docs/core_catalog/bindings/number.lm2#L6994)
 
   вывод в string
 
   **Форма вызова [`mpd_to_sci`](../../docs/core_catalog/bindings/number.lm2#L6994):**
 
   ```lm2
-  number\decimal\mpdecimal\to_sci(input_dec input_fmt)
+  number.decimal\mpdecimal\to_sci(input_dec input_fmt)
   ```
 
   **Реализация C:** [io.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-649)
@@ -3069,12 +3069,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\to_sci_size`](../../docs/core_catalog/bindings/number.lm2#L10395)
+- [`number.decimal\to_sci_size`](../../docs/core_catalog/bindings/number.lm2#L10395)
 
   **Форма вызова [`mpd_to_sci_size`](../../docs/core_catalog/bindings/number.lm2#L10395):**
 
   ```lm2
-  number\decimal\mpdecimal\to_sci_size(input_res input_dec input_fmt)
+  number.decimal\mpdecimal\to_sci_size(input_res input_dec input_fmt)
   ```
 
   **Реализация C:** [io.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-671)
@@ -3095,12 +3095,12 @@
 | `arg1`, `arg2` | В `From*` `arg1` — число назначения, `arg2` — исходная строка/число. В `ToString`/`ToEngString` `arg1` — исходное число, `arg2` — выходной текстовый буфер. |
 | `arg3`, `arg4` | Дополнительные параметры представления: контекст/округление либо массив цифр для BCD/packed-форм согласно точной сигнатуре adapter. |
 
-- [`number\decimal\decQuadClassString`](../../docs/core_catalog/bindings/number.lm2#L6110)
+- [`number.decimal\decQuadClassString`](../../docs/core_catalog/bindings/number.lm2#L6110)
 
   **Форма вызова [`decQuadClassString`](../../docs/core_catalog/bindings/number.lm2#L6110):**
 
   ```lm2
-  number\decimal\decnumber\decQuadClassString(input_arg1)
+  number.decimal\decnumber\decQuadClassString(input_arg1)
   ```
 
   **Реализация C:** [decBasic.c:1653 (decFloatClassString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-1653)
@@ -3113,14 +3113,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5304)
+- [`number.decimal\decQuadFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5304)
 
   Утилиты и конвертации, экстракторы и т.д.)
 
   **Форма вызова [`decQuadFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5304):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [decCommon.c:577 (decFloatFromBCD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-577)
@@ -3133,12 +3133,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadFromInt32`](../../docs/core_catalog/bindings/number.lm2#L5256)
+- [`number.decimal\decQuadFromInt32`](../../docs/core_catalog/bindings/number.lm2#L5256)
 
   **Форма вызова [`decQuadFromInt32`](../../docs/core_catalog/bindings/number.lm2#L5256):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decBasic.c:2274 (decFloatFromInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2274)
@@ -3151,12 +3151,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5274)
+- [`number.decimal\decQuadFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5274)
 
   **Форма вызова [`decQuadFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5274):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:664 (decFloatFromPacked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-664)
@@ -3169,12 +3169,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5284)
+- [`number.decimal\decQuadFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5284)
 
   **Форма вызова [`decQuadFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5284):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:708 (decFloatFromPackedChecked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-708)
@@ -3187,12 +3187,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadFromString`](../../docs/core_catalog/bindings/number.lm2#L5229)
+- [`number.decimal\decQuadFromString`](../../docs/core_catalog/bindings/number.lm2#L5229)
 
   **Форма вызова [`decQuadFromString`](../../docs/core_catalog/bindings/number.lm2#L5229):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:776 (decFloatFromString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-776)
@@ -3205,12 +3205,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5674)
+- [`number.decimal\decQuadFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5674)
 
   **Форма вызова [`decQuadFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5674):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decBasic.c:2309 (decFloatFromUInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-2309)
@@ -3223,12 +3223,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3987)
+- [`number.decimal\decQuadGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3987)
 
   **Форма вызова [`decQuadGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3987):**
 
   ```lm2
-  number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1058 (decFloatGetCoefficient)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1058)
@@ -3241,12 +3241,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6129)
+- [`number.decimal\decQuadGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6129)
 
   **Форма вызова [`decQuadGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6129):**
 
   ```lm2
-  number\decimal\decnumber\decQuadGetExponent(input_arg1)
+  number.decimal\decnumber\decQuadGetExponent(input_arg1)
   ```
 
   **Реализация C:** [decCommon.c:1078 (decFloatGetExponent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1078)
@@ -3259,12 +3259,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5244)
+- [`number.decimal\decQuadSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5244)
 
   **Форма вызова [`decQuadSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5244):**
 
   ```lm2
-  number\decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1095 (decFloatSetCoefficient)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1095)
@@ -3277,12 +3277,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5662)
+- [`number.decimal\decQuadSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5662)
 
   **Форма вызова [`decQuadSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5662):**
 
   ```lm2
-  number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1123 (decFloatSetExponent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1123)
@@ -3295,12 +3295,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadShow`](../../docs/core_catalog/bindings/number.lm2#L3881)
+- [`number.decimal\decQuadShow`](../../docs/core_catalog/bindings/number.lm2#L3881)
 
   **Форма вызова [`decQuadShow`](../../docs/core_catalog/bindings/number.lm2#L3881):**
 
   ```lm2
-  number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadShow(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1156 (decFloatShow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1156)
@@ -3313,12 +3313,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadToBCD`](../../docs/core_catalog/bindings/number.lm2#L3964)
+- [`number.decimal\decQuadToBCD`](../../docs/core_catalog/bindings/number.lm2#L3964)
 
   **Форма вызова [`decQuadToBCD`](../../docs/core_catalog/bindings/number.lm2#L3964):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1191 (decFloatToBCD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1191)
@@ -3331,12 +3331,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadToEngString`](../../docs/core_catalog/bindings/number.lm2#L3893)
+- [`number.decimal\decQuadToEngString`](../../docs/core_catalog/bindings/number.lm2#L3893)
 
   **Форма вызова [`decQuadToEngString`](../../docs/core_catalog/bindings/number.lm2#L3893):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1221 (decFloatToEngString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1221)
@@ -3349,12 +3349,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadToInt32`](../../docs/core_catalog/bindings/number.lm2#L3915)
+- [`number.decimal\decQuadToInt32`](../../docs/core_catalog/bindings/number.lm2#L3915)
 
   **Форма вызова [`decQuadToInt32`](../../docs/core_catalog/bindings/number.lm2#L3915):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decBasic.c:3488 (decFloatToInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3488)
@@ -3367,12 +3367,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3924)
+- [`number.decimal\decQuadToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3924)
 
   **Форма вызова [`decQuadToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3924):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decBasic.c:3492 (decFloatToInt32Exact)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3492)
@@ -3385,12 +3385,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5630)
+- [`number.decimal\decQuadToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5630)
 
   **Форма вызова [`decQuadToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5630):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decBasic.c:3512 (decFloatToIntegralExact)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3512)
@@ -3403,12 +3403,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5648)
+- [`number.decimal\decQuadToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5648)
 
   **Форма вызова [`decQuadToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5648):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [decBasic.c:3508 (decFloatToIntegralValue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3508)
@@ -3421,12 +3421,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadToPacked`](../../docs/core_catalog/bindings/number.lm2#L3974)
+- [`number.decimal\decQuadToPacked`](../../docs/core_catalog/bindings/number.lm2#L3974)
 
   **Форма вызова [`decQuadToPacked`](../../docs/core_catalog/bindings/number.lm2#L3974):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1456 (decFloatToPacked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1456)
@@ -3439,12 +3439,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadToString`](../../docs/core_catalog/bindings/number.lm2#L3899)
+- [`number.decimal\decQuadToString`](../../docs/core_catalog/bindings/number.lm2#L3899)
 
   **Форма вызова [`decQuadToString`](../../docs/core_catalog/bindings/number.lm2#L3899):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadToString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1500 (decFloatToString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1500)
@@ -3457,12 +3457,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3939)
+- [`number.decimal\decQuadToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3939)
 
   **Форма вызова [`decQuadToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3939):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decBasic.c:3480 (decFloatToUInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3480)
@@ -3475,12 +3475,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decQuadToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3948)
+- [`number.decimal\decQuadToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3948)
 
   **Форма вызова [`decQuadToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3948):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decBasic.c:3484 (decFloatToUInt32Exact)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=ru#line-3484)
@@ -3493,14 +3493,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal128FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5813)
+- [`number.decimal\decimal128FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5813)
 
   Преобразования decNumber
 
   **Форма вызова [`decimal128FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5813):**
 
   ```lm2
-  number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decimal128.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-74)
@@ -3513,14 +3513,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal128FromString`](../../docs/core_catalog/bindings/number.lm2#L5797)
+- [`number.decimal\decimal128FromString`](../../docs/core_catalog/bindings/number.lm2#L5797)
 
   Преобразования string
 
   **Форма вызова [`decimal128FromString`](../../docs/core_catalog/bindings/number.lm2#L5797):**
 
   ```lm2
-  number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decimal128.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-451)
@@ -3533,12 +3533,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal128ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4079)
+- [`number.decimal\decimal128ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4079)
 
   **Форма вызова [`decimal128ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4079):**
 
   ```lm2
-  number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decimal128.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-269)
@@ -3551,12 +3551,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal128ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4097)
+- [`number.decimal\decimal128ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4097)
 
   **Форма вызова [`decimal128ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4097):**
 
   ```lm2
-  number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_91a0d1217b142049"></a>
@@ -3565,7 +3565,7 @@
   Сохраним адрес, возвращённый `decimal128ToNumber`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
+  address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
   hasAddress :int (address != 0)
   ```
 
@@ -3581,12 +3581,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal128ToString`](../../docs/core_catalog/bindings/number.lm2#L4085)
+- [`number.decimal\decimal128ToString`](../../docs/core_catalog/bindings/number.lm2#L4085)
 
   **Форма вызова [`decimal128ToString`](../../docs/core_catalog/bindings/number.lm2#L4085):**
 
   ```lm2
-  number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decimal128.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=ru#line-276)
@@ -3607,14 +3607,14 @@
 | `arg1`, `arg2` | В `From*` `arg1` — число назначения, `arg2` — исходная строка/число. В `ToString`/`ToEngString` `arg1` — исходное число, `arg2` — выходной текстовый буфер. |
 | `arg3`, `arg4` | Дополнительные параметры представления: контекст/округление либо массив цифр для BCD/packed-форм согласно точной сигнатуре adapter. |
 
-- [`number\decimal\decSingleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5752)
+- [`number.decimal\decSingleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5752)
 
   Утилиты (двоичные argument или результат, экстракторы и т. д.)
 
   **Форма вызова [`decSingleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5752):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [decCommon.c:577 (decFloatFromBCD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-577)
@@ -3627,12 +3627,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5722)
+- [`number.decimal\decSingleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5722)
 
   **Форма вызова [`decSingleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5722):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:664 (decFloatFromPacked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-664)
@@ -3645,12 +3645,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5732)
+- [`number.decimal\decSingleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5732)
 
   **Форма вызова [`decSingleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5732):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:708 (decFloatFromPackedChecked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-708)
@@ -3663,12 +3663,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleFromString`](../../docs/core_catalog/bindings/number.lm2#L5689)
+- [`number.decimal\decSingleFromString`](../../docs/core_catalog/bindings/number.lm2#L5689)
 
   **Форма вызова [`decSingleFromString`](../../docs/core_catalog/bindings/number.lm2#L5689):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:776 (decFloatFromString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-776)
@@ -3681,12 +3681,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleFromWider`](../../docs/core_catalog/bindings/number.lm2#L5766)
+- [`number.decimal\decSingleFromWider`](../../docs/core_catalog/bindings/number.lm2#L5766)
 
   **Форма вызова [`decSingleFromWider`](../../docs/core_catalog/bindings/number.lm2#L5766):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1018 (decFloatFromWider)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1018)
@@ -3699,12 +3699,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4067)
+- [`number.decimal\decSingleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4067)
 
   **Форма вызова [`decSingleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4067):**
 
   ```lm2
-  number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
+  number.decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1058 (decFloatGetCoefficient)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1058)
@@ -3717,12 +3717,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6224)
+- [`number.decimal\decSingleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6224)
 
   **Форма вызова [`decSingleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6224):**
 
   ```lm2
-  number\decimal\decnumber\decSingleGetExponent(input_arg1)
+  number.decimal\decnumber\decSingleGetExponent(input_arg1)
   ```
 
   **Реализация C:** [decCommon.c:1078 (decFloatGetExponent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1078)
@@ -3735,12 +3735,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5704)
+- [`number.decimal\decSingleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5704)
 
   **Форма вызова [`decSingleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5704):**
 
   ```lm2
-  number\decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1095 (decFloatSetCoefficient)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1095)
@@ -3753,12 +3753,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5780)
+- [`number.decimal\decSingleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5780)
 
   **Форма вызова [`decSingleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5780):**
 
   ```lm2
-  number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1123 (decFloatSetExponent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1123)
@@ -3771,12 +3771,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleShow`](../../docs/core_catalog/bindings/number.lm2#L3998)
+- [`number.decimal\decSingleShow`](../../docs/core_catalog/bindings/number.lm2#L3998)
 
   **Форма вызова [`decSingleShow`](../../docs/core_catalog/bindings/number.lm2#L3998):**
 
   ```lm2
-  number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
+  number.decimal\decnumber\decSingleShow(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1156 (decFloatShow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1156)
@@ -3789,12 +3789,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleToBCD`](../../docs/core_catalog/bindings/number.lm2#L4044)
+- [`number.decimal\decSingleToBCD`](../../docs/core_catalog/bindings/number.lm2#L4044)
 
   **Форма вызова [`decSingleToBCD`](../../docs/core_catalog/bindings/number.lm2#L4044):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1191 (decFloatToBCD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1191)
@@ -3807,12 +3807,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleToEngString`](../../docs/core_catalog/bindings/number.lm2#L4010)
+- [`number.decimal\decSingleToEngString`](../../docs/core_catalog/bindings/number.lm2#L4010)
 
   **Форма вызова [`decSingleToEngString`](../../docs/core_catalog/bindings/number.lm2#L4010):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1221 (decFloatToEngString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1221)
@@ -3825,12 +3825,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleToPacked`](../../docs/core_catalog/bindings/number.lm2#L4054)
+- [`number.decimal\decSingleToPacked`](../../docs/core_catalog/bindings/number.lm2#L4054)
 
   **Форма вызова [`decSingleToPacked`](../../docs/core_catalog/bindings/number.lm2#L4054):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decCommon.c:1456 (decFloatToPacked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1456)
@@ -3843,12 +3843,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleToString`](../../docs/core_catalog/bindings/number.lm2#L4016)
+- [`number.decimal\decSingleToString`](../../docs/core_catalog/bindings/number.lm2#L4016)
 
   **Форма вызова [`decSingleToString`](../../docs/core_catalog/bindings/number.lm2#L4016):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decSingleToString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1500 (decFloatToString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1500)
@@ -3861,12 +3861,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decSingleToWider`](../../docs/core_catalog/bindings/number.lm2#L4028)
+- [`number.decimal\decSingleToWider`](../../docs/core_catalog/bindings/number.lm2#L4028)
 
   **Форма вызова [`decSingleToWider`](../../docs/core_catalog/bindings/number.lm2#L4028):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
+  number.decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decCommon.c:1714 (decFloatToWider)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=ru#line-1714)
@@ -3879,14 +3879,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal32FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5858)
+- [`number.decimal\decimal32FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5858)
 
   Преобразования decNumber
 
   **Форма вызова [`decimal32FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5858):**
 
   ```lm2
-  number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decimal32.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-74)
@@ -3899,14 +3899,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal32FromString`](../../docs/core_catalog/bindings/number.lm2#L5842)
+- [`number.decimal\decimal32FromString`](../../docs/core_catalog/bindings/number.lm2#L5842)
 
   Преобразования string
 
   **Форма вызова [`decimal32FromString`](../../docs/core_catalog/bindings/number.lm2#L5842):**
 
   ```lm2
-  number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [decimal32.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-378)
@@ -3919,12 +3919,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal32ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4109)
+- [`number.decimal\decimal32ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4109)
 
   **Форма вызова [`decimal32ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4109):**
 
   ```lm2
-  number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decimal32.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-240)
@@ -3937,12 +3937,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal32ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4127)
+- [`number.decimal\decimal32ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4127)
 
   **Форма вызова [`decimal32ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4127):**
 
   ```lm2
-  number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_8efa091a8ee2e453"></a>
@@ -3951,7 +3951,7 @@
   Сохраним адрес, возвращённый `decimal32ToNumber`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
+  address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
   hasAddress :int (address != 0)
   ```
 
@@ -3967,12 +3967,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\decimal\decimal32ToString`](../../docs/core_catalog/bindings/number.lm2#L4115)
+- [`number.decimal\decimal32ToString`](../../docs/core_catalog/bindings/number.lm2#L4115)
 
   **Форма вызова [`decimal32ToString`](../../docs/core_catalog/bindings/number.lm2#L4115):**
 
   ```lm2
-  number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [decimal32.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=ru#line-247)

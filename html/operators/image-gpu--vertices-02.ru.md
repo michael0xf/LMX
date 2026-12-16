@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\gpu`.
+Группа: `image.gpu`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -29,12 +29,12 @@
 | `divisor` | Число экземпляров, после которого выбирается следующий элемент атрибута. Ноль означает смену для каждой вершины. |
 | `count` | Выбор vertex array или массив объектов и его количество; first — первая изменяемая привязка. |
 
-- [`image\gpu\glVertexAttribArrayObjectATI`](../../docs/core_catalog/bindings/image.lm2#L35675)
+- [`image.gpu\glVertexAttribArrayObjectATI`](../../docs/core_catalog/bindings/image.lm2#L35675)
 
   **Форма вызова [`glVertexAttribArrayObjectATI`](../../docs/core_catalog/bindings/image.lm2#L35675):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribArrayObjectATI(input_index input_size input_type input_normalized input_stride input_buffer input_offset)
+  image.gpu\sdl\glVertexAttribArrayObjectATI(input_index input_size input_type input_normalized input_stride input_buffer input_offset)
   ```
 
   Источник: [SDL_opengl_glext.h:6655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6655) · [LMX adapter: image.lm2:35659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35659) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -45,12 +45,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribBinding`](../../docs/core_catalog/bindings/image.lm2#L8695)
+- [`image.gpu\glVertexAttribBinding`](../../docs/core_catalog/bindings/image.lm2#L8695)
 
   **Форма вызова [`glVertexAttribBinding`](../../docs/core_catalog/bindings/image.lm2#L8695):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribBinding(input_attribindex input_bindingindex)
+  image.gpu\sdl\glVertexAttribBinding(input_attribindex input_bindingindex)
   ```
 
   <a id="worked-capi_56dbded1bf5d4c6b"></a>
@@ -60,7 +60,7 @@
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glVertexAttribBinding(attribindex bindingindex)
+      image.gpu\sdl\glVertexAttribBinding(attribindex bindingindex)
       settingsChanged := 0
   ```
 
@@ -74,12 +74,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribDivisor`](../../docs/core_catalog/bindings/image.lm2#L9002)
+- [`image.gpu\glVertexAttribDivisor`](../../docs/core_catalog/bindings/image.lm2#L9002)
 
   **Форма вызова [`glVertexAttribDivisor`](../../docs/core_catalog/bindings/image.lm2#L9002):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribDivisor(input_index input_divisor)
+  image.gpu\sdl\glVertexAttribDivisor(input_index input_divisor)
   ```
 
   Источник: [SDL_opengl_glext.h:1887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1887) · [LMX adapter: image.lm2:8995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8995) · [glVertexAttribDivisor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribDivisor.xml)
@@ -90,12 +90,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribDivisorANGLE`](../../docs/core_catalog/bindings/image.lm2#L9020)
+- [`image.gpu\glVertexAttribDivisorANGLE`](../../docs/core_catalog/bindings/image.lm2#L9020)
 
   **Форма вызова [`glVertexAttribDivisorANGLE`](../../docs/core_catalog/bindings/image.lm2#L9020):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribDivisorANGLE(input_index input_divisor)
+  image.gpu\sdl\glVertexAttribDivisorANGLE(input_index input_divisor)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-897) · [LMX adapter: image.lm2:9013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9013) · [glVertexAttribDivisor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribDivisor.xml)
@@ -106,12 +106,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribDivisorARB`](../../docs/core_catalog/bindings/image.lm2#L9009)
+- [`image.gpu\glVertexAttribDivisorARB`](../../docs/core_catalog/bindings/image.lm2#L9009)
 
   **Форма вызова [`glVertexAttribDivisorARB`](../../docs/core_catalog/bindings/image.lm2#L9009):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribDivisorARB(input_index input_divisor)
+  image.gpu\sdl\glVertexAttribDivisorARB(input_index input_divisor)
   ```
 
   Источник: [SDL_opengl_glext.h:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3918) · [LMX adapter: image.lm2:8995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8995) · [glVertexAttribDivisor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribDivisor.xml)
@@ -122,12 +122,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribDivisorEXT`](../../docs/core_catalog/bindings/image.lm2#L9027)
+- [`image.gpu\glVertexAttribDivisorEXT`](../../docs/core_catalog/bindings/image.lm2#L9027)
 
   **Форма вызова [`glVertexAttribDivisorEXT`](../../docs/core_catalog/bindings/image.lm2#L9027):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribDivisorEXT(input_index input_divisor)
+  image.gpu\sdl\glVertexAttribDivisorEXT(input_index input_divisor)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1516) · [LMX adapter: image.lm2:9013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9013) · [glVertexAttribDivisor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribDivisor.xml)
@@ -138,12 +138,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribDivisorNV`](../../docs/core_catalog/bindings/image.lm2#L9034)
+- [`image.gpu\glVertexAttribDivisorNV`](../../docs/core_catalog/bindings/image.lm2#L9034)
 
   **Форма вызова [`glVertexAttribDivisorNV`](../../docs/core_catalog/bindings/image.lm2#L9034):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribDivisorNV(input_index input_divisor)
+  image.gpu\sdl\glVertexAttribDivisorNV(input_index input_divisor)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3043) · [LMX adapter: image.lm2:9013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9013) · [glVertexAttribDivisor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribDivisor.xml)
@@ -154,12 +154,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribFormat`](../../docs/core_catalog/bindings/image.lm2#L35746)
+- [`image.gpu\glVertexAttribFormat`](../../docs/core_catalog/bindings/image.lm2#L35746)
 
   **Форма вызова [`glVertexAttribFormat`](../../docs/core_catalog/bindings/image.lm2#L35746):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribFormat(input_attribindex input_size input_type input_normalized input_relativeoffset)
+  image.gpu\sdl\glVertexAttribFormat(input_attribindex input_size input_type input_normalized input_relativeoffset)
   ```
 
   Источник: [SDL_opengl_glext.h:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2797) · [LMX adapter: image.lm2:35730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35730) · [glVertexAttribFormat.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribFormat.xml)
@@ -170,12 +170,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribFormatNV`](../../docs/core_catalog/bindings/image.lm2#L35654)
+- [`image.gpu\glVertexAttribFormatNV`](../../docs/core_catalog/bindings/image.lm2#L35654)
 
   **Форма вызова [`glVertexAttribFormatNV`](../../docs/core_catalog/bindings/image.lm2#L35654):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribFormatNV(input_index input_size input_type input_normalized input_stride)
+  image.gpu\sdl\glVertexAttribFormatNV(input_index input_size input_type input_normalized input_stride)
   ```
 
   Источник: [SDL_opengl_glext.h:11926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11926) · [LMX adapter: image.lm2:35641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35641) · [gl.xml:28087](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28087)
@@ -186,12 +186,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribIFormat`](../../docs/core_catalog/bindings/image.lm2#L35966)
+- [`image.gpu\glVertexAttribIFormat`](../../docs/core_catalog/bindings/image.lm2#L35966)
 
   **Форма вызова [`glVertexAttribIFormat`](../../docs/core_catalog/bindings/image.lm2#L35966):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribIFormat(input_attribindex input_size input_type input_relativeoffset)
+  image.gpu\sdl\glVertexAttribIFormat(input_attribindex input_size input_type input_relativeoffset)
   ```
 
   Источник: [SDL_opengl_glext.h:2798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2798) · [LMX adapter: image.lm2:35954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35954) · [glVertexAttribFormat.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribFormat.xml)
@@ -202,12 +202,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribIFormatNV`](../../docs/core_catalog/bindings/image.lm2#L35843)
+- [`image.gpu\glVertexAttribIFormatNV`](../../docs/core_catalog/bindings/image.lm2#L35843)
 
   **Форма вызова [`glVertexAttribIFormatNV`](../../docs/core_catalog/bindings/image.lm2#L35843):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribIFormatNV(input_index input_size input_type input_stride)
+  image.gpu\sdl\glVertexAttribIFormatNV(input_index input_size input_type input_stride)
   ```
 
   Источник: [SDL_opengl_glext.h:11927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11927) · [LMX adapter: image.lm2:35832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35832) · [gl.xml:28362](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28362)
@@ -218,12 +218,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribIPointer`](../../docs/core_catalog/bindings/image.lm2#L35895)
+- [`image.gpu\glVertexAttribIPointer`](../../docs/core_catalog/bindings/image.lm2#L35895)
 
   **Форма вызова [`glVertexAttribIPointer`](../../docs/core_catalog/bindings/image.lm2#L35895):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribIPointer(input_index input_size input_type input_stride input_pointer)
+  image.gpu\sdl\glVertexAttribIPointer(input_index input_size input_type input_stride input_pointer)
   ```
 
   Источник: [SDL_opengl_glext.h:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1517) · [LMX adapter: image.lm2:35873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35873) · [glVertexAttribPointer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribPointer.xml)
@@ -234,12 +234,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribIPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L35913)
+- [`image.gpu\glVertexAttribIPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L35913)
 
   **Форма вызова [`glVertexAttribIPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L35913):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribIPointerEXT(input_index input_size input_type input_stride input_pointer)
+  image.gpu\sdl\glVertexAttribIPointerEXT(input_index input_size input_type input_stride input_pointer)
   ```
 
   Источник: [SDL_opengl_glext.h:7936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7936) · [LMX adapter: image.lm2:35873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35873) · [glVertexAttribPointer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribPointer.xml)
@@ -250,12 +250,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribLFormat`](../../docs/core_catalog/bindings/image.lm2#L35975)
+- [`image.gpu\glVertexAttribLFormat`](../../docs/core_catalog/bindings/image.lm2#L35975)
 
   **Форма вызова [`glVertexAttribLFormat`](../../docs/core_catalog/bindings/image.lm2#L35975):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribLFormat(input_attribindex input_size input_type input_relativeoffset)
+  image.gpu\sdl\glVertexAttribLFormat(input_attribindex input_size input_type input_relativeoffset)
   ```
 
   Источник: [SDL_opengl_glext.h:2799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2799) · [LMX adapter: image.lm2:35954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35954) · [glVertexAttribFormat.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribFormat.xml)
@@ -266,12 +266,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribLFormatNV`](../../docs/core_catalog/bindings/image.lm2#L35851)
+- [`image.gpu\glVertexAttribLFormatNV`](../../docs/core_catalog/bindings/image.lm2#L35851)
 
   **Форма вызова [`glVertexAttribLFormatNV`](../../docs/core_catalog/bindings/image.lm2#L35851):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribLFormatNV(input_index input_size input_type input_stride)
+  image.gpu\sdl\glVertexAttribLFormatNV(input_index input_size input_type input_stride)
   ```
 
   Источник: [SDL_opengl_glext.h:11873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11873) · [LMX adapter: image.lm2:35832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35832) · [gl.xml:28595](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28595)
@@ -282,12 +282,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribLPointer`](../../docs/core_catalog/bindings/image.lm2#L35931)
+- [`image.gpu\glVertexAttribLPointer`](../../docs/core_catalog/bindings/image.lm2#L35931)
 
   **Форма вызова [`glVertexAttribLPointer`](../../docs/core_catalog/bindings/image.lm2#L35931):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribLPointer(input_index input_size input_type input_stride input_pointer)
+  image.gpu\sdl\glVertexAttribLPointer(input_index input_size input_type input_stride input_pointer)
   ```
 
   Источник: [SDL_opengl_glext.h:2306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2306) · [LMX adapter: image.lm2:35873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35873) · [glVertexAttribPointer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribPointer.xml)
@@ -298,12 +298,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribLPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L35949)
+- [`image.gpu\glVertexAttribLPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L35949)
 
   **Форма вызова [`glVertexAttribLPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L35949):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribLPointerEXT(input_index input_size input_type input_stride input_pointer)
+  image.gpu\sdl\glVertexAttribLPointerEXT(input_index input_size input_type input_stride input_pointer)
   ```
 
   Источник: [SDL_opengl_glext.h:9125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9125) · [LMX adapter: image.lm2:35873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35873) · [glVertexAttribPointer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribPointer.xml)
@@ -314,12 +314,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribPointer`](../../docs/core_catalog/bindings/image.lm2#L35705)
+- [`image.gpu\glVertexAttribPointer`](../../docs/core_catalog/bindings/image.lm2#L35705)
 
   **Форма вызова [`glVertexAttribPointer`](../../docs/core_catalog/bindings/image.lm2#L35705):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribPointer(input_index input_size input_type input_normalized input_stride input_pointer)
+  image.gpu\sdl\glVertexAttribPointer(input_index input_size input_type input_normalized input_stride input_pointer)
   ```
 
   Источник: [SDL_opengl_glext.h:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1132) · [LMX adapter: image.lm2:35680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35680) · [glVertexAttribPointer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribPointer.xml)
@@ -330,12 +330,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribPointerARB`](../../docs/core_catalog/bindings/image.lm2#L35725)
+- [`image.gpu\glVertexAttribPointerARB`](../../docs/core_catalog/bindings/image.lm2#L35725)
 
   **Форма вызова [`glVertexAttribPointerARB`](../../docs/core_catalog/bindings/image.lm2#L35725):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribPointerARB(input_index input_size input_type input_normalized input_stride input_pointer)
+  image.gpu\sdl\glVertexAttribPointerARB(input_index input_size input_type input_normalized input_stride input_pointer)
   ```
 
   Источник: [SDL_opengl_glext.h:5152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5152) · [LMX adapter: image.lm2:35680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35680) · [glVertexAttribPointer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttribPointer.xml)
@@ -346,12 +346,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribPointerNV`](../../docs/core_catalog/bindings/image.lm2#L35869)
+- [`image.gpu\glVertexAttribPointerNV`](../../docs/core_catalog/bindings/image.lm2#L35869)
 
   **Форма вызова [`glVertexAttribPointerNV`](../../docs/core_catalog/bindings/image.lm2#L35869):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribPointerNV(input_index input_fsize input_type input_stride input_pointer)
+  image.gpu\sdl\glVertexAttribPointerNV(input_index input_fsize input_type input_stride input_pointer)
   ```
 
   Источник: [SDL_opengl_glext.h:12106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12106) · [LMX adapter: image.lm2:35856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35856) · [gl.xml:28700](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28700)
@@ -362,12 +362,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexBindingDivisor`](../../docs/core_catalog/bindings/image.lm2#L8715)
+- [`image.gpu\glVertexBindingDivisor`](../../docs/core_catalog/bindings/image.lm2#L8715)
 
   **Форма вызова [`glVertexBindingDivisor`](../../docs/core_catalog/bindings/image.lm2#L8715):**
 
   ```lm2
-  image\gpu\sdl\glVertexBindingDivisor(input_bindingindex input_divisor)
+  image.gpu\sdl\glVertexBindingDivisor(input_bindingindex input_divisor)
   ```
 
   Источник: [SDL_opengl_glext.h:2801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2801) · [LMX adapter: image.lm2:8709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8709) · [glVertexBindingDivisor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexBindingDivisor.xml)
@@ -378,12 +378,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexFormatNV`](../../docs/core_catalog/bindings/image.lm2#L26442)
+- [`image.gpu\glVertexFormatNV`](../../docs/core_catalog/bindings/image.lm2#L26442)
 
   **Форма вызова [`glVertexFormatNV`](../../docs/core_catalog/bindings/image.lm2#L26442):**
 
   ```lm2
-  image\gpu\sdl\glVertexFormatNV(input_size input_type input_stride)
+  image.gpu\sdl\glVertexFormatNV(input_size input_type input_stride)
   ```
 
   Источник: [SDL_opengl_glext.h:11918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11918) · [LMX adapter: image.lm2:26412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26412) · [gl.xml:28847](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28847)
@@ -394,14 +394,14 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexPointer`](../../docs/core_catalog/bindings/image.lm2#L26577)
+- [`image.gpu\glVertexPointer`](../../docs/core_catalog/bindings/image.lm2#L26577)
 
   array vertex (1.1)
 
   **Форма вызова [`glVertexPointer`](../../docs/core_catalog/bindings/image.lm2#L26577):**
 
   ```lm2
-  image\gpu\sdl\glVertexPointer(input_size input_type input_stride input_ptr)
+  image.gpu\sdl\glVertexPointer(input_size input_type input_stride input_ptr)
   ```
 
   Источник: [SDL_opengl.h:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1159) · [LMX adapter: image.lm2:26538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26538) · [SDL_opengl.h:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1163) · [LMX adapter: image.lm2:26538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26538)
@@ -412,12 +412,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L26477)
+- [`image.gpu\glVertexPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L26477)
 
   **Форма вызова [`glVertexPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L26477):**
 
   ```lm2
-  image\gpu\sdl\glVertexPointerEXT(input_size input_type input_stride input_count input_pointer)
+  image.gpu\sdl\glVertexPointerEXT(input_size input_type input_stride input_count input_pointer)
   ```
 
   Источник: [SDL_opengl_glext.h:9084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9084) · [LMX adapter: image.lm2:26447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26447) · [gl.xml:28890](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28890)
@@ -428,12 +428,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexPointerListIBM`](../../docs/core_catalog/bindings/image.lm2#L26407)
+- [`image.gpu\glVertexPointerListIBM`](../../docs/core_catalog/bindings/image.lm2#L26407)
 
   **Форма вызова [`glVertexPointerListIBM`](../../docs/core_catalog/bindings/image.lm2#L26407):**
 
   ```lm2
-  image\gpu\sdl\glVertexPointerListIBM(input_size input_type input_stride input_pointer input_ptrstride)
+  image.gpu\sdl\glVertexPointerListIBM(input_size input_type input_stride input_pointer input_ptrstride)
   ```
 
   Источник: [SDL_opengl_glext.h:9527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9527) · [LMX adapter: image.lm2:26367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26367) · [gl.xml:28898](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28898)
@@ -444,12 +444,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexPointervINTEL`](../../docs/core_catalog/bindings/image.lm2#L26605)
+- [`image.gpu\glVertexPointervINTEL`](../../docs/core_catalog/bindings/image.lm2#L26605)
 
   **Форма вызова [`glVertexPointervINTEL`](../../docs/core_catalog/bindings/image.lm2#L26605):**
 
   ```lm2
-  image\gpu\sdl\glVertexPointervINTEL(input_size input_type input_pointer)
+  image.gpu\sdl\glVertexPointervINTEL(input_size input_type input_pointer)
   ```
 
   Источник: [SDL_opengl_glext.h:9606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9606) · [LMX adapter: image.lm2:26582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26582) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -460,12 +460,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexWeightPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L26525)
+- [`image.gpu\glVertexWeightPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L26525)
 
   **Форма вызова [`glVertexWeightPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L26525):**
 
   ```lm2
-  image\gpu\sdl\glVertexWeightPointerEXT(input_size input_type input_stride input_pointer)
+  image.gpu\sdl\glVertexWeightPointerEXT(input_size input_type input_stride input_pointer)
   ```
 
   Источник: [SDL_opengl_glext.h:9351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9351) · [LMX adapter: image.lm2:26482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26482) · [gl.xml:29096](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29096)
@@ -476,12 +476,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glWeightPointerARB`](../../docs/core_catalog/bindings/image.lm2#L26533)
+- [`image.gpu\glWeightPointerARB`](../../docs/core_catalog/bindings/image.lm2#L26533)
 
   **Форма вызова [`glWeightPointerARB`](../../docs/core_catalog/bindings/image.lm2#L26533):**
 
   ```lm2
-  image\gpu\sdl\glWeightPointerARB(input_size input_type input_stride input_pointer)
+  image.gpu\sdl\glWeightPointerARB(input_size input_type input_stride input_pointer)
   ```
 
   Источник: [SDL_opengl_glext.h:4988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4988) · [LMX adapter: image.lm2:26482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26482) · [gl.xml:29271](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29271)
@@ -502,12 +502,12 @@
 | `index` | Индекс атрибута вершины. |
 | `x`, `y`, `z`, `w`, `v` | Значение атрибута отдельными компонентами или массивом. Тип и число компонентов определяются именем метода. |
 
-- [`image\gpu\glVertexAttribI1i`](../../docs/core_catalog/bindings/image.lm2#L35372)
+- [`image.gpu\glVertexAttribI1i`](../../docs/core_catalog/bindings/image.lm2#L35372)
 
   **Форма вызова [`glVertexAttribI1i`](../../docs/core_catalog/bindings/image.lm2#L35372):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI1i(input_index input_x)
+  image.gpu\sdl\glVertexAttribI1i(input_index input_x)
   ```
 
   <a id="worked-capi_0c55ba6ea99ae6de"></a>
@@ -517,7 +517,7 @@
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glVertexAttribI1i(index x)
+      image.gpu\sdl\glVertexAttribI1i(index x)
       calls += 1
   ```
 
@@ -531,12 +531,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI1iEXT`](../../docs/core_catalog/bindings/image.lm2#L35378)
+- [`image.gpu\glVertexAttribI1iEXT`](../../docs/core_catalog/bindings/image.lm2#L35378)
 
   **Форма вызова [`glVertexAttribI1iEXT`](../../docs/core_catalog/bindings/image.lm2#L35378):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI1iEXT(input_index input_x)
+  image.gpu\sdl\glVertexAttribI1iEXT(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:7916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7916) · [LMX adapter: image.lm2:35365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35365) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -547,12 +547,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI1iv`](../../docs/core_catalog/bindings/image.lm2#L42534)
+- [`image.gpu\glVertexAttribI1iv`](../../docs/core_catalog/bindings/image.lm2#L42534)
 
   **Форма вызова [`glVertexAttribI1iv`](../../docs/core_catalog/bindings/image.lm2#L42534):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI1iv(input_index input_v)
+  image.gpu\sdl\glVertexAttribI1iv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1528) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -563,12 +563,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI1ivEXT`](../../docs/core_catalog/bindings/image.lm2#L42541)
+- [`image.gpu\glVertexAttribI1ivEXT`](../../docs/core_catalog/bindings/image.lm2#L42541)
 
   **Форма вызова [`glVertexAttribI1ivEXT`](../../docs/core_catalog/bindings/image.lm2#L42541):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI1ivEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribI1ivEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:7924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7924) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -579,12 +579,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI1ui`](../../docs/core_catalog/bindings/image.lm2#L9078)
+- [`image.gpu\glVertexAttribI1ui`](../../docs/core_catalog/bindings/image.lm2#L9078)
 
   **Форма вызова [`glVertexAttribI1ui`](../../docs/core_catalog/bindings/image.lm2#L9078):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI1ui(input_index input_x)
+  image.gpu\sdl\glVertexAttribI1ui(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:1524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1524) · [LMX adapter: image.lm2:9072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9072) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -595,12 +595,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9084)
+- [`image.gpu\glVertexAttribI1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9084)
 
   **Форма вызова [`glVertexAttribI1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9084):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI1uiEXT(input_index input_x)
+  image.gpu\sdl\glVertexAttribI1uiEXT(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:7920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7920) · [LMX adapter: image.lm2:9072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9072) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -611,12 +611,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI1uiv`](../../docs/core_catalog/bindings/image.lm2#L42899)
+- [`image.gpu\glVertexAttribI1uiv`](../../docs/core_catalog/bindings/image.lm2#L42899)
 
   **Форма вызова [`glVertexAttribI1uiv`](../../docs/core_catalog/bindings/image.lm2#L42899):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI1uiv(input_index input_v)
+  image.gpu\sdl\glVertexAttribI1uiv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1532) · [LMX adapter: image.lm2:42863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42863) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -627,12 +627,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L42906)
+- [`image.gpu\glVertexAttribI1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L42906)
 
   **Форма вызова [`glVertexAttribI1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L42906):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI1uivEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribI1uivEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:7928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7928) · [LMX adapter: image.lm2:42863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42863) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -643,12 +643,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI2i`](../../docs/core_catalog/bindings/image.lm2#L36126)
+- [`image.gpu\glVertexAttribI2i`](../../docs/core_catalog/bindings/image.lm2#L36126)
 
   **Форма вызова [`glVertexAttribI2i`](../../docs/core_catalog/bindings/image.lm2#L36126):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI2i(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttribI2i(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:1521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1521) · [LMX adapter: image.lm2:36118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36118) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -659,12 +659,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI2iEXT`](../../docs/core_catalog/bindings/image.lm2#L36133)
+- [`image.gpu\glVertexAttribI2iEXT`](../../docs/core_catalog/bindings/image.lm2#L36133)
 
   **Форма вызова [`glVertexAttribI2iEXT`](../../docs/core_catalog/bindings/image.lm2#L36133):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI2iEXT(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttribI2iEXT(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:7917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7917) · [LMX adapter: image.lm2:36118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36118) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -675,12 +675,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI2iv`](../../docs/core_catalog/bindings/image.lm2#L42548)
+- [`image.gpu\glVertexAttribI2iv`](../../docs/core_catalog/bindings/image.lm2#L42548)
 
   **Форма вызова [`glVertexAttribI2iv`](../../docs/core_catalog/bindings/image.lm2#L42548):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI2iv(input_index input_v)
+  image.gpu\sdl\glVertexAttribI2iv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1529) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -691,12 +691,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI2ivEXT`](../../docs/core_catalog/bindings/image.lm2#L42555)
+- [`image.gpu\glVertexAttribI2ivEXT`](../../docs/core_catalog/bindings/image.lm2#L42555)
 
   **Форма вызова [`glVertexAttribI2ivEXT`](../../docs/core_catalog/bindings/image.lm2#L42555):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI2ivEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribI2ivEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:7925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7925) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -707,12 +707,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI2ui`](../../docs/core_catalog/bindings/image.lm2#L9095)
+- [`image.gpu\glVertexAttribI2ui`](../../docs/core_catalog/bindings/image.lm2#L9095)
 
   **Форма вызова [`glVertexAttribI2ui`](../../docs/core_catalog/bindings/image.lm2#L9095):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI2ui(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttribI2ui(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1525) · [LMX adapter: image.lm2:9088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9088) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -723,12 +723,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9102)
+- [`image.gpu\glVertexAttribI2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9102)
 
   **Форма вызова [`glVertexAttribI2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9102):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI2uiEXT(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttribI2uiEXT(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:7921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7921) · [LMX adapter: image.lm2:9088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9088) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -739,12 +739,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI2uiv`](../../docs/core_catalog/bindings/image.lm2#L42913)
+- [`image.gpu\glVertexAttribI2uiv`](../../docs/core_catalog/bindings/image.lm2#L42913)
 
   **Форма вызова [`glVertexAttribI2uiv`](../../docs/core_catalog/bindings/image.lm2#L42913):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI2uiv(input_index input_v)
+  image.gpu\sdl\glVertexAttribI2uiv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1533) · [LMX adapter: image.lm2:42863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42863) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -755,12 +755,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L42920)
+- [`image.gpu\glVertexAttribI2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L42920)
 
   **Форма вызова [`glVertexAttribI2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L42920):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI2uivEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribI2uivEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:7929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7929) · [LMX adapter: image.lm2:42863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42863) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -771,12 +771,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI3i`](../../docs/core_catalog/bindings/image.lm2#L36290)
+- [`image.gpu\glVertexAttribI3i`](../../docs/core_catalog/bindings/image.lm2#L36290)
 
   **Форма вызова [`glVertexAttribI3i`](../../docs/core_catalog/bindings/image.lm2#L36290):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI3i(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttribI3i(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1522) · [LMX adapter: image.lm2:36281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36281) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -787,12 +787,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI3iEXT`](../../docs/core_catalog/bindings/image.lm2#L36298)
+- [`image.gpu\glVertexAttribI3iEXT`](../../docs/core_catalog/bindings/image.lm2#L36298)
 
   **Форма вызова [`glVertexAttribI3iEXT`](../../docs/core_catalog/bindings/image.lm2#L36298):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI3iEXT(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttribI3iEXT(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:7918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7918) · [LMX adapter: image.lm2:36281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36281) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -803,12 +803,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI3iv`](../../docs/core_catalog/bindings/image.lm2#L42562)
+- [`image.gpu\glVertexAttribI3iv`](../../docs/core_catalog/bindings/image.lm2#L42562)
 
   **Форма вызова [`glVertexAttribI3iv`](../../docs/core_catalog/bindings/image.lm2#L42562):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI3iv(input_index input_v)
+  image.gpu\sdl\glVertexAttribI3iv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1530) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -819,12 +819,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L42569)
+- [`image.gpu\glVertexAttribI3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L42569)
 
   **Форма вызова [`glVertexAttribI3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L42569):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI3ivEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribI3ivEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:7926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7926) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -835,12 +835,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI3ui`](../../docs/core_catalog/bindings/image.lm2#L9114)
+- [`image.gpu\glVertexAttribI3ui`](../../docs/core_catalog/bindings/image.lm2#L9114)
 
   **Форма вызова [`glVertexAttribI3ui`](../../docs/core_catalog/bindings/image.lm2#L9114):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI3ui(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttribI3ui(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:1526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1526) · [LMX adapter: image.lm2:9106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9106) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -851,12 +851,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9122)
+- [`image.gpu\glVertexAttribI3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9122)
 
   **Форма вызова [`glVertexAttribI3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9122):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI3uiEXT(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttribI3uiEXT(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:7922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7922) · [LMX adapter: image.lm2:9106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9106) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -867,12 +867,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI3uiv`](../../docs/core_catalog/bindings/image.lm2#L42927)
+- [`image.gpu\glVertexAttribI3uiv`](../../docs/core_catalog/bindings/image.lm2#L42927)
 
   **Форма вызова [`glVertexAttribI3uiv`](../../docs/core_catalog/bindings/image.lm2#L42927):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI3uiv(input_index input_v)
+  image.gpu\sdl\glVertexAttribI3uiv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1534) · [LMX adapter: image.lm2:42863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42863) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -883,12 +883,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L42934)
+- [`image.gpu\glVertexAttribI3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L42934)
 
   **Форма вызова [`glVertexAttribI3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L42934):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI3uivEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribI3uivEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:7930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7930) · [LMX adapter: image.lm2:42863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42863) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -899,12 +899,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4bv`](../../docs/core_catalog/bindings/image.lm2#L42039)
+- [`image.gpu\glVertexAttribI4bv`](../../docs/core_catalog/bindings/image.lm2#L42039)
 
   **Форма вызова [`glVertexAttribI4bv`](../../docs/core_catalog/bindings/image.lm2#L42039):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4bv(input_index input_v)
+  image.gpu\sdl\glVertexAttribI4bv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1536) · [LMX adapter: image.lm2:42003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42003) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -915,12 +915,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4bvEXT`](../../docs/core_catalog/bindings/image.lm2#L42046)
+- [`image.gpu\glVertexAttribI4bvEXT`](../../docs/core_catalog/bindings/image.lm2#L42046)
 
   **Форма вызова [`glVertexAttribI4bvEXT`](../../docs/core_catalog/bindings/image.lm2#L42046):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4bvEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribI4bvEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:7932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7932) · [LMX adapter: image.lm2:42003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42003) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -931,12 +931,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4i`](../../docs/core_catalog/bindings/image.lm2#L36334)
+- [`image.gpu\glVertexAttribI4i`](../../docs/core_catalog/bindings/image.lm2#L36334)
 
   **Форма вызова [`glVertexAttribI4i`](../../docs/core_catalog/bindings/image.lm2#L36334):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4i(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttribI4i(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:1523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1523) · [LMX adapter: image.lm2:36324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36324) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -947,12 +947,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4iEXT`](../../docs/core_catalog/bindings/image.lm2#L36343)
+- [`image.gpu\glVertexAttribI4iEXT`](../../docs/core_catalog/bindings/image.lm2#L36343)
 
   **Форма вызова [`glVertexAttribI4iEXT`](../../docs/core_catalog/bindings/image.lm2#L36343):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4iEXT(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttribI4iEXT(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:7919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7919) · [LMX adapter: image.lm2:36324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36324) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -963,12 +963,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4iv`](../../docs/core_catalog/bindings/image.lm2#L42576)
+- [`image.gpu\glVertexAttribI4iv`](../../docs/core_catalog/bindings/image.lm2#L42576)
 
   **Форма вызова [`glVertexAttribI4iv`](../../docs/core_catalog/bindings/image.lm2#L42576):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4iv(input_index input_v)
+  image.gpu\sdl\glVertexAttribI4iv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1531) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -979,12 +979,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L42583)
+- [`image.gpu\glVertexAttribI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L42583)
 
   **Форма вызова [`glVertexAttribI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L42583):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4ivEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribI4ivEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:7927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7927) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -995,12 +995,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4sv`](../../docs/core_catalog/bindings/image.lm2#L42774)
+- [`image.gpu\glVertexAttribI4sv`](../../docs/core_catalog/bindings/image.lm2#L42774)
 
   **Форма вызова [`glVertexAttribI4sv`](../../docs/core_catalog/bindings/image.lm2#L42774):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4sv(input_index input_v)
+  image.gpu\sdl\glVertexAttribI4sv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1537) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1011,12 +1011,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4svEXT`](../../docs/core_catalog/bindings/image.lm2#L42781)
+- [`image.gpu\glVertexAttribI4svEXT`](../../docs/core_catalog/bindings/image.lm2#L42781)
 
   **Форма вызова [`glVertexAttribI4svEXT`](../../docs/core_catalog/bindings/image.lm2#L42781):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4svEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribI4svEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:7933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7933) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1027,12 +1027,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4ubv`](../../docs/core_catalog/bindings/image.lm2#L42840)
+- [`image.gpu\glVertexAttribI4ubv`](../../docs/core_catalog/bindings/image.lm2#L42840)
 
   **Форма вызова [`glVertexAttribI4ubv`](../../docs/core_catalog/bindings/image.lm2#L42840):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4ubv(input_index input_v)
+  image.gpu\sdl\glVertexAttribI4ubv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1538) · [LMX adapter: image.lm2:42797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42797) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1043,12 +1043,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4ubvEXT`](../../docs/core_catalog/bindings/image.lm2#L42847)
+- [`image.gpu\glVertexAttribI4ubvEXT`](../../docs/core_catalog/bindings/image.lm2#L42847)
 
   **Форма вызова [`glVertexAttribI4ubvEXT`](../../docs/core_catalog/bindings/image.lm2#L42847):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4ubvEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribI4ubvEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:7934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7934) · [LMX adapter: image.lm2:42797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42797) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1059,12 +1059,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4ui`](../../docs/core_catalog/bindings/image.lm2#L9135)
+- [`image.gpu\glVertexAttribI4ui`](../../docs/core_catalog/bindings/image.lm2#L9135)
 
   **Форма вызова [`glVertexAttribI4ui`](../../docs/core_catalog/bindings/image.lm2#L9135):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4ui(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttribI4ui(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:1527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1527) · [LMX adapter: image.lm2:9126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9126) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1075,12 +1075,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9144)
+- [`image.gpu\glVertexAttribI4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9144)
 
   **Форма вызова [`glVertexAttribI4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9144):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4uiEXT(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttribI4uiEXT(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:7923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7923) · [LMX adapter: image.lm2:9126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9126) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1091,12 +1091,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4uiv`](../../docs/core_catalog/bindings/image.lm2#L42941)
+- [`image.gpu\glVertexAttribI4uiv`](../../docs/core_catalog/bindings/image.lm2#L42941)
 
   **Форма вызова [`glVertexAttribI4uiv`](../../docs/core_catalog/bindings/image.lm2#L42941):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4uiv(input_index input_v)
+  image.gpu\sdl\glVertexAttribI4uiv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1535) · [LMX adapter: image.lm2:42863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42863) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1107,12 +1107,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L42948)
+- [`image.gpu\glVertexAttribI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L42948)
 
   **Форма вызова [`glVertexAttribI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L42948):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4uivEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribI4uivEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:7931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7931) · [LMX adapter: image.lm2:42863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42863) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1123,12 +1123,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4usv`](../../docs/core_catalog/bindings/image.lm2#L43036)
+- [`image.gpu\glVertexAttribI4usv`](../../docs/core_catalog/bindings/image.lm2#L43036)
 
   **Форма вызова [`glVertexAttribI4usv`](../../docs/core_catalog/bindings/image.lm2#L43036):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4usv(input_index input_v)
+  image.gpu\sdl\glVertexAttribI4usv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1539) · [LMX adapter: image.lm2:43000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-43000) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1139,12 +1139,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribI4usvEXT`](../../docs/core_catalog/bindings/image.lm2#L43043)
+- [`image.gpu\glVertexAttribI4usvEXT`](../../docs/core_catalog/bindings/image.lm2#L43043)
 
   **Форма вызова [`glVertexAttribI4usvEXT`](../../docs/core_catalog/bindings/image.lm2#L43043):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribI4usvEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribI4usvEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:7935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7935) · [LMX adapter: image.lm2:43000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-43000) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1165,12 +1165,12 @@
 | `index` | Индекс атрибута вершины. |
 | `x`, `y`, `z`, `w`, `v` | Значение атрибута отдельными компонентами или массивом. Тип и число компонентов определяются именем метода. |
 
-- [`image\gpu\glVertexAttribL1d`](../../docs/core_catalog/bindings/image.lm2#L30203)
+- [`image.gpu\glVertexAttribL1d`](../../docs/core_catalog/bindings/image.lm2#L30203)
 
   **Форма вызова [`glVertexAttribL1d`](../../docs/core_catalog/bindings/image.lm2#L30203):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL1d(input_index input_x)
+  image.gpu\sdl\glVertexAttribL1d(input_index input_x)
   ```
 
   <a id="worked-capi_232a1894817cebb2"></a>
@@ -1180,7 +1180,7 @@
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glVertexAttribL1d(index x)
+      image.gpu\sdl\glVertexAttribL1d(index x)
       calls += 1
   ```
 
@@ -1194,12 +1194,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL1dEXT`](../../docs/core_catalog/bindings/image.lm2#L30209)
+- [`image.gpu\glVertexAttribL1dEXT`](../../docs/core_catalog/bindings/image.lm2#L30209)
 
   **Форма вызова [`glVertexAttribL1dEXT`](../../docs/core_catalog/bindings/image.lm2#L30209):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL1dEXT(input_index input_x)
+  image.gpu\sdl\glVertexAttribL1dEXT(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:9117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9117) · [LMX adapter: image.lm2:30178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30178) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1210,12 +1210,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL1dv`](../../docs/core_catalog/bindings/image.lm2#L42258)
+- [`image.gpu\glVertexAttribL1dv`](../../docs/core_catalog/bindings/image.lm2#L42258)
 
   **Форма вызова [`glVertexAttribL1dv`](../../docs/core_catalog/bindings/image.lm2#L42258):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL1dv(input_index input_v)
+  image.gpu\sdl\glVertexAttribL1dv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:2302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2302) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1226,12 +1226,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL1dvEXT`](../../docs/core_catalog/bindings/image.lm2#L42265)
+- [`image.gpu\glVertexAttribL1dvEXT`](../../docs/core_catalog/bindings/image.lm2#L42265)
 
   **Форма вызова [`glVertexAttribL1dvEXT`](../../docs/core_catalog/bindings/image.lm2#L42265):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL1dvEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribL1dvEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:9121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9121) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1242,12 +1242,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL1i64NV`](../../docs/core_catalog/bindings/image.lm2#L35429)
+- [`image.gpu\glVertexAttribL1i64NV`](../../docs/core_catalog/bindings/image.lm2#L35429)
 
   **Форма вызова [`glVertexAttribL1i64NV`](../../docs/core_catalog/bindings/image.lm2#L35429):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL1i64NV(input_index input_x)
+  image.gpu\sdl\glVertexAttribL1i64NV(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:11855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11855) · [LMX adapter: image.lm2:35422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35422)
@@ -1258,12 +1258,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L42614)
+- [`image.gpu\glVertexAttribL1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L42614)
 
   **Форма вызова [`glVertexAttribL1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L42614):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL1i64vNV(input_index input_v)
+  image.gpu\sdl\glVertexAttribL1i64vNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:11859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11859) · [LMX adapter: image.lm2:42607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42607)
@@ -1274,12 +1274,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L40163)
+- [`image.gpu\glVertexAttribL1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L40163)
 
   **Форма вызова [`glVertexAttribL1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L40163):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL1ui64ARB(input_index input_x)
+  image.gpu\sdl\glVertexAttribL1ui64ARB(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:3243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3243) · [LMX adapter: image.lm2:40156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40156)
@@ -1290,12 +1290,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40169)
+- [`image.gpu\glVertexAttribL1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40169)
 
   **Форма вызова [`glVertexAttribL1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40169):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL1ui64NV(input_index input_x)
+  image.gpu\sdl\glVertexAttribL1ui64NV(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:11863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11863) · [LMX adapter: image.lm2:40156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40156)
@@ -1306,12 +1306,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L42960)
+- [`image.gpu\glVertexAttribL1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L42960)
 
   **Форма вызова [`glVertexAttribL1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L42960):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL1ui64vARB(input_index input_v)
+  image.gpu\sdl\glVertexAttribL1ui64vARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:3244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3244) · [LMX adapter: image.lm2:42953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42953)
@@ -1322,12 +1322,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L42966)
+- [`image.gpu\glVertexAttribL1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L42966)
 
   **Форма вызова [`glVertexAttribL1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L42966):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL1ui64vNV(input_index input_v)
+  image.gpu\sdl\glVertexAttribL1ui64vNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:11867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11867) · [LMX adapter: image.lm2:42953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42953)
@@ -1338,12 +1338,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL2d`](../../docs/core_catalog/bindings/image.lm2#L30262)
+- [`image.gpu\glVertexAttribL2d`](../../docs/core_catalog/bindings/image.lm2#L30262)
 
   **Форма вызова [`glVertexAttribL2d`](../../docs/core_catalog/bindings/image.lm2#L30262):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL2d(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttribL2d(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:2299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2299) · [LMX adapter: image.lm2:30233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30233) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1354,12 +1354,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL2dEXT`](../../docs/core_catalog/bindings/image.lm2#L30269)
+- [`image.gpu\glVertexAttribL2dEXT`](../../docs/core_catalog/bindings/image.lm2#L30269)
 
   **Форма вызова [`glVertexAttribL2dEXT`](../../docs/core_catalog/bindings/image.lm2#L30269):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL2dEXT(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttribL2dEXT(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:9118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9118) · [LMX adapter: image.lm2:30233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30233) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1370,12 +1370,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL2dv`](../../docs/core_catalog/bindings/image.lm2#L42272)
+- [`image.gpu\glVertexAttribL2dv`](../../docs/core_catalog/bindings/image.lm2#L42272)
 
   **Форма вызова [`glVertexAttribL2dv`](../../docs/core_catalog/bindings/image.lm2#L42272):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL2dv(input_index input_v)
+  image.gpu\sdl\glVertexAttribL2dv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:2303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2303) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1386,12 +1386,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L42279)
+- [`image.gpu\glVertexAttribL2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L42279)
 
   **Форма вызова [`glVertexAttribL2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L42279):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL2dvEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribL2dvEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:9122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9122) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1402,12 +1402,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL2i64NV`](../../docs/core_catalog/bindings/image.lm2#L35442)
+- [`image.gpu\glVertexAttribL2i64NV`](../../docs/core_catalog/bindings/image.lm2#L35442)
 
   **Форма вызова [`glVertexAttribL2i64NV`](../../docs/core_catalog/bindings/image.lm2#L35442):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL2i64NV(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttribL2i64NV(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:11856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11856) · [LMX adapter: image.lm2:35434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35434)
@@ -1418,12 +1418,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L42620)
+- [`image.gpu\glVertexAttribL2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L42620)
 
   **Форма вызова [`glVertexAttribL2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L42620):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL2i64vNV(input_index input_v)
+  image.gpu\sdl\glVertexAttribL2i64vNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:11860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11860) · [LMX adapter: image.lm2:42607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42607)
@@ -1434,12 +1434,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40182)
+- [`image.gpu\glVertexAttribL2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40182)
 
   **Форма вызова [`glVertexAttribL2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40182):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL2ui64NV(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttribL2ui64NV(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:11864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11864) · [LMX adapter: image.lm2:40174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40174)
@@ -1450,12 +1450,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L42972)
+- [`image.gpu\glVertexAttribL2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L42972)
 
   **Форма вызова [`glVertexAttribL2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L42972):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL2ui64vNV(input_index input_v)
+  image.gpu\sdl\glVertexAttribL2ui64vNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:11868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11868) · [LMX adapter: image.lm2:42953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42953)
@@ -1466,12 +1466,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL3d`](../../docs/core_catalog/bindings/image.lm2#L30307)
+- [`image.gpu\glVertexAttribL3d`](../../docs/core_catalog/bindings/image.lm2#L30307)
 
   **Форма вызова [`glVertexAttribL3d`](../../docs/core_catalog/bindings/image.lm2#L30307):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL3d(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttribL3d(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:2300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2300) · [LMX adapter: image.lm2:30274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30274) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1482,12 +1482,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL3dEXT`](../../docs/core_catalog/bindings/image.lm2#L30315)
+- [`image.gpu\glVertexAttribL3dEXT`](../../docs/core_catalog/bindings/image.lm2#L30315)
 
   **Форма вызова [`glVertexAttribL3dEXT`](../../docs/core_catalog/bindings/image.lm2#L30315):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL3dEXT(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttribL3dEXT(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:9119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9119) · [LMX adapter: image.lm2:30274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30274) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1498,12 +1498,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL3dv`](../../docs/core_catalog/bindings/image.lm2#L42286)
+- [`image.gpu\glVertexAttribL3dv`](../../docs/core_catalog/bindings/image.lm2#L42286)
 
   **Форма вызова [`glVertexAttribL3dv`](../../docs/core_catalog/bindings/image.lm2#L42286):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL3dv(input_index input_v)
+  image.gpu\sdl\glVertexAttribL3dv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:2304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2304) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1514,12 +1514,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L42293)
+- [`image.gpu\glVertexAttribL3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L42293)
 
   **Форма вызова [`glVertexAttribL3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L42293):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL3dvEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribL3dvEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:9123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9123) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1530,12 +1530,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL3i64NV`](../../docs/core_catalog/bindings/image.lm2#L35456)
+- [`image.gpu\glVertexAttribL3i64NV`](../../docs/core_catalog/bindings/image.lm2#L35456)
 
   **Форма вызова [`glVertexAttribL3i64NV`](../../docs/core_catalog/bindings/image.lm2#L35456):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL3i64NV(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttribL3i64NV(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:11857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11857) · [LMX adapter: image.lm2:35447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35447)
@@ -1546,12 +1546,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L42626)
+- [`image.gpu\glVertexAttribL3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L42626)
 
   **Форма вызова [`glVertexAttribL3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L42626):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL3i64vNV(input_index input_v)
+  image.gpu\sdl\glVertexAttribL3i64vNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:11861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11861) · [LMX adapter: image.lm2:42607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42607)
@@ -1562,12 +1562,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40196)
+- [`image.gpu\glVertexAttribL3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40196)
 
   **Форма вызова [`glVertexAttribL3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40196):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL3ui64NV(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttribL3ui64NV(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:11865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11865) · [LMX adapter: image.lm2:40187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40187)
@@ -1578,12 +1578,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L42978)
+- [`image.gpu\glVertexAttribL3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L42978)
 
   **Форма вызова [`glVertexAttribL3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L42978):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL3ui64vNV(input_index input_v)
+  image.gpu\sdl\glVertexAttribL3ui64vNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:11869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11869) · [LMX adapter: image.lm2:42953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42953)
@@ -1594,12 +1594,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL4d`](../../docs/core_catalog/bindings/image.lm2#L30357)
+- [`image.gpu\glVertexAttribL4d`](../../docs/core_catalog/bindings/image.lm2#L30357)
 
   **Форма вызова [`glVertexAttribL4d`](../../docs/core_catalog/bindings/image.lm2#L30357):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL4d(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttribL4d(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:2301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2301) · [LMX adapter: image.lm2:30320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30320) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1610,12 +1610,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL4dEXT`](../../docs/core_catalog/bindings/image.lm2#L30366)
+- [`image.gpu\glVertexAttribL4dEXT`](../../docs/core_catalog/bindings/image.lm2#L30366)
 
   **Форма вызова [`glVertexAttribL4dEXT`](../../docs/core_catalog/bindings/image.lm2#L30366):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL4dEXT(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttribL4dEXT(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:9120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9120) · [LMX adapter: image.lm2:30320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30320) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1626,12 +1626,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL4dv`](../../docs/core_catalog/bindings/image.lm2#L42300)
+- [`image.gpu\glVertexAttribL4dv`](../../docs/core_catalog/bindings/image.lm2#L42300)
 
   **Форма вызова [`glVertexAttribL4dv`](../../docs/core_catalog/bindings/image.lm2#L42300):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL4dv(input_index input_v)
+  image.gpu\sdl\glVertexAttribL4dv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:2305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2305) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1642,12 +1642,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L42307)
+- [`image.gpu\glVertexAttribL4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L42307)
 
   **Форма вызова [`glVertexAttribL4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L42307):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL4dvEXT(input_index input_v)
+  image.gpu\sdl\glVertexAttribL4dvEXT(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:9124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9124) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1658,12 +1658,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL4i64NV`](../../docs/core_catalog/bindings/image.lm2#L35471)
+- [`image.gpu\glVertexAttribL4i64NV`](../../docs/core_catalog/bindings/image.lm2#L35471)
 
   **Форма вызова [`glVertexAttribL4i64NV`](../../docs/core_catalog/bindings/image.lm2#L35471):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL4i64NV(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttribL4i64NV(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:11858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11858) · [LMX adapter: image.lm2:35461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35461)
@@ -1674,12 +1674,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L42632)
+- [`image.gpu\glVertexAttribL4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L42632)
 
   **Форма вызова [`glVertexAttribL4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L42632):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL4i64vNV(input_index input_v)
+  image.gpu\sdl\glVertexAttribL4i64vNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:11862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11862) · [LMX adapter: image.lm2:42607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42607)
@@ -1690,12 +1690,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40211)
+- [`image.gpu\glVertexAttribL4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40211)
 
   **Форма вызова [`glVertexAttribL4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L40211):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL4ui64NV(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttribL4ui64NV(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:11866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11866) · [LMX adapter: image.lm2:40201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40201)
@@ -1706,12 +1706,12 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribL4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L42984)
+- [`image.gpu\glVertexAttribL4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L42984)
 
   **Форма вызова [`glVertexAttribL4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L42984):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribL4ui64vNV(input_index input_v)
+  image.gpu\sdl\glVertexAttribL4ui64vNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:11870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11870) · [LMX adapter: image.lm2:42953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42953)
@@ -1736,12 +1736,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 | `n`, `count`, `type`, `normalized` | Количество последовательных атрибутов, тип компонента и его нормализация при преобразовании. |
 | `pname`, `param` | Селектор и выходное значение свойства атрибута. |
 
-- [`image\gpu\glVertexAttrib1dv`](../../docs/core_catalog/bindings/image.lm2#L42174)
+- [`image.gpu\glVertexAttrib1dv`](../../docs/core_catalog/bindings/image.lm2#L42174)
 
   **Форма вызова [`glVertexAttrib1dv`](../../docs/core_catalog/bindings/image.lm2#L42174):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1dv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib1dv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1097) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1752,12 +1752,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1dvARB`](../../docs/core_catalog/bindings/image.lm2#L42181)
+- [`image.gpu\glVertexAttrib1dvARB`](../../docs/core_catalog/bindings/image.lm2#L42181)
 
   **Форма вызова [`glVertexAttrib1dvARB`](../../docs/core_catalog/bindings/image.lm2#L42181):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1dvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib1dvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5117) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1768,12 +1768,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1dvNV`](../../docs/core_catalog/bindings/image.lm2#L42188)
+- [`image.gpu\glVertexAttrib1dvNV`](../../docs/core_catalog/bindings/image.lm2#L42188)
 
   **Форма вызова [`glVertexAttrib1dvNV`](../../docs/core_catalog/bindings/image.lm2#L42188):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1dvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib1dvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12108) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1784,12 +1784,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1f`](../../docs/core_catalog/bindings/image.lm2#L34987)
+- [`image.gpu\glVertexAttrib1f`](../../docs/core_catalog/bindings/image.lm2#L34987)
 
   **Форма вызова [`glVertexAttrib1f`](../../docs/core_catalog/bindings/image.lm2#L34987):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1f(input_index input_x)
+  image.gpu\sdl\glVertexAttrib1f(input_index input_x)
   ```
 
   <a id="worked-capi_1d0de39964b49654"></a>
@@ -1799,7 +1799,7 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glVertexAttrib1f(index x)
+      image.gpu\sdl\glVertexAttrib1f(index x)
       calls += 1
   ```
 
@@ -1813,12 +1813,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1fARB`](../../docs/core_catalog/bindings/image.lm2#L34993)
+- [`image.gpu\glVertexAttrib1fARB`](../../docs/core_catalog/bindings/image.lm2#L34993)
 
   **Форма вызова [`glVertexAttrib1fARB`](../../docs/core_catalog/bindings/image.lm2#L34993):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1fARB(input_index input_x)
+  image.gpu\sdl\glVertexAttrib1fARB(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:5118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5118) · [LMX adapter: image.lm2:34980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34980) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1829,12 +1829,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1fNV`](../../docs/core_catalog/bindings/image.lm2#L34999)
+- [`image.gpu\glVertexAttrib1fNV`](../../docs/core_catalog/bindings/image.lm2#L34999)
 
   **Форма вызова [`glVertexAttrib1fNV`](../../docs/core_catalog/bindings/image.lm2#L34999):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1fNV(input_index input_x)
+  image.gpu\sdl\glVertexAttrib1fNV(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:12109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12109) · [LMX adapter: image.lm2:34980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-34980) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1845,12 +1845,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1fv`](../../docs/core_catalog/bindings/image.lm2#L42342)
+- [`image.gpu\glVertexAttrib1fv`](../../docs/core_catalog/bindings/image.lm2#L42342)
 
   **Форма вызова [`glVertexAttrib1fv`](../../docs/core_catalog/bindings/image.lm2#L42342):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1fv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib1fv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1099) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1861,12 +1861,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1fvARB`](../../docs/core_catalog/bindings/image.lm2#L42349)
+- [`image.gpu\glVertexAttrib1fvARB`](../../docs/core_catalog/bindings/image.lm2#L42349)
 
   **Форма вызова [`glVertexAttrib1fvARB`](../../docs/core_catalog/bindings/image.lm2#L42349):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1fvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib1fvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5119) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1877,12 +1877,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1fvNV`](../../docs/core_catalog/bindings/image.lm2#L42356)
+- [`image.gpu\glVertexAttrib1fvNV`](../../docs/core_catalog/bindings/image.lm2#L42356)
 
   **Форма вызова [`glVertexAttrib1fvNV`](../../docs/core_catalog/bindings/image.lm2#L42356):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1fvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib1fvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12110) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1893,12 +1893,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1hNV`](../../docs/core_catalog/bindings/image.lm2#L35318)
+- [`image.gpu\glVertexAttrib1hNV`](../../docs/core_catalog/bindings/image.lm2#L35318)
 
   **Форма вызова [`glVertexAttrib1hNV`](../../docs/core_catalog/bindings/image.lm2#L35318):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1hNV(input_index input_x)
+  image.gpu\sdl\glVertexAttrib1hNV(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:10619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10619) · [LMX adapter: image.lm2:35311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35311)
@@ -1909,12 +1909,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1hvNV`](../../docs/core_catalog/bindings/image.lm2#L42457)
+- [`image.gpu\glVertexAttrib1hvNV`](../../docs/core_catalog/bindings/image.lm2#L42457)
 
   **Форма вызова [`glVertexAttrib1hvNV`](../../docs/core_catalog/bindings/image.lm2#L42457):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1hvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib1hvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:10620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10620) · [LMX adapter: image.lm2:42450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42450)
@@ -1925,12 +1925,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1s`](../../docs/core_catalog/bindings/image.lm2#L38585)
+- [`image.gpu\glVertexAttrib1s`](../../docs/core_catalog/bindings/image.lm2#L38585)
 
   **Форма вызова [`glVertexAttrib1s`](../../docs/core_catalog/bindings/image.lm2#L38585):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1s(input_index input_x)
+  image.gpu\sdl\glVertexAttrib1s(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:1100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1100) · [LMX adapter: image.lm2:38578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38578) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1941,12 +1941,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1sARB`](../../docs/core_catalog/bindings/image.lm2#L38591)
+- [`image.gpu\glVertexAttrib1sARB`](../../docs/core_catalog/bindings/image.lm2#L38591)
 
   **Форма вызова [`glVertexAttrib1sARB`](../../docs/core_catalog/bindings/image.lm2#L38591):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1sARB(input_index input_x)
+  image.gpu\sdl\glVertexAttrib1sARB(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:5120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5120) · [LMX adapter: image.lm2:38578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38578) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1957,12 +1957,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1sNV`](../../docs/core_catalog/bindings/image.lm2#L38597)
+- [`image.gpu\glVertexAttrib1sNV`](../../docs/core_catalog/bindings/image.lm2#L38597)
 
   **Форма вызова [`glVertexAttrib1sNV`](../../docs/core_catalog/bindings/image.lm2#L38597):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1sNV(input_index input_x)
+  image.gpu\sdl\glVertexAttrib1sNV(input_index input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:12111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12111) · [LMX adapter: image.lm2:38578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38578) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1973,12 +1973,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1sv`](../../docs/core_catalog/bindings/image.lm2#L42676)
+- [`image.gpu\glVertexAttrib1sv`](../../docs/core_catalog/bindings/image.lm2#L42676)
 
   **Форма вызова [`glVertexAttrib1sv`](../../docs/core_catalog/bindings/image.lm2#L42676):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1sv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib1sv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1101) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -1989,12 +1989,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1svARB`](../../docs/core_catalog/bindings/image.lm2#L42683)
+- [`image.gpu\glVertexAttrib1svARB`](../../docs/core_catalog/bindings/image.lm2#L42683)
 
   **Форма вызова [`glVertexAttrib1svARB`](../../docs/core_catalog/bindings/image.lm2#L42683):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1svARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib1svARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5121) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2005,12 +2005,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib1svNV`](../../docs/core_catalog/bindings/image.lm2#L42690)
+- [`image.gpu\glVertexAttrib1svNV`](../../docs/core_catalog/bindings/image.lm2#L42690)
 
   **Форма вызова [`glVertexAttrib1svNV`](../../docs/core_catalog/bindings/image.lm2#L42690):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib1svNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib1svNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12112) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2021,12 +2021,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2d`](../../docs/core_catalog/bindings/image.lm2#L30241)
+- [`image.gpu\glVertexAttrib2d`](../../docs/core_catalog/bindings/image.lm2#L30241)
 
   **Форма вызова [`glVertexAttrib2d`](../../docs/core_catalog/bindings/image.lm2#L30241):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2d(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttrib2d(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1102) · [LMX adapter: image.lm2:30233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30233) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2037,12 +2037,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2dARB`](../../docs/core_catalog/bindings/image.lm2#L30248)
+- [`image.gpu\glVertexAttrib2dARB`](../../docs/core_catalog/bindings/image.lm2#L30248)
 
   **Форма вызова [`glVertexAttrib2dARB`](../../docs/core_catalog/bindings/image.lm2#L30248):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2dARB(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttrib2dARB(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:5122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5122) · [LMX adapter: image.lm2:30233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30233) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2053,12 +2053,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2dNV`](../../docs/core_catalog/bindings/image.lm2#L30255)
+- [`image.gpu\glVertexAttrib2dNV`](../../docs/core_catalog/bindings/image.lm2#L30255)
 
   **Форма вызова [`glVertexAttrib2dNV`](../../docs/core_catalog/bindings/image.lm2#L30255):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2dNV(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttrib2dNV(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:12113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12113) · [LMX adapter: image.lm2:30233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30233) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2069,12 +2069,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2dv`](../../docs/core_catalog/bindings/image.lm2#L42195)
+- [`image.gpu\glVertexAttrib2dv`](../../docs/core_catalog/bindings/image.lm2#L42195)
 
   **Форма вызова [`glVertexAttrib2dv`](../../docs/core_catalog/bindings/image.lm2#L42195):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2dv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib2dv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1103) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2085,12 +2085,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2dvARB`](../../docs/core_catalog/bindings/image.lm2#L42202)
+- [`image.gpu\glVertexAttrib2dvARB`](../../docs/core_catalog/bindings/image.lm2#L42202)
 
   **Форма вызова [`glVertexAttrib2dvARB`](../../docs/core_catalog/bindings/image.lm2#L42202):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2dvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib2dvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5123) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2101,12 +2101,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2dvNV`](../../docs/core_catalog/bindings/image.lm2#L42209)
+- [`image.gpu\glVertexAttrib2dvNV`](../../docs/core_catalog/bindings/image.lm2#L42209)
 
   **Форма вызова [`glVertexAttrib2dvNV`](../../docs/core_catalog/bindings/image.lm2#L42209):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2dvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib2dvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12114) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2117,12 +2117,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2f`](../../docs/core_catalog/bindings/image.lm2#L35031)
+- [`image.gpu\glVertexAttrib2f`](../../docs/core_catalog/bindings/image.lm2#L35031)
 
   **Форма вызова [`glVertexAttrib2f`](../../docs/core_catalog/bindings/image.lm2#L35031):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2f(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttrib2f(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1104) · [LMX adapter: image.lm2:35023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35023) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2133,12 +2133,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2fARB`](../../docs/core_catalog/bindings/image.lm2#L35038)
+- [`image.gpu\glVertexAttrib2fARB`](../../docs/core_catalog/bindings/image.lm2#L35038)
 
   **Форма вызова [`glVertexAttrib2fARB`](../../docs/core_catalog/bindings/image.lm2#L35038):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2fARB(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttrib2fARB(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:5124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5124) · [LMX adapter: image.lm2:35023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35023) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2149,12 +2149,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2fNV`](../../docs/core_catalog/bindings/image.lm2#L35045)
+- [`image.gpu\glVertexAttrib2fNV`](../../docs/core_catalog/bindings/image.lm2#L35045)
 
   **Форма вызова [`glVertexAttrib2fNV`](../../docs/core_catalog/bindings/image.lm2#L35045):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2fNV(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttrib2fNV(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:12115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12115) · [LMX adapter: image.lm2:35023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35023) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2165,12 +2165,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2fv`](../../docs/core_catalog/bindings/image.lm2#L42363)
+- [`image.gpu\glVertexAttrib2fv`](../../docs/core_catalog/bindings/image.lm2#L42363)
 
   **Форма вызова [`glVertexAttrib2fv`](../../docs/core_catalog/bindings/image.lm2#L42363):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2fv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib2fv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1105) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2181,12 +2181,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2fvARB`](../../docs/core_catalog/bindings/image.lm2#L42370)
+- [`image.gpu\glVertexAttrib2fvARB`](../../docs/core_catalog/bindings/image.lm2#L42370)
 
   **Форма вызова [`glVertexAttrib2fvARB`](../../docs/core_catalog/bindings/image.lm2#L42370):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2fvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib2fvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5125) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2197,12 +2197,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2fvNV`](../../docs/core_catalog/bindings/image.lm2#L42377)
+- [`image.gpu\glVertexAttrib2fvNV`](../../docs/core_catalog/bindings/image.lm2#L42377)
 
   **Форма вызова [`glVertexAttrib2fvNV`](../../docs/core_catalog/bindings/image.lm2#L42377):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2fvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib2fvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12116) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2213,12 +2213,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2hNV`](../../docs/core_catalog/bindings/image.lm2#L35331)
+- [`image.gpu\glVertexAttrib2hNV`](../../docs/core_catalog/bindings/image.lm2#L35331)
 
   **Форма вызова [`glVertexAttrib2hNV`](../../docs/core_catalog/bindings/image.lm2#L35331):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2hNV(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttrib2hNV(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:10621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10621) · [LMX adapter: image.lm2:35323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35323)
@@ -2229,12 +2229,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2hvNV`](../../docs/core_catalog/bindings/image.lm2#L42463)
+- [`image.gpu\glVertexAttrib2hvNV`](../../docs/core_catalog/bindings/image.lm2#L42463)
 
   **Форма вызова [`glVertexAttrib2hvNV`](../../docs/core_catalog/bindings/image.lm2#L42463):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2hvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib2hvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:10622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10622) · [LMX adapter: image.lm2:42450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42450)
@@ -2245,12 +2245,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2s`](../../docs/core_catalog/bindings/image.lm2#L38610)
+- [`image.gpu\glVertexAttrib2s`](../../docs/core_catalog/bindings/image.lm2#L38610)
 
   **Форма вызова [`glVertexAttrib2s`](../../docs/core_catalog/bindings/image.lm2#L38610):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2s(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttrib2s(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1106) · [LMX adapter: image.lm2:38602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38602) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2261,12 +2261,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2sARB`](../../docs/core_catalog/bindings/image.lm2#L38617)
+- [`image.gpu\glVertexAttrib2sARB`](../../docs/core_catalog/bindings/image.lm2#L38617)
 
   **Форма вызова [`glVertexAttrib2sARB`](../../docs/core_catalog/bindings/image.lm2#L38617):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2sARB(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttrib2sARB(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:5126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5126) · [LMX adapter: image.lm2:38602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38602) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2277,12 +2277,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2sNV`](../../docs/core_catalog/bindings/image.lm2#L38624)
+- [`image.gpu\glVertexAttrib2sNV`](../../docs/core_catalog/bindings/image.lm2#L38624)
 
   **Форма вызова [`glVertexAttrib2sNV`](../../docs/core_catalog/bindings/image.lm2#L38624):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2sNV(input_index input_x input_y)
+  image.gpu\sdl\glVertexAttrib2sNV(input_index input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:12117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12117) · [LMX adapter: image.lm2:38602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38602) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2293,12 +2293,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2sv`](../../docs/core_catalog/bindings/image.lm2#L42697)
+- [`image.gpu\glVertexAttrib2sv`](../../docs/core_catalog/bindings/image.lm2#L42697)
 
   **Форма вызова [`glVertexAttrib2sv`](../../docs/core_catalog/bindings/image.lm2#L42697):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2sv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib2sv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1107) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2309,12 +2309,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2svARB`](../../docs/core_catalog/bindings/image.lm2#L42704)
+- [`image.gpu\glVertexAttrib2svARB`](../../docs/core_catalog/bindings/image.lm2#L42704)
 
   **Форма вызова [`glVertexAttrib2svARB`](../../docs/core_catalog/bindings/image.lm2#L42704):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2svARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib2svARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5127) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2325,12 +2325,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib2svNV`](../../docs/core_catalog/bindings/image.lm2#L42711)
+- [`image.gpu\glVertexAttrib2svNV`](../../docs/core_catalog/bindings/image.lm2#L42711)
 
   **Форма вызова [`glVertexAttrib2svNV`](../../docs/core_catalog/bindings/image.lm2#L42711):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib2svNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib2svNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12118) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2341,12 +2341,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3d`](../../docs/core_catalog/bindings/image.lm2#L30283)
+- [`image.gpu\glVertexAttrib3d`](../../docs/core_catalog/bindings/image.lm2#L30283)
 
   **Форма вызова [`glVertexAttrib3d`](../../docs/core_catalog/bindings/image.lm2#L30283):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3d(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttrib3d(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1108) · [LMX adapter: image.lm2:30274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30274) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2357,12 +2357,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3dARB`](../../docs/core_catalog/bindings/image.lm2#L30291)
+- [`image.gpu\glVertexAttrib3dARB`](../../docs/core_catalog/bindings/image.lm2#L30291)
 
   **Форма вызова [`glVertexAttrib3dARB`](../../docs/core_catalog/bindings/image.lm2#L30291):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3dARB(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttrib3dARB(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:5128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5128) · [LMX adapter: image.lm2:30274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30274) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2373,12 +2373,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3dNV`](../../docs/core_catalog/bindings/image.lm2#L30299)
+- [`image.gpu\glVertexAttrib3dNV`](../../docs/core_catalog/bindings/image.lm2#L30299)
 
   **Форма вызова [`glVertexAttrib3dNV`](../../docs/core_catalog/bindings/image.lm2#L30299):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3dNV(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttrib3dNV(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:12119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12119) · [LMX adapter: image.lm2:30274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30274) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2389,12 +2389,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3dv`](../../docs/core_catalog/bindings/image.lm2#L42216)
+- [`image.gpu\glVertexAttrib3dv`](../../docs/core_catalog/bindings/image.lm2#L42216)
 
   **Форма вызова [`glVertexAttrib3dv`](../../docs/core_catalog/bindings/image.lm2#L42216):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3dv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib3dv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1109) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2405,12 +2405,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3dvARB`](../../docs/core_catalog/bindings/image.lm2#L42223)
+- [`image.gpu\glVertexAttrib3dvARB`](../../docs/core_catalog/bindings/image.lm2#L42223)
 
   **Форма вызова [`glVertexAttrib3dvARB`](../../docs/core_catalog/bindings/image.lm2#L42223):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3dvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib3dvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5129) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2421,12 +2421,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3dvNV`](../../docs/core_catalog/bindings/image.lm2#L42230)
+- [`image.gpu\glVertexAttrib3dvNV`](../../docs/core_catalog/bindings/image.lm2#L42230)
 
   **Форма вызова [`glVertexAttrib3dvNV`](../../docs/core_catalog/bindings/image.lm2#L42230):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3dvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib3dvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12120) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2437,12 +2437,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3f`](../../docs/core_catalog/bindings/image.lm2#L35083)
+- [`image.gpu\glVertexAttrib3f`](../../docs/core_catalog/bindings/image.lm2#L35083)
 
   **Форма вызова [`glVertexAttrib3f`](../../docs/core_catalog/bindings/image.lm2#L35083):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3f(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttrib3f(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1110) · [LMX adapter: image.lm2:35074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35074) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2453,12 +2453,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3fARB`](../../docs/core_catalog/bindings/image.lm2#L35091)
+- [`image.gpu\glVertexAttrib3fARB`](../../docs/core_catalog/bindings/image.lm2#L35091)
 
   **Форма вызова [`glVertexAttrib3fARB`](../../docs/core_catalog/bindings/image.lm2#L35091):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3fARB(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttrib3fARB(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:5130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5130) · [LMX adapter: image.lm2:35074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35074) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2469,12 +2469,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3fNV`](../../docs/core_catalog/bindings/image.lm2#L35099)
+- [`image.gpu\glVertexAttrib3fNV`](../../docs/core_catalog/bindings/image.lm2#L35099)
 
   **Форма вызова [`glVertexAttrib3fNV`](../../docs/core_catalog/bindings/image.lm2#L35099):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3fNV(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttrib3fNV(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:12121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12121) · [LMX adapter: image.lm2:35074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35074) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2485,12 +2485,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3fv`](../../docs/core_catalog/bindings/image.lm2#L42384)
+- [`image.gpu\glVertexAttrib3fv`](../../docs/core_catalog/bindings/image.lm2#L42384)
 
   **Форма вызова [`glVertexAttrib3fv`](../../docs/core_catalog/bindings/image.lm2#L42384):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3fv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib3fv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1111) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2501,12 +2501,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3fvARB`](../../docs/core_catalog/bindings/image.lm2#L42391)
+- [`image.gpu\glVertexAttrib3fvARB`](../../docs/core_catalog/bindings/image.lm2#L42391)
 
   **Форма вызова [`glVertexAttrib3fvARB`](../../docs/core_catalog/bindings/image.lm2#L42391):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3fvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib3fvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5131) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2517,12 +2517,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3fvNV`](../../docs/core_catalog/bindings/image.lm2#L42398)
+- [`image.gpu\glVertexAttrib3fvNV`](../../docs/core_catalog/bindings/image.lm2#L42398)
 
   **Форма вызова [`glVertexAttrib3fvNV`](../../docs/core_catalog/bindings/image.lm2#L42398):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3fvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib3fvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12122) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2533,12 +2533,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3hNV`](../../docs/core_catalog/bindings/image.lm2#L35345)
+- [`image.gpu\glVertexAttrib3hNV`](../../docs/core_catalog/bindings/image.lm2#L35345)
 
   **Форма вызова [`glVertexAttrib3hNV`](../../docs/core_catalog/bindings/image.lm2#L35345):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3hNV(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttrib3hNV(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:10623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10623) · [LMX adapter: image.lm2:35336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35336)
@@ -2549,12 +2549,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3hvNV`](../../docs/core_catalog/bindings/image.lm2#L42469)
+- [`image.gpu\glVertexAttrib3hvNV`](../../docs/core_catalog/bindings/image.lm2#L42469)
 
   **Форма вызова [`glVertexAttrib3hvNV`](../../docs/core_catalog/bindings/image.lm2#L42469):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3hvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib3hvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:10624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10624) · [LMX adapter: image.lm2:42450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42450)
@@ -2565,12 +2565,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3s`](../../docs/core_catalog/bindings/image.lm2#L38638)
+- [`image.gpu\glVertexAttrib3s`](../../docs/core_catalog/bindings/image.lm2#L38638)
 
   **Форма вызова [`glVertexAttrib3s`](../../docs/core_catalog/bindings/image.lm2#L38638):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3s(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttrib3s(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1112) · [LMX adapter: image.lm2:38629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38629) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2581,12 +2581,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3sARB`](../../docs/core_catalog/bindings/image.lm2#L38646)
+- [`image.gpu\glVertexAttrib3sARB`](../../docs/core_catalog/bindings/image.lm2#L38646)
 
   **Форма вызова [`glVertexAttrib3sARB`](../../docs/core_catalog/bindings/image.lm2#L38646):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3sARB(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttrib3sARB(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:5132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5132) · [LMX adapter: image.lm2:38629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38629) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2597,12 +2597,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3sNV`](../../docs/core_catalog/bindings/image.lm2#L38654)
+- [`image.gpu\glVertexAttrib3sNV`](../../docs/core_catalog/bindings/image.lm2#L38654)
 
   **Форма вызова [`glVertexAttrib3sNV`](../../docs/core_catalog/bindings/image.lm2#L38654):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3sNV(input_index input_x input_y input_z)
+  image.gpu\sdl\glVertexAttrib3sNV(input_index input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:12123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12123) · [LMX adapter: image.lm2:38629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38629) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2613,12 +2613,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3sv`](../../docs/core_catalog/bindings/image.lm2#L42718)
+- [`image.gpu\glVertexAttrib3sv`](../../docs/core_catalog/bindings/image.lm2#L42718)
 
   **Форма вызова [`glVertexAttrib3sv`](../../docs/core_catalog/bindings/image.lm2#L42718):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3sv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib3sv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1113) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2629,12 +2629,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3svARB`](../../docs/core_catalog/bindings/image.lm2#L42725)
+- [`image.gpu\glVertexAttrib3svARB`](../../docs/core_catalog/bindings/image.lm2#L42725)
 
   **Форма вызова [`glVertexAttrib3svARB`](../../docs/core_catalog/bindings/image.lm2#L42725):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3svARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib3svARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5133) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2645,12 +2645,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib3svNV`](../../docs/core_catalog/bindings/image.lm2#L42732)
+- [`image.gpu\glVertexAttrib3svNV`](../../docs/core_catalog/bindings/image.lm2#L42732)
 
   **Форма вызова [`glVertexAttrib3svNV`](../../docs/core_catalog/bindings/image.lm2#L42732):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib3svNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib3svNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12124) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2661,12 +2661,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4Nbv`](../../docs/core_catalog/bindings/image.lm2#L42011)
+- [`image.gpu\glVertexAttrib4Nbv`](../../docs/core_catalog/bindings/image.lm2#L42011)
 
   **Форма вызова [`glVertexAttrib4Nbv`](../../docs/core_catalog/bindings/image.lm2#L42011):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4Nbv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4Nbv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1114) · [LMX adapter: image.lm2:42003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42003) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2677,12 +2677,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4NbvARB`](../../docs/core_catalog/bindings/image.lm2#L42018)
+- [`image.gpu\glVertexAttrib4NbvARB`](../../docs/core_catalog/bindings/image.lm2#L42018)
 
   **Форма вызова [`glVertexAttrib4NbvARB`](../../docs/core_catalog/bindings/image.lm2#L42018):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4NbvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4NbvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5134) · [LMX adapter: image.lm2:42003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42003) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2693,12 +2693,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4Niv`](../../docs/core_catalog/bindings/image.lm2#L42506)
+- [`image.gpu\glVertexAttrib4Niv`](../../docs/core_catalog/bindings/image.lm2#L42506)
 
   **Форма вызова [`glVertexAttrib4Niv`](../../docs/core_catalog/bindings/image.lm2#L42506):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4Niv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4Niv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1115) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2709,12 +2709,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4NivARB`](../../docs/core_catalog/bindings/image.lm2#L42513)
+- [`image.gpu\glVertexAttrib4NivARB`](../../docs/core_catalog/bindings/image.lm2#L42513)
 
   **Форма вызова [`glVertexAttrib4NivARB`](../../docs/core_catalog/bindings/image.lm2#L42513):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4NivARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4NivARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5135) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2725,12 +2725,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4Nsv`](../../docs/core_catalog/bindings/image.lm2#L42739)
+- [`image.gpu\glVertexAttrib4Nsv`](../../docs/core_catalog/bindings/image.lm2#L42739)
 
   **Форма вызова [`glVertexAttrib4Nsv`](../../docs/core_catalog/bindings/image.lm2#L42739):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4Nsv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4Nsv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1116) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2741,12 +2741,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4NsvARB`](../../docs/core_catalog/bindings/image.lm2#L42746)
+- [`image.gpu\glVertexAttrib4NsvARB`](../../docs/core_catalog/bindings/image.lm2#L42746)
 
   **Форма вызова [`glVertexAttrib4NsvARB`](../../docs/core_catalog/bindings/image.lm2#L42746):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4NsvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4NsvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5136) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2757,12 +2757,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4Nub`](../../docs/core_catalog/bindings/image.lm2#L40102)
+- [`image.gpu\glVertexAttrib4Nub`](../../docs/core_catalog/bindings/image.lm2#L40102)
 
   **Форма вызова [`glVertexAttrib4Nub`](../../docs/core_catalog/bindings/image.lm2#L40102):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4Nub(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4Nub(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1117) · [LMX adapter: image.lm2:40092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40092) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2773,12 +2773,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4NubARB`](../../docs/core_catalog/bindings/image.lm2#L40111)
+- [`image.gpu\glVertexAttrib4NubARB`](../../docs/core_catalog/bindings/image.lm2#L40111)
 
   **Форма вызова [`glVertexAttrib4NubARB`](../../docs/core_catalog/bindings/image.lm2#L40111):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4NubARB(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4NubARB(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:5137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5137) · [LMX adapter: image.lm2:40092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40092) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2789,12 +2789,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4Nubv`](../../docs/core_catalog/bindings/image.lm2#L42805)
+- [`image.gpu\glVertexAttrib4Nubv`](../../docs/core_catalog/bindings/image.lm2#L42805)
 
   **Форма вызова [`glVertexAttrib4Nubv`](../../docs/core_catalog/bindings/image.lm2#L42805):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4Nubv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4Nubv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1118) · [LMX adapter: image.lm2:42797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42797) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2805,12 +2805,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4NubvARB`](../../docs/core_catalog/bindings/image.lm2#L42812)
+- [`image.gpu\glVertexAttrib4NubvARB`](../../docs/core_catalog/bindings/image.lm2#L42812)
 
   **Форма вызова [`glVertexAttrib4NubvARB`](../../docs/core_catalog/bindings/image.lm2#L42812):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4NubvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4NubvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5138) · [LMX adapter: image.lm2:42797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42797) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2821,12 +2821,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4Nuiv`](../../docs/core_catalog/bindings/image.lm2#L42871)
+- [`image.gpu\glVertexAttrib4Nuiv`](../../docs/core_catalog/bindings/image.lm2#L42871)
 
   **Форма вызова [`glVertexAttrib4Nuiv`](../../docs/core_catalog/bindings/image.lm2#L42871):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4Nuiv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4Nuiv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1119) · [LMX adapter: image.lm2:42863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42863) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2837,12 +2837,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4NuivARB`](../../docs/core_catalog/bindings/image.lm2#L42878)
+- [`image.gpu\glVertexAttrib4NuivARB`](../../docs/core_catalog/bindings/image.lm2#L42878)
 
   **Форма вызова [`glVertexAttrib4NuivARB`](../../docs/core_catalog/bindings/image.lm2#L42878):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4NuivARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4NuivARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5139) · [LMX adapter: image.lm2:42863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42863) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2853,12 +2853,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4Nusv`](../../docs/core_catalog/bindings/image.lm2#L43008)
+- [`image.gpu\glVertexAttrib4Nusv`](../../docs/core_catalog/bindings/image.lm2#L43008)
 
   **Форма вызова [`glVertexAttrib4Nusv`](../../docs/core_catalog/bindings/image.lm2#L43008):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4Nusv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4Nusv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1120) · [LMX adapter: image.lm2:43000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-43000) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2869,12 +2869,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4NusvARB`](../../docs/core_catalog/bindings/image.lm2#L43015)
+- [`image.gpu\glVertexAttrib4NusvARB`](../../docs/core_catalog/bindings/image.lm2#L43015)
 
   **Форма вызова [`glVertexAttrib4NusvARB`](../../docs/core_catalog/bindings/image.lm2#L43015):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4NusvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4NusvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5140) · [LMX adapter: image.lm2:43000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-43000) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2885,12 +2885,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4bv`](../../docs/core_catalog/bindings/image.lm2#L42025)
+- [`image.gpu\glVertexAttrib4bv`](../../docs/core_catalog/bindings/image.lm2#L42025)
 
   **Форма вызова [`glVertexAttrib4bv`](../../docs/core_catalog/bindings/image.lm2#L42025):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4bv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4bv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1121) · [LMX adapter: image.lm2:42003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42003) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2901,12 +2901,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4bvARB`](../../docs/core_catalog/bindings/image.lm2#L42032)
+- [`image.gpu\glVertexAttrib4bvARB`](../../docs/core_catalog/bindings/image.lm2#L42032)
 
   **Форма вызова [`glVertexAttrib4bvARB`](../../docs/core_catalog/bindings/image.lm2#L42032):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4bvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4bvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5141) · [LMX adapter: image.lm2:42003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42003) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2917,12 +2917,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4d`](../../docs/core_catalog/bindings/image.lm2#L30330)
+- [`image.gpu\glVertexAttrib4d`](../../docs/core_catalog/bindings/image.lm2#L30330)
 
   **Форма вызова [`glVertexAttrib4d`](../../docs/core_catalog/bindings/image.lm2#L30330):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4d(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4d(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1122) · [LMX adapter: image.lm2:30320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30320) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2933,12 +2933,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4dARB`](../../docs/core_catalog/bindings/image.lm2#L30339)
+- [`image.gpu\glVertexAttrib4dARB`](../../docs/core_catalog/bindings/image.lm2#L30339)
 
   **Форма вызова [`glVertexAttrib4dARB`](../../docs/core_catalog/bindings/image.lm2#L30339):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4dARB(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4dARB(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:5142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5142) · [LMX adapter: image.lm2:30320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30320) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2949,12 +2949,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4dNV`](../../docs/core_catalog/bindings/image.lm2#L30348)
+- [`image.gpu\glVertexAttrib4dNV`](../../docs/core_catalog/bindings/image.lm2#L30348)
 
   **Форма вызова [`glVertexAttrib4dNV`](../../docs/core_catalog/bindings/image.lm2#L30348):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4dNV(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4dNV(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:12125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12125) · [LMX adapter: image.lm2:30320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30320) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2965,12 +2965,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4dv`](../../docs/core_catalog/bindings/image.lm2#L42237)
+- [`image.gpu\glVertexAttrib4dv`](../../docs/core_catalog/bindings/image.lm2#L42237)
 
   **Форма вызова [`glVertexAttrib4dv`](../../docs/core_catalog/bindings/image.lm2#L42237):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4dv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4dv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1123) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2981,12 +2981,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4dvARB`](../../docs/core_catalog/bindings/image.lm2#L42244)
+- [`image.gpu\glVertexAttrib4dvARB`](../../docs/core_catalog/bindings/image.lm2#L42244)
 
   **Форма вызова [`glVertexAttrib4dvARB`](../../docs/core_catalog/bindings/image.lm2#L42244):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4dvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4dvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5143) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -2997,12 +2997,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4dvNV`](../../docs/core_catalog/bindings/image.lm2#L42251)
+- [`image.gpu\glVertexAttrib4dvNV`](../../docs/core_catalog/bindings/image.lm2#L42251)
 
   **Форма вызова [`glVertexAttrib4dvNV`](../../docs/core_catalog/bindings/image.lm2#L42251):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4dvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4dvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12126) · [LMX adapter: image.lm2:42166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3013,12 +3013,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4f`](../../docs/core_catalog/bindings/image.lm2#L35176)
+- [`image.gpu\glVertexAttrib4f`](../../docs/core_catalog/bindings/image.lm2#L35176)
 
   **Форма вызова [`glVertexAttrib4f`](../../docs/core_catalog/bindings/image.lm2#L35176):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4f(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4f(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1124) · [LMX adapter: image.lm2:35166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3029,12 +3029,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4fARB`](../../docs/core_catalog/bindings/image.lm2#L35185)
+- [`image.gpu\glVertexAttrib4fARB`](../../docs/core_catalog/bindings/image.lm2#L35185)
 
   **Форма вызова [`glVertexAttrib4fARB`](../../docs/core_catalog/bindings/image.lm2#L35185):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4fARB(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4fARB(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:5144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5144) · [LMX adapter: image.lm2:35166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3045,12 +3045,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4fNV`](../../docs/core_catalog/bindings/image.lm2#L35194)
+- [`image.gpu\glVertexAttrib4fNV`](../../docs/core_catalog/bindings/image.lm2#L35194)
 
   **Форма вызова [`glVertexAttrib4fNV`](../../docs/core_catalog/bindings/image.lm2#L35194):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4fNV(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4fNV(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:12127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12127) · [LMX adapter: image.lm2:35166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35166) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3061,12 +3061,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4fv`](../../docs/core_catalog/bindings/image.lm2#L42405)
+- [`image.gpu\glVertexAttrib4fv`](../../docs/core_catalog/bindings/image.lm2#L42405)
 
   **Форма вызова [`glVertexAttrib4fv`](../../docs/core_catalog/bindings/image.lm2#L42405):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4fv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4fv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1125) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3077,12 +3077,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4fvARB`](../../docs/core_catalog/bindings/image.lm2#L42412)
+- [`image.gpu\glVertexAttrib4fvARB`](../../docs/core_catalog/bindings/image.lm2#L42412)
 
   **Форма вызова [`glVertexAttrib4fvARB`](../../docs/core_catalog/bindings/image.lm2#L42412):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4fvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4fvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5145) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3093,12 +3093,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4fvNV`](../../docs/core_catalog/bindings/image.lm2#L42419)
+- [`image.gpu\glVertexAttrib4fvNV`](../../docs/core_catalog/bindings/image.lm2#L42419)
 
   **Форма вызова [`glVertexAttrib4fvNV`](../../docs/core_catalog/bindings/image.lm2#L42419):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4fvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4fvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12128) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3109,12 +3109,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4hNV`](../../docs/core_catalog/bindings/image.lm2#L35360)
+- [`image.gpu\glVertexAttrib4hNV`](../../docs/core_catalog/bindings/image.lm2#L35360)
 
   **Форма вызова [`glVertexAttrib4hNV`](../../docs/core_catalog/bindings/image.lm2#L35360):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4hNV(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4hNV(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:10625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10625) · [LMX adapter: image.lm2:35350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35350)
@@ -3125,12 +3125,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4hvNV`](../../docs/core_catalog/bindings/image.lm2#L42475)
+- [`image.gpu\glVertexAttrib4hvNV`](../../docs/core_catalog/bindings/image.lm2#L42475)
 
   **Форма вызова [`glVertexAttrib4hvNV`](../../docs/core_catalog/bindings/image.lm2#L42475):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4hvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4hvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:10626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10626) · [LMX adapter: image.lm2:42450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42450)
@@ -3141,12 +3141,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4iv`](../../docs/core_catalog/bindings/image.lm2#L42520)
+- [`image.gpu\glVertexAttrib4iv`](../../docs/core_catalog/bindings/image.lm2#L42520)
 
   **Форма вызова [`glVertexAttrib4iv`](../../docs/core_catalog/bindings/image.lm2#L42520):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4iv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4iv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1126) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3157,12 +3157,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4ivARB`](../../docs/core_catalog/bindings/image.lm2#L42527)
+- [`image.gpu\glVertexAttrib4ivARB`](../../docs/core_catalog/bindings/image.lm2#L42527)
 
   **Форма вызова [`glVertexAttrib4ivARB`](../../docs/core_catalog/bindings/image.lm2#L42527):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4ivARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4ivARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5146) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3173,12 +3173,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4s`](../../docs/core_catalog/bindings/image.lm2#L38669)
+- [`image.gpu\glVertexAttrib4s`](../../docs/core_catalog/bindings/image.lm2#L38669)
 
   **Форма вызова [`glVertexAttrib4s`](../../docs/core_catalog/bindings/image.lm2#L38669):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4s(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4s(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1127) · [LMX adapter: image.lm2:38659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38659) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3189,12 +3189,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4sARB`](../../docs/core_catalog/bindings/image.lm2#L38678)
+- [`image.gpu\glVertexAttrib4sARB`](../../docs/core_catalog/bindings/image.lm2#L38678)
 
   **Форма вызова [`glVertexAttrib4sARB`](../../docs/core_catalog/bindings/image.lm2#L38678):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4sARB(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4sARB(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:5147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5147) · [LMX adapter: image.lm2:38659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38659) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3205,12 +3205,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4sNV`](../../docs/core_catalog/bindings/image.lm2#L38687)
+- [`image.gpu\glVertexAttrib4sNV`](../../docs/core_catalog/bindings/image.lm2#L38687)
 
   **Форма вызова [`glVertexAttrib4sNV`](../../docs/core_catalog/bindings/image.lm2#L38687):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4sNV(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4sNV(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:12129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12129) · [LMX adapter: image.lm2:38659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38659) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3221,12 +3221,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4sv`](../../docs/core_catalog/bindings/image.lm2#L42753)
+- [`image.gpu\glVertexAttrib4sv`](../../docs/core_catalog/bindings/image.lm2#L42753)
 
   **Форма вызова [`glVertexAttrib4sv`](../../docs/core_catalog/bindings/image.lm2#L42753):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4sv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4sv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1128) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3237,12 +3237,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4svARB`](../../docs/core_catalog/bindings/image.lm2#L42760)
+- [`image.gpu\glVertexAttrib4svARB`](../../docs/core_catalog/bindings/image.lm2#L42760)
 
   **Форма вызова [`glVertexAttrib4svARB`](../../docs/core_catalog/bindings/image.lm2#L42760):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4svARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4svARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5148) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3253,12 +3253,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4svNV`](../../docs/core_catalog/bindings/image.lm2#L42767)
+- [`image.gpu\glVertexAttrib4svNV`](../../docs/core_catalog/bindings/image.lm2#L42767)
 
   **Форма вызова [`glVertexAttrib4svNV`](../../docs/core_catalog/bindings/image.lm2#L42767):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4svNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4svNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12130) · [LMX adapter: image.lm2:42668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42668) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3269,12 +3269,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4ubNV`](../../docs/core_catalog/bindings/image.lm2#L40120)
+- [`image.gpu\glVertexAttrib4ubNV`](../../docs/core_catalog/bindings/image.lm2#L40120)
 
   **Форма вызова [`glVertexAttrib4ubNV`](../../docs/core_catalog/bindings/image.lm2#L40120):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4ubNV(input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexAttrib4ubNV(input_index input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:12131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12131) · [LMX adapter: image.lm2:40092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40092) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3285,12 +3285,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4ubv`](../../docs/core_catalog/bindings/image.lm2#L42819)
+- [`image.gpu\glVertexAttrib4ubv`](../../docs/core_catalog/bindings/image.lm2#L42819)
 
   **Форма вызова [`glVertexAttrib4ubv`](../../docs/core_catalog/bindings/image.lm2#L42819):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4ubv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4ubv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1129) · [LMX adapter: image.lm2:42797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42797) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3301,12 +3301,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4ubvARB`](../../docs/core_catalog/bindings/image.lm2#L42826)
+- [`image.gpu\glVertexAttrib4ubvARB`](../../docs/core_catalog/bindings/image.lm2#L42826)
 
   **Форма вызова [`glVertexAttrib4ubvARB`](../../docs/core_catalog/bindings/image.lm2#L42826):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4ubvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4ubvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5149) · [LMX adapter: image.lm2:42797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42797) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3317,12 +3317,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4ubvNV`](../../docs/core_catalog/bindings/image.lm2#L42833)
+- [`image.gpu\glVertexAttrib4ubvNV`](../../docs/core_catalog/bindings/image.lm2#L42833)
 
   **Форма вызова [`glVertexAttrib4ubvNV`](../../docs/core_catalog/bindings/image.lm2#L42833):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4ubvNV(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4ubvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12132) · [LMX adapter: image.lm2:42797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42797) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3333,12 +3333,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4uiv`](../../docs/core_catalog/bindings/image.lm2#L42885)
+- [`image.gpu\glVertexAttrib4uiv`](../../docs/core_catalog/bindings/image.lm2#L42885)
 
   **Форма вызова [`glVertexAttrib4uiv`](../../docs/core_catalog/bindings/image.lm2#L42885):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4uiv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4uiv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1130) · [LMX adapter: image.lm2:42863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42863) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3349,12 +3349,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4uivARB`](../../docs/core_catalog/bindings/image.lm2#L42892)
+- [`image.gpu\glVertexAttrib4uivARB`](../../docs/core_catalog/bindings/image.lm2#L42892)
 
   **Форма вызова [`glVertexAttrib4uivARB`](../../docs/core_catalog/bindings/image.lm2#L42892):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4uivARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4uivARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5150) · [LMX adapter: image.lm2:42863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42863) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3365,12 +3365,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4usv`](../../docs/core_catalog/bindings/image.lm2#L43022)
+- [`image.gpu\glVertexAttrib4usv`](../../docs/core_catalog/bindings/image.lm2#L43022)
 
   **Форма вызова [`glVertexAttrib4usv`](../../docs/core_catalog/bindings/image.lm2#L43022):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4usv(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4usv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1131) · [LMX adapter: image.lm2:43000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-43000) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3381,12 +3381,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttrib4usvARB`](../../docs/core_catalog/bindings/image.lm2#L43029)
+- [`image.gpu\glVertexAttrib4usvARB`](../../docs/core_catalog/bindings/image.lm2#L43029)
 
   **Форма вызова [`glVertexAttrib4usvARB`](../../docs/core_catalog/bindings/image.lm2#L43029):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttrib4usvARB(input_index input_v)
+  image.gpu\sdl\glVertexAttrib4usvARB(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5151) · [LMX adapter: image.lm2:43000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-43000) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3397,12 +3397,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribP1ui`](../../docs/core_catalog/bindings/image.lm2#L30712)
+- [`image.gpu\glVertexAttribP1ui`](../../docs/core_catalog/bindings/image.lm2#L30712)
 
   **Форма вызова [`glVertexAttribP1ui`](../../docs/core_catalog/bindings/image.lm2#L30712):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribP1ui(input_index input_type input_normalized input_value)
+  image.gpu\sdl\glVertexAttribP1ui(input_index input_type input_normalized input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1888) · [LMX adapter: image.lm2:30696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30696) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3413,12 +3413,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribP1uiv`](../../docs/core_catalog/bindings/image.lm2#L30767)
+- [`image.gpu\glVertexAttribP1uiv`](../../docs/core_catalog/bindings/image.lm2#L30767)
 
   **Форма вызова [`glVertexAttribP1uiv`](../../docs/core_catalog/bindings/image.lm2#L30767):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribP1uiv(input_index input_type input_normalized input_value)
+  image.gpu\sdl\glVertexAttribP1uiv(input_index input_type input_normalized input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1889) · [LMX adapter: image.lm2:30756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30756) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3429,12 +3429,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribP2ui`](../../docs/core_catalog/bindings/image.lm2#L30725)
+- [`image.gpu\glVertexAttribP2ui`](../../docs/core_catalog/bindings/image.lm2#L30725)
 
   **Форма вызова [`glVertexAttribP2ui`](../../docs/core_catalog/bindings/image.lm2#L30725):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribP2ui(input_index input_type input_normalized input_value)
+  image.gpu\sdl\glVertexAttribP2ui(input_index input_type input_normalized input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1890) · [LMX adapter: image.lm2:30696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30696) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3445,12 +3445,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribP2uiv`](../../docs/core_catalog/bindings/image.lm2#L30775)
+- [`image.gpu\glVertexAttribP2uiv`](../../docs/core_catalog/bindings/image.lm2#L30775)
 
   **Форма вызова [`glVertexAttribP2uiv`](../../docs/core_catalog/bindings/image.lm2#L30775):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribP2uiv(input_index input_type input_normalized input_value)
+  image.gpu\sdl\glVertexAttribP2uiv(input_index input_type input_normalized input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1891) · [LMX adapter: image.lm2:30756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30756) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3461,12 +3461,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribP3ui`](../../docs/core_catalog/bindings/image.lm2#L30738)
+- [`image.gpu\glVertexAttribP3ui`](../../docs/core_catalog/bindings/image.lm2#L30738)
 
   **Форма вызова [`glVertexAttribP3ui`](../../docs/core_catalog/bindings/image.lm2#L30738):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribP3ui(input_index input_type input_normalized input_value)
+  image.gpu\sdl\glVertexAttribP3ui(input_index input_type input_normalized input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1892) · [LMX adapter: image.lm2:30696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30696) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3477,12 +3477,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribP3uiv`](../../docs/core_catalog/bindings/image.lm2#L30783)
+- [`image.gpu\glVertexAttribP3uiv`](../../docs/core_catalog/bindings/image.lm2#L30783)
 
   **Форма вызова [`glVertexAttribP3uiv`](../../docs/core_catalog/bindings/image.lm2#L30783):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribP3uiv(input_index input_type input_normalized input_value)
+  image.gpu\sdl\glVertexAttribP3uiv(input_index input_type input_normalized input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1893) · [LMX adapter: image.lm2:30756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30756) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3493,12 +3493,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribP4ui`](../../docs/core_catalog/bindings/image.lm2#L30751)
+- [`image.gpu\glVertexAttribP4ui`](../../docs/core_catalog/bindings/image.lm2#L30751)
 
   **Форма вызова [`glVertexAttribP4ui`](../../docs/core_catalog/bindings/image.lm2#L30751):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribP4ui(input_index input_type input_normalized input_value)
+  image.gpu\sdl\glVertexAttribP4ui(input_index input_type input_normalized input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1894) · [LMX adapter: image.lm2:30696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30696) · [glVertexAttrib.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glVertexAttrib.xml)
@@ -3509,12 +3509,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribP4uiv`](../../docs/core_catalog/bindings/image.lm2#L30791)
+- [`image.gpu\glVertexAttribP4uiv`](../../docs/core_catalog/bindings/image.lm2#L30791)
 
   **Форма вызова [`glVertexAttribP4uiv`](../../docs/core_catalog/bindings/image.lm2#L30791):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribP4uiv(input_index input_type input_normalized input_value)
+  image.gpu\sdl\glVertexAttribP4uiv(input_index input_type input_normalized input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1895) · [LMX adapter: image.lm2:30756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-30756) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3525,12 +3525,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribParameteriAMD`](../../docs/core_catalog/bindings/image.lm2#L31495)
+- [`image.gpu\glVertexAttribParameteriAMD`](../../docs/core_catalog/bindings/image.lm2#L31495)
 
   **Форма вызова [`glVertexAttribParameteriAMD`](../../docs/core_catalog/bindings/image.lm2#L31495):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribParameteriAMD(input_index input_pname input_param)
+  image.gpu\sdl\glVertexAttribParameteriAMD(input_index input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:5908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5908) · [LMX adapter: image.lm2:31486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-31486)
@@ -3541,12 +3541,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs1dvNV`](../../docs/core_catalog/bindings/image.lm2#L39456)
+- [`image.gpu\glVertexAttribs1dvNV`](../../docs/core_catalog/bindings/image.lm2#L39456)
 
   **Форма вызова [`glVertexAttribs1dvNV`](../../docs/core_catalog/bindings/image.lm2#L39456):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs1dvNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs1dvNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12133) · [LMX adapter: image.lm2:39447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39447) · [gl.xml:28708](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28708)
@@ -3557,12 +3557,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs1fvNV`](../../docs/core_catalog/bindings/image.lm2#L39593)
+- [`image.gpu\glVertexAttribs1fvNV`](../../docs/core_catalog/bindings/image.lm2#L39593)
 
   **Форма вызова [`glVertexAttribs1fvNV`](../../docs/core_catalog/bindings/image.lm2#L39593):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs1fvNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs1fvNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12134) · [LMX adapter: image.lm2:39584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39584) · [gl.xml:28715](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28715)
@@ -3573,12 +3573,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs1hvNV`](../../docs/core_catalog/bindings/image.lm2#L39641)
+- [`image.gpu\glVertexAttribs1hvNV`](../../docs/core_catalog/bindings/image.lm2#L39641)
 
   **Форма вызова [`glVertexAttribs1hvNV`](../../docs/core_catalog/bindings/image.lm2#L39641):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs1hvNV(input_index input_n input_v)
+  image.gpu\sdl\glVertexAttribs1hvNV(input_index input_n input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:10627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10627) · [LMX adapter: image.lm2:39632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39632) · [gl.xml:28722](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28722)
@@ -3589,12 +3589,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs1svNV`](../../docs/core_catalog/bindings/image.lm2#L39736)
+- [`image.gpu\glVertexAttribs1svNV`](../../docs/core_catalog/bindings/image.lm2#L39736)
 
   **Форма вызова [`glVertexAttribs1svNV`](../../docs/core_catalog/bindings/image.lm2#L39736):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs1svNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs1svNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12135) · [LMX adapter: image.lm2:39727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39727) · [gl.xml:28729](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28729)
@@ -3605,12 +3605,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs2dvNV`](../../docs/core_catalog/bindings/image.lm2#L39463)
+- [`image.gpu\glVertexAttribs2dvNV`](../../docs/core_catalog/bindings/image.lm2#L39463)
 
   **Форма вызова [`glVertexAttribs2dvNV`](../../docs/core_catalog/bindings/image.lm2#L39463):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs2dvNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs2dvNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12136) · [LMX adapter: image.lm2:39447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39447) · [gl.xml:28736](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28736)
@@ -3621,12 +3621,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs2fvNV`](../../docs/core_catalog/bindings/image.lm2#L39600)
+- [`image.gpu\glVertexAttribs2fvNV`](../../docs/core_catalog/bindings/image.lm2#L39600)
 
   **Форма вызова [`glVertexAttribs2fvNV`](../../docs/core_catalog/bindings/image.lm2#L39600):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs2fvNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs2fvNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12137) · [LMX adapter: image.lm2:39584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39584) · [gl.xml:28743](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28743)
@@ -3637,12 +3637,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs2hvNV`](../../docs/core_catalog/bindings/image.lm2#L39648)
+- [`image.gpu\glVertexAttribs2hvNV`](../../docs/core_catalog/bindings/image.lm2#L39648)
 
   **Форма вызова [`glVertexAttribs2hvNV`](../../docs/core_catalog/bindings/image.lm2#L39648):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs2hvNV(input_index input_n input_v)
+  image.gpu\sdl\glVertexAttribs2hvNV(input_index input_n input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:10628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10628) · [LMX adapter: image.lm2:39632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39632) · [gl.xml:28750](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28750)
@@ -3653,12 +3653,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs2svNV`](../../docs/core_catalog/bindings/image.lm2#L39743)
+- [`image.gpu\glVertexAttribs2svNV`](../../docs/core_catalog/bindings/image.lm2#L39743)
 
   **Форма вызова [`glVertexAttribs2svNV`](../../docs/core_catalog/bindings/image.lm2#L39743):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs2svNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs2svNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12138) · [LMX adapter: image.lm2:39727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39727) · [gl.xml:28757](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28757)
@@ -3669,12 +3669,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs3dvNV`](../../docs/core_catalog/bindings/image.lm2#L39470)
+- [`image.gpu\glVertexAttribs3dvNV`](../../docs/core_catalog/bindings/image.lm2#L39470)
 
   **Форма вызова [`glVertexAttribs3dvNV`](../../docs/core_catalog/bindings/image.lm2#L39470):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs3dvNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs3dvNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12139) · [LMX adapter: image.lm2:39447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39447) · [gl.xml:28764](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28764)
@@ -3685,12 +3685,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs3fvNV`](../../docs/core_catalog/bindings/image.lm2#L39607)
+- [`image.gpu\glVertexAttribs3fvNV`](../../docs/core_catalog/bindings/image.lm2#L39607)
 
   **Форма вызова [`glVertexAttribs3fvNV`](../../docs/core_catalog/bindings/image.lm2#L39607):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs3fvNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs3fvNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12140) · [LMX adapter: image.lm2:39584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39584) · [gl.xml:28771](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28771)
@@ -3701,12 +3701,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs3hvNV`](../../docs/core_catalog/bindings/image.lm2#L39655)
+- [`image.gpu\glVertexAttribs3hvNV`](../../docs/core_catalog/bindings/image.lm2#L39655)
 
   **Форма вызова [`glVertexAttribs3hvNV`](../../docs/core_catalog/bindings/image.lm2#L39655):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs3hvNV(input_index input_n input_v)
+  image.gpu\sdl\glVertexAttribs3hvNV(input_index input_n input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:10629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10629) · [LMX adapter: image.lm2:39632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39632) · [gl.xml:28778](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28778)
@@ -3717,12 +3717,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs3svNV`](../../docs/core_catalog/bindings/image.lm2#L39750)
+- [`image.gpu\glVertexAttribs3svNV`](../../docs/core_catalog/bindings/image.lm2#L39750)
 
   **Форма вызова [`glVertexAttribs3svNV`](../../docs/core_catalog/bindings/image.lm2#L39750):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs3svNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs3svNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12141) · [LMX adapter: image.lm2:39727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39727) · [gl.xml:28785](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28785)
@@ -3733,12 +3733,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs4dvNV`](../../docs/core_catalog/bindings/image.lm2#L39477)
+- [`image.gpu\glVertexAttribs4dvNV`](../../docs/core_catalog/bindings/image.lm2#L39477)
 
   **Форма вызова [`glVertexAttribs4dvNV`](../../docs/core_catalog/bindings/image.lm2#L39477):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs4dvNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs4dvNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12142) · [LMX adapter: image.lm2:39447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39447) · [gl.xml:28792](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28792)
@@ -3749,12 +3749,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs4fvNV`](../../docs/core_catalog/bindings/image.lm2#L39614)
+- [`image.gpu\glVertexAttribs4fvNV`](../../docs/core_catalog/bindings/image.lm2#L39614)
 
   **Форма вызова [`glVertexAttribs4fvNV`](../../docs/core_catalog/bindings/image.lm2#L39614):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs4fvNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs4fvNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12143) · [LMX adapter: image.lm2:39584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39584) · [gl.xml:28799](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28799)
@@ -3765,12 +3765,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs4hvNV`](../../docs/core_catalog/bindings/image.lm2#L39662)
+- [`image.gpu\glVertexAttribs4hvNV`](../../docs/core_catalog/bindings/image.lm2#L39662)
 
   **Форма вызова [`glVertexAttribs4hvNV`](../../docs/core_catalog/bindings/image.lm2#L39662):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs4hvNV(input_index input_n input_v)
+  image.gpu\sdl\glVertexAttribs4hvNV(input_index input_n input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:10630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10630) · [LMX adapter: image.lm2:39632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39632) · [gl.xml:28806](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28806)
@@ -3781,12 +3781,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs4svNV`](../../docs/core_catalog/bindings/image.lm2#L39757)
+- [`image.gpu\glVertexAttribs4svNV`](../../docs/core_catalog/bindings/image.lm2#L39757)
 
   **Форма вызова [`glVertexAttribs4svNV`](../../docs/core_catalog/bindings/image.lm2#L39757):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs4svNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs4svNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12144) · [LMX adapter: image.lm2:39727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39727) · [gl.xml:28813](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28813)
@@ -3797,12 +3797,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexAttribs4ubvNV`](../../docs/core_catalog/bindings/image.lm2#L39771)
+- [`image.gpu\glVertexAttribs4ubvNV`](../../docs/core_catalog/bindings/image.lm2#L39771)
 
   **Форма вызова [`glVertexAttribs4ubvNV`](../../docs/core_catalog/bindings/image.lm2#L39771):**
 
   ```lm2
-  image\gpu\sdl\glVertexAttribs4ubvNV(input_index input_count input_v)
+  image.gpu\sdl\glVertexAttribs4ubvNV(input_index input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:12145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12145) · [LMX adapter: image.lm2:39762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39762) · [gl.xml:28820](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28820)
@@ -3826,12 +3826,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 | `stream` | Номер вершинного потока расширения. |
 | `count`, `type`, `pname`, `param`, `value`, `weight` | Вид примитива, число/тип значений и параметры смешивания вершин; weight задаёт вес. |
 
-- [`image\gpu\glVertexBlendARB`](../../docs/core_catalog/bindings/image.lm2#L7697)
+- [`image.gpu\glVertexBlendARB`](../../docs/core_catalog/bindings/image.lm2#L7697)
 
   **Форма вызова [`glVertexBlendARB`](../../docs/core_catalog/bindings/image.lm2#L7697):**
 
   ```lm2
-  image\gpu\sdl\glVertexBlendARB(input_count)
+  image.gpu\sdl\glVertexBlendARB(input_count)
   ```
 
   <a id="worked-capi_fa0c19e3591e8f02"></a>
@@ -3841,7 +3841,7 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glVertexBlendARB(count)
+      image.gpu\sdl\glVertexBlendARB(count)
       calls += 1
   ```
 
@@ -3855,12 +3855,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexBlendEnvfATI`](../../docs/core_catalog/bindings/image.lm2#L17671)
+- [`image.gpu\glVertexBlendEnvfATI`](../../docs/core_catalog/bindings/image.lm2#L17671)
 
   **Форма вызова [`glVertexBlendEnvfATI`](../../docs/core_catalog/bindings/image.lm2#L17671):**
 
   ```lm2
-  image\gpu\sdl\glVertexBlendEnvfATI(input_pname input_param)
+  image.gpu\sdl\glVertexBlendEnvfATI(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:6763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6763) · [LMX adapter: image.lm2:17606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17606) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3871,12 +3871,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexBlendEnviATI`](../../docs/core_catalog/bindings/image.lm2#L18171)
+- [`image.gpu\glVertexBlendEnviATI`](../../docs/core_catalog/bindings/image.lm2#L18171)
 
   **Форма вызова [`glVertexBlendEnviATI`](../../docs/core_catalog/bindings/image.lm2#L18171):**
 
   ```lm2
-  image\gpu\sdl\glVertexBlendEnviATI(input_pname input_param)
+  image.gpu\sdl\glVertexBlendEnviATI(input_pname input_param)
   ```
 
   Источник: [SDL_opengl_glext.h:6762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6762) · [LMX adapter: image.lm2:18102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-18102) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3887,12 +3887,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexP2ui`](../../docs/core_catalog/bindings/image.lm2#L22621)
+- [`image.gpu\glVertexP2ui`](../../docs/core_catalog/bindings/image.lm2#L22621)
 
   **Форма вызова [`glVertexP2ui`](../../docs/core_catalog/bindings/image.lm2#L22621):**
 
   ```lm2
-  image\gpu\sdl\glVertexP2ui(input_type input_value)
+  image.gpu\sdl\glVertexP2ui(input_type input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1896) · [LMX adapter: image.lm2:22614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22614) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3903,12 +3903,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexP2uiv`](../../docs/core_catalog/bindings/image.lm2#L25982)
+- [`image.gpu\glVertexP2uiv`](../../docs/core_catalog/bindings/image.lm2#L25982)
 
   **Форма вызова [`glVertexP2uiv`](../../docs/core_catalog/bindings/image.lm2#L25982):**
 
   ```lm2
-  image\gpu\sdl\glVertexP2uiv(input_type input_value)
+  image.gpu\sdl\glVertexP2uiv(input_type input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1897) · [LMX adapter: image.lm2:25975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25975) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3919,12 +3919,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexP3ui`](../../docs/core_catalog/bindings/image.lm2#L22627)
+- [`image.gpu\glVertexP3ui`](../../docs/core_catalog/bindings/image.lm2#L22627)
 
   **Форма вызова [`glVertexP3ui`](../../docs/core_catalog/bindings/image.lm2#L22627):**
 
   ```lm2
-  image\gpu\sdl\glVertexP3ui(input_type input_value)
+  image.gpu\sdl\glVertexP3ui(input_type input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1898) · [LMX adapter: image.lm2:22614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22614) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3935,12 +3935,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexP3uiv`](../../docs/core_catalog/bindings/image.lm2#L25988)
+- [`image.gpu\glVertexP3uiv`](../../docs/core_catalog/bindings/image.lm2#L25988)
 
   **Форма вызова [`glVertexP3uiv`](../../docs/core_catalog/bindings/image.lm2#L25988):**
 
   ```lm2
-  image\gpu\sdl\glVertexP3uiv(input_type input_value)
+  image.gpu\sdl\glVertexP3uiv(input_type input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1899) · [LMX adapter: image.lm2:25975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25975) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3951,12 +3951,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexP4ui`](../../docs/core_catalog/bindings/image.lm2#L22633)
+- [`image.gpu\glVertexP4ui`](../../docs/core_catalog/bindings/image.lm2#L22633)
 
   **Форма вызова [`glVertexP4ui`](../../docs/core_catalog/bindings/image.lm2#L22633):**
 
   ```lm2
-  image\gpu\sdl\glVertexP4ui(input_type input_value)
+  image.gpu\sdl\glVertexP4ui(input_type input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1900) · [LMX adapter: image.lm2:22614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22614) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3967,12 +3967,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexP4uiv`](../../docs/core_catalog/bindings/image.lm2#L25994)
+- [`image.gpu\glVertexP4uiv`](../../docs/core_catalog/bindings/image.lm2#L25994)
 
   **Форма вызова [`glVertexP4uiv`](../../docs/core_catalog/bindings/image.lm2#L25994):**
 
   ```lm2
-  image\gpu\sdl\glVertexP4uiv(input_type input_value)
+  image.gpu\sdl\glVertexP4uiv(input_type input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1901) · [LMX adapter: image.lm2:25975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25975) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3983,12 +3983,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream1dATI`](../../docs/core_catalog/bindings/image.lm2#L12427)
+- [`image.gpu\glVertexStream1dATI`](../../docs/core_catalog/bindings/image.lm2#L12427)
 
   **Форма вызова [`glVertexStream1dATI`](../../docs/core_catalog/bindings/image.lm2#L12427):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream1dATI(input_stream input_x)
+  image.gpu\sdl\glVertexStream1dATI(input_stream input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:6725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6725) · [LMX adapter: image.lm2:12420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12420) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3999,12 +3999,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream1dvATI`](../../docs/core_catalog/bindings/image.lm2#L24984)
+- [`image.gpu\glVertexStream1dvATI`](../../docs/core_catalog/bindings/image.lm2#L24984)
 
   **Форма вызова [`glVertexStream1dvATI`](../../docs/core_catalog/bindings/image.lm2#L24984):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream1dvATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream1dvATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6726) · [LMX adapter: image.lm2:24971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24971) · [gl.xml:28917](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28917)
@@ -4015,12 +4015,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream1fATI`](../../docs/core_catalog/bindings/image.lm2#L17733)
+- [`image.gpu\glVertexStream1fATI`](../../docs/core_catalog/bindings/image.lm2#L17733)
 
   **Форма вызова [`glVertexStream1fATI`](../../docs/core_catalog/bindings/image.lm2#L17733):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream1fATI(input_stream input_x)
+  image.gpu\sdl\glVertexStream1fATI(input_stream input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:6723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6723) · [LMX adapter: image.lm2:17726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17726) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4031,12 +4031,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream1fvATI`](../../docs/core_catalog/bindings/image.lm2#L25352)
+- [`image.gpu\glVertexStream1fvATI`](../../docs/core_catalog/bindings/image.lm2#L25352)
 
   **Форма вызова [`glVertexStream1fvATI`](../../docs/core_catalog/bindings/image.lm2#L25352):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream1fvATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream1fvATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6724) · [LMX adapter: image.lm2:25339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25339) · [gl.xml:28927](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28927)
@@ -4047,12 +4047,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream1iATI`](../../docs/core_catalog/bindings/image.lm2#L18269)
+- [`image.gpu\glVertexStream1iATI`](../../docs/core_catalog/bindings/image.lm2#L18269)
 
   **Форма вызова [`glVertexStream1iATI`](../../docs/core_catalog/bindings/image.lm2#L18269):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream1iATI(input_stream input_x)
+  image.gpu\sdl\glVertexStream1iATI(input_stream input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:6721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6721) · [LMX adapter: image.lm2:18262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-18262) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4063,12 +4063,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream1ivATI`](../../docs/core_catalog/bindings/image.lm2#L25571)
+- [`image.gpu\glVertexStream1ivATI`](../../docs/core_catalog/bindings/image.lm2#L25571)
 
   **Форма вызова [`glVertexStream1ivATI`](../../docs/core_catalog/bindings/image.lm2#L25571):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream1ivATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream1ivATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6722) · [LMX adapter: image.lm2:25558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25558) · [gl.xml:28937](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28937)
@@ -4079,12 +4079,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream1sATI`](../../docs/core_catalog/bindings/image.lm2#L20504)
+- [`image.gpu\glVertexStream1sATI`](../../docs/core_catalog/bindings/image.lm2#L20504)
 
   **Форма вызова [`glVertexStream1sATI`](../../docs/core_catalog/bindings/image.lm2#L20504):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream1sATI(input_stream input_x)
+  image.gpu\sdl\glVertexStream1sATI(input_stream input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:6719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6719) · [LMX adapter: image.lm2:20497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-20497) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4095,12 +4095,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream1svATI`](../../docs/core_catalog/bindings/image.lm2#L25727)
+- [`image.gpu\glVertexStream1svATI`](../../docs/core_catalog/bindings/image.lm2#L25727)
 
   **Форма вызова [`glVertexStream1svATI`](../../docs/core_catalog/bindings/image.lm2#L25727):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream1svATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream1svATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6720) · [LMX adapter: image.lm2:25714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25714) · [gl.xml:28947](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28947)
@@ -4111,12 +4111,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream2dATI`](../../docs/core_catalog/bindings/image.lm2#L12463)
+- [`image.gpu\glVertexStream2dATI`](../../docs/core_catalog/bindings/image.lm2#L12463)
 
   **Форма вызова [`glVertexStream2dATI`](../../docs/core_catalog/bindings/image.lm2#L12463):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream2dATI(input_stream input_x input_y)
+  image.gpu\sdl\glVertexStream2dATI(input_stream input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:6733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6733) · [LMX adapter: image.lm2:12455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12455) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4127,12 +4127,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream2dvATI`](../../docs/core_catalog/bindings/image.lm2#L24990)
+- [`image.gpu\glVertexStream2dvATI`](../../docs/core_catalog/bindings/image.lm2#L24990)
 
   **Форма вызова [`glVertexStream2dvATI`](../../docs/core_catalog/bindings/image.lm2#L24990):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream2dvATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream2dvATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6734) · [LMX adapter: image.lm2:24971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24971) · [gl.xml:28958](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28958)
@@ -4143,12 +4143,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream2fATI`](../../docs/core_catalog/bindings/image.lm2#L17769)
+- [`image.gpu\glVertexStream2fATI`](../../docs/core_catalog/bindings/image.lm2#L17769)
 
   **Форма вызова [`glVertexStream2fATI`](../../docs/core_catalog/bindings/image.lm2#L17769):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream2fATI(input_stream input_x input_y)
+  image.gpu\sdl\glVertexStream2fATI(input_stream input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:6731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6731) · [LMX adapter: image.lm2:17761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17761) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4159,12 +4159,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream2fvATI`](../../docs/core_catalog/bindings/image.lm2#L25358)
+- [`image.gpu\glVertexStream2fvATI`](../../docs/core_catalog/bindings/image.lm2#L25358)
 
   **Форма вызова [`glVertexStream2fvATI`](../../docs/core_catalog/bindings/image.lm2#L25358):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream2fvATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream2fvATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6732) · [LMX adapter: image.lm2:25339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25339) · [gl.xml:28969](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28969)
@@ -4175,12 +4175,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream2iATI`](../../docs/core_catalog/bindings/image.lm2#L18931)
+- [`image.gpu\glVertexStream2iATI`](../../docs/core_catalog/bindings/image.lm2#L18931)
 
   **Форма вызова [`glVertexStream2iATI`](../../docs/core_catalog/bindings/image.lm2#L18931):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream2iATI(input_stream input_x input_y)
+  image.gpu\sdl\glVertexStream2iATI(input_stream input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:6729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6729) · [LMX adapter: image.lm2:18923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-18923) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4191,12 +4191,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream2ivATI`](../../docs/core_catalog/bindings/image.lm2#L25577)
+- [`image.gpu\glVertexStream2ivATI`](../../docs/core_catalog/bindings/image.lm2#L25577)
 
   **Форма вызова [`glVertexStream2ivATI`](../../docs/core_catalog/bindings/image.lm2#L25577):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream2ivATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream2ivATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6730) · [LMX adapter: image.lm2:25558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25558) · [gl.xml:28980](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28980)
@@ -4207,12 +4207,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream2sATI`](../../docs/core_catalog/bindings/image.lm2#L20540)
+- [`image.gpu\glVertexStream2sATI`](../../docs/core_catalog/bindings/image.lm2#L20540)
 
   **Форма вызова [`glVertexStream2sATI`](../../docs/core_catalog/bindings/image.lm2#L20540):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream2sATI(input_stream input_x input_y)
+  image.gpu\sdl\glVertexStream2sATI(input_stream input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:6727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6727) · [LMX adapter: image.lm2:20532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-20532) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4223,12 +4223,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream2svATI`](../../docs/core_catalog/bindings/image.lm2#L25733)
+- [`image.gpu\glVertexStream2svATI`](../../docs/core_catalog/bindings/image.lm2#L25733)
 
   **Форма вызова [`glVertexStream2svATI`](../../docs/core_catalog/bindings/image.lm2#L25733):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream2svATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream2svATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6728) · [LMX adapter: image.lm2:25714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25714) · [gl.xml:28991](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L28991)
@@ -4239,12 +4239,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream3dATI`](../../docs/core_catalog/bindings/image.lm2#L12538)
+- [`image.gpu\glVertexStream3dATI`](../../docs/core_catalog/bindings/image.lm2#L12538)
 
   **Форма вызова [`glVertexStream3dATI`](../../docs/core_catalog/bindings/image.lm2#L12538):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream3dATI(input_stream input_x input_y input_z)
+  image.gpu\sdl\glVertexStream3dATI(input_stream input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:6741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6741) · [LMX adapter: image.lm2:12529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12529) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4255,12 +4255,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream3dvATI`](../../docs/core_catalog/bindings/image.lm2#L24996)
+- [`image.gpu\glVertexStream3dvATI`](../../docs/core_catalog/bindings/image.lm2#L24996)
 
   **Форма вызова [`glVertexStream3dvATI`](../../docs/core_catalog/bindings/image.lm2#L24996):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream3dvATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream3dvATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6742) · [LMX adapter: image.lm2:24971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24971) · [gl.xml:29003](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29003)
@@ -4271,12 +4271,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream3fATI`](../../docs/core_catalog/bindings/image.lm2#L17844)
+- [`image.gpu\glVertexStream3fATI`](../../docs/core_catalog/bindings/image.lm2#L17844)
 
   **Форма вызова [`glVertexStream3fATI`](../../docs/core_catalog/bindings/image.lm2#L17844):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream3fATI(input_stream input_x input_y input_z)
+  image.gpu\sdl\glVertexStream3fATI(input_stream input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:6739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6739) · [LMX adapter: image.lm2:17835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17835) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4287,12 +4287,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream3fvATI`](../../docs/core_catalog/bindings/image.lm2#L25364)
+- [`image.gpu\glVertexStream3fvATI`](../../docs/core_catalog/bindings/image.lm2#L25364)
 
   **Форма вызова [`glVertexStream3fvATI`](../../docs/core_catalog/bindings/image.lm2#L25364):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream3fvATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream3fvATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6740) · [LMX adapter: image.lm2:25339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25339) · [gl.xml:29015](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29015)
@@ -4303,12 +4303,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream3iATI`](../../docs/core_catalog/bindings/image.lm2#L18985)
+- [`image.gpu\glVertexStream3iATI`](../../docs/core_catalog/bindings/image.lm2#L18985)
 
   **Форма вызова [`glVertexStream3iATI`](../../docs/core_catalog/bindings/image.lm2#L18985):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream3iATI(input_stream input_x input_y input_z)
+  image.gpu\sdl\glVertexStream3iATI(input_stream input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:6737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6737) · [LMX adapter: image.lm2:18976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-18976) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4319,12 +4319,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream3ivATI`](../../docs/core_catalog/bindings/image.lm2#L25583)
+- [`image.gpu\glVertexStream3ivATI`](../../docs/core_catalog/bindings/image.lm2#L25583)
 
   **Форма вызова [`glVertexStream3ivATI`](../../docs/core_catalog/bindings/image.lm2#L25583):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream3ivATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream3ivATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6738) · [LMX adapter: image.lm2:25558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25558) · [gl.xml:29027](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29027)
@@ -4335,12 +4335,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream3sATI`](../../docs/core_catalog/bindings/image.lm2#L20594)
+- [`image.gpu\glVertexStream3sATI`](../../docs/core_catalog/bindings/image.lm2#L20594)
 
   **Форма вызова [`glVertexStream3sATI`](../../docs/core_catalog/bindings/image.lm2#L20594):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream3sATI(input_stream input_x input_y input_z)
+  image.gpu\sdl\glVertexStream3sATI(input_stream input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:6735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6735) · [LMX adapter: image.lm2:20585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-20585) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4351,12 +4351,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream3svATI`](../../docs/core_catalog/bindings/image.lm2#L25739)
+- [`image.gpu\glVertexStream3svATI`](../../docs/core_catalog/bindings/image.lm2#L25739)
 
   **Форма вызова [`glVertexStream3svATI`](../../docs/core_catalog/bindings/image.lm2#L25739):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream3svATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream3svATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6736) · [LMX adapter: image.lm2:25714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25714) · [gl.xml:29039](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29039)
@@ -4367,12 +4367,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream4dATI`](../../docs/core_catalog/bindings/image.lm2#L12598)
+- [`image.gpu\glVertexStream4dATI`](../../docs/core_catalog/bindings/image.lm2#L12598)
 
   **Форма вызова [`glVertexStream4dATI`](../../docs/core_catalog/bindings/image.lm2#L12598):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream4dATI(input_stream input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexStream4dATI(input_stream input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:6749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6749) · [LMX adapter: image.lm2:12588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12588) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4383,12 +4383,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream4dvATI`](../../docs/core_catalog/bindings/image.lm2#L25002)
+- [`image.gpu\glVertexStream4dvATI`](../../docs/core_catalog/bindings/image.lm2#L25002)
 
   **Форма вызова [`glVertexStream4dvATI`](../../docs/core_catalog/bindings/image.lm2#L25002):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream4dvATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream4dvATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6750) · [LMX adapter: image.lm2:24971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24971) · [gl.xml:29052](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29052)
@@ -4399,12 +4399,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream4fATI`](../../docs/core_catalog/bindings/image.lm2#L17904)
+- [`image.gpu\glVertexStream4fATI`](../../docs/core_catalog/bindings/image.lm2#L17904)
 
   **Форма вызова [`glVertexStream4fATI`](../../docs/core_catalog/bindings/image.lm2#L17904):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream4fATI(input_stream input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexStream4fATI(input_stream input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:6747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6747) · [LMX adapter: image.lm2:17894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17894) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4415,12 +4415,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream4fvATI`](../../docs/core_catalog/bindings/image.lm2#L25370)
+- [`image.gpu\glVertexStream4fvATI`](../../docs/core_catalog/bindings/image.lm2#L25370)
 
   **Форма вызова [`glVertexStream4fvATI`](../../docs/core_catalog/bindings/image.lm2#L25370):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream4fvATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream4fvATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6748) · [LMX adapter: image.lm2:25339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25339) · [gl.xml:29065](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29065)
@@ -4431,12 +4431,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream4iATI`](../../docs/core_catalog/bindings/image.lm2#L19046)
+- [`image.gpu\glVertexStream4iATI`](../../docs/core_catalog/bindings/image.lm2#L19046)
 
   **Форма вызова [`glVertexStream4iATI`](../../docs/core_catalog/bindings/image.lm2#L19046):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream4iATI(input_stream input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexStream4iATI(input_stream input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:6745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6745) · [LMX adapter: image.lm2:19036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-19036) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4447,12 +4447,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream4ivATI`](../../docs/core_catalog/bindings/image.lm2#L25589)
+- [`image.gpu\glVertexStream4ivATI`](../../docs/core_catalog/bindings/image.lm2#L25589)
 
   **Форма вызова [`glVertexStream4ivATI`](../../docs/core_catalog/bindings/image.lm2#L25589):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream4ivATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream4ivATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6746) · [LMX adapter: image.lm2:25558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25558) · [gl.xml:29078](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29078)
@@ -4463,12 +4463,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream4sATI`](../../docs/core_catalog/bindings/image.lm2#L20640)
+- [`image.gpu\glVertexStream4sATI`](../../docs/core_catalog/bindings/image.lm2#L20640)
 
   **Форма вызова [`glVertexStream4sATI`](../../docs/core_catalog/bindings/image.lm2#L20640):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream4sATI(input_stream input_x input_y input_z input_w)
+  image.gpu\sdl\glVertexStream4sATI(input_stream input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:6743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6743) · [LMX adapter: image.lm2:20630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-20630) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4479,12 +4479,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexStream4svATI`](../../docs/core_catalog/bindings/image.lm2#L25745)
+- [`image.gpu\glVertexStream4svATI`](../../docs/core_catalog/bindings/image.lm2#L25745)
 
   **Форма вызова [`glVertexStream4svATI`](../../docs/core_catalog/bindings/image.lm2#L25745):**
 
   ```lm2
-  image\gpu\sdl\glVertexStream4svATI(input_stream input_coords)
+  image.gpu\sdl\glVertexStream4svATI(input_stream input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:6744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6744) · [LMX adapter: image.lm2:25714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25714) · [gl.xml:29091](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29091)
@@ -4495,12 +4495,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexWeightfEXT`](../../docs/core_catalog/bindings/image.lm2#L7306)
+- [`image.gpu\glVertexWeightfEXT`](../../docs/core_catalog/bindings/image.lm2#L7306)
 
   **Форма вызова [`glVertexWeightfEXT`](../../docs/core_catalog/bindings/image.lm2#L7306):**
 
   ```lm2
-  image\gpu\sdl\glVertexWeightfEXT(input_weight)
+  image.gpu\sdl\glVertexWeightfEXT(input_weight)
   ```
 
   Источник: [SDL_opengl_glext.h:9349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9349) · [LMX adapter: image.lm2:7301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7301) · [gl.xml:29103](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29103)
@@ -4511,12 +4511,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexWeightfvEXT`](../../docs/core_catalog/bindings/image.lm2#L47580)
+- [`image.gpu\glVertexWeightfvEXT`](../../docs/core_catalog/bindings/image.lm2#L47580)
 
   **Форма вызова [`glVertexWeightfvEXT`](../../docs/core_catalog/bindings/image.lm2#L47580):**
 
   ```lm2
-  image\gpu\sdl\glVertexWeightfvEXT(input_weight)
+  image.gpu\sdl\glVertexWeightfvEXT(input_weight)
   ```
 
   Источник: [SDL_opengl_glext.h:9350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9350) · [LMX adapter: image.lm2:47575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47575) · [gl.xml:29108](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29108)
@@ -4527,12 +4527,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexWeighthNV`](../../docs/core_catalog/bindings/image.lm2#L7576)
+- [`image.gpu\glVertexWeighthNV`](../../docs/core_catalog/bindings/image.lm2#L7576)
 
   **Форма вызова [`glVertexWeighthNV`](../../docs/core_catalog/bindings/image.lm2#L7576):**
 
   ```lm2
-  image\gpu\sdl\glVertexWeighthNV(input_weight)
+  image.gpu\sdl\glVertexWeighthNV(input_weight)
   ```
 
   Источник: [SDL_opengl_glext.h:10617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10617) · [LMX adapter: image.lm2:7571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7571) · [gl.xml:29113](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29113)
@@ -4543,12 +4543,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVertexWeighthvNV`](../../docs/core_catalog/bindings/image.lm2#L47658)
+- [`image.gpu\glVertexWeighthvNV`](../../docs/core_catalog/bindings/image.lm2#L47658)
 
   **Форма вызова [`glVertexWeighthvNV`](../../docs/core_catalog/bindings/image.lm2#L47658):**
 
   ```lm2
-  image\gpu\sdl\glVertexWeighthvNV(input_weight)
+  image.gpu\sdl\glVertexWeighthvNV(input_weight)
   ```
 
   Источник: [SDL_opengl_glext.h:10618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-10618) · [LMX adapter: image.lm2:47653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47653) · [gl.xml:29118](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29118)
@@ -4568,12 +4568,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 | --- | --- |
 | `weights`, `size` | Массив весов смешивания и число его элементов. |
 
-- [`image\gpu\glWeightbvARB`](../../docs/core_catalog/bindings/image.lm2#L28155)
+- [`image.gpu\glWeightbvARB`](../../docs/core_catalog/bindings/image.lm2#L28155)
 
   **Форма вызова [`glWeightbvARB`](../../docs/core_catalog/bindings/image.lm2#L28155):**
 
   ```lm2
-  image\gpu\sdl\glWeightbvARB(input_size input_weights)
+  image.gpu\sdl\glWeightbvARB(input_size input_weights)
   ```
 
   <a id="worked-capi_a06cc3a4884f19b2"></a>
@@ -4583,7 +4583,7 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glWeightbvARB(size weights)
+      image.gpu\sdl\glWeightbvARB(size weights)
       calls += 1
   ```
 
@@ -4597,12 +4597,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glWeightdvARB`](../../docs/core_catalog/bindings/image.lm2#L28235)
+- [`image.gpu\glWeightdvARB`](../../docs/core_catalog/bindings/image.lm2#L28235)
 
   **Форма вызова [`glWeightdvARB`](../../docs/core_catalog/bindings/image.lm2#L28235):**
 
   ```lm2
-  image\gpu\sdl\glWeightdvARB(input_size input_weights)
+  image.gpu\sdl\glWeightdvARB(input_size input_weights)
   ```
 
   Источник: [SDL_opengl_glext.h:4984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4984) · [LMX adapter: image.lm2:28228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28228) · [gl.xml:29291](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29291)
@@ -4613,12 +4613,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glWeightfvARB`](../../docs/core_catalog/bindings/image.lm2#L28261)
+- [`image.gpu\glWeightfvARB`](../../docs/core_catalog/bindings/image.lm2#L28261)
 
   **Форма вызова [`glWeightfvARB`](../../docs/core_catalog/bindings/image.lm2#L28261):**
 
   ```lm2
-  image\gpu\sdl\glWeightfvARB(input_size input_weights)
+  image.gpu\sdl\glWeightfvARB(input_size input_weights)
   ```
 
   Источник: [SDL_opengl_glext.h:4983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4983) · [LMX adapter: image.lm2:28254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28254) · [gl.xml:29297](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29297)
@@ -4629,12 +4629,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glWeightivARB`](../../docs/core_catalog/bindings/image.lm2#L28273)
+- [`image.gpu\glWeightivARB`](../../docs/core_catalog/bindings/image.lm2#L28273)
 
   **Форма вызова [`glWeightivARB`](../../docs/core_catalog/bindings/image.lm2#L28273):**
 
   ```lm2
-  image\gpu\sdl\glWeightivARB(input_size input_weights)
+  image.gpu\sdl\glWeightivARB(input_size input_weights)
   ```
 
   Источник: [SDL_opengl_glext.h:4982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4982) · [LMX adapter: image.lm2:28266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28266) · [gl.xml:29303](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29303)
@@ -4645,12 +4645,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glWeightsvARB`](../../docs/core_catalog/bindings/image.lm2#L28285)
+- [`image.gpu\glWeightsvARB`](../../docs/core_catalog/bindings/image.lm2#L28285)
 
   **Форма вызова [`glWeightsvARB`](../../docs/core_catalog/bindings/image.lm2#L28285):**
 
   ```lm2
-  image\gpu\sdl\glWeightsvARB(input_size input_weights)
+  image.gpu\sdl\glWeightsvARB(input_size input_weights)
   ```
 
   Источник: [SDL_opengl_glext.h:4981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4981) · [LMX adapter: image.lm2:28278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28278) · [gl.xml:29309](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29309)
@@ -4661,12 +4661,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glWeightubvARB`](../../docs/core_catalog/bindings/image.lm2#L28308)
+- [`image.gpu\glWeightubvARB`](../../docs/core_catalog/bindings/image.lm2#L28308)
 
   **Форма вызова [`glWeightubvARB`](../../docs/core_catalog/bindings/image.lm2#L28308):**
 
   ```lm2
-  image\gpu\sdl\glWeightubvARB(input_size input_weights)
+  image.gpu\sdl\glWeightubvARB(input_size input_weights)
   ```
 
   Источник: [SDL_opengl_glext.h:4985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4985) · [LMX adapter: image.lm2:28301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28301) · [gl.xml:29315](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29315)
@@ -4677,12 +4677,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glWeightuivARB`](../../docs/core_catalog/bindings/image.lm2#L28331)
+- [`image.gpu\glWeightuivARB`](../../docs/core_catalog/bindings/image.lm2#L28331)
 
   **Форма вызова [`glWeightuivARB`](../../docs/core_catalog/bindings/image.lm2#L28331):**
 
   ```lm2
-  image\gpu\sdl\glWeightuivARB(input_size input_weights)
+  image.gpu\sdl\glWeightuivARB(input_size input_weights)
   ```
 
   Источник: [SDL_opengl_glext.h:4987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4987) · [LMX adapter: image.lm2:28324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28324) · [gl.xml:29321](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29321)
@@ -4693,12 +4693,12 @@ Packed-формы `*P*ui` передают один `uint`, `*P*uiv` — его 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glWeightusvARB`](../../docs/core_catalog/bindings/image.lm2#L28354)
+- [`image.gpu\glWeightusvARB`](../../docs/core_catalog/bindings/image.lm2#L28354)
 
   **Форма вызова [`glWeightusvARB`](../../docs/core_catalog/bindings/image.lm2#L28354):**
 
   ```lm2
-  image\gpu\sdl\glWeightusvARB(input_size input_weights)
+  image.gpu\sdl\glWeightusvARB(input_size input_weights)
   ```
 
   Источник: [SDL_opengl_glext.h:4986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4986) · [LMX adapter: image.lm2:28347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28347) · [gl.xml:29327](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29327)

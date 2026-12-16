@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `os\time`.
+Группа: `os.time`.
 
 Для длительности используют разность показаний часов, а для даты — календарное представление и часовой пояс. Единицы измерения зависят от метода; частота счётчика позволяет перевести его показания в секунды.
 
@@ -38,7 +38,7 @@
 
 Методы чтения часов вызываются без аргументов. SDL_GetTicks/SDL_GetTicksNS возвращают миллисекунды/наносекунды с инициализации SDL. Разность SDL_GetPerformanceCounter делят на SDL_GetPerformanceFrequency, чтобы получить секунды. apr_time_now возвращает микросекунды от начала эпохи Unix; gb_time_now — показание высокоточных часов в секундах, пригодное для вычисления интервала по разности.
 
-- [`os\time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14141)
+- [`os.time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14141)
 
   Вызовите callback в будущем.
 
@@ -47,7 +47,7 @@
   **Форма вызова [`SDL_AddTimer`](../../docs/core_catalog/bindings/os.lm2#L14141):**
 
   ```lm2
-  os\time\sdl\AddTimer(input_interval input_callback input_userdata)
+  os.time\sdl\AddTimer(input_interval input_callback input_userdata)
   ```
 
   <details>
@@ -80,7 +80,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14157)
+- [`os.time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14157)
 
   Вызовите callback в будущем.
 
@@ -89,7 +89,7 @@
   **Форма вызова [`SDL_AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L14157):**
 
   ```lm2
-  os\time\sdl\AddTimerNS(input_interval input_callback input_userdata)
+  os.time\sdl\AddTimerNS(input_interval input_callback input_userdata)
   ```
 
   <details>
@@ -122,14 +122,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L14043)
+- [`os.time\Delay`](../../docs/core_catalog/bindings/os.lm2#L14043)
 
   Подождите указанное количество миллисекунд, прежде чем вернуться.
 
   **Форма вызова [`SDL_Delay`](../../docs/core_catalog/bindings/os.lm2#L14043):**
 
   ```lm2
-  os\time\sdl\Delay(input_ms)
+  os.time\sdl\Delay(input_ms)
   ```
 
   <details>
@@ -156,14 +156,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14053)
+- [`os.time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14053)
 
   Подождите указанное количество наносекунд, прежде чем вернуться.
 
   **Форма вызова [`SDL_DelayNS`](../../docs/core_catalog/bindings/os.lm2#L14053):**
 
   ```lm2
-  os\time\sdl\DelayNS(input_ns)
+  os.time\sdl\DelayNS(input_ns)
   ```
 
   <details>
@@ -190,14 +190,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14059)
+- [`os.time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14059)
 
   Подождите указанное количество наносекунд, прежде чем вернуться.
 
   **Форма вызова [`SDL_DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L14059):**
 
   ```lm2
-  os\time\sdl\DelayPrecise(input_ns)
+  os.time\sdl\DelayPrecise(input_ns)
   ```
 
   <details>
@@ -224,7 +224,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14196)
+- [`os.time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14196)
 
   Получите текущее значение счетчика высокого разрешения.
 
@@ -233,7 +233,7 @@
   **Форма вызова [`SDL_GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L14196):**
 
   ```lm2
-  os\time\sdl\GetPerformanceCounter()
+  os.time\sdl\GetPerformanceCounter()
   ```
 
   <a id="worked-capi_6bb413ce873e9c02"></a>
@@ -243,9 +243,9 @@
 
   ```lm2
   ReadGetPerformanceCounter:
-      return: os\time\sdl\Uint64
+      return: os.time\sdl\Uint64
       run:
-          return: os\time\sdl\GetPerformanceCounter()
+          return: os.time\sdl\GetPerformanceCounter()
   ```
 
   При вызове `run` получим значение типа `Uint64`. Его можно передать следующему методу с таким же типом входа.
@@ -286,7 +286,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14203)
+- [`os.time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14203)
 
   Получите счетчик в секунду счетчика высокого разрешения.
 
@@ -295,7 +295,7 @@
   **Форма вызова [`SDL_GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L14203):**
 
   ```lm2
-  os\time\sdl\GetPerformanceFrequency()
+  os.time\sdl\GetPerformanceFrequency()
   ```
 
   <details>
@@ -330,7 +330,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14211)
+- [`os.time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14211)
 
   Получите количество миллисекунд, прошедших с момента инициализации библиотеки SDL.
 
@@ -339,7 +339,7 @@
   **Форма вызова [`SDL_GetTicks`](../../docs/core_catalog/bindings/os.lm2#L14211):**
 
   ```lm2
-  os\time\sdl\GetTicks()
+  os.time\sdl\GetTicks()
   ```
 
   <details>
@@ -363,7 +363,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14218)
+- [`os.time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14218)
 
   Получите количество наносекунд с момента инициализации библиотеки SDL.
 
@@ -372,7 +372,7 @@
   **Форма вызова [`SDL_GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L14218):**
 
   ```lm2
-  os\time\sdl\GetTicksNS()
+  os.time\sdl\GetTicksNS()
   ```
 
   <details>
@@ -394,7 +394,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14021)
+- [`os.time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14021)
 
   Удалите таймер, созданный с помощью SDL_AddTimer().
 
@@ -403,7 +403,7 @@
   **Форма вызова [`SDL_RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L14021):**
 
   ```lm2
-  os\time\sdl\RemoveTimer(input_id)
+  os.time\sdl\RemoveTimer(input_id)
   ```
 
   <details>
@@ -427,14 +427,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13821)
+- [`os.time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13821)
 
   Улучшите разрешение часов на время существования данного пула. Обычно это желательно только для бенчмаркинга и других очень чувствительных ко времени приложений и не оказывает никакого влияния на большинство платформ.
 
   **Форма вызова [`apr_time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L13821):**
 
   ```lm2
-  os\time\apr\time_clock_hires(input_p)
+  os.time\apr\time_clock_hires(input_p)
   ```
 
   **Реализация C — варианты исходников:** [unix/time.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-347) · [win32/time.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-322) · [win32/time.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-334)
@@ -447,14 +447,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L13810)
+- [`os.time\time_now`](../../docs/core_catalog/bindings/os.lm2#L13810)
 
   **Результат:** текущее время
 
   **Форма вызова [`apr_time_now`](../../docs/core_catalog/bindings/os.lm2#L13810):**
 
   ```lm2
-  os\time\apr\time_now()
+  os.time\apr\time_now()
   ```
 
   **Реализация C — варианты исходников:** [unix/time.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-74) · [win32/time.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-90)
@@ -467,12 +467,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L13905)
+- [`os.time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L13905)
 
   **Форма вызова [`gb_time_now`](../../docs/core_catalog/bindings/os.lm2#L13905):**
 
   ```lm2
-  os\time\gb\time_now()
+  os.time\gb\time_now()
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:8719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8719) · [LMX adapter: os.lm2:13900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13900) · [gb.h:8752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8752) · [LMX adapter: os.lm2:13900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13900)
@@ -501,7 +501,7 @@
 | `date` | Входная строка для apr_date_parse_http или apr_date_parse_rfc. Результат — время APR в микросекундах; 0 означает недопустимую дату или выход за диапазон. |
 | `data`, `mask` | Проверяемая строка и маска apr_date_checkmask: @ — заглавная буква, $ — строчная, & — шестнадцатеричная цифра, # — цифра, ~ — цифра или пробел, * — остаток строки. Остальные символы сравниваются буквально; результат равен 1 при совпадении и 0 иначе. |
 
-- [`os\time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14185)
+- [`os.time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14185)
 
   Преобразует календарное время в SDL_Time в наносекундах с начала эпохи.
 
@@ -510,7 +510,7 @@
   **Форма вызова [`SDL_DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L14185):**
 
   ```lm2
-  os\time\sdl\DateTimeToTime(input_dt input_ticks)
+  os.time\sdl\DateTimeToTime(input_dt input_ticks)
   ```
 
   <details>
@@ -534,7 +534,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14171)
+- [`os.time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14171)
 
   Получает текущий предпочтительный format даты и времени для языкового стандарта системы.
 
@@ -543,7 +543,7 @@
   **Форма вызова [`SDL_GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L14171):**
 
   ```lm2
-  os\time\sdl\GetDateTimeLocalePreferences(input_dateFormat input_timeFormat)
+  os.time\sdl\GetDateTimeLocalePreferences(input_dateFormat input_timeFormat)
   ```
 
   <a id="worked-capi_babd77ff8381c511"></a>
@@ -553,7 +553,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\time\sdl\GetDateTimeLocalePreferences(dateFormat timeFormat)
+  flag :native_bool os.time\sdl\GetDateTimeLocalePreferences(dateFormat timeFormat)
   if: flag
       matches += 1
   ```
@@ -581,7 +581,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14112)
+- [`os.time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14112)
 
   Преобразует SDL_Time в наносекундах с начала эпохи в календарное время в format SDL_DateTime.
 
@@ -590,7 +590,7 @@
   **Форма вызова [`SDL_TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L14112):**
 
   ```lm2
-  os\time\sdl\TimeToDateTime(input_ticks input_dt input_localTime)
+  os.time\sdl\TimeToDateTime(input_ticks input_dt input_localTime)
   ```
 
   <details>
@@ -622,14 +622,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L13773)
+- [`os.time\ctime`](../../docs/core_catalog/bindings/os.lm2#L13773)
 
   apr_ctime эффективно форматирует даты в format ctime(). Это format фиксированной длины, для которого требуется APR_CTIME_LEN byte памяти, включая завершающий терминатор NUL. В отличие от ANSI/ISO C ctime(), apr_ctime() не включает \\n в конце string.
 
   **Форма вызова [`apr_ctime`](../../docs/core_catalog/bindings/os.lm2#L13773):**
 
   ```lm2
-  os\time\apr\ctime(input_date_str input_t)
+  os.time\apr\ctime(input_date_str input_t)
   ```
 
   **Реализация C — варианты исходников:** [unix/timestr.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftimestr.c&lang=ru#line-90) · [win32/timestr.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftimestr.c&lang=ru#line-82)
@@ -642,7 +642,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13868)
+- [`os.time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13868)
 
   Сравнение string с mask. mask проверяет точное совпадение любого другого символа.
 
@@ -651,7 +651,7 @@
   **Форма вызова [`apr_date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L13868):**
 
   ```lm2
-  os\time\apr_util\date_checkmask(input_data input_mask)
+  os.time\apr_util\date_checkmask(input_data input_mask)
   ```
 
   **Реализация C:** [apr_date.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=ru#line-55)
@@ -664,7 +664,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13880)
+- [`os.time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13880)
 
   Анализирует дату HTTP в одной из трех стандартных форм:
 
@@ -673,7 +673,7 @@
   **Форма вызова [`apr_date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L13880):**
 
   ```lm2
-  os\time\apr_util\date_parse_http(input_date)
+  os.time\apr_util\date_parse_http(input_date)
   ```
 
   <details>
@@ -695,7 +695,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L13889)
+- [`os.time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L13889)
 
   Анализирует string, похожую на RFC 822 date. Это сделано для облегчения анализа дат. Следовательно, это будет анализировать более широкий диапазон дат, чем apr_date_parse_http.
 
@@ -704,7 +704,7 @@
   **Форма вызова [`apr_date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L13889):**
 
   ```lm2
-  os\time\apr_util\date_parse_rfc(input_date)
+  os.time\apr_util\date_parse_rfc(input_date)
   ```
 
   <details>
@@ -731,14 +731,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13781)
+- [`os.time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13781)
 
   apr_rfc822_date эффективно форматирует даты в format RFC822. Это format фиксированной длины, для которого требуется APR_RFC822_DATA_LEN byte памяти, включая завершающий терминатор NUL.
 
   **Форма вызова [`apr_rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L13781):**
 
   ```lm2
-  os\time\apr\rfc822_date(input_date_str input_t)
+  os.time\apr\rfc822_date(input_date_str input_t)
   ```
 
   **Реализация C — варианты исходников:** [unix/timestr.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftimestr.c&lang=ru#line-42) · [win32/timestr.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftimestr.c&lang=ru#line-34)
@@ -751,14 +751,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L13800)
+- [`os.time\strftime`](../../docs/core_catalog/bindings/os.lm2#L13800)
 
   Форматирует развернутое время в соответствии с указанным format.
 
   **Форма вызова [`apr_strftime`](../../docs/core_catalog/bindings/os.lm2#L13800):**
 
   ```lm2
-  os\time\apr\strftime(input_s input_retsize input_max input_format input_tm)
+  os.time\apr\strftime(input_s input_retsize input_max input_format input_tm)
   ```
 
   **Реализация C — варианты исходников:** [unix/timestr.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftimestr.c&lang=ru#line-132) · [win32/timestr.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftimestr.c&lang=ru#line-199)
@@ -771,14 +771,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13703)
+- [`os.time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13703)
 
   Преобразуйте время в его удобочитаемые компоненты (GMT).
 
   **Форма вызова [`apr_time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L13703):**
 
   ```lm2
-  os\time\apr\time_exp_gmt(input_result input_input)
+  os.time\apr\time_exp_gmt(input_result input_input)
   ```
 
   **Реализация C — варианты исходников:** [unix/time.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-120) · [win32/time.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-105)
@@ -791,14 +791,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13745)
+- [`os.time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13745)
 
   Преобразуйте значение времени из удобочитаемого format в числовое значение apr_time_t, которое всегда представляет GMT.
 
   **Форма вызова [`apr_time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L13745):**
 
   ```lm2
-  os\time\apr\time_exp_gmt_get(input_result input_input)
+  os.time\apr\time_exp_gmt_get(input_result input_input)
   ```
 
   **Реализация C — варианты исходников:** [unix/time.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-167) · [win32/time.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-257)
@@ -825,7 +825,7 @@
 | `input`, `result` | apr_time_ansi_put читает time_t и записывает время APR. apr_time_exp_get читает календарную структуру и записывает числовое время; apr_time_exp_lt и apr_time_exp_tz читают числовое время и заполняют календарную структуру. result всегда обозначает выходное место; числовое время APR измеряется в микросекундах от эпохи Unix. |
 | `offs` | Смещение от GMT в секундах для apr_time_exp_tz; положительное значение задаёт часовой пояс восточнее UTC. apr_time_exp_lt выбирает местный часовой пояс без этого аргумента. |
 
-- [`os\time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14231)
+- [`os.time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14231)
 
   Получает текущее значение системных часов реального времени в наносекундах с января 1, 1970  по всемирному координированному времени (UTC).
 
@@ -834,7 +834,7 @@
   **Форма вызова [`SDL_GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L14231):**
 
   ```lm2
-  os\time\sdl\GetCurrentTime(input_ticks)
+  os.time\sdl\GetCurrentTime(input_ticks)
   ```
 
   <a id="worked-capi_58c79cf81c6945f7"></a>
@@ -844,7 +844,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\time\sdl\GetCurrentTime(ticks)
+  flag :native_bool os.time\sdl\GetCurrentTime(ticks)
   if: flag
       matches += 1
   ```
@@ -880,7 +880,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14086)
+- [`os.time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14086)
 
   Получите день недели для календарной даты.
 
@@ -889,7 +889,7 @@
   **Форма вызова [`SDL_GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L14086):**
 
   ```lm2
-  os\time\sdl\GetDayOfWeek(input_year input_month input_day)
+  os.time\sdl\GetDayOfWeek(input_year input_month input_day)
   ```
 
   <details>
@@ -911,7 +911,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14095)
+- [`os.time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14095)
 
   Получите день года для календарной даты.
 
@@ -920,7 +920,7 @@
   **Форма вызова [`SDL_GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L14095):**
 
   ```lm2
-  os\time\sdl\GetDayOfYear(input_year input_month input_day)
+  os.time\sdl\GetDayOfYear(input_year input_month input_day)
   ```
 
   <details>
@@ -942,7 +942,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14072)
+- [`os.time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14072)
 
   Получить количество дней в месяце для данного года.
 
@@ -951,7 +951,7 @@
   **Форма вызова [`SDL_GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L14072):**
 
   ```lm2
-  os\time\sdl\GetDaysInMonth(input_year input_month)
+  os.time\sdl\GetDaysInMonth(input_year input_month)
   ```
 
   <details>
@@ -973,7 +973,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14034)
+- [`os.time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14034)
 
   Преобразует наносекундные интервалы Windows FILETIME (100- с января 1, 1601)  во время SDL.
 
@@ -982,7 +982,7 @@
   **Форма вызова [`SDL_TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L14034):**
 
   ```lm2
-  os\time\sdl\TimeFromWindows(input_dwLowDateTime input_dwHighDateTime)
+  os.time\sdl\TimeFromWindows(input_dwLowDateTime input_dwHighDateTime)
   ```
 
   <details>
@@ -1006,14 +1006,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14125)
+- [`os.time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14125)
 
   Преобразует время SDL в интервалы времени Windows FILETIME (100-наносекунды с января 1, 1601)..
 
   **Форма вызова [`SDL_TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L14125):**
 
   ```lm2
-  os\time\sdl\TimeToWindows(input_ticks input_dwLowDateTime input_dwHighDateTime)
+  os.time\sdl\TimeToWindows(input_ticks input_dwLowDateTime input_dwHighDateTime)
   ```
 
   <details>
@@ -1037,14 +1037,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L13690)
+- [`os.time\sleep`](../../docs/core_catalog/bindings/os.lm2#L13690)
 
   Сон на указанное количество микросекунд.
 
   **Форма вызова [`apr_sleep`](../../docs/core_catalog/bindings/os.lm2#L13690):**
 
   ```lm2
-  os\time\apr\sleep(input_t)
+  os.time\apr\sleep(input_t)
   ```
 
   <details>
@@ -1064,14 +1064,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13758)
+- [`os.time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13758)
 
   Преобразование ansi time_t в apr_time_t.
 
   **Форма вызова [`apr_time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L13758):**
 
   ```lm2
-  os\time\apr\time_ansi_put(input_result input_input)
+  os.time\apr\time_ansi_put(input_result input_input)
   ```
 
   **Реализация C — варианты исходников:** [unix/time.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-66) · [win32/time.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-82)
@@ -1084,14 +1084,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13738)
+- [`os.time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13738)
 
   Преобразование значения времени из удобочитаемого format в числовое значение apr_time_t (микросекунды, прошедшие с эпохи).
 
   **Форма вызова [`apr_time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L13738):**
 
   ```lm2
-  os\time\apr\time_exp_get(input_result input_input)
+  os.time\apr\time_exp_get(input_result input_input)
   ```
 
   **Реализация C — варианты исходников:** [unix/time.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-138) · [win32/time.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-226)
@@ -1104,14 +1104,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13710)
+- [`os.time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13710)
 
   Преобразуйте время в его удобочитаемые компоненты в местном часовом поясе.
 
   **Форма вызова [`apr_time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L13710):**
 
   ```lm2
-  os\time\apr\time_exp_lt(input_result input_input)
+  os.time\apr\time_exp_lt(input_result input_input)
   ```
 
   **Реализация C — варианты исходников:** [unix/time.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-126) · [win32/time.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-139)
@@ -1124,14 +1124,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13725)
+- [`os.time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13725)
 
   Преобразуйте время в его удобочитаемые компоненты, используя offset от GMT.
 
   **Форма вызова [`apr_time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L13725):**
 
   ```lm2
-  os\time\apr\time_exp_tz(input_result input_input input_offs)
+  os.time\apr\time_exp_tz(input_result input_input input_offs)
   ```
 
   **Реализация C — варианты исходников:** [unix/time.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-112) · [win32/time.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-121)

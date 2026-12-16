@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\json`.
+Группа: `document.json`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -41,14 +41,14 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 | `value`, `input`, `text`, `len`, `buffer_length`, `require_null_terminated`, `return_parse_end`, `js` | Текст JSON и его длина; return_parse_end получает место остановки, require_null_terminated требует конец строки после JSON. Jsmn использует parser и предоставленный массив tokens ёмкости num_tokens. |
 | `flags`, `error`, `buffer`, `buflen`, `callback`, `data`, `path` | Режим разбора/вывода, диагностическая ошибка и текстовый буфер либо callback. Jansson callback получает пользовательское data; output/textp получает выделенный текст там, где это предусмотрено. |
 
-- [`document\json\NCJparse`](../../docs/core_catalog/bindings/document.lm2#L65451)
+- [`document.json\NCJparse`](../../docs/core_catalog/bindings/document.lm2#L65451)
 
   Разобрать string в NCjson
 
   **Форма вызова [`NCJparse`](../../docs/core_catalog/bindings/document.lm2#L65451):**
 
   ```lm2
-  document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
+  document.json\netcdf\NCJparse(input_text input_flags input_jsonp)
   ```
 
   **Реализация C:** [ncjson.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-143)
@@ -61,14 +61,14 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L65720)
+- [`document.json\NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L65720)
 
   Разобрать посчитанную string в NCjson
 
   **Форма вызова [`NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L65720):**
 
   ```lm2
-  document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
+  document.json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
   ```
 
   **Реализация C:** [ncjson.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-150)
@@ -81,14 +81,14 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\Parse`](../../docs/core_catalog/bindings/document.lm2#L63291)
+- [`document.json\Parse`](../../docs/core_catalog/bindings/document.lm2#L63291)
 
   Укажите блок JSON, и он вернет object cJSON, который вы можете запросить.
 
   **Форма вызова [`cJSON_Parse`](../../docs/core_catalog/bindings/document.lm2#L63291):**
 
   ```lm2
-  document\json\cjson\Parse(input_value)
+  document.json\cjson\Parse(input_value)
   ```
 
   **Реализация C:** [cJSON.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1222)
@@ -101,12 +101,12 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\json\ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L63533)
+- [`document.json\ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L63533)
 
   **Форма вызова [`cJSON_ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L63533):**
 
   ```lm2
-  document\json\cjson\ParseWithLength(input_value input_buffer_length)
+  document.json\cjson\ParseWithLength(input_value input_buffer_length)
   ```
 
   <a id="worked-capi_38d234b288ea6b0c"></a>
@@ -115,7 +115,7 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
   Сохраним адрес, возвращённый `ParseWithLength`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\json\cjson\cJSON document\json\cjson\ParseWithLength(givenValue buffer_length)
+  address :@document.json\cjson\cJSON document.json\cjson\ParseWithLength(givenValue buffer_length)
   hasAddress :int (address != 0)
   ```
 
@@ -131,12 +131,12 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\json\ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L63551)
+- [`document.json\ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L63551)
 
   **Форма вызова [`cJSON_ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L63551):**
 
   ```lm2
-  document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
+  document.json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
   ```
 
   **Реализация C:** [cJSON.c:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1142)
@@ -149,14 +149,14 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\json\ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L63509)
+- [`document.json\ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L63509)
 
   Если передать pointer в return_parse_end и разбор завершится ошибкой, в return_parse_end будет записан pointer на место ошибки, совпадающий с результатом cJSON_GetErrorPtr().
 
   **Форма вызова [`cJSON_ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L63509):**
 
   ```lm2
-  document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
+  document.json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
   ```
 
   **Реализация C:** [cJSON.c:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1126)
@@ -169,14 +169,14 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\json\jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L65390)
+- [`document.json\jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L65390)
 
   Запустите parser JSON. Он анализирует string данных JSON и формирует array token, каждый из которых описывает один object JSON.
 
   **Форма вызова [`jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L65390):**
 
   ```lm2
-  document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
+  document.json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
   ```
 
   **Реализация в заголовке:** [jsmn.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-265) · [LMX adapter: document.lm2:65376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65376)
@@ -204,12 +204,12 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
       run:
           inputBytes :[]char "{\"ok\":true,\"n\":7}\0"
           const: input :@char @inputBytes[0]
-          parser :document\json\jsmn\jsmn_parser
-          tokens :@document\json\jsmn\jsmntok_t Standard\malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
+          parser :document.json\jsmn\jsmn_parser
+          tokens :@document.json\jsmn\jsmntok_t Standard\malloc(8 * sizeof(document.json\jsmn\jsmntok_t))
           Standard\assert(tokens != 0)
-          document\json\jsmn_init(@parser)
-          Standard\assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative\JSMN_ERROR_PART())
-          count :int document\json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
+          document.json\jsmn_init(@parser)
+          Standard\assert(document.json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative\JSMN_ERROR_PART())
+          count :int document.json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
           Standard\assert(count = 5)
           Standard\free(tokens)
           Standard\assert(count = 5)
@@ -221,12 +221,12 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.lm3&lang=ru&ref=main#line-1)
 
-- [`document\json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L64322)
+- [`document.json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L64322)
 
   **Форма вызова [`json_load_callback`](../../docs/core_catalog/bindings/document.lm2#L64322):**
 
   ```lm2
-  document\json\jansson\load_callback(input_callback input_data input_flags input_error)
+  document.json\jansson\load_callback(input_callback input_data input_flags input_error)
   ```
 
   **Реализация C:** [load.c:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-1081)
@@ -239,12 +239,12 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\json\load_file`](../../docs/core_catalog/bindings/document.lm2#L64261)
+- [`document.json\load_file`](../../docs/core_catalog/bindings/document.lm2#L64261)
 
   **Форма вызова [`json_load_file`](../../docs/core_catalog/bindings/document.lm2#L64261):**
 
   ```lm2
-  document\json\jansson\load_file(input_path input_flags input_error)
+  document.json\jansson\load_file(input_path input_flags input_error)
   ```
 
   **Реализация C:** [load.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-1031)
@@ -257,12 +257,12 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\json\loadb`](../../docs/core_catalog/bindings/document.lm2#L64277)
+- [`document.json\loadb`](../../docs/core_catalog/bindings/document.lm2#L64277)
 
   **Форма вызова [`json_loadb`](../../docs/core_catalog/bindings/document.lm2#L64277):**
 
   ```lm2
-  document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
+  document.json\jansson\loadb(input_buffer input_buflen input_flags input_error)
   ```
 
   **Реализация C:** [load.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-943)
@@ -275,12 +275,12 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\json\loadf`](../../docs/core_catalog/bindings/document.lm2#L64361)
+- [`document.json\loadf`](../../docs/core_catalog/bindings/document.lm2#L64361)
 
   **Форма вызова [`json_loadf`](../../docs/core_catalog/bindings/document.lm2#L64361):**
 
   ```lm2
-  document\json\jansson\loadf(input_input input_flags input_error)
+  document.json\jansson\loadf(input_input input_flags input_error)
   ```
 
   **Реализация C:** [load.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-968)
@@ -293,12 +293,12 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\json\loadfd`](../../docs/core_catalog/bindings/document.lm2#L64304)
+- [`document.json\loadfd`](../../docs/core_catalog/bindings/document.lm2#L64304)
 
   **Форма вызова [`json_loadfd`](../../docs/core_catalog/bindings/document.lm2#L64304):**
 
   ```lm2
-  document\json\jansson\loadfd(input_input input_flags input_error)
+  document.json\jansson\loadfd(input_input input_flags input_error)
   ```
 
   **Реализация C:** [load.c:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-1003)
@@ -311,12 +311,12 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\json\loads`](../../docs/core_catalog/bindings/document.lm2#L64247)
+- [`document.json\loads`](../../docs/core_catalog/bindings/document.lm2#L64247)
 
   **Форма вызова [`json_loads`](../../docs/core_catalog/bindings/document.lm2#L64247):**
 
   ```lm2
-  document\json\jansson\loads(input_input input_flags input_error)
+  document.json\jansson\loads(input_input input_flags input_error)
   ```
 
   **Реализация C:** [load.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=ru#line-902)
@@ -347,16 +347,16 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
               validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
               nameKey := "name\0"
               countKey := "count\0"
-          invalid :@document\json\jansson\json_t document\json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+          invalid :@document.json\jansson\json_t document.json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
           Standard\assert(invalid = 0)
-          root :@document\json\jansson\json_t document\json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+          root :@document.json\jansson\json_t document.json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
           Standard\assert(root != 0)
-          const: name :@char document\json\string_value(document\json\object_get(root, @nameKey[0]))
+          const: name :@char document.json\string_value(document.json\object_get(root, @nameKey[0]))
           Standard\assert(name != 0 && Standard\strcmp(name, "α") = 0)
-          Standard\assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
+          Standard\assert(document.json\integer_value(document.json\object_get(root, @countKey[0])) = 42)
           Standard\assert(Standard\strcmp(name "α") = 0)
           Standard\puts("decoded name: α")
-          document\json\decref(root)
+          document.json\decref(root)
           return: 0
   ```
 
@@ -371,14 +371,14 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
 ```lm2
 ReadJsonObject:
-    parser :@document\json\jsmn\jsmn_parser
+    parser :@document.json\jsmn\jsmn_parser
     const: json :@char
-    tokens :@document\json\jsmn\jsmntok_t
+    tokens :@document.json\jsmn\jsmntok_t
     return: int
     run:
         const: length :size_t 7
         const: capacity :uint 3
-        return: document\json\jsmn\jsmn_parse(parser json length tokens capacity)
+        return: document.json\jsmn\jsmn_parse(parser json length tokens capacity)
 ```
 
 Результат 3 показывает, что места хватило для самого объекта, ключа `a` и числа 1. Границы частей указывают на исходный текст, поэтому сохраним его до конца чтения.
@@ -402,14 +402,14 @@ ReadJsonObject:
 | `name`, `key`, `string`, `key_len` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `number`, `boolean`, `raw` | Скалярное значение, исходный текст или массив значений для создания JSON. Sort в NCJ обозначает разновидность JSON-узла. |
 
-- [`document\json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63164)
+- [`document.json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63164)
 
   Сортирует member object в алфавитном порядке.
 
   **Форма вызова [`cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63164):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_SortObject(input_object)
+  document.json\cjson\cJSONUtils_SortObject(input_object)
   ```
 
   **Реализация C:** [cJSON_Utils.c:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1311)
@@ -422,12 +422,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63363)
+- [`document.json\AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63363)
 
   **Форма вызова [`cJSON_AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63363):**
 
   ```lm2
-  document\json\cjson\AddArrayToObject(input_object input_name)
+  document.json\cjson\AddArrayToObject(input_object input_name)
   ```
 
   **Реализация C:** [cJSON.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2231)
@@ -440,12 +440,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63403)
+- [`document.json\AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63403)
 
   **Форма вызова [`cJSON_AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63403):**
 
   ```lm2
-  document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
+  document.json\cjson\AddBoolToObject(input_object input_name input_boolean)
   ```
 
   **Реализация C:** [cJSON.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2171)
@@ -458,7 +458,7 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63369)
+- [`document.json\AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63369)
 
   **Фрагмент исходного примера:**
 
@@ -483,7 +483,7 @@ ReadJsonObject:
   **Форма вызова [`cJSON_AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63369):**
 
   ```lm2
-  document\json\cjson\AddFalseToObject(input_object input_name)
+  document.json\cjson\AddFalseToObject(input_object input_name)
   ```
 
   **Реализация C:** [cJSON.c:2159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2159)
@@ -496,12 +496,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L63681)
+- [`document.json\AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L63681)
 
   **Форма вызова [`cJSON_AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L63681):**
 
   ```lm2
-  document\json\cjson\AddItemReferenceToObject(input_object input_string input_item)
+  document.json\cjson\AddItemReferenceToObject(input_object input_string input_item)
   ```
 
   **Реализация C:** [cJSON.c:2125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2125)
@@ -514,7 +514,7 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L63688)
+- [`document.json\AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L63688)
 
   **Фрагмент исходного примера:**
 
@@ -539,7 +539,7 @@ ReadJsonObject:
   **Форма вызова [`cJSON_AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L63688):**
 
   ```lm2
-  document\json\cjson\AddItemToObject(input_object input_string input_item)
+  document.json\cjson\AddItemToObject(input_object input_string input_item)
   ```
 
   **Реализация C:** [cJSON.c:2104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2104)
@@ -552,14 +552,14 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L63698)
+- [`document.json\AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L63698)
 
   Используйте это, когда string определенно является константой (т. е. литералом или почти таким же) и определенно переживет object cJSON. предупреждение: при использовании этой function всегда проверяйте, чтобы (item->type & cJSON_StringIsConst) было равно нулю перед записью в `item->string`.
 
   **Форма вызова [`cJSON_AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L63698):**
 
   ```lm2
-  document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
+  document.json\cjson\AddItemToObjectCS(input_object input_string input_item)
   ```
 
   **Реализация C:** [cJSON.c:2110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2110)
@@ -572,14 +572,14 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63377)
+- [`document.json\AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63377)
 
   Вспомогательные function для одновременного создания и добавления элементов к object. В случае сбоя они возвращают добавленный элемент или NULL.
 
   **Форма вызова [`cJSON_AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63377):**
 
   ```lm2
-  document\json\cjson\AddNullToObject(input_object input_name)
+  document.json\cjson\AddNullToObject(input_object input_name)
   ```
 
   **Реализация C:** [cJSON.c:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2135)
@@ -592,7 +592,7 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L63457)
+- [`document.json\AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L63457)
 
   **Фрагмент исходного примера:**
 
@@ -617,7 +617,7 @@ ReadJsonObject:
   **Форма вызова [`cJSON_AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L63457):**
 
   ```lm2
-  document\json\cjson\AddNumberToObject(input_object input_name input_number)
+  document.json\cjson\AddNumberToObject(input_object input_name input_number)
   ```
 
   <a id="worked-capi_baa5a20a052977bd"></a>
@@ -626,7 +626,7 @@ ReadJsonObject:
   Сохраним адрес, возвращённый `AddNumberToObject`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\json\cjson\cJSON document\json\cjson\AddNumberToObject(object name number)
+  address :@document.json\cjson\cJSON document.json\cjson\AddNumberToObject(object name number)
   hasAddress :int (address != 0)
   ```
 
@@ -642,12 +642,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63383)
+- [`document.json\AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63383)
 
   **Форма вызова [`cJSON_AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63383):**
 
   ```lm2
-  document\json\cjson\AddObjectToObject(input_object input_name)
+  document.json\cjson\AddObjectToObject(input_object input_name)
   ```
 
   **Реализация C:** [cJSON.c:2219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2219)
@@ -660,12 +660,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63416)
+- [`document.json\AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63416)
 
   **Форма вызова [`cJSON_AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63416):**
 
   ```lm2
-  document\json\cjson\AddRawToObject(input_object input_name input_raw)
+  document.json\cjson\AddRawToObject(input_object input_name input_raw)
   ```
 
   **Реализация C:** [cJSON.c:2207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2207)
@@ -678,7 +678,7 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L63428)
+- [`document.json\AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L63428)
 
   **Фрагмент исходного примера:**
 
@@ -703,7 +703,7 @@ ReadJsonObject:
   **Форма вызова [`cJSON_AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L63428):**
 
   ```lm2
-  document\json\cjson\AddStringToObject(input_object input_name input_string)
+  document.json\cjson\AddStringToObject(input_object input_name input_string)
   ```
 
   **Реализация C:** [cJSON.c:2195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2195)
@@ -716,12 +716,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63389)
+- [`document.json\AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63389)
 
   **Форма вызова [`cJSON_AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63389):**
 
   ```lm2
-  document\json\cjson\AddTrueToObject(input_object input_name)
+  document.json\cjson\AddTrueToObject(input_object input_name)
   ```
 
   **Реализация C:** [cJSON.c:2147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2147)
@@ -734,7 +734,7 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\CreateObject`](../../docs/core_catalog/bindings/document.lm2#L63888)
+- [`document.json\CreateObject`](../../docs/core_catalog/bindings/document.lm2#L63888)
 
   **Фрагмент исходного примера:**
 
@@ -759,7 +759,7 @@ ReadJsonObject:
   **Форма вызова [`cJSON_CreateObject`](../../docs/core_catalog/bindings/document.lm2#L63888):**
 
   ```lm2
-  document\json\cjson\CreateObject()
+  document.json\cjson\CreateObject()
   ```
 
   **Реализация C:** [cJSON.c:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2594)
@@ -772,14 +772,14 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L63979)
+- [`document.json\CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L63979)
 
   Создайте object/array, который ссылается только на его элементы, чтобы они не были освобождены cJSON_Delete.
 
   **Форма вызова [`cJSON_CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L63979):**
 
   ```lm2
-  document\json\cjson\CreateObjectReference(input_child)
+  document.json\cjson\CreateObjectReference(input_child)
   ```
 
   **Реализация C:** [cJSON.c:2545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2545)
@@ -792,12 +792,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63649)
+- [`document.json\DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63649)
 
   **Форма вызова [`cJSON_DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63649):**
 
   ```lm2
-  document\json\cjson\DeleteItemFromObject(input_object input_string)
+  document.json\cjson\DeleteItemFromObject(input_object input_string)
   ```
 
   **Реализация C:** [cJSON.c:2308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2308)
@@ -810,12 +810,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63633)
+- [`document.json\DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63633)
 
   **Форма вызова [`cJSON_DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63633):**
 
   ```lm2
-  document\json\cjson\DetachItemFromObject(input_object input_string)
+  document.json\cjson\DetachItemFromObject(input_object input_string)
   ```
 
   **Реализация C:** [cJSON.c:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2294)
@@ -828,12 +828,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\IsObject`](../../docs/core_catalog/bindings/document.lm2#L63210)
+- [`document.json\IsObject`](../../docs/core_catalog/bindings/document.lm2#L63210)
 
   **Форма вызова [`cJSON_IsObject`](../../docs/core_catalog/bindings/document.lm2#L63210):**
 
   ```lm2
-  document\json\cjson\IsObject(input_item)
+  document.json\cjson\IsObject(input_item)
   ```
 
   **Реализация C:** [cJSON.c:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3037)
@@ -846,12 +846,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L63711)
+- [`document.json\ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L63711)
 
   **Форма вызова [`cJSON_ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L63711):**
 
   ```lm2
-  document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
+  document.json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
   ```
 
   **Реализация C:** [cJSON.c:2435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2435)
@@ -864,14 +864,14 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object`](../../docs/core_catalog/bindings/document.lm2#L64837)
+- [`document.json\object`](../../docs/core_catalog/bindings/document.lm2#L64837)
 
   строительство, разрушение, reference count
 
   **Форма вызова [`json_object`](../../docs/core_catalog/bindings/document.lm2#L64837):**
 
   ```lm2
-  document\json\jansson\object()
+  document.json\jansson\object()
   ```
 
   **Реализация C:** [value.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-65)
@@ -884,12 +884,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_set`](../../docs/core_catalog/bindings/document.lm2#L64579)
+- [`document.json\object_set`](../../docs/core_catalog/bindings/document.lm2#L64579)
 
   **Форма вызова [`json_object_set`](../../docs/core_catalog/bindings/document.lm2#L64579):**
 
   ```lm2
-  document\json\jansson\object_set(input_object input_key input_value)
+  document.json\jansson\object_set(input_object input_key input_value)
   ```
 
   **Реализация в заголовке:** [jansson.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-248) · [LMX adapter: document.lm2:64570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64570)
@@ -902,12 +902,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_set_new`](../../docs/core_catalog/bindings/document.lm2#L64586)
+- [`document.json\object_set_new`](../../docs/core_catalog/bindings/document.lm2#L64586)
 
   **Форма вызова [`json_object_set_new`](../../docs/core_catalog/bindings/document.lm2#L64586):**
 
   ```lm2
-  document\json\jansson\object_set_new(input_object input_key input_value)
+  document.json\jansson\object_set_new(input_object input_key input_value)
   ```
 
   **Реализация C:** [value.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-146)
@@ -920,12 +920,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64593)
+- [`document.json\object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64593)
 
   **Форма вызова [`json_object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64593):**
 
   ```lm2
-  document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
+  document.json\jansson\object_set_new_nocheck(input_object input_key input_value)
   ```
 
   **Реализация C:** [value.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-117)
@@ -938,12 +938,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64600)
+- [`document.json\object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64600)
 
   **Форма вызова [`json_object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64600):**
 
   ```lm2
-  document\json\jansson\object_set_nocheck(input_object input_key input_value)
+  document.json\jansson\object_set_nocheck(input_object input_key input_value)
   ```
 
   **Реализация в заголовке:** [jansson.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-257) · [LMX adapter: document.lm2:64570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64570)
@@ -956,12 +956,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_setn`](../../docs/core_catalog/bindings/document.lm2#L64650)
+- [`document.json\object_setn`](../../docs/core_catalog/bindings/document.lm2#L64650)
 
   **Форма вызова [`json_object_setn`](../../docs/core_catalog/bindings/document.lm2#L64650):**
 
   ```lm2
-  document\json\jansson\object_setn(input_object input_key input_key_len input_value)
+  document.json\jansson\object_setn(input_object input_key input_key_len input_value)
   ```
 
   **Реализация в заголовке:** [jansson.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-252) · [LMX adapter: document.lm2:64639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64639)
@@ -974,12 +974,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L64658)
+- [`document.json\object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L64658)
 
   **Форма вызова [`json_object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L64658):**
 
   ```lm2
-  document\json\jansson\object_setn_new(input_object input_key input_key_len input_value)
+  document.json\jansson\object_setn_new(input_object input_key input_key_len input_value)
   ```
 
   **Реализация C:** [value.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-155)
@@ -992,12 +992,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64666)
+- [`document.json\object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64666)
 
   **Форма вызова [`json_object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64666):**
 
   ```lm2
-  document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
+  document.json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
   ```
 
   **Реализация C:** [value.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-125)
@@ -1010,12 +1010,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64674)
+- [`document.json\object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64674)
 
   **Форма вызова [`json_object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64674):**
 
   ```lm2
-  document\json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
+  document.json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
   ```
 
   **Реализация в заголовке:** [jansson.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-262) · [LMX adapter: document.lm2:64639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64639)
@@ -1028,12 +1028,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_update`](../../docs/core_catalog/bindings/document.lm2#L65035)
+- [`document.json\object_update`](../../docs/core_catalog/bindings/document.lm2#L65035)
 
   **Форма вызова [`json_object_update`](../../docs/core_catalog/bindings/document.lm2#L65035):**
 
   ```lm2
-  document\json\jansson\object_update(input_object input_other)
+  document.json\jansson\object_update(input_object input_other)
   ```
 
   **Реализация C:** [value.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-193)
@@ -1046,12 +1046,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65041)
+- [`document.json\object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65041)
 
   **Форма вызова [`json_object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65041):**
 
   ```lm2
-  document\json\jansson\object_update_existing(input_object input_other)
+  document.json\jansson\object_update_existing(input_object input_other)
   ```
 
   **Реализация C:** [value.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-209)
@@ -1064,12 +1064,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65047)
+- [`document.json\object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65047)
 
   **Форма вызова [`json_object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65047):**
 
   ```lm2
-  document\json\jansson\object_update_existing_new(input_object input_other)
+  document.json\jansson\object_update_existing_new(input_object input_other)
   ```
 
   **Реализация в заголовке:** [jansson.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-277) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
@@ -1082,12 +1082,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65053)
+- [`document.json\object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65053)
 
   **Форма вызова [`json_object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65053):**
 
   ```lm2
-  document\json\jansson\object_update_missing(input_object input_other)
+  document.json\jansson\object_update_missing(input_object input_other)
   ```
 
   **Реализация C:** [value.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-225)
@@ -1100,12 +1100,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65059)
+- [`document.json\object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65059)
 
   **Форма вызова [`json_object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65059):**
 
   ```lm2
-  document\json\jansson\object_update_missing_new(input_object input_other)
+  document.json\jansson\object_update_missing_new(input_object input_other)
   ```
 
   **Реализация в заголовке:** [jansson.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-283) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
@@ -1118,12 +1118,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65065)
+- [`document.json\object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65065)
 
   **Форма вызова [`json_object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65065):**
 
   ```lm2
-  document\json\jansson\object_update_new(input_object input_other)
+  document.json\jansson\object_update_new(input_object input_other)
   ```
 
   **Реализация в заголовке:** [jansson.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-271) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65029)
@@ -1136,12 +1136,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65071)
+- [`document.json\object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65071)
 
   **Форма вызова [`json_object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65071):**
 
   ```lm2
-  document\json\jansson\object_update_recursive(input_object input_other)
+  document.json\jansson\object_update_recursive(input_object input_other)
   ```
 
   **Реализация C:** [value.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-276)
@@ -1161,14 +1161,14 @@ ReadJsonObject:
 | `object`, `value` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
 | `iter`, `key`, `string`, `key_len` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 
-- [`document\json\GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63485)
+- [`document.json\GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63485)
 
   Получите предмет "string" с object. Нечувствителен к регистру.
 
   **Форма вызова [`cJSON_GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63485):**
 
   ```lm2
-  document\json\cjson\GetObjectItem(input_object input_string)
+  document.json\cjson\GetObjectItem(input_object input_string)
   ```
 
   **Реализация C:** [cJSON.c:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1968)
@@ -1181,12 +1181,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63491)
+- [`document.json\GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63491)
 
   **Форма вызова [`cJSON_GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63491):**
 
   ```lm2
-  document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
+  document.json\cjson\GetObjectItemCaseSensitive(input_object input_string)
   ```
 
   **Реализация C:** [cJSON.c:1973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1973)
@@ -1199,12 +1199,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63818)
+- [`document.json\HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63818)
 
   **Форма вызова [`cJSON_HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63818):**
 
   ```lm2
-  document\json\cjson\HasObjectItem(input_object input_string)
+  document.json\cjson\HasObjectItem(input_object input_string)
   ```
 
   **Реализация C:** [cJSON.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1978)
@@ -1217,12 +1217,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_get`](../../docs/core_catalog/bindings/document.lm2#L64373)
+- [`document.json\object_get`](../../docs/core_catalog/bindings/document.lm2#L64373)
 
   **Форма вызова [`json_object_get`](../../docs/core_catalog/bindings/document.lm2#L64373):**
 
   ```lm2
-  document\json\jansson\object_get(input_object input_key)
+  document.json\jansson\object_get(input_object input_key)
   ```
 
   **Реализация C:** [value.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-100)
@@ -1235,12 +1235,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_getn`](../../docs/core_catalog/bindings/document.lm2#L64400)
+- [`document.json\object_getn`](../../docs/core_catalog/bindings/document.lm2#L64400)
 
   **Форма вызова [`json_object_getn`](../../docs/core_catalog/bindings/document.lm2#L64400):**
 
   ```lm2
-  document\json\jansson\object_getn(input_object input_key input_key_len)
+  document.json\jansson\object_getn(input_object input_key input_key_len)
   ```
 
   **Реализация C:** [value.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-107)
@@ -1253,12 +1253,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_iter`](../../docs/core_catalog/bindings/document.lm2#L65089)
+- [`document.json\object_iter`](../../docs/core_catalog/bindings/document.lm2#L65089)
 
   **Форма вызова [`json_object_iter`](../../docs/core_catalog/bindings/document.lm2#L65089):**
 
   ```lm2
-  document\json\jansson\object_iter(input_object)
+  document.json\jansson\object_iter(input_object)
   ```
 
   **Реализация C:** [value.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-288)
@@ -1271,12 +1271,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L64548)
+- [`document.json\object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L64548)
 
   **Форма вызова [`json_object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L64548):**
 
   ```lm2
-  document\json\jansson\object_iter_at(input_object input_key)
+  document.json\jansson\object_iter_at(input_object input_key)
   ```
 
   **Реализация C:** [value.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-298)
@@ -1289,12 +1289,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L64853)
+- [`document.json\object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L64853)
 
   **Форма вызова [`json_object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L64853):**
 
   ```lm2
-  document\json\jansson\object_iter_key(input_iter)
+  document.json\jansson\object_iter_key(input_iter)
   ```
 
   **Реализация C:** [value.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-318)
@@ -1307,12 +1307,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L64871)
+- [`document.json\object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L64871)
 
   **Форма вызова [`json_object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L64871):**
 
   ```lm2
-  document\json\jansson\object_iter_key_len(input_iter)
+  document.json\jansson\object_iter_key_len(input_iter)
   ```
 
   **Реализация C:** [value.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-325)
@@ -1325,12 +1325,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L64710)
+- [`document.json\object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L64710)
 
   **Форма вызова [`json_object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L64710):**
 
   ```lm2
-  document\json\jansson\object_iter_next(input_object input_iter)
+  document.json\jansson\object_iter_next(input_object input_iter)
   ```
 
   **Реализация C:** [value.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-308)
@@ -1343,12 +1343,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L64724)
+- [`document.json\object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L64724)
 
   **Форма вызова [`json_object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L64724):**
 
   ```lm2
-  document\json\jansson\object_iter_set(input_object input_iter input_value)
+  document.json\jansson\object_iter_set(input_object input_iter input_value)
   ```
 
   **Реализация в заголовке:** [jansson.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-267) · [LMX adapter: document.lm2:64715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64715)
@@ -1361,12 +1361,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L64731)
+- [`document.json\object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L64731)
 
   **Форма вызова [`json_object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L64731):**
 
   ```lm2
-  document\json\jansson\object_iter_set_new(input_object input_iter input_value)
+  document.json\jansson\object_iter_set_new(input_object input_iter input_value)
   ```
 
   **Реализация C:** [value.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-339)
@@ -1379,12 +1379,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L64862)
+- [`document.json\object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L64862)
 
   **Форма вызова [`json_object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L64862):**
 
   ```lm2
-  document\json\jansson\object_iter_value(input_iter)
+  document.json\jansson\object_iter_value(input_iter)
   ```
 
   **Реализация C:** [value.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-332)
@@ -1397,12 +1397,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64166)
+- [`document.json\object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64166)
 
   **Форма вызова [`json_object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64166):**
 
   ```lm2
-  document\json\jansson\object_key_to_iter(input_key)
+  document.json\jansson\object_key_to_iter(input_key)
   ```
 
   **Реализация C:** [value.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-349)
@@ -1415,12 +1415,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_size`](../../docs/core_catalog/bindings/document.lm2#L64919)
+- [`document.json\object_size`](../../docs/core_catalog/bindings/document.lm2#L64919)
 
   **Форма вызова [`json_object_size`](../../docs/core_catalog/bindings/document.lm2#L64919):**
 
   ```lm2
-  document\json\jansson\object_size(input_object)
+  document.json\jansson\object_size(input_object)
   ```
 
   <a id="worked-capi_7a1ab211076e92c9"></a>
@@ -1429,7 +1429,7 @@ ReadJsonObject:
   Сравним результат `object_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\json\jansson\object_size(object)
+  measured :size_t document.json\jansson\object_size(object)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1452,14 +1452,14 @@ ReadJsonObject:
 | `object`, `newitem`, `target` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
 | `string`, `key`, `key_len` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 
-- [`document\json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63255)
+- [`document.json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63255)
 
   Учитывая корневой object и целевой object, создайте pointer от одного к другому.
 
   **Форма вызова [`cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63255):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
+  document.json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
   ```
 
   **Реализация C:** [cJSON_Utils.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-198)
@@ -1472,12 +1472,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63169)
+- [`document.json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63169)
 
   **Форма вызова [`cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63169):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
+  document.json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
   ```
 
   **Реализация C:** [cJSON_Utils.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1316)
@@ -1490,12 +1490,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63655)
+- [`document.json\DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63655)
 
   **Форма вызова [`cJSON_DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63655):**
 
   ```lm2
-  document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
+  document.json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
   ```
 
   **Реализация C:** [cJSON.c:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2313)
@@ -1508,12 +1508,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63639)
+- [`document.json\DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63639)
 
   **Форма вызова [`cJSON_DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63639):**
 
   ```lm2
-  document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
+  document.json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
   ```
 
   **Реализация C:** [cJSON.c:2301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2301)
@@ -1526,12 +1526,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63718)
+- [`document.json\ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63718)
 
   **Форма вызова [`cJSON_ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63718):**
 
   ```lm2
-  document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
+  document.json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
   ```
 
   **Реализация C:** [cJSON.c:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2440)
@@ -1544,12 +1544,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_clear`](../../docs/core_catalog/bindings/document.lm2#L65080)
+- [`document.json\object_clear`](../../docs/core_catalog/bindings/document.lm2#L65080)
 
   **Форма вызова [`json_object_clear`](../../docs/core_catalog/bindings/document.lm2#L65080):**
 
   ```lm2
-  document\json\jansson\object_clear(input_object)
+  document.json\jansson\object_clear(input_object)
   ```
 
   **Реализация C:** [value.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-181)
@@ -1562,12 +1562,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_del`](../../docs/core_catalog/bindings/document.lm2#L64537)
+- [`document.json\object_del`](../../docs/core_catalog/bindings/document.lm2#L64537)
 
   **Форма вызова [`json_object_del`](../../docs/core_catalog/bindings/document.lm2#L64537):**
 
   ```lm2
-  document\json\jansson\object_del(input_object input_key)
+  document.json\jansson\object_del(input_object input_key)
   ```
 
   **Реализация C:** [value.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-164)
@@ -1580,12 +1580,12 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_deln`](../../docs/core_catalog/bindings/document.lm2#L64614)
+- [`document.json\object_deln`](../../docs/core_catalog/bindings/document.lm2#L64614)
 
   **Форма вызова [`json_object_deln`](../../docs/core_catalog/bindings/document.lm2#L64614):**
 
   ```lm2
-  document\json\jansson\object_deln(input_object input_key input_key_len)
+  document.json\jansson\object_deln(input_object input_key input_key_len)
   ```
 
   **Реализация C:** [value.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-171)
@@ -1598,14 +1598,14 @@ ReadJsonObject:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\json\object_seed`](../../docs/core_catalog/bindings/document.lm2#L65118)
+- [`document.json\object_seed`](../../docs/core_catalog/bindings/document.lm2#L65118)
 
   геттеры, сеттеры, манипуляция
 
   **Форма вызова [`json_object_seed`](../../docs/core_catalog/bindings/document.lm2#L65118):**
 
   ```lm2
-  document\json\jansson\object_seed(input_seed)
+  document.json\jansson\object_seed(input_seed)
   ```
 
   <a id="worked-capi_907532dff4e6022c"></a>
@@ -1615,7 +1615,7 @@ ReadJsonObject:
 
   ```lm2
   if: hasItem
-      document\json\jansson\object_seed(seed)
+      document.json\jansson\object_seed(seed)
       calls += 1
   ```
 
@@ -1649,14 +1649,14 @@ ReadJsonObject:
 | `index`, `which`, `count`, `ind` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `numbers`, `strings` | Скалярное значение, исходный текст или массив значений для создания JSON. Sort в NCJ обозначает разновидность JSON-узла. |
 
-- [`document\json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L63443)
+- [`document.json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L63443)
 
   Утилита для создания записей array патчей.
 
   **Форма вызова [`cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L63443):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
+  document.json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
   ```
 
   **Реализация C:** [cJSON_Utils.c:1136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1136)
@@ -1669,14 +1669,14 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L63915)
+- [`document.json\AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L63915)
 
   Добавить ссылку на элемент в указанный array/object. Используйте это, если вы хотите добавить существующий cJSON к новому cJSON, но не хотите повредить существующий cJSON.
 
   **Форма вызова [`cJSON_AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L63915):**
 
   ```lm2
-  document\json\cjson\AddItemReferenceToArray(input_array input_item)
+  document.json\cjson\AddItemReferenceToArray(input_array input_item)
   ```
 
   **Реализация C:** [cJSON.c:2115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2115)
@@ -1689,7 +1689,7 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L63922)
+- [`document.json\AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L63922)
 
   Добавить элемент в указанный array/object.
 
@@ -1716,7 +1716,7 @@ ReadJsonObject:
   **Форма вызова [`cJSON_AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L63922):**
 
   ```lm2
-  document\json\cjson\AddItemToArray(input_array input_item)
+  document.json\cjson\AddItemToArray(input_array input_item)
   ```
 
   **Реализация C:** [cJSON.c:2046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2046)
@@ -1729,7 +1729,7 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\CreateArray`](../../docs/core_catalog/bindings/document.lm2#L63872)
+- [`document.json\CreateArray`](../../docs/core_catalog/bindings/document.lm2#L63872)
 
   **Фрагмент исходного примера:**
 
@@ -1754,7 +1754,7 @@ ReadJsonObject:
   **Форма вызова [`cJSON_CreateArray`](../../docs/core_catalog/bindings/document.lm2#L63872):**
 
   ```lm2
-  document\json\cjson\CreateArray()
+  document.json\cjson\CreateArray()
   ```
 
   **Реализация C:** [cJSON.c:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2583)
@@ -1767,12 +1767,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L63973)
+- [`document.json\CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L63973)
 
   **Форма вызова [`cJSON_CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L63973):**
 
   ```lm2
-  document\json\cjson\CreateArrayReference(input_child)
+  document.json\cjson\CreateArrayReference(input_child)
   ```
 
   **Реализация C:** [cJSON.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2556)
@@ -1785,12 +1785,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L63563)
+- [`document.json\CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L63563)
 
   **Форма вызова [`cJSON_CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L63563):**
 
   ```lm2
-  document\json\cjson\CreateDoubleArray(input_numbers input_count)
+  document.json\cjson\CreateDoubleArray(input_numbers input_count)
   ```
 
   **Реализация C:** [cJSON.c:2686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2686)
@@ -1803,12 +1803,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L63575)
+- [`document.json\CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L63575)
 
   **Форма вызова [`cJSON_CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L63575):**
 
   ```lm2
-  document\json\cjson\CreateFloatArray(input_numbers input_count)
+  document.json\cjson\CreateFloatArray(input_numbers input_count)
   ```
 
   **Реализация C:** [cJSON.c:2646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2646)
@@ -1821,7 +1821,7 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L63589)
+- [`document.json\CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L63589)
 
   Эти утилиты создают array элементов количества. Число parameter не может быть больше количества элементов в числовом array, иначе доступ к array будет за пределами границ.
 
@@ -1848,7 +1848,7 @@ ReadJsonObject:
   **Форма вызова [`cJSON_CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L63589):**
 
   ```lm2
-  document\json\cjson\CreateIntArray(input_numbers input_count)
+  document.json\cjson\CreateIntArray(input_numbers input_count)
   ```
 
   **Реализация C:** [cJSON.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2606)
@@ -1861,7 +1861,7 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L63521)
+- [`document.json\CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L63521)
 
   **Фрагмент исходного примера:**
 
@@ -1886,7 +1886,7 @@ ReadJsonObject:
   **Форма вызова [`cJSON_CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L63521):**
 
   ```lm2
-  document\json\cjson\CreateStringArray(input_strings input_count)
+  document.json\cjson\CreateStringArray(input_strings input_count)
   ```
 
   **Реализация C:** [cJSON.c:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2726)
@@ -1899,12 +1899,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63753)
+- [`document.json\DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63753)
 
   **Форма вызова [`cJSON_DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63753):**
 
   ```lm2
-  document\json\cjson\DeleteItemFromArray(input_array input_which)
+  document.json\cjson\DeleteItemFromArray(input_array input_which)
   ```
 
   **Реализация C:** [cJSON.c:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2289)
@@ -1917,12 +1917,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63743)
+- [`document.json\DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63743)
 
   **Форма вызова [`cJSON_DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63743):**
 
   ```lm2
-  document\json\cjson\DetachItemFromArray(input_array input_which)
+  document.json\cjson\DetachItemFromArray(input_array input_which)
   ```
 
   **Реализация C:** [cJSON.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2279)
@@ -1935,14 +1935,14 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63602)
+- [`document.json\DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63602)
 
   Удалить/отсоединить элементы из array/object.
 
   **Форма вызова [`cJSON_DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63602):**
 
   ```lm2
-  document\json\cjson\DetachItemViaPointer(input_parent input_item)
+  document.json\cjson\DetachItemViaPointer(input_parent input_item)
   ```
 
   **Реализация C:** [cJSON.c:2243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2243)
@@ -1955,14 +1955,14 @@ ReadJsonObject:
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L63831)
+- [`document.json\GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L63831)
 
   Получите номер элемента "index" из array "array". Возвращает NULL в случае неудачи.
 
   **Форма вызова [`cJSON_GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L63831):**
 
   ```lm2
-  document\json\cjson\GetArrayItem(input_array input_index)
+  document.json\cjson\GetArrayItem(input_array input_index)
   ```
 
   **Реализация C:** [cJSON.c:1926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1926)
@@ -1990,18 +1990,18 @@ ReadJsonObject:
           []char:
               pricesJson := "{\"prices\":[12,18,7]}\0"
               pricesKey := "prices\0"
-          root :@document\json\cjson\cJSON document\json\Parse(@pricesJson[0])
+          root :@document.json\cjson\cJSON document.json\Parse(@pricesJson[0])
           Standard\assert(root != 0)
-          prices :@document\json\cjson\cJSON document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
-          Standard\assert(document\json\IsArray(prices))
-          count :int document\json\GetArraySize(prices)
+          prices :@document.json\cjson\cJSON document.json\GetObjectItemCaseSensitive(root, @pricesKey[0])
+          Standard\assert(document.json\IsArray(prices))
+          count :int document.json\GetArraySize(prices)
           total :double 0
           i :int 0
           while: i < count
-              total := total + document\json\GetNumberValue(document\json\GetArrayItem(prices, i))
+              total := total + document.json\GetNumberValue(document.json\GetArrayItem(prices, i))
               i := i + 1
           Standard\assert(count = 3 && total = 37)
-          document\json\Delete(root)
+          document.json\Delete(root)
           Standard\assert(count = 3 && total = 37)
           Standard\puts("prices: 3, total: 37")
           return: 0
@@ -2011,14 +2011,14 @@ ReadJsonObject:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.lm3&lang=ru&ref=main#line-1)
 
-- [`document\json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L63964)
+- [`document.json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L63964)
 
   Возвращает количество элементов в array (или object).
 
   **Форма вызова [`cJSON_GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L63964):**
 
   ```lm2
-  document\json\cjson\GetArraySize(input_array)
+  document.json\cjson\GetArraySize(input_array)
   ```
 
   **Реализация C:** [cJSON.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1884)
@@ -2031,14 +2031,14 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63768)
+- [`document.json\InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63768)
 
   Обновить элементы array.
 
   **Форма вызова [`cJSON_InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63768):**
 
   ```lm2
-  document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
+  document.json\cjson\InsertItemInArray(input_array input_which input_newitem)
   ```
 
   **Реализация C:** [cJSON.c:2319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2319)
@@ -2051,12 +2051,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\IsArray`](../../docs/core_catalog/bindings/document.lm2#L63179)
+- [`document.json\IsArray`](../../docs/core_catalog/bindings/document.lm2#L63179)
 
   **Форма вызова [`cJSON_IsArray`](../../docs/core_catalog/bindings/document.lm2#L63179):**
 
   ```lm2
-  document\json\cjson\IsArray(input_item)
+  document.json\cjson\IsArray(input_item)
   ```
 
   **Реализация C:** [cJSON.c:3027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3027)
@@ -2069,12 +2069,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63775)
+- [`document.json\ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63775)
 
   **Форма вызова [`cJSON_ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63775):**
 
   ```lm2
-  document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
+  document.json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
   ```
 
   **Реализация C:** [cJSON.c:2402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2402)
@@ -2087,12 +2087,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63314)
+- [`document.json\ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63314)
 
   **Форма вызова [`cJSON_ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63314):**
 
   ```lm2
-  document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
+  document.json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
   ```
 
   **Реализация C:** [cJSON.c:2353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2353)
@@ -2105,14 +2105,14 @@ ReadJsonObject:
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\array`](../../docs/core_catalog/bindings/document.lm2#L64821)
+- [`document.json\array`](../../docs/core_catalog/bindings/document.lm2#L64821)
 
   array **
 
   **Форма вызова [`json_array`](../../docs/core_catalog/bindings/document.lm2#L64821):**
 
   ```lm2
-  document\json\jansson\array()
+  document.json\jansson\array()
   ```
 
   **Реализация C:** [value.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-433)
@@ -2125,12 +2125,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\array_append`](../../docs/core_catalog/bindings/document.lm2#L64996)
+- [`document.json\array_append`](../../docs/core_catalog/bindings/document.lm2#L64996)
 
   **Форма вызова [`json_array_append`](../../docs/core_catalog/bindings/document.lm2#L64996):**
 
   ```lm2
-  document\json\jansson\array_append(input_array input_value)
+  document.json\jansson\array_append(input_array input_value)
   ```
 
   **Реализация в заголовке:** [jansson.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-303) · [LMX adapter: document.lm2:64990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64990)
@@ -2143,12 +2143,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65002)
+- [`document.json\array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65002)
 
   **Форма вызова [`json_array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65002):**
 
   ```lm2
-  document\json\jansson\array_append_new(input_array input_value)
+  document.json\jansson\array_append_new(input_array input_value)
   ```
 
   **Реализация C:** [value.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-533)
@@ -2161,12 +2161,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\array_clear`](../../docs/core_catalog/bindings/document.lm2#L64986)
+- [`document.json\array_clear`](../../docs/core_catalog/bindings/document.lm2#L64986)
 
   **Форма вызова [`json_array_clear`](../../docs/core_catalog/bindings/document.lm2#L64986):**
 
   ```lm2
-  document\json\jansson\array_clear(input_array)
+  document.json\jansson\array_clear(input_array)
   ```
 
   **Реализация C:** [value.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-607)
@@ -2179,12 +2179,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\array_extend`](../../docs/core_catalog/bindings/document.lm2#L64977)
+- [`document.json\array_extend`](../../docs/core_catalog/bindings/document.lm2#L64977)
 
   **Форма вызова [`json_array_extend`](../../docs/core_catalog/bindings/document.lm2#L64977):**
 
   ```lm2
-  document\json\jansson\array_extend(input_array input_other)
+  document.json\jansson\array_extend(input_array input_other)
   ```
 
   **Реализация C:** [value.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-622)
@@ -2197,12 +2197,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\array_get`](../../docs/core_catalog/bindings/document.lm2#L64472)
+- [`document.json\array_get`](../../docs/core_catalog/bindings/document.lm2#L64472)
 
   **Форма вызова [`json_array_get`](../../docs/core_catalog/bindings/document.lm2#L64472):**
 
   ```lm2
-  document\json\jansson\array_get(input_array input_index)
+  document.json\jansson\array_get(input_array input_index)
   ```
 
   **Реализация C:** [value.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-468)
@@ -2215,12 +2215,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\array_insert`](../../docs/core_catalog/bindings/document.lm2#L64775)
+- [`document.json\array_insert`](../../docs/core_catalog/bindings/document.lm2#L64775)
 
   **Форма вызова [`json_array_insert`](../../docs/core_catalog/bindings/document.lm2#L64775):**
 
   ```lm2
-  document\json\jansson\array_insert(input_array input_ind input_value)
+  document.json\jansson\array_insert(input_array input_ind input_value)
   ```
 
   **Реализация в заголовке:** [jansson.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-307) · [LMX adapter: document.lm2:64766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64766)
@@ -2233,12 +2233,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L64795)
+- [`document.json\array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L64795)
 
   **Форма вызова [`json_array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L64795):**
 
   ```lm2
-  document\json\jansson\array_insert_new(input_array input_index input_value)
+  document.json\jansson\array_insert_new(input_array input_index input_value)
   ```
 
   **Реализация C:** [value.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-556)
@@ -2251,12 +2251,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\array_remove`](../../docs/core_catalog/bindings/document.lm2#L64761)
+- [`document.json\array_remove`](../../docs/core_catalog/bindings/document.lm2#L64761)
 
   **Форма вызова [`json_array_remove`](../../docs/core_catalog/bindings/document.lm2#L64761):**
 
   ```lm2
-  document\json\jansson\array_remove(input_array input_index)
+  document.json\jansson\array_remove(input_array input_index)
   ```
 
   **Реализация C:** [value.c:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-586)
@@ -2269,12 +2269,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\array_set`](../../docs/core_catalog/bindings/document.lm2#L64782)
+- [`document.json\array_set`](../../docs/core_catalog/bindings/document.lm2#L64782)
 
   **Форма вызова [`json_array_set`](../../docs/core_catalog/bindings/document.lm2#L64782):**
 
   ```lm2
-  document\json\jansson\array_set(input_array input_ind input_value)
+  document.json\jansson\array_set(input_array input_ind input_value)
   ```
 
   **Реализация в заголовке:** [jansson.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-299) · [LMX adapter: document.lm2:64766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64766)
@@ -2287,12 +2287,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\array_set_new`](../../docs/core_catalog/bindings/document.lm2#L64802)
+- [`document.json\array_set_new`](../../docs/core_catalog/bindings/document.lm2#L64802)
 
   **Форма вызова [`json_array_set_new`](../../docs/core_catalog/bindings/document.lm2#L64802):**
 
   ```lm2
-  document\json\jansson\array_set_new(input_array input_index input_value)
+  document.json\jansson\array_set_new(input_array input_index input_value)
   ```
 
   **Реализация C:** [value.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-480)
@@ -2305,12 +2305,12 @@ ReadJsonObject:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\json\array_size`](../../docs/core_catalog/bindings/document.lm2#L64891)
+- [`document.json\array_size`](../../docs/core_catalog/bindings/document.lm2#L64891)
 
   **Форма вызова [`json_array_size`](../../docs/core_catalog/bindings/document.lm2#L64891):**
 
   ```lm2
-  document\json\jansson\array_size(input_array)
+  document.json\jansson\array_size(input_array)
   ```
 
   <a id="worked-capi_304891d655ed20f0"></a>
@@ -2319,7 +2319,7 @@ ReadJsonObject:
   Сравним результат `array_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\json\jansson\array_size(array)
+  measured :size_t document.json\jansson\array_size(array)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2342,10 +2342,10 @@ ReadJsonObject:
 
 ```lm2
 LastItemIndex:
-    const: items :@document\json\cjson\cJSON
+    const: items :@document.json\cjson\cJSON
     return: int
     run:
-        length :int document\json\cjson\GetArraySize(items)
+        length :int document.json\cjson\GetArraySize(items)
         return: length - 1
 ```
 
@@ -2370,14 +2370,14 @@ JSON различает числа, строки, логические знач�
 | `string`, `key` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `len`, `sort`, `integer`, `real`, `number`, `boolean`, `valuestring` | Скалярное значение, исходный текст или массив значений для создания JSON. Sort в NCJ обозначает разновидность JSON-узла. |
 
-- [`document\json\NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L65569)
+- [`document.json\NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L65569)
 
   Добавьте atomic значение к object array или dict.
 
   **Форма вызова [`NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L65569):**
 
   ```lm2
-  document\json\netcdf\NCJaddstring(input_json input_sort input_s)
+  document.json\netcdf\NCJaddstring(input_json input_sort input_s)
   ```
 
   **Реализация C:** [ncjson.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-957)
@@ -2390,14 +2390,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L65583)
+- [`document.json\NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L65583)
 
   Добавьте строковое значение в object array или dict.
 
   **Форма вызова [`NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L65583):**
 
   ```lm2
-  document\json\netcdf\NCJappendstring(input_object input_sort input_s)
+  document.json\netcdf\NCJappendstring(input_object input_sort input_s)
   ```
 
   **Реализация C:** [ncjson.c:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1071)
@@ -2410,14 +2410,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L65510)
+- [`document.json\NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L65510)
 
   Вставьте пару ключ-значение в object dict. ключ и значение будут скопированы
 
   **Форма вызова [`NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L65510):**
 
   ```lm2
-  document\json\netcdf\NCJinsertstring(input_object input_key input_value)
+  document.json\netcdf\NCJinsertstring(input_object input_key input_value)
   ```
 
   <details>
@@ -2437,14 +2437,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L65466)
+- [`document.json\NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L65466)
 
   Создать новый object json с заданным строковым содержимым.
 
   **Форма вызова [`NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L65466):**
 
   ```lm2
-  document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
+  document.json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
   ```
 
   **Реализация C:** [ncjson.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-599)
@@ -2457,14 +2457,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L65496)
+- [`document.json\NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L65496)
 
   Создайте новый object json с заданным содержимым подсчитанной string.
 
   **Форма вызова [`NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L65496):**
 
   ```lm2
-  document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
+  document.json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
   ```
 
   **Реализация C:** [ncjson.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-605)
@@ -2477,12 +2477,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63124)
+- [`document.json\CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63124)
 
   **Форма вызова [`cJSON_CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63124):**
 
   ```lm2
-  document\json\cjson\CreateBool(input_boolean)
+  document.json\cjson\CreateBool(input_boolean)
   ```
 
   **Реализация C:** [cJSON.c:2479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2479)
@@ -2495,12 +2495,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L63877)
+- [`document.json\CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L63877)
 
   **Форма вызова [`cJSON_CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L63877):**
 
   ```lm2
-  document\json\cjson\CreateFalse()
+  document.json\cjson\CreateFalse()
   ```
 
   **Реализация C:** [cJSON.c:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2468)
@@ -2513,14 +2513,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\CreateNull`](../../docs/core_catalog/bindings/document.lm2#L63883)
+- [`document.json\CreateNull`](../../docs/core_catalog/bindings/document.lm2#L63883)
 
   Эти вызовы создают элемент cJSON соответствующего type.
 
   **Форма вызова [`cJSON_CreateNull`](../../docs/core_catalog/bindings/document.lm2#L63883):**
 
   ```lm2
-  document\json\cjson\CreateNull()
+  document.json\cjson\CreateNull()
   ```
 
   **Реализация C:** [cJSON.c:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2446)
@@ -2533,12 +2533,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63301)
+- [`document.json\CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63301)
 
   **Форма вызова [`cJSON_CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63301):**
 
   ```lm2
-  document\json\cjson\CreateNumber(input_num)
+  document.json\cjson\CreateNumber(input_num)
   ```
 
   **Реализация C:** [cJSON.c:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2490)
@@ -2551,7 +2551,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\CreateString`](../../docs/core_catalog/bindings/document.lm2#L63275)
+- [`document.json\CreateString`](../../docs/core_catalog/bindings/document.lm2#L63275)
 
   **Фрагмент исходного примера:**
 
@@ -2576,7 +2576,7 @@ JSON различает числа, строки, логические знач�
   **Форма вызова [`cJSON_CreateString`](../../docs/core_catalog/bindings/document.lm2#L63275):**
 
   ```lm2
-  document\json\cjson\CreateString(input_string)
+  document.json\cjson\CreateString(input_string)
   ```
 
   **Реализация C:** [cJSON.c:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2516)
@@ -2589,14 +2589,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63281)
+- [`document.json\CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63281)
 
   Создайте string, в которой string значений ссылается на string, чтобы она не была освобождена cJSON_Delete.
 
   **Форма вызова [`cJSON_CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63281):**
 
   ```lm2
-  document\json\cjson\CreateStringReference(input_string)
+  document.json\cjson\CreateStringReference(input_string)
   ```
 
   **Реализация C:** [cJSON.c:2533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2533)
@@ -2609,12 +2609,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L63893)
+- [`document.json\CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L63893)
 
   **Форма вызова [`cJSON_CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L63893):**
 
   ```lm2
-  document\json\cjson\CreateTrue()
+  document.json\cjson\CreateTrue()
   ```
 
   **Реализация C:** [cJSON.c:2457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2457)
@@ -2627,12 +2627,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63234)
+- [`document.json\GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63234)
 
   **Форма вызова [`cJSON_GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63234):**
 
   ```lm2
-  document\json\cjson\GetNumberValue(input_item)
+  document.json\cjson\GetNumberValue(input_item)
   ```
 
   <a id="worked-capi_298964f847a81abd"></a>
@@ -2641,7 +2641,7 @@ JSON различает числа, строки, логические знач�
   В числовом узле item хранится цена 12,5. Найдём стоимость трёх штук.
 
   ```lm2
-  double: unitPrice := document\json\cjson\GetNumberValue(item), total := 3.0 * unitPrice
+  double: unitPrice := document.json\cjson\GetNumberValue(item), total := 3.0 * unitPrice
   ```
 
   Получим 37,5. Тип узла проверяют до расчёта, поскольку для другого типа функция возвращает NaN.
@@ -2656,14 +2656,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63244)
+- [`document.json\GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63244)
 
   Проверьте type элемента и верните его значение
 
   **Форма вызова [`cJSON_GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63244):**
 
   ```lm2
-  document\json\cjson\GetStringValue(input_item)
+  document.json\cjson\GetStringValue(input_item)
   ```
 
   **Реализация C:** [cJSON.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-99)
@@ -2676,12 +2676,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\IsBool`](../../docs/core_catalog/bindings/document.lm2#L63184)
+- [`document.json\IsBool`](../../docs/core_catalog/bindings/document.lm2#L63184)
 
   **Форма вызова [`cJSON_IsBool`](../../docs/core_catalog/bindings/document.lm2#L63184):**
 
   ```lm2
-  document\json\cjson\IsBool(input_item)
+  document.json\cjson\IsBool(input_item)
   ```
 
   **Реализация C:** [cJSON.c:2988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2988)
@@ -2694,12 +2694,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63189)
+- [`document.json\IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63189)
 
   **Форма вызова [`cJSON_IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63189):**
 
   ```lm2
-  document\json\cjson\IsFalse(input_item)
+  document.json\cjson\IsFalse(input_item)
   ```
 
   **Реализация C:** [cJSON.c:2967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2967)
@@ -2712,14 +2712,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63195)
+- [`document.json\IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63195)
 
   Эти function проверяют type элемента.
 
   **Форма вызова [`cJSON_IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63195):**
 
   ```lm2
-  document\json\cjson\IsInvalid(input_item)
+  document.json\cjson\IsInvalid(input_item)
   ```
 
   **Реализация C:** [cJSON.c:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2957)
@@ -2732,12 +2732,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\IsNull`](../../docs/core_catalog/bindings/document.lm2#L63200)
+- [`document.json\IsNull`](../../docs/core_catalog/bindings/document.lm2#L63200)
 
   **Форма вызова [`cJSON_IsNull`](../../docs/core_catalog/bindings/document.lm2#L63200):**
 
   ```lm2
-  document\json\cjson\IsNull(input_item)
+  document.json\cjson\IsNull(input_item)
   ```
 
   **Реализация C:** [cJSON.c:2997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2997)
@@ -2750,12 +2750,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63205)
+- [`document.json\IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63205)
 
   **Форма вызова [`cJSON_IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63205):**
 
   ```lm2
-  document\json\cjson\IsNumber(input_item)
+  document.json\cjson\IsNumber(input_item)
   ```
 
   **Реализация C:** [cJSON.c:3007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3007)
@@ -2768,12 +2768,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63215)
+- [`document.json\IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63215)
 
   **Форма вызова [`cJSON_IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63215):**
 
   ```lm2
-  document\json\cjson\IsRaw(input_item)
+  document.json\cjson\IsRaw(input_item)
   ```
 
   **Реализация C:** [cJSON.c:3047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3047)
@@ -2786,12 +2786,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\IsString`](../../docs/core_catalog/bindings/document.lm2#L63220)
+- [`document.json\IsString`](../../docs/core_catalog/bindings/document.lm2#L63220)
 
   **Форма вызова [`cJSON_IsString`](../../docs/core_catalog/bindings/document.lm2#L63220):**
 
   ```lm2
-  document\json\cjson\IsString(input_item)
+  document.json\cjson\IsString(input_item)
   ```
 
   **Реализация C:** [cJSON.c:3017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3017)
@@ -2804,12 +2804,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63225)
+- [`document.json\IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63225)
 
   **Форма вызова [`cJSON_IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63225):**
 
   ```lm2
-  document\json\cjson\IsTrue(input_item)
+  document.json\cjson\IsTrue(input_item)
   ```
 
   **Реализация C:** [cJSON.c:2977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2977)
@@ -2822,14 +2822,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L63731)
+- [`document.json\SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L63731)
 
   помощник для макроса cJSON_SetNumberValue
 
   **Форма вызова [`cJSON_SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L63731):**
 
   ```lm2
-  document\json\cjson\SetNumberHelper(input_object input_number)
+  document.json\cjson\SetNumberHelper(input_object input_number)
   ```
 
   **Реализация C:** [cJSON.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-411)
@@ -2842,14 +2842,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L63667)
+- [`document.json\SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L63667)
 
   Измените строку значений object cJSON_String, вступает в силу только в том случае, если type object — cJSON_String.
 
   **Форма вызова [`cJSON_SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L63667):**
 
   ```lm2
-  document\json\cjson\SetValuestring(input_object input_valuestring)
+  document.json\cjson\SetValuestring(input_object input_valuestring)
   ```
 
   **Реализация C:** [cJSON.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-430)
@@ -2862,12 +2862,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\false`](../../docs/core_catalog/bindings/document.lm2#L64826)
+- [`document.json\false`](../../docs/core_catalog/bindings/document.lm2#L64826)
 
   **Форма вызова [`json_false`](../../docs/core_catalog/bindings/document.lm2#L64826):**
 
   ```lm2
-  document\json\jansson\false()
+  document.json\jansson\false()
   ```
 
   **Реализация C:** [value.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-981)
@@ -2880,14 +2880,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\integer`](../../docs/core_catalog/bindings/document.lm2#L64214)
+- [`document.json\integer`](../../docs/core_catalog/bindings/document.lm2#L64214)
 
   integer **
 
   **Форма вызова [`json_integer`](../../docs/core_catalog/bindings/document.lm2#L64214):**
 
   ```lm2
-  document\json\jansson\integer(input_value)
+  document.json\jansson\integer(input_value)
   ```
 
   **Реализация C:** [value.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-884)
@@ -2900,12 +2900,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\integer_set`](../../docs/core_catalog/bindings/document.lm2#L64698)
+- [`document.json\integer_set`](../../docs/core_catalog/bindings/document.lm2#L64698)
 
   **Форма вызова [`json_integer_set`](../../docs/core_catalog/bindings/document.lm2#L64698):**
 
   ```lm2
-  document\json\jansson\integer_set(input_integer input_value)
+  document.json\jansson\integer_set(input_integer input_value)
   ```
 
   **Реализация C:** [value.c:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-901)
@@ -2918,12 +2918,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\integer_value`](../../docs/core_catalog/bindings/document.lm2#L64900)
+- [`document.json\integer_value`](../../docs/core_catalog/bindings/document.lm2#L64900)
 
   **Форма вызова [`json_integer_value`](../../docs/core_catalog/bindings/document.lm2#L64900):**
 
   ```lm2
-  document\json\jansson\integer_value(input_integer)
+  document.json\jansson\integer_value(input_integer)
   ```
 
   **Реализация C:** [value.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-894)
@@ -2936,12 +2936,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\null`](../../docs/core_catalog/bindings/document.lm2#L64831)
+- [`document.json\null`](../../docs/core_catalog/bindings/document.lm2#L64831)
 
   **Форма вызова [`json_null`](../../docs/core_catalog/bindings/document.lm2#L64831):**
 
   ```lm2
-  document\json\jansson\null()
+  document.json\jansson\null()
   ```
 
   **Реализация C:** [value.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-986)
@@ -2954,14 +2954,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\number_value`](../../docs/core_catalog/bindings/document.lm2#L64910)
+- [`document.json\number_value`](../../docs/core_catalog/bindings/document.lm2#L64910)
 
   номер **
 
   **Форма вызова [`json_number_value`](../../docs/core_catalog/bindings/document.lm2#L64910):**
 
   ```lm2
-  document\json\jansson\number_value(input_json)
+  document.json\jansson\number_value(input_json)
   ```
 
   **Реализация C:** [value.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-965)
@@ -2974,14 +2974,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\real`](../../docs/core_catalog/bindings/document.lm2#L64191)
+- [`document.json\real`](../../docs/core_catalog/bindings/document.lm2#L64191)
 
   настоящий **
 
   **Форма вызова [`json_real`](../../docs/core_catalog/bindings/document.lm2#L64191):**
 
   ```lm2
-  document\json\jansson\real(input_value)
+  document.json\jansson\real(input_value)
   ```
 
   **Реализация C:** [value.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-922)
@@ -2994,12 +2994,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\real_set`](../../docs/core_catalog/bindings/document.lm2#L64686)
+- [`document.json\real_set`](../../docs/core_catalog/bindings/document.lm2#L64686)
 
   **Форма вызова [`json_real_set`](../../docs/core_catalog/bindings/document.lm2#L64686):**
 
   ```lm2
-  document\json\jansson\real_set(input_real input_value)
+  document.json\jansson\real_set(input_real input_value)
   ```
 
   **Реализация C:** [value.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-944)
@@ -3012,12 +3012,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\real_value`](../../docs/core_catalog/bindings/document.lm2#L64928)
+- [`document.json\real_value`](../../docs/core_catalog/bindings/document.lm2#L64928)
 
   **Форма вызова [`json_real_value`](../../docs/core_catalog/bindings/document.lm2#L64928):**
 
   ```lm2
-  document\json\jansson\real_value(input_real)
+  document.json\jansson\real_value(input_real)
   ```
 
   **Реализация C:** [value.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-937)
@@ -3030,12 +3030,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\string`](../../docs/core_catalog/bindings/document.lm2#L64175)
+- [`document.json\string`](../../docs/core_catalog/bindings/document.lm2#L64175)
 
   **Форма вызова [`json_string`](../../docs/core_catalog/bindings/document.lm2#L64175):**
 
   ```lm2
-  document\json\jansson\string(input_value)
+  document.json\jansson\string(input_value)
   ```
 
   **Реализация C:** [value.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-751)
@@ -3048,12 +3048,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\string_length`](../../docs/core_catalog/bindings/document.lm2#L64946)
+- [`document.json\string_length`](../../docs/core_catalog/bindings/document.lm2#L64946)
 
   **Форма вызова [`json_string_length`](../../docs/core_catalog/bindings/document.lm2#L64946):**
 
   ```lm2
-  document\json\jansson\string_length(input_string)
+  document.json\jansson\string_length(input_string)
   ```
 
   **Реализация C:** [value.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-772)
@@ -3066,12 +3066,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64180)
+- [`document.json\string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64180)
 
   **Форма вызова [`json_string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64180):**
 
   ```lm2
-  document\json\jansson\string_nocheck(input_value)
+  document.json\jansson\string_nocheck(input_value)
   ```
 
   **Реализация C:** [value.c:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-735)
@@ -3084,12 +3084,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\string_set`](../../docs/core_catalog/bindings/document.lm2#L64559)
+- [`document.json\string_set`](../../docs/core_catalog/bindings/document.lm2#L64559)
 
   **Форма вызова [`json_string_set`](../../docs/core_catalog/bindings/document.lm2#L64559):**
 
   ```lm2
-  document\json\jansson\string_set(input_string input_value)
+  document.json\jansson\string_set(input_string input_value)
   ```
 
   **Реализация C:** [value.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-805)
@@ -3102,12 +3102,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64565)
+- [`document.json\string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64565)
 
   **Форма вызова [`json_string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64565):**
 
   ```lm2
-  document\json\jansson\string_set_nocheck(input_string input_value)
+  document.json\jansson\string_set_nocheck(input_string input_value)
   ```
 
   **Реализация C:** [value.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-779)
@@ -3120,12 +3120,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\string_setn`](../../docs/core_catalog/bindings/document.lm2#L64627)
+- [`document.json\string_setn`](../../docs/core_catalog/bindings/document.lm2#L64627)
 
   **Форма вызова [`json_string_setn`](../../docs/core_catalog/bindings/document.lm2#L64627):**
 
   ```lm2
-  document\json\jansson\string_setn(input_string input_value input_len)
+  document.json\jansson\string_setn(input_string input_value input_len)
   ```
 
   **Реализация C:** [value.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-812)
@@ -3138,12 +3138,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64634)
+- [`document.json\string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64634)
 
   **Форма вызова [`json_string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64634):**
 
   ```lm2
-  document\json\jansson\string_setn_nocheck(input_string input_value input_len)
+  document.json\jansson\string_setn_nocheck(input_string input_value input_len)
   ```
 
   **Реализация C:** [value.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-786)
@@ -3156,12 +3156,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\string_value`](../../docs/core_catalog/bindings/document.lm2#L64937)
+- [`document.json\string_value`](../../docs/core_catalog/bindings/document.lm2#L64937)
 
   **Форма вызова [`json_string_value`](../../docs/core_catalog/bindings/document.lm2#L64937):**
 
   ```lm2
-  document\json\jansson\string_value(input_string)
+  document.json\jansson\string_value(input_string)
   ```
 
   **Реализация C:** [value.c:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-765)
@@ -3174,12 +3174,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\stringn`](../../docs/core_catalog/bindings/document.lm2#L64226)
+- [`document.json\stringn`](../../docs/core_catalog/bindings/document.lm2#L64226)
 
   **Форма вызова [`json_stringn`](../../docs/core_catalog/bindings/document.lm2#L64226):**
 
   ```lm2
-  document\json\jansson\stringn(input_value input_len)
+  document.json\jansson\stringn(input_value input_len)
   ```
 
   **Реализация C:** [value.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-758)
@@ -3192,12 +3192,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64232)
+- [`document.json\stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64232)
 
   **Форма вызова [`json_stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64232):**
 
   ```lm2
-  document\json\jansson\stringn_nocheck(input_value input_len)
+  document.json\jansson\stringn_nocheck(input_value input_len)
   ```
 
   **Реализация C:** [value.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-742)
@@ -3210,14 +3210,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\true`](../../docs/core_catalog/bindings/document.lm2#L64843)
+- [`document.json\true`](../../docs/core_catalog/bindings/document.lm2#L64843)
 
   простые значения **
 
   **Форма вызова [`json_true`](../../docs/core_catalog/bindings/document.lm2#L64843):**
 
   ```lm2
-  document\json\jansson\true()
+  document.json\jansson\true()
   ```
 
   **Реализация C:** [value.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-976)
@@ -3241,14 +3241,14 @@ JSON различает числа, строки, логические знач�
 | `key` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `flags`, `fmt`, `buffer`, `output`, `length`, `prebuffer`, `format`, `callback` | Режим разбора/вывода, диагностическая ошибка и текстовый буфер либо callback. Jansson callback получает пользовательское data; output/textp получает выделенный текст там, где это предусмотрено. |
 
-- [`document\json\NCJdump`](../../docs/core_catalog/bindings/document.lm2#L65686)
+- [`document.json\NCJdump`](../../docs/core_catalog/bindings/document.lm2#L65686)
 
   дамп object NCjson* в выходной файл
 
   **Форма вызова [`NCJdump`](../../docs/core_catalog/bindings/document.lm2#L65686):**
 
   ```lm2
-  document\json\netcdf\NCJdump(input_json input_flags input_arg3)
+  document.json\netcdf\NCJdump(input_json input_flags input_arg3)
   ```
 
   **Реализация C:** [ncjson.c:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1301)
@@ -3261,14 +3261,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L65554)
+- [`document.json\NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L65554)
 
   Перезаписать пару ключ-значение в object dict. Действуйте как NCJinsert, если ключ не найден.
 
   **Форма вызова [`NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L65554):**
 
   ```lm2
-  document\json\netcdf\NCJoverwrite(input_object input_key input_value)
+  document.json\netcdf\NCJoverwrite(input_object input_key input_value)
   ```
 
   <details>
@@ -3289,7 +3289,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\Print`](../../docs/core_catalog/bindings/document.lm2#L63989)
+- [`document.json\Print`](../../docs/core_catalog/bindings/document.lm2#L63989)
 
   Преобразуйте объект cJSON в текст для передачи/хранения.
 
@@ -3316,7 +3316,7 @@ JSON различает числа, строки, логические знач�
   **Форма вызова [`cJSON_Print`](../../docs/core_catalog/bindings/document.lm2#L63989):**
 
   ```lm2
-  document\json\cjson\Print(input_item)
+  document.json\cjson\Print(input_item)
   ```
 
   <a id="worked-capi_daa1ad85f1c3d335"></a>
@@ -3325,7 +3325,7 @@ JSON различает числа, строки, логические знач�
   Сохраним адрес, возвращённый `Print`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@char document\json\cjson\Print(item)
+  address :@char document.json\cjson\Print(item)
   hasAddress :int (address != 0)
   ```
 
@@ -3341,14 +3341,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\json\PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L63847)
+- [`document.json\PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L63847)
 
   Преобразуйте объект cJSON в текст, используя стратегию буферизации. prebuffer — это предположение об окончательном размере. хорошее угадывание уменьшает перераспределение. fmt=0 дает неформатированное значение, =1 дает отформатированное
 
   **Форма вызова [`cJSON_PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L63847):**
 
   ```lm2
-  document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
+  document.json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
   ```
 
   **Реализация C:** [cJSON.c:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1312)
@@ -3361,7 +3361,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\json\PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L63793)
+- [`document.json\PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L63793)
 
   примечание: cJSON не всегда дает 100% точную оценку объема memory, который он будет использовать, поэтому в целях безопасности выделяйте 5 byte больше, чем вам действительно нужно.
 
@@ -3388,7 +3388,7 @@ JSON различает числа, строки, логические знач�
   **Форма вызова [`cJSON_PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L63793):**
 
   ```lm2
-  document\json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
+  document.json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
   ```
 
   **Реализация C:** [cJSON.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1343)
@@ -3401,14 +3401,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\json\PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L63995)
+- [`document.json\PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L63995)
 
   Преобразуйте объект cJSON в текст для передачи/хранения без какого-либо форматирования.
 
   **Форма вызова [`cJSON_PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L63995):**
 
   ```lm2
-  document\json\cjson\PrintUnformatted(input_item)
+  document.json\cjson\PrintUnformatted(input_item)
   ```
 
   **Реализация C:** [cJSON.c:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1307)
@@ -3437,19 +3437,19 @@ JSON различает числа, строки, логические знач�
               nameKey := "name\0"
               personName := "Ada \"L.\"\0"
               tasksKey := "tasks\0"
-          root :@document\json\cjson\cJSON document\json\CreateObject()
+          root :@document.json\cjson\cJSON document.json\CreateObject()
           Standard\assert(root != 0)
-          Standard\assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
-          Standard\assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
-          encoded :@char document\json\PrintUnformatted(root)
+          Standard\assert(document.json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
+          Standard\assert(document.json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
+          encoded :@char document.json\PrintUnformatted(root)
           Standard\assert(encoded != 0)
           Standard\assert(Standard\strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
-          restored :@document\json\cjson\cJSON document\json\Parse(encoded)
-          Standard\assert(restored != 0 && document\json\Compare(root, restored, 1))
+          restored :@document.json\cjson\cJSON document.json\Parse(encoded)
+          Standard\assert(restored != 0 && document.json\Compare(root, restored, 1))
           Standard\puts(encoded)
-          document\json\Delete(restored)
-          document\json\free(encoded)
-          document\json\Delete(root)
+          document.json\Delete(restored)
+          document.json\free(encoded)
+          document.json\Delete(root)
           return: 0
   ```
 
@@ -3457,12 +3457,12 @@ JSON различает числа, строки, логические знач�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.lm3&lang=ru&ref=main#line-1)
 
-- [`document\json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L64431)
+- [`document.json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L64431)
 
   **Форма вызова [`json_dump_callback`](../../docs/core_catalog/bindings/document.lm2#L64431):**
 
   ```lm2
-  document\json\jansson\dump_callback(input_json input_callback input_data input_flags)
+  document.json\jansson\dump_callback(input_json input_callback input_data input_flags)
   ```
 
   **Реализация C:** [dump.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-483)
@@ -3475,12 +3475,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\json\dump_file`](../../docs/core_catalog/bindings/document.lm2#L64387)
+- [`document.json\dump_file`](../../docs/core_catalog/bindings/document.lm2#L64387)
 
   **Форма вызова [`json_dump_file`](../../docs/core_catalog/bindings/document.lm2#L64387):**
 
   ```lm2
-  document\json\jansson\dump_file(input_json input_path input_flags)
+  document.json\jansson\dump_file(input_json input_path input_flags)
   ```
 
   **Реализация C:** [dump.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-468)
@@ -3493,12 +3493,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\json\dumpb`](../../docs/core_catalog/bindings/document.lm2#L64460)
+- [`document.json\dumpb`](../../docs/core_catalog/bindings/document.lm2#L64460)
 
   **Форма вызова [`json_dumpb`](../../docs/core_catalog/bindings/document.lm2#L64460):**
 
   ```lm2
-  document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
+  document.json\jansson\dumpb(input_json input_buffer input_size input_flags)
   ```
 
   **Реализация C:** [dump.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-451)
@@ -3511,12 +3511,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\json\dumpf`](../../docs/core_catalog/bindings/document.lm2#L64445)
+- [`document.json\dumpf`](../../docs/core_catalog/bindings/document.lm2#L64445)
 
   **Форма вызова [`json_dumpf`](../../docs/core_catalog/bindings/document.lm2#L64445):**
 
   ```lm2
-  document\json\jansson\dumpf(input_json input_output input_flags)
+  document.json\jansson\dumpf(input_json input_output input_flags)
   ```
 
   **Реализация C:** [dump.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-460)
@@ -3529,12 +3529,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\json\dumpfd`](../../docs/core_catalog/bindings/document.lm2#L64414)
+- [`document.json\dumpfd`](../../docs/core_catalog/bindings/document.lm2#L64414)
 
   **Форма вызова [`json_dumpfd`](../../docs/core_catalog/bindings/document.lm2#L64414):**
 
   ```lm2
-  document\json\jansson\dumpfd(input_json input_output input_flags)
+  document.json\jansson\dumpfd(input_json input_output input_flags)
   ```
 
   **Реализация C:** [dump.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-464)
@@ -3547,12 +3547,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\json\dumps`](../../docs/core_catalog/bindings/document.lm2#L64483)
+- [`document.json\dumps`](../../docs/core_catalog/bindings/document.lm2#L64483)
 
   **Форма вызова [`json_dumps`](../../docs/core_catalog/bindings/document.lm2#L64483):**
 
   ```lm2
-  document\json\jansson\dumps(input_json input_flags)
+  document.json\jansson\dumps(input_json input_flags)
   ```
 
   **Реализация C:** [dump.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=ru#line-428)
@@ -3565,7 +3565,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\json\sprintf`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_f40f7612785b2f6b)
+- [`document.json\sprintf`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_f40f7612785b2f6b)
 
   спринтф
 
@@ -3581,12 +3581,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\json\vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64289)
+- [`document.json\vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64289)
 
   **Форма вызова [`json_vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64289):**
 
   ```lm2
-  document\json\jansson\vsprintf(input_fmt input_ap)
+  document.json\jansson\vsprintf(input_fmt input_ap)
   ```
 
   **Реализация C:** [value.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-839)
@@ -3599,14 +3599,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\json\NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L65703)
+- [`document.json\NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L65703)
 
   Unparser для преобразования object NCjson в текст в buffer
 
   **Форма вызова [`NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L65703):**
 
   ```lm2
-  document\json\netcdf\NCJunparse(input_json input_flags input_textp)
+  document.json\netcdf\NCJunparse(input_json input_flags input_textp)
   ```
 
   **Реализация C:** [ncjson.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1143)
@@ -3632,14 +3632,14 @@ JSON различает числа, строки, логические знач�
 | `key`, `n` | Ключ объекта с длиной либо индекс/число элементов массива. Iter хранит текущую позицию обхода полей. |
 | `object`, `key`, `json`, `value`, `dict`, `clonep`, `valuep`, `outsort` | Значение NCJ, ключ словаря и места для полученного узла/копии/вида. Копирование возвращает независимое представление через clonep. |
 
-- [`document\json\NCJappend`](../../docs/core_catalog/bindings/document.lm2#L65751)
+- [`document.json\NCJappend`](../../docs/core_catalog/bindings/document.lm2#L65751)
 
   Добавить значение к object array или dict.
 
   **Форма вызова [`NCJappend`](../../docs/core_catalog/bindings/document.lm2#L65751):**
 
   ```lm2
-  document\json\netcdf\NCJappend(input_object input_value)
+  document.json\netcdf\NCJappend(input_object input_value)
   ```
 
   **Реализация C:** [ncjson.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1054)
@@ -3652,14 +3652,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L65596)
+- [`document.json\NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L65596)
 
   Добавьте значение int к object array или dict.
 
   **Форма вызова [`NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L65596):**
 
   ```lm2
-  document\json\netcdf\NCJappendint(input_object input_n)
+  document.json\netcdf\NCJappendint(input_object input_n)
   ```
 
   <details>
@@ -3679,14 +3679,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJclone`](../../docs/core_catalog/bindings/document.lm2#L65655)
+- [`document.json\NCJclone`](../../docs/core_catalog/bindings/document.lm2#L65655)
 
   Глубокое клонирование object json
 
   **Форма вызова [`NCJclone`](../../docs/core_catalog/bindings/document.lm2#L65655):**
 
   ```lm2
-  document\json\netcdf\NCJclone(input_json input_clonep)
+  document.json\netcdf\NCJclone(input_json input_clonep)
   ```
 
   **Реализация C:** [ncjson.c:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-882)
@@ -3699,14 +3699,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L65641)
+- [`document.json\NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L65641)
 
   Преобразовать одну сортировку json в значение другого type; не используйте объединение, чтобы мы знали, когда вернуть sval
 
   **Форма вызова [`NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L65641):**
 
   ```lm2
-  document\json\netcdf\NCJcvt(input_value input_outsort input_output)
+  document.json\netcdf\NCJcvt(input_value input_outsort input_output)
   ```
 
   <details>
@@ -3726,14 +3726,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L65624)
+- [`document.json\NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L65624)
 
   Получить значение ключа dict по имени
 
   **Форма вызова [`NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L65624):**
 
   ```lm2
-  document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
+  document.json\netcdf\NCJdictget(input_dict input_key input_valuep)
   ```
 
   **Реализация C:** [ncjson.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-626)
@@ -3746,14 +3746,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L65609)
+- [`document.json\NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L65609)
 
   Функциональная версия NCJdictget
 
   **Форма вызова [`NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L65609):**
 
   ```lm2
-  document\json\netcdf\NCJdictlookup(input_dict input_key)
+  document.json\netcdf\NCJdictlookup(input_dict input_key)
   ```
 
   **Реализация C:** [ncjson.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-649)
@@ -3766,14 +3766,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L65730)
+- [`document.json\NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L65730)
 
   Сортировка словаря по ключу
 
   **Форма вызова [`NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L65730):**
 
   ```lm2
-  document\json\netcdf\NCJdictsort(input_jdict)
+  document.json\netcdf\NCJdictsort(input_jdict)
   ```
 
   **Реализация C:** [ncjson.c:1318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1318)
@@ -3786,14 +3786,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L65540)
+- [`document.json\NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L65540)
 
   Вставьте пару (string)ключ-(NCjson*)значение в object dict. ключ будет скопирован; jvalue не будет
 
   **Форма вызова [`NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L65540):**
 
   ```lm2
-  document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
+  document.json\netcdf\NCJinsert(input_object input_key input_jvalue)
   ```
 
   <details>
@@ -3814,14 +3814,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L65525)
+- [`document.json\NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L65525)
 
   Вставьте пару ключ-значение в object dict. ключ и значение будут скопированы
 
   **Форма вызова [`NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L65525):**
 
   ```lm2
-  document\json\netcdf\NCJinsertint(input_object input_key input_n)
+  document.json\netcdf\NCJinsertint(input_object input_key input_n)
   ```
 
   <details>
@@ -3841,14 +3841,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJnew`](../../docs/core_catalog/bindings/document.lm2#L65479)
+- [`document.json\NCJnew`](../../docs/core_catalog/bindings/document.lm2#L65479)
 
   Создайте новый узел JSON заданного типа.
 
   **Форма вызова [`NCJnew`](../../docs/core_catalog/bindings/document.lm2#L65479):**
 
   ```lm2
-  document\json\netcdf\NCJnew(input_sort input_objectp)
+  document.json\netcdf\NCJnew(input_sort input_objectp)
   ```
 
   <details>
@@ -3868,14 +3868,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L65740)
+- [`document.json\NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L65740)
 
   Восстановить дерево JSON
 
   **Форма вызова [`NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L65740):**
 
   ```lm2
-  document\json\netcdf\NCJreclaim(input_json)
+  document.json\netcdf\NCJreclaim(input_json)
   ```
 
   <a id="worked-capi_09723d711859db97"></a>
@@ -3885,7 +3885,7 @@ JSON различает числа, строки, логические знач�
 
   ```lm2
   if: hasItem
-      document\json\netcdf\NCJreclaim(json)
+      document.json\netcdf\NCJreclaim(json)
       calls += 1
   ```
 
@@ -3901,14 +3901,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\json\NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L65670)
+- [`document.json\NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L65670)
 
   преобразовать object NCjson* в выходную string
 
   **Форма вызова [`NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L65670):**
 
   ```lm2
-  document\json\netcdf\NCJtotext(input_json input_flags)
+  document.json\netcdf\NCJtotext(input_json input_flags)
   ```
 
   **Реализация C:** [ncjson.c:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1287)
@@ -3928,14 +3928,14 @@ JSON различает числа, строки, логические знач�
 | `object`, `value`, `target`, `item` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
 | `from`, `to`, `patches`, `patch`, `a`, `b`, `value1`, `value2` | Исходный/целевой документ, JSON Patch либо два значения для сравнения. Recurse выбирает глубокую копию; case_sensitive задаёт сравнение ключей cJSON. |
 
-- [`document\json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63326)
+- [`document.json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63326)
 
   Возвращает 0 в случае успеха.
 
   **Форма вызова [`cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63326):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
+  document.json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
   ```
 
   **Реализация C:** [cJSON_Utils.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1038)
@@ -3948,12 +3948,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63332)
+- [`document.json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63332)
 
   **Форма вызова [`cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63332):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
+  document.json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
   ```
 
   **Реализация C:** [cJSON_Utils.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1067)
@@ -3983,19 +3983,19 @@ JSON различает числа, строки, логические знач�
               changesJson := "[{\"op\":\"replace\",\"path\":\"/priority\",\"value\":3},{\"op\":\"add\",\"path\":\"/tags/-\",\"value\":\"review\"}]\0"
               priorityKey := "priority\0"
               tagsKey := "tags\0"
-          @document\json\cjson\cJSON:
-              root := document\json\Parse(@taskJson[0])
-              patch := document\json\Parse(@changesJson[0])
+          @document.json\cjson\cJSON:
+              root := document.json\Parse(@taskJson[0])
+              patch := document.json\Parse(@changesJson[0])
           Standard\assert(root != 0 && patch != 0)
-          Standard\assert(document\json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
-          Standard\assert(document\json\GetNumberValue(document\json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
-          Standard\assert(document\json\GetArraySize(document\json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
-          encoded :@char document\json\PrintUnformatted(root)
+          Standard\assert(document.json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
+          Standard\assert(document.json\GetNumberValue(document.json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
+          Standard\assert(document.json\GetArraySize(document.json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
+          encoded :@char document.json\PrintUnformatted(root)
           Standard\assert(encoded != 0)
           Standard\puts(encoded)
-          document\json\free(encoded)
-          document\json\Delete(patch)
-          document\json\Delete(root)
+          document.json\free(encoded)
+          document.json\Delete(patch)
+          document.json\Delete(root)
           return: 0
   ```
 
@@ -4003,14 +4003,14 @@ JSON различает числа, строки, логические знач�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.lm3&lang=ru&ref=main#line-1)
 
-- [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63136)
+- [`document.json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63136)
 
   примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
 
   **Форма вызова [`cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63136):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
+  document.json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
   ```
 
   **Реализация C:** [cJSON_Utils.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1473)
@@ -4023,12 +4023,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63142)
+- [`document.json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63142)
 
   **Форма вызова [`cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63142):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
+  document.json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
   ```
 
   **Реализация C:** [cJSON_Utils.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1478)
@@ -4041,14 +4041,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63149)
+- [`document.json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63149)
 
   примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
 
   **Форма вызова [`cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63149):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
+  document.json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
   ```
 
   <a id="worked-capi_da0dc2df211ea13d"></a>
@@ -4057,7 +4057,7 @@ JSON различает числа, строки, логические знач�
   Сохраним адрес, возвращённый `cJSONUtils_GeneratePatches`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\json\cjson\cJSON document\json\cjson\cJSONUtils_GeneratePatches(from to)
+  address :@document.json\cjson\cJSON document.json\cjson\cJSONUtils_GeneratePatches(from to)
   hasAddress :int (address != 0)
   ```
 
@@ -4073,12 +4073,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63155)
+- [`document.json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63155)
 
   **Форма вызова [`cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63155):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
+  document.json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
   ```
 
   **Реализация C:** [cJSON_Utils.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1296)
@@ -4091,14 +4091,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L63615)
+- [`document.json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L63615)
 
   цель будет изменена патчем. return value — новый PTR для цели.
 
   **Форма вызова [`cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L63615):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
+  document.json\cjson\cJSONUtils_MergePatch(input_target input_patch)
   ```
 
   **Реализация C:** [cJSON_Utils.c:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1381)
@@ -4111,12 +4111,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63621)
+- [`document.json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63621)
 
   **Форма вызова [`cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63621):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
+  document.json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
   ```
 
   **Реализация C:** [cJSON_Utils.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-1386)
@@ -4129,14 +4129,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\Compare`](../../docs/core_catalog/bindings/document.lm2#L63472)
+- [`document.json\Compare`](../../docs/core_catalog/bindings/document.lm2#L63472)
 
   Рекурсивно сравнить два элемента cJSON на предмет равенства. Если a или b имеют значение NULL или недействительны, они будут считаться неравными. case_sensitive определяет, обрабатываются ли ключи object с учетом регистра (1) или без учета регистра (0).
 
   **Форма вызова [`cJSON_Compare`](../../docs/core_catalog/bindings/document.lm2#L63472):**
 
   ```lm2
-  document\json\cjson\Compare(input_a input_b input_case_sensitive)
+  document.json\cjson\Compare(input_a input_b input_case_sensitive)
   ```
 
   **Реализация C:** [cJSON.c:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3057)
@@ -4149,14 +4149,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\Duplicate`](../../docs/core_catalog/bindings/document.lm2#L63806)
+- [`document.json\Duplicate`](../../docs/core_catalog/bindings/document.lm2#L63806)
 
   Дублирование элемента cJSON
 
   **Форма вызова [`cJSON_Duplicate`](../../docs/core_catalog/bindings/document.lm2#L63806):**
 
   ```lm2
-  document\json\cjson\Duplicate(input_item input_recurse)
+  document.json\cjson\Duplicate(input_item input_recurse)
   ```
 
   **Реализация C:** [cJSON.c:2769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2769)
@@ -4169,14 +4169,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\copy`](../../docs/core_catalog/bindings/document.lm2#L65099)
+- [`document.json\copy`](../../docs/core_catalog/bindings/document.lm2#L65099)
 
   копирование
 
   **Форма вызова [`json_copy`](../../docs/core_catalog/bindings/document.lm2#L65099):**
 
   ```lm2
-  document\json\jansson\copy(input_value)
+  document.json\jansson\copy(input_value)
   ```
 
   <details>
@@ -4196,12 +4196,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\deep_copy`](../../docs/core_catalog/bindings/document.lm2#L64966)
+- [`document.json\deep_copy`](../../docs/core_catalog/bindings/document.lm2#L64966)
 
   **Форма вызова [`json_deep_copy`](../../docs/core_catalog/bindings/document.lm2#L64966):**
 
   ```lm2
-  document\json\jansson\deep_copy(input_value)
+  document.json\jansson\deep_copy(input_value)
   ```
 
   **Реализация C:** [value.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1082)
@@ -4230,19 +4230,19 @@ JSON различает числа, строки, логические знач�
               settingsJson := "{\"settings\":{\"retries\":3}}\0"
               settingsKey := "settings\0"
               retriesKey := "retries\0"
-          original :@document\json\jansson\json_t document\json\loads(@settingsJson[0], 0, 0)
+          original :@document.json\jansson\json_t document.json\loads(@settingsJson[0], 0, 0)
           Standard\assert(original != 0)
-          copy :@document\json\jansson\json_t document\json\deep_copy(original)
+          copy :@document.json\jansson\json_t document.json\deep_copy(original)
           Standard\assert(copy != 0)
-          settings :@document\json\jansson\json_t document\json\object_get(copy, @settingsKey[0])
+          settings :@document.json\jansson\json_t document.json\object_get(copy, @settingsKey[0])
           Standard\assert(settings != 0)
-          replacement :@document\json\jansson\json_t document\json\integer(7)
+          replacement :@document.json\jansson\json_t document.json\integer(7)
           Standard\assert(replacement != 0)
-          Standard\assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
-          Standard\assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
-          Standard\assert(document\json\integer_value(document\json\object_get(settings, @retriesKey[0])) = 7)
-          document\json\decref(copy)
-          document\json\decref(original)
+          Standard\assert(document.json\object_set_new(settings, @retriesKey[0], replacement) = 0)
+          Standard\assert(document.json\integer_value(document.json\object_get(document.json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
+          Standard\assert(document.json\integer_value(document.json\object_get(settings, @retriesKey[0])) = 7)
+          document.json\decref(copy)
+          document.json\decref(original)
           Standard\puts("retries: original 3, copy 7")
           return: 0
   ```
@@ -4251,14 +4251,14 @@ JSON различает числа, строки, логические знач�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.lm3&lang=ru&ref=main#line-1)
 
-- [`document\json\equal`](../../docs/core_catalog/bindings/document.lm2#L64957)
+- [`document.json\equal`](../../docs/core_catalog/bindings/document.lm2#L64957)
 
   равенство
 
   **Форма вызова [`json_equal`](../../docs/core_catalog/bindings/document.lm2#L64957):**
 
   ```lm2
-  document\json\jansson\equal(input_value1 input_value2)
+  document.json\jansson\equal(input_value1 input_value2)
   ```
 
   <details>
@@ -4285,14 +4285,14 @@ JSON различает числа, строки, логические знач�
 | `json`, `object`, `item` | JSON-значение или контейнер, с которым работает метод. Add/replace получает новый узел, get возвращает доступ к существующему, detach отделяет его от контейнера. |
 | `fmt`, `malloc_fn`, `free_fn`, `error`, `flags`, `realloc_fn`, `pointer`, `hooks` | Согласованные аллокаторы и выделенная память, format-описание pack/unpack либо тройка версии для сравнения. |
 
-- [`document\json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63345)
+- [`document.json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63345)
 
   Реализовать спецификацию RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer.
 
   **Форма вызова [`cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63345):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
+  document.json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
   ```
 
   **Реализация C:** [cJSON_Utils.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-348)
@@ -4305,12 +4305,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63351)
+- [`document.json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63351)
 
   **Форма вызова [`cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63351):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
+  document.json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
   ```
 
   **Реализация C:** [cJSON_Utils.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=ru#line-353)
@@ -4323,14 +4323,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63266)
+- [`document.json\CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63266)
 
   необработанный JSON
 
   **Форма вызова [`cJSON_CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63266):**
 
   ```lm2
-  document\json\cjson\CreateRaw(input_raw)
+  document.json\cjson\CreateRaw(input_raw)
   ```
 
   **Реализация C:** [cJSON.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2566)
@@ -4343,7 +4343,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\Delete`](../../docs/core_catalog/bindings/document.lm2#L63931)
+- [`document.json\Delete`](../../docs/core_catalog/bindings/document.lm2#L63931)
 
   Удалите объект cJSON и все подобъекты.
 
@@ -4370,7 +4370,7 @@ JSON различает числа, строки, логические знач�
   **Форма вызова [`cJSON_Delete`](../../docs/core_catalog/bindings/document.lm2#L63931):**
 
   ```lm2
-  document\json\cjson\Delete(input_item)
+  document.json\cjson\Delete(input_item)
   ```
 
   **Реализация C:** [cJSON.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-253)
@@ -4383,14 +4383,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L63858)
+- [`document.json\GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L63858)
 
   Для анализа неудачных парсов. Это возвращает pointer на ошибку синтаксического анализа. Вам, вероятно, придется просмотреть несколько символов назад, чтобы понять это. Определяется, когда cJSON_Parse() возвращает 0. 0 , когда cJSON_Parse() завершается успешно.
 
   **Форма вызова [`cJSON_GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L63858):**
 
   ```lm2
-  document\json\cjson\GetErrorPtr()
+  document.json\cjson\GetErrorPtr()
   ```
 
   **Реализация C:** [cJSON.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-94)
@@ -4403,14 +4403,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\InitHooks`](../../docs/core_catalog/bindings/document.lm2#L63941)
+- [`document.json\InitHooks`](../../docs/core_catalog/bindings/document.lm2#L63941)
 
   Предоставьте function malloc, realloc и free для cJSON.
 
   **Форма вызова [`cJSON_InitHooks`](../../docs/core_catalog/bindings/document.lm2#L63941):**
 
   ```lm2
-  document\json\cjson\InitHooks(input_hooks)
+  document.json\cjson\InitHooks(input_hooks)
   ```
 
   **Реализация C:** [cJSON.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-209)
@@ -4423,14 +4423,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\Minify`](../../docs/core_catalog/bindings/document.lm2#L63953)
+- [`document.json\Minify`](../../docs/core_catalog/bindings/document.lm2#L63953)
 
   Уменьшите string, удалите из string пустые символы (например, ' ', '\t', '\r', '\n') ). pointer ввода json не может указывать на область адреса, доступную read-only, например строковую константу, но должен указывать на область адреса, доступную для чтения и записи.
 
   **Форма вызова [`cJSON_Minify`](../../docs/core_catalog/bindings/document.lm2#L63953):**
 
   ```lm2
-  document\json\cjson\Minify(input_json)
+  document.json\cjson\Minify(input_json)
   ```
 
   **Реализация C:** [cJSON.c:2909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-2909)
@@ -4443,7 +4443,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\Version`](../../docs/core_catalog/bindings/document.lm2#L63864)
+- [`document.json\Version`](../../docs/core_catalog/bindings/document.lm2#L63864)
 
   возвращает версию cJSON в виде string
 
@@ -4469,7 +4469,7 @@ JSON различает числа, строки, логические знач�
   **Форма вызова [`cJSON_Version`](../../docs/core_catalog/bindings/document.lm2#L63864):**
 
   ```lm2
-  document\json\cjson\Version()
+  document.json\cjson\Version()
   ```
 
   <a id="worked-capi_f06f233d0a8ebb48"></a>
@@ -4478,7 +4478,7 @@ JSON различает числа, строки, логические знач�
   Сохраним адрес, возвращённый `Version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char document\json\cjson\Version()
+  const: address :@char document.json\cjson\Version()
   hasAddress :int (address != 0)
   ```
 
@@ -4494,12 +4494,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\free`](../../docs/core_catalog/bindings/document.lm2#L63902)
+- [`document.json\free`](../../docs/core_catalog/bindings/document.lm2#L63902)
 
   **Форма вызова [`cJSON_free`](../../docs/core_catalog/bindings/document.lm2#L63902):**
 
   ```lm2
-  document\json\cjson\free(input_object)
+  document.json\cjson\free(input_object)
   ```
 
   **Реализация C:** [cJSON.c:3187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3187)
@@ -4512,14 +4512,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\malloc`](../../docs/core_catalog/bindings/document.lm2#L64006)
+- [`document.json\malloc`](../../docs/core_catalog/bindings/document.lm2#L64006)
 
   object malloc/free, использующие function malloc/free, установленные с помощью cJSON_InitHooks.
 
   **Форма вызова [`cJSON_malloc`](../../docs/core_catalog/bindings/document.lm2#L64006):**
 
   ```lm2
-  document\json\cjson\malloc(input_size)
+  document.json\cjson\malloc(input_size)
   ```
 
   **Реализация C:** [cJSON.c:3182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-3182)
@@ -4532,12 +4532,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64203)
+- [`document.json\jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64203)
 
   **Пример LMX:**
 
   ```lm2
-  document\json\jansson\jansson_version_cmp(2 15 1)
+  document.json\jansson\jansson_version_cmp(2 15 1)
   ```
 
   Ожидаемый результат — `0`.
@@ -4545,7 +4545,7 @@ JSON различает числа, строки, логические знач�
   **Форма вызова [`jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64203):**
 
   ```lm2
-  document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
+  document.json\jansson\jansson_version_cmp(input_major input_minor input_micro)
   ```
 
   **Реализация C:** [version.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=ru#line-16)
@@ -4558,14 +4558,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L64812)
+- [`document.json\jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L64812)
 
   проверка версии во время выполнения
 
   **Форма вызова [`jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L64812):**
 
   ```lm2
-  document\json\jansson\jansson_version_str()
+  document.json\jansson\jansson_version_str()
   ```
 
   **Реализация C:** [version.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=ru#line-14)
@@ -4578,14 +4578,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L65400)
+- [`document.json\jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L65400)
 
   Создайте parser JSON для array token.
 
   **Форма вызова [`jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L65400):**
 
   ```lm2
-  document\json\jsmn\jsmn_init(input_parser)
+  document.json\jsmn\jsmn_init(input_parser)
   ```
 
   **Реализация в заголовке:** [jsmn.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-456) · [LMX adapter: document.lm2:65395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65395)
@@ -4598,12 +4598,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\decref`](../../docs/core_catalog/bindings/document.lm2#L65019)
+- [`document.json\decref`](../../docs/core_catalog/bindings/document.lm2#L65019)
 
   **Форма вызова [`json_decref`](../../docs/core_catalog/bindings/document.lm2#L65019):**
 
   ```lm2
-  document\json\jansson\decref(input_json)
+  document.json\jansson\decref(input_json)
   ```
 
   **Реализация в заголовке:** [jansson.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-131) · [LMX adapter: document.lm2:65015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65015)
@@ -4616,12 +4616,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\decrefp`](../../docs/core_catalog/bindings/document.lm2#L65108)
+- [`document.json\decrefp`](../../docs/core_catalog/bindings/document.lm2#L65108)
 
   **Форма вызова [`json_decrefp`](../../docs/core_catalog/bindings/document.lm2#L65108):**
 
   ```lm2
-  document\json\jansson\decrefp(input_json)
+  document.json\jansson\decrefp(input_json)
   ```
 
   **Реализация в заголовке:** [jansson.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-137) · [LMX adapter: document.lm2:65104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65104)
@@ -4634,14 +4634,14 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\delete`](../../docs/core_catalog/bindings/document.lm2#L65025)
+- [`document.json\delete`](../../docs/core_catalog/bindings/document.lm2#L65025)
 
   не звоните json_delete напрямую
 
   **Форма вызова [`json_delete`](../../docs/core_catalog/bindings/document.lm2#L65025):**
 
   ```lm2
-  document\json\jansson\delete(input_json)
+  document.json\jansson\delete(input_json)
   ```
 
   <details>
@@ -4661,12 +4661,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\error_code`](../../docs/core_catalog/bindings/document.lm2#L64881)
+- [`document.json\error_code`](../../docs/core_catalog/bindings/document.lm2#L64881)
 
   **Форма вызова [`json_error_code`](../../docs/core_catalog/bindings/document.lm2#L64881):**
 
   ```lm2
-  document\json\jansson\error_code(input_e)
+  document.json\jansson\error_code(input_e)
   ```
 
   **Реализация в заголовке:** [jansson.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-181) · [LMX adapter: document.lm2:64876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64876)
@@ -4679,12 +4679,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64512)
+- [`document.json\get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64512)
 
   **Форма вызова [`json_get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64512):**
 
   ```lm2
-  document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
+  document.json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
   ```
 
   **Реализация C:** [memory.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=ru#line-89)
@@ -4697,12 +4697,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64525)
+- [`document.json\get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64525)
 
   **Форма вызова [`json_get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64525):**
 
   ```lm2
-  document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
+  document.json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
   **Реализация C:** [memory.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=ru#line-95)
@@ -4715,12 +4715,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\incref`](../../docs/core_catalog/bindings/document.lm2#L65011)
+- [`document.json\incref`](../../docs/core_catalog/bindings/document.lm2#L65011)
 
   **Форма вызова [`json_incref`](../../docs/core_catalog/bindings/document.lm2#L65011):**
 
   ```lm2
-  document\json\jansson\incref(input_json)
+  document.json\jansson\incref(input_json)
   ```
 
   **Реализация в заголовке:** [jansson.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru#line-122) · [LMX adapter: document.lm2:65006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65006)
@@ -4733,7 +4733,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\pack`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e79c0d07a7e298e0)
+- [`document.json\pack`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e79c0d07a7e298e0)
 
   упаковать, распаковать
 
@@ -4749,7 +4749,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\pack_ex`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_71617a4fd8e6cc18)
+- [`document.json\pack_ex`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_71617a4fd8e6cc18)
 
   **Форма вызова `json_pack_ex`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -4763,12 +4763,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64333)
+- [`document.json\set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64333)
 
   **Форма вызова [`json_set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64333):**
 
   ```lm2
-  document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
+  document.json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
   ```
 
   **Реализация C:** [memory.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=ru#line-76)
@@ -4781,12 +4781,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64346)
+- [`document.json\set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64346)
 
   **Форма вызова [`json_set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64346):**
 
   ```lm2
-  document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
+  document.json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
   **Реализация C:** [memory.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=ru#line-82)
@@ -4799,7 +4799,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\unpack`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_17c5e2a3a6a0f997)
+- [`document.json\unpack`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_17c5e2a3a6a0f997)
 
   **Форма вызова `json_unpack`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -4813,7 +4813,7 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\unpack_ex`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_9a3840dc1fb199cd)
+- [`document.json\unpack_ex`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_9a3840dc1fb199cd)
 
   **Форма вызова `json_unpack_ex`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -4827,12 +4827,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64501)
+- [`document.json\vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64501)
 
   **Форма вызова [`json_vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64501):**
 
   ```lm2
-  document\json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
+  document.json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
   ```
 
   **Реализация C:** [pack_unpack.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=ru#line-839)
@@ -4845,12 +4845,12 @@ JSON различает числа, строки, логические знач�
 
   [По теме: Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru)
 
-- [`document\json\vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64749)
+- [`document.json\vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64749)
 
   **Форма вызова [`json_vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64749):**
 
   ```lm2
-  document\json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
+  document.json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
   ```
 
   **Реализация C:** [pack_unpack.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=ru#line-896)
@@ -4876,7 +4876,7 @@ HasRequiredJansson:
             major := 2
             minor := 15
             patch := 1
-            order := document\json\jansson\jansson_version_cmp(major minor patch)
+            order := document.json\jansson\jansson_version_cmp(major minor patch)
         return: order >= 0
 ```
 

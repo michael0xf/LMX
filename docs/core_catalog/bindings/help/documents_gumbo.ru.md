@@ -9,11 +9,11 @@
 
 ```lm2
 SameText:
-    const: first :@document\markup\gumbo\GumboStringPiece
-    const: second :@document\markup\gumbo\GumboStringPiece
+    const: first :@document.markup\gumbo\GumboStringPiece
+    const: second :@document.markup\gumbo\GumboStringPiece
     return: native_bool
     run:
-        return: document\markup\gumbo\gumbo_string_equals(first second)
+        return: document.markup\gumbo\gumbo_string_equals(first second)
 ```
 
 Сравнение возвращает истину, поскольку совпадают длина и содержимое фрагментов.
@@ -72,7 +72,7 @@ void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output 
 **Форма вызова [`gumbo_destroy_output`](../document.lm2#L67970):**
 
 ```lm2
-document\markup\gumbo\gumbo_destroy_output(input_options input_output)
+document.markup\gumbo\gumbo_destroy_output(input_options input_output)
 ```
 
 **Реализация C:** [parser.c:4177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4177)
@@ -105,7 +105,7 @@ GumboAttribute * gumbo_get_attribute ( const GumboVector * attrs , const char * 
 **Форма вызова [`gumbo_get_attribute`](../document.lm2#L67984):**
 
 ```lm2
-document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
+document.markup\gumbo\gumbo_get_attribute(input_attrs input_name)
 ```
 
 **Реализация C:** [attribute.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fattribute.c&lang=ru#line-28)
@@ -137,7 +137,7 @@ const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )
 **Форма вызова [`gumbo_normalize_svg_tagname`](../document.lm2#L68030):**
 
 ```lm2
-document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
+document.markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
 ```
 
 <details>
@@ -178,7 +178,7 @@ const char * gumbo_normalized_tagname ( GumboTag tag )
 **Форма вызова [`gumbo_normalized_tagname`](../document.lm2#L67892):**
 
 ```lm2
-document\markup\gumbo\gumbo_normalized_tagname(input_tag)
+document.markup\gumbo\gumbo_normalized_tagname(input_tag)
 ```
 
 **Реализация C:** [tag.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-35)
@@ -210,7 +210,7 @@ GumboOutput * gumbo_parse ( const char * buffer )
 **Форма вызова [`gumbo_parse`](../document.lm2#L67904):**
 
 ```lm2
-document\markup\gumbo\gumbo_parse(input_buffer)
+document.markup\gumbo\gumbo_parse(input_buffer)
 ```
 
 <details>
@@ -239,17 +239,17 @@ include: "../bindings/extensions/documents_gumbo.lm2"
 GumboHtml:
     return: int
     run:
-        output :@document\markup\gumbo\GumboOutput document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+        output :@document.markup\gumbo\GumboOutput document.markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
         Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
         @GumboNative\Node:
             body := (cast: (@(GumboNative\Node)) output\root\v\element\children\data[1])
             paragraph := (cast: (@(GumboNative\Node)) body\v\element\children\data[0])
             text := (cast: (@(GumboNative\Node)) paragraph\v\element\children\data[0])
         Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
-        id :@document\markup\gumbo\GumboAttribute document\markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
+        id :@document.markup\gumbo\GumboAttribute document.markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
         Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
         Standard\assert(text\type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
-        document\markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
+        document.markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
         Standard\puts("paragraph notice: A&B")
         return: 0
 ```
@@ -302,7 +302,7 @@ GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const ch
 **Форма вызова [`gumbo_parse_with_options`](../document.lm2#L67957):**
 
 ```lm2
-document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
+document.markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
 ```
 
 **Реализация C:** [parser.c:4071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4071)
@@ -335,7 +335,7 @@ bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiec
 **Форма вызова [`gumbo_string_equals`](../document.lm2#L68009):**
 
 ```lm2
-document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
+document.markup\gumbo\gumbo_string_equals(input_str1 input_str2)
 ```
 
 **Реализация C:** [string_piece.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-30)
@@ -368,7 +368,7 @@ bool gumbo_string_equals_ignore_case ( const GumboStringPiece * str1 , const Gum
 **Форма вызова [`gumbo_string_equals_ignore_case`](../document.lm2#L68016):**
 
 ```lm2
-document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
+document.markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
 ```
 
 **Реализация C:** [string_piece.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-36)
@@ -400,7 +400,7 @@ GumboTag gumbo_tag_enum ( const char * tagname )
 **Форма вызова [`gumbo_tag_enum`](../document.lm2#L67915):**
 
 ```lm2
-document\markup\gumbo\gumbo_tag_enum(input_tagname)
+document.markup\gumbo\gumbo_tag_enum(input_tagname)
 ```
 
 <a id="worked-capi_1e16ec3fea535930"></a>
@@ -411,9 +411,9 @@ document\markup\gumbo\gumbo_tag_enum(input_tagname)
 ```lm2
 ReadGumboTagEnum:
     const: tagname :@char
-    return: document\markup\gumbo\GumboTag
+    return: document.markup\gumbo\GumboTag
     run:
-        return: document\markup\gumbo\gumbo_tag_enum(tagname)
+        return: document.markup\gumbo\gumbo_tag_enum(tagname)
 ```
 
 При вызове `run` получим значение типа `GumboTag`. Его можно передать следующему методу с таким же типом входа.
@@ -445,7 +445,7 @@ void gumbo_tag_from_original_text ( GumboStringPiece * text )
 **Форма вызова [`gumbo_tag_from_original_text`](../document.lm2#L67997):**
 
 ```lm2
-document\markup\gumbo\gumbo_tag_from_original_text(input_text)
+document.markup\gumbo\gumbo_tag_from_original_text(input_text)
 ```
 
 **Реализация C:** [tag.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-40)
@@ -476,7 +476,7 @@ GumboTag gumbo_tagn_enum ( const char * tagname , unsigned int length )
 **Форма вызова [`gumbo_tagn_enum`](../document.lm2#L67927):**
 
 ```lm2
-document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
+document.markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 ```
 
 **Реализация C:** [tag.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-80)
@@ -509,7 +509,7 @@ int gumbo_vector_index_of ( GumboVector * vector , const void * element )
 **Форма вызова [`gumbo_vector_index_of`](../document.lm2#L67941):**
 
 ```lm2
-document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
+document.markup\gumbo\gumbo_vector_index_of(input_vector input_element)
 ```
 
 **Реализация C:** [vector.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fvector.c&lang=ru#line-85)

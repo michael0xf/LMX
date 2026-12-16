@@ -13,7 +13,7 @@ UnpackLetters:
     return: int
     run:
         int: packedBytes := 8, capacity := 3
-        return: image\cute_png\cp_inflate(block packedBytes letters capacity)
+        return: image.cute_png\cp_inflate(block packedBytes letters capacity)
 ```
 
 При результате 1 буфер `letters` содержит `abc`. Первые пять байтов исходного блока описывали способ хранения и длину.
@@ -63,10 +63,10 @@ int cp_default_save_atlas ( const char * out_path_image , const char * out_path_
 **Форма вызова [`cp_default_save_atlas`](../image.lm2#L2291):**
 
 ```lm2
-image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
+image.cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1909) · [Адаптер LMX: image.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2275)
+**Реализация в заголовке:** [cute_png.h:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1909) · [LMX adapter: image.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2275)
 
 Источник: [cute_png.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-163) · [LMX adapter: image.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2275) · [cute_png.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-165) · [LMX adapter: image.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2275)
 
@@ -95,10 +95,10 @@ cp_image_t cp_depallete_indexed_image ( cp_indexed_image_t * img )
 **Форма вызова [`cp_depallete_indexed_image`](../image.lm2#L2423):**
 
 ```lm2
-image\cute_png\cp_depallete_indexed_image(input_img)
+image.cute_png\cp_depallete_indexed_image(input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1551) · [Адаптер LMX: image.lm2:2417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2417)
+**Реализация в заголовке:** [cute_png.h:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1551) · [LMX adapter: image.lm2:2417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2417)
 
 Источник: [cute_png.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-185) · [LMX adapter: image.lm2:2417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2417) · [cute_png.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-187) · [LMX adapter: image.lm2:2417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2417)
 
@@ -123,10 +123,10 @@ void cp_flip_image_horizontal ( cp_image_t * img )
 **Форма вызова [`cp_flip_image_horizontal`](../image.lm2#L2400):**
 
 ```lm2
-image\cute_png\cp_flip_image_horizontal(input_img)
+image.cute_png\cp_flip_image_horizontal(input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1359) · [Адаптер LMX: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396)
+**Реализация в заголовке:** [cute_png.h:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1359) · [LMX adapter: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396)
 
 Источник: [cute_png.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-173) · [LMX adapter: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396)
 
@@ -151,10 +151,10 @@ void cp_free_indexed_png ( cp_indexed_image_t * img )
 **Форма вызова [`cp_free_indexed_png`](../image.lm2#L2431):**
 
 ```lm2
-image\cute_png\cp_free_indexed_png(input_img)
+image.cute_png\cp_free_indexed_png(input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1544) · [Адаптер LMX: image.lm2:2427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2427)
+**Реализация в заголовке:** [cute_png.h:1544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1544) · [LMX adapter: image.lm2:2427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2427)
 
 Источник: [cute_png.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-183) · [LMX adapter: image.lm2:2427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2427)
 
@@ -179,10 +179,10 @@ void cp_free_png ( cp_image_t * img )
 **Форма вызова [`cp_free_png`](../image.lm2#L2405):**
 
 ```lm2
-image\cute_png\cp_free_png(input_img)
+image.cute_png\cp_free_png(input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1352) · [Адаптер LMX: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396)
+**Реализация в заголовке:** [cute_png.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1352) · [LMX adapter: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396)
 
 Источник: [cute_png.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-172) · [LMX adapter: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396)
 
@@ -214,10 +214,10 @@ int cp_inflate ( void * in , int in_bytes , void * out , int out_bytes )
 **Форма вызова [`cp_inflate`](../image.lm2#L2380):**
 
 ```lm2
-image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
+image.cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
 ```
 
-**Реализация в заголовке:** [cute_png.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-661) · [Адаптер LMX: image.lm2:2368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2368)
+**Реализация в заголовке:** [cute_png.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-661) · [LMX adapter: image.lm2:2368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2368)
 
 Источник: [cute_png.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-141) · [LMX adapter: image.lm2:2368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2368) · [cute_png.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-142) · [LMX adapter: image.lm2:2368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2368)
 
@@ -245,10 +245,10 @@ cp_image_t cp_load_blank ( int w , int h )
 **Форма вызова [`cp_load_blank`](../image.lm2#L2270):**
 
 ```lm2
-image\cute_png\cp_load_blank(input_w input_h)
+image.cute_png\cp_load_blank(input_w input_h)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1332) · [Адаптер LMX: image.lm2:2264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2264)
+**Реализация в заголовке:** [cute_png.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1332) · [LMX adapter: image.lm2:2264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2264)
 
 Источник: [cute_png.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-171) · [LMX adapter: image.lm2:2264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2264)
 
@@ -277,10 +277,10 @@ cp_indexed_image_t cp_load_indexed_png ( const char * file_name )
 **Форма вызова [`cp_load_indexed_png`](../image.lm2#L2259):**
 
 ```lm2
-image\cute_png\cp_load_indexed_png(input_file_name)
+image.cute_png\cp_load_indexed_png(input_file_name)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1407) · [Адаптер LMX: image.lm2:2251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2251)
+**Реализация в заголовке:** [cute_png.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1407) · [LMX adapter: image.lm2:2251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2251)
 
 Источник: [cute_png.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-178) · [LMX adapter: image.lm2:2251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2251) · [cute_png.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-181) · [LMX adapter: image.lm2:2251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2251)
 
@@ -308,10 +308,10 @@ cp_indexed_image_t cp_load_indexed_png_mem ( const void * png_data , int png_len
 **Форма вызова [`cp_load_indexed_png_mem`](../image.lm2#L2326):**
 
 ```lm2
-image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
+image.cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1445) · [Адаптер LMX: image.lm2:2319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2319)
+**Реализация в заголовке:** [cute_png.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1445) · [LMX adapter: image.lm2:2319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2319)
 
 Источник: [cute_png.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-182) · [LMX adapter: image.lm2:2319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2319)
 
@@ -340,10 +340,10 @@ cp_image_t cp_load_png ( const char * file_name )
 **Форма вызова [`cp_load_png`](../image.lm2#L2247):**
 
 ```lm2
-image\cute_png\cp_load_png(input_file_name)
+image.cute_png\cp_load_png(input_file_name)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1341) · [Адаптер LMX: image.lm2:2240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2240)
+**Реализация в заголовке:** [cute_png.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1341) · [LMX adapter: image.lm2:2240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2240)
 
 Источник: [cute_png.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-167) · [LMX adapter: image.lm2:2240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2240) · [cute_png.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-169) · [LMX adapter: image.lm2:2240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2240)
 
@@ -371,10 +371,10 @@ cp_image_t cp_load_png_mem ( const void * png_data , int png_length )
 **Форма вызова [`cp_load_png_mem`](../image.lm2#L2315):**
 
 ```lm2
-image\cute_png\cp_load_png_mem(input_png_data input_png_length)
+image.cute_png\cp_load_png_mem(input_png_data input_png_length)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1217) · [Адаптер LMX: image.lm2:2308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2308)
+**Реализация в заголовке:** [cute_png.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1217) · [LMX adapter: image.lm2:2308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2308)
 
 Источник: [cute_png.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-170) · [LMX adapter: image.lm2:2308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2308)
 
@@ -393,19 +393,19 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsCutePngAlpha:
     return: int
     run:
-        pixels :image\cute_png\cp_image_t image\cute_png\cp_load_png_mem(@(SystemsFixtures\png[0]) length(SystemsFixtures\png))
+        pixels :image.cute_png\cp_image_t image.cute_png\cp_load_png_mem(@(SystemsFixtures\png[0]) length(SystemsFixtures\png))
         Standard\assert(pixels\pix != 0 && pixels\w = 2 && pixels\h = 1)
-        image\cute_png\cp_premultiply(@pixels)
+        image.cute_png\cp_premultiply(@pixels)
         Standard\assert(pixels\pix[0]\r = 255 && pixels\pix[0]\a = 255)
         Standard\assert(pixels\pix[1]\g = 128 && pixels\pix[1]\a = 128)
-        encoded :image\cute_png\cp_saved_png_t image\cute_png\cp_save_png_to_memory(@pixels)
+        encoded :image.cute_png\cp_saved_png_t image.cute_png\cp_save_png_to_memory(@pixels)
         Standard\assert(encoded\data != 0 && encoded\size > 0)
-        restored :image\cute_png\cp_image_t image\cute_png\cp_load_png_mem(encoded\data encoded\size)
+        restored :image.cute_png\cp_image_t image.cute_png\cp_load_png_mem(encoded\data encoded\size)
         Standard\assert(restored\pix != 0 && restored\w = 2 && restored\h = 1)
         Standard\assert(Standard\memcmp(restored\pix pixels\pix 8) = 0)
-        image\cute_png\cp_free_png(@restored)
+        image.cute_png\cp_free_png(@restored)
         Standard\free(encoded\data)
-        image\cute_png\cp_free_png(@pixels)
+        image.cute_png\cp_free_png(@pixels)
         Standard\puts("premultiplied green = 128; alpha = 128")
         return: 0
 ```
@@ -438,10 +438,10 @@ void cp_load_png_wh ( const void * png_data , int png_length , int * w , int * h
 **Форма вызова [`cp_load_png_wh`](../image.lm2#L2341):**
 
 ```lm2
-image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
+image.cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1380) · [Адаптер LMX: image.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2331)
+**Реализация в заголовке:** [cute_png.h:1380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1380) · [LMX adapter: image.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2331)
 
 Источник: [cute_png.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-175) · [LMX adapter: image.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2331) · [cute_png.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-176) · [LMX adapter: image.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2331)
 
@@ -474,7 +474,7 @@ cp_image_t cp_make_atlas ( int atlasWidth , int atlasHeight , const cp_image_t *
 **Форма вызова [`cp_make_atlas`](../image.lm2#L2363):**
 
 ```lm2
-image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
+image.cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
 ```
 
 <a id="worked-capi_51dcaf983d581812"></a>
@@ -485,17 +485,17 @@ image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input
 ```lm2
 ReadCpMakeAtlas:
     int: atlasWidth atlasHeight
-    const: pngs :@image\cute_png\cp_image_t
+    const: pngs :@image.cute_png\cp_image_t
     png_count :int
-    imgs_out :@image\cute_png\cp_atlas_image_t
-    return: image\cute_png\cp_image_t
+    imgs_out :@image.cute_png\cp_atlas_image_t
+    return: image.cute_png\cp_image_t
     run:
-        return: image\cute_png\cp_make_atlas(atlasWidth atlasHeight pngs png_count imgs_out)
+        return: image.cute_png\cp_make_atlas(atlasWidth atlasHeight pngs png_count imgs_out)
 ```
 
 При вызове `run` получим значение типа `cp_image_t`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [cute_png.h:1706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1706) · [Адаптер LMX: image.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2346)
+**Реализация в заголовке:** [cute_png.h:1706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1706) · [LMX adapter: image.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2346)
 
 Источник: [cute_png.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-157) · [LMX adapter: image.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2346) · [cute_png.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-161) · [LMX adapter: image.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2346)
 
@@ -522,10 +522,10 @@ void cp_premultiply ( cp_image_t * img )
 **Форма вызова [`cp_premultiply`](../image.lm2#L2412):**
 
 ```lm2
-image\cute_png\cp_premultiply(input_img)
+image.cute_png\cp_premultiply(input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1654) · [Адаптер LMX: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396)
+**Реализация в заголовке:** [cute_png.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1654) · [LMX adapter: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396)
 
 Источник: [cute_png.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-189) · [LMX adapter: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396) · [cute_png.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-191) · [LMX adapter: image.lm2:2396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2396)
 
@@ -553,10 +553,10 @@ int cp_save_png ( const char * file_name , const cp_image_t * img )
 **Форма вызова [`cp_save_png`](../image.lm2#L2303):**
 
 ```lm2
-image\cute_png\cp_save_png(input_file_name input_img)
+image.cute_png\cp_save_png(input_file_name input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1058) · [Адаптер LMX: image.lm2:2296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2296)
+**Реализация в заголовке:** [cute_png.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1058) · [LMX adapter: image.lm2:2296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2296)
 
 Источник: [cute_png.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-143) · [LMX adapter: image.lm2:2296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2296)
 
@@ -585,10 +585,10 @@ cp_saved_png_t cp_save_png_to_memory ( const cp_image_t * img )
 **Форма вызова [`cp_save_png_to_memory`](../image.lm2#L2391):**
 
 ```lm2
-image\cute_png\cp_save_png_to_memory(input_img)
+image.cute_png\cp_save_png_to_memory(input_img)
 ```
 
-**Реализация в заголовке:** [cute_png.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1020) · [Адаптер LMX: image.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2385)
+**Реализация в заголовке:** [cute_png.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-1020) · [LMX adapter: image.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2385)
 
 Источник: [cute_png.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-153) · [LMX adapter: image.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2385) · [cute_png.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=ru#line-155) · [LMX adapter: image.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2385)
 

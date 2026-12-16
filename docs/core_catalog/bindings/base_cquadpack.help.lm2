@@ -31,8 +31,8 @@ C99Help_base_cquadpack:
     ---
     Fixture:
         entry :[]char "capi_1ac1cfcc2ebda39f"
-        adapter :[]char "math\\integrate\\lmx_quadpack_dqwgtc"
-        call :[]char "math\\integrate\\lmx_quadpack_dqwgtc"
+        adapter :[]char "math.integrate\\lmx_quadpack_dqwgtc"
+        call :[]char "math.integrate\\lmx_quadpack_dqwgtc"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
@@ -46,7 +46,7 @@ C99Help_base_cquadpack:
             kp :int 0
             return: double
             run:
-                return: math\integrate\lmx_quadpack_dqwgtc(x c p2 p3 p4 kp)
+                return: math.integrate\lmx_quadpack_dqwgtc(x c p2 p3 p4 kp)
     ---
     Tests:
         file :[]char "base_cquadpack.help.lm2"

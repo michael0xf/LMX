@@ -27,7 +27,7 @@ Interpolation computes a value between specified points or states. Linear varian
 | `c0`, `c1`, `t0`, `t1` | Bézier control values or Hermite endpoint tangents. |
 | `s`, `prm` | Curve parameter; 0 and 1 correspond to its endpoints. |
 
-- [`math\linear\bezier`](../../docs/core_catalog/bindings/math.lm2#L9299)
+- [`math.linear\bezier`](../../docs/core_catalog/bindings/math.lm2#L9299)
 
   cubic bezier interpolation
 
@@ -36,7 +36,7 @@ Interpolation computes a value between specified points or states. Linear varian
   **Call shape [`glm_bezier`](../../docs/core_catalog/bindings/math.lm2#L9299):**
 
   ```lm2
-  math\linear\cglm\bezier(input_s input_p0 input_c0 input_c1 input_p1)
+  math.linear\cglm\bezier(input_s input_p0 input_c0 input_c1 input_p1)
   ```
 
   <a id="worked-capi_29307a865beabd73"></a>
@@ -46,7 +46,7 @@ Interpolation computes a value between specified points or states. Linear varian
 
   ```lm2
   float:
-      observed := math\linear\cglm\bezier(s p0 c0 c1 p1)
+      observed := math.linear\cglm\bezier(s p0 c0 c1 p1)
       difference := observed - reference
   ```
 
@@ -75,7 +75,7 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9265)
+- [`math.linear\decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9265)
 
   iterative way to solve cubic equation
 
@@ -84,7 +84,7 @@ Interpolation computes a value between specified points or states. Linear varian
   **Call shape [`glm_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9265):**
 
   ```lm2
-  math\linear\cglm\decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
+  math.linear\cglm\decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
   ```
 
   **Implementation in header:** [bezier.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbezier.h&lang=en#line-111) · [LMX adapter: math.lm2:9254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9254)
@@ -97,7 +97,7 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\hermite`](../../docs/core_catalog/bindings/math.lm2#L9332)
+- [`math.linear\hermite`](../../docs/core_catalog/bindings/math.lm2#L9332)
 
   cubic hermite interpolation
 
@@ -106,7 +106,7 @@ Interpolation computes a value between specified points or states. Linear varian
   **Call shape [`glm_hermite`](../../docs/core_catalog/bindings/math.lm2#L9332):**
 
   ```lm2
-  math\linear\cglm\hermite(input_s input_p0 input_t0 input_t1 input_p1)
+  math.linear\cglm\hermite(input_s input_p0 input_t0 input_t1 input_p1)
   ```
 
   <details>
@@ -133,12 +133,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L9308)
+- [`math.linear\glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L9308)
 
   **Call shape [`glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L9308):**
 
   ```lm2
-  math\linear\cglm\glmc_bezier(input_s input_p0 input_c0 input_c1 input_p1)
+  math.linear\cglm\glmc_bezier(input_s input_p0 input_c0 input_c1 input_p1)
   ```
 
   **C implementation:** [bezier.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbezier.c&lang=en#line-13)
@@ -151,12 +151,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9274)
+- [`math.linear\glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9274)
 
   **Call shape [`glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9274):**
 
   ```lm2
-  math\linear\cglm\glmc_decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
+  math.linear\cglm\glmc_decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
   ```
 
   **C implementation:** [bezier.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbezier.c&lang=en#line-25)
@@ -169,12 +169,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L9321)
+- [`math.linear\glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L9321)
 
   **Call shape [`glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L9321):**
 
   ```lm2
-  math\linear\cglm\glmc_hermite(input_s input_p0 input_t0 input_t1 input_p1)
+  math.linear\cglm\glmc_hermite(input_s input_p0 input_t0 input_t1 input_p1)
   ```
 
   **C implementation:** [bezier.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbezier.c&lang=en#line-19)
@@ -192,12 +192,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
 **Arguments:** `t` — Normalized interpolation progress from 0 to 1; the function returns progress adjusted by the chosen easing curve.
 
-- [`math\linear\ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9387)
+- [`math.linear\ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9387)
 
   **Call shape [`glm_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9387):**
 
   ```lm2
-  math\linear\cglm\ease_back_in(input_t)
+  math.linear\cglm\ease_back_in(input_t)
   ```
 
   **Implementation in header:** [ease.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-210) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -210,12 +210,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9392)
+- [`math.linear\ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9392)
 
   **Call shape [`glm_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9392):**
 
   ```lm2
-  math\linear\cglm\ease_back_inout(input_t)
+  math.linear\cglm\ease_back_inout(input_t)
   ```
 
   **Implementation in header:** [ease.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-233) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -228,12 +228,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9397)
+- [`math.linear\ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9397)
 
   **Call shape [`glm_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9397):**
 
   ```lm2
-  math\linear\cglm\ease_back_out(input_t)
+  math.linear\cglm\ease_back_out(input_t)
   ```
 
   **Implementation in header:** [ease.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-221) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -246,12 +246,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9402)
+- [`math.linear\ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9402)
 
   **Call shape [`glm_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9402):**
 
   ```lm2
-  math\linear\cglm\ease_bounce_in(input_t)
+  math.linear\cglm\ease_bounce_in(input_t)
   ```
 
   **Implementation in header:** [ease.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-304) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -264,12 +264,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9407)
+- [`math.linear\ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9407)
 
   **Call shape [`glm_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9407):**
 
   ```lm2
-  math\linear\cglm\ease_bounce_inout(input_t)
+  math.linear\cglm\ease_bounce_inout(input_t)
   ```
 
   **Implementation in header:** [ease.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-310) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -282,12 +282,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9412)
+- [`math.linear\ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9412)
 
   **Call shape [`glm_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9412):**
 
   ```lm2
-  math\linear\cglm\ease_bounce_out(input_t)
+  math.linear\cglm\ease_bounce_out(input_t)
   ```
 
   **Implementation in header:** [ease.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-283) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -300,12 +300,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9417)
+- [`math.linear\ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9417)
 
   **Call shape [`glm_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9417):**
 
   ```lm2
-  math\linear\cglm\ease_circ_in(input_t)
+  math.linear\cglm\ease_circ_in(input_t)
   ```
 
   **Implementation in header:** [ease.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-189) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -318,12 +318,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9422)
+- [`math.linear\ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9422)
 
   **Call shape [`glm_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9422):**
 
   ```lm2
-  math\linear\cglm\ease_circ_inout(input_t)
+  math.linear\cglm\ease_circ_inout(input_t)
   ```
 
   **Implementation in header:** [ease.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-201) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -336,12 +336,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9427)
+- [`math.linear\ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9427)
 
   **Call shape [`glm_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9427):**
 
   ```lm2
-  math\linear\cglm\ease_circ_out(input_t)
+  math.linear\cglm\ease_circ_out(input_t)
   ```
 
   **Implementation in header:** [ease.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-195) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -354,12 +354,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9432)
+- [`math.linear\ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9432)
 
   **Call shape [`glm_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9432):**
 
   ```lm2
-  math\linear\cglm\ease_cubic_in(input_t)
+  math.linear\cglm\ease_cubic_in(input_t)
   ```
 
   **Implementation in header:** [ease.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-63) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -372,12 +372,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9437)
+- [`math.linear\ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9437)
 
   **Call shape [`glm_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9437):**
 
   ```lm2
-  math\linear\cglm\ease_cubic_inout(input_t)
+  math.linear\cglm\ease_cubic_inout(input_t)
   ```
 
   **Implementation in header:** [ease.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-77) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -390,12 +390,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9442)
+- [`math.linear\ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9442)
 
   **Call shape [`glm_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9442):**
 
   ```lm2
-  math\linear\cglm\ease_cubic_out(input_t)
+  math.linear\cglm\ease_cubic_out(input_t)
   ```
 
   **Implementation in header:** [ease.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-69) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -408,12 +408,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9447)
+- [`math.linear\ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9447)
 
   **Call shape [`glm_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9447):**
 
   ```lm2
-  math\linear\cglm\ease_elast_in(input_t)
+  math.linear\cglm\ease_elast_in(input_t)
   ```
 
   **Implementation in header:** [ease.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-256) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -426,12 +426,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9452)
+- [`math.linear\ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9452)
 
   **Call shape [`glm_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9452):**
 
   ```lm2
-  math\linear\cglm\ease_elast_inout(input_t)
+  math.linear\cglm\ease_elast_inout(input_t)
   ```
 
   **Implementation in header:** [ease.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-268) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -444,12 +444,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9457)
+- [`math.linear\ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9457)
 
   **Call shape [`glm_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9457):**
 
   ```lm2
-  math\linear\cglm\ease_elast_out(input_t)
+  math.linear\cglm\ease_elast_out(input_t)
   ```
 
   **Implementation in header:** [ease.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-262) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -462,12 +462,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9462)
+- [`math.linear\ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9462)
 
   **Call shape [`glm_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9462):**
 
   ```lm2
-  math\linear\cglm\ease_exp_in(input_t)
+  math.linear\cglm\ease_exp_in(input_t)
   ```
 
   <a id="worked-capi_4fd640ce85d3e725"></a>
@@ -476,7 +476,7 @@ Interpolation computes a value between specified points or states. Linear varian
   An animation travels 320 pixels. How far does exponential easing move the object by the midpoint?
 
   ```lm2
-  float: elapsed := 0.5, pixels := 320.0 * math\linear\cglm\ease_exp_in(elapsed)
+  float: elapsed := 0.5, pixels := 320.0 * math.linear\cglm\ease_exp_in(elapsed)
   ```
 
   It covers 1/32 of the distance, or 10 pixels. Most movement happens in the second half.
@@ -491,12 +491,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\linear\ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9467)
+- [`math.linear\ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9467)
 
   **Call shape [`glm_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9467):**
 
   ```lm2
-  math\linear\cglm\ease_exp_inout(input_t)
+  math.linear\cglm\ease_exp_inout(input_t)
   ```
 
   **Implementation in header:** [ease.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-177) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -509,12 +509,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\linear\ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9472)
+- [`math.linear\ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9472)
 
   **Call shape [`glm_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9472):**
 
   ```lm2
-  math\linear\cglm\ease_exp_out(input_t)
+  math.linear\cglm\ease_exp_out(input_t)
   ```
 
   **Implementation in header:** [ease.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-168) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -527,12 +527,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\linear\ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9477)
+- [`math.linear\ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9477)
 
   **Call shape [`glm_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9477):**
 
   ```lm2
-  math\linear\cglm\ease_linear(input_t)
+  math.linear\cglm\ease_linear(input_t)
   ```
 
   **Implementation in header:** [ease.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-15) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -545,12 +545,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9482)
+- [`math.linear\ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9482)
 
   **Call shape [`glm_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9482):**
 
   ```lm2
-  math\linear\cglm\ease_quad_in(input_t)
+  math.linear\cglm\ease_quad_in(input_t)
   ```
 
   **Implementation in header:** [ease.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-39) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -563,12 +563,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9487)
+- [`math.linear\ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9487)
 
   **Call shape [`glm_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9487):**
 
   ```lm2
-  math\linear\cglm\ease_quad_inout(input_t)
+  math.linear\cglm\ease_quad_inout(input_t)
   ```
 
   **Implementation in header:** [ease.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-51) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -581,12 +581,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9492)
+- [`math.linear\ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9492)
 
   **Call shape [`glm_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9492):**
 
   ```lm2
-  math\linear\cglm\ease_quad_out(input_t)
+  math.linear\cglm\ease_quad_out(input_t)
   ```
 
   **Implementation in header:** [ease.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-45) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -599,12 +599,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9497)
+- [`math.linear\ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9497)
 
   **Call shape [`glm_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9497):**
 
   ```lm2
-  math\linear\cglm\ease_quart_in(input_t)
+  math.linear\cglm\ease_quart_in(input_t)
   ```
 
   **Implementation in header:** [ease.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-90) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -617,12 +617,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9502)
+- [`math.linear\ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9502)
 
   **Call shape [`glm_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9502):**
 
   ```lm2
-  math\linear\cglm\ease_quart_inout(input_t)
+  math.linear\cglm\ease_quart_inout(input_t)
   ```
 
   **Implementation in header:** [ease.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-108) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -635,12 +635,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9507)
+- [`math.linear\ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9507)
 
   **Call shape [`glm_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9507):**
 
   ```lm2
-  math\linear\cglm\ease_quart_out(input_t)
+  math.linear\cglm\ease_quart_out(input_t)
   ```
 
   **Implementation in header:** [ease.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-98) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -653,12 +653,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9512)
+- [`math.linear\ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9512)
 
   **Call shape [`glm_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9512):**
 
   ```lm2
-  math\linear\cglm\ease_quint_in(input_t)
+  math.linear\cglm\ease_quint_in(input_t)
   ```
 
   **Implementation in header:** [ease.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-124) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -671,12 +671,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9517)
+- [`math.linear\ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9517)
 
   **Call shape [`glm_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9517):**
 
   ```lm2
-  math\linear\cglm\ease_quint_inout(input_t)
+  math.linear\cglm\ease_quint_inout(input_t)
   ```
 
   **Implementation in header:** [ease.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-143) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -689,12 +689,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9522)
+- [`math.linear\ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9522)
 
   **Call shape [`glm_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9522):**
 
   ```lm2
-  math\linear\cglm\ease_quint_out(input_t)
+  math.linear\cglm\ease_quint_out(input_t)
   ```
 
   **Implementation in header:** [ease.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-132) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -707,12 +707,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9527)
+- [`math.linear\ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9527)
 
   **Call shape [`glm_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9527):**
 
   ```lm2
-  math\linear\cglm\ease_sine_in(input_t)
+  math.linear\cglm\ease_sine_in(input_t)
   ```
 
   **Implementation in header:** [ease.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-21) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -725,12 +725,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9532)
+- [`math.linear\ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9532)
 
   **Call shape [`glm_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9532):**
 
   ```lm2
-  math\linear\cglm\ease_sine_inout(input_t)
+  math.linear\cglm\ease_sine_inout(input_t)
   ```
 
   **Implementation in header:** [ease.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-33) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -743,12 +743,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9537)
+- [`math.linear\ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9537)
 
   **Call shape [`glm_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9537):**
 
   ```lm2
-  math\linear\cglm\ease_sine_out(input_t)
+  math.linear\cglm\ease_sine_out(input_t)
   ```
 
   **Implementation in header:** [ease.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fease.h&lang=en#line-27) · [LMX adapter: math.lm2:9382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9382)
@@ -761,12 +761,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9542)
+- [`math.linear\glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9542)
 
   **Call shape [`glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9542):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_back_in(input_t)
+  math.linear\cglm\glmc_ease_back_in(input_t)
   ```
 
   **C implementation:** [ease.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-145)
@@ -779,12 +779,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9547)
+- [`math.linear\glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9547)
 
   **Call shape [`glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9547):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_back_inout(input_t)
+  math.linear\cglm\glmc_ease_back_inout(input_t)
   ```
 
   **C implementation:** [ease.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-157)
@@ -797,12 +797,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9552)
+- [`math.linear\glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9552)
 
   **Call shape [`glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9552):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_back_out(input_t)
+  math.linear\cglm\glmc_ease_back_out(input_t)
   ```
 
   **C implementation:** [ease.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-151)
@@ -815,12 +815,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9557)
+- [`math.linear\glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9557)
 
   **Call shape [`glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9557):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_bounce_in(input_t)
+  math.linear\cglm\glmc_ease_bounce_in(input_t)
   ```
 
   **C implementation:** [ease.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-187)
@@ -833,12 +833,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9562)
+- [`math.linear\glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9562)
 
   **Call shape [`glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9562):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_bounce_inout(input_t)
+  math.linear\cglm\glmc_ease_bounce_inout(input_t)
   ```
 
   **C implementation:** [ease.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-193)
@@ -851,12 +851,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9567)
+- [`math.linear\glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9567)
 
   **Call shape [`glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9567):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_bounce_out(input_t)
+  math.linear\cglm\glmc_ease_bounce_out(input_t)
   ```
 
   **C implementation:** [ease.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-181)
@@ -869,12 +869,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9572)
+- [`math.linear\glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9572)
 
   **Call shape [`glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9572):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_circ_in(input_t)
+  math.linear\cglm\glmc_ease_circ_in(input_t)
   ```
 
   **C implementation:** [ease.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-127)
@@ -887,12 +887,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9577)
+- [`math.linear\glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9577)
 
   **Call shape [`glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9577):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_circ_inout(input_t)
+  math.linear\cglm\glmc_ease_circ_inout(input_t)
   ```
 
   **C implementation:** [ease.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-139)
@@ -905,12 +905,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9582)
+- [`math.linear\glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9582)
 
   **Call shape [`glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9582):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_circ_out(input_t)
+  math.linear\cglm\glmc_ease_circ_out(input_t)
   ```
 
   **C implementation:** [ease.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-133)
@@ -923,12 +923,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9587)
+- [`math.linear\glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9587)
 
   **Call shape [`glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9587):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_cubic_in(input_t)
+  math.linear\cglm\glmc_ease_cubic_in(input_t)
   ```
 
   **C implementation:** [ease.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-55)
@@ -941,12 +941,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9592)
+- [`math.linear\glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9592)
 
   **Call shape [`glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9592):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_cubic_inout(input_t)
+  math.linear\cglm\glmc_ease_cubic_inout(input_t)
   ```
 
   **C implementation:** [ease.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-67)
@@ -959,12 +959,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9597)
+- [`math.linear\glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9597)
 
   **Call shape [`glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9597):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_cubic_out(input_t)
+  math.linear\cglm\glmc_ease_cubic_out(input_t)
   ```
 
   **C implementation:** [ease.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-61)
@@ -977,12 +977,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9602)
+- [`math.linear\glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9602)
 
   **Call shape [`glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9602):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_elast_in(input_t)
+  math.linear\cglm\glmc_ease_elast_in(input_t)
   ```
 
   **C implementation:** [ease.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-163)
@@ -995,12 +995,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9607)
+- [`math.linear\glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9607)
 
   **Call shape [`glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9607):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_elast_inout(input_t)
+  math.linear\cglm\glmc_ease_elast_inout(input_t)
   ```
 
   **C implementation:** [ease.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-175)
@@ -1013,12 +1013,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9612)
+- [`math.linear\glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9612)
 
   **Call shape [`glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9612):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_elast_out(input_t)
+  math.linear\cglm\glmc_ease_elast_out(input_t)
   ```
 
   **C implementation:** [ease.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-169)
@@ -1031,12 +1031,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9617)
+- [`math.linear\glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9617)
 
   **Call shape [`glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9617):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_exp_in(input_t)
+  math.linear\cglm\glmc_ease_exp_in(input_t)
   ```
 
   **C implementation:** [ease.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-109)
@@ -1049,12 +1049,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\linear\glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9622)
+- [`math.linear\glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9622)
 
   **Call shape [`glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9622):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_exp_inout(input_t)
+  math.linear\cglm\glmc_ease_exp_inout(input_t)
   ```
 
   **C implementation:** [ease.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-121)
@@ -1067,12 +1067,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\linear\glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9627)
+- [`math.linear\glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9627)
 
   **Call shape [`glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9627):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_exp_out(input_t)
+  math.linear\cglm\glmc_ease_exp_out(input_t)
   ```
 
   **C implementation:** [ease.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-115)
@@ -1085,12 +1085,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`math\linear\glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9632)
+- [`math.linear\glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9632)
 
   **Call shape [`glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9632):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_linear(input_t)
+  math.linear\cglm\glmc_ease_linear(input_t)
   ```
 
   **C implementation:** [ease.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-13)
@@ -1103,12 +1103,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9637)
+- [`math.linear\glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9637)
 
   **LMX example:**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quad_in(0.0)
+  math.linear\cglm\glmc_ease_quad_in(0.0)
   ```
 
   Expected result — `0.0`.
@@ -1116,7 +1116,7 @@ Interpolation computes a value between specified points or states. Linear varian
   **Call shape [`glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9637):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quad_in(input_t)
+  math.linear\cglm\glmc_ease_quad_in(input_t)
   ```
 
   **C implementation:** [ease.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-37)
@@ -1129,12 +1129,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9642)
+- [`math.linear\glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9642)
 
   **Call shape [`glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9642):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quad_inout(input_t)
+  math.linear\cglm\glmc_ease_quad_inout(input_t)
   ```
 
   **C implementation:** [ease.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-49)
@@ -1147,12 +1147,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9647)
+- [`math.linear\glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9647)
 
   **Call shape [`glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9647):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quad_out(input_t)
+  math.linear\cglm\glmc_ease_quad_out(input_t)
   ```
 
   **C implementation:** [ease.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-43)
@@ -1165,12 +1165,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9652)
+- [`math.linear\glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9652)
 
   **Call shape [`glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9652):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quart_in(input_t)
+  math.linear\cglm\glmc_ease_quart_in(input_t)
   ```
 
   **C implementation:** [ease.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-73)
@@ -1183,12 +1183,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9657)
+- [`math.linear\glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9657)
 
   **Call shape [`glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9657):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quart_inout(input_t)
+  math.linear\cglm\glmc_ease_quart_inout(input_t)
   ```
 
   **C implementation:** [ease.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-85)
@@ -1201,12 +1201,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9662)
+- [`math.linear\glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9662)
 
   **Call shape [`glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9662):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quart_out(input_t)
+  math.linear\cglm\glmc_ease_quart_out(input_t)
   ```
 
   **C implementation:** [ease.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-79)
@@ -1219,12 +1219,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9667)
+- [`math.linear\glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9667)
 
   **Call shape [`glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9667):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quint_in(input_t)
+  math.linear\cglm\glmc_ease_quint_in(input_t)
   ```
 
   **C implementation:** [ease.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-91)
@@ -1237,12 +1237,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9672)
+- [`math.linear\glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9672)
 
   **Call shape [`glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9672):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quint_inout(input_t)
+  math.linear\cglm\glmc_ease_quint_inout(input_t)
   ```
 
   **C implementation:** [ease.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-103)
@@ -1255,12 +1255,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9677)
+- [`math.linear\glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9677)
 
   **Call shape [`glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9677):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quint_out(input_t)
+  math.linear\cglm\glmc_ease_quint_out(input_t)
   ```
 
   **C implementation:** [ease.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-97)
@@ -1273,12 +1273,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9682)
+- [`math.linear\glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9682)
 
   **Call shape [`glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9682):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_sine_in(input_t)
+  math.linear\cglm\glmc_ease_sine_in(input_t)
   ```
 
   **C implementation:** [ease.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-19)
@@ -1291,12 +1291,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9687)
+- [`math.linear\glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9687)
 
   **Call shape [`glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9687):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_sine_inout(input_t)
+  math.linear\cglm\glmc_ease_sine_inout(input_t)
   ```
 
   **C implementation:** [ease.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-31)
@@ -1309,12 +1309,12 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9692)
+- [`math.linear\glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9692)
 
   **Call shape [`glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9692):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_sine_out(input_t)
+  math.linear\cglm\glmc_ease_sine_out(input_t)
   ```
 
   **C implementation:** [ease.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-25)
@@ -1336,7 +1336,7 @@ A point travels 100 pixels with quadratic easing. Find its position halfway thro
 AnimatedPosition:
     return: float
     run:
-        float: time := 0.5, progress := math\linear\cglm\glmc_ease_quad_in(time)
+        float: time := 0.5, progress := math.linear\cglm\glmc_ease_quad_in(time)
         return: progress * 100.0
 ```
 
@@ -1358,14 +1358,14 @@ At half the time it has covered a quarter of the distance, so its position is 25
 | `edge0`, `edge1`, `x` | Transition bounds and the `smoothstep` input. |
 | `s`, `m`, `c` | Cubic polynomial parameter, 4 × 4 basis matrix and four-component coefficient vector. |
 
-- [`math\linear\lerp`](../../docs/core_catalog/bindings/math.lm2#L9102)
+- [`math.linear\lerp`](../../docs/core_catalog/bindings/math.lm2#L9102)
 
   linear interpolation between two numbers
 
   **Call shape [`glm_lerp`](../../docs/core_catalog/bindings/math.lm2#L9102):**
 
   ```lm2
-  math\linear\cglm\lerp(input_from input_to input_t)
+  math.linear\cglm\lerp(input_from input_to input_t)
   ```
 
   <details>
@@ -1385,14 +1385,14 @@ At half the time it has covered a quarter of the distance, so its position is 25
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\lerpc`](../../docs/core_catalog/bindings/math.lm2#L9110)
+- [`math.linear\lerpc`](../../docs/core_catalog/bindings/math.lm2#L9110)
 
   clamped linear interpolation between two numbers
 
   **Call shape [`glm_lerpc`](../../docs/core_catalog/bindings/math.lm2#L9110):**
 
   ```lm2
-  math\linear\cglm\lerpc(input_from input_to input_t)
+  math.linear\cglm\lerpc(input_from input_to input_t)
   ```
 
   <details>
@@ -1412,7 +1412,7 @@ At half the time it has covered a quarter of the distance, so its position is 25
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\smc`](../../docs/core_catalog/bindings/math.lm2#L13900)
+- [`math.linear\smc`](../../docs/core_catalog/bindings/math.lm2#L13900)
 
   helper function to calculate S*M*C multiplication for curves
 
@@ -1421,7 +1421,7 @@ At half the time it has covered a quarter of the distance, so its position is 25
   **Call shape [`glm_smc`](../../docs/core_catalog/bindings/math.lm2#L13900):**
 
   ```lm2
-  math\linear\cglm\smc(input_s input_m input_c)
+  math.linear\cglm\smc(input_s input_m input_c)
   ```
 
   <details>
@@ -1447,14 +1447,14 @@ At half the time it has covered a quarter of the distance, so its position is 25
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\smooth`](../../docs/core_catalog/bindings/math.lm2#L9698)
+- [`math.linear\smooth`](../../docs/core_catalog/bindings/math.lm2#L9698)
 
   smooth Hermite interpolation
 
   **Call shape [`glm_smooth`](../../docs/core_catalog/bindings/math.lm2#L9698):**
 
   ```lm2
-  math\linear\cglm\smooth(input_t)
+  math.linear\cglm\smooth(input_t)
   ```
 
   <a id="worked-capi_3e51ea6d73151c72"></a>
@@ -1463,7 +1463,7 @@ At half the time it has covered a quarter of the distance, so its position is 25
   Find the midpoint of a smooth transition.
 
   ```lm2
-  float: t := 0.5, weight := math\linear\cglm\smooth(t)
+  float: t := 0.5, weight := math.linear\cglm\smooth(t)
   ```
 
   At `t = 0.5` the weight is 0.5.
@@ -1485,14 +1485,14 @@ At half the time it has covered a quarter of the distance, so its position is 25
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L9118)
+- [`math.linear\smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L9118)
 
   smoothstep interpolation between two numbers
 
   **Call shape [`glm_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L9118):**
 
   ```lm2
-  math\linear\cglm\smoothinterp(input_from input_to input_t)
+  math.linear\cglm\smoothinterp(input_from input_to input_t)
   ```
 
   <details>
@@ -1512,14 +1512,14 @@ At half the time it has covered a quarter of the distance, so its position is 25
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L9126)
+- [`math.linear\smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L9126)
 
   clamped smoothstep interpolation between two numbers
 
   **Call shape [`glm_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L9126):**
 
   ```lm2
-  math\linear\cglm\smoothinterpc(input_from input_to input_t)
+  math.linear\cglm\smoothinterpc(input_from input_to input_t)
   ```
 
   <details>
@@ -1539,14 +1539,14 @@ At half the time it has covered a quarter of the distance, so its position is 25
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\smoothstep`](../../docs/core_catalog/bindings/math.lm2#L9004)
+- [`math.linear\smoothstep`](../../docs/core_catalog/bindings/math.lm2#L9004)
 
   threshold function with a smooth transition (according to OpenCL specs)
 
   **Call shape [`glm_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L9004):**
 
   ```lm2
-  math\linear\cglm\smoothstep(input_edge0 input_edge1 input_x)
+  math.linear\cglm\smoothstep(input_edge0 input_edge1 input_x)
   ```
 
   <details>
@@ -1581,12 +1581,12 @@ At half the time it has covered a quarter of the distance, so its position is 25
           float:
               elapsed := 1.0
               duration := 4.0
-              fraction := math\linear\smoothstep(0.0 1.0 elapsed / duration)
-              position := math\linear\lerp(10.0 30.0 fraction)
+              fraction := math.linear\smoothstep(0.0 1.0 elapsed / duration)
+              position := math.linear\lerp(10.0 30.0 fraction)
           Standard\assert(fraction = 0.15625)
           Standard\assert(position = 13.125)
-          Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
-          Standard\assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
+          Standard\assert(math.linear\lerp(10.0 30.0 math.linear\smoothstep(0.0 1.0 0.0)) = 10.0)
+          Standard\assert(math.linear\lerp(10.0 30.0 math.linear\smoothstep(0.0 1.0 1.0)) = 30.0)
           Standard\puts("fraction = 0.15625; position = 13.125")
           return: 0
   ```
@@ -1595,12 +1595,12 @@ At half the time it has covered a quarter of the distance, so its position is 25
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm3&lang=en&ref=main#line-1)
 
-- [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L13891)
+- [`math.linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L13891)
 
   **Call shape [`glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L13891):**
 
   ```lm2
-  math\linear\cglm\glmc_smc(input_s input_m input_c)
+  math.linear\cglm\glmc_smc(input_s input_m input_c)
   ```
 
   **C implementation:** [curve.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fcurve.c&lang=en#line-13)
@@ -1613,7 +1613,7 @@ At half the time it has covered a quarter of the distance, so its position is 25
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_smc`](../../docs/core_catalog/bindings/math.lm2#L13916)
+- [`math.linear\glms_smc`](../../docs/core_catalog/bindings/math.lm2#L13916)
 
   helper function to calculate S*M*C multiplication for curves
 
@@ -1622,7 +1622,7 @@ At half the time it has covered a quarter of the distance, so its position is 25
   **Call shape [`glms_smc`](../../docs/core_catalog/bindings/math.lm2#L13916):**
 
   ```lm2
-  math\linear\cglm\glms_smc(input_s input_m input_c)
+  math.linear\cglm\glms_smc(input_s input_m input_c)
   ```
 
   <details>

@@ -77,7 +77,7 @@ admitted adjoint и double multiply либо отдельно проверенн
 
 ## 3. Диагонально регуляризованный least squares: M023
 
-Предлагаемый профиль `math\linear\leastSquares` с явной регуляризацией
+Предлагаемый профиль `math.linear\leastSquares` с явной регуляризацией
 явно принимает A `(m,n)`, B `(m,k)` и вектор d `(n)` действительных конечных
 неотрицательных штрафов. D означает `diag(d)`. Результат X имеет `(n,k)`:
 
@@ -129,7 +129,7 @@ native пути `m≥n`. Пустые размеры не передаются �
 
 ## 4. Симметричная трёхдиагональная форма: ограниченная M051
 
-Предлагаемый профиль `math\linear\tridiagonalize` для real symmetric
+Предлагаемый профиль `math.linear\tridiagonalize` для real symmetric
 double A `(n,n)` возвращает обычную Structure с Q `(n,n)`, diagonal d `(n)`
 и subdiagonal e `(max(n−1,0))`, сохраняя A:
 
@@ -158,7 +158,7 @@ d `[A00]`, e пустой. Native размеры и индексы `int` тре�
 
 ## 5. Eigenvalues без eigenvectors: ограниченная M043
 
-Предлагаемый профиль `math\linear\eigvals` для real symmetric double A
+Предлагаемый профиль `math.linear\eigvals` для real symmetric double A
 возвращает действительный Array `(n)` собственных значений в явно выбранном
 возрастающем порядке. Он не обещает general complex eigvals. Порог ранга
 из `pinv`/SVD к собственным значениям не применяется; кратности сохраняются.

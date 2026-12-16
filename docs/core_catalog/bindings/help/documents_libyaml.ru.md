@@ -11,7 +11,7 @@
 DepthWithinLimit:
     return: int
     run:
-        limit :int document\config\libyaml\yaml_get_max_nest_level()
+        limit :int document.config\libyaml\yaml_get_max_nest_level()
         return: limit >= 20
 ```
 
@@ -54,7 +54,7 @@ YAML_DECLARE ( int ) yaml_alias_event_initialize ( yaml_event_t * event , const 
 **Форма вызова [`yaml_alias_event_initialize`](../document.lm2#L23149):**
 
 ```lm2
-document\config\libyaml\yaml_alias_event_initialize(input_event input_anchor)
+document.config\libyaml\yaml_alias_event_initialize(input_event input_anchor)
 ```
 
 **Реализация C:** [api.c:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-797)
@@ -86,7 +86,7 @@ YAML_DECLARE ( int ) yaml_document_add_mapping ( yaml_document_t * document , co
 **Форма вызова [`yaml_document_add_mapping`](../document.lm2#L22967):**
 
 ```lm2
-document\config\libyaml\yaml_document_add_mapping(input_document input_tag input_style)
+document.config\libyaml\yaml_document_add_mapping(input_document input_tag input_style)
 ```
 
 **Реализация C:** [api.c:1290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1290)
@@ -120,7 +120,7 @@ YAML_DECLARE ( int ) yaml_document_add_scalar ( yaml_document_t * document , con
 **Форма вызова [`yaml_document_add_scalar`](../document.lm2#L22953):**
 
 ```lm2
-document\config\libyaml\yaml_document_add_scalar(input_document input_tag input_value input_length input_style)
+document.config\libyaml\yaml_document_add_scalar(input_document input_tag input_value input_length input_style)
 ```
 
 **Реализация C:** [api.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1195)
@@ -152,7 +152,7 @@ YAML_DECLARE ( int ) yaml_document_add_sequence ( yaml_document_t * document , c
 **Форма вызова [`yaml_document_add_sequence`](../document.lm2#L22981):**
 
 ```lm2
-document\config\libyaml\yaml_document_add_sequence(input_document input_tag input_style)
+document.config\libyaml\yaml_document_add_sequence(input_document input_tag input_style)
 ```
 
 **Реализация C:** [api.c:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1245)
@@ -185,7 +185,7 @@ YAML_DECLARE ( int ) yaml_document_append_mapping_pair ( yaml_document_t * docum
 **Форма вызова [`yaml_document_append_mapping_pair`](../document.lm2#L22936):**
 
 ```lm2
-document\config\libyaml\yaml_document_append_mapping_pair(input_document input_mapping input_key input_value)
+document.config\libyaml\yaml_document_append_mapping_pair(input_document input_mapping input_key input_value)
 ```
 
 **Реализация C:** [api.c:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1363)
@@ -217,7 +217,7 @@ YAML_DECLARE ( int ) yaml_document_append_sequence_item ( yaml_document_t * docu
 **Форма вызова [`yaml_document_append_sequence_item`](../document.lm2#L22922):**
 
 ```lm2
-document\config\libyaml\yaml_document_append_sequence_item(input_document input_sequence input_item)
+document.config\libyaml\yaml_document_append_sequence_item(input_document input_sequence input_item)
 ```
 
 **Реализация C:** [api.c:1335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1335)
@@ -245,7 +245,7 @@ YAML_DECLARE ( void ) yaml_document_delete ( yaml_document_t * document )
 **Форма вызова [`yaml_document_delete`](../document.lm2#L23362):**
 
 ```lm2
-document\config\libyaml\yaml_document_delete(input_document)
+document.config\libyaml\yaml_document_delete(input_document)
 ```
 
 **Реализация C:** [api.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1123)
@@ -276,7 +276,7 @@ YAML_DECLARE ( int ) yaml_document_end_event_initialize ( yaml_event_t * event ,
 **Форма вызова [`yaml_document_end_event_initialize`](../document.lm2#L23137):**
 
 ```lm2
-document\config\libyaml\yaml_document_end_event_initialize(input_event input_implicit)
+document.config\libyaml\yaml_document_end_event_initialize(input_event input_implicit)
 ```
 
 **Реализация C:** [api.c:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-781)
@@ -307,7 +307,7 @@ YAML_DECLARE ( yaml_node_t * ) yaml_document_get_node ( yaml_document_t * docume
 **Форма вызова [`yaml_document_get_node`](../document.lm2#L22909):**
 
 ```lm2
-document\config\libyaml\yaml_document_get_node(input_document input_index)
+document.config\libyaml\yaml_document_get_node(input_document input_index)
 ```
 
 **Реализация C:** [api.c:1165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1165)
@@ -337,7 +337,7 @@ YAML_DECLARE ( yaml_node_t * ) yaml_document_get_root_node ( yaml_document_t * d
 **Форма вызова [`yaml_document_get_root_node`](../document.lm2#L23354):**
 
 ```lm2
-document\config\libyaml\yaml_document_get_root_node(input_document)
+document.config\libyaml\yaml_document_get_root_node(input_document)
 ```
 
 **Реализация C:** [api.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1180)
@@ -372,7 +372,7 @@ YAML_DECLARE ( int ) yaml_document_initialize ( yaml_document_t * document , yam
 **Форма вызова [`yaml_document_initialize`](../document.lm2#L22999):**
 
 ```lm2
-document\config\libyaml\yaml_document_initialize(input_document input_version_directive input_tag_directives_start input_tag_directives_end input_start_implicit input_end_implicit)
+document.config\libyaml\yaml_document_initialize(input_document input_version_directive input_tag_directives_start input_tag_directives_end input_start_implicit input_end_implicit)
 ```
 
 **Реализация C:** [api.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1036)
@@ -406,7 +406,7 @@ YAML_DECLARE ( int ) yaml_document_start_event_initialize ( yaml_event_t * event
 **Форма вызова [`yaml_document_start_event_initialize`](../document.lm2#L23220):**
 
 ```lm2
-document\config\libyaml\yaml_document_start_event_initialize(input_event input_version_directive input_tag_directives_start input_tag_directives_end input_implicit)
+document.config\libyaml\yaml_document_start_event_initialize(input_event input_version_directive input_tag_directives_start input_tag_directives_end input_implicit)
 ```
 
 **Реализация C:** [api.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-702)
@@ -436,7 +436,7 @@ YAML_DECLARE ( int ) yaml_emitter_close ( yaml_emitter_t * emitter )
 **Форма вызова [`yaml_emitter_close`](../document.lm2#L23372):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_close(input_emitter)
+document.config\libyaml\yaml_emitter_close(input_emitter)
 ```
 
 **Реализация C:** [dumper.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fdumper.c&lang=ru#line-86)
@@ -484,7 +484,7 @@ parser_error:
 **Форма вызова [`yaml_emitter_delete`](../document.lm2#L23395):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_delete(input_emitter)
+document.config\libyaml\yaml_emitter_delete(input_emitter)
 ```
 
 **Реализация C:** [api.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-392)
@@ -515,7 +515,7 @@ YAML_DECLARE ( int ) yaml_emitter_dump ( yaml_emitter_t * emitter , yaml_documen
 **Форма вызова [`yaml_emitter_dump`](../document.lm2#L23078):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_dump(input_emitter input_document)
+document.config\libyaml\yaml_emitter_dump(input_emitter input_document)
 ```
 
 **Реализация C:** [dumper.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fdumper.c&lang=ru#line-112)
@@ -566,7 +566,7 @@ return 0;
 **Форма вызова [`yaml_emitter_emit`](../document.lm2#L23090):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_emit(input_emitter input_event)
+document.config\libyaml\yaml_emitter_emit(input_emitter input_event)
 ```
 
 **Реализация C:** [emitter.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Femitter.c&lang=ru#line-281)
@@ -596,7 +596,7 @@ YAML_DECLARE ( int ) yaml_emitter_flush ( yaml_emitter_t * emitter )
 **Форма вызова [`yaml_emitter_flush`](../document.lm2#L23377):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_flush(input_emitter)
+document.config\libyaml\yaml_emitter_flush(input_emitter)
 ```
 
 **Реализация C:** [writer.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fwriter.c&lang=ru#line-32)
@@ -646,7 +646,7 @@ yaml_parser_set_input_file(&parser, stdin);
 **Форма вызова [`yaml_emitter_initialize`](../document.lm2#L23382):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_initialize(input_emitter)
+document.config\libyaml\yaml_emitter_initialize(input_emitter)
 ```
 
 **Реализация C:** [api.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-355)
@@ -676,7 +676,7 @@ YAML_DECLARE ( int ) yaml_emitter_open ( yaml_emitter_t * emitter )
 **Форма вызова [`yaml_emitter_open`](../document.lm2#L23387):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_open(input_emitter)
+document.config\libyaml\yaml_emitter_open(input_emitter)
 ```
 
 **Реализация C:** [dumper.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fdumper.c&lang=ru#line-62)
@@ -705,7 +705,7 @@ YAML_DECLARE ( void ) yaml_emitter_set_break ( yaml_emitter_t * emitter , yaml_b
 **Форма вызова [`yaml_emitter_set_break`](../document.lm2#L23114):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_set_break(input_emitter input_line_break)
+document.config\libyaml\yaml_emitter_set_break(input_emitter input_line_break)
 ```
 
 **Реализация C:** [api.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-572)
@@ -754,7 +754,7 @@ while (!done)
 **Форма вызова [`yaml_emitter_set_canonical`](../document.lm2#L23010):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_set_canonical(input_emitter input_canonical)
+document.config\libyaml\yaml_emitter_set_canonical(input_emitter input_canonical)
 ```
 
 **Реализация C:** [api.c:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-524)
@@ -783,7 +783,7 @@ YAML_DECLARE ( void ) yaml_emitter_set_encoding ( yaml_emitter_t * emitter , yam
 **Форма вызова [`yaml_emitter_set_encoding`](../document.lm2#L23125):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_set_encoding(input_emitter input_encoding)
+document.config\libyaml\yaml_emitter_set_encoding(input_emitter input_encoding)
 ```
 
 **Реализация C:** [api.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-511)
@@ -812,7 +812,7 @@ YAML_DECLARE ( void ) yaml_emitter_set_indent ( yaml_emitter_t * emitter , int i
 **Форма вызова [`yaml_emitter_set_indent`](../document.lm2#L23020):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_set_indent(input_emitter input_indent)
+document.config\libyaml\yaml_emitter_set_indent(input_emitter input_indent)
 ```
 
 **Реализация C:** [api.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-536)
@@ -842,7 +842,7 @@ YAML_DECLARE ( void ) yaml_emitter_set_output ( yaml_emitter_t * emitter , yaml_
 **Форма вызова [`yaml_emitter_set_output`](../document.lm2#L23103):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_set_output(input_emitter input_handler input_data)
+document.config\libyaml\yaml_emitter_set_output(input_emitter input_handler input_data)
 ```
 
 **Реализация C:** [api.c:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-495)
@@ -891,7 +891,7 @@ while (!done)
 **Форма вызова [`yaml_emitter_set_output_file`](../document.lm2#L23051):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_set_output_file(input_emitter input_file)
+document.config\libyaml\yaml_emitter_set_output_file(input_emitter input_file)
 ```
 
 **Реализация C:** [api.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-478)
@@ -922,7 +922,7 @@ YAML_DECLARE ( void ) yaml_emitter_set_output_string ( yaml_emitter_t * emitter 
 **Форма вызова [`yaml_emitter_set_output_string`](../document.lm2#L23066):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_set_output_string(input_emitter input_output input_size input_size_written)
+document.config\libyaml\yaml_emitter_set_output_string(input_emitter input_output input_size input_size_written)
 ```
 
 **Реализация C:** [api.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-457)
@@ -971,7 +971,7 @@ while (!done)
 **Форма вызова [`yaml_emitter_set_unicode`](../document.lm2#L23030):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_set_unicode(input_emitter input_unicode)
+document.config\libyaml\yaml_emitter_set_unicode(input_emitter input_unicode)
 ```
 
 **Реализация C:** [api.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-560)
@@ -1000,7 +1000,7 @@ YAML_DECLARE ( void ) yaml_emitter_set_width ( yaml_emitter_t * emitter , int wi
 **Форма вызова [`yaml_emitter_set_width`](../document.lm2#L23040):**
 
 ```lm2
-document\config\libyaml\yaml_emitter_set_width(input_emitter input_width)
+document.config\libyaml\yaml_emitter_set_width(input_emitter input_width)
 ```
 
 <a id="worked-capi_f3e7d40768469049"></a>
@@ -1010,7 +1010,7 @@ document\config\libyaml\yaml_emitter_set_width(input_emitter input_width)
 
 ```lm2
 if: settingsChanged
-    document\config\libyaml\yaml_emitter_set_width(emitter width)
+    document.config\libyaml\yaml_emitter_set_width(emitter width)
     settingsChanged := 0
 ```
 
@@ -1041,7 +1041,7 @@ YAML_DECLARE ( void ) yaml_event_delete ( yaml_event_t * event )
 **Форма вызова [`yaml_event_delete`](../document.lm2#L23423):**
 
 ```lm2
-document\config\libyaml\yaml_event_delete(input_event)
+document.config\libyaml\yaml_event_delete(input_event)
 ```
 
 **Реализация C:** [api.c:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-985)
@@ -1069,7 +1069,7 @@ YAML_DECLARE ( int ) yaml_get_max_nest_level ( void )
 **Форма вызова [`yaml_get_max_nest_level`](../document.lm2#L23333):**
 
 ```lm2
-document\config\libyaml\yaml_get_max_nest_level()
+document.config\libyaml\yaml_get_max_nest_level()
 ```
 
 **Реализация C:** [parser.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=ru#line-172)
@@ -1099,7 +1099,7 @@ YAML_DECLARE ( void ) yaml_get_version ( int * major , int * minor , int * patch
 **Форма вызова [`yaml_get_version`](../document.lm2#L23344):**
 
 ```lm2
-document\config\libyaml\yaml_get_version(input_major input_minor input_patch)
+document.config\libyaml\yaml_get_version(input_major input_minor input_patch)
 ```
 
 **Реализация C:** [api.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-19)
@@ -1127,7 +1127,7 @@ YAML_DECLARE ( const char * ) yaml_get_version_string ( void )
 **Форма вызова [`yaml_get_version_string`](../document.lm2#L23325):**
 
 ```lm2
-document\config\libyaml\yaml_get_version_string()
+document.config\libyaml\yaml_get_version_string()
 ```
 
 <a id="worked-capi_fe32af449fdb6bfb"></a>
@@ -1136,7 +1136,7 @@ document\config\libyaml\yaml_get_version_string()
 Сохраним адрес, возвращённый `yaml_get_version_string`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char document\config\libyaml\yaml_get_version_string()
+const: address :@char document.config\libyaml\yaml_get_version_string()
 hasAddress :int (address != 0)
 ```
 
@@ -1169,7 +1169,7 @@ YAML_DECLARE ( int ) yaml_mapping_end_event_initialize ( yaml_event_t * event )
 **Форма вызова [`yaml_mapping_end_event_initialize`](../document.lm2#L23405):**
 
 ```lm2
-document\config\libyaml\yaml_mapping_end_event_initialize(input_event)
+document.config\libyaml\yaml_mapping_end_event_initialize(input_event)
 ```
 
 **Реализация C:** [api.c:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-969)
@@ -1203,7 +1203,7 @@ YAML_DECLARE ( int ) yaml_mapping_start_event_initialize ( yaml_event_t * event 
 **Форма вызова [`yaml_mapping_start_event_initialize`](../document.lm2#L23183):**
 
 ```lm2
-document\config\libyaml\yaml_mapping_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
+document.config\libyaml\yaml_mapping_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
 ```
 
 **Реализация C:** [api.c:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-930)
@@ -1251,7 +1251,7 @@ parser_error:
 **Форма вызова [`yaml_parser_delete`](../document.lm2#L23441):**
 
 ```lm2
-document\config\libyaml\yaml_parser_delete(input_parser)
+document.config\libyaml\yaml_parser_delete(input_parser)
 ```
 
 **Реализация C:** [api.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-220)
@@ -1301,7 +1301,7 @@ if (!yaml_emitter_initialize(&emitter))
 **Форма вызова [`yaml_parser_initialize`](../document.lm2#L23433):**
 
 ```lm2
-document\config\libyaml\yaml_parser_initialize(input_parser)
+document.config\libyaml\yaml_parser_initialize(input_parser)
 ```
 
 **Реализация C:** [api.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-177)
@@ -1332,7 +1332,7 @@ YAML_DECLARE ( int ) yaml_parser_load ( yaml_parser_t * parser , yaml_document_t
 **Форма вызова [`yaml_parser_load`](../document.lm2#L23268):**
 
 ```lm2
-document\config\libyaml\yaml_parser_load(input_parser input_document)
+document.config\libyaml\yaml_parser_load(input_parser input_document)
 ```
 
 **Реализация C:** [loader.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Floader.c&lang=ru#line-87)
@@ -1355,22 +1355,22 @@ YamlSequence:
     return: int
     run:
         input :[]char "- red\n- blue\n\0"
-        parser :document\config\libyaml\yaml_parser_t
-        yamlDocument :document\config\libyaml\yaml_document_t
-        Standard\assert(document\config\yaml_parser_initialize(@parser))
-        document\config\yaml_parser_set_input_string(@parser, (cast: (const: @uchar) @input[0]), 13)
-        Standard\assert(document\config\yaml_parser_load(@parser, @yamlDocument))
-        root :@document\config\libyaml\yaml_node_t document\config\yaml_document_get_root_node(@yamlDocument)
+        parser :document.config\libyaml\yaml_parser_t
+        yamlDocument :document.config\libyaml\yaml_document_t
+        Standard\assert(document.config\yaml_parser_initialize(@parser))
+        document.config\yaml_parser_set_input_string(@parser, (cast: (const: @uchar) @input[0]), 13)
+        Standard\assert(document.config\yaml_parser_load(@parser, @yamlDocument))
+        root :@document.config\libyaml\yaml_node_t document.config\yaml_document_get_root_node(@yamlDocument)
         Standard\assert(root != 0 && root\type = YamlNative\YAML_SEQUENCE_NODE())
         Standard\assert(YamlNative\sequenceLength(root) = 2)
-        @document\config\libyaml\yaml_node_t:
-            first := document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[0])
-            second := document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[1])
+        @document.config\libyaml\yaml_node_t:
+            first := document.config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[0])
+            second := document.config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[1])
         Standard\assert(first\type = YamlNative\YAML_SCALAR_NODE() && second\type = YamlNative\YAML_SCALAR_NODE())
         Standard\assert(Standard\strcmp((cast: (const: @char) first\data\scalar\value), "red") = 0)
         Standard\assert(Standard\strcmp((cast: (const: @char) second\data\scalar\value), "blue") = 0)
-        document\config\yaml_document_delete(@yamlDocument)
-        document\config\yaml_parser_delete(@parser)
+        document.config\yaml_document_delete(@yamlDocument)
+        document.config\yaml_parser_delete(@parser)
         Standard\puts("YAML colors: red, blue")
         return: 0
 ```
@@ -1421,7 +1421,7 @@ while (!done)
 **Форма вызова [`yaml_parser_parse`](../document.lm2#L23280):**
 
 ```lm2
-document\config\libyaml\yaml_parser_parse(input_parser input_event)
+document.config\libyaml\yaml_parser_parse(input_parser input_event)
 ```
 
 **Реализация C:** [parser.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=ru#line-189)
@@ -1452,7 +1452,7 @@ YAML_DECLARE ( int ) yaml_parser_scan ( yaml_parser_t * parser , yaml_token_t * 
 **Форма вызова [`yaml_parser_scan`](../document.lm2#L23305):**
 
 ```lm2
-document\config\libyaml\yaml_parser_scan(input_parser input_token)
+document.config\libyaml\yaml_parser_scan(input_parser input_token)
 ```
 
 **Реализация C:** [scanner.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fscanner.c&lang=ru#line-749)
@@ -1481,7 +1481,7 @@ YAML_DECLARE ( void ) yaml_parser_set_encoding ( yaml_parser_t * parser , yaml_e
 **Форма вызова [`yaml_parser_set_encoding`](../document.lm2#L23316):**
 
 ```lm2
-document\config\libyaml\yaml_parser_set_encoding(input_parser input_encoding)
+document.config\libyaml\yaml_parser_set_encoding(input_parser input_encoding)
 ```
 
 **Реализация C:** [api.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-342)
@@ -1511,7 +1511,7 @@ YAML_DECLARE ( void ) yaml_parser_set_input ( yaml_parser_t * parser , yaml_read
 **Форма вызова [`yaml_parser_set_input`](../document.lm2#L23293):**
 
 ```lm2
-document\config\libyaml\yaml_parser_set_input(input_parser input_handler input_data)
+document.config\libyaml\yaml_parser_set_input(input_parser input_handler input_data)
 ```
 
 **Реализация C:** [api.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-326)
@@ -1560,7 +1560,7 @@ yaml_emitter_set_unicode(&emitter, unicode);
 **Форма вызова [`yaml_parser_set_input_file`](../document.lm2#L23256):**
 
 ```lm2
-document\config\libyaml\yaml_parser_set_input_file(input_parser input_file)
+document.config\libyaml\yaml_parser_set_input_file(input_parser input_file)
 ```
 
 **Реализация C:** [api.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-309)
@@ -1590,7 +1590,7 @@ YAML_DECLARE ( void ) yaml_parser_set_input_string ( yaml_parser_t * parser , co
 **Форма вызова [`yaml_parser_set_input_string`](../document.lm2#L23245):**
 
 ```lm2
-document\config\libyaml\yaml_parser_set_input_string(input_parser input_input input_size)
+document.config\libyaml\yaml_parser_set_input_string(input_parser input_input input_size)
 ```
 
 **Реализация C:** [api.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-289)
@@ -1627,7 +1627,7 @@ YAML_DECLARE ( int ) yaml_scalar_event_initialize ( yaml_event_t * event , const
 **Форма вызова [`yaml_scalar_event_initialize`](../document.lm2#L23203):**
 
 ```lm2
-document\config\libyaml\yaml_scalar_event_initialize(input_event input_anchor input_tag input_value input_length input_plain_implicit input_quoted_implicit input_style)
+document.config\libyaml\yaml_scalar_event_initialize(input_event input_anchor input_tag input_value input_length input_plain_implicit input_quoted_implicit input_style)
 ```
 
 **Реализация C:** [api.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-821)
@@ -1657,7 +1657,7 @@ YAML_DECLARE ( int ) yaml_sequence_end_event_initialize ( yaml_event_t * event )
 **Форма вызова [`yaml_sequence_end_event_initialize`](../document.lm2#L23410):**
 
 ```lm2
-document\config\libyaml\yaml_sequence_end_event_initialize(input_event)
+document.config\libyaml\yaml_sequence_end_event_initialize(input_event)
 ```
 
 **Реализация C:** [api.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-914)
@@ -1691,7 +1691,7 @@ YAML_DECLARE ( int ) yaml_sequence_start_event_initialize ( yaml_event_t * event
 **Форма вызова [`yaml_sequence_start_event_initialize`](../document.lm2#L23166):**
 
 ```lm2
-document\config\libyaml\yaml_sequence_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
+document.config\libyaml\yaml_sequence_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
 ```
 
 **Реализация C:** [api.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-875)
@@ -1719,7 +1719,7 @@ YAML_DECLARE ( void ) yaml_set_max_nest_level ( int max )
 **Форма вызова [`yaml_set_max_nest_level`](../document.lm2#L22897):**
 
 ```lm2
-document\config\libyaml\yaml_set_max_nest_level(input_max)
+document.config\libyaml\yaml_set_max_nest_level(input_max)
 ```
 
 **Реализация C:** [parser.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=ru#line-179)
@@ -1749,7 +1749,7 @@ YAML_DECLARE ( int ) yaml_stream_end_event_initialize ( yaml_event_t * event )
 **Форма вызова [`yaml_stream_end_event_initialize`](../document.lm2#L23415):**
 
 ```lm2
-document\config\libyaml\yaml_stream_end_event_initialize(input_event)
+document.config\libyaml\yaml_stream_end_event_initialize(input_event)
 ```
 
 **Реализация C:** [api.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-686)
@@ -1780,7 +1780,7 @@ YAML_DECLARE ( int ) yaml_stream_start_event_initialize ( yaml_event_t * event ,
 **Форма вызова [`yaml_stream_start_event_initialize`](../document.lm2#L23232):**
 
 ```lm2
-document\config\libyaml\yaml_stream_start_event_initialize(input_event input_encoding)
+document.config\libyaml\yaml_stream_start_event_initialize(input_event input_encoding)
 ```
 
 **Реализация C:** [api.c:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-669)
@@ -1808,7 +1808,7 @@ YAML_DECLARE ( void ) yaml_token_delete ( yaml_token_t * token )
 **Форма вызова [`yaml_token_delete`](../document.lm2#L23450):**
 
 ```lm2
-document\config\libyaml\yaml_token_delete(input_token)
+document.config\libyaml\yaml_token_delete(input_token)
 ```
 
 **Реализация C:** [api.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-584)

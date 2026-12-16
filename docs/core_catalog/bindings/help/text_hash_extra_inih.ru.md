@@ -10,11 +10,11 @@
 ```lm2
 ErrorLine:
     const: text :@char
-    handler :document\config\inih\ini_handler
+    handler :document.config\inih\ini_handler
     context :@
     return: int
     run:
-        return: document\config\inih\ini_parse_string(text handler context)
+        return: document.config\inih\ini_parse_string(text handler context)
 ```
 
 У второго заголовка отсутствует закрывающая скобка. Разборщик вернёт 2, номер первой ошибочной строки.
@@ -61,7 +61,7 @@ INI_API int ini_parse ( const char * filename , ini_handler handler , void * use
 **Форма вызова [`ini_parse`](../document.lm2#L22785):**
 
 ```lm2
-document\config\inih\ini_parse(input_filename input_handler input_user)
+document.config\inih\ini_parse(input_filename input_handler input_user)
 ```
 
 <details>
@@ -106,7 +106,7 @@ INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
 **Форма вызова [`ini_parse_file`](../document.lm2#L22856):**
 
 ```lm2
-document\config\inih\ini_parse_file(input_file input_handler input_user)
+document.config\inih\ini_parse_file(input_file input_handler input_user)
 ```
 
 <details>
@@ -148,7 +148,7 @@ INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler h
 **Форма вызова [`ini_parse_stream`](../document.lm2#L22839):**
 
 ```lm2
-document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
+document.config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
 ```
 
 <details>
@@ -189,7 +189,7 @@ INI_API int ini_parse_string ( const char * string , ini_handler handler , void 
 **Форма вызова [`ini_parse_string`](../document.lm2#L22801):**
 
 ```lm2
-document\config\inih\ini_parse_string(input_string input_handler input_user)
+document.config\inih\ini_parse_string(input_string input_handler input_user)
 ```
 
 <details>
@@ -220,9 +220,9 @@ IniSettings:
     run:
         InihNative\Settings: settings
         Standard\memset(@settings, 0, sizeof(settings))
-        Standard\assert(document\config\ini_parse_string("[sensor]\nname=north\nrate=42\n", InihNative\settingsCallback(), @settings) = 0)
+        Standard\assert(document.config\ini_parse_string("[sensor]\nname=north\nrate=42\n", InihNative\settingsCallback(), @settings) = 0)
         Standard\assert(settings\rate = 42 && Standard\strcmp(@(settings\name[0]), "north") = 0 && settings\fields = 2)
-        Standard\assert(document\config\ini_parse_string("[sensor]\ninvalid\n", InihNative\settingsCallback(), @settings) = 2)
+        Standard\assert(document.config\ini_parse_string("[sensor]\ninvalid\n", InihNative\settingsCallback(), @settings) = 2)
         Standard\puts("INI sensor north: rate 42; invalid line 2")
         return: 0
 ```
@@ -257,7 +257,7 @@ INI_API int ini_parse_string_length ( const char * string , size_t length , ini_
 **Форма вызова [`ini_parse_string_length`](../document.lm2#L22820):**
 
 ```lm2
-document\config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
+document.config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
 ```
 
 <a id="worked-capi_9e33c6ee265ffd85"></a>
@@ -267,7 +267,7 @@ document\config\inih\ini_parse_string_length(input_string input_length input_han
 
 ```lm2
 int:
-    status := document\config\inih\ini_parse_string_length(source byteCount handler context)
+    status := document.config\inih\ini_parse_string_length(source byteCount handler context)
     errorLine := 0
 if: status > 0
     errorLine := status

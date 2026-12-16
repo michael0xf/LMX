@@ -33,8 +33,8 @@ C99Help_scientific_formats_libxml2:
     ---
     Fixture:
         entry :[]char "capi_de52a96810e94fae"
-        adapter :[]char "document\\xml\\xmlStrlen"
-        call :[]char "document\\xml\\xmlStrlen"
+        adapter :[]char "document.xml\\xmlStrlen"
+        call :[]char "document.xml\\xmlStrlen"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "str"
@@ -42,10 +42,10 @@ C99Help_scientific_formats_libxml2:
     ---
     Examples:
         usage:
-            const: str :@document\xml\libxml2\xmlChar
+            const: str :@document.xml\libxml2\xmlChar
             return: int
             run:
-                return: document\xml\xmlStrlen(str)
+                return: document.xml\xmlStrlen(str)
     ---
     Tests:
         file :[]char "scientific_formats_libxml2.help.lm2"
@@ -55,10 +55,10 @@ C99Help_scientific_formats_libxml2:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Count bytes in the NUL-terminated UTF-8 string cafe with e-acute: 63 61 66 C3 A9."
         behavior:
-            const: str :@document\xml\libxml2\xmlChar
+            const: str :@document.xml\libxml2\xmlChar
             return: int
             check:
-                const: input00_00 :@document\xml\libxml2\xmlChar str
+                const: input00_00 :@document.xml\libxml2\xmlChar str
                 actual00 :int C99Help_scientific_formats_libxml2\Examples\usage\run(input00_00)
                 if: actual00 != (5)
                     return: 0

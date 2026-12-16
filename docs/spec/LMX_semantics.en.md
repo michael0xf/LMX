@@ -200,7 +200,7 @@ Array assignment `destination := source` copies elements from `source` storage t
 <a id="system-receivers"></a>
 ### Auxiliary sys methods
 
-Methods of the service family `sys.*` use a dot after the base, as in `sys.check(@S)`. Later path steps retain backslashes, for example `sys.c\layout`. The family itself is written `sys.*`. The ordinary user name “sys” has no service meaning without that form.
+Every kernel package separates its first field with one dot: `sys.check(@S)`, `math.cephes\sqrt`, `crypto.monocypher\crypto_aead_lock`. Later steps within the package retain backslashes, for example `sys.c\layout`. Import a package with `import: math.*`; use `math.*`, `sys.*`, and likewise for other packages without a continuation. An ordinary user Structure with the same name retains its own paths: `net\layers` selects a field of the local Structure `net`. One dot between an initial identifier and its first member is accepted for any identifier root: `library.member`, `library.member\child`, `import: library.*`. The known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and what it denotes.
 
 | Task | Methods and description |
 | --- | --- |

@@ -25,8 +25,8 @@
     "docs/spec/patterns/LMX_Fn_Receivers/catalog.json": "93acd2774d2979db1cfb06f4210ab6b9b0cf45a53dc8419b9500b5c02d6c071b",
     "docs/spec/patterns/LMX_Fn_Receivers/value_symbols.json": "6588ca89e3d01644dd905afc93c8b1f00e9118d642aa9fceda2cee4ba093a8b8",
     "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx": "73a917a494ea61b2bd4d50bf931a9def84a8c73712e4f27207f733301b45554e",
-    "docs/spec/LMX_semantics.en.md": "0c5c04a9644ffd531a4159ca906c985750b5ecaf1145f8b4a88208b5d77e8286",
+    "docs/spec/LMX_semantics.en.md": "48090fed0ae4fc76288472cb6320a854e391d65dd1a0c0d7c7730e5f2f07cd3c",
     "docs/spec/OPERATION_FORMS.md": "afa0af7007edae45db9becb257ed12f8bcceae44b9e94ca5b747bce486e35703",
-    "docs/spec/L2_spec_en.md": "7d9493b0ae223268408c90ee6cb05b940e3950bf44832daec8c761fb2044ee2a"
+    "docs/spec/L2_spec_en.md": "0adf1f6c17ebc8a7ef21e8bac28da2c814a4e52676ba039ee7a43fa901e646c8"
   }
 }

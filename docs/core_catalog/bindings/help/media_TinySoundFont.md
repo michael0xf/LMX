@@ -10,10 +10,10 @@ Playback needs a list of MIDI events. Ask TinyMidiLoader to read one from a buff
 ```lm2
 ReadMidiHeader:
     const: data :@
-    return: @audio\TinySoundFont\TMLDEF_tml_message
+    return: @audio.TinySoundFont\TMLDEF_tml_message
     run:
         length :int 14
-        return: audio\TinySoundFont\tml_load_memory(data length)
+        return: audio.TinySoundFont\tml_load_memory(data length)
 ```
 
 The initial `MThd` marker is missing, so the loader returns a null pointer. There are no events to play.
@@ -58,7 +58,7 @@ TMLDEF void tml_free ( tml_message * f )
 **Call shape [`tml_free`](../audio.lm2#L652):**
 
 ```lm2
-audio\TinySoundFont\tml_free(input_f)
+audio.TinySoundFont\tml_free(input_f)
 ```
 
 **Implementation in header:** [tml.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-522) · [LMX adapter: audio.lm2:646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-646)
@@ -95,7 +95,7 @@ TMLDEF int tml_get_info ( tml_message * first_message , int * used_channels , in
 **Call shape [`tml_get_info`](../audio.lm2#L199):**
 
 ```lm2
-audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
+audio.TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
 ```
 
 **Implementation in header:** [tml.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-491) · [LMX adapter: audio.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-184)
@@ -127,7 +127,7 @@ TMLDEF int tml_get_tempo_value ( tml_message * set_tempo_message )
 **Call shape [`tml_get_tempo_value`](../audio.lm2#L663):**
 
 ```lm2
-audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
+audio.TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
 ```
 
 **Implementation in header:** [tml.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-514) · [LMX adapter: audio.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-656)
@@ -159,7 +159,7 @@ TMLDEF tml_message * tml_load ( struct tml_stream * stream )
 **Call shape [`tml_load`](../audio.lm2#L619):**
 
 ```lm2
-audio\TinySoundFont\tml_load(input_stream)
+audio.TinySoundFont\tml_load(input_stream)
 ```
 
 **Implementation in header:** [tml.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-384) · [LMX adapter: audio.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-613)
@@ -191,7 +191,7 @@ TMLDEF tml_message * tml_load_filename ( const char * filename )
 **Call shape [`tml_load_filename`](../audio.lm2#L104):**
 
 ```lm2
-audio\TinySoundFont\tml_load_filename(input_filename)
+audio.TinySoundFont\tml_load_filename(input_filename)
 ```
 
 <a id="worked-capi_c493c7a42dd2b68f"></a>
@@ -200,7 +200,7 @@ audio\TinySoundFont\tml_load_filename(input_filename)
 Save the address returned by `tml_load_filename` and check it before accessing the data.
 
 ```lm2
-address :@audio\TinySoundFont\TMLDEF_tml_message audio\TinySoundFont\tml_load_filename(filename)
+address :@audio.TinySoundFont\TMLDEF_tml_message audio.TinySoundFont\tml_load_filename(filename)
 hasAddress :int (address != 0)
 ```
 
@@ -236,7 +236,7 @@ TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )
 **Call shape [`tml_load_memory`](../audio.lm2#L127):**
 
 ```lm2
-audio\TinySoundFont\tml_load_memory(input_buffer input_size)
+audio.TinySoundFont\tml_load_memory(input_buffer input_size)
 ```
 
 **Implementation in header:** [tml.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-229) · [LMX adapter: audio.lm2:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-119)
@@ -259,7 +259,7 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsMidiNoteDuration:
     return: int
     run:
-        first :@audio\TinySoundFont\tml_message audio\TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
+        first :@audio.TinySoundFont\tml_message audio.TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
         Standard\assert(first != 0 && first\type = TinySoundFontNative\TML_NOTE_ON() && first\time = 0)
         Standard\assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
         Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative\TML_NOTE_OFF() && first\next\time = 500)
@@ -271,9 +271,9 @@ MoreSystemsMidiNoteDuration:
         uint:
             start := 99
             duration := 0
-        Standard\assert(audio\TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
+        Standard\assert(audio.TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
         Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
-        audio\TinySoundFont\tml_free(first)
+        audio.TinySoundFont\tml_free(first)
         Standard\puts("MIDI: note 60 lasts 500 ms")
         return: 0
 ```
@@ -303,7 +303,7 @@ TMLDEF tml_message * tml_load_tsf_stream ( struct tsf_stream * stream )
 **Call shape [`tml_load_tsf_stream`](../audio.lm2#L630):**
 
 ```lm2
-audio\TinySoundFont\tml_load_tsf_stream(input_stream)
+audio.TinySoundFont\tml_load_tsf_stream(input_stream)
 ```
 
 **Implementation in header:** [tml.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-486) · [LMX adapter: audio.lm2:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-624)
@@ -335,7 +335,7 @@ TSFDEF int tsf_active_voice_count ( tsf * f )
 **Call shape [`tsf_active_voice_count`](../audio.lm2#L674):**
 
 ```lm2
-audio\TinySoundFont\tsf_active_voice_count(input_f)
+audio.TinySoundFont\tsf_active_voice_count(input_f)
 ```
 
 **Implementation in header:** [tsf.h:1702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1702) · [LMX adapter: audio.lm2:668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-668)
@@ -369,7 +369,7 @@ TSFDEF const char * tsf_bank_get_presetname ( const tsf * f , int bank , int pre
 **Call shape [`tsf_bank_get_presetname`](../audio.lm2#L179):**
 
 ```lm2
-audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
+audio.TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
 ```
 
 **Implementation in header:** [tsf.h:1523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1523) · [LMX adapter: audio.lm2:170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-170)
@@ -402,7 +402,7 @@ TSFDEF int tsf_bank_note_off ( tsf * f , int bank , int preset_number , int key 
 **Call shape [`tsf_bank_note_off`](../audio.lm2#L500):**
 
 ```lm2
-audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
+audio.TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
 ```
 
 **Implementation in header:** [tsf.h:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1687) · [LMX adapter: audio.lm2:491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-491)
@@ -436,7 +436,7 @@ TSFDEF int tsf_bank_note_on ( tsf * f , int bank , int preset_number , int key ,
 **Call shape [`tsf_bank_note_on`](../audio.lm2#L558):**
 
 ```lm2
-audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
+audio.TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
 ```
 
 **Implementation in header:** [tsf.h:1660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1660) · [LMX adapter: audio.lm2:547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-547)
@@ -467,7 +467,7 @@ TSFDEF float tsf_channel_get_pan ( tsf * f , int channel )
 **Call shape [`tsf_channel_get_pan`](../audio.lm2#L242):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
+audio.TinySoundFont\tsf_channel_get_pan(input_f input_channel)
 ```
 
 **Implementation in header:** [tsf.h:2050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2050) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
@@ -498,7 +498,7 @@ TSFDEF float tsf_channel_get_pitchrange ( tsf * f , int channel )
 **Call shape [`tsf_channel_get_pitchrange`](../audio.lm2#L248):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
+audio.TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
 ```
 
 **Implementation in header:** [tsf.h:2065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2065) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
@@ -529,7 +529,7 @@ TSFDEF int tsf_channel_get_pitchwheel ( tsf * f , int channel )
 **Call shape [`tsf_channel_get_pitchwheel`](../audio.lm2#L271):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
+audio.TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
 ```
 
 **Implementation in header:** [tsf.h:2060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2060) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
@@ -560,7 +560,7 @@ TSFDEF int tsf_channel_get_preset_bank ( tsf * f , int channel )
 **Call shape [`tsf_channel_get_preset_bank`](../audio.lm2#L277):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
+audio.TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
 ```
 
 **Implementation in header:** [tsf.h:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2040) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
@@ -593,7 +593,7 @@ TSFDEF int tsf_channel_get_preset_index ( tsf * f , int channel )
 **Call shape [`tsf_channel_get_preset_index`](../audio.lm2#L284):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
+audio.TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
 ```
 
 **Implementation in header:** [tsf.h:2035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2035) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
@@ -624,7 +624,7 @@ TSFDEF int tsf_channel_get_preset_number ( tsf * f , int channel )
 **Call shape [`tsf_channel_get_preset_number`](../audio.lm2#L290):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
+audio.TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
 ```
 
 **Implementation in header:** [tsf.h:2045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2045) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
@@ -655,7 +655,7 @@ TSFDEF float tsf_channel_get_tuning ( tsf * f , int channel )
 **Call shape [`tsf_channel_get_tuning`](../audio.lm2#L254):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
+audio.TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
 ```
 
 **Implementation in header:** [tsf.h:2070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2070) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
@@ -686,7 +686,7 @@ TSFDEF float tsf_channel_get_volume ( tsf * f , int channel )
 **Call shape [`tsf_channel_get_volume`](../audio.lm2#L260):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
+audio.TinySoundFont\tsf_channel_get_volume(input_f input_channel)
 ```
 
 **Implementation in header:** [tsf.h:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2055) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
@@ -719,7 +719,7 @@ TSFDEF int tsf_channel_midi_control ( tsf * f , int channel , int controller , i
 **Call shape [`tsf_channel_midi_control`](../audio.lm2#L526):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
+audio.TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
 ```
 
 **Implementation in header:** [tsf.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1985) · [LMX adapter: audio.lm2:517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-517)
@@ -751,7 +751,7 @@ TSFDEF void tsf_channel_note_off ( tsf * f , int channel , int key )
 **Call shape [`tsf_channel_note_off`](../audio.lm2#L411):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
+audio.TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
 ```
 
 **Implementation in header:** [tsf.h:1943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1943) · [LMX adapter: audio.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-403)
@@ -782,7 +782,7 @@ TSFDEF void tsf_channel_note_off_all ( tsf * f , int channel )
 **Call shape [`tsf_channel_note_off_all`](../audio.lm2#L301):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
+audio.TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
 ```
 
 **Implementation in header:** [tsf.h:1968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1968) · [LMX adapter: audio.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-294)
@@ -817,7 +817,7 @@ TSFDEF int tsf_channel_note_on ( tsf * f , int channel , int key , float vel )
 **Call shape [`tsf_channel_note_on`](../audio.lm2#L469):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
+audio.TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
 ```
 
 **Implementation in header:** [tsf.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1931) · [LMX adapter: audio.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-457)
@@ -849,7 +849,7 @@ TSFDEF int tsf_channel_set_bank ( tsf * f , int channel , int bank )
 **Call shape [`tsf_channel_set_bank`](../audio.lm2#L387):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
+audio.TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
 ```
 
 **Implementation in header:** [tsf.h:1834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1834) · [LMX adapter: audio.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-379)
@@ -882,7 +882,7 @@ TSFDEF int tsf_channel_set_bank_preset ( tsf * f , int channel , int bank , int 
 **Call shape [`tsf_channel_set_bank_preset`](../audio.lm2#L513):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
+audio.TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
 ```
 
 **Implementation in header:** [tsf.h:1842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1842) · [LMX adapter: audio.lm2:504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-504)
@@ -914,7 +914,7 @@ TSFDEF int tsf_channel_set_pan ( tsf * f , int channel , float pan )
 **Call shape [`tsf_channel_set_pan`](../audio.lm2#L335):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
+audio.TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
 ```
 
 **Implementation in header:** [tsf.h:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1854) · [LMX adapter: audio.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-326)
@@ -946,7 +946,7 @@ TSFDEF int tsf_channel_set_pitchrange ( tsf * f , int channel , float pitch_rang
 **Call shape [`tsf_channel_set_pitchrange`](../audio.lm2#L348):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
+audio.TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
 ```
 
 **Implementation in header:** [tsf.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1895) · [LMX adapter: audio.lm2:339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-339)
@@ -978,7 +978,7 @@ TSFDEF int tsf_channel_set_pitchwheel ( tsf * f , int channel , int pitch_wheel 
 **Call shape [`tsf_channel_set_pitchwheel`](../audio.lm2#L423):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
+audio.TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
 ```
 
 **Implementation in header:** [tsf.h:1885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1885) · [LMX adapter: audio.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-415)
@@ -1012,7 +1012,7 @@ TSFDEF int tsf_channel_set_presetindex ( tsf * f , int channel , int preset_inde
 **Call shape [`tsf_channel_set_presetindex`](../audio.lm2#L439):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
+audio.TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
 ```
 
 <details>
@@ -1052,7 +1052,7 @@ TSFDEF int tsf_channel_set_presetnumber ( tsf * f , int channel , int preset_num
 **Call shape [`tsf_channel_set_presetnumber`](../audio.lm2#L542):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
+audio.TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
 ```
 
 **Implementation in header:** [tsf.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1812) · [LMX adapter: audio.lm2:531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-531)
@@ -1084,7 +1084,7 @@ TSFDEF int tsf_channel_set_sustain ( tsf * f , int channel , int flag_sustain )
 **Call shape [`tsf_channel_set_sustain`](../audio.lm2#L399):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
+audio.TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
 ```
 
 **Implementation in header:** [tsf.h:1915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1915) · [LMX adapter: audio.lm2:391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-391)
@@ -1116,7 +1116,7 @@ TSFDEF int tsf_channel_set_tuning ( tsf * f , int channel , float tuning )
 **Call shape [`tsf_channel_set_tuning`](../audio.lm2#L361):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
+audio.TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
 ```
 
 **Implementation in header:** [tsf.h:1905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1905) · [LMX adapter: audio.lm2:352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-352)
@@ -1148,7 +1148,7 @@ TSFDEF int tsf_channel_set_volume ( tsf * f , int channel , float volume )
 **Call shape [`tsf_channel_set_volume`](../audio.lm2#L374):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
+audio.TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
 ```
 
 **Implementation in header:** [tsf.h:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1871) · [LMX adapter: audio.lm2:365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-365)
@@ -1179,7 +1179,7 @@ TSFDEF void tsf_channel_sounds_off_all ( tsf * f , int channel )
 **Call shape [`tsf_channel_sounds_off_all`](../audio.lm2#L307):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
+audio.TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
 ```
 
 **Implementation in header:** [tsf.h:1977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1977) · [LMX adapter: audio.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-294)
@@ -1211,7 +1211,7 @@ TSFDEF void tsf_close ( tsf * f )
 **Call shape [`tsf_close`](../audio.lm2#L684):**
 
 ```lm2
-audio\TinySoundFont\tsf_close(input_f)
+audio.TinySoundFont\tsf_close(input_f)
 ```
 
 **Implementation in header:** [tsf.h:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1478) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
@@ -1243,7 +1243,7 @@ TSFDEF tsf * tsf_copy ( tsf * f )
 **Call shape [`tsf_copy`](../audio.lm2#L708):**
 
 ```lm2
-audio\TinySoundFont\tsf_copy(input_f)
+audio.TinySoundFont\tsf_copy(input_f)
 ```
 
 **Implementation in header:** [tsf.h:1458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1458) · [LMX adapter: audio.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-700)
@@ -1275,7 +1275,7 @@ TSFDEF int tsf_get_presetcount ( const tsf * f )
 **Call shape [`tsf_get_presetcount`](../audio.lm2#L608):**
 
 ```lm2
-audio\TinySoundFont\tsf_get_presetcount(input_f)
+audio.TinySoundFont\tsf_get_presetcount(input_f)
 ```
 
 <a id="worked-capi_1c8aa7870cef8a56"></a>
@@ -1285,10 +1285,10 @@ Collect the inputs of `tsf_get_presetcount` in one method description.
 
 ```lm2
 ReadTsfGetPresetcount:
-    const: f :@audio\TinySoundFont\tsf
-    return: audio\TinySoundFont\TSFDEF_int
+    const: f :@audio.TinySoundFont\tsf
+    return: audio.TinySoundFont\TSFDEF_int
     run:
-        return: audio\TinySoundFont\tsf_get_presetcount(f)
+        return: audio.TinySoundFont\tsf_get_presetcount(f)
 ```
 
 Calling `run` yields a `TSFDEF_int` value that another method of the same input type can receive.
@@ -1324,7 +1324,7 @@ TSFDEF int tsf_get_presetindex ( const tsf * f , int bank , int preset_number )
 **Call shape [`tsf_get_presetindex`](../audio.lm2#L166):**
 
 ```lm2
-audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
+audio.TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
 ```
 
 **Implementation in header:** [tsf.h:1503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1503) · [LMX adapter: audio.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-157)
@@ -1357,7 +1357,7 @@ TSFDEF const char * tsf_get_presetname ( const tsf * f , int preset_index )
 **Call shape [`tsf_get_presetname`](../audio.lm2#L152):**
 
 ```lm2
-audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
+audio.TinySoundFont\tsf_get_presetname(input_f input_preset_index)
 ```
 
 **Implementation in header:** [tsf.h:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1518) · [LMX adapter: audio.lm2:144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-144)
@@ -1389,7 +1389,7 @@ TSFDEF tsf * tsf_load ( struct tsf_stream * stream )
 **Call shape [`tsf_load`](../audio.lm2#L641):**
 
 ```lm2
-audio\TinySoundFont\tsf_load(input_stream)
+audio.TinySoundFont\tsf_load(input_stream)
 ```
 
 **Implementation in header:** [tsf.h:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1361) · [LMX adapter: audio.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-634)
@@ -1421,7 +1421,7 @@ TSFDEF tsf * tsf_load_filename ( const char * filename )
 **Call shape [`tsf_load_filename`](../audio.lm2#L114):**
 
 ```lm2
-audio\TinySoundFont\tsf_load_filename(input_filename)
+audio.TinySoundFont\tsf_load_filename(input_filename)
 ```
 
 **Implementation in header:** [tsf.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-351) · [LMX adapter: audio.lm2:108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-108)
@@ -1454,7 +1454,7 @@ TSFDEF tsf * tsf_load_memory ( const void * buffer , int size )
 **Call shape [`tsf_load_memory`](../audio.lm2#L139):**
 
 ```lm2
-audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
+audio.TinySoundFont\tsf_load_memory(input_buffer input_size)
 ```
 
 **Implementation in header:** [tsf.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-375) · [LMX adapter: audio.lm2:131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-131)
@@ -1488,7 +1488,7 @@ TSFDEF void tsf_note_off ( tsf * f , int preset_index , int key )
 **Call shape [`tsf_note_off`](../audio.lm2#L452):**
 
 ```lm2
-audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
+audio.TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
 ```
 
 **Implementation in header:** [tsf.h:1667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1667) · [LMX adapter: audio.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-443)
@@ -1520,7 +1520,7 @@ TSFDEF void tsf_note_off_all ( tsf * f )
 **Call shape [`tsf_note_off_all`](../audio.lm2#L690):**
 
 ```lm2
-audio\TinySoundFont\tsf_note_off_all(input_f)
+audio.TinySoundFont\tsf_note_off_all(input_f)
 ```
 
 **Implementation in header:** [tsf.h:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1695) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
@@ -1555,7 +1555,7 @@ TSFDEF int tsf_note_on ( tsf * f , int preset_index , int key , float vel )
 **Call shape [`tsf_note_on`](../audio.lm2#L486):**
 
 ```lm2
-audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
+audio.TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
 ```
 
 **Implementation in header:** [tsf.h:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1553) · [LMX adapter: audio.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-473)
@@ -1588,7 +1588,7 @@ TSFDEF void tsf_render_float ( tsf * f , float * buffer , int samples , int flag
 **Call shape [`tsf_render_float`](../audio.lm2#L577):**
 
 ```lm2
-audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
+audio.TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
 ```
 
 **Implementation in header:** [tsf.h:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1738) · [LMX adapter: audio.lm2:563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-563)
@@ -1623,7 +1623,7 @@ TSFDEF void tsf_render_short ( tsf * f , short * buffer , int samples , int flag
 **Call shape [`tsf_render_short`](../audio.lm2#L597):**
 
 ```lm2
-audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
+audio.TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
 ```
 
 **Implementation in header:** [tsf.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1710) · [LMX adapter: audio.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-582)
@@ -1655,7 +1655,7 @@ TSFDEF void tsf_reset ( tsf * f )
 **Call shape [`tsf_reset`](../audio.lm2#L696):**
 
 ```lm2
-audio\TinySoundFont\tsf_reset(input_f)
+audio.TinySoundFont\tsf_reset(input_f)
 ```
 
 **Implementation in header:** [tsf.h:1494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1494) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
@@ -1688,7 +1688,7 @@ TSFDEF int tsf_set_max_voices ( tsf * f , int max_voices )
 **Call shape [`tsf_set_max_voices`](../audio.lm2#L321):**
 
 ```lm2
-audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
+audio.TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
 ```
 
 **Implementation in header:** [tsf.h:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1540) · [LMX adapter: audio.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-311)
@@ -1723,7 +1723,7 @@ TSFDEF void tsf_set_output ( tsf * f , enum TSFOutputMode outputmode , int sampl
 **Call shape [`tsf_set_output`](../audio.lm2#L217):**
 
 ```lm2
-audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
+audio.TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
 ```
 
 <details>
@@ -1785,7 +1785,7 @@ TSFDEF void tsf_set_volume ( tsf * f , float global_gain )
 **Call shape [`tsf_set_volume`](../audio.lm2#L230):**
 
 ```lm2
-audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)
+audio.TinySoundFont\tsf_set_volume(input_f input_global_gain)
 ```
 
 **Implementation in header:** [tsf.h:1535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1535) · [LMX adapter: audio.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-222)

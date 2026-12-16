@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/bundles_extra_cute_sync.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\thread](../bindings/os.lm2#L10560).
+Адаптеры: [os.thread](../bindings/os.lm2#L10560).
 
 Версия: `1.02`.
 Записей: **54**; кандидатов вызова: **42**; scalar prototypes: **0**.
 
-Пакеты: `os\thread`.
+Пакеты: `os.thread`.
 CMake: `LMX::cute_sync`.
 
 | Категория | Записи |

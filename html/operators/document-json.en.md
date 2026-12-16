@@ -6,7 +6,7 @@ JSON data — the cJSON, Jansson, jsmn and netCDF libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\json`.
+Group: `document.json`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -39,14 +39,14 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 | `value`, `input`, `text`, `len`, `buffer_length`, `require_null_terminated`, `return_parse_end`, `js` | JSON text and its length; return_parse_end receives the stopping position, and require_null_terminated requires string termination after JSON. Jsmn uses parser and a supplied tokens array of num_tokens entries. |
 | `flags`, `error`, `buffer`, `buflen`, `callback`, `data`, `path` | Parse/output mode, diagnostic error and a text buffer or callback. A Jansson callback receives user data; output/textp receives allocated text where specified. |
 
-- [`document\json\NCJparse`](../../docs/core_catalog/bindings/document.lm2#L65451)
+- [`document.json\NCJparse`](../../docs/core_catalog/bindings/document.lm2#L65451)
 
   Parse a string to NCjson
 
   **Call shape [`NCJparse`](../../docs/core_catalog/bindings/document.lm2#L65451):**
 
   ```lm2
-  document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
+  document.json\netcdf\NCJparse(input_text input_flags input_jsonp)
   ```
 
   **C implementation:** [ncjson.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-143)
@@ -59,14 +59,14 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L65720)
+- [`document.json\NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L65720)
 
   Parse a counted string to NCjson
 
   **Call shape [`NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L65720):**
 
   ```lm2
-  document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
+  document.json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
   ```
 
   **C implementation:** [ncjson.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-150)
@@ -79,14 +79,14 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\Parse`](../../docs/core_catalog/bindings/document.lm2#L63291)
+- [`document.json\Parse`](../../docs/core_catalog/bindings/document.lm2#L63291)
 
   Supply a block of JSON, and this returns a cJSON object you can interrogate.
 
   **Call shape [`cJSON_Parse`](../../docs/core_catalog/bindings/document.lm2#L63291):**
 
   ```lm2
-  document\json\cjson\Parse(input_value)
+  document.json\cjson\Parse(input_value)
   ```
 
   **C implementation:** [cJSON.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1222)
@@ -99,12 +99,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\json\ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L63533)
+- [`document.json\ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L63533)
 
   **Call shape [`cJSON_ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L63533):**
 
   ```lm2
-  document\json\cjson\ParseWithLength(input_value input_buffer_length)
+  document.json\cjson\ParseWithLength(input_value input_buffer_length)
   ```
 
   <a id="worked-capi_38d234b288ea6b0c"></a>
@@ -113,7 +113,7 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
   Save the address returned by `ParseWithLength` and check it before accessing the data.
 
   ```lm2
-  address :@document\json\cjson\cJSON document\json\cjson\ParseWithLength(givenValue buffer_length)
+  address :@document.json\cjson\cJSON document.json\cjson\ParseWithLength(givenValue buffer_length)
   hasAddress :int (address != 0)
   ```
 
@@ -129,12 +129,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\json\ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L63551)
+- [`document.json\ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L63551)
 
   **Call shape [`cJSON_ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L63551):**
 
   ```lm2
-  document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
+  document.json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
   ```
 
   **C implementation:** [cJSON.c:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1142)
@@ -147,14 +147,14 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\json\ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L63509)
+- [`document.json\ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L63509)
 
   If you supply a ptr in return_parse_end and parsing fails, then return_parse_end will contain a pointer to the error so will match cJSON_GetErrorPtr().
 
   **Call shape [`cJSON_ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L63509):**
 
   ```lm2
-  document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
+  document.json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
   ```
 
   **C implementation:** [cJSON.c:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1126)
@@ -167,14 +167,14 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\json\jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L65390)
+- [`document.json\jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L65390)
 
   Run JSON parser. It parses a JSON data string into and array of tokens, each describing a single JSON object.
 
   **Call shape [`jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L65390):**
 
   ```lm2
-  document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
+  document.json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
   ```
 
   **Implementation in header:** [jsmn.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-265) · [LMX adapter: document.lm2:65376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65376)
@@ -202,12 +202,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
       run:
           inputBytes :[]char "{\"ok\":true,\"n\":7}\0"
           const: input :@char @inputBytes[0]
-          parser :document\json\jsmn\jsmn_parser
-          tokens :@document\json\jsmn\jsmntok_t Standard\malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
+          parser :document.json\jsmn\jsmn_parser
+          tokens :@document.json\jsmn\jsmntok_t Standard\malloc(8 * sizeof(document.json\jsmn\jsmntok_t))
           Standard\assert(tokens != 0)
-          document\json\jsmn_init(@parser)
-          Standard\assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative\JSMN_ERROR_PART())
-          count :int document\json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
+          document.json\jsmn_init(@parser)
+          Standard\assert(document.json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative\JSMN_ERROR_PART())
+          count :int document.json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
           Standard\assert(count = 5)
           Standard\free(tokens)
           Standard\assert(count = 5)
@@ -219,12 +219,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.lm3&lang=en&ref=main#line-1)
 
-- [`document\json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L64322)
+- [`document.json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L64322)
 
   **Call shape [`json_load_callback`](../../docs/core_catalog/bindings/document.lm2#L64322):**
 
   ```lm2
-  document\json\jansson\load_callback(input_callback input_data input_flags input_error)
+  document.json\jansson\load_callback(input_callback input_data input_flags input_error)
   ```
 
   **C implementation:** [load.c:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-1081)
@@ -237,12 +237,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\json\load_file`](../../docs/core_catalog/bindings/document.lm2#L64261)
+- [`document.json\load_file`](../../docs/core_catalog/bindings/document.lm2#L64261)
 
   **Call shape [`json_load_file`](../../docs/core_catalog/bindings/document.lm2#L64261):**
 
   ```lm2
-  document\json\jansson\load_file(input_path input_flags input_error)
+  document.json\jansson\load_file(input_path input_flags input_error)
   ```
 
   **C implementation:** [load.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-1031)
@@ -255,12 +255,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\json\loadb`](../../docs/core_catalog/bindings/document.lm2#L64277)
+- [`document.json\loadb`](../../docs/core_catalog/bindings/document.lm2#L64277)
 
   **Call shape [`json_loadb`](../../docs/core_catalog/bindings/document.lm2#L64277):**
 
   ```lm2
-  document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
+  document.json\jansson\loadb(input_buffer input_buflen input_flags input_error)
   ```
 
   **C implementation:** [load.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-943)
@@ -273,12 +273,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\json\loadf`](../../docs/core_catalog/bindings/document.lm2#L64361)
+- [`document.json\loadf`](../../docs/core_catalog/bindings/document.lm2#L64361)
 
   **Call shape [`json_loadf`](../../docs/core_catalog/bindings/document.lm2#L64361):**
 
   ```lm2
-  document\json\jansson\loadf(input_input input_flags input_error)
+  document.json\jansson\loadf(input_input input_flags input_error)
   ```
 
   **C implementation:** [load.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-968)
@@ -291,12 +291,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\json\loadfd`](../../docs/core_catalog/bindings/document.lm2#L64304)
+- [`document.json\loadfd`](../../docs/core_catalog/bindings/document.lm2#L64304)
 
   **Call shape [`json_loadfd`](../../docs/core_catalog/bindings/document.lm2#L64304):**
 
   ```lm2
-  document\json\jansson\loadfd(input_input input_flags input_error)
+  document.json\jansson\loadfd(input_input input_flags input_error)
   ```
 
   **C implementation:** [load.c:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-1003)
@@ -309,12 +309,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\json\loads`](../../docs/core_catalog/bindings/document.lm2#L64247)
+- [`document.json\loads`](../../docs/core_catalog/bindings/document.lm2#L64247)
 
   **Call shape [`json_loads`](../../docs/core_catalog/bindings/document.lm2#L64247):**
 
   ```lm2
-  document\json\jansson\loads(input_input input_flags input_error)
+  document.json\jansson\loads(input_input input_flags input_error)
   ```
 
   **C implementation:** [load.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-902)
@@ -345,16 +345,16 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
               validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
               nameKey := "name\0"
               countKey := "count\0"
-          invalid :@document\json\jansson\json_t document\json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+          invalid :@document.json\jansson\json_t document.json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
           Standard\assert(invalid = 0)
-          root :@document\json\jansson\json_t document\json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+          root :@document.json\jansson\json_t document.json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
           Standard\assert(root != 0)
-          const: name :@char document\json\string_value(document\json\object_get(root, @nameKey[0]))
+          const: name :@char document.json\string_value(document.json\object_get(root, @nameKey[0]))
           Standard\assert(name != 0 && Standard\strcmp(name, "α") = 0)
-          Standard\assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
+          Standard\assert(document.json\integer_value(document.json\object_get(root, @countKey[0])) = 42)
           Standard\assert(Standard\strcmp(name "α") = 0)
           Standard\puts("decoded name: α")
-          document\json\decref(root)
+          document.json\decref(root)
           return: 0
   ```
 
@@ -369,14 +369,14 @@ Initialize the parser with `jsmn_init`. The object `{"a":1}` occupies seven byte
 
 ```lm2
 ReadJsonObject:
-    parser :@document\json\jsmn\jsmn_parser
+    parser :@document.json\jsmn\jsmn_parser
     const: json :@char
-    tokens :@document\json\jsmn\jsmntok_t
+    tokens :@document.json\jsmn\jsmntok_t
     return: int
     run:
         const: length :size_t 7
         const: capacity :uint 3
-        return: document\json\jsmn\jsmn_parse(parser json length tokens capacity)
+        return: document.json\jsmn\jsmn_parse(parser json length tokens capacity)
 ```
 
 Result 3 means the object, key `a` and number 1 all fit. Token offsets refer to the input text, so keep it while reading the values.
@@ -400,14 +400,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 | `name`, `key`, `string`, `key_len` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `number`, `boolean`, `raw` | A scalar, source text or value array used to create JSON. In NCJ, sort denotes the JSON node kind. |
 
-- [`document\json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63164)
+- [`document.json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63164)
 
   Sorts the members of the object into alphabetical order.
 
   **Call shape [`cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63164):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_SortObject(input_object)
+  document.json\cjson\cJSONUtils_SortObject(input_object)
   ```
 
   **C implementation:** [cJSON_Utils.c:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1311)
@@ -420,12 +420,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63363)
+- [`document.json\AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63363)
 
   **Call shape [`cJSON_AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63363):**
 
   ```lm2
-  document\json\cjson\AddArrayToObject(input_object input_name)
+  document.json\cjson\AddArrayToObject(input_object input_name)
   ```
 
   **C implementation:** [cJSON.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2231)
@@ -438,12 +438,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63403)
+- [`document.json\AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63403)
 
   **Call shape [`cJSON_AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63403):**
 
   ```lm2
-  document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
+  document.json\cjson\AddBoolToObject(input_object input_name input_boolean)
   ```
 
   **C implementation:** [cJSON.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2171)
@@ -456,7 +456,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63369)
+- [`document.json\AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63369)
 
   **Upstream usage excerpt:**
 
@@ -481,7 +481,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   **Call shape [`cJSON_AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63369):**
 
   ```lm2
-  document\json\cjson\AddFalseToObject(input_object input_name)
+  document.json\cjson\AddFalseToObject(input_object input_name)
   ```
 
   **C implementation:** [cJSON.c:2159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2159)
@@ -494,12 +494,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L63681)
+- [`document.json\AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L63681)
 
   **Call shape [`cJSON_AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L63681):**
 
   ```lm2
-  document\json\cjson\AddItemReferenceToObject(input_object input_string input_item)
+  document.json\cjson\AddItemReferenceToObject(input_object input_string input_item)
   ```
 
   **C implementation:** [cJSON.c:2125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2125)
@@ -512,7 +512,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L63688)
+- [`document.json\AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L63688)
 
   **Upstream usage excerpt:**
 
@@ -537,7 +537,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   **Call shape [`cJSON_AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L63688):**
 
   ```lm2
-  document\json\cjson\AddItemToObject(input_object input_string input_item)
+  document.json\cjson\AddItemToObject(input_object input_string input_item)
   ```
 
   **C implementation:** [cJSON.c:2104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2104)
@@ -550,14 +550,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L63698)
+- [`document.json\AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L63698)
 
   Use this when string is definitely const (i.e. a literal, or as good as), and will definitely survive the cJSON object. WARNING: When this function was used, make sure to always check that (item->type & cJSON_StringIsConst) is zero before writing to `item->string`
 
   **Call shape [`cJSON_AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L63698):**
 
   ```lm2
-  document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
+  document.json\cjson\AddItemToObjectCS(input_object input_string input_item)
   ```
 
   **C implementation:** [cJSON.c:2110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2110)
@@ -570,14 +570,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63377)
+- [`document.json\AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63377)
 
   Helper functions for creating and adding items to an object at the same time. They return the added item or NULL on failure.
 
   **Call shape [`cJSON_AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63377):**
 
   ```lm2
-  document\json\cjson\AddNullToObject(input_object input_name)
+  document.json\cjson\AddNullToObject(input_object input_name)
   ```
 
   **C implementation:** [cJSON.c:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2135)
@@ -590,7 +590,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L63457)
+- [`document.json\AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L63457)
 
   **Upstream usage excerpt:**
 
@@ -615,7 +615,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   **Call shape [`cJSON_AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L63457):**
 
   ```lm2
-  document\json\cjson\AddNumberToObject(input_object input_name input_number)
+  document.json\cjson\AddNumberToObject(input_object input_name input_number)
   ```
 
   <a id="worked-capi_baa5a20a052977bd"></a>
@@ -624,7 +624,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   Save the address returned by `AddNumberToObject` and check it before accessing the data.
 
   ```lm2
-  address :@document\json\cjson\cJSON document\json\cjson\AddNumberToObject(object name number)
+  address :@document.json\cjson\cJSON document.json\cjson\AddNumberToObject(object name number)
   hasAddress :int (address != 0)
   ```
 
@@ -640,12 +640,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63383)
+- [`document.json\AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63383)
 
   **Call shape [`cJSON_AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63383):**
 
   ```lm2
-  document\json\cjson\AddObjectToObject(input_object input_name)
+  document.json\cjson\AddObjectToObject(input_object input_name)
   ```
 
   **C implementation:** [cJSON.c:2219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2219)
@@ -658,12 +658,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63416)
+- [`document.json\AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63416)
 
   **Call shape [`cJSON_AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63416):**
 
   ```lm2
-  document\json\cjson\AddRawToObject(input_object input_name input_raw)
+  document.json\cjson\AddRawToObject(input_object input_name input_raw)
   ```
 
   **C implementation:** [cJSON.c:2207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2207)
@@ -676,7 +676,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L63428)
+- [`document.json\AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L63428)
 
   **Upstream usage excerpt:**
 
@@ -701,7 +701,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   **Call shape [`cJSON_AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L63428):**
 
   ```lm2
-  document\json\cjson\AddStringToObject(input_object input_name input_string)
+  document.json\cjson\AddStringToObject(input_object input_name input_string)
   ```
 
   **C implementation:** [cJSON.c:2195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2195)
@@ -714,12 +714,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63389)
+- [`document.json\AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63389)
 
   **Call shape [`cJSON_AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63389):**
 
   ```lm2
-  document\json\cjson\AddTrueToObject(input_object input_name)
+  document.json\cjson\AddTrueToObject(input_object input_name)
   ```
 
   **C implementation:** [cJSON.c:2147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2147)
@@ -732,7 +732,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\CreateObject`](../../docs/core_catalog/bindings/document.lm2#L63888)
+- [`document.json\CreateObject`](../../docs/core_catalog/bindings/document.lm2#L63888)
 
   **Upstream usage excerpt:**
 
@@ -757,7 +757,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   **Call shape [`cJSON_CreateObject`](../../docs/core_catalog/bindings/document.lm2#L63888):**
 
   ```lm2
-  document\json\cjson\CreateObject()
+  document.json\cjson\CreateObject()
   ```
 
   **C implementation:** [cJSON.c:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2594)
@@ -770,14 +770,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L63979)
+- [`document.json\CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L63979)
 
   Create an object/array that only references it's elements so they will not be freed by cJSON_Delete
 
   **Call shape [`cJSON_CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L63979):**
 
   ```lm2
-  document\json\cjson\CreateObjectReference(input_child)
+  document.json\cjson\CreateObjectReference(input_child)
   ```
 
   **C implementation:** [cJSON.c:2545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2545)
@@ -790,12 +790,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63649)
+- [`document.json\DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63649)
 
   **Call shape [`cJSON_DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63649):**
 
   ```lm2
-  document\json\cjson\DeleteItemFromObject(input_object input_string)
+  document.json\cjson\DeleteItemFromObject(input_object input_string)
   ```
 
   **C implementation:** [cJSON.c:2308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2308)
@@ -808,12 +808,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63633)
+- [`document.json\DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63633)
 
   **Call shape [`cJSON_DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L63633):**
 
   ```lm2
-  document\json\cjson\DetachItemFromObject(input_object input_string)
+  document.json\cjson\DetachItemFromObject(input_object input_string)
   ```
 
   **C implementation:** [cJSON.c:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2294)
@@ -826,12 +826,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\IsObject`](../../docs/core_catalog/bindings/document.lm2#L63210)
+- [`document.json\IsObject`](../../docs/core_catalog/bindings/document.lm2#L63210)
 
   **Call shape [`cJSON_IsObject`](../../docs/core_catalog/bindings/document.lm2#L63210):**
 
   ```lm2
-  document\json\cjson\IsObject(input_item)
+  document.json\cjson\IsObject(input_item)
   ```
 
   **C implementation:** [cJSON.c:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3037)
@@ -844,12 +844,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L63711)
+- [`document.json\ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L63711)
 
   **Call shape [`cJSON_ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L63711):**
 
   ```lm2
-  document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
+  document.json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
   ```
 
   **C implementation:** [cJSON.c:2435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2435)
@@ -862,14 +862,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object`](../../docs/core_catalog/bindings/document.lm2#L64837)
+- [`document.json\object`](../../docs/core_catalog/bindings/document.lm2#L64837)
 
   construction, destruction, reference counting
 
   **Call shape [`json_object`](../../docs/core_catalog/bindings/document.lm2#L64837):**
 
   ```lm2
-  document\json\jansson\object()
+  document.json\jansson\object()
   ```
 
   **C implementation:** [value.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-65)
@@ -882,12 +882,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_set`](../../docs/core_catalog/bindings/document.lm2#L64579)
+- [`document.json\object_set`](../../docs/core_catalog/bindings/document.lm2#L64579)
 
   **Call shape [`json_object_set`](../../docs/core_catalog/bindings/document.lm2#L64579):**
 
   ```lm2
-  document\json\jansson\object_set(input_object input_key input_value)
+  document.json\jansson\object_set(input_object input_key input_value)
   ```
 
   **Implementation in header:** [jansson.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-248) · [LMX adapter: document.lm2:64570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64570)
@@ -900,12 +900,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_set_new`](../../docs/core_catalog/bindings/document.lm2#L64586)
+- [`document.json\object_set_new`](../../docs/core_catalog/bindings/document.lm2#L64586)
 
   **Call shape [`json_object_set_new`](../../docs/core_catalog/bindings/document.lm2#L64586):**
 
   ```lm2
-  document\json\jansson\object_set_new(input_object input_key input_value)
+  document.json\jansson\object_set_new(input_object input_key input_value)
   ```
 
   **C implementation:** [value.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-146)
@@ -918,12 +918,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64593)
+- [`document.json\object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64593)
 
   **Call shape [`json_object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64593):**
 
   ```lm2
-  document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
+  document.json\jansson\object_set_new_nocheck(input_object input_key input_value)
   ```
 
   **C implementation:** [value.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-117)
@@ -936,12 +936,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64600)
+- [`document.json\object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64600)
 
   **Call shape [`json_object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64600):**
 
   ```lm2
-  document\json\jansson\object_set_nocheck(input_object input_key input_value)
+  document.json\jansson\object_set_nocheck(input_object input_key input_value)
   ```
 
   **Implementation in header:** [jansson.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-257) · [LMX adapter: document.lm2:64570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64570)
@@ -954,12 +954,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_setn`](../../docs/core_catalog/bindings/document.lm2#L64650)
+- [`document.json\object_setn`](../../docs/core_catalog/bindings/document.lm2#L64650)
 
   **Call shape [`json_object_setn`](../../docs/core_catalog/bindings/document.lm2#L64650):**
 
   ```lm2
-  document\json\jansson\object_setn(input_object input_key input_key_len input_value)
+  document.json\jansson\object_setn(input_object input_key input_key_len input_value)
   ```
 
   **Implementation in header:** [jansson.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-252) · [LMX adapter: document.lm2:64639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64639)
@@ -972,12 +972,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L64658)
+- [`document.json\object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L64658)
 
   **Call shape [`json_object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L64658):**
 
   ```lm2
-  document\json\jansson\object_setn_new(input_object input_key input_key_len input_value)
+  document.json\jansson\object_setn_new(input_object input_key input_key_len input_value)
   ```
 
   **C implementation:** [value.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-155)
@@ -990,12 +990,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64666)
+- [`document.json\object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64666)
 
   **Call shape [`json_object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64666):**
 
   ```lm2
-  document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
+  document.json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
   ```
 
   **C implementation:** [value.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-125)
@@ -1008,12 +1008,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64674)
+- [`document.json\object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64674)
 
   **Call shape [`json_object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64674):**
 
   ```lm2
-  document\json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
+  document.json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
   ```
 
   **Implementation in header:** [jansson.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-262) · [LMX adapter: document.lm2:64639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64639)
@@ -1026,12 +1026,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_update`](../../docs/core_catalog/bindings/document.lm2#L65035)
+- [`document.json\object_update`](../../docs/core_catalog/bindings/document.lm2#L65035)
 
   **Call shape [`json_object_update`](../../docs/core_catalog/bindings/document.lm2#L65035):**
 
   ```lm2
-  document\json\jansson\object_update(input_object input_other)
+  document.json\jansson\object_update(input_object input_other)
   ```
 
   **C implementation:** [value.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-193)
@@ -1044,12 +1044,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65041)
+- [`document.json\object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65041)
 
   **Call shape [`json_object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65041):**
 
   ```lm2
-  document\json\jansson\object_update_existing(input_object input_other)
+  document.json\jansson\object_update_existing(input_object input_other)
   ```
 
   **C implementation:** [value.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-209)
@@ -1062,12 +1062,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65047)
+- [`document.json\object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65047)
 
   **Call shape [`json_object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65047):**
 
   ```lm2
-  document\json\jansson\object_update_existing_new(input_object input_other)
+  document.json\jansson\object_update_existing_new(input_object input_other)
   ```
 
   **Implementation in header:** [jansson.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-277) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
@@ -1080,12 +1080,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65053)
+- [`document.json\object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65053)
 
   **Call shape [`json_object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65053):**
 
   ```lm2
-  document\json\jansson\object_update_missing(input_object input_other)
+  document.json\jansson\object_update_missing(input_object input_other)
   ```
 
   **C implementation:** [value.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-225)
@@ -1098,12 +1098,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65059)
+- [`document.json\object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65059)
 
   **Call shape [`json_object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65059):**
 
   ```lm2
-  document\json\jansson\object_update_missing_new(input_object input_other)
+  document.json\jansson\object_update_missing_new(input_object input_other)
   ```
 
   **Implementation in header:** [jansson.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-283) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
@@ -1116,12 +1116,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65065)
+- [`document.json\object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65065)
 
   **Call shape [`json_object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65065):**
 
   ```lm2
-  document\json\jansson\object_update_new(input_object input_other)
+  document.json\jansson\object_update_new(input_object input_other)
   ```
 
   **Implementation in header:** [jansson.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-271) · [LMX adapter: document.lm2:65029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
@@ -1134,12 +1134,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65071)
+- [`document.json\object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65071)
 
   **Call shape [`json_object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65071):**
 
   ```lm2
-  document\json\jansson\object_update_recursive(input_object input_other)
+  document.json\jansson\object_update_recursive(input_object input_other)
   ```
 
   **C implementation:** [value.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-276)
@@ -1159,14 +1159,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 | `object`, `value` | The JSON value/container acted on by the method. Add/replace takes a new node, get accesses an existing one and detach removes it from its container. |
 | `iter`, `key`, `string`, `key_len` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 
-- [`document\json\GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63485)
+- [`document.json\GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63485)
 
   Get item "string" from object. Case insensitive.
 
   **Call shape [`cJSON_GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63485):**
 
   ```lm2
-  document\json\cjson\GetObjectItem(input_object input_string)
+  document.json\cjson\GetObjectItem(input_object input_string)
   ```
 
   **C implementation:** [cJSON.c:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1968)
@@ -1179,12 +1179,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63491)
+- [`document.json\GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63491)
 
   **Call shape [`cJSON_GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63491):**
 
   ```lm2
-  document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
+  document.json\cjson\GetObjectItemCaseSensitive(input_object input_string)
   ```
 
   **C implementation:** [cJSON.c:1973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1973)
@@ -1197,12 +1197,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63818)
+- [`document.json\HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63818)
 
   **Call shape [`cJSON_HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L63818):**
 
   ```lm2
-  document\json\cjson\HasObjectItem(input_object input_string)
+  document.json\cjson\HasObjectItem(input_object input_string)
   ```
 
   **C implementation:** [cJSON.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1978)
@@ -1215,12 +1215,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_get`](../../docs/core_catalog/bindings/document.lm2#L64373)
+- [`document.json\object_get`](../../docs/core_catalog/bindings/document.lm2#L64373)
 
   **Call shape [`json_object_get`](../../docs/core_catalog/bindings/document.lm2#L64373):**
 
   ```lm2
-  document\json\jansson\object_get(input_object input_key)
+  document.json\jansson\object_get(input_object input_key)
   ```
 
   **C implementation:** [value.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-100)
@@ -1233,12 +1233,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_getn`](../../docs/core_catalog/bindings/document.lm2#L64400)
+- [`document.json\object_getn`](../../docs/core_catalog/bindings/document.lm2#L64400)
 
   **Call shape [`json_object_getn`](../../docs/core_catalog/bindings/document.lm2#L64400):**
 
   ```lm2
-  document\json\jansson\object_getn(input_object input_key input_key_len)
+  document.json\jansson\object_getn(input_object input_key input_key_len)
   ```
 
   **C implementation:** [value.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-107)
@@ -1251,12 +1251,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_iter`](../../docs/core_catalog/bindings/document.lm2#L65089)
+- [`document.json\object_iter`](../../docs/core_catalog/bindings/document.lm2#L65089)
 
   **Call shape [`json_object_iter`](../../docs/core_catalog/bindings/document.lm2#L65089):**
 
   ```lm2
-  document\json\jansson\object_iter(input_object)
+  document.json\jansson\object_iter(input_object)
   ```
 
   **C implementation:** [value.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-288)
@@ -1269,12 +1269,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L64548)
+- [`document.json\object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L64548)
 
   **Call shape [`json_object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L64548):**
 
   ```lm2
-  document\json\jansson\object_iter_at(input_object input_key)
+  document.json\jansson\object_iter_at(input_object input_key)
   ```
 
   **C implementation:** [value.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-298)
@@ -1287,12 +1287,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L64853)
+- [`document.json\object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L64853)
 
   **Call shape [`json_object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L64853):**
 
   ```lm2
-  document\json\jansson\object_iter_key(input_iter)
+  document.json\jansson\object_iter_key(input_iter)
   ```
 
   **C implementation:** [value.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-318)
@@ -1305,12 +1305,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L64871)
+- [`document.json\object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L64871)
 
   **Call shape [`json_object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L64871):**
 
   ```lm2
-  document\json\jansson\object_iter_key_len(input_iter)
+  document.json\jansson\object_iter_key_len(input_iter)
   ```
 
   **C implementation:** [value.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-325)
@@ -1323,12 +1323,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L64710)
+- [`document.json\object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L64710)
 
   **Call shape [`json_object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L64710):**
 
   ```lm2
-  document\json\jansson\object_iter_next(input_object input_iter)
+  document.json\jansson\object_iter_next(input_object input_iter)
   ```
 
   **C implementation:** [value.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-308)
@@ -1341,12 +1341,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L64724)
+- [`document.json\object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L64724)
 
   **Call shape [`json_object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L64724):**
 
   ```lm2
-  document\json\jansson\object_iter_set(input_object input_iter input_value)
+  document.json\jansson\object_iter_set(input_object input_iter input_value)
   ```
 
   **Implementation in header:** [jansson.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-267) · [LMX adapter: document.lm2:64715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64715)
@@ -1359,12 +1359,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L64731)
+- [`document.json\object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L64731)
 
   **Call shape [`json_object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L64731):**
 
   ```lm2
-  document\json\jansson\object_iter_set_new(input_object input_iter input_value)
+  document.json\jansson\object_iter_set_new(input_object input_iter input_value)
   ```
 
   **C implementation:** [value.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-339)
@@ -1377,12 +1377,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L64862)
+- [`document.json\object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L64862)
 
   **Call shape [`json_object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L64862):**
 
   ```lm2
-  document\json\jansson\object_iter_value(input_iter)
+  document.json\jansson\object_iter_value(input_iter)
   ```
 
   **C implementation:** [value.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-332)
@@ -1395,12 +1395,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64166)
+- [`document.json\object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64166)
 
   **Call shape [`json_object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64166):**
 
   ```lm2
-  document\json\jansson\object_key_to_iter(input_key)
+  document.json\jansson\object_key_to_iter(input_key)
   ```
 
   **C implementation:** [value.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-349)
@@ -1413,12 +1413,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_size`](../../docs/core_catalog/bindings/document.lm2#L64919)
+- [`document.json\object_size`](../../docs/core_catalog/bindings/document.lm2#L64919)
 
   **Call shape [`json_object_size`](../../docs/core_catalog/bindings/document.lm2#L64919):**
 
   ```lm2
-  document\json\jansson\object_size(input_object)
+  document.json\jansson\object_size(input_object)
   ```
 
   <a id="worked-capi_7a1ab211076e92c9"></a>
@@ -1427,7 +1427,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
   Compare the result of `object_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t document\json\jansson\object_size(object)
+  measured :size_t document.json\jansson\object_size(object)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1450,14 +1450,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 | `object`, `newitem`, `target` | The JSON value/container acted on by the method. Add/replace takes a new node, get accesses an existing one and detach removes it from its container. |
 | `string`, `key`, `key_len` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 
-- [`document\json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63255)
+- [`document.json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63255)
 
   Given a root object and a target object, construct a pointer from one to the other.
 
   **Call shape [`cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63255):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
+  document.json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
   ```
 
   **C implementation:** [cJSON_Utils.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-198)
@@ -1470,12 +1470,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63169)
+- [`document.json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63169)
 
   **Call shape [`cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63169):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
+  document.json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
   ```
 
   **C implementation:** [cJSON_Utils.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1316)
@@ -1488,12 +1488,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63655)
+- [`document.json\DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63655)
 
   **Call shape [`cJSON_DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63655):**
 
   ```lm2
-  document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
+  document.json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
   ```
 
   **C implementation:** [cJSON.c:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2313)
@@ -1506,12 +1506,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63639)
+- [`document.json\DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63639)
 
   **Call shape [`cJSON_DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63639):**
 
   ```lm2
-  document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
+  document.json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
   ```
 
   **C implementation:** [cJSON.c:2301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2301)
@@ -1524,12 +1524,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63718)
+- [`document.json\ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63718)
 
   **Call shape [`cJSON_ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63718):**
 
   ```lm2
-  document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
+  document.json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
   ```
 
   **C implementation:** [cJSON.c:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2440)
@@ -1542,12 +1542,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_clear`](../../docs/core_catalog/bindings/document.lm2#L65080)
+- [`document.json\object_clear`](../../docs/core_catalog/bindings/document.lm2#L65080)
 
   **Call shape [`json_object_clear`](../../docs/core_catalog/bindings/document.lm2#L65080):**
 
   ```lm2
-  document\json\jansson\object_clear(input_object)
+  document.json\jansson\object_clear(input_object)
   ```
 
   **C implementation:** [value.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-181)
@@ -1560,12 +1560,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_del`](../../docs/core_catalog/bindings/document.lm2#L64537)
+- [`document.json\object_del`](../../docs/core_catalog/bindings/document.lm2#L64537)
 
   **Call shape [`json_object_del`](../../docs/core_catalog/bindings/document.lm2#L64537):**
 
   ```lm2
-  document\json\jansson\object_del(input_object input_key)
+  document.json\jansson\object_del(input_object input_key)
   ```
 
   **C implementation:** [value.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-164)
@@ -1578,12 +1578,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_deln`](../../docs/core_catalog/bindings/document.lm2#L64614)
+- [`document.json\object_deln`](../../docs/core_catalog/bindings/document.lm2#L64614)
 
   **Call shape [`json_object_deln`](../../docs/core_catalog/bindings/document.lm2#L64614):**
 
   ```lm2
-  document\json\jansson\object_deln(input_object input_key input_key_len)
+  document.json\jansson\object_deln(input_object input_key input_key_len)
   ```
 
   **C implementation:** [value.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-171)
@@ -1596,14 +1596,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\json\object_seed`](../../docs/core_catalog/bindings/document.lm2#L65118)
+- [`document.json\object_seed`](../../docs/core_catalog/bindings/document.lm2#L65118)
 
   getters, setters, manipulation
 
   **Call shape [`json_object_seed`](../../docs/core_catalog/bindings/document.lm2#L65118):**
 
   ```lm2
-  document\json\jansson\object_seed(input_seed)
+  document.json\jansson\object_seed(input_seed)
   ```
 
   <a id="worked-capi_907532dff4e6022c"></a>
@@ -1613,7 +1613,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   ```lm2
   if: hasItem
-      document\json\jansson\object_seed(seed)
+      document.json\jansson\object_seed(seed)
       calls += 1
   ```
 
@@ -1647,14 +1647,14 @@ An array stores ordered values. An index selects an element and size counts elem
 | `index`, `which`, `count`, `ind` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `numbers`, `strings` | A scalar, source text or value array used to create JSON. In NCJ, sort denotes the JSON node kind. |
 
-- [`document\json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L63443)
+- [`document.json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L63443)
 
   Utility for generating patch array entries.
 
   **Call shape [`cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L63443):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
+  document.json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
   ```
 
   **C implementation:** [cJSON_Utils.c:1136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1136)
@@ -1667,14 +1667,14 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L63915)
+- [`document.json\AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L63915)
 
   Append reference to item to the specified array/object. Use this when you want to add an existing cJSON to a new cJSON, but don't want to corrupt your existing cJSON.
 
   **Call shape [`cJSON_AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L63915):**
 
   ```lm2
-  document\json\cjson\AddItemReferenceToArray(input_array input_item)
+  document.json\cjson\AddItemReferenceToArray(input_array input_item)
   ```
 
   **C implementation:** [cJSON.c:2115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2115)
@@ -1687,7 +1687,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L63922)
+- [`document.json\AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L63922)
 
   Append item to the specified array/object.
 
@@ -1714,7 +1714,7 @@ An array stores ordered values. An index selects an element and size counts elem
   **Call shape [`cJSON_AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L63922):**
 
   ```lm2
-  document\json\cjson\AddItemToArray(input_array input_item)
+  document.json\cjson\AddItemToArray(input_array input_item)
   ```
 
   **C implementation:** [cJSON.c:2046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2046)
@@ -1727,7 +1727,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\CreateArray`](../../docs/core_catalog/bindings/document.lm2#L63872)
+- [`document.json\CreateArray`](../../docs/core_catalog/bindings/document.lm2#L63872)
 
   **Upstream usage excerpt:**
 
@@ -1752,7 +1752,7 @@ An array stores ordered values. An index selects an element and size counts elem
   **Call shape [`cJSON_CreateArray`](../../docs/core_catalog/bindings/document.lm2#L63872):**
 
   ```lm2
-  document\json\cjson\CreateArray()
+  document.json\cjson\CreateArray()
   ```
 
   **C implementation:** [cJSON.c:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2583)
@@ -1765,12 +1765,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L63973)
+- [`document.json\CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L63973)
 
   **Call shape [`cJSON_CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L63973):**
 
   ```lm2
-  document\json\cjson\CreateArrayReference(input_child)
+  document.json\cjson\CreateArrayReference(input_child)
   ```
 
   **C implementation:** [cJSON.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2556)
@@ -1783,12 +1783,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L63563)
+- [`document.json\CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L63563)
 
   **Call shape [`cJSON_CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L63563):**
 
   ```lm2
-  document\json\cjson\CreateDoubleArray(input_numbers input_count)
+  document.json\cjson\CreateDoubleArray(input_numbers input_count)
   ```
 
   **C implementation:** [cJSON.c:2686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2686)
@@ -1801,12 +1801,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L63575)
+- [`document.json\CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L63575)
 
   **Call shape [`cJSON_CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L63575):**
 
   ```lm2
-  document\json\cjson\CreateFloatArray(input_numbers input_count)
+  document.json\cjson\CreateFloatArray(input_numbers input_count)
   ```
 
   **C implementation:** [cJSON.c:2646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2646)
@@ -1819,7 +1819,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L63589)
+- [`document.json\CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L63589)
 
   These utilities create an Array of count items. The parameter count cannot be greater than the number of elements in the number array, otherwise array access will be out of bounds.
 
@@ -1846,7 +1846,7 @@ An array stores ordered values. An index selects an element and size counts elem
   **Call shape [`cJSON_CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L63589):**
 
   ```lm2
-  document\json\cjson\CreateIntArray(input_numbers input_count)
+  document.json\cjson\CreateIntArray(input_numbers input_count)
   ```
 
   **C implementation:** [cJSON.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2606)
@@ -1859,7 +1859,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L63521)
+- [`document.json\CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L63521)
 
   **Upstream usage excerpt:**
 
@@ -1884,7 +1884,7 @@ An array stores ordered values. An index selects an element and size counts elem
   **Call shape [`cJSON_CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L63521):**
 
   ```lm2
-  document\json\cjson\CreateStringArray(input_strings input_count)
+  document.json\cjson\CreateStringArray(input_strings input_count)
   ```
 
   **C implementation:** [cJSON.c:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2726)
@@ -1897,12 +1897,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63753)
+- [`document.json\DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63753)
 
   **Call shape [`cJSON_DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63753):**
 
   ```lm2
-  document\json\cjson\DeleteItemFromArray(input_array input_which)
+  document.json\cjson\DeleteItemFromArray(input_array input_which)
   ```
 
   **C implementation:** [cJSON.c:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2289)
@@ -1915,12 +1915,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63743)
+- [`document.json\DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63743)
 
   **Call shape [`cJSON_DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L63743):**
 
   ```lm2
-  document\json\cjson\DetachItemFromArray(input_array input_which)
+  document.json\cjson\DetachItemFromArray(input_array input_which)
   ```
 
   **C implementation:** [cJSON.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2279)
@@ -1933,14 +1933,14 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63602)
+- [`document.json\DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63602)
 
   Remove/Detach items from Arrays/Objects.
 
   **Call shape [`cJSON_DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63602):**
 
   ```lm2
-  document\json\cjson\DetachItemViaPointer(input_parent input_item)
+  document.json\cjson\DetachItemViaPointer(input_parent input_item)
   ```
 
   **C implementation:** [cJSON.c:2243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2243)
@@ -1953,14 +1953,14 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L63831)
+- [`document.json\GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L63831)
 
   Retrieve item number "index" from array "array". Returns NULL if unsuccessful.
 
   **Call shape [`cJSON_GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L63831):**
 
   ```lm2
-  document\json\cjson\GetArrayItem(input_array input_index)
+  document.json\cjson\GetArrayItem(input_array input_index)
   ```
 
   **C implementation:** [cJSON.c:1926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1926)
@@ -1988,18 +1988,18 @@ An array stores ordered values. An index selects an element and size counts elem
           []char:
               pricesJson := "{\"prices\":[12,18,7]}\0"
               pricesKey := "prices\0"
-          root :@document\json\cjson\cJSON document\json\Parse(@pricesJson[0])
+          root :@document.json\cjson\cJSON document.json\Parse(@pricesJson[0])
           Standard\assert(root != 0)
-          prices :@document\json\cjson\cJSON document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
-          Standard\assert(document\json\IsArray(prices))
-          count :int document\json\GetArraySize(prices)
+          prices :@document.json\cjson\cJSON document.json\GetObjectItemCaseSensitive(root, @pricesKey[0])
+          Standard\assert(document.json\IsArray(prices))
+          count :int document.json\GetArraySize(prices)
           total :double 0
           i :int 0
           while: i < count
-              total := total + document\json\GetNumberValue(document\json\GetArrayItem(prices, i))
+              total := total + document.json\GetNumberValue(document.json\GetArrayItem(prices, i))
               i := i + 1
           Standard\assert(count = 3 && total = 37)
-          document\json\Delete(root)
+          document.json\Delete(root)
           Standard\assert(count = 3 && total = 37)
           Standard\puts("prices: 3, total: 37")
           return: 0
@@ -2009,14 +2009,14 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.lm3&lang=en&ref=main#line-1)
 
-- [`document\json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L63964)
+- [`document.json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L63964)
 
   Returns the number of items in an array (or object).
 
   **Call shape [`cJSON_GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L63964):**
 
   ```lm2
-  document\json\cjson\GetArraySize(input_array)
+  document.json\cjson\GetArraySize(input_array)
   ```
 
   **C implementation:** [cJSON.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1884)
@@ -2029,14 +2029,14 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63768)
+- [`document.json\InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63768)
 
   Update array items.
 
   **Call shape [`cJSON_InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63768):**
 
   ```lm2
-  document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
+  document.json\cjson\InsertItemInArray(input_array input_which input_newitem)
   ```
 
   **C implementation:** [cJSON.c:2319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2319)
@@ -2049,12 +2049,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\IsArray`](../../docs/core_catalog/bindings/document.lm2#L63179)
+- [`document.json\IsArray`](../../docs/core_catalog/bindings/document.lm2#L63179)
 
   **Call shape [`cJSON_IsArray`](../../docs/core_catalog/bindings/document.lm2#L63179):**
 
   ```lm2
-  document\json\cjson\IsArray(input_item)
+  document.json\cjson\IsArray(input_item)
   ```
 
   **C implementation:** [cJSON.c:3027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3027)
@@ -2067,12 +2067,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63775)
+- [`document.json\ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63775)
 
   **Call shape [`cJSON_ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L63775):**
 
   ```lm2
-  document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
+  document.json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
   ```
 
   **C implementation:** [cJSON.c:2402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2402)
@@ -2085,12 +2085,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63314)
+- [`document.json\ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63314)
 
   **Call shape [`cJSON_ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63314):**
 
   ```lm2
-  document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
+  document.json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
   ```
 
   **C implementation:** [cJSON.c:2353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2353)
@@ -2103,14 +2103,14 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\array`](../../docs/core_catalog/bindings/document.lm2#L64821)
+- [`document.json\array`](../../docs/core_catalog/bindings/document.lm2#L64821)
 
   array **
 
   **Call shape [`json_array`](../../docs/core_catalog/bindings/document.lm2#L64821):**
 
   ```lm2
-  document\json\jansson\array()
+  document.json\jansson\array()
   ```
 
   **C implementation:** [value.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-433)
@@ -2123,12 +2123,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\array_append`](../../docs/core_catalog/bindings/document.lm2#L64996)
+- [`document.json\array_append`](../../docs/core_catalog/bindings/document.lm2#L64996)
 
   **Call shape [`json_array_append`](../../docs/core_catalog/bindings/document.lm2#L64996):**
 
   ```lm2
-  document\json\jansson\array_append(input_array input_value)
+  document.json\jansson\array_append(input_array input_value)
   ```
 
   **Implementation in header:** [jansson.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-303) · [LMX adapter: document.lm2:64990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64990)
@@ -2141,12 +2141,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65002)
+- [`document.json\array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65002)
 
   **Call shape [`json_array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65002):**
 
   ```lm2
-  document\json\jansson\array_append_new(input_array input_value)
+  document.json\jansson\array_append_new(input_array input_value)
   ```
 
   **C implementation:** [value.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-533)
@@ -2159,12 +2159,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\array_clear`](../../docs/core_catalog/bindings/document.lm2#L64986)
+- [`document.json\array_clear`](../../docs/core_catalog/bindings/document.lm2#L64986)
 
   **Call shape [`json_array_clear`](../../docs/core_catalog/bindings/document.lm2#L64986):**
 
   ```lm2
-  document\json\jansson\array_clear(input_array)
+  document.json\jansson\array_clear(input_array)
   ```
 
   **C implementation:** [value.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-607)
@@ -2177,12 +2177,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\array_extend`](../../docs/core_catalog/bindings/document.lm2#L64977)
+- [`document.json\array_extend`](../../docs/core_catalog/bindings/document.lm2#L64977)
 
   **Call shape [`json_array_extend`](../../docs/core_catalog/bindings/document.lm2#L64977):**
 
   ```lm2
-  document\json\jansson\array_extend(input_array input_other)
+  document.json\jansson\array_extend(input_array input_other)
   ```
 
   **C implementation:** [value.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-622)
@@ -2195,12 +2195,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\array_get`](../../docs/core_catalog/bindings/document.lm2#L64472)
+- [`document.json\array_get`](../../docs/core_catalog/bindings/document.lm2#L64472)
 
   **Call shape [`json_array_get`](../../docs/core_catalog/bindings/document.lm2#L64472):**
 
   ```lm2
-  document\json\jansson\array_get(input_array input_index)
+  document.json\jansson\array_get(input_array input_index)
   ```
 
   **C implementation:** [value.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-468)
@@ -2213,12 +2213,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\array_insert`](../../docs/core_catalog/bindings/document.lm2#L64775)
+- [`document.json\array_insert`](../../docs/core_catalog/bindings/document.lm2#L64775)
 
   **Call shape [`json_array_insert`](../../docs/core_catalog/bindings/document.lm2#L64775):**
 
   ```lm2
-  document\json\jansson\array_insert(input_array input_ind input_value)
+  document.json\jansson\array_insert(input_array input_ind input_value)
   ```
 
   **Implementation in header:** [jansson.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-307) · [LMX adapter: document.lm2:64766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64766)
@@ -2231,12 +2231,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L64795)
+- [`document.json\array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L64795)
 
   **Call shape [`json_array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L64795):**
 
   ```lm2
-  document\json\jansson\array_insert_new(input_array input_index input_value)
+  document.json\jansson\array_insert_new(input_array input_index input_value)
   ```
 
   **C implementation:** [value.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-556)
@@ -2249,12 +2249,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\array_remove`](../../docs/core_catalog/bindings/document.lm2#L64761)
+- [`document.json\array_remove`](../../docs/core_catalog/bindings/document.lm2#L64761)
 
   **Call shape [`json_array_remove`](../../docs/core_catalog/bindings/document.lm2#L64761):**
 
   ```lm2
-  document\json\jansson\array_remove(input_array input_index)
+  document.json\jansson\array_remove(input_array input_index)
   ```
 
   **C implementation:** [value.c:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-586)
@@ -2267,12 +2267,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\array_set`](../../docs/core_catalog/bindings/document.lm2#L64782)
+- [`document.json\array_set`](../../docs/core_catalog/bindings/document.lm2#L64782)
 
   **Call shape [`json_array_set`](../../docs/core_catalog/bindings/document.lm2#L64782):**
 
   ```lm2
-  document\json\jansson\array_set(input_array input_ind input_value)
+  document.json\jansson\array_set(input_array input_ind input_value)
   ```
 
   **Implementation in header:** [jansson.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-299) · [LMX adapter: document.lm2:64766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64766)
@@ -2285,12 +2285,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\array_set_new`](../../docs/core_catalog/bindings/document.lm2#L64802)
+- [`document.json\array_set_new`](../../docs/core_catalog/bindings/document.lm2#L64802)
 
   **Call shape [`json_array_set_new`](../../docs/core_catalog/bindings/document.lm2#L64802):**
 
   ```lm2
-  document\json\jansson\array_set_new(input_array input_index input_value)
+  document.json\jansson\array_set_new(input_array input_index input_value)
   ```
 
   **C implementation:** [value.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-480)
@@ -2303,12 +2303,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\json\array_size`](../../docs/core_catalog/bindings/document.lm2#L64891)
+- [`document.json\array_size`](../../docs/core_catalog/bindings/document.lm2#L64891)
 
   **Call shape [`json_array_size`](../../docs/core_catalog/bindings/document.lm2#L64891):**
 
   ```lm2
-  document\json\jansson\array_size(input_array)
+  document.json\jansson\array_size(input_array)
   ```
 
   <a id="worked-capi_304891d655ed20f0"></a>
@@ -2317,7 +2317,7 @@ An array stores ordered values. An index selects an element and size counts elem
   Compare the result of `array_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t document\json\jansson\array_size(array)
+  measured :size_t document.json\jansson\array_size(array)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2340,10 +2340,10 @@ Parse JSON `[1,2,3]` and verify that the result is an array. Find the zero-based
 
 ```lm2
 LastItemIndex:
-    const: items :@document\json\cjson\cJSON
+    const: items :@document.json\cjson\cJSON
     return: int
     run:
-        length :int document\json\cjson\GetArraySize(items)
+        length :int document.json\cjson\GetArraySize(items)
         return: length - 1
 ```
 
@@ -2368,14 +2368,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 | `string`, `key` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `len`, `sort`, `integer`, `real`, `number`, `boolean`, `valuestring` | A scalar, source text or value array used to create JSON. In NCJ, sort denotes the JSON node kind. |
 
-- [`document\json\NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L65569)
+- [`document.json\NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L65569)
 
   Append an atomic value to an array or dict object.
 
   **Call shape [`NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L65569):**
 
   ```lm2
-  document\json\netcdf\NCJaddstring(input_json input_sort input_s)
+  document.json\netcdf\NCJaddstring(input_json input_sort input_s)
   ```
 
   **C implementation:** [ncjson.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-957)
@@ -2388,14 +2388,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L65583)
+- [`document.json\NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L65583)
 
   Append string value to an array or dict object.
 
   **Call shape [`NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L65583):**
 
   ```lm2
-  document\json\netcdf\NCJappendstring(input_object input_sort input_s)
+  document.json\netcdf\NCJappendstring(input_object input_sort input_s)
   ```
 
   **C implementation:** [ncjson.c:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1071)
@@ -2408,14 +2408,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L65510)
+- [`document.json\NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L65510)
 
   Insert key-value pair into a dict object. key and value will be copied
 
   **Call shape [`NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L65510):**
 
   ```lm2
-  document\json\netcdf\NCJinsertstring(input_object input_key input_value)
+  document.json\netcdf\NCJinsertstring(input_object input_key input_value)
   ```
 
   <details>
@@ -2435,14 +2435,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L65466)
+- [`document.json\NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L65466)
 
   Create new json object with given string content
 
   **Call shape [`NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L65466):**
 
   ```lm2
-  document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
+  document.json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
   ```
 
   **C implementation:** [ncjson.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-599)
@@ -2455,14 +2455,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L65496)
+- [`document.json\NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L65496)
 
   Create new json object with given counted string content
 
   **Call shape [`NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L65496):**
 
   ```lm2
-  document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
+  document.json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
   ```
 
   **C implementation:** [ncjson.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-605)
@@ -2475,12 +2475,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63124)
+- [`document.json\CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63124)
 
   **Call shape [`cJSON_CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63124):**
 
   ```lm2
-  document\json\cjson\CreateBool(input_boolean)
+  document.json\cjson\CreateBool(input_boolean)
   ```
 
   **C implementation:** [cJSON.c:2479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2479)
@@ -2493,12 +2493,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L63877)
+- [`document.json\CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L63877)
 
   **Call shape [`cJSON_CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L63877):**
 
   ```lm2
-  document\json\cjson\CreateFalse()
+  document.json\cjson\CreateFalse()
   ```
 
   **C implementation:** [cJSON.c:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2468)
@@ -2511,14 +2511,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\CreateNull`](../../docs/core_catalog/bindings/document.lm2#L63883)
+- [`document.json\CreateNull`](../../docs/core_catalog/bindings/document.lm2#L63883)
 
   These calls create a cJSON item of the appropriate type.
 
   **Call shape [`cJSON_CreateNull`](../../docs/core_catalog/bindings/document.lm2#L63883):**
 
   ```lm2
-  document\json\cjson\CreateNull()
+  document.json\cjson\CreateNull()
   ```
 
   **C implementation:** [cJSON.c:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2446)
@@ -2531,12 +2531,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63301)
+- [`document.json\CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63301)
 
   **Call shape [`cJSON_CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63301):**
 
   ```lm2
-  document\json\cjson\CreateNumber(input_num)
+  document.json\cjson\CreateNumber(input_num)
   ```
 
   **C implementation:** [cJSON.c:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2490)
@@ -2549,7 +2549,7 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\CreateString`](../../docs/core_catalog/bindings/document.lm2#L63275)
+- [`document.json\CreateString`](../../docs/core_catalog/bindings/document.lm2#L63275)
 
   **Upstream usage excerpt:**
 
@@ -2574,7 +2574,7 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   **Call shape [`cJSON_CreateString`](../../docs/core_catalog/bindings/document.lm2#L63275):**
 
   ```lm2
-  document\json\cjson\CreateString(input_string)
+  document.json\cjson\CreateString(input_string)
   ```
 
   **C implementation:** [cJSON.c:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2516)
@@ -2587,14 +2587,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63281)
+- [`document.json\CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63281)
 
   Create a string where valuestring references a string so it will not be freed by cJSON_Delete
 
   **Call shape [`cJSON_CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63281):**
 
   ```lm2
-  document\json\cjson\CreateStringReference(input_string)
+  document.json\cjson\CreateStringReference(input_string)
   ```
 
   **C implementation:** [cJSON.c:2533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2533)
@@ -2607,12 +2607,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L63893)
+- [`document.json\CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L63893)
 
   **Call shape [`cJSON_CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L63893):**
 
   ```lm2
-  document\json\cjson\CreateTrue()
+  document.json\cjson\CreateTrue()
   ```
 
   **C implementation:** [cJSON.c:2457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2457)
@@ -2625,12 +2625,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63234)
+- [`document.json\GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63234)
 
   **Call shape [`cJSON_GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63234):**
 
   ```lm2
-  document\json\cjson\GetNumberValue(input_item)
+  document.json\cjson\GetNumberValue(input_item)
   ```
 
   <a id="worked-capi_298964f847a81abd"></a>
@@ -2639,7 +2639,7 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   The number node item stores a unit price of 12.5. Find the cost of three items.
 
   ```lm2
-  double: unitPrice := document\json\cjson\GetNumberValue(item), total := 3.0 * unitPrice
+  double: unitPrice := document.json\cjson\GetNumberValue(item), total := 3.0 * unitPrice
   ```
 
   The total is 37.5. Check the node type first because other types yield NaN.
@@ -2654,14 +2654,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63244)
+- [`document.json\GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63244)
 
   Check item type and return its value
 
   **Call shape [`cJSON_GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63244):**
 
   ```lm2
-  document\json\cjson\GetStringValue(input_item)
+  document.json\cjson\GetStringValue(input_item)
   ```
 
   **C implementation:** [cJSON.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-99)
@@ -2674,12 +2674,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\IsBool`](../../docs/core_catalog/bindings/document.lm2#L63184)
+- [`document.json\IsBool`](../../docs/core_catalog/bindings/document.lm2#L63184)
 
   **Call shape [`cJSON_IsBool`](../../docs/core_catalog/bindings/document.lm2#L63184):**
 
   ```lm2
-  document\json\cjson\IsBool(input_item)
+  document.json\cjson\IsBool(input_item)
   ```
 
   **C implementation:** [cJSON.c:2988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2988)
@@ -2692,12 +2692,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63189)
+- [`document.json\IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63189)
 
   **Call shape [`cJSON_IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63189):**
 
   ```lm2
-  document\json\cjson\IsFalse(input_item)
+  document.json\cjson\IsFalse(input_item)
   ```
 
   **C implementation:** [cJSON.c:2967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2967)
@@ -2710,14 +2710,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63195)
+- [`document.json\IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63195)
 
   These functions check the type of an item
 
   **Call shape [`cJSON_IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63195):**
 
   ```lm2
-  document\json\cjson\IsInvalid(input_item)
+  document.json\cjson\IsInvalid(input_item)
   ```
 
   **C implementation:** [cJSON.c:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2957)
@@ -2730,12 +2730,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\IsNull`](../../docs/core_catalog/bindings/document.lm2#L63200)
+- [`document.json\IsNull`](../../docs/core_catalog/bindings/document.lm2#L63200)
 
   **Call shape [`cJSON_IsNull`](../../docs/core_catalog/bindings/document.lm2#L63200):**
 
   ```lm2
-  document\json\cjson\IsNull(input_item)
+  document.json\cjson\IsNull(input_item)
   ```
 
   **C implementation:** [cJSON.c:2997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2997)
@@ -2748,12 +2748,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63205)
+- [`document.json\IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63205)
 
   **Call shape [`cJSON_IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63205):**
 
   ```lm2
-  document\json\cjson\IsNumber(input_item)
+  document.json\cjson\IsNumber(input_item)
   ```
 
   **C implementation:** [cJSON.c:3007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3007)
@@ -2766,12 +2766,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63215)
+- [`document.json\IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63215)
 
   **Call shape [`cJSON_IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63215):**
 
   ```lm2
-  document\json\cjson\IsRaw(input_item)
+  document.json\cjson\IsRaw(input_item)
   ```
 
   **C implementation:** [cJSON.c:3047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3047)
@@ -2784,12 +2784,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\IsString`](../../docs/core_catalog/bindings/document.lm2#L63220)
+- [`document.json\IsString`](../../docs/core_catalog/bindings/document.lm2#L63220)
 
   **Call shape [`cJSON_IsString`](../../docs/core_catalog/bindings/document.lm2#L63220):**
 
   ```lm2
-  document\json\cjson\IsString(input_item)
+  document.json\cjson\IsString(input_item)
   ```
 
   **C implementation:** [cJSON.c:3017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3017)
@@ -2802,12 +2802,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63225)
+- [`document.json\IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63225)
 
   **Call shape [`cJSON_IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63225):**
 
   ```lm2
-  document\json\cjson\IsTrue(input_item)
+  document.json\cjson\IsTrue(input_item)
   ```
 
   **C implementation:** [cJSON.c:2977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2977)
@@ -2820,14 +2820,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L63731)
+- [`document.json\SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L63731)
 
   helper for the cJSON_SetNumberValue macro
 
   **Call shape [`cJSON_SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L63731):**
 
   ```lm2
-  document\json\cjson\SetNumberHelper(input_object input_number)
+  document.json\cjson\SetNumberHelper(input_object input_number)
   ```
 
   **C implementation:** [cJSON.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-411)
@@ -2840,14 +2840,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L63667)
+- [`document.json\SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L63667)
 
   Change the valuestring of a cJSON_String object, only takes effect when type of object is cJSON_String
 
   **Call shape [`cJSON_SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L63667):**
 
   ```lm2
-  document\json\cjson\SetValuestring(input_object input_valuestring)
+  document.json\cjson\SetValuestring(input_object input_valuestring)
   ```
 
   **C implementation:** [cJSON.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-430)
@@ -2860,12 +2860,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\false`](../../docs/core_catalog/bindings/document.lm2#L64826)
+- [`document.json\false`](../../docs/core_catalog/bindings/document.lm2#L64826)
 
   **Call shape [`json_false`](../../docs/core_catalog/bindings/document.lm2#L64826):**
 
   ```lm2
-  document\json\jansson\false()
+  document.json\jansson\false()
   ```
 
   **C implementation:** [value.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-981)
@@ -2878,14 +2878,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\integer`](../../docs/core_catalog/bindings/document.lm2#L64214)
+- [`document.json\integer`](../../docs/core_catalog/bindings/document.lm2#L64214)
 
   integer **
 
   **Call shape [`json_integer`](../../docs/core_catalog/bindings/document.lm2#L64214):**
 
   ```lm2
-  document\json\jansson\integer(input_value)
+  document.json\jansson\integer(input_value)
   ```
 
   **C implementation:** [value.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-884)
@@ -2898,12 +2898,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\integer_set`](../../docs/core_catalog/bindings/document.lm2#L64698)
+- [`document.json\integer_set`](../../docs/core_catalog/bindings/document.lm2#L64698)
 
   **Call shape [`json_integer_set`](../../docs/core_catalog/bindings/document.lm2#L64698):**
 
   ```lm2
-  document\json\jansson\integer_set(input_integer input_value)
+  document.json\jansson\integer_set(input_integer input_value)
   ```
 
   **C implementation:** [value.c:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-901)
@@ -2916,12 +2916,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\integer_value`](../../docs/core_catalog/bindings/document.lm2#L64900)
+- [`document.json\integer_value`](../../docs/core_catalog/bindings/document.lm2#L64900)
 
   **Call shape [`json_integer_value`](../../docs/core_catalog/bindings/document.lm2#L64900):**
 
   ```lm2
-  document\json\jansson\integer_value(input_integer)
+  document.json\jansson\integer_value(input_integer)
   ```
 
   **C implementation:** [value.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-894)
@@ -2934,12 +2934,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\null`](../../docs/core_catalog/bindings/document.lm2#L64831)
+- [`document.json\null`](../../docs/core_catalog/bindings/document.lm2#L64831)
 
   **Call shape [`json_null`](../../docs/core_catalog/bindings/document.lm2#L64831):**
 
   ```lm2
-  document\json\jansson\null()
+  document.json\jansson\null()
   ```
 
   **C implementation:** [value.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-986)
@@ -2952,14 +2952,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\number_value`](../../docs/core_catalog/bindings/document.lm2#L64910)
+- [`document.json\number_value`](../../docs/core_catalog/bindings/document.lm2#L64910)
 
   number **
 
   **Call shape [`json_number_value`](../../docs/core_catalog/bindings/document.lm2#L64910):**
 
   ```lm2
-  document\json\jansson\number_value(input_json)
+  document.json\jansson\number_value(input_json)
   ```
 
   **C implementation:** [value.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-965)
@@ -2972,14 +2972,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\real`](../../docs/core_catalog/bindings/document.lm2#L64191)
+- [`document.json\real`](../../docs/core_catalog/bindings/document.lm2#L64191)
 
   real **
 
   **Call shape [`json_real`](../../docs/core_catalog/bindings/document.lm2#L64191):**
 
   ```lm2
-  document\json\jansson\real(input_value)
+  document.json\jansson\real(input_value)
   ```
 
   **C implementation:** [value.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-922)
@@ -2992,12 +2992,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\real_set`](../../docs/core_catalog/bindings/document.lm2#L64686)
+- [`document.json\real_set`](../../docs/core_catalog/bindings/document.lm2#L64686)
 
   **Call shape [`json_real_set`](../../docs/core_catalog/bindings/document.lm2#L64686):**
 
   ```lm2
-  document\json\jansson\real_set(input_real input_value)
+  document.json\jansson\real_set(input_real input_value)
   ```
 
   **C implementation:** [value.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-944)
@@ -3010,12 +3010,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\real_value`](../../docs/core_catalog/bindings/document.lm2#L64928)
+- [`document.json\real_value`](../../docs/core_catalog/bindings/document.lm2#L64928)
 
   **Call shape [`json_real_value`](../../docs/core_catalog/bindings/document.lm2#L64928):**
 
   ```lm2
-  document\json\jansson\real_value(input_real)
+  document.json\jansson\real_value(input_real)
   ```
 
   **C implementation:** [value.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-937)
@@ -3028,12 +3028,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\string`](../../docs/core_catalog/bindings/document.lm2#L64175)
+- [`document.json\string`](../../docs/core_catalog/bindings/document.lm2#L64175)
 
   **Call shape [`json_string`](../../docs/core_catalog/bindings/document.lm2#L64175):**
 
   ```lm2
-  document\json\jansson\string(input_value)
+  document.json\jansson\string(input_value)
   ```
 
   **C implementation:** [value.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-751)
@@ -3046,12 +3046,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\string_length`](../../docs/core_catalog/bindings/document.lm2#L64946)
+- [`document.json\string_length`](../../docs/core_catalog/bindings/document.lm2#L64946)
 
   **Call shape [`json_string_length`](../../docs/core_catalog/bindings/document.lm2#L64946):**
 
   ```lm2
-  document\json\jansson\string_length(input_string)
+  document.json\jansson\string_length(input_string)
   ```
 
   **C implementation:** [value.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-772)
@@ -3064,12 +3064,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64180)
+- [`document.json\string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64180)
 
   **Call shape [`json_string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64180):**
 
   ```lm2
-  document\json\jansson\string_nocheck(input_value)
+  document.json\jansson\string_nocheck(input_value)
   ```
 
   **C implementation:** [value.c:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-735)
@@ -3082,12 +3082,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\string_set`](../../docs/core_catalog/bindings/document.lm2#L64559)
+- [`document.json\string_set`](../../docs/core_catalog/bindings/document.lm2#L64559)
 
   **Call shape [`json_string_set`](../../docs/core_catalog/bindings/document.lm2#L64559):**
 
   ```lm2
-  document\json\jansson\string_set(input_string input_value)
+  document.json\jansson\string_set(input_string input_value)
   ```
 
   **C implementation:** [value.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-805)
@@ -3100,12 +3100,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64565)
+- [`document.json\string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64565)
 
   **Call shape [`json_string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64565):**
 
   ```lm2
-  document\json\jansson\string_set_nocheck(input_string input_value)
+  document.json\jansson\string_set_nocheck(input_string input_value)
   ```
 
   **C implementation:** [value.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-779)
@@ -3118,12 +3118,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\string_setn`](../../docs/core_catalog/bindings/document.lm2#L64627)
+- [`document.json\string_setn`](../../docs/core_catalog/bindings/document.lm2#L64627)
 
   **Call shape [`json_string_setn`](../../docs/core_catalog/bindings/document.lm2#L64627):**
 
   ```lm2
-  document\json\jansson\string_setn(input_string input_value input_len)
+  document.json\jansson\string_setn(input_string input_value input_len)
   ```
 
   **C implementation:** [value.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-812)
@@ -3136,12 +3136,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64634)
+- [`document.json\string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64634)
 
   **Call shape [`json_string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64634):**
 
   ```lm2
-  document\json\jansson\string_setn_nocheck(input_string input_value input_len)
+  document.json\jansson\string_setn_nocheck(input_string input_value input_len)
   ```
 
   **C implementation:** [value.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-786)
@@ -3154,12 +3154,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\string_value`](../../docs/core_catalog/bindings/document.lm2#L64937)
+- [`document.json\string_value`](../../docs/core_catalog/bindings/document.lm2#L64937)
 
   **Call shape [`json_string_value`](../../docs/core_catalog/bindings/document.lm2#L64937):**
 
   ```lm2
-  document\json\jansson\string_value(input_string)
+  document.json\jansson\string_value(input_string)
   ```
 
   **C implementation:** [value.c:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-765)
@@ -3172,12 +3172,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\stringn`](../../docs/core_catalog/bindings/document.lm2#L64226)
+- [`document.json\stringn`](../../docs/core_catalog/bindings/document.lm2#L64226)
 
   **Call shape [`json_stringn`](../../docs/core_catalog/bindings/document.lm2#L64226):**
 
   ```lm2
-  document\json\jansson\stringn(input_value input_len)
+  document.json\jansson\stringn(input_value input_len)
   ```
 
   **C implementation:** [value.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-758)
@@ -3190,12 +3190,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64232)
+- [`document.json\stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64232)
 
   **Call shape [`json_stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64232):**
 
   ```lm2
-  document\json\jansson\stringn_nocheck(input_value input_len)
+  document.json\jansson\stringn_nocheck(input_value input_len)
   ```
 
   **C implementation:** [value.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-742)
@@ -3208,14 +3208,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\true`](../../docs/core_catalog/bindings/document.lm2#L64843)
+- [`document.json\true`](../../docs/core_catalog/bindings/document.lm2#L64843)
 
   simple values **
 
   **Call shape [`json_true`](../../docs/core_catalog/bindings/document.lm2#L64843):**
 
   ```lm2
-  document\json\jansson\true()
+  document.json\jansson\true()
   ```
 
   **C implementation:** [value.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-976)
@@ -3239,14 +3239,14 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 | `key` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `flags`, `fmt`, `buffer`, `output`, `length`, `prebuffer`, `format`, `callback` | Parse/output mode, diagnostic error and a text buffer or callback. A Jansson callback receives user data; output/textp receives allocated text where specified. |
 
-- [`document\json\NCJdump`](../../docs/core_catalog/bindings/document.lm2#L65686)
+- [`document.json\NCJdump`](../../docs/core_catalog/bindings/document.lm2#L65686)
 
   dump NCjson* object to output file
 
   **Call shape [`NCJdump`](../../docs/core_catalog/bindings/document.lm2#L65686):**
 
   ```lm2
-  document\json\netcdf\NCJdump(input_json input_flags input_arg3)
+  document.json\netcdf\NCJdump(input_json input_flags input_arg3)
   ```
 
   **C implementation:** [ncjson.c:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1301)
@@ -3259,14 +3259,14 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L65554)
+- [`document.json\NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L65554)
 
   Overwrite key-value pair in a dict object. Act like NCJinsert if key not found
 
   **Call shape [`NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L65554):**
 
   ```lm2
-  document\json\netcdf\NCJoverwrite(input_object input_key input_value)
+  document.json\netcdf\NCJoverwrite(input_object input_key input_value)
   ```
 
   <details>
@@ -3287,7 +3287,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\Print`](../../docs/core_catalog/bindings/document.lm2#L63989)
+- [`document.json\Print`](../../docs/core_catalog/bindings/document.lm2#L63989)
 
   Render a cJSON entity to text for transfer/storage.
 
@@ -3314,7 +3314,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   **Call shape [`cJSON_Print`](../../docs/core_catalog/bindings/document.lm2#L63989):**
 
   ```lm2
-  document\json\cjson\Print(input_item)
+  document.json\cjson\Print(input_item)
   ```
 
   <a id="worked-capi_daa1ad85f1c3d335"></a>
@@ -3323,7 +3323,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   Save the address returned by `Print` and check it before accessing the data.
 
   ```lm2
-  address :@char document\json\cjson\Print(item)
+  address :@char document.json\cjson\Print(item)
   hasAddress :int (address != 0)
   ```
 
@@ -3339,14 +3339,14 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\json\PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L63847)
+- [`document.json\PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L63847)
 
   Render a cJSON entity to text using a buffered strategy. prebuffer is a guess at the final size. guessing well reduces reallocation. fmt=0 gives unformatted, =1 gives formatted
 
   **Call shape [`cJSON_PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L63847):**
 
   ```lm2
-  document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
+  document.json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
   ```
 
   **C implementation:** [cJSON.c:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1312)
@@ -3359,7 +3359,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\json\PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L63793)
+- [`document.json\PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L63793)
 
   NOTE: cJSON is not always 100% accurate in estimating how much memory it will use, so to be safe allocate 5 bytes more than you actually need
 
@@ -3386,7 +3386,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   **Call shape [`cJSON_PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L63793):**
 
   ```lm2
-  document\json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
+  document.json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
   ```
 
   **C implementation:** [cJSON.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1343)
@@ -3399,14 +3399,14 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\json\PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L63995)
+- [`document.json\PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L63995)
 
   Render a cJSON entity to text for transfer/storage without any formatting.
 
   **Call shape [`cJSON_PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L63995):**
 
   ```lm2
-  document\json\cjson\PrintUnformatted(input_item)
+  document.json\cjson\PrintUnformatted(input_item)
   ```
 
   **C implementation:** [cJSON.c:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1307)
@@ -3435,19 +3435,19 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
               nameKey := "name\0"
               personName := "Ada \"L.\"\0"
               tasksKey := "tasks\0"
-          root :@document\json\cjson\cJSON document\json\CreateObject()
+          root :@document.json\cjson\cJSON document.json\CreateObject()
           Standard\assert(root != 0)
-          Standard\assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
-          Standard\assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
-          encoded :@char document\json\PrintUnformatted(root)
+          Standard\assert(document.json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
+          Standard\assert(document.json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
+          encoded :@char document.json\PrintUnformatted(root)
           Standard\assert(encoded != 0)
           Standard\assert(Standard\strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
-          restored :@document\json\cjson\cJSON document\json\Parse(encoded)
-          Standard\assert(restored != 0 && document\json\Compare(root, restored, 1))
+          restored :@document.json\cjson\cJSON document.json\Parse(encoded)
+          Standard\assert(restored != 0 && document.json\Compare(root, restored, 1))
           Standard\puts(encoded)
-          document\json\Delete(restored)
-          document\json\free(encoded)
-          document\json\Delete(root)
+          document.json\Delete(restored)
+          document.json\free(encoded)
+          document.json\Delete(root)
           return: 0
   ```
 
@@ -3455,12 +3455,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`document\json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L64431)
+- [`document.json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L64431)
 
   **Call shape [`json_dump_callback`](../../docs/core_catalog/bindings/document.lm2#L64431):**
 
   ```lm2
-  document\json\jansson\dump_callback(input_json input_callback input_data input_flags)
+  document.json\jansson\dump_callback(input_json input_callback input_data input_flags)
   ```
 
   **C implementation:** [dump.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-483)
@@ -3473,12 +3473,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\json\dump_file`](../../docs/core_catalog/bindings/document.lm2#L64387)
+- [`document.json\dump_file`](../../docs/core_catalog/bindings/document.lm2#L64387)
 
   **Call shape [`json_dump_file`](../../docs/core_catalog/bindings/document.lm2#L64387):**
 
   ```lm2
-  document\json\jansson\dump_file(input_json input_path input_flags)
+  document.json\jansson\dump_file(input_json input_path input_flags)
   ```
 
   **C implementation:** [dump.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-468)
@@ -3491,12 +3491,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\json\dumpb`](../../docs/core_catalog/bindings/document.lm2#L64460)
+- [`document.json\dumpb`](../../docs/core_catalog/bindings/document.lm2#L64460)
 
   **Call shape [`json_dumpb`](../../docs/core_catalog/bindings/document.lm2#L64460):**
 
   ```lm2
-  document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
+  document.json\jansson\dumpb(input_json input_buffer input_size input_flags)
   ```
 
   **C implementation:** [dump.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-451)
@@ -3509,12 +3509,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\json\dumpf`](../../docs/core_catalog/bindings/document.lm2#L64445)
+- [`document.json\dumpf`](../../docs/core_catalog/bindings/document.lm2#L64445)
 
   **Call shape [`json_dumpf`](../../docs/core_catalog/bindings/document.lm2#L64445):**
 
   ```lm2
-  document\json\jansson\dumpf(input_json input_output input_flags)
+  document.json\jansson\dumpf(input_json input_output input_flags)
   ```
 
   **C implementation:** [dump.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-460)
@@ -3527,12 +3527,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\json\dumpfd`](../../docs/core_catalog/bindings/document.lm2#L64414)
+- [`document.json\dumpfd`](../../docs/core_catalog/bindings/document.lm2#L64414)
 
   **Call shape [`json_dumpfd`](../../docs/core_catalog/bindings/document.lm2#L64414):**
 
   ```lm2
-  document\json\jansson\dumpfd(input_json input_output input_flags)
+  document.json\jansson\dumpfd(input_json input_output input_flags)
   ```
 
   **C implementation:** [dump.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-464)
@@ -3545,12 +3545,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\json\dumps`](../../docs/core_catalog/bindings/document.lm2#L64483)
+- [`document.json\dumps`](../../docs/core_catalog/bindings/document.lm2#L64483)
 
   **Call shape [`json_dumps`](../../docs/core_catalog/bindings/document.lm2#L64483):**
 
   ```lm2
-  document\json\jansson\dumps(input_json input_flags)
+  document.json\jansson\dumps(input_json input_flags)
   ```
 
   **C implementation:** [dump.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-428)
@@ -3563,7 +3563,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\json\sprintf`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_f40f7612785b2f6b)
+- [`document.json\sprintf`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_f40f7612785b2f6b)
 
   sprintf
 
@@ -3579,12 +3579,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\json\vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64289)
+- [`document.json\vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64289)
 
   **Call shape [`json_vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64289):**
 
   ```lm2
-  document\json\jansson\vsprintf(input_fmt input_ap)
+  document.json\jansson\vsprintf(input_fmt input_ap)
   ```
 
   **C implementation:** [value.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-839)
@@ -3597,14 +3597,14 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\json\NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L65703)
+- [`document.json\NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L65703)
 
   Unparser to convert NCjson object to text in buffer
 
   **Call shape [`NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L65703):**
 
   ```lm2
-  document\json\netcdf\NCJunparse(input_json input_flags input_textp)
+  document.json\netcdf\NCJunparse(input_json input_flags input_textp)
   ```
 
   **C implementation:** [ncjson.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1143)
@@ -3630,14 +3630,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 | `key`, `n` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `object`, `key`, `json`, `value`, `dict`, `clonep`, `valuep`, `outsort` | An NCJ value, dictionary key and locations for a node/copy/kind. Copying returns an independent representation through clonep. |
 
-- [`document\json\NCJappend`](../../docs/core_catalog/bindings/document.lm2#L65751)
+- [`document.json\NCJappend`](../../docs/core_catalog/bindings/document.lm2#L65751)
 
   Append value to an array or dict object.
 
   **Call shape [`NCJappend`](../../docs/core_catalog/bindings/document.lm2#L65751):**
 
   ```lm2
-  document\json\netcdf\NCJappend(input_object input_value)
+  document.json\netcdf\NCJappend(input_object input_value)
   ```
 
   **C implementation:** [ncjson.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1054)
@@ -3650,14 +3650,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L65596)
+- [`document.json\NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L65596)
 
   Append int value to an array or dict object.
 
   **Call shape [`NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L65596):**
 
   ```lm2
-  document\json\netcdf\NCJappendint(input_object input_n)
+  document.json\netcdf\NCJappendint(input_object input_n)
   ```
 
   <details>
@@ -3677,14 +3677,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJclone`](../../docs/core_catalog/bindings/document.lm2#L65655)
+- [`document.json\NCJclone`](../../docs/core_catalog/bindings/document.lm2#L65655)
 
   Deep clone a json object
 
   **Call shape [`NCJclone`](../../docs/core_catalog/bindings/document.lm2#L65655):**
 
   ```lm2
-  document\json\netcdf\NCJclone(input_json input_clonep)
+  document.json\netcdf\NCJclone(input_json input_clonep)
   ```
 
   **C implementation:** [ncjson.c:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-882)
@@ -3697,14 +3697,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L65641)
+- [`document.json\NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L65641)
 
   Convert one json sort to value of another type; don't use union so we can know when to reclaim sval
 
   **Call shape [`NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L65641):**
 
   ```lm2
-  document\json\netcdf\NCJcvt(input_value input_outsort input_output)
+  document.json\netcdf\NCJcvt(input_value input_outsort input_output)
   ```
 
   <details>
@@ -3724,14 +3724,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L65624)
+- [`document.json\NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L65624)
 
   Get dict key value by name
 
   **Call shape [`NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L65624):**
 
   ```lm2
-  document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
+  document.json\netcdf\NCJdictget(input_dict input_key input_valuep)
   ```
 
   **C implementation:** [ncjson.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-626)
@@ -3744,14 +3744,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L65609)
+- [`document.json\NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L65609)
 
   Functional version of NCJdictget
 
   **Call shape [`NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L65609):**
 
   ```lm2
-  document\json\netcdf\NCJdictlookup(input_dict input_key)
+  document.json\netcdf\NCJdictlookup(input_dict input_key)
   ```
 
   **C implementation:** [ncjson.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-649)
@@ -3764,14 +3764,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L65730)
+- [`document.json\NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L65730)
 
   Sort a dictionary by key
 
   **Call shape [`NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L65730):**
 
   ```lm2
-  document\json\netcdf\NCJdictsort(input_jdict)
+  document.json\netcdf\NCJdictsort(input_jdict)
   ```
 
   **C implementation:** [ncjson.c:1318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1318)
@@ -3784,14 +3784,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L65540)
+- [`document.json\NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L65540)
 
   Insert (string)key-(NCjson*)value pair into a dict object. key will be copied; jvalue will not
 
   **Call shape [`NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L65540):**
 
   ```lm2
-  document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
+  document.json\netcdf\NCJinsert(input_object input_key input_jvalue)
   ```
 
   <details>
@@ -3812,14 +3812,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L65525)
+- [`document.json\NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L65525)
 
   Insert key-value pair into a dict object. key and value will be copied
 
   **Call shape [`NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L65525):**
 
   ```lm2
-  document\json\netcdf\NCJinsertint(input_object input_key input_n)
+  document.json\netcdf\NCJinsertint(input_object input_key input_n)
   ```
 
   <details>
@@ -3839,14 +3839,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJnew`](../../docs/core_catalog/bindings/document.lm2#L65479)
+- [`document.json\NCJnew`](../../docs/core_catalog/bindings/document.lm2#L65479)
 
   Create a new JSON node of a given sort
 
   **Call shape [`NCJnew`](../../docs/core_catalog/bindings/document.lm2#L65479):**
 
   ```lm2
-  document\json\netcdf\NCJnew(input_sort input_objectp)
+  document.json\netcdf\NCJnew(input_sort input_objectp)
   ```
 
   <details>
@@ -3866,14 +3866,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L65740)
+- [`document.json\NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L65740)
 
   Reclaim a JSON tree
 
   **Call shape [`NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L65740):**
 
   ```lm2
-  document\json\netcdf\NCJreclaim(input_json)
+  document.json\netcdf\NCJreclaim(input_json)
   ```
 
   <a id="worked-capi_09723d711859db97"></a>
@@ -3883,7 +3883,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   ```lm2
   if: hasItem
-      document\json\netcdf\NCJreclaim(json)
+      document.json\netcdf\NCJreclaim(json)
       calls += 1
   ```
 
@@ -3899,14 +3899,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\json\NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L65670)
+- [`document.json\NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L65670)
 
   convert NCjson* object to output string
 
   **Call shape [`NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L65670):**
 
   ```lm2
-  document\json\netcdf\NCJtotext(input_json input_flags)
+  document.json\netcdf\NCJtotext(input_json input_flags)
   ```
 
   **C implementation:** [ncjson.c:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1287)
@@ -3926,14 +3926,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 | `object`, `value`, `target`, `item` | The JSON value/container acted on by the method. Add/replace takes a new node, get accesses an existing one and detach removes it from its container. |
 | `from`, `to`, `patches`, `patch`, `a`, `b`, `value1`, `value2` | Source/destination documents, a JSON Patch or two values to compare. Recurse selects deep copying; case_sensitive controls cJSON key comparison. |
 
-- [`document\json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63326)
+- [`document.json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63326)
 
   Returns 0 for success.
 
   **Call shape [`cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63326):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
+  document.json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
   ```
 
   **C implementation:** [cJSON_Utils.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1038)
@@ -3946,12 +3946,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63332)
+- [`document.json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63332)
 
   **Call shape [`cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63332):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
+  document.json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
   ```
 
   **C implementation:** [cJSON_Utils.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1067)
@@ -3981,19 +3981,19 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
               changesJson := "[{\"op\":\"replace\",\"path\":\"/priority\",\"value\":3},{\"op\":\"add\",\"path\":\"/tags/-\",\"value\":\"review\"}]\0"
               priorityKey := "priority\0"
               tagsKey := "tags\0"
-          @document\json\cjson\cJSON:
-              root := document\json\Parse(@taskJson[0])
-              patch := document\json\Parse(@changesJson[0])
+          @document.json\cjson\cJSON:
+              root := document.json\Parse(@taskJson[0])
+              patch := document.json\Parse(@changesJson[0])
           Standard\assert(root != 0 && patch != 0)
-          Standard\assert(document\json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
-          Standard\assert(document\json\GetNumberValue(document\json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
-          Standard\assert(document\json\GetArraySize(document\json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
-          encoded :@char document\json\PrintUnformatted(root)
+          Standard\assert(document.json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
+          Standard\assert(document.json\GetNumberValue(document.json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
+          Standard\assert(document.json\GetArraySize(document.json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
+          encoded :@char document.json\PrintUnformatted(root)
           Standard\assert(encoded != 0)
           Standard\puts(encoded)
-          document\json\free(encoded)
-          document\json\Delete(patch)
-          document\json\Delete(root)
+          document.json\free(encoded)
+          document.json\Delete(patch)
+          document.json\Delete(root)
           return: 0
   ```
 
@@ -4001,14 +4001,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.lm3&lang=en&ref=main#line-1)
 
-- [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63136)
+- [`document.json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63136)
 
   NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their key
 
   **Call shape [`cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63136):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
+  document.json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
   ```
 
   **C implementation:** [cJSON_Utils.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1473)
@@ -4021,12 +4021,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63142)
+- [`document.json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63142)
 
   **Call shape [`cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63142):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
+  document.json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
   ```
 
   **C implementation:** [cJSON_Utils.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1478)
@@ -4039,14 +4039,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63149)
+- [`document.json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63149)
 
   NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their key
 
   **Call shape [`cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63149):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
+  document.json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
   ```
 
   <a id="worked-capi_da0dc2df211ea13d"></a>
@@ -4055,7 +4055,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   Save the address returned by `cJSONUtils_GeneratePatches` and check it before accessing the data.
 
   ```lm2
-  address :@document\json\cjson\cJSON document\json\cjson\cJSONUtils_GeneratePatches(from to)
+  address :@document.json\cjson\cJSON document.json\cjson\cJSONUtils_GeneratePatches(from to)
   hasAddress :int (address != 0)
   ```
 
@@ -4071,12 +4071,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63155)
+- [`document.json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63155)
 
   **Call shape [`cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63155):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
+  document.json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
   ```
 
   **C implementation:** [cJSON_Utils.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1296)
@@ -4089,14 +4089,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L63615)
+- [`document.json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L63615)
 
   target will be modified by patch. return value is new ptr for target.
 
   **Call shape [`cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L63615):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
+  document.json\cjson\cJSONUtils_MergePatch(input_target input_patch)
   ```
 
   **C implementation:** [cJSON_Utils.c:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1381)
@@ -4109,12 +4109,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63621)
+- [`document.json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63621)
 
   **Call shape [`cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63621):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
+  document.json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
   ```
 
   **C implementation:** [cJSON_Utils.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1386)
@@ -4127,14 +4127,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\Compare`](../../docs/core_catalog/bindings/document.lm2#L63472)
+- [`document.json\Compare`](../../docs/core_catalog/bindings/document.lm2#L63472)
 
   Recursively compare two cJSON items for equality. If either a or b is NULL or invalid, they will be considered unequal. case_sensitive determines if object keys are treated case sensitive (1) or case insensitive (0)
 
   **Call shape [`cJSON_Compare`](../../docs/core_catalog/bindings/document.lm2#L63472):**
 
   ```lm2
-  document\json\cjson\Compare(input_a input_b input_case_sensitive)
+  document.json\cjson\Compare(input_a input_b input_case_sensitive)
   ```
 
   **C implementation:** [cJSON.c:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3057)
@@ -4147,14 +4147,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\Duplicate`](../../docs/core_catalog/bindings/document.lm2#L63806)
+- [`document.json\Duplicate`](../../docs/core_catalog/bindings/document.lm2#L63806)
 
   Duplicate a cJSON item
 
   **Call shape [`cJSON_Duplicate`](../../docs/core_catalog/bindings/document.lm2#L63806):**
 
   ```lm2
-  document\json\cjson\Duplicate(input_item input_recurse)
+  document.json\cjson\Duplicate(input_item input_recurse)
   ```
 
   **C implementation:** [cJSON.c:2769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2769)
@@ -4167,14 +4167,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\copy`](../../docs/core_catalog/bindings/document.lm2#L65099)
+- [`document.json\copy`](../../docs/core_catalog/bindings/document.lm2#L65099)
 
   copying
 
   **Call shape [`json_copy`](../../docs/core_catalog/bindings/document.lm2#L65099):**
 
   ```lm2
-  document\json\jansson\copy(input_value)
+  document.json\jansson\copy(input_value)
   ```
 
   <details>
@@ -4194,12 +4194,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\deep_copy`](../../docs/core_catalog/bindings/document.lm2#L64966)
+- [`document.json\deep_copy`](../../docs/core_catalog/bindings/document.lm2#L64966)
 
   **Call shape [`json_deep_copy`](../../docs/core_catalog/bindings/document.lm2#L64966):**
 
   ```lm2
-  document\json\jansson\deep_copy(input_value)
+  document.json\jansson\deep_copy(input_value)
   ```
 
   **C implementation:** [value.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1082)
@@ -4228,19 +4228,19 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
               settingsJson := "{\"settings\":{\"retries\":3}}\0"
               settingsKey := "settings\0"
               retriesKey := "retries\0"
-          original :@document\json\jansson\json_t document\json\loads(@settingsJson[0], 0, 0)
+          original :@document.json\jansson\json_t document.json\loads(@settingsJson[0], 0, 0)
           Standard\assert(original != 0)
-          copy :@document\json\jansson\json_t document\json\deep_copy(original)
+          copy :@document.json\jansson\json_t document.json\deep_copy(original)
           Standard\assert(copy != 0)
-          settings :@document\json\jansson\json_t document\json\object_get(copy, @settingsKey[0])
+          settings :@document.json\jansson\json_t document.json\object_get(copy, @settingsKey[0])
           Standard\assert(settings != 0)
-          replacement :@document\json\jansson\json_t document\json\integer(7)
+          replacement :@document.json\jansson\json_t document.json\integer(7)
           Standard\assert(replacement != 0)
-          Standard\assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
-          Standard\assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
-          Standard\assert(document\json\integer_value(document\json\object_get(settings, @retriesKey[0])) = 7)
-          document\json\decref(copy)
-          document\json\decref(original)
+          Standard\assert(document.json\object_set_new(settings, @retriesKey[0], replacement) = 0)
+          Standard\assert(document.json\integer_value(document.json\object_get(document.json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
+          Standard\assert(document.json\integer_value(document.json\object_get(settings, @retriesKey[0])) = 7)
+          document.json\decref(copy)
+          document.json\decref(original)
           Standard\puts("retries: original 3, copy 7")
           return: 0
   ```
@@ -4249,14 +4249,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.lm3&lang=en&ref=main#line-1)
 
-- [`document\json\equal`](../../docs/core_catalog/bindings/document.lm2#L64957)
+- [`document.json\equal`](../../docs/core_catalog/bindings/document.lm2#L64957)
 
   equality
 
   **Call shape [`json_equal`](../../docs/core_catalog/bindings/document.lm2#L64957):**
 
   ```lm2
-  document\json\jansson\equal(input_value1 input_value2)
+  document.json\jansson\equal(input_value1 input_value2)
   ```
 
   <details>
@@ -4283,14 +4283,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 | `json`, `object`, `item` | The JSON value/container acted on by the method. Add/replace takes a new node, get accesses an existing one and detach removes it from its container. |
 | `fmt`, `malloc_fn`, `free_fn`, `error`, `flags`, `realloc_fn`, `pointer`, `hooks` | Compatible allocators and allocated memory, a pack/unpack format or a version triple to compare. |
 
-- [`document\json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63345)
+- [`document.json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63345)
 
   Implement RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer spec.
 
   **Call shape [`cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63345):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
+  document.json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
   ```
 
   **C implementation:** [cJSON_Utils.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-348)
@@ -4303,12 +4303,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63351)
+- [`document.json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63351)
 
   **Call shape [`cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63351):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
+  document.json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
   ```
 
   **C implementation:** [cJSON_Utils.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-353)
@@ -4321,14 +4321,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63266)
+- [`document.json\CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63266)
 
   raw json
 
   **Call shape [`cJSON_CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63266):**
 
   ```lm2
-  document\json\cjson\CreateRaw(input_raw)
+  document.json\cjson\CreateRaw(input_raw)
   ```
 
   **C implementation:** [cJSON.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2566)
@@ -4341,7 +4341,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\Delete`](../../docs/core_catalog/bindings/document.lm2#L63931)
+- [`document.json\Delete`](../../docs/core_catalog/bindings/document.lm2#L63931)
 
   Delete a cJSON entity and all subentities.
 
@@ -4368,7 +4368,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   **Call shape [`cJSON_Delete`](../../docs/core_catalog/bindings/document.lm2#L63931):**
 
   ```lm2
-  document\json\cjson\Delete(input_item)
+  document.json\cjson\Delete(input_item)
   ```
 
   **C implementation:** [cJSON.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-253)
@@ -4381,14 +4381,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L63858)
+- [`document.json\GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L63858)
 
   For analysing failed parses. This returns a pointer to the parse error. You'll probably need to look a few chars back to make sense of it. Defined when cJSON_Parse() returns 0. 0 when cJSON_Parse() succeeds.
 
   **Call shape [`cJSON_GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L63858):**
 
   ```lm2
-  document\json\cjson\GetErrorPtr()
+  document.json\cjson\GetErrorPtr()
   ```
 
   **C implementation:** [cJSON.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-94)
@@ -4401,14 +4401,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\InitHooks`](../../docs/core_catalog/bindings/document.lm2#L63941)
+- [`document.json\InitHooks`](../../docs/core_catalog/bindings/document.lm2#L63941)
 
   Supply malloc, realloc and free functions to cJSON
 
   **Call shape [`cJSON_InitHooks`](../../docs/core_catalog/bindings/document.lm2#L63941):**
 
   ```lm2
-  document\json\cjson\InitHooks(input_hooks)
+  document.json\cjson\InitHooks(input_hooks)
   ```
 
   **C implementation:** [cJSON.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-209)
@@ -4421,14 +4421,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\Minify`](../../docs/core_catalog/bindings/document.lm2#L63953)
+- [`document.json\Minify`](../../docs/core_catalog/bindings/document.lm2#L63953)
 
   Minify a strings, remove blank characters(such as ' ', '\t', '\r', '\n') from strings. The input pointer json cannot point to a read-only address area, such as a string constant, but should point to a readable and writable address area.
 
   **Call shape [`cJSON_Minify`](../../docs/core_catalog/bindings/document.lm2#L63953):**
 
   ```lm2
-  document\json\cjson\Minify(input_json)
+  document.json\cjson\Minify(input_json)
   ```
 
   **C implementation:** [cJSON.c:2909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2909)
@@ -4441,7 +4441,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\Version`](../../docs/core_catalog/bindings/document.lm2#L63864)
+- [`document.json\Version`](../../docs/core_catalog/bindings/document.lm2#L63864)
 
   returns the version of cJSON as a string
 
@@ -4467,7 +4467,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   **Call shape [`cJSON_Version`](../../docs/core_catalog/bindings/document.lm2#L63864):**
 
   ```lm2
-  document\json\cjson\Version()
+  document.json\cjson\Version()
   ```
 
   <a id="worked-capi_f06f233d0a8ebb48"></a>
@@ -4476,7 +4476,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   Save the address returned by `Version` and check it before accessing the data.
 
   ```lm2
-  const: address :@char document\json\cjson\Version()
+  const: address :@char document.json\cjson\Version()
   hasAddress :int (address != 0)
   ```
 
@@ -4492,12 +4492,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\free`](../../docs/core_catalog/bindings/document.lm2#L63902)
+- [`document.json\free`](../../docs/core_catalog/bindings/document.lm2#L63902)
 
   **Call shape [`cJSON_free`](../../docs/core_catalog/bindings/document.lm2#L63902):**
 
   ```lm2
-  document\json\cjson\free(input_object)
+  document.json\cjson\free(input_object)
   ```
 
   **C implementation:** [cJSON.c:3187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3187)
@@ -4510,14 +4510,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\malloc`](../../docs/core_catalog/bindings/document.lm2#L64006)
+- [`document.json\malloc`](../../docs/core_catalog/bindings/document.lm2#L64006)
 
   malloc/free objects using the malloc/free functions that have been set with cJSON_InitHooks
 
   **Call shape [`cJSON_malloc`](../../docs/core_catalog/bindings/document.lm2#L64006):**
 
   ```lm2
-  document\json\cjson\malloc(input_size)
+  document.json\cjson\malloc(input_size)
   ```
 
   **C implementation:** [cJSON.c:3182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3182)
@@ -4530,12 +4530,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64203)
+- [`document.json\jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64203)
 
   **LMX example:**
 
   ```lm2
-  document\json\jansson\jansson_version_cmp(2 15 1)
+  document.json\jansson\jansson_version_cmp(2 15 1)
   ```
 
   Expected result — `0`.
@@ -4543,7 +4543,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   **Call shape [`jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64203):**
 
   ```lm2
-  document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
+  document.json\jansson\jansson_version_cmp(input_major input_minor input_micro)
   ```
 
   **C implementation:** [version.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=en#line-16)
@@ -4556,14 +4556,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L64812)
+- [`document.json\jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L64812)
 
   runtime version checking
 
   **Call shape [`jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L64812):**
 
   ```lm2
-  document\json\jansson\jansson_version_str()
+  document.json\jansson\jansson_version_str()
   ```
 
   **C implementation:** [version.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=en#line-14)
@@ -4576,14 +4576,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L65400)
+- [`document.json\jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L65400)
 
   Create JSON parser over an array of tokens
 
   **Call shape [`jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L65400):**
 
   ```lm2
-  document\json\jsmn\jsmn_init(input_parser)
+  document.json\jsmn\jsmn_init(input_parser)
   ```
 
   **Implementation in header:** [jsmn.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-456) · [LMX adapter: document.lm2:65395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65395)
@@ -4596,12 +4596,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\decref`](../../docs/core_catalog/bindings/document.lm2#L65019)
+- [`document.json\decref`](../../docs/core_catalog/bindings/document.lm2#L65019)
 
   **Call shape [`json_decref`](../../docs/core_catalog/bindings/document.lm2#L65019):**
 
   ```lm2
-  document\json\jansson\decref(input_json)
+  document.json\jansson\decref(input_json)
   ```
 
   **Implementation in header:** [jansson.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-131) · [LMX adapter: document.lm2:65015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65015)
@@ -4614,12 +4614,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\decrefp`](../../docs/core_catalog/bindings/document.lm2#L65108)
+- [`document.json\decrefp`](../../docs/core_catalog/bindings/document.lm2#L65108)
 
   **Call shape [`json_decrefp`](../../docs/core_catalog/bindings/document.lm2#L65108):**
 
   ```lm2
-  document\json\jansson\decrefp(input_json)
+  document.json\jansson\decrefp(input_json)
   ```
 
   **Implementation in header:** [jansson.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-137) · [LMX adapter: document.lm2:65104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65104)
@@ -4632,14 +4632,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\delete`](../../docs/core_catalog/bindings/document.lm2#L65025)
+- [`document.json\delete`](../../docs/core_catalog/bindings/document.lm2#L65025)
 
   do not call json_delete directly
 
   **Call shape [`json_delete`](../../docs/core_catalog/bindings/document.lm2#L65025):**
 
   ```lm2
-  document\json\jansson\delete(input_json)
+  document.json\jansson\delete(input_json)
   ```
 
   <details>
@@ -4659,12 +4659,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\error_code`](../../docs/core_catalog/bindings/document.lm2#L64881)
+- [`document.json\error_code`](../../docs/core_catalog/bindings/document.lm2#L64881)
 
   **Call shape [`json_error_code`](../../docs/core_catalog/bindings/document.lm2#L64881):**
 
   ```lm2
-  document\json\jansson\error_code(input_e)
+  document.json\jansson\error_code(input_e)
   ```
 
   **Implementation in header:** [jansson.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-181) · [LMX adapter: document.lm2:64876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64876)
@@ -4677,12 +4677,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64512)
+- [`document.json\get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64512)
 
   **Call shape [`json_get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64512):**
 
   ```lm2
-  document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
+  document.json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
   ```
 
   **C implementation:** [memory.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-89)
@@ -4695,12 +4695,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64525)
+- [`document.json\get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64525)
 
   **Call shape [`json_get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64525):**
 
   ```lm2
-  document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
+  document.json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
   **C implementation:** [memory.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-95)
@@ -4713,12 +4713,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\incref`](../../docs/core_catalog/bindings/document.lm2#L65011)
+- [`document.json\incref`](../../docs/core_catalog/bindings/document.lm2#L65011)
 
   **Call shape [`json_incref`](../../docs/core_catalog/bindings/document.lm2#L65011):**
 
   ```lm2
-  document\json\jansson\incref(input_json)
+  document.json\jansson\incref(input_json)
   ```
 
   **Implementation in header:** [jansson.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-122) · [LMX adapter: document.lm2:65006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65006)
@@ -4731,7 +4731,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\pack`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e79c0d07a7e298e0)
+- [`document.json\pack`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e79c0d07a7e298e0)
 
   pack, unpack
 
@@ -4747,7 +4747,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\pack_ex`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_71617a4fd8e6cc18)
+- [`document.json\pack_ex`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_71617a4fd8e6cc18)
 
   **Call form `json_pack_ex`:** variadic arguments require a finite typed specialization
 
@@ -4761,12 +4761,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64333)
+- [`document.json\set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64333)
 
   **Call shape [`json_set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L64333):**
 
   ```lm2
-  document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
+  document.json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
   ```
 
   **C implementation:** [memory.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-76)
@@ -4779,12 +4779,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64346)
+- [`document.json\set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64346)
 
   **Call shape [`json_set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L64346):**
 
   ```lm2
-  document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
+  document.json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
   **C implementation:** [memory.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-82)
@@ -4797,7 +4797,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\unpack`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_17c5e2a3a6a0f997)
+- [`document.json\unpack`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_17c5e2a3a6a0f997)
 
   **Call form `json_unpack`:** variadic arguments require a finite typed specialization
 
@@ -4811,7 +4811,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\unpack_ex`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_9a3840dc1fb199cd)
+- [`document.json\unpack_ex`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_9a3840dc1fb199cd)
 
   **Call form `json_unpack_ex`:** variadic arguments require a finite typed specialization
 
@@ -4825,12 +4825,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64501)
+- [`document.json\vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64501)
 
   **Call shape [`json_vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64501):**
 
   ```lm2
-  document\json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
+  document.json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
   ```
 
   **C implementation:** [pack_unpack.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=en#line-839)
@@ -4843,12 +4843,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Explore: How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en)
 
-- [`document\json\vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64749)
+- [`document.json\vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64749)
 
   **Call shape [`json_vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L64749):**
 
   ```lm2
-  document\json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
+  document.json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
   ```
 
   **C implementation:** [pack_unpack.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=en#line-896)
@@ -4874,7 +4874,7 @@ HasRequiredJansson:
             major := 2
             minor := 15
             patch := 1
-            order := document\json\jansson\jansson_version_cmp(major minor patch)
+            order := document.json\jansson\jansson_version_cmp(major minor patch)
         return: order >= 0
 ```
 

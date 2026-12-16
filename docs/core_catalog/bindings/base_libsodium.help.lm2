@@ -35,15 +35,15 @@ C99Help_base_libsodium:
     ---
     Fixture:
         entry :[]char "capi_4ef88f9e4de8749e"
-        adapter :[]char "crypto\\crypto_aead_aegis128l_abytes"
-        call :[]char "crypto\\crypto_aead_aegis128l_abytes"
+        adapter :[]char "crypto.crypto_aead_aegis128l_abytes"
+        call :[]char "crypto.crypto_aead_aegis128l_abytes"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: size_t
             run:
-                return: crypto\crypto_aead_aegis128l_abytes()
+                return: crypto.crypto_aead_aegis128l_abytes()
     ---
     Tests:
         file :[]char "base_libsodium.help.lm2"

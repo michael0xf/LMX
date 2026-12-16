@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `os\thread`.
+Группа: `os.thread`.
 
 Поток выполняет работу параллельно; mutex защищает общие данные, условная переменная помогает ждать изменения, semaphore учитывает доступные разрешения. Атомарные операции меняют отдельные значения с выбранными гарантиями; завершение потока согласуют с временем жизни его данных.
 
@@ -43,14 +43,14 @@
 | `value`, `val`, `data`, `priv`, `new_mem` | Операция записи сохраняет переданный пользовательский указатель; операция чтения возвращает его либо записывает через выходной указатель. |
 | `destructor`, `dtor`, `cleanup`, `dest`, `cont` | `destructor`/`cleanup` освобождает данные ячейки; APR `cont` выбирает pool, владеющий ключом. |
 
-- [`os\thread\CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L12427)
+- [`os.thread\CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L12427)
 
   Очистите все данные TLS для этой темы.
 
   **Форма вызова [`SDL_CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L12427):**
 
   ```lm2
-  os\thread\sdl\CleanupTLS()
+  os.thread\sdl\CleanupTLS()
   ```
 
   <details>
@@ -74,7 +74,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\GetTLS`](../../docs/core_catalog/bindings/os.lm2#L12712)
+- [`os.thread\GetTLS`](../../docs/core_catalog/bindings/os.lm2#L12712)
 
   Получите значение текущего thread, связанное с thread-local storage ID.
 
@@ -83,7 +83,7 @@
   **Форма вызова [`SDL_GetTLS`](../../docs/core_catalog/bindings/os.lm2#L12712):**
 
   ```lm2
-  os\thread\sdl\GetTLS(input_id)
+  os.thread\sdl\GetTLS(input_id)
   ```
 
   <details>
@@ -107,7 +107,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\SetTLS`](../../docs/core_catalog/bindings/os.lm2#L12329)
+- [`os.thread\SetTLS`](../../docs/core_catalog/bindings/os.lm2#L12329)
 
   Установите значение текущего thread, связанное с thread-local storage ID.
 
@@ -116,7 +116,7 @@
   **Форма вызова [`SDL_SetTLS`](../../docs/core_catalog/bindings/os.lm2#L12329):**
 
   ```lm2
-  os\thread\sdl\SetTLS(input_id input_value input_destructor)
+  os.thread\sdl\SetTLS(input_id input_value input_destructor)
   ```
 
   <a id="worked-capi_1d510bf263fdd4f1"></a>
@@ -126,7 +126,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool os\thread\sdl\SetTLS(id givenValue destructor)
+  flag :native_bool os.thread\sdl\SetTLS(id givenValue destructor)
   if: flag
       matches += 1
   ```
@@ -160,14 +160,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L9162)
+- [`os.thread\threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L9162)
 
   Верните пул, связанный с текущим ключом потока.
 
   **Форма вызова [`apr_threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L9162):**
 
   ```lm2
-  os\thread\apr\threadkey_data_get(input_data input_key input_threadkey)
+  os.thread\apr\threadkey_data_get(input_data input_key input_threadkey)
   ```
 
   <details>
@@ -189,14 +189,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L8635)
+- [`os.thread\threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L8635)
 
   Верните пул, связанный с текущим ключом потока.
 
   **Форма вызова [`apr_threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L8635):**
 
   ```lm2
-  os\thread\apr\threadkey_data_set(input_data input_key input_cleanup input_threadkey)
+  os.thread\apr\threadkey_data_set(input_data input_key input_cleanup input_threadkey)
   ```
 
   <details>
@@ -218,14 +218,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L9369)
+- [`os.thread\threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L9369)
 
   Создайте и инициализируйте частное address space нового thread.
 
   **Форма вызова [`apr_threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L9369):**
 
   ```lm2
-  os\thread\apr\threadkey_private_create(input_key input_dest input_cont)
+  os.thread\apr\threadkey_private_create(input_key input_dest input_cont)
   ```
 
   <details>
@@ -247,14 +247,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L9891)
+- [`os.thread\threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L9891)
 
   Освободите личную memory thread
 
   **Форма вызова [`apr_threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L9891):**
 
   ```lm2
-  os\thread\apr\threadkey_private_delete(input_key)
+  os.thread\apr\threadkey_private_delete(input_key)
   ```
 
   <details>
@@ -276,14 +276,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L9175)
+- [`os.thread\threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L9175)
 
   Получить pointer на частную memory thread
 
   **Форма вызова [`apr_threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L9175):**
 
   ```lm2
-  os\thread\apr\threadkey_private_get(input_new_mem input_key)
+  os.thread\apr\threadkey_private_get(input_new_mem input_key)
   ```
 
   <details>
@@ -305,14 +305,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L8648)
+- [`os.thread\threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L8648)
 
   Установите данные, которые будут храниться в частной memory thread
 
   **Форма вызова [`apr_threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L8648):**
 
   ```lm2
-  os\thread\apr\threadkey_private_set(input_priv input_key)
+  os.thread\apr\threadkey_private_set(input_priv input_key)
   ```
 
   <details>
@@ -334,7 +334,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\tss_create`](../../docs/core_catalog/bindings/os.lm2#L13011)
+- [`os.thread\tss_create`](../../docs/core_catalog/bindings/os.lm2#L13011)
 
   Создайте storage для конкретного thread.
 
@@ -343,7 +343,7 @@
   **Форма вызова [`tss_create`](../../docs/core_catalog/bindings/os.lm2#L13011):**
 
   ```lm2
-  os\thread\tinycthread\tss_create(input_key input_dtor)
+  os.thread\tinycthread\tss_create(input_key input_dtor)
   ```
 
   <details>
@@ -376,16 +376,16 @@
   MoreSystemsThreadLocalSlot:
       return: int
       run:
-          key :os\thread\tinycthread\tss_t
+          key :os.thread\tinycthread\tss_t
           counter :int 42
-          Standard\assert(os\thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
-          Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
-          Standard\assert(os\thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
-          saved :@int os\thread\tinycthread\tss_get(key)
+          Standard\assert(os.thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
+          Standard\assert(os.thread\tinycthread\tss_get(key) = 0)
+          Standard\assert(os.thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
+          saved :@int os.thread\tinycthread\tss_get(key)
           Standard\assert(saved = @counter && saved[0] = 42)
-          Standard\assert(os\thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
-          Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
-          os\thread\tinycthread\tss_delete(key)
+          Standard\assert(os.thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
+          Standard\assert(os.thread\tinycthread\tss_get(key) = 0)
+          os.thread\tinycthread\tss_delete(key)
           Standard\puts("thread-local slot: 42, then empty")
           return: 0
   ```
@@ -394,14 +394,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_thread_local_slot.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_thread_local_slot.lm3&lang=ru&ref=main#line-1)
 
-- [`os\thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13182)
+- [`os.thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13182)
 
   Удалить storage, специфичное для thread. function освобождает любые ресурсы, используемые данным storage для конкретного thread.
 
   **Форма вызова [`tss_delete`](../../docs/core_catalog/bindings/os.lm2#L13182):**
 
   ```lm2
-  os\thread\tinycthread\tss_delete(input_key)
+  os.thread\tinycthread\tss_delete(input_key)
   ```
 
   **Реализация C:** [tinycthread.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-537)
@@ -414,7 +414,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\tss_get`](../../docs/core_catalog/bindings/os.lm2#L13173)
+- [`os.thread\tss_get`](../../docs/core_catalog/bindings/os.lm2#L13173)
 
   Получите значение для storage, специфичного для thread.
 
@@ -423,7 +423,7 @@
   **Форма вызова [`tss_get`](../../docs/core_catalog/bindings/os.lm2#L13173):**
 
   ```lm2
-  os\thread\tinycthread\tss_get(input_key)
+  os.thread\tinycthread\tss_get(input_key)
   ```
 
   **Реализация C:** [tinycthread.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-546)
@@ -436,7 +436,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\tss_set`](../../docs/core_catalog/bindings/os.lm2#L13041)
+- [`os.thread\tss_set`](../../docs/core_catalog/bindings/os.lm2#L13041)
 
   Установите значение для storage, специфичного для thread.
 
@@ -445,7 +445,7 @@
   **Форма вызова [`tss_set`](../../docs/core_catalog/bindings/os.lm2#L13041):**
 
   ```lm2
-  os\thread\tinycthread\tss_set(input_key input_val)
+  os.thread\tinycthread\tss_set(input_key input_val)
   ```
 
   **Реализация C:** [tinycthread.c:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-555)
@@ -473,7 +473,7 @@
 | `pfnBeginThread`, `pfnEndThread` | Функции запуска/завершения потока из выбранной runtime Windows для SDL вариантов Runtime. |
 | `thr0`, `thr1` | Два входных дескриптора для проверки, обозначают ли они один поток. |
 
-- [`os\thread\CreateThread`](../../docs/core_catalog/bindings/os.lm2#L12095)
+- [`os.thread\CreateThread`](../../docs/core_catalog/bindings/os.lm2#L12095)
 
   Создайте новый thread с размером stack по умолчанию.
 
@@ -482,7 +482,7 @@
   **Форма вызова [`SDL_CreateThread`](../../docs/core_catalog/bindings/os.lm2#L12095):**
 
   ```lm2
-  os\thread\sdl\CreateThread(input_fn input_name input_data)
+  os.thread\sdl\CreateThread(input_fn input_name input_data)
   ```
 
   <details>
@@ -515,7 +515,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L12115)
+- [`os.thread\CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L12115)
 
   Фактическая точка входа для SDL_CreateThread.
 
@@ -524,7 +524,7 @@
   **Форма вызова [`SDL_CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L12115):**
 
   ```lm2
-  os\thread\sdl\CreateThreadRuntime(input_fn input_name input_data input_pfnBeginThread input_pfnEndThread)
+  os.thread\sdl\CreateThreadRuntime(input_fn input_name input_data input_pfnBeginThread input_pfnEndThread)
   ```
 
   <details>
@@ -546,7 +546,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12038)
+- [`os.thread\CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12038)
 
   Создайте новый thread с указанными свойствами.
 
@@ -555,7 +555,7 @@
   **Форма вызова [`SDL_CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12038):**
 
   ```lm2
-  os\thread\sdl\CreateThreadWithProperties(input_props)
+  os.thread\sdl\CreateThreadWithProperties(input_props)
   ```
 
   <details>
@@ -603,7 +603,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L12078)
+- [`os.thread\CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L12078)
 
   Фактическая точка входа для SDL_CreateThreadWithProperties.
 
@@ -612,7 +612,7 @@
   **Форма вызова [`SDL_CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L12078):**
 
   ```lm2
-  os\thread\sdl\CreateThreadWithPropertiesRuntime(input_props input_pfnBeginThread input_pfnEndThread)
+  os.thread\sdl\CreateThreadWithPropertiesRuntime(input_props input_pfnBeginThread input_pfnEndThread)
   ```
 
   <details>
@@ -634,14 +634,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\DetachThread`](../../docs/core_catalog/bindings/os.lm2#L12756)
+- [`os.thread\DetachThread`](../../docs/core_catalog/bindings/os.lm2#L12756)
 
   Позвольте thread очиститься при выходе без вмешательства.
 
   **Форма вызова [`SDL_DetachThread`](../../docs/core_catalog/bindings/os.lm2#L12756):**
 
   ```lm2
-  os\thread\sdl\DetachThread(input_thread)
+  os.thread\sdl\DetachThread(input_thread)
   ```
 
   <details>
@@ -678,7 +678,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L12383)
+- [`os.thread\GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L12383)
 
   Получите идентификатор thread для текущего thread.
 
@@ -687,7 +687,7 @@
   **Форма вызова [`SDL_GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L12383):**
 
   ```lm2
-  os\thread\sdl\GetCurrentThreadID()
+  os.thread\sdl\GetCurrentThreadID()
   ```
 
   <details>
@@ -727,7 +727,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L12724)
+- [`os.thread\GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L12724)
 
   Получите идентификатор thread для указанного thread.
 
@@ -736,7 +736,7 @@
   **Форма вызова [`SDL_GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L12724):**
 
   ```lm2
-  os\thread\sdl\GetThreadID(input_thread)
+  os.thread\sdl\GetThreadID(input_thread)
   ```
 
   <details>
@@ -763,7 +763,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L12746)
+- [`os.thread\GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L12746)
 
   Получите имя thread, указанное в SDL_CreateThread().
 
@@ -772,7 +772,7 @@
   **Форма вызова [`SDL_GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L12746):**
 
   ```lm2
-  os\thread\sdl\GetThreadName(input_thread)
+  os.thread\sdl\GetThreadName(input_thread)
   ```
 
   <details>
@@ -794,7 +794,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L12735)
+- [`os.thread\GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L12735)
 
   Получить текущее состояние thread.
 
@@ -803,7 +803,7 @@
   **Форма вызова [`SDL_GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L12735):**
 
   ```lm2
-  os\thread\sdl\GetThreadState(input_thread)
+  os.thread\sdl\GetThreadState(input_thread)
   ```
 
   <details>
@@ -827,7 +827,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L12050)
+- [`os.thread\SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L12050)
 
   Установите приоритет для текущего thread.
 
@@ -836,7 +836,7 @@
   **Форма вызова [`SDL_SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L12050):**
 
   ```lm2
-  os\thread\sdl\SetCurrentThreadPriority(input_priority)
+  os.thread\sdl\SetCurrentThreadPriority(input_priority)
   ```
 
   <a id="worked-capi_c2d2b66f39be5f7a"></a>
@@ -848,8 +848,8 @@
   NormalPriority:
       return: native_bool
       run:
-          priority :os\thread\sdl\SDL_ThreadPriority 1
-          return: os\thread\sdl\SetCurrentThreadPriority(priority)
+          priority :os.thread\sdl\SDL_ThreadPriority 1
+          return: os.thread\sdl\SetCurrentThreadPriority(priority)
   ```
 
   Истина подтверждает изменение. При отказе причину можно прочитать через SDL_GetError.
@@ -875,14 +875,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\WaitThread`](../../docs/core_catalog/bindings/os.lm2#L12343)
+- [`os.thread\WaitThread`](../../docs/core_catalog/bindings/os.lm2#L12343)
 
   Подождите, пока thread завершится.
 
   **Форма вызова [`SDL_WaitThread`](../../docs/core_catalog/bindings/os.lm2#L12343):**
 
   ```lm2
-  os\thread\sdl\WaitThread(input_thread input_status)
+  os.thread\sdl\WaitThread(input_thread input_status)
   ```
 
   <details>
@@ -919,14 +919,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_create`](../../docs/core_catalog/bindings/os.lm2#L9341)
+- [`os.thread\thread_create`](../../docs/core_catalog/bindings/os.lm2#L9341)
 
   Создать новый thread выполнения
 
   **Форма вызова [`apr_thread_create`](../../docs/core_catalog/bindings/os.lm2#L9341):**
 
   ```lm2
-  os\thread\apr\thread_create(input_new_thread input_attr input_func input_data input_cont)
+  os.thread\apr\thread_create(input_new_thread input_attr input_func input_data input_cont)
   ```
 
   <details>
@@ -948,14 +948,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L9147)
+- [`os.thread\thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L9147)
 
   Возвращает пользовательские данные, связанные с текущим thread.
 
   **Форма вызова [`apr_thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L9147):**
 
   ```lm2
-  os\thread\apr\thread_data_get(input_data input_key input_thread)
+  os.thread\apr\thread_data_get(input_data input_key input_thread)
   ```
 
   <details>
@@ -977,14 +977,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L8618)
+- [`os.thread\thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L8618)
 
   Установите пользовательские данные, связанные с текущим thread.
 
   **Форма вызова [`apr_thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L8618):**
 
   ```lm2
-  os\thread\apr\thread_data_set(input_data input_key input_cleanup input_thread)
+  os.thread\apr\thread_data_set(input_data input_key input_cleanup input_thread)
   ```
 
   <details>
@@ -1006,14 +1006,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_detach`](../../docs/core_catalog/bindings/os.lm2#L9868)
+- [`os.thread\thread_detach`](../../docs/core_catalog/bindings/os.lm2#L9868)
 
   отсоединить нить
 
   **Форма вызова [`apr_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L9868):**
 
   ```lm2
-  os\thread\apr\thread_detach(input_thd)
+  os.thread\apr\thread_detach(input_thd)
   ```
 
   <details>
@@ -1035,14 +1035,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_exit`](../../docs/core_catalog/bindings/os.lm2#L9094)
+- [`os.thread\thread_exit`](../../docs/core_catalog/bindings/os.lm2#L9094)
 
   остановить текущий thread
 
   **Форма вызова [`apr_thread_exit`](../../docs/core_catalog/bindings/os.lm2#L9094):**
 
   ```lm2
-  os\thread\apr\thread_exit(input_thd input_retval)
+  os.thread\apr\thread_exit(input_thd input_retval)
   ```
 
   <details>
@@ -1064,14 +1064,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_join`](../../docs/core_catalog/bindings/os.lm2#L9015)
+- [`os.thread\thread_join`](../../docs/core_catalog/bindings/os.lm2#L9015)
 
   блокировать до тех пор, пока нужный thread не перестанет выполняться.
 
   **Форма вызова [`apr_thread_join`](../../docs/core_catalog/bindings/os.lm2#L9015):**
 
   ```lm2
-  os\thread\apr\thread_join(input_retval input_thd)
+  os.thread\apr\thread_join(input_retval input_thd)
   ```
 
   <details>
@@ -1093,14 +1093,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_yield`](../../docs/core_catalog/bindings/os.lm2#L9585)
+- [`os.thread\thread_yield`](../../docs/core_catalog/bindings/os.lm2#L9585)
 
   заставить текущий thread передать процессор
 
   **Форма вызова [`apr_thread_yield`](../../docs/core_catalog/bindings/os.lm2#L9585):**
 
   ```lm2
-  os\thread\apr\thread_yield()
+  os.thread\apr\thread_yield()
   ```
 
   <details>
@@ -1122,14 +1122,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L9354)
+- [`os.thread\threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L9354)
 
   Создайте и инициализируйте новую переменную threadattr.
 
   **Форма вызова [`apr_threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L9354):**
 
   ```lm2
-  os\thread\apr\threadattr_create(input_new_attr input_cont)
+  os.thread\apr\threadattr_create(input_new_attr input_cont)
   ```
 
   <details>
@@ -1151,7 +1151,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L9880)
+- [`os.thread\threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L9880)
 
   Получите состояние отсоединения для этого threadattr.
 
@@ -1160,7 +1160,7 @@
   **Форма вызова [`apr_threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L9880):**
 
   ```lm2
-  os\thread\apr\threadattr_detach_get(input_attr)
+  os.thread\apr\threadattr_detach_get(input_attr)
   ```
 
   <details>
@@ -1182,14 +1182,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L9107)
+- [`os.thread\threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L9107)
 
   Установите, если вновь созданные thread должны создаваться в отключенном состоянии.
 
   **Форма вызова [`apr_threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L9107):**
 
   ```lm2
-  os\thread\apr\threadattr_detach_set(input_attr input_on)
+  os.thread\apr\threadattr_detach_set(input_attr input_on)
   ```
 
   <details>
@@ -1211,12 +1211,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L10584)
+- [`os.thread\cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L10584)
 
   **Форма вызова [`cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L10584):**
 
   ```lm2
-  os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
+  os.thread\cute_sync\cute_thread_create(input_func input_name input_udata)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-638) · [LMX adapter: os.lm2:10575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10575) · [cute_sync.h:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-792) · [LMX adapter: os.lm2:10575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10575) · [cute_sync.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1074) · [LMX adapter: os.lm2:10575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10575)
@@ -1229,14 +1229,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L10871)
+- [`os.thread\cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L10871)
 
   Оптимизация, означающая, что thread никогда не будет вызывать `cute_thread_wait`. Полезно для некоторых долгоживущих thread. Недопустимо вызывать `cute_thread_wait` в отдельном thread. Недопустимо вызывать `cute_thread_wait` в thread более одного раза. Более подробное описание смотрите по этой ссылке: https://wiki.libsdl.org/SDL3/SDL_DetachThread.
 
   **Форма вызова [`cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L10871):**
 
   ```lm2
-  os\thread\cute_sync\cute_thread_detach(input_thread)
+  os.thread\cute_sync\cute_thread_detach(input_thread)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-643) · [LMX adapter: os.lm2:10863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10863) · [cute_sync.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-800) · [LMX adapter: os.lm2:10863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10863) · [cute_sync.h:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1093) · [LMX adapter: os.lm2:10863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10863)
@@ -1249,12 +1249,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L10846)
+- [`os.thread\cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L10846)
 
   **Форма вызова [`cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L10846):**
 
   ```lm2
-  os\thread\cute_sync\cute_thread_get_id(input_thread)
+  os.thread\cute_sync\cute_thread_get_id(input_thread)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-648) · [LMX adapter: os.lm2:10840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10840) · [cute_sync.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-805) · [LMX adapter: os.lm2:10840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10840) · [cute_sync.h:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1098) · [LMX adapter: os.lm2:10840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10840)
@@ -1267,7 +1267,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_thread_id`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_9c76f3f12ee1686d)
+- [`os.thread\cute_thread_id`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_9c76f3f12ee1686d)
 
   **Форма вызова `cute_thread_id`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -1281,14 +1281,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L10859)
+- [`os.thread\cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L10859)
 
   Ожидает завершения thread (если он еще не завершился) и возвращает код возврата thread. Если thread не был отсоединен, эту function необходимо использовать, в противном случае утечкой считается оставление thread висеть (даже если он завершил выполнение и вернулся).
 
   **Форма вызова [`cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L10859):**
 
   ```lm2
-  os\thread\cute_sync\cute_thread_wait(input_thread)
+  os.thread\cute_sync\cute_thread_wait(input_thread)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-658) · [LMX adapter: os.lm2:10850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10850) · [cute_sync.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-815) · [LMX adapter: os.lm2:10850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10850) · [cute_sync.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1108) · [LMX adapter: os.lm2:10850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10850)
@@ -1301,12 +1301,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L11358)
+- [`os.thread\thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L11358)
 
   **Форма вызова [`gb_thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L11358):**
 
   ```lm2
-  os\thread\gb\thread_current_id()
+  os.thread\gb\thread_current_id()
   ```
 
   **Реализация в заголовке:** [gb.h:4742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4742) · [LMX adapter: os.lm2:11353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11353)
@@ -1319,12 +1319,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L11541)
+- [`os.thread\thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L11541)
 
   **Форма вызова [`gb_thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L11541):**
 
   ```lm2
-  os\thread\gb\thread_destroy(input_t)
+  os.thread\gb\thread_destroy(input_t)
   ```
 
   **Реализация в заголовке:** [gb.h:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4670) · [LMX adapter: os.lm2:11537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11537)
@@ -1337,12 +1337,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_init`](../../docs/core_catalog/bindings/os.lm2#L11546)
+- [`os.thread\thread_init`](../../docs/core_catalog/bindings/os.lm2#L11546)
 
   **Форма вызова [`gb_thread_init`](../../docs/core_catalog/bindings/os.lm2#L11546):**
 
   ```lm2
-  os\thread\gb\thread_init(input_t)
+  os.thread\gb\thread_init(input_t)
   ```
 
   **Реализация в заголовке:** [gb.h:4660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4660) · [LMX adapter: os.lm2:11537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11537)
@@ -1355,12 +1355,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L11561)
+- [`os.thread\thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L11561)
 
   **Форма вызова [`gb_thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L11561):**
 
   ```lm2
-  os\thread\gb\thread_is_running(input_t)
+  os.thread\gb\thread_is_running(input_t)
   ```
 
   **Реализация в заголовке:** [gb.h:4740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4740) · [LMX adapter: os.lm2:11556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11556)
@@ -1373,12 +1373,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\gb\thread_join`](../../docs/core_catalog/bindings/os.lm2#L11551)
+- [`os.thread\gb\thread_join`](../../docs/core_catalog/bindings/os.lm2#L11551)
 
   **Форма вызова [`gb_thread_join`](../../docs/core_catalog/bindings/os.lm2#L11551):**
 
   ```lm2
-  os\thread\gb\thread_join(input_t)
+  os.thread\gb\thread_join(input_t)
   ```
 
   **Реализация в заголовке:** [gb.h:4726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4726) · [LMX adapter: os.lm2:11537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11537)
@@ -1391,12 +1391,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L11321)
+- [`os.thread\thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L11321)
 
   **Форма вызова [`gb_thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L11321):**
 
   ```lm2
-  os\thread\gb\thread_set_name(input_t input_name)
+  os.thread\gb\thread_set_name(input_t input_name)
   ```
 
   **Реализация в заголовке:** [gb.h:4768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4768) · [LMX adapter: os.lm2:11315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11315)
@@ -1409,12 +1409,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_start`](../../docs/core_catalog/bindings/os.lm2#L11334)
+- [`os.thread\thread_start`](../../docs/core_catalog/bindings/os.lm2#L11334)
 
   **Форма вызова [`gb_thread_start`](../../docs/core_catalog/bindings/os.lm2#L11334):**
 
   ```lm2
-  os\thread\gb\thread_start(input_t input_proc input_data)
+  os.thread\gb\thread_start(input_t input_proc input_data)
   ```
 
   **Реализация в заголовке:** [gb.h:4697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4697) · [LMX adapter: os.lm2:11326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11326)
@@ -1427,12 +1427,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L11349)
+- [`os.thread\thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L11349)
 
   **Форма вызова [`gb_thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L11349):**
 
   ```lm2
-  os\thread\gb\thread_start_with_stack(input_t input_proc input_data input_stack_size)
+  os.thread\gb\thread_start_with_stack(input_t input_proc input_data input_stack_size)
   ```
 
   **Реализация в заголовке:** [gb.h:4699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4699) · [LMX adapter: os.lm2:11339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11339)
@@ -1445,7 +1445,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thrd_create`](../../docs/core_catalog/bindings/os.lm2#L12997)
+- [`os.thread\thrd_create`](../../docs/core_catalog/bindings/os.lm2#L12997)
 
   Создайте новую тему.
 
@@ -1474,7 +1474,7 @@
   **Форма вызова [`thrd_create`](../../docs/core_catalog/bindings/os.lm2#L12997):**
 
   ```lm2
-  os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
+  os.thread\tinycthread\thrd_create(input_thr input_func input_arg)
   ```
 
   <details>
@@ -1494,7 +1494,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thrd_current`](../../docs/core_catalog/bindings/os.lm2#L13052)
+- [`os.thread\thrd_current`](../../docs/core_catalog/bindings/os.lm2#L13052)
 
   Определите вызывающий thread.
 
@@ -1503,7 +1503,7 @@
   **Форма вызова [`thrd_current`](../../docs/core_catalog/bindings/os.lm2#L13052):**
 
   ```lm2
-  os\thread\tinycthread\thrd_current()
+  os.thread\tinycthread\thrd_current()
   ```
 
   **Реализация C:** [tinycthread.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-387)
@@ -1516,14 +1516,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L13161)
+- [`os.thread\thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L13161)
 
   не YET IMPLEMENTED.
 
   **Форма вызова [`thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L13161):**
 
   ```lm2
-  os\thread\tinycthread\thrd_detach(input_thr)
+  os.thread\tinycthread\thrd_detach(input_thr)
   ```
 
   **Реализация C:** [tinycthread.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-396)
@@ -1536,7 +1536,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L13151)
+- [`os.thread\thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L13151)
 
   Сравните два идентификатора thread. function определяет, относятся ли два идентификатора thread к одному и тому же thread.
 
@@ -1546,7 +1546,7 @@
   **Форма вызова [`thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L13151):**
 
   ```lm2
-  os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
+  os.thread\tinycthread\thrd_equal(input_thr0 input_thr1)
   ```
 
   **Реализация C:** [tinycthread.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-403)
@@ -1559,14 +1559,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L12900)
+- [`os.thread\thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L12900)
 
   Завершить выполнение вызывающего thread.
 
   **Форма вызова [`thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L12900):**
 
   ```lm2
-  os\thread\tinycthread\thrd_exit(input_res)
+  os.thread\tinycthread\thrd_exit(input_res)
   ```
 
   **Реализация C:** [tinycthread.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-412)
@@ -1579,7 +1579,7 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thrd_join`](../../docs/core_catalog/bindings/os.lm2#L13027)
+- [`os.thread\thrd_join`](../../docs/core_catalog/bindings/os.lm2#L13027)
 
   Подождите, пока thread завершится. function объединяет данный thread с текущим thread, блокируя его до тех пор, пока другой thread не завершится.
 
@@ -1605,7 +1605,7 @@
   **Форма вызова [`thrd_join`](../../docs/core_catalog/bindings/os.lm2#L13027):**
 
   ```lm2
-  os\thread\tinycthread\thrd_join(input_thr input_res)
+  os.thread\tinycthread\thrd_join(input_thr input_res)
   ```
 
   **Реализация C:** [tinycthread.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-426)
@@ -1625,11 +1625,11 @@
 
 ```lm2
 SameThread:
-    owner :os\thread\tinycthread\thrd_t
-    worker :os\thread\tinycthread\thrd_t
+    owner :os.thread\tinycthread\thrd_t
+    worker :os.thread\tinycthread\thrd_t
     return: int
     run:
-        return: os\thread\tinycthread\thrd_equal(owner worker)
+        return: os.thread\tinycthread\thrd_equal(owner worker)
 ```
 
 Результат 0 подтверждает, что это разные потоки. Сравнение не зависит от способа хранения их идентификаторов.
@@ -1646,14 +1646,14 @@ SameThread:
 
 `signal_handler` — callback, которому APR передаёт номер полученного сигнала для обработки в выделенном потоке.
 
-- [`os\thread\setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L9568)
+- [`os.thread\setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L9568)
 
   Настройте процесс для одного thread, который будет использоваться для всей обработки сигналов.
 
   **Форма вызова [`apr_setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L9568):**
 
   ```lm2
-  os\thread\apr\setup_signal_thread()
+  os.thread\apr\setup_signal_thread()
   ```
 
   <a id="worked-capi_b3b9b225b1d9f692"></a>
@@ -1662,7 +1662,7 @@ SameThread:
   Вызовем `setup_signal_thread` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :os\thread\apr\apr_status_t os\thread\apr\setup_signal_thread()
+  observed :os.thread\apr\apr_status_t os.thread\apr\setup_signal_thread()
   matched :int (observed = expectedStatus)
   ```
 
@@ -1685,14 +1685,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\signal_thread`](../../docs/core_catalog/bindings/os.lm2#L8537)
+- [`os.thread\signal_thread`](../../docs/core_catalog/bindings/os.lm2#L8537)
 
   Заставьте текущий thread прослушивать сигналы. Этот thread будет работать вечно, вызывая предоставленную function всякий раз, когда получает сигнал. Эти function должны возвращать 1, если сигнал был обработан, и 0 в противном случае. В версии APR 1.6 и более ранних версиях SIGUSR2 был частью этих игнорируемых сигналов и поэтому никогда не передавался в signal_handler. Начиная с APR 1.7 , это уже не так, поэтому SIGUSR2 можно обрабатывать в signal_handler и действовать так же, как и другие асинхронные сигналы.
 
   **Форма вызова [`apr_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L8537):**
 
   ```lm2
-  os\thread\apr\signal_thread(input_signal_handler)
+  os.thread\apr\signal_thread(input_signal_handler)
   ```
 
   <details>
@@ -1718,14 +1718,14 @@ SameThread:
 
 `control` — состояние однократной инициализации, разделяемый вызывающими потоками; `func` выполняется один раз. `apr_thread_once_init` создаёт `control` в pool `p`.
 
-- [`os\thread\thread_once`](../../docs/core_catalog/bindings/os.lm2#L9081)
+- [`os.thread\thread_once`](../../docs/core_catalog/bindings/os.lm2#L9081)
 
   Запустите указанную function один раз, независимо от того, сколько thread ее вызывают.
 
   **Форма вызова [`apr_thread_once`](../../docs/core_catalog/bindings/os.lm2#L9081):**
 
   ```lm2
-  os\thread\apr\thread_once(input_control input_func)
+  os.thread\apr\thread_once(input_control input_func)
   ```
 
   <a id="worked-capi_553093cfd65cd4d7"></a>
@@ -1734,7 +1734,7 @@ SameThread:
   Вызовем `thread_once` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :os\thread\apr\apr_status_t os\thread\apr\thread_once(control func)
+  observed :os.thread\apr\apr_status_t os.thread\apr\thread_once(control func)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1759,14 +1759,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L9309)
+- [`os.thread\thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L9309)
 
   Инициализируйте переменную управления для apr_thread_once. Если это не вызывается, apr_initialize не будет работать.
 
   **Форма вызова [`apr_thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L9309):**
 
   ```lm2
-  os\thread\apr\thread_once_init(input_control input_p)
+  os.thread\apr\thread_once_init(input_control input_p)
   ```
 
   <details>
@@ -1794,14 +1794,14 @@ SameThread:
 
 `attr` — атрибуты потока; `guardsize` задаёт защитную область, `stacksize` — размер стека. Оба размера задаются в байтах.
 
-- [`os\thread\threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L9120)
+- [`os.thread\threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L9120)
 
   Установите размер области защиты stack для вновь создаваемых thread.
 
   **Форма вызова [`apr_threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L9120):**
 
   ```lm2
-  os\thread\apr\threadattr_guardsize_set(input_attr input_guardsize)
+  os.thread\apr\threadattr_guardsize_set(input_attr input_guardsize)
   ```
 
   <a id="worked-capi_7abd52b8140a5e6c"></a>
@@ -1810,7 +1810,7 @@ SameThread:
   Вызовем `threadattr_guardsize_set` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :os\thread\apr\apr_status_t os\thread\apr\threadattr_guardsize_set(attr guardsize)
+  observed :os.thread\apr\apr_status_t os.thread\apr\threadattr_guardsize_set(attr guardsize)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1842,14 +1842,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L9132)
+- [`os.thread\threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L9132)
 
   Установите размер stack вновь создаваемых thread.
 
   **Форма вызова [`apr_threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L9132):**
 
   ```lm2
-  os\thread\apr\threadattr_stacksize_set(input_attr input_stacksize)
+  os.thread\apr\threadattr_stacksize_set(input_attr input_stacksize)
   ```
 
   <details>
@@ -1877,7 +1877,7 @@ SameThread:
 
 `time_point` задаёт длительность ожидания как `timespec`: секунды и наносекунды; `remaining` принимает неиспользованный остаток при прерывании. `thrd_yield` вызывается без аргументов.
 
-- [`os\thread\thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L12951)
+- [`os.thread\thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L12951)
 
   Усыпите вызывающий thread. Приостановить выполнение вызывающего thread.
 
@@ -1886,7 +1886,7 @@ SameThread:
   **Форма вызова [`thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L12951):**
 
   ```lm2
-  os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
+  os.thread\tinycthread\thrd_sleep(input_time_point input_remaining)
   ```
 
   <a id="worked-capi_eda223a0470adaa0"></a>
@@ -1896,7 +1896,7 @@ SameThread:
 
   ```lm2
   int:
-      observed := os\thread\tinycthread\thrd_sleep(time_point remaining)
+      observed := os.thread\tinycthread\thrd_sleep(time_point remaining)
       matches := observed = expected
   ```
 
@@ -1912,14 +1912,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L13061)
+- [`os.thread\thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L13061)
 
   Передать выполнение другому thread. Разрешить запуск других thread, даже если текущий thread обычно продолжает работать.
 
   **Форма вызова [`thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L13061):**
 
   ```lm2
-  os\thread\tinycthread\thrd_yield()
+  os.thread\tinycthread\thrd_yield()
   ```
 
   **Реализация C:** [tinycthread.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-506)
@@ -1948,7 +1948,7 @@ SameThread:
 | `mutex`, `m`, `mtx`, `rwlock` | Выходной дескриптор или выделенное место для объекта `mutex`/`rwlock` — по сигнатуре выбранного create/init. |
 | `flags`, `type`, `mech`, `fname`, `pool` | Флаги выбирают тип `mutex`; APR `mech`/`fname` задают межпроцессный механизм и необязательный файл блокировки, `pool` владеет объектом. |
 
-- [`os\thread\CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L12403)
+- [`os.thread\CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L12403)
 
   Создайте новый mutex.
 
@@ -1957,7 +1957,7 @@ SameThread:
   **Форма вызова [`SDL_CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L12403):**
 
   ```lm2
-  os\thread\sdl\CreateMutex()
+  os.thread\sdl\CreateMutex()
   ```
 
   <a id="worked-capi_55d357ceb1608b70"></a>
@@ -1967,9 +1967,9 @@ SameThread:
 
   ```lm2
   SharedAccess:
-      return: @os\thread\sdl\SDL_Mutex
+      return: @os.thread\sdl\SDL_Mutex
       run:
-          return: os\thread\sdl\CreateMutex()
+          return: os.thread\sdl\CreateMutex()
   ```
 
   Проверьте полученный указатель. Новый мьютекс свободен. После завершения работы обоих потоков освободите его через SDL_DestroyMutex.
@@ -2014,7 +2014,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L12414)
+- [`os.thread\CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L12414)
 
   Создайте новую lock чтения/записи.
 
@@ -2023,7 +2023,7 @@ SameThread:
   **Форма вызова [`SDL_CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L12414):**
 
   ```lm2
-  os\thread\sdl\CreateRWLock()
+  os.thread\sdl\CreateRWLock()
   ```
 
   <details>
@@ -2062,14 +2062,14 @@ SameThread:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9215)
+- [`os.thread\global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9215)
 
   Повторно откройте mutex в дочернем процессе. Эту function необходимо вызывать для обеспечения переносимости, даже если базовый механизм lock этого не требует.
 
   **Форма вызова [`apr_global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9215):**
 
   ```lm2
-  os\thread\apr\global_mutex_child_init(input_mutex input_fname input_pool)
+  os.thread\apr\global_mutex_child_init(input_mutex input_fname input_pool)
   ```
 
   **Реализация C:** [global_mutex.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-82)
@@ -2082,14 +2082,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9197)
+- [`os.thread\global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9197)
 
   Создайте и инициализируйте mutex, который можно использовать для синхронизации процессов и thread. Примечание. Использование этого API требует значительных накладных расходов, если требуется только взаимное исключение между процессами или thread. См. apr_proc_mutex.h и apr_thread_mutex.h для более специализированных процедур lock.
 
   **Форма вызова [`apr_global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9197):**
 
   ```lm2
-  os\thread\apr\global_mutex_create(input_mutex input_fname input_mech input_pool)
+  os.thread\apr\global_mutex_create(input_mutex input_fname input_mech input_pool)
   ```
 
   <details>
@@ -2109,7 +2109,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_mutex_create`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_976e1f48c0ed3e12)
+- [`os.thread\cute_mutex_create`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_976e1f48c0ed3e12)
 
   Создает разблокированный mutex.
 
@@ -2125,12 +2125,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\mutex_init`](../../docs/core_catalog/bindings/os.lm2#L11465)
+- [`os.thread\mutex_init`](../../docs/core_catalog/bindings/os.lm2#L11465)
 
   **Форма вызова [`gb_mutex_init`](../../docs/core_catalog/bindings/os.lm2#L11465):**
 
   ```lm2
-  os\thread\gb\mutex_init(input_m)
+  os.thread\gb\mutex_init(input_m)
   ```
 
   **Реализация в заголовке:** [gb.h:4612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4612) · [LMX adapter: os.lm2:11456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11456)
@@ -2143,14 +2143,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9296)
+- [`os.thread\thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9296)
 
   Создайте и инициализируйте mutex, который можно использовать для синхронизации thread.
 
   **Форма вызова [`apr_thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9296):**
 
   ```lm2
-  os\thread\apr\thread_mutex_create(input_mutex input_flags input_pool)
+  os.thread\apr\thread_mutex_create(input_mutex input_flags input_pool)
   ```
 
   <details>
@@ -2179,14 +2179,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L9322)
+- [`os.thread\thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L9322)
 
   Создайте и инициализируйте lock чтения и записи, которую можно использовать для синхронизации thread.
 
   **Форма вызова [`apr_thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L9322):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_create(input_rwlock input_pool)
+  os.thread\apr\thread_rwlock_create(input_rwlock input_pool)
   ```
 
   <details>
@@ -2209,7 +2209,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\mtx_init`](../../docs/core_catalog/bindings/os.lm2#L12967)
+- [`os.thread\mtx_init`](../../docs/core_catalog/bindings/os.lm2#L12967)
 
   Создайте object-mutex. `mtx_plain` для простого нерекурсивного mutex `mtx_timed` для нерекурсивного mutex, поддерживающего timeout `mtx_try` для нерекурсивного mutex, поддерживающего проверку и возврат `mtx_plain` | `mtx_recursive` ( (то же, что `mtx_plain`, но рекурсивно) `mtx_timed` | `mtx_recursive` (то же, что `mtx_timed`, но рекурсивно) `mtx_try` | `mtx_recursive` ( то же, что `mtx_try`, но рекурсивно)
 
@@ -2218,7 +2218,7 @@ SameThread:
   **Форма вызова [`mtx_init`](../../docs/core_catalog/bindings/os.lm2#L12967):**
 
   ```lm2
-  os\thread\tinycthread\mtx_init(input_mtx input_type)
+  os.thread\tinycthread\mtx_init(input_mtx input_type)
   ```
 
   <details>
@@ -2238,7 +2238,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_rw_lock_create`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_5c534ed27f6792c0)
+- [`os.thread\cute_rw_lock_create`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_5c534ed27f6792c0)
 
   Создает разблокированную lock чтения/записи взаимного исключения. Замок `rw` может безопасно храниться в stack.
 
@@ -2258,14 +2258,14 @@ SameThread:
 
 `mutex`, `rwlock`, `m`, `mtx` или `rw` выбирает созданный объект синхронизации для destroy. Используйте destroy из того же API, что и create/init.
 
-- [`os\thread\DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L12531)
+- [`os.thread\DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L12531)
 
   Уничтожить mutex, созданный с помощью SDL_CreateMutex().
 
   **Форма вызова [`SDL_DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L12531):**
 
   ```lm2
-  os\thread\sdl\DestroyMutex(input_mutex)
+  os.thread\sdl\DestroyMutex(input_mutex)
   ```
 
   <details>
@@ -2301,14 +2301,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L12610)
+- [`os.thread\DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L12610)
 
   Уничтожьте lock чтения/записи, созданную с помощью SDL_CreateRWLock().
 
   **Форма вызова [`SDL_DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L12610):**
 
   ```lm2
-  os\thread\sdl\DestroyRWLock(input_rwlock)
+  os.thread\sdl\DestroyRWLock(input_rwlock)
   ```
 
   <details>
@@ -2334,14 +2334,14 @@ SameThread:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9626)
+- [`os.thread\global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9626)
 
   Уничтожьте mutex и освободите memory, связанную с lock.
 
   **Форма вызова [`apr_global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9626):**
 
   ```lm2
-  os\thread\apr\global_mutex_destroy(input_mutex)
+  os.thread\apr\global_mutex_destroy(input_mutex)
   ```
 
   <a id="worked-capi_adc78b75b2e28bfe"></a>
@@ -2350,7 +2350,7 @@ SameThread:
   Вызовем `global_mutex_destroy` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :os\thread\apr\apr_status_t os\thread\apr\global_mutex_destroy(mutex)
+  observed :os.thread\apr\apr_status_t os.thread\apr\global_mutex_destroy(mutex)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2366,12 +2366,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L10763)
+- [`os.thread\cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L10763)
 
   **Форма вызова [`cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L10763):**
 
   ```lm2
-  os\thread\cute_sync\cute_mutex_destroy(input_mutex)
+  os.thread\cute_sync\cute_mutex_destroy(input_mutex)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-562) · [LMX adapter: os.lm2:10759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10759) · [cute_sync.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-708) · [LMX adapter: os.lm2:10759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10759) · [cute_sync.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-891) · [LMX adapter: os.lm2:10759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10759)
@@ -2384,12 +2384,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L11460)
+- [`os.thread\mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L11460)
 
   **Форма вызова [`gb_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L11460):**
 
   ```lm2
-  os\thread\gb\mutex_destroy(input_m)
+  os.thread\gb\mutex_destroy(input_m)
   ```
 
   **Реализация в заголовке:** [gb.h:4622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4622) · [LMX adapter: os.lm2:11456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11456)
@@ -2402,14 +2402,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9785)
+- [`os.thread\thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9785)
 
   Уничтожьте mutex и освободите memory, связанную с lock.
 
   **Форма вызова [`apr_thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9785):**
 
   ```lm2
-  os\thread\apr\thread_mutex_destroy(input_mutex)
+  os.thread\apr\thread_mutex_destroy(input_mutex)
   ```
 
   <details>
@@ -2431,14 +2431,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L9817)
+- [`os.thread\thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L9817)
 
   Уничтожьте lock чтения и записи и освободите связанную memory.
 
   **Форма вызова [`apr_thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L9817):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_destroy(input_rwlock)
+  os.thread\apr\thread_rwlock_destroy(input_rwlock)
   ```
 
   <details>
@@ -2461,14 +2461,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L13138)
+- [`os.thread\mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L13138)
 
   Освободите все ресурсы, используемые данным mutex.
 
   **Форма вызова [`mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L13138):**
 
   ```lm2
-  os\thread\tinycthread\mtx_destroy(input_mtx)
+  os.thread\tinycthread\mtx_destroy(input_mtx)
   ```
 
   **Реализация C:** [tinycthread.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-71)
@@ -2481,14 +2481,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L10785)
+- [`os.thread\cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L10785)
 
   Уничтожает внутренние semaphore и mutex.
 
   **Форма вызова [`cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L10785):**
 
   ```lm2
-  os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
+  os.thread\cute_sync\cute_rw_lock_destroy(input_rw)
   ```
 
   **Реализация в заголовке:** [cute_sync.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1203) · [LMX adapter: os.lm2:10768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10768)
@@ -2509,14 +2509,14 @@ SameThread:
 | `timeout`, `ts` | APR timedlock принимает относительный `timeout` в микросекундах; `mtx_timedlock` — абсолютный UTC срок в timespec. |
 | `a`, `time_out` | GB atomic spin `lock` использует atomic `a`; `time_out` ограничивает число попыток, отрицательное значение оставляет ожидание без такого предела. |
 
-- [`os\thread\LockMutex`](../../docs/core_catalog/bindings/os.lm2#L12537)
+- [`os.thread\LockMutex`](../../docs/core_catalog/bindings/os.lm2#L12537)
 
   Заблокируйте mutex.
 
   **Форма вызова [`SDL_LockMutex`](../../docs/core_catalog/bindings/os.lm2#L12537):**
 
   ```lm2
-  os\thread\sdl\LockMutex(input_mutex)
+  os.thread\sdl\LockMutex(input_mutex)
   ```
 
   <details>
@@ -2557,14 +2557,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12616)
+- [`os.thread\LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12616)
 
   Заблокируйте lock чтения/записи для операций _read only_.
 
   **Форма вызова [`SDL_LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12616):**
 
   ```lm2
-  os\thread\sdl\LockRWLockForReading(input_rwlock)
+  os.thread\sdl\LockRWLockForReading(input_rwlock)
   ```
 
   <details>
@@ -2600,14 +2600,14 @@ SameThread:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12622)
+- [`os.thread\LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12622)
 
   Заблокируйте lock чтения/записи для операций _write_.
 
   **Форма вызова [`SDL_LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12622):**
 
   ```lm2
-  os\thread\sdl\LockRWLockForWriting(input_rwlock)
+  os.thread\sdl\LockRWLockForWriting(input_rwlock)
   ```
 
   <details>
@@ -2641,14 +2641,14 @@ SameThread:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12693)
+- [`os.thread\LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12693)
 
   Заблокируйте спин-lock, установив для нее ненулевое значение.
 
   **Форма вызова [`SDL_LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12693):**
 
   ```lm2
-  os\thread\sdl\LockSpinlock(input_lock)
+  os.thread\sdl\LockSpinlock(input_lock)
   ```
 
   <details>
@@ -2675,7 +2675,7 @@ SameThread:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L12522)
+- [`os.thread\TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L12522)
 
   Попробуйте заблокировать mutex без lock.
 
@@ -2684,7 +2684,7 @@ SameThread:
   **Форма вызова [`SDL_TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L12522):**
 
   ```lm2
-  os\thread\sdl\TryLockMutex(input_mutex)
+  os.thread\sdl\TryLockMutex(input_mutex)
   ```
 
   <a id="worked-capi_b06f069ae97ad589"></a>
@@ -2694,10 +2694,10 @@ SameThread:
 
   ```lm2
   TryAccess:
-      mutex :@os\thread\sdl\SDL_Mutex
+      mutex :@os.thread\sdl\SDL_Mutex
       return: native_bool
       run:
-          return: os\thread\sdl\TryLockMutex(mutex)
+          return: os.thread\sdl\TryLockMutex(mutex)
   ```
 
   Если мьютекс занят другим потоком, получим ложь. При успехе после изменения счётчика обязательно вызовите SDL_UnlockMutex.
@@ -2740,7 +2740,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12594)
+- [`os.thread\TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12594)
 
   Попробуйте заблокировать lock чтения/записи _для reading_ без lock.
 
@@ -2749,7 +2749,7 @@ SameThread:
   **Форма вызова [`SDL_TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L12594):**
 
   ```lm2
-  os\thread\sdl\TryLockRWLockForReading(input_rwlock)
+  os.thread\sdl\TryLockRWLockForReading(input_rwlock)
   ```
 
   <details>
@@ -2783,7 +2783,7 @@ SameThread:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12601)
+- [`os.thread\TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12601)
 
   Попробуйте заблокировать lock чтения/записи _для writing_ без lock.
 
@@ -2792,7 +2792,7 @@ SameThread:
   **Форма вызова [`SDL_TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L12601):**
 
   ```lm2
-  os\thread\sdl\TryLockRWLockForWriting(input_rwlock)
+  os.thread\sdl\TryLockRWLockForWriting(input_rwlock)
   ```
 
   <details>
@@ -2828,7 +2828,7 @@ SameThread:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12684)
+- [`os.thread\TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12684)
 
   Попробуйте заблокировать спин-lock, установив для нее ненулевое значение.
 
@@ -2837,7 +2837,7 @@ SameThread:
   **Форма вызова [`SDL_TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12684):**
 
   ```lm2
-  os\thread\sdl\TryLockSpinlock(input_lock)
+  os.thread\sdl\TryLockSpinlock(input_lock)
   ```
 
   <details>
@@ -2866,14 +2866,14 @@ SameThread:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L12543)
+- [`os.thread\UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L12543)
 
   Разблокируйте mutex.
 
   **Форма вызова [`SDL_UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L12543):**
 
   ```lm2
-  os\thread\sdl\UnlockMutex(input_mutex)
+  os.thread\sdl\UnlockMutex(input_mutex)
   ```
 
   <details>
@@ -2912,14 +2912,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L12628)
+- [`os.thread\UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L12628)
 
   Разблокируйте lock чтения/записи.
 
   **Форма вызова [`SDL_UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L12628):**
 
   ```lm2
-  os\thread\sdl\UnlockRWLock(input_rwlock)
+  os.thread\sdl\UnlockRWLock(input_rwlock)
   ```
 
   <details>
@@ -2953,14 +2953,14 @@ SameThread:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12699)
+- [`os.thread\UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12699)
 
   Разблокируйте спин-lock, установив для нее значение 0.
 
   **Форма вызова [`SDL_UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L12699):**
 
   ```lm2
-  os\thread\sdl\UnlockSpinlock(input_lock)
+  os.thread\sdl\UnlockSpinlock(input_lock)
   ```
 
   <details>
@@ -2989,14 +2989,14 @@ SameThread:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9633)
+- [`os.thread\global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9633)
 
   Получите lock для данного mutex. Если mutex уже заблокирован, текущий thread будет переведен в режим сна до тех пор, пока lock не станет доступной.
 
   **Форма вызова [`apr_global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9633):**
 
   ```lm2
-  os\thread\apr\global_mutex_lock(input_mutex)
+  os.thread\apr\global_mutex_lock(input_mutex)
   ```
 
   **Реализация C:** [global_mutex.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-93)
@@ -3009,14 +3009,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9658)
+- [`os.thread\global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9658)
 
   Возвращает имя файла lock для mutex или NULL, если mutex не использует файл lock.
 
   **Форма вызова [`apr_global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9658):**
 
   ```lm2
-  os\thread\apr\global_mutex_lockfile(input_mutex)
+  os.thread\apr\global_mutex_lockfile(input_mutex)
   ```
 
   **Реализация C:** [global_mutex.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-220)
@@ -3029,14 +3029,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9616)
+- [`os.thread\global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9616)
 
   Получите механизм mutex, связанный с фактическим method, используемым для базового apr_proc_mutex_t.
 
   **Форма вызова [`apr_global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9616):**
 
   ```lm2
-  os\thread\apr\global_mutex_mech(input_mutex)
+  os.thread\apr\global_mutex_mech(input_mutex)
   ```
 
   **Реализация C:** [global_mutex.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-225)
@@ -3049,14 +3049,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8662)
+- [`os.thread\global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8662)
 
   Попытка получить lock для данного mutex до истечения timeout. Если время сбора данных истекло, вызов возвращается с APR_TIMEUP.
 
   **Форма вызова [`apr_global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8662):**
 
   ```lm2
-  os\thread\apr\global_mutex_timedlock(input_mutex input_timeout)
+  os.thread\apr\global_mutex_timedlock(input_mutex input_timeout)
   ```
 
   <details>
@@ -3076,14 +3076,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9641)
+- [`os.thread\global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9641)
 
   Попытка получить lock для данного mutex. Если mutex уже получен, вызов немедленно возвращается с APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
   **Форма вызова [`apr_global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9641):**
 
   ```lm2
-  os\thread\apr\global_mutex_trylock(input_mutex)
+  os.thread\apr\global_mutex_trylock(input_mutex)
   ```
 
   **Реализация C:** [global_mutex.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-119)
@@ -3096,14 +3096,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9647)
+- [`os.thread\global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9647)
 
   Снимите lock данного mutex.
 
   **Форма вызова [`apr_global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9647):**
 
   ```lm2
-  os\thread\apr\global_mutex_unlock(input_mutex)
+  os.thread\apr\global_mutex_unlock(input_mutex)
   ```
 
   **Реализация C:** [global_mutex.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-186)
@@ -3116,12 +3116,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L11470)
+- [`os.thread\mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L11470)
 
   **Форма вызова [`gb_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L11470):**
 
   ```lm2
-  os\thread\gb\mutex_lock(input_m)
+  os.thread\gb\mutex_lock(input_m)
   ```
 
   **Реализация в заголовке:** [gb.h:4630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4630) · [LMX adapter: os.lm2:11456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11456)
@@ -3134,12 +3134,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L11452)
+- [`os.thread\mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L11452)
 
   **Форма вызова [`gb_mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L11452):**
 
   ```lm2
-  os\thread\gb\mutex_try_lock(input_m)
+  os.thread\gb\mutex_try_lock(input_m)
   ```
 
   **Реализация в заголовке:** [gb.h:4638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4638) · [LMX adapter: os.lm2:11447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11447)
@@ -3152,12 +3152,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L11475)
+- [`os.thread\mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L11475)
 
   **Форма вызова [`gb_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L11475):**
 
   ```lm2
-  os\thread\gb\mutex_unlock(input_m)
+  os.thread\gb\mutex_unlock(input_m)
   ```
 
   **Реализация в заголовке:** [gb.h:4646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4646) · [LMX adapter: os.lm2:11456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11456)
@@ -3170,14 +3170,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9792)
+- [`os.thread\thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9792)
 
   Получите lock для данного mutex. Если mutex уже заблокирован, текущий thread будет переведен в режим сна до тех пор, пока lock не станет доступной.
 
   **Форма вызова [`apr_thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9792):**
 
   ```lm2
-  os\thread\apr\thread_mutex_lock(input_mutex)
+  os.thread\apr\thread_mutex_lock(input_mutex)
   ```
 
   <details>
@@ -3199,14 +3199,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L9066)
+- [`os.thread\thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L9066)
 
   Попытка получить lock для данного mutex до истечения timeout. Если время сбора данных истекло, вызов возвращается с APR_TIMEUP.
 
   **Форма вызова [`apr_thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L9066):**
 
   ```lm2
-  os\thread\apr\thread_mutex_timedlock(input_mutex input_timeout)
+  os.thread\apr\thread_mutex_timedlock(input_mutex input_timeout)
   ```
 
   <details>
@@ -3235,14 +3235,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9800)
+- [`os.thread\thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9800)
 
   Попытка получить lock для данного mutex. Если mutex уже получен, вызов немедленно возвращается с APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
   **Форма вызова [`apr_thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9800):**
 
   ```lm2
-  os\thread\apr\thread_mutex_trylock(input_mutex)
+  os.thread\apr\thread_mutex_trylock(input_mutex)
   ```
 
   <details>
@@ -3264,14 +3264,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9806)
+- [`os.thread\thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9806)
 
   Снимите lock данного mutex.
 
   **Форма вызова [`apr_thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9806):**
 
   ```lm2
-  os\thread\apr\thread_mutex_unlock(input_mutex)
+  os.thread\apr\thread_mutex_unlock(input_mutex)
   ```
 
   <details>
@@ -3293,14 +3293,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L9824)
+- [`os.thread\thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L9824)
 
   Получите общую lock чтения для данной lock чтения-записи. Это позволит нескольким thread войти в одну и ту же критическую секцию, пока они получили lock чтения.
 
   **Форма вызова [`apr_thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L9824):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_rdlock(input_rwlock)
+  os.thread\apr\thread_rwlock_rdlock(input_rwlock)
   ```
 
   <details>
@@ -3323,14 +3323,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L9833)
+- [`os.thread\thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L9833)
 
   Попытайтесь получить lock совместного чтения для данной lock чтения и записи. Это то же самое, что и apr_thread_rwlock_rdlock(), только function завершается сбоем, если есть другой thread, удерживающий lock записи, или если есть какие-либо thread записи, блокирующие lock. Если в этом случае function не сработает, будет возвращен APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
   **Форма вызова [`apr_thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L9833):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_tryrdlock(input_rwlock)
+  os.thread\apr\thread_rwlock_tryrdlock(input_rwlock)
   ```
 
   <details>
@@ -3353,14 +3353,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L9842)
+- [`os.thread\thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L9842)
 
   Попытаться получить lock исключительной записи для данной lock чтения-записи. Это то же самое, что и apr_thread_rwlock_wrlock(), только function завершается с ошибкой, если есть какой-либо другой thread, удерживающий lock (для чтения или записи), и в этом случае function вернет APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
   **Форма вызова [`apr_thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L9842):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_trywrlock(input_rwlock)
+  os.thread\apr\thread_rwlock_trywrlock(input_rwlock)
   ```
 
   <details>
@@ -3383,14 +3383,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L9849)
+- [`os.thread\thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L9849)
 
   Снимите lock чтения или записи, удерживаемую в данный момент вызывающим thread, связанным с данной lock чтения-записи.
 
   **Форма вызова [`apr_thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L9849):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_unlock(input_rwlock)
+  os.thread\apr\thread_rwlock_unlock(input_rwlock)
   ```
 
   <details>
@@ -3413,14 +3413,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L9857)
+- [`os.thread\thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L9857)
 
   Получите lock исключительной записи для данной lock чтения и записи. Это позволит только одному thread войти в критические секции. Если в данный момент есть какие-либо thread, удерживающие lock чтения, этот thread приостанавливается до тех пор, пока он не получит монопольный доступ к lock.
 
   **Форма вызова [`apr_thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L9857):**
 
   ```lm2
-  os\thread\apr\thread_rwlock_wrlock(input_rwlock)
+  os.thread\apr\thread_rwlock_wrlock(input_rwlock)
   ```
 
   <details>
@@ -3443,7 +3443,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L13113)
+- [`os.thread\mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L13113)
 
   Заблокируйте данный mutex. Блокируется до тех пор, пока данный mutex не будет заблокирован. Если mutex нерекурсивный и вызывающий thread уже заблокировал mutex, этот вызов будет заблокирован навсегда.
 
@@ -3452,7 +3452,7 @@ SameThread:
   **Форма вызова [`mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L13113):**
 
   ```lm2
-  os\thread\tinycthread\mtx_lock(input_mtx)
+  os.thread\tinycthread\mtx_lock(input_mtx)
   ```
 
   **Реализация C:** [tinycthread.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-80)
@@ -3465,14 +3465,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L12980)
+- [`os.thread\mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L12980)
 
   не YET IMPLEMENTED.
 
   **Форма вызова [`mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L12980):**
 
   ```lm2
-  os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
+  os.thread\tinycthread\mtx_timedlock(input_mtx input_ts)
   ```
 
   **Реализация C:** [tinycthread.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-95)
@@ -3485,7 +3485,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L13122)
+- [`os.thread\mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L13122)
 
   Попробуйте заблокировать данный mutex. Указанный mutex должен поддерживать проверку и возврат или timeout. Если mutex уже заблокирован, function возвращается без lock.
 
@@ -3494,7 +3494,7 @@ SameThread:
   **Форма вызова [`mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L13122):**
 
   ```lm2
-  os\thread\tinycthread\mtx_trylock(input_mtx)
+  os.thread\tinycthread\mtx_trylock(input_mtx)
   ```
 
   **Реализация C:** [tinycthread.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-103)
@@ -3507,7 +3507,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L13129)
+- [`os.thread\mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L13129)
 
   Разблокируйте данный mutex.
 
@@ -3516,7 +3516,7 @@ SameThread:
   **Форма вызова [`mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L13129):**
 
   ```lm2
-  os\thread\tinycthread\mtx_unlock(input_mtx)
+  os.thread\tinycthread\mtx_unlock(input_mtx)
   ```
 
   **Реализация C:** [tinycthread.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-118)
@@ -3529,12 +3529,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11146)
+- [`os.thread\atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11146)
 
   **Форма вызова [`gb_atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11146):**
 
   ```lm2
-  os\thread\gb\atomic32_spin_lock(input_a input_time_out)
+  os.thread\gb\atomic32_spin_lock(input_a input_time_out)
   ```
 
   **Реализация в заголовке:** [gb.h:4422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4422) · [LMX adapter: os.lm2:11138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11138)
@@ -3547,12 +3547,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11386)
+- [`os.thread\atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11386)
 
   **Форма вызова [`gb_atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11386):**
 
   ```lm2
-  os\thread\gb\atomic32_spin_unlock(input_a)
+  os.thread\gb\atomic32_spin_unlock(input_a)
   ```
 
   **Реализация в заголовке:** [gb.h:4432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4432) · [LMX adapter: os.lm2:11382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11382)
@@ -3565,12 +3565,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11217)
+- [`os.thread\atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11217)
 
   **Форма вызова [`gb_atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11217):**
 
   ```lm2
-  os\thread\gb\atomic64_spin_lock(input_a input_time_out)
+  os.thread\gb\atomic64_spin_lock(input_a input_time_out)
   ```
 
   **Реализация в заголовке:** [gb.h:4437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4437) · [LMX adapter: os.lm2:11209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11209)
@@ -3583,12 +3583,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11414)
+- [`os.thread\atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11414)
 
   **Форма вызова [`gb_atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11414):**
 
   ```lm2
-  os\thread\gb\atomic64_spin_unlock(input_a)
+  os.thread\gb\atomic64_spin_unlock(input_a)
   ```
 
   **Реализация в заголовке:** [gb.h:4448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4448) · [LMX adapter: os.lm2:11410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11410)
@@ -3601,12 +3601,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11230)
+- [`os.thread\atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11230)
 
   **Форма вызова [`gb_atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L11230):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_spin_lock(input_a input_time_out)
+  os.thread\gb\atomic_ptr_spin_lock(input_a input_time_out)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4494) · [LMX adapter: os.lm2:11222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11222) · [gb.h:4527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4527) · [LMX adapter: os.lm2:11222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11222)
@@ -3619,12 +3619,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11442)
+- [`os.thread\atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11442)
 
   **Форма вызова [`gb_atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L11442):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_spin_unlock(input_a)
+  os.thread\gb\atomic_ptr_spin_unlock(input_a)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4497) · [LMX adapter: os.lm2:11438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11438) · [gb.h:4530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4530) · [LMX adapter: os.lm2:11438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11438)
@@ -3637,14 +3637,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_lock`](../../docs/core_catalog/bindings/os.lm2#L10743)
+- [`os.thread\cute_lock`](../../docs/core_catalog/bindings/os.lm2#L10743)
 
   Возвращает 1 в случае успеха, в противном случае — ноль.
 
   **Форма вызова [`cute_lock`](../../docs/core_catalog/bindings/os.lm2#L10743):**
 
   ```lm2
-  os\thread\cute_sync\cute_lock(input_mutex)
+  os.thread\cute_sync\cute_lock(input_mutex)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-542) · [LMX adapter: os.lm2:10737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10737) · [cute_sync.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-690) · [LMX adapter: os.lm2:10737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10737) · [cute_sync.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-874) · [LMX adapter: os.lm2:10737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10737)
@@ -3657,14 +3657,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L10773)
+- [`os.thread\cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L10773)
 
   lock для чтения. Допускается одновременное использование нескольких читателей.
 
   **Форма вызова [`cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L10773):**
 
   ```lm2
-  os\thread\cute_sync\cute_read_lock(input_rw)
+  os.thread\cute_sync\cute_read_lock(input_rw)
   ```
 
   **Реализация в заголовке:** [cute_sync.h:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1155) · [LMX adapter: os.lm2:10768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10768)
@@ -3677,14 +3677,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L10779)
+- [`os.thread\cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L10779)
 
   Отменяет одиночный вызов `cute_read_lock`.
 
   **Форма вызова [`cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L10779):**
 
   ```lm2
-  os\thread\cute_sync\cute_read_unlock(input_rw)
+  os.thread\cute_sync\cute_read_unlock(input_rw)
   ```
 
   **Реализация в заголовке:** [cute_sync.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1164) · [LMX adapter: os.lm2:10768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10768)
@@ -3697,14 +3697,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L10749)
+- [`os.thread\cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L10749)
 
   Пытается заблокировать mutex без lock. Возвращает единицу, если была получена lock, в противном случае возвращает ноль.
 
   **Форма вызова [`cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L10749):**
 
   ```lm2
-  os\thread\cute_sync\cute_trylock(input_mutex)
+  os.thread\cute_sync\cute_trylock(input_mutex)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-556) · [LMX adapter: os.lm2:10737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10737) · [cute_sync.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-702) · [LMX adapter: os.lm2:10737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10737) · [cute_sync.h:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-886) · [LMX adapter: os.lm2:10737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10737)
@@ -3717,14 +3717,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L10755)
+- [`os.thread\cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L10755)
 
   Возвращает 1 в случае успеха, в противном случае — ноль.
 
   **Форма вызова [`cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L10755):**
 
   ```lm2
-  os\thread\cute_sync\cute_unlock(input_mutex)
+  os.thread\cute_sync\cute_unlock(input_mutex)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-549) · [LMX adapter: os.lm2:10737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10737) · [cute_sync.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-696) · [LMX adapter: os.lm2:10737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10737) · [cute_sync.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-880) · [LMX adapter: os.lm2:10737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10737)
@@ -3737,14 +3737,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L10791)
+- [`os.thread\cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L10791)
 
   Замки для записи. При lock записи может присутствовать только один писатель и ни один читатель.
 
   **Форма вызова [`cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L10791):**
 
   ```lm2
-  os\thread\cute_sync\cute_write_lock(input_rw)
+  os.thread\cute_sync\cute_write_lock(input_rw)
   ```
 
   <details>
@@ -3764,14 +3764,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L10797)
+- [`os.thread\cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L10797)
 
   Отменяет одиночный вызов `cute_write_lock`.
 
   **Форма вызова [`cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L10797):**
 
   ```lm2
-  os\thread\cute_sync\cute_write_unlock(input_rw)
+  os.thread\cute_sync\cute_write_unlock(input_rw)
   ```
 
   **Реализация в заголовке:** [cute_sync.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1189) · [LMX adapter: os.lm2:10768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10768)
@@ -3788,14 +3788,14 @@ SameThread:
 
 `mutex` — APR global `mutex`; результат сообщает имя используемого механизма.
 
-- [`os\thread\global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9665)
+- [`os.thread\global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9665)
 
   Получите имя механизма mutex, поскольку оно относится к фактическому method, используемому для базового apr_proc_mutex_t.
 
   **Форма вызова [`apr_global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9665):**
 
   ```lm2
-  os\thread\apr\global_mutex_name(input_mutex)
+  os.thread\apr\global_mutex_name(input_mutex)
   ```
 
   <a id="worked-capi_e700231df22454ca"></a>
@@ -3804,7 +3804,7 @@ SameThread:
   Сохраним адрес, возвращённый `global_mutex_name`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char os\thread\apr\global_mutex_name(mutex)
+  const: address :@char os.thread\apr\global_mutex_name(mutex)
   hasAddress :int (address != 0)
   ```
 
@@ -3826,14 +3826,14 @@ SameThread:
 
 `state` — SDL_InitState, разделяемый между потоками. ShouldInit/ShouldQuit выбирает поток для перехода; SetInitialized записывает итог в соответствии с `initialized`.
 
-- [`os\thread\SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L12250)
+- [`os.thread\SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L12250)
 
   Завершите переход состояния инициализации.
 
   **Форма вызова [`SDL_SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L12250):**
 
   ```lm2
-  os\thread\sdl\SetInitialized(input_state input_initialized)
+  os.thread\sdl\SetInitialized(input_state input_initialized)
   ```
 
   <details>
@@ -3860,7 +3860,7 @@ SameThread:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L12503)
+- [`os.thread\ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L12503)
 
   Возвращает значение, нужно ли выполнять инициализацию.
 
@@ -3869,7 +3869,7 @@ SameThread:
   **Форма вызова [`SDL_ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L12503):**
 
   ```lm2
-  os\thread\sdl\ShouldInit(input_state)
+  os.thread\sdl\ShouldInit(input_state)
   ```
 
   <a id="worked-capi_0afe37d6128027de"></a>
@@ -3879,7 +3879,7 @@ SameThread:
 
   ```lm2
   matches :int 0
-  flag :native_bool os\thread\sdl\ShouldInit(state)
+  flag :native_bool os.thread\sdl\ShouldInit(state)
   if: flag
       matches += 1
   ```
@@ -3913,7 +3913,7 @@ SameThread:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L12510)
+- [`os.thread\ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L12510)
 
   Укажите, следует ли выполнять очистку.
 
@@ -3922,7 +3922,7 @@ SameThread:
   **Форма вызова [`SDL_ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L12510):**
 
   ```lm2
-  os\thread\sdl\ShouldQuit(input_state)
+  os.thread\sdl\ShouldQuit(input_state)
   ```
 
   <details>
@@ -3966,14 +3966,14 @@ SameThread:
 | `initial_count`, `initial_value`, `count` | Начальное число разрешений и количество, добавляемое multi-post. |
 | `timeoutMS` | Предел ожидания SDL в миллисекундах; -1 означает ожидание без предела. |
 
-- [`os\thread\cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L10570)
+- [`os.thread\cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L10570)
 
   Создает semaphore с начальным внутренним значением `initial_count`. Возвращает NULL в случае сбоя.
 
   **Форма вызова [`cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L10570):**
 
   ```lm2
-  os\thread\cute_sync\cute_semaphore_create(input_initial_count)
+  os.thread\cute_sync\cute_semaphore_create(input_initial_count)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-600) · [LMX adapter: os.lm2:10564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10564) · [cute_sync.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-744) · [LMX adapter: os.lm2:10564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10564) · [cute_sync.h:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-928) · [LMX adapter: os.lm2:10564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10564) · [cute_sync.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-977) · [LMX adapter: os.lm2:10564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10564)
@@ -3998,14 +3998,14 @@ SameThread:
   MoreSystemsCuteSemaphore:
       return: int
       run:
-          slots :os\thread\cute_sync\cute_semaphore_t os\thread\cute_sync\cute_semaphore_create(2)
-          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
-          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
-          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
-          Standard\assert(os\thread\cute_sync\cute_semaphore_post(@slots))
-          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
-          Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
-          os\thread\cute_sync\cute_semaphore_destroy(@slots)
+          slots :os.thread\cute_sync\cute_semaphore_t os.thread\cute_sync\cute_semaphore_create(2)
+          Standard\assert(os.thread\cute_sync\cute_semaphore_try(@slots))
+          Standard\assert(os.thread\cute_sync\cute_semaphore_try(@slots))
+          Standard\assert(os.thread\cute_sync\cute_semaphore_try(@slots) = 0)
+          Standard\assert(os.thread\cute_sync\cute_semaphore_post(@slots))
+          Standard\assert(os.thread\cute_sync\cute_semaphore_try(@slots))
+          Standard\assert(os.thread\cute_sync\cute_semaphore_try(@slots) = 0)
+          os.thread\cute_sync\cute_semaphore_destroy(@slots)
           Standard\puts("semaphore: 2 permits consumed, 1 returned and consumed")
           return: 0
   ```
@@ -4014,12 +4014,12 @@ SameThread:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_semaphore.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cute_semaphore.lm3&lang=ru&ref=main#line-1)
 
-- [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L10835)
+- [`os.thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L10835)
 
   **Форма вызова [`cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L10835):**
 
   ```lm2
-  os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
+  os.thread\cute_sync\cute_semaphore_destroy(input_semaphore)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-633) · [LMX adapter: os.lm2:10831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10831) · [cute_sync.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-787) · [LMX adapter: os.lm2:10831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10831) · [cute_sync.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-959) · [LMX adapter: os.lm2:10831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10831) · [cute_sync.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1043) · [LMX adapter: os.lm2:10831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10831)
@@ -4032,14 +4032,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L10809)
+- [`os.thread\cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L10809)
 
   Автоматически увеличивает значение semaphore, а затем пробуждает спящий thread. Возвращает 1 в случае успеха, в противном случае — ноль.
 
   **Форма вызова [`cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L10809):**
 
   ```lm2
-  os\thread\cute_sync\cute_semaphore_post(input_semaphore)
+  os.thread\cute_sync\cute_semaphore_post(input_semaphore)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-608) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802) · [cute_sync.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-752) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802) · [cute_sync.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-937) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802) · [cute_sync.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-990) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802)
@@ -4052,14 +4052,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L10815)
+- [`os.thread\cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L10815)
 
   Неблокирующая версия `cute_semaphore_wait`. Возвращает 1 в случае успеха, в противном случае — ноль.
 
   **Форма вызова [`cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L10815):**
 
   ```lm2
-  os\thread\cute_sync\cute_semaphore_try(input_semaphore)
+  os.thread\cute_sync\cute_semaphore_try(input_semaphore)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-615) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802) · [cute_sync.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-772) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802) · [cute_sync.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-942) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802) · [cute_sync.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1002) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802)
@@ -4072,12 +4072,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L10820)
+- [`os.thread\cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L10820)
 
   **Форма вызова [`cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L10820):**
 
   ```lm2
-  os\thread\cute_sync\cute_semaphore_value(input_semaphore)
+  os.thread\cute_sync\cute_semaphore_value(input_semaphore)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-628) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802) · [cute_sync.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-782) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802) · [cute_sync.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-952) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802) · [cute_sync.h:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1033) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802)
@@ -4090,14 +4090,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L10827)
+- [`os.thread\cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L10827)
 
   Приостанавливает выполнение вызывающего thread, если значение semaphore не является положительным. После этого значение будет уменьшаться атомарно. Возвращает 1 в случае успеха, в противном случае — ноль.
 
   **Форма вызова [`cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L10827):**
 
   ```lm2
-  os\thread\cute_sync\cute_semaphore_wait(input_semaphore)
+  os.thread\cute_sync\cute_semaphore_wait(input_semaphore)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-621) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802) · [cute_sync.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-777) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802) · [cute_sync.h:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-947) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802) · [cute_sync.h:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1015) · [LMX adapter: os.lm2:10802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10802)
@@ -4110,12 +4110,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11484)
+- [`os.thread\semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11484)
 
   **Форма вызова [`gb_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L11484):**
 
   ```lm2
-  os\thread\gb\semaphore_destroy(input_s)
+  os.thread\gb\semaphore_destroy(input_s)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4592) · [LMX adapter: os.lm2:11480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11480) · [gb.h:4598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4598) · [LMX adapter: os.lm2:11480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11480) · [gb.h:4604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4604) · [LMX adapter: os.lm2:11480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11480)
@@ -4128,12 +4128,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L11489)
+- [`os.thread\semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L11489)
 
   **Форма вызова [`gb_semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L11489):**
 
   ```lm2
-  os\thread\gb\semaphore_init(input_s)
+  os.thread\gb\semaphore_init(input_s)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4591) · [LMX adapter: os.lm2:11480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11480) · [gb.h:4597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4597) · [LMX adapter: os.lm2:11480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11480) · [gb.h:4603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4603) · [LMX adapter: os.lm2:11480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11480)
@@ -4146,12 +4146,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11299)
+- [`os.thread\semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11299)
 
   **Форма вызова [`gb_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L11299):**
 
   ```lm2
-  os\thread\gb\semaphore_post(input_s input_count)
+  os.thread\gb\semaphore_post(input_s input_count)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4593) · [LMX adapter: os.lm2:11293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11293) · [gb.h:4599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4599) · [LMX adapter: os.lm2:11293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11293) · [gb.h:4605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4605) · [LMX adapter: os.lm2:11293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11293)
@@ -4164,12 +4164,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L11494)
+- [`os.thread\semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L11494)
 
   **Форма вызова [`gb_semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L11494):**
 
   ```lm2
-  os\thread\gb\semaphore_release(input_s)
+  os.thread\gb\semaphore_release(input_s)
   ```
 
   **Реализация в заголовке:** [gb.h:4588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4588) · [LMX adapter: os.lm2:11480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11480)
@@ -4182,12 +4182,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11499)
+- [`os.thread\semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11499)
 
   **Форма вызова [`gb_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L11499):**
 
   ```lm2
-  os\thread\gb\semaphore_wait(input_s)
+  os.thread\gb\semaphore_wait(input_s)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4594) · [LMX adapter: os.lm2:11480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11480) · [gb.h:4600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4600) · [LMX adapter: os.lm2:11480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11480) · [gb.h:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4606) · [LMX adapter: os.lm2:11480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11480)
@@ -4200,7 +4200,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12062)
+- [`os.thread\CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12062)
 
   Создайте semaphore.
 
@@ -4209,7 +4209,7 @@ SameThread:
   **Форма вызова [`SDL_CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12062):**
 
   ```lm2
-  os\thread\sdl\CreateSemaphore(input_initial_value)
+  os.thread\sdl\CreateSemaphore(input_initial_value)
   ```
 
   <details>
@@ -4252,14 +4252,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L12660)
+- [`os.thread\DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L12660)
 
   Уничтожить semaphore.
 
   **Форма вызова [`SDL_DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L12660):**
 
   ```lm2
-  os\thread\sdl\DestroySemaphore(input_sem)
+  os.thread\sdl\DestroySemaphore(input_sem)
   ```
 
   <details>
@@ -4297,7 +4297,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L12640)
+- [`os.thread\GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L12640)
 
   Получить текущее значение semaphore.
 
@@ -4306,7 +4306,7 @@ SameThread:
   **Форма вызова [`SDL_GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L12640):**
 
   ```lm2
-  os\thread\sdl\GetSemaphoreValue(input_sem)
+  os.thread\sdl\GetSemaphoreValue(input_sem)
   ```
 
   <details>
@@ -4342,14 +4342,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12666)
+- [`os.thread\SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12666)
 
   Атомарно увеличивайте значение semaphore и пробуждайте ожидающие thread.
 
   **Форма вызова [`SDL_SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12666):**
 
   ```lm2
-  os\thread\sdl\SignalSemaphore(input_sem)
+  os.thread\sdl\SignalSemaphore(input_sem)
   ```
 
   <details>
@@ -4387,7 +4387,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12651)
+- [`os.thread\TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12651)
 
   Посмотрите, имеет ли semaphore положительное значение, и уменьшите его, если оно есть.
 
@@ -4396,7 +4396,7 @@ SameThread:
   **Форма вызова [`SDL_TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12651):**
 
   ```lm2
-  os\thread\sdl\TryWaitSemaphore(input_sem)
+  os.thread\sdl\TryWaitSemaphore(input_sem)
   ```
 
   <a id="worked-capi_8cfdb17f4d01142f"></a>
@@ -4406,7 +4406,7 @@ SameThread:
 
   ```lm2
   matches :int 0
-  flag :native_bool os\thread\sdl\TryWaitSemaphore(sem)
+  flag :native_bool os.thread\sdl\TryWaitSemaphore(sem)
   if: flag
       matches += 1
   ```
@@ -4438,14 +4438,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12672)
+- [`os.thread\WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12672)
 
   Подождите, пока semaphore не примет положительное значение, а затем уменьшите его.
 
   **Форма вызова [`SDL_WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L12672):**
 
   ```lm2
-  os\thread\sdl\WaitSemaphore(input_sem)
+  os.thread\sdl\WaitSemaphore(input_sem)
   ```
 
   <details>
@@ -4475,7 +4475,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L12312)
+- [`os.thread\WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L12312)
 
   Подождите, пока semaphore не примет положительное значение, а затем уменьшите его.
 
@@ -4484,7 +4484,7 @@ SameThread:
   **Форма вызова [`SDL_WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L12312):**
 
   ```lm2
-  os\thread\sdl\WaitSemaphoreTimeout(input_sem input_timeoutMS)
+  os.thread\sdl\WaitSemaphoreTimeout(input_sem input_timeoutMS)
   ```
 
   <details>
@@ -4522,14 +4522,14 @@ SameThread:
 | `cond`, `cv`, `mutex`, `mtx` | Условная переменная связана с проверяемым состоянием под `mutex`. Wait вызывается с захваченным `mutex`, освобождает его на время ожидания и захватывает снова перед возвратом. |
 | `timeout`, `timeoutMS`, `ts`, `pool` | APR `timeout` — относительные микросекунды; SDL `timeoutMS` — миллисекунды (-1 без предела); `cnd_timedwait` `ts` — абсолютный UTC срок. `pool` владеет условной переменной APR. |
 
-- [`os\thread\thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L9760)
+- [`os.thread\thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L9760)
 
   Сигнализирует о блокировке всех thread по данной условной переменной. Затем каждый thread, о котором поступил сигнал, должен проснуться и получить соответствующий mutex. Это будет происходить серийно. Если ни один thread не ожидает условной переменной, ничего не происходит.
 
   **Форма вызова [`apr_thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L9760):**
 
   ```lm2
-  os\thread\apr\thread_cond_broadcast(input_cond)
+  os.thread\apr\thread_cond_broadcast(input_cond)
   ```
 
   <details>
@@ -4551,14 +4551,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L9279)
+- [`os.thread\thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L9279)
 
   Создайте и инициализируйте переменную условия, которую можно использовать для сигнализации и планирования thread в одном процессе.
 
   **Форма вызова [`apr_thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L9279):**
 
   ```lm2
-  os\thread\apr\thread_cond_create(input_cond input_pool)
+  os.thread\apr\thread_cond_create(input_cond input_pool)
   ```
 
   <details>
@@ -4580,14 +4580,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L9766)
+- [`os.thread\thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L9766)
 
   Уничтожьте переменную условия и освободите связанную с ней memory.
 
   **Форма вызова [`apr_thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L9766):**
 
   ```lm2
-  os\thread\apr\thread_cond_destroy(input_cond)
+  os.thread\apr\thread_cond_destroy(input_cond)
   ```
 
   <details>
@@ -4609,14 +4609,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L9774)
+- [`os.thread\thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L9774)
 
   Сигнализирует об одном thread, если он существует, который блокируется по данной условной переменной. Затем этот thread должен проснуться и получить соответствующий mutex. Хотя это и не обязательно, но если требуется предсказуемое планирование, этот mutex должен быть заблокирован при вызове этой function. Если ни один thread не ожидает условной переменной, ничего не происходит.
 
   **Форма вызова [`apr_thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L9774):**
 
   ```lm2
-  os\thread\apr\thread_cond_signal(input_cond)
+  os.thread\apr\thread_cond_signal(input_cond)
   ```
 
   <details>
@@ -4638,14 +4638,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L9052)
+- [`os.thread\thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L9052)
 
   Переведите активный вызывающий thread в спящий режим до тех пор, пока не будет получен сигнал о пробуждении или не истечет timeout. Каждая переменная условия должна быть связана с mutex, и этот mutex должен быть заблокирован перед вызовом этой function, иначе поведение будет неопределенным. Когда вызывающий thread переводится в режим сна, данный mutex одновременно освобождается; и когда этот thread просыпается, одновременно снова захватывается lock.
 
   **Форма вызова [`apr_thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L9052):**
 
   ```lm2
-  os\thread\apr\thread_cond_timedwait(input_cond input_mutex input_timeout)
+  os.thread\apr\thread_cond_timedwait(input_cond input_mutex input_timeout)
   ```
 
   <details>
@@ -4667,14 +4667,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L9032)
+- [`os.thread\thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L9032)
 
   Поместите активный вызывающий thread в спящий режим до тех пор, пока не будет получен сигнал о пробуждении. Каждая переменная условия должна быть связана с mutex, и этот mutex должен быть заблокирован перед вызовом этой function, иначе поведение будет неопределенным. Когда вызывающий thread переводится в режим сна, данный mutex одновременно освобождается; и когда этот thread просыпается, одновременно снова захватывается lock. Могут возникнуть ложные пробуждения. До и после каждого вызова ожидания условной переменной вызывающая сторона должна проверить, выполнено ли уже условие.
 
   **Форма вызова [`apr_thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L9032):**
 
   ```lm2
-  os\thread\apr\thread_cond_wait(input_cond input_mutex)
+  os.thread\apr\thread_cond_wait(input_cond input_mutex)
   ```
 
   <details>
@@ -4696,7 +4696,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L13075)
+- [`os.thread\cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L13075)
 
   Передача условной переменной. Разблокирует все thread, заблокированные для данной условной переменной во время вызова. Если во время вызова ни один thread не заблокирован для условной переменной, function ничего не делает и возвращает успех.
 
@@ -4705,7 +4705,7 @@ SameThread:
   **Форма вызова [`cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L13075):**
 
   ```lm2
-  os\thread\tinycthread\cnd_broadcast(input_cond)
+  os.thread\tinycthread\cnd_broadcast(input_cond)
   ```
 
   **Реализация C:** [tinycthread.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-205)
@@ -4718,14 +4718,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L13100)
+- [`os.thread\cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L13100)
 
   Освободите все ресурсы, используемые данной условной переменной.
 
   **Форма вызова [`cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L13100):**
 
   ```lm2
-  os\thread\tinycthread\cnd_destroy(input_cond)
+  os.thread\tinycthread\cnd_destroy(input_cond)
   ```
 
   **Реализация C:** [tinycthread.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-163)
@@ -4738,7 +4738,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cnd_init`](../../docs/core_catalog/bindings/os.lm2#L13082)
+- [`os.thread\cnd_init`](../../docs/core_catalog/bindings/os.lm2#L13082)
 
   Создайте object переменной условия.
 
@@ -4747,7 +4747,7 @@ SameThread:
   **Форма вызова [`cnd_init`](../../docs/core_catalog/bindings/os.lm2#L13082):**
 
   ```lm2
-  os\thread\tinycthread\cnd_init(input_cond)
+  os.thread\tinycthread\cnd_init(input_cond)
   ```
 
   **Реализация C:** [tinycthread.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-134)
@@ -4760,7 +4760,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L13091)
+- [`os.thread\cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L13091)
 
   Подайте сигнал об условной переменной. Разблокирует один из thread, заблокированных для данной условной переменной во время вызова. Если во время вызова ни один thread не заблокирован для условной переменной, function ничего не делает и возвращает успех.
 
@@ -4769,7 +4769,7 @@ SameThread:
   **Форма вызова [`cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L13091):**
 
   ```lm2
-  os\thread\tinycthread\cnd_signal(input_cond)
+  os.thread\tinycthread\cnd_signal(input_cond)
   ```
 
   **Реализация C:** [tinycthread.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-180)
@@ -4782,7 +4782,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L12935)
+- [`os.thread\cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L12935)
 
   Подождите, пока условная переменная не станет сигнализированной. function атомарно разблокирует данный mutex и пытается заблокировать его до тех пор, пока данная условная переменная не будет сигнализирована вызовом cnd_signal или cnd_broadcast, или до истечения указанного времени. Когда вызывающий thread разблокируется, он блокирует mutex перед возвратом. thrd_error, если запрос не может быть удовлетворен.
 
@@ -4791,7 +4791,7 @@ SameThread:
   **Форма вызова [`cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L12935):**
 
   ```lm2
-  os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
+  os.thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
   ```
 
   **Реализация C:** [tinycthread.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-288)
@@ -4804,7 +4804,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L12916)
+- [`os.thread\cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L12916)
 
   Подождите, пока условная переменная не станет сигнализированной. function атомарно разблокирует данный mutex и пытается заблокировать его до тех пор, пока данная условная переменная не будет сигнализирована вызовом cnd_signal или cnd_broadcast. Когда вызывающий thread разблокируется, он блокирует mutex перед возвратом.
 
@@ -4813,7 +4813,7 @@ SameThread:
   **Форма вызова [`cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L12916):**
 
   ```lm2
-  os\thread\tinycthread\cnd_wait(input_cond input_mtx)
+  os.thread\tinycthread\cnd_wait(input_cond input_mtx)
   ```
 
   **Реализация C:** [tinycthread.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-279)
@@ -4826,14 +4826,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L12479)
+- [`os.thread\BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L12479)
 
   Перезапустите все thread, ожидающие условной переменной.
 
   **Форма вызова [`SDL_BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L12479):**
 
   ```lm2
-  os\thread\sdl\BroadcastCondition(input_cond)
+  os.thread\sdl\BroadcastCondition(input_cond)
   ```
 
   <details>
@@ -4861,7 +4861,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L12393)
+- [`os.thread\CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L12393)
 
   Создайте переменную условия.
 
@@ -4870,7 +4870,7 @@ SameThread:
   **Форма вызова [`SDL_CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L12393):**
 
   ```lm2
-  os\thread\sdl\CreateCondition()
+  os.thread\sdl\CreateCondition()
   ```
 
   <details>
@@ -4900,14 +4900,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L12485)
+- [`os.thread\DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L12485)
 
   Уничтожьте переменную условия.
 
   **Форма вызова [`SDL_DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L12485):**
 
   ```lm2
-  os\thread\sdl\DestroyCondition(input_cond)
+  os.thread\sdl\DestroyCondition(input_cond)
   ```
 
   <details>
@@ -4933,14 +4933,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L12491)
+- [`os.thread\SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L12491)
 
   Перезапустите один из thread, ожидающих условной переменной.
 
   **Форма вызова [`SDL_SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L12491):**
 
   ```lm2
-  os\thread\sdl\SignalCondition(input_cond)
+  os.thread\sdl\SignalCondition(input_cond)
   ```
 
   <details>
@@ -4968,14 +4968,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L12222)
+- [`os.thread\WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L12222)
 
   Подождите, пока не будет сигнализирована условная переменная.
 
   **Форма вызова [`SDL_WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L12222):**
 
   ```lm2
-  os\thread\sdl\WaitCondition(input_cond input_mutex)
+  os.thread\sdl\WaitCondition(input_cond input_mutex)
   ```
 
   <details>
@@ -5007,7 +5007,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L12238)
+- [`os.thread\WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L12238)
 
   Подождите, пока не будет сигнализирована условная переменная или не пройдет определенное время.
 
@@ -5016,7 +5016,7 @@ SameThread:
   **Форма вызова [`SDL_WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L12238):**
 
   ```lm2
-  os\thread\sdl\WaitConditionTimeout(input_cond input_mutex input_timeoutMS)
+  os.thread\sdl\WaitConditionTimeout(input_cond input_mutex input_timeoutMS)
   ```
 
   <a id="worked-capi_6f804628e2256a20"></a>
@@ -5026,7 +5026,7 @@ SameThread:
 
   ```lm2
   matches :int 0
-  flag :native_bool os\thread\sdl\WaitConditionTimeout(cond mutex timeoutMS)
+  flag :native_bool os.thread\sdl\WaitConditionTimeout(cond mutex timeoutMS)
   if: flag
       matches += 1
   ```
@@ -5060,14 +5060,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L10652)
+- [`os.thread\cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L10652)
 
   Размещает thread для ожидания условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
   **Форма вызова [`cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L10652):**
 
   ```lm2
-  os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
+  os.thread\cute_sync\cute_cv_wait(input_cv input_mutex)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-588) · [LMX adapter: os.lm2:10644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10644) · [cute_sync.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-733) · [LMX adapter: os.lm2:10644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10644) · [cute_sync.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-916) · [LMX adapter: os.lm2:10644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10644)
@@ -5080,7 +5080,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_cv_create`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_4db5a852c15c5a59)
+- [`os.thread\cute_cv_create`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sync.md#method-capi_4db5a852c15c5a59)
 
   Создает условную переменную, используемую для перевода thread в режим сна или пробуждения.
 
@@ -5096,12 +5096,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L10732)
+- [`os.thread\cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L10732)
 
   **Форма вызова [`cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L10732):**
 
   ```lm2
-  os\thread\cute_sync\cute_cv_destroy(input_cv)
+  os.thread\cute_sync\cute_cv_destroy(input_cv)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-595) · [LMX adapter: os.lm2:10728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10728) · [cute_sync.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-738) · [LMX adapter: os.lm2:10728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10728) · [cute_sync.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-921) · [LMX adapter: os.lm2:10728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10728)
@@ -5114,14 +5114,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L10717)
+- [`os.thread\cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L10717)
 
   Сигнализирует о пробуждении всем спящим thread, ожидающим условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
   **Форма вызова [`cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L10717):**
 
   ```lm2
-  os\thread\cute_sync\cute_cv_wake_all(input_cv)
+  os.thread\cute_sync\cute_cv_wake_all(input_cv)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-574) · [LMX adapter: os.lm2:10710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10710) · [cute_sync.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-721) · [LMX adapter: os.lm2:10710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10710) · [cute_sync.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-904) · [LMX adapter: os.lm2:10710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10710)
@@ -5134,14 +5134,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L10724)
+- [`os.thread\cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L10724)
 
   Сигнализирует о пробуждении одному thread, ожидающему условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
   **Форма вызова [`cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L10724):**
 
   ```lm2
-  os\thread\cute_sync\cute_cv_wake_one(input_cv)
+  os.thread\cute_sync\cute_cv_wake_one(input_cv)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-581) · [LMX adapter: os.lm2:10710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10710) · [cute_sync.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-727) · [LMX adapter: os.lm2:10710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10710) · [cute_sync.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-910) · [LMX adapter: os.lm2:10710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10710)
@@ -5169,7 +5169,7 @@ SameThread:
 | `v`, `val`, `value`, `addend`, `operand` | Новое значение для store/exchange либо операнд add/bitwise операции. |
 | `oldval`, `newval`, `with`, `cmp`, `expected`, `desired` | Compare-exchange сравнивает старое значение с `expected`/`cmp`/`oldval` и при совпадении записывает `desired`/`with`/`newval`; форму результата определяет конкретная функция. |
 
-- [`os\thread\AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12144)
+- [`os.thread\AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12144)
 
   Добавьте к atomic переменной.
 
@@ -5178,7 +5178,7 @@ SameThread:
   **Форма вызова [`SDL_AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12144):**
 
   ```lm2
-  os\thread\sdl\AddAtomicInt(input_a input_v)
+  os.thread\sdl\AddAtomicInt(input_a input_v)
   ```
 
   <details>
@@ -5207,7 +5207,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12210)
+- [`os.thread\AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12210)
 
   Добавьте к atomic переменной.
 
@@ -5216,7 +5216,7 @@ SameThread:
   **Форма вызова [`SDL_AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12210):**
 
   ```lm2
-  os\thread\sdl\AddAtomicU32(input_a input_v)
+  os.thread\sdl\AddAtomicU32(input_a input_v)
   ```
 
   <details>
@@ -5242,7 +5242,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12167)
+- [`os.thread\CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12167)
 
   Установите для atomic переменной новое значение, если в данный момент это старое значение.
 
@@ -5251,7 +5251,7 @@ SameThread:
   **Форма вызова [`SDL_CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12167):**
 
   ```lm2
-  os\thread\sdl\CompareAndSwapAtomicInt(input_a input_oldval input_newval)
+  os.thread\sdl\CompareAndSwapAtomicInt(input_a input_oldval input_newval)
   ```
 
   <a id="worked-capi_38e33d8ac808dfd2"></a>
@@ -5261,7 +5261,7 @@ SameThread:
 
   ```lm2
   matches :int 0
-  flag :native_bool os\thread\sdl\CompareAndSwapAtomicInt(a oldval newval)
+  flag :native_bool os.thread\sdl\CompareAndSwapAtomicInt(a oldval newval)
   if: flag
       matches += 1
   ```
@@ -5292,7 +5292,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12372)
+- [`os.thread\CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12372)
 
   Установите pointer на новое значение, если в данный момент это старое значение.
 
@@ -5301,7 +5301,7 @@ SameThread:
   **Форма вызова [`SDL_CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12372):**
 
   ```lm2
-  os\thread\sdl\CompareAndSwapAtomicPointer(input_a input_oldval input_newval)
+  os.thread\sdl\CompareAndSwapAtomicPointer(input_a input_oldval input_newval)
   ```
 
   <details>
@@ -5329,7 +5329,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12196)
+- [`os.thread\CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12196)
 
   Установите для atomic переменной новое значение, если в данный момент это старое значение.
 
@@ -5338,7 +5338,7 @@ SameThread:
   **Форма вызова [`SDL_CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12196):**
 
   ```lm2
-  os\thread\sdl\CompareAndSwapAtomicU32(input_a input_oldval input_newval)
+  os.thread\sdl\CompareAndSwapAtomicU32(input_a input_oldval input_newval)
   ```
 
   <details>
@@ -5365,7 +5365,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12457)
+- [`os.thread\GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12457)
 
   Получить значение atomic переменной.
 
@@ -5374,7 +5374,7 @@ SameThread:
   **Форма вызова [`SDL_GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12457):**
 
   ```lm2
-  os\thread\sdl\GetAtomicInt(input_a)
+  os.thread\sdl\GetAtomicInt(input_a)
   ```
 
   <details>
@@ -5400,7 +5400,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12768)
+- [`os.thread\GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12768)
 
   Получите значение pointer атомарно.
 
@@ -5409,7 +5409,7 @@ SameThread:
   **Форма вызова [`SDL_GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12768):**
 
   ```lm2
-  os\thread\sdl\GetAtomicPointer(input_a)
+  os.thread\sdl\GetAtomicPointer(input_a)
   ```
 
   <details>
@@ -5436,7 +5436,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12469)
+- [`os.thread\GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12469)
 
   Получить значение atomic переменной.
 
@@ -5445,7 +5445,7 @@ SameThread:
   **Форма вызова [`SDL_GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12469):**
 
   ```lm2
-  os\thread\sdl\GetAtomicU32(input_a)
+  os.thread\sdl\GetAtomicU32(input_a)
   ```
 
   <details>
@@ -5471,7 +5471,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12152)
+- [`os.thread\SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12152)
 
   Присвойте atomic переменной значение.
 
@@ -5480,7 +5480,7 @@ SameThread:
   **Форма вызова [`SDL_SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L12152):**
 
   ```lm2
-  os\thread\sdl\SetAtomicInt(input_a input_v)
+  os.thread\sdl\SetAtomicInt(input_a input_v)
   ```
 
   <details>
@@ -5508,7 +5508,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12357)
+- [`os.thread\SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12357)
 
   Установите pointer на значение атомарно.
 
@@ -5517,7 +5517,7 @@ SameThread:
   **Форма вызова [`SDL_SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L12357):**
 
   ```lm2
-  os\thread\sdl\SetAtomicPointer(input_a input_v)
+  os.thread\sdl\SetAtomicPointer(input_a input_v)
   ```
 
   <details>
@@ -5544,7 +5544,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12181)
+- [`os.thread\SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12181)
 
   Присвойте atomic переменной значение.
 
@@ -5553,7 +5553,7 @@ SameThread:
   **Форма вызова [`SDL_SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L12181):**
 
   ```lm2
-  os\thread\sdl\SetAtomicU32(input_a input_v)
+  os.thread\sdl\SetAtomicU32(input_a input_v)
   ```
 
   <details>
@@ -5581,7 +5581,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L9432)
+- [`os.thread\atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L9432)
 
   атомарно добавить 'val' к apr_uint32_t
 
@@ -5590,7 +5590,7 @@ SameThread:
   **Форма вызова [`apr_atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L9432):**
 
   ```lm2
-  os\thread\apr\atomic_add32(input_mem input_val)
+  os.thread\apr\atomic_add32(input_mem input_val)
   ```
 
   <details>
@@ -5616,7 +5616,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L9487)
+- [`os.thread\atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L9487)
 
   атомарно добавить 'val' к apr_uint64_t
 
@@ -5625,7 +5625,7 @@ SameThread:
   **Форма вызова [`apr_atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L9487):**
 
   ```lm2
-  os\thread\apr\atomic_add64(input_mem input_val)
+  os.thread\apr\atomic_add64(input_mem input_val)
   ```
 
   **Реализация C — варианты исходников:** [builtins64.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-53) · [mutex64.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-118) · [apr_atomic64.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-26)
@@ -5638,7 +5638,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L9473)
+- [`os.thread\atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L9473)
 
   сравните значение apr_uint32_t со значением 'cmp'. Если они одинаковые, замените значение на 'with'.
 
@@ -5647,7 +5647,7 @@ SameThread:
   **Форма вызова [`apr_atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L9473):**
 
   ```lm2
-  os\thread\apr\atomic_cas32(input_mem input_with input_cmp)
+  os.thread\apr\atomic_cas32(input_mem input_with input_cmp)
   ```
 
   <details>
@@ -5673,7 +5673,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L9528)
+- [`os.thread\atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L9528)
 
   сравните значение apr_uint64_t со значением 'cmp'. Если они одинаковые, замените значение на 'with'.
 
@@ -5682,7 +5682,7 @@ SameThread:
   **Форма вызова [`apr_atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L9528):**
 
   ```lm2
-  os\thread\apr\atomic_cas64(input_mem input_with input_cmp)
+  os.thread\apr\atomic_cas64(input_mem input_with input_cmp)
   ```
 
   **Реализация C — варианты исходников:** [builtins64.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-89) · [mutex64.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-156) · [apr_atomic64.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-73)
@@ -5695,7 +5695,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L9558)
+- [`os.thread\atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L9558)
 
   сравните значение pointer с cmp. Если они одинаковые, замените значение на 'with'.
 
@@ -5704,7 +5704,7 @@ SameThread:
   **Форма вызова [`apr_atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L9558):**
 
   ```lm2
-  os\thread\apr\atomic_casptr(input_mem input_with input_cmp)
+  os.thread\apr\atomic_casptr(input_mem input_with input_cmp)
   ```
 
   <details>
@@ -5731,7 +5731,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L9920)
+- [`os.thread\atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L9920)
 
   атомарно уменьшить apr_uint32_t на 1
 
@@ -5740,7 +5740,7 @@ SameThread:
   **Форма вызова [`apr_atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L9920):**
 
   ```lm2
-  os\thread\apr\atomic_dec32(input_mem)
+  os.thread\apr\atomic_dec32(input_mem)
   ```
 
   <details>
@@ -5766,7 +5766,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L9949)
+- [`os.thread\atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L9949)
 
   атомарно уменьшить apr_uint64_t на 1
 
@@ -5775,7 +5775,7 @@ SameThread:
   **Форма вызова [`apr_atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L9949):**
 
   ```lm2
-  os\thread\apr\atomic_dec64(input_mem)
+  os.thread\apr\atomic_dec64(input_mem)
   ```
 
   **Реализация C — варианты исходников:** [builtins64.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-80) · [mutex64.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-143) · [apr_atomic64.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-42)
@@ -5788,7 +5788,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L9903)
+- [`os.thread\atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L9903)
 
   атомарно увеличить apr_uint32_t на 1
 
@@ -5797,7 +5797,7 @@ SameThread:
   **Форма вызова [`apr_atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L9903):**
 
   ```lm2
-  os\thread\apr\atomic_inc32(input_mem)
+  os.thread\apr\atomic_inc32(input_mem)
   ```
 
   <details>
@@ -5823,7 +5823,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L9932)
+- [`os.thread\atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L9932)
 
   атомарно увеличить apr_uint64_t на 1
 
@@ -5832,7 +5832,7 @@ SameThread:
   **Форма вызова [`apr_atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L9932):**
 
   ```lm2
-  os\thread\apr\atomic_inc64(input_mem)
+  os.thread\apr\atomic_inc64(input_mem)
   ```
 
   **Реализация C — варианты исходников:** [builtins64.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-71) · [mutex64.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-138) · [apr_atomic64.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-36)
@@ -5845,7 +5845,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_init`](../../docs/core_catalog/bindings/os.lm2#L9678)
+- [`os.thread\atomic_init`](../../docs/core_catalog/bindings/os.lm2#L9678)
 
   эта function требуется на некоторых платформах для инициализации внутренних structure atomic операции. Программам не нужно вызывать ее напрямую. APR автоматически вызовет это из apr_initialize().
 
@@ -5854,7 +5854,7 @@ SameThread:
   **Форма вызова [`apr_atomic_init`](../../docs/core_catalog/bindings/os.lm2#L9678):**
 
   ```lm2
-  os\thread\apr\atomic_init(input_p)
+  os.thread\apr\atomic_init(input_p)
   ```
 
   <details>
@@ -5881,14 +5881,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L9909)
+- [`os.thread\atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L9909)
 
   атомарно прочитать apr_uint32_t из memory
 
   **Форма вызова [`apr_atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L9909):**
 
   ```lm2
-  os\thread\apr\atomic_read32(input_mem)
+  os.thread\apr\atomic_read32(input_mem)
   ```
 
   <details>
@@ -5914,14 +5914,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L9938)
+- [`os.thread\atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L9938)
 
   атомарно прочитать apr_uint64_t из memory
 
   **Форма вызова [`apr_atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L9938):**
 
   ```lm2
-  os\thread\apr\atomic_read64(input_mem)
+  os.thread\apr\atomic_read64(input_mem)
   ```
 
   **Реализация C — варианты исходников:** [builtins64.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-28) · [mutex64.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-97) · [apr_atomic64.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-59)
@@ -5934,14 +5934,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L9451)
+- [`os.thread\atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L9451)
 
   атомарно установить apr_uint32_t в memory
 
   **Форма вызова [`apr_atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L9451):**
 
   ```lm2
-  os\thread\apr\atomic_set32(input_mem input_val)
+  os.thread\apr\atomic_set32(input_mem input_val)
   ```
 
   <details>
@@ -5967,14 +5967,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L9506)
+- [`os.thread\atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L9506)
 
   атомарно установить apr_uint64_t в memory
 
   **Форма вызова [`apr_atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L9506):**
 
   ```lm2
-  os\thread\apr\atomic_set64(input_mem input_val)
+  os.thread\apr\atomic_set64(input_mem input_val)
   ```
 
   **Реализация C — варианты исходников:** [builtins64.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-40) · [mutex64.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-109) · [apr_atomic64.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-47)
@@ -5987,14 +5987,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L9458)
+- [`os.thread\atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L9458)
 
   атомарно вычесть 'val' из apr_uint32_t
 
   **Форма вызова [`apr_atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L9458):**
 
   ```lm2
-  os\thread\apr\atomic_sub32(input_mem input_val)
+  os.thread\apr\atomic_sub32(input_mem input_val)
   ```
 
   <details>
@@ -6020,14 +6020,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L9513)
+- [`os.thread\atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L9513)
 
   атомарно вычесть 'val' из apr_uint64_t
 
   **Форма вызова [`apr_atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L9513):**
 
   ```lm2
-  os\thread\apr\atomic_sub64(input_mem input_val)
+  os.thread\apr\atomic_sub64(input_mem input_val)
   ```
 
   **Реализация C — варианты исходников:** [builtins64.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-62) · [mutex64.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-131) · [apr_atomic64.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-31)
@@ -6040,7 +6040,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L9440)
+- [`os.thread\atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L9440)
 
   обменять значение apr_uint32_t на 'val'.
 
@@ -6049,7 +6049,7 @@ SameThread:
   **Форма вызова [`apr_atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L9440):**
 
   ```lm2
-  os\thread\apr\atomic_xchg32(input_mem input_val)
+  os.thread\apr\atomic_xchg32(input_mem input_val)
   ```
 
   <details>
@@ -6075,7 +6075,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L9495)
+- [`os.thread\atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L9495)
 
   обменять значение apr_uint64_t на 'val'.
 
@@ -6084,7 +6084,7 @@ SameThread:
   **Форма вызова [`apr_atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L9495):**
 
   ```lm2
-  os\thread\apr\atomic_xchg64(input_mem input_val)
+  os.thread\apr\atomic_xchg64(input_mem input_val)
   ```
 
   **Реализация C — варианты исходников:** [builtins64.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fbuiltins64.c&lang=ru#line-100) · [mutex64.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Funix%2Fmutex64.c&lang=ru#line-172) · [apr_atomic64.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fatomic%2Fwin32%2Fapr_atomic64.c&lang=ru#line-79)
@@ -6097,7 +6097,7 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L9542)
+- [`os.thread\atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L9542)
 
   обменяться парой значений pointer
 
@@ -6106,7 +6106,7 @@ SameThread:
   **Форма вызова [`apr_atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L9542):**
 
   ```lm2
-  os\thread\apr\atomic_xchgptr(input_mem input_with)
+  os.thread\apr\atomic_xchgptr(input_mem input_with)
   ```
 
   <details>
@@ -6132,14 +6132,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L10613)
+- [`os.thread\cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L10613)
 
   Реализация атомики. Используйте реализацию SDL3, если она доступна, в противном случае compiler, подобные WIN32 и GCC, поддерживаются «из коробки».
 
   **Форма вызова [`cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L10613):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
+  os.thread\cute_sync\cute_atomic_add(input_atomic input_addend)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-399) · [LMX adapter: os.lm2:10604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10604) · [cute_sync.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-436) · [LMX adapter: os.lm2:10604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10604) · [cute_sync.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-482) · [LMX adapter: os.lm2:10604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10604)
@@ -6152,14 +6152,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L10639)
+- [`os.thread\cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L10639)
 
   atomic устанавливает `atomic` в `value`, если `expected` равен `atomic`. Возвращает 1 установленного значения, в противном случае — 0.
 
   **Форма вызова [`cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L10639):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
+  os.thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-414) · [LMX adapter: os.lm2:10630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10630) · [cute_sync.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-451) · [LMX adapter: os.lm2:10630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10630) · [cute_sync.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-504) · [LMX adapter: os.lm2:10630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10630)
@@ -6172,14 +6172,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L10705)
+- [`os.thread\cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L10705)
 
   atomic извлекает значение по адресу `atomic`.
 
   **Форма вызова [`cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L10705):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_get(input_atomic)
+  os.thread\cute_sync\cute_atomic_get(input_atomic)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-409) · [LMX adapter: os.lm2:10699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10699) · [cute_sync.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-446) · [LMX adapter: os.lm2:10699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10699) · [cute_sync.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-499) · [LMX adapter: os.lm2:10699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10699)
@@ -6192,14 +6192,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L10694)
+- [`os.thread\cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L10694)
 
   atomic устанавливает `atomic` в `value`, если `expected` равен `atomic`. Возвращает 1 установленного значения, в противном случае — 0.
 
   **Форма вызова [`cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L10694):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
+  os.thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-429) · [LMX adapter: os.lm2:10685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10685) · [cute_sync.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-468) · [LMX adapter: os.lm2:10685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10685) · [cute_sync.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-526) · [LMX adapter: os.lm2:10685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10685)
@@ -6212,14 +6212,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L10905)
+- [`os.thread\cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L10905)
 
   atomic извлекает значение по адресу `atomic`.
 
   **Форма вызова [`cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L10905):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
+  os.thread\cute_sync\cute_atomic_ptr_get(input_atomic)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-424) · [LMX adapter: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899) · [cute_sync.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-463) · [LMX adapter: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899) · [cute_sync.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-521) · [LMX adapter: os.lm2:10899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10899)
@@ -6232,14 +6232,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L10680)
+- [`os.thread\cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L10680)
 
   atomic устанавливает `value` в `atomic` и возвращает старое значение в `atomic`.
 
   **Форма вызова [`cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L10680):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
+  os.thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-419) · [LMX adapter: os.lm2:10672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10672) · [cute_sync.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-458) · [LMX adapter: os.lm2:10672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10672) · [cute_sync.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-509) · [LMX adapter: os.lm2:10672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10672)
@@ -6252,14 +6252,14 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L10625)
+- [`os.thread\cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L10625)
 
   atomic устанавливает `value` в `atomic` и возвращает старое значение в `atomic`.
 
   **Форма вызова [`cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L10625):**
 
   ```lm2
-  os\thread\cute_sync\cute_atomic_set(input_atomic input_value)
+  os.thread\cute_sync\cute_atomic_set(input_atomic input_value)
   ```
 
   **Реализация в заголовке — варианты исходников:** [cute_sync.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-404) · [LMX adapter: os.lm2:10617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10617) · [cute_sync.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-441) · [LMX adapter: os.lm2:10617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10617) · [cute_sync.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-487) · [LMX adapter: os.lm2:10617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10617)
@@ -6272,12 +6272,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11133)
+- [`os.thread\atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11133)
 
   **Форма вызова [`gb_atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11133):**
 
   ```lm2
-  os\thread\gb\atomic32_compare_exchange(input_a input_expected input_desired)
+  os.thread\gb\atomic32_compare_exchange(input_a input_expected input_desired)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4093) · [LMX adapter: os.lm2:11125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11125) · [gb.h:4222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4222) · [LMX adapter: os.lm2:11125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11125)
@@ -6290,12 +6290,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11087)
+- [`os.thread\atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11087)
 
   **Форма вызова [`gb_atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11087):**
 
   ```lm2
-  os\thread\gb\atomic32_exchanged(input_a input_desired)
+  os.thread\gb\atomic32_exchanged(input_a input_desired)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4096) · [LMX adapter: os.lm2:11080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11080) · [gb.h:4232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4232) · [LMX adapter: os.lm2:11080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11080)
@@ -6308,12 +6308,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11098)
+- [`os.thread\atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11098)
 
   **Форма вызова [`gb_atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11098):**
 
   ```lm2
-  os\thread\gb\atomic32_fetch_add(input_a input_operand)
+  os.thread\gb\atomic32_fetch_add(input_a input_operand)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4099) · [LMX adapter: os.lm2:11091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11091) · [gb.h:4243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4243) · [LMX adapter: os.lm2:11091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11091)
@@ -6326,12 +6326,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11104)
+- [`os.thread\atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11104)
 
   **Форма вызова [`gb_atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11104):**
 
   ```lm2
-  os\thread\gb\atomic32_fetch_and(input_a input_operand)
+  os.thread\gb\atomic32_fetch_and(input_a input_operand)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4102) · [LMX adapter: os.lm2:11091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11091) · [gb.h:4253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4253) · [LMX adapter: os.lm2:11091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11091)
@@ -6344,12 +6344,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11110)
+- [`os.thread\atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11110)
 
   **Форма вызова [`gb_atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11110):**
 
   ```lm2
-  os\thread\gb\atomic32_fetch_or(input_a input_operand)
+  os.thread\gb\atomic32_fetch_or(input_a input_operand)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4105) · [LMX adapter: os.lm2:11091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11091) · [gb.h:4268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4268) · [LMX adapter: os.lm2:11091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11091)
@@ -6362,12 +6362,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L11368)
+- [`os.thread\atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L11368)
 
   **Форма вызова [`gb_atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L11368):**
 
   ```lm2
-  os\thread\gb\atomic32_load(input_a)
+  os.thread\gb\atomic32_load(input_a)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4090) · [LMX adapter: os.lm2:11363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11363) · [gb.h:4219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4219) · [LMX adapter: os.lm2:11363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11363)
@@ -6380,12 +6380,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L11120)
+- [`os.thread\atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L11120)
 
   **Форма вызова [`gb_atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L11120):**
 
   ```lm2
-  os\thread\gb\atomic32_store(input_a input_value)
+  os.thread\gb\atomic32_store(input_a input_value)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4091) · [LMX adapter: os.lm2:11114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11114) · [gb.h:4220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4220) · [LMX adapter: os.lm2:11114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11114)
@@ -6398,12 +6398,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11378)
+- [`os.thread\atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11378)
 
   **Форма вызова [`gb_atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11378):**
 
   ```lm2
-  os\thread\gb\atomic32_try_acquire_lock(input_a)
+  os.thread\gb\atomic32_try_acquire_lock(input_a)
   ```
 
   **Реализация в заголовке:** [gb.h:4453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4453) · [LMX adapter: os.lm2:11373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11373)
@@ -6416,12 +6416,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11204)
+- [`os.thread\atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11204)
 
   **Форма вызова [`gb_atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11204):**
 
   ```lm2
-  os\thread\gb\atomic64_compare_exchange(input_a input_expected input_desired)
+  os.thread\gb\atomic64_compare_exchange(input_a input_expected input_desired)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4147) · [LMX adapter: os.lm2:11196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11196) · [gb.h:4314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4314) · [LMX adapter: os.lm2:11196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11196)
@@ -6434,12 +6434,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11158)
+- [`os.thread\atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11158)
 
   **Форма вызова [`gb_atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11158):**
 
   ```lm2
-  os\thread\gb\atomic64_exchanged(input_a input_desired)
+  os.thread\gb\atomic64_exchanged(input_a input_desired)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4151) · [LMX adapter: os.lm2:11151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11151) · [gb.h:4334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4334) · [LMX adapter: os.lm2:11151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11151)
@@ -6452,12 +6452,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11169)
+- [`os.thread\atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11169)
 
   **Форма вызова [`gb_atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11169):**
 
   ```lm2
-  os\thread\gb\atomic64_fetch_add(input_a input_operand)
+  os.thread\gb\atomic64_fetch_add(input_a input_operand)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4167) · [LMX adapter: os.lm2:11162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11162) · [gb.h:4354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4354) · [LMX adapter: os.lm2:11162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11162)
@@ -6470,12 +6470,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11175)
+- [`os.thread\atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11175)
 
   **Форма вызова [`gb_atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11175):**
 
   ```lm2
-  os\thread\gb\atomic64_fetch_and(input_a input_operand)
+  os.thread\gb\atomic64_fetch_and(input_a input_operand)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4183) · [LMX adapter: os.lm2:11162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11162) · [gb.h:4372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4372) · [LMX adapter: os.lm2:11162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11162)
@@ -6488,12 +6488,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11181)
+- [`os.thread\atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11181)
 
   **Форма вызова [`gb_atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11181):**
 
   ```lm2
-  os\thread\gb\atomic64_fetch_or(input_a input_operand)
+  os.thread\gb\atomic64_fetch_or(input_a input_operand)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4199) · [LMX adapter: os.lm2:11162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11162) · [gb.h:4395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4395) · [LMX adapter: os.lm2:11162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11162)
@@ -6506,12 +6506,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L11396)
+- [`os.thread\atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L11396)
 
   **Форма вызова [`gb_atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L11396):**
 
   ```lm2
-  os\thread\gb\atomic64_load(input_a)
+  os.thread\gb\atomic64_load(input_a)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4109) · [LMX adapter: os.lm2:11391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11391) · [gb.h:4284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4284) · [LMX adapter: os.lm2:11391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11391)
@@ -6524,12 +6524,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L11191)
+- [`os.thread\atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L11191)
 
   **Форма вызова [`gb_atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L11191):**
 
   ```lm2
-  os\thread\gb\atomic64_store(input_a input_value)
+  os.thread\gb\atomic64_store(input_a input_value)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4129) · [LMX adapter: os.lm2:11185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11185) · [gb.h:4300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4300) · [LMX adapter: os.lm2:11185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11185)
@@ -6542,12 +6542,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11406)
+- [`os.thread\atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11406)
 
   **Форма вызова [`gb_atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11406):**
 
   ```lm2
-  os\thread\gb\atomic64_try_acquire_lock(input_a)
+  os.thread\gb\atomic64_try_acquire_lock(input_a)
   ```
 
   **Реализация в заголовке:** [gb.h:4461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4461) · [LMX adapter: os.lm2:11401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11401)
@@ -6560,12 +6560,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11288)
+- [`os.thread\atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11288)
 
   **Форма вызова [`gb_atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L11288):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_compare_exchange(input_a input_expected input_desired)
+  os.thread\gb\atomic_ptr_compare_exchange(input_a input_expected input_desired)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4479) · [LMX adapter: os.lm2:11280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11280) · [gb.h:4512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4512) · [LMX adapter: os.lm2:11280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11280)
@@ -6578,12 +6578,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11242)
+- [`os.thread\atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11242)
 
   **Форма вызова [`gb_atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L11242):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_exchanged(input_a input_desired)
+  os.thread\gb\atomic_ptr_exchanged(input_a input_desired)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4482) · [LMX adapter: os.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11235) · [gb.h:4515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4515) · [LMX adapter: os.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11235)
@@ -6596,12 +6596,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11253)
+- [`os.thread\atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11253)
 
   **Форма вызова [`gb_atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L11253):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_fetch_add(input_a input_operand)
+  os.thread\gb\atomic_ptr_fetch_add(input_a input_operand)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4485) · [LMX adapter: os.lm2:11246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11246) · [gb.h:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4518) · [LMX adapter: os.lm2:11246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11246)
@@ -6614,12 +6614,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11259)
+- [`os.thread\atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11259)
 
   **Форма вызова [`gb_atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L11259):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_fetch_and(input_a input_operand)
+  os.thread\gb\atomic_ptr_fetch_and(input_a input_operand)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4488) · [LMX adapter: os.lm2:11246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11246) · [gb.h:4521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4521) · [LMX adapter: os.lm2:11246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11246)
@@ -6632,12 +6632,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11265)
+- [`os.thread\atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11265)
 
   **Форма вызова [`gb_atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L11265):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_fetch_or(input_a input_operand)
+  os.thread\gb\atomic_ptr_fetch_or(input_a input_operand)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4491) · [LMX adapter: os.lm2:11246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11246) · [gb.h:4524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4524) · [LMX adapter: os.lm2:11246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11246)
@@ -6650,12 +6650,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L11424)
+- [`os.thread\atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L11424)
 
   **Форма вызова [`gb_atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L11424):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_load(input_a)
+  os.thread\gb\atomic_ptr_load(input_a)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4473) · [LMX adapter: os.lm2:11419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11419) · [gb.h:4506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4506) · [LMX adapter: os.lm2:11419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11419)
@@ -6668,12 +6668,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L11275)
+- [`os.thread\atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L11275)
 
   **Форма вызова [`gb_atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L11275):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_store(input_a input_value)
+  os.thread\gb\atomic_ptr_store(input_a input_value)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4476) · [LMX adapter: os.lm2:11269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11269) · [gb.h:4509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4509) · [LMX adapter: os.lm2:11269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11269)
@@ -6686,12 +6686,12 @@ SameThread:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11434)
+- [`os.thread\atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11434)
 
   **Форма вызова [`gb_atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L11434):**
 
   ```lm2
-  os\thread\gb\atomic_ptr_try_acquire_lock(input_a)
+  os.thread\gb\atomic_ptr_try_acquire_lock(input_a)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:4500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4500) · [LMX adapter: os.lm2:11429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11429) · [gb.h:4533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4533) · [LMX adapter: os.lm2:11429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11429)
@@ -6711,10 +6711,10 @@ SameThread:
 
 ```lm2
 JobsLeft:
-    completed :@os\thread\cute_sync\cute_atomic_int_t
+    completed :@os.thread\cute_sync\cute_atomic_int_t
     return: int
     run:
-        finished :int os\thread\cute_sync\cute_atomic_get(completed)
+        finished :int os.thread\cute_sync\cute_atomic_get(completed)
         return: 50 - finished
 ```
 
@@ -6732,12 +6732,12 @@ JobsLeft:
 
 Явных аргументов нет. Барьеры компилятора и барьеры acquire/release задают соответствующее упорядочивание доступа к памяти; CPU pause служит инструкцией ожидания в цикле активного ожидания.
 
-- [`os\thread\CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L12421)
+- [`os.thread\CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L12421)
 
   **Форма вызова [`SDL_CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L12421):**
 
   ```lm2
-  os\thread\sdl\CPUPauseInstruction()
+  os.thread\sdl\CPUPauseInstruction()
   ```
 
   Источник: [SDL_atomic.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_atomic.h&lang=ru#line-371) · [LMX adapter: os.lm2:12417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12417)
@@ -6748,14 +6748,14 @@ JobsLeft:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L12433)
+- [`os.thread\CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L12433)
 
   Это верно для всех CPU при использовании GCC или Solaris Studio 12.1+.
 
   **Форма вызова [`SDL_CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L12433):**
 
   ```lm2
-  os\thread\sdl\CompilerBarrier()
+  os.thread\sdl\CompilerBarrier()
   ```
 
   <a id="worked-capi_d7513c337714ce3d"></a>
@@ -6765,7 +6765,7 @@ JobsLeft:
 
   ```lm2
   if: hasItem
-      os\thread\sdl\CompilerBarrier()
+      os.thread\sdl\CompilerBarrier()
       calls += 1
   ```
 
@@ -6779,14 +6779,14 @@ JobsLeft:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L12439)
+- [`os.thread\MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L12439)
 
   Вставьте барьер захвата memory (версия function).
 
   **Форма вызова [`SDL_MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L12439):**
 
   ```lm2
-  os\thread\sdl\MemoryBarrierAcquireFunction()
+  os.thread\sdl\MemoryBarrierAcquireFunction()
   ```
 
   <details>
@@ -6812,14 +6812,14 @@ JobsLeft:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L12445)
+- [`os.thread\MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L12445)
 
   Вставьте барьер освобождения memory (функциональная версия).
 
   **Форма вызова [`SDL_MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L12445):**
 
   ```lm2
-  os\thread\sdl\MemoryBarrierReleaseFunction()
+  os.thread\sdl\MemoryBarrierReleaseFunction()
   ```
 
   <details>
@@ -6856,12 +6856,12 @@ JobsLeft:
 
 `s` — gbSync, координирующий достижение этапа потоками; `count` задаёт число участников, после которого этап считается достигнутым.
 
-- [`os\thread\sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11527)
+- [`os.thread\sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11527)
 
   **Форма вызова [`gb_sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L11527):**
 
   ```lm2
-  os\thread\gb\sync_reach_and_wait(input_s)
+  os.thread\gb\sync_reach_and_wait(input_s)
   ```
 
   **Реализация в заголовке:** [gb.h:4851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4851) · [LMX adapter: os.lm2:11513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11513)
@@ -6874,12 +6874,12 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L11517)
+- [`os.thread\sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L11517)
 
   **Форма вызова [`gb_sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L11517):**
 
   ```lm2
-  os\thread\gb\sync_destroy(input_s)
+  os.thread\gb\sync_destroy(input_s)
   ```
 
   **Реализация в заголовке:** [gb.h:4811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4811) · [LMX adapter: os.lm2:11513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11513)
@@ -6892,12 +6892,12 @@ JobsLeft:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`os\thread\sync_init`](../../docs/core_catalog/bindings/os.lm2#L11522)
+- [`os.thread\sync_init`](../../docs/core_catalog/bindings/os.lm2#L11522)
 
   **Форма вызова [`gb_sync_init`](../../docs/core_catalog/bindings/os.lm2#L11522):**
 
   ```lm2
-  os\thread\gb\sync_init(input_s)
+  os.thread\gb\sync_init(input_s)
   ```
 
   **Реализация в заголовке:** [gb.h:4804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4804) · [LMX adapter: os.lm2:11513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11513)
@@ -6910,12 +6910,12 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\sync_reach`](../../docs/core_catalog/bindings/os.lm2#L11509)
+- [`os.thread\sync_reach`](../../docs/core_catalog/bindings/os.lm2#L11509)
 
   **Форма вызова [`gb_sync_reach`](../../docs/core_catalog/bindings/os.lm2#L11509):**
 
   ```lm2
-  os\thread\gb\sync_reach(input_s)
+  os.thread\gb\sync_reach(input_s)
   ```
 
   <a id="worked-capi_d2e04f9d115524eb"></a>
@@ -6925,10 +6925,10 @@ JobsLeft:
 
   ```lm2
   ReadSyncReach:
-      s :@os\thread\gb\gbSync
-      return: os\thread\gb\i32
+      s :@os.thread\gb\gbSync
+      return: os.thread\gb\i32
       run:
-          return: os\thread\gb\sync_reach(s)
+          return: os.thread\gb\sync_reach(s)
   ```
 
   При вызове `run` получим значение типа `i32`. Его можно передать следующему методу с таким же типом входа.
@@ -6943,12 +6943,12 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\sync_release`](../../docs/core_catalog/bindings/os.lm2#L11532)
+- [`os.thread\sync_release`](../../docs/core_catalog/bindings/os.lm2#L11532)
 
   **Форма вызова [`gb_sync_release`](../../docs/core_catalog/bindings/os.lm2#L11532):**
 
   ```lm2
-  os\thread\gb\sync_release(input_s)
+  os.thread\gb\sync_release(input_s)
   ```
 
   **Реализация в заголовке:** [gb.h:4831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4831) · [LMX adapter: os.lm2:11513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11513)
@@ -6961,12 +6961,12 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L11310)
+- [`os.thread\sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L11310)
 
   **Форма вызова [`gb_sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L11310):**
 
   ```lm2
-  os\thread\gb\sync_set_target(input_s input_count)
+  os.thread\gb\sync_set_target(input_s input_count)
   ```
 
   **Реализация в заголовке:** [gb.h:4820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4820) · [LMX adapter: os.lm2:11304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11304)
@@ -6989,7 +6989,7 @@ JobsLeft:
 | `func`, `param`, `priority`, `owner`, `time` | Задание — callback `func` с `param`; `priority` задаёт порядок, `owner` помечает задания для групповой отмены. APR schedule `time` — задержка в микросекундах. |
 | `timeout`, `thd`, `val` | APR `timeout` — время ожидания свободного потока в микросекундах. `thd` выбирает поток для запроса владельца задания, который записывается через `owner`. `val` — порог числа заданий, после которого создаётся дополнительный рабочий поток. |
 
-- [`os\thread\thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L10442)
+- [`os.thread\thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L10442)
 
   Получить текущее количество занятых thread
 
@@ -6998,7 +6998,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L10442):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_busy_count(input_me)
+  os.thread\apr_util\thread_pool_busy_count(input_me)
   ```
 
   <a id="worked-capi_204596c318ad5316"></a>
@@ -7008,10 +7008,10 @@ JobsLeft:
 
   ```lm2
   ReadThreadPoolBusyCount:
-      me :@os\thread\apr_util\apr_thread_pool_t
-      return: os\thread\apr_util\apr_size_t
+      me :@os.thread\apr_util\apr_thread_pool_t
+      return: os.thread\apr_util\apr_size_t
       run:
-          return: os\thread\apr_util\thread_pool_busy_count(me)
+          return: os.thread\apr_util\thread_pool_busy_count(me)
   ```
 
   При вызове `run` получим значение типа `apr_size_t`. Его можно передать следующему методу с таким же типом входа.
@@ -7026,7 +7026,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L10421)
+- [`os.thread\thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L10421)
 
   Создать thread pool
 
@@ -7035,7 +7035,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L10421):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
+  os.thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
   ```
 
   **Реализация C:** [apr_thread_pool.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-413)
@@ -7048,7 +7048,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10522)
+- [`os.thread\thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10522)
 
   Уничтожить thread pool и остановить все thread
 
@@ -7057,7 +7057,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10522):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_destroy(input_me)
+  os.thread\apr_util\thread_pool_destroy(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-453)
@@ -7070,7 +7070,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L10449)
+- [`os.thread\thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L10449)
 
   Получить текущее количество простаивающих thread
 
@@ -7079,7 +7079,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L10449):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_idle_count(input_me)
+  os.thread\apr_util\thread_pool_idle_count(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-826)
@@ -7092,7 +7092,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L10456)
+- [`os.thread\thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L10456)
 
   function доступа для максимального количества простаивающих thread
 
@@ -7101,7 +7101,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L10456):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_idle_max_get(input_me)
+  os.thread\apr_util\thread_pool_idle_max_get(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-856)
@@ -7114,7 +7114,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L10301)
+- [`os.thread\thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L10301)
 
   function доступа для максимального количества простаивающих thread. Количество текущих простаивающих thread будет уменьшено до нового предела.
 
@@ -7123,7 +7123,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L10301):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
+  os.thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
   ```
 
   **Реализация C:** [apr_thread_pool.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-930)
@@ -7136,12 +7136,12 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L10431)
+- [`os.thread\thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L10431)
 
   **Форма вызова [`apr_thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L10431):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_idle_wait_get(input_me)
+  os.thread\apr_util\thread_pool_idle_wait_get(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-862)
@@ -7154,12 +7154,12 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L10286)
+- [`os.thread\thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L10286)
 
   **Форма вызова [`apr_thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L10286):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
+  os.thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
   ```
 
   **Реализация C:** [apr_thread_pool.c:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-938)
@@ -7172,7 +7172,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L10342)
+- [`os.thread\thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L10342)
 
   Запланируйте задачу ниже задач с тем же приоритетом.
 
@@ -7181,7 +7181,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L10342):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
+  os.thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
   ```
 
   **Реализация C:** [apr_thread_pool.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-671)
@@ -7194,7 +7194,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L10373)
+- [`os.thread\thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L10373)
 
   Запланируйте запуск задачи после задержки
 
@@ -7203,7 +7203,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L10373):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
+  os.thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
   ```
 
   **Реализация C:** [apr_thread_pool.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-680)
@@ -7216,7 +7216,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10463)
+- [`os.thread\thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10463)
 
   Получить текущее количество запланированных задач, ожидающих в queue.
 
@@ -7225,7 +7225,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10463):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
+  os.thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-811)
@@ -7238,7 +7238,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L10402)
+- [`os.thread\thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L10402)
 
   Получить владельца задачи, которая в данный момент выполняется thread.
 
@@ -7247,7 +7247,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L10402):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
+  os.thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
   ```
 
   **Реализация C:** [apr_thread_pool.c:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-995)
@@ -7260,7 +7260,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L10388)
+- [`os.thread\thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L10388)
 
   Отменить задачи, отправленные владельцем. Если в данный момент выполняется какая-либо задача от владельца, function будет вращаться до тех пор, пока задача не завершится.
 
@@ -7269,7 +7269,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L10388):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
+  os.thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
   ```
 
   <details>
@@ -7289,7 +7289,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10470)
+- [`os.thread\thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10470)
 
   Получить текущее количество задач, ожидающих в queue
 
@@ -7298,7 +7298,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L10470):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_tasks_count(input_me)
+  os.thread\apr_util\thread_pool_tasks_count(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-805)
@@ -7311,12 +7311,12 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L10475)
+- [`os.thread\thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L10475)
 
   **Форма вызова [`apr_thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L10475):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_tasks_high_count(input_me)
+  os.thread\apr_util\thread_pool_tasks_high_count(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-838)
@@ -7329,12 +7329,12 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L10480)
+- [`os.thread\thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L10480)
 
   **Форма вызова [`apr_thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L10480):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_tasks_run_count(input_me)
+  os.thread\apr_util\thread_pool_tasks_run_count(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-832)
@@ -7347,7 +7347,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L10487)
+- [`os.thread\thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L10487)
 
   function доступа для максимального количества thread
 
@@ -7356,7 +7356,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L10487):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_thread_max_get(input_me)
+  os.thread\apr_util\thread_pool_thread_max_get(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-949)
@@ -7369,7 +7369,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L10309)
+- [`os.thread\thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L10309)
 
   function доступа для максимального количества thread.
 
@@ -7378,7 +7378,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L10309):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
+  os.thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
   ```
 
   **Реализация C:** [apr_thread_pool.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-958)
@@ -7391,7 +7391,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L10494)
+- [`os.thread\thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L10494)
 
   Получить текущее количество thread
 
@@ -7400,7 +7400,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L10494):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_threads_count(input_me)
+  os.thread\apr_util\thread_pool_threads_count(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-816)
@@ -7413,12 +7413,12 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L10499)
+- [`os.thread\thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L10499)
 
   **Форма вызова [`apr_thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L10499):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_threads_high_count(input_me)
+  os.thread\apr_util\thread_pool_threads_high_count(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-844)
@@ -7431,12 +7431,12 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L10504)
+- [`os.thread\thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L10504)
 
   **Форма вызова [`apr_thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L10504):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
+  os.thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-850)
@@ -7449,7 +7449,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L10511)
+- [`os.thread\thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L10511)
 
   function доступа к порогу задач в queue для запуска нового thread.
 
@@ -7458,7 +7458,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L10511):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_threshold_get(input_me)
+  os.thread\apr_util\thread_pool_threshold_get(input_me)
   ```
 
   **Реализация C:** [apr_thread_pool.c:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-980)
@@ -7471,7 +7471,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L10322)
+- [`os.thread\thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L10322)
 
   function доступа к порогу задач в queue для запуска нового thread.
 
@@ -7480,7 +7480,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L10322):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
+  os.thread\apr_util\thread_pool_threshold_set(input_me input_val)
   ```
 
   **Реализация C:** [apr_thread_pool.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-985)
@@ -7493,7 +7493,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L10353)
+- [`os.thread\thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L10353)
 
   Поставьте задачу выше задач с одинаковым приоритетом.
 
@@ -7502,7 +7502,7 @@ JobsLeft:
   **Форма вызова [`apr_thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L10353):**
 
   ```lm2
-  os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
+  os.thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
   ```
 
   **Реализация C:** [apr_thread_pool.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-689)
@@ -7515,14 +7515,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L10667)
+- [`os.thread\cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L10667)
 
   Атомарно добавляет одну задачу во внутренний stack задач (порядок FIFO). Задача представлена ​​в виде function pointer `func`, которая работает. `param` передается `func` при запуске задачи.
 
   **Форма вызова [`cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L10667):**
 
   ```lm2
-  os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
+  os.thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
   ```
 
   **Реализация в заголовке:** [cute_sync.h:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1307) · [LMX adapter: os.lm2:10657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10657)
@@ -7535,14 +7535,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L10599)
+- [`os.thread\cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L10599)
 
   Создает пул потоков, содержащий `thread_count`, полезный для реализации систем заданий/задач. `mem_ctx` может быть NULL и используется для целей пользовательского распределения.
 
   **Форма вызова [`cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L10599):**
 
   ```lm2
-  os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
+  os.thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
   ```
 
   <details>
@@ -7564,14 +7564,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10881)
+- [`os.thread\cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10881)
 
   Очищает все ресурсы, созданные из `cute_threadpool_create`.
 
   **Форма вызова [`cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L10881):**
 
   ```lm2
-  os\thread\cute_sync\cute_threadpool_destroy(input_pool)
+  os.thread\cute_sync\cute_threadpool_destroy(input_pool)
   ```
 
   **Реализация в заголовке:** [cute_sync.h:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1363) · [LMX adapter: os.lm2:10876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10876)
@@ -7584,14 +7584,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L10887)
+- [`os.thread\cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L10887)
 
   Пробуждает внутренние thread для выполнения задач и немедленно возвращается.
 
   **Форма вызова [`cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L10887):**
 
   ```lm2
-  os\thread\cute_sync\cute_threadpool_kick(input_pool)
+  os.thread\cute_sync\cute_threadpool_kick(input_pool)
   ```
 
   **Реализация в заголовке:** [cute_sync.h:1348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1348) · [LMX adapter: os.lm2:10876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10876)
@@ -7604,14 +7604,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L10894)
+- [`os.thread\cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L10894)
 
   Пробуждает внутренние thread для выполнения задач и ожидает завершения всех задач перед возвратом. Вызывающий thread поможет выполнить доступные задачи во время ожидания.
 
   **Форма вызова [`cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L10894):**
 
   ```lm2
-  os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
+  os.thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
   ```
 
   **Реализация в заголовке:** [cute_sync.h:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1328) · [LMX adapter: os.lm2:10876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10876)
@@ -7645,7 +7645,7 @@ JobsLeft:
 | `datasize`, `block` | `SDL_ReadProcess` записывает в `datasize` длину полученного вывода в байтах. `block` выбирает блокирующее ожидание в `SDL_WaitProcess`. |
 | `mutex`, `fname`, `mech`, `timeout` | Отдельное семейство APR process-mutex получает объект `mutex`, необязательный файл блокировки `fname` и механизм `mech`. `timeout` — относительное ожидание в микросекундах; ноль и отрицательное значение означают немедленную попытку. |
 
-- [`os\thread\CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L12130)
+- [`os.thread\CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L12130)
 
   Создайте новый процесс.
 
@@ -7654,7 +7654,7 @@ JobsLeft:
   **Форма вызова [`SDL_CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L12130):**
 
   ```lm2
-  os\thread\sdl\CreateProcess(input_args input_pipe_stdio)
+  os.thread\sdl\CreateProcess(input_args input_pipe_stdio)
   ```
 
   <details>
@@ -7695,7 +7695,7 @@ JobsLeft:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12026)
+- [`os.thread\CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12026)
 
   Создайте новый процесс с указанными свойствами.
 
@@ -7704,7 +7704,7 @@ JobsLeft:
   **Форма вызова [`SDL_CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L12026):**
 
   ```lm2
-  os\thread\sdl\CreateProcessWithProperties(input_props)
+  os.thread\sdl\CreateProcessWithProperties(input_props)
   ```
 
   <details>
@@ -7754,14 +7754,14 @@ JobsLeft:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L12582)
+- [`os.thread\DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L12582)
 
   Уничтожить ранее созданный object процесса.
 
   **Форма вызова [`SDL_DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L12582):**
 
   ```lm2
-  os\thread\sdl\DestroyProcess(input_process)
+  os.thread\sdl\DestroyProcess(input_process)
   ```
 
   <details>
@@ -7789,7 +7789,7 @@ JobsLeft:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L12566)
+- [`os.thread\GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L12566)
 
   Получите SDL_IOStream, связанный со стандартным вводом процесса.
 
@@ -7798,7 +7798,7 @@ JobsLeft:
   **Форма вызова [`SDL_GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L12566):**
 
   ```lm2
-  os\thread\sdl\GetProcessInput(input_process)
+  os.thread\sdl\GetProcessInput(input_process)
   ```
 
   <details>
@@ -7828,7 +7828,7 @@ JobsLeft:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L12573)
+- [`os.thread\GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L12573)
 
   Получите SDL_IOStream, связанный со стандартным выводом процесса.
 
@@ -7837,7 +7837,7 @@ JobsLeft:
   **Форма вызова [`SDL_GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L12573):**
 
   ```lm2
-  os\thread\sdl\GetProcessOutput(input_process)
+  os.thread\sdl\GetProcessOutput(input_process)
   ```
 
   <details>
@@ -7867,7 +7867,7 @@ JobsLeft:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L12555)
+- [`os.thread\GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L12555)
 
   Получите свойства, связанные с процессом.
 
@@ -7876,7 +7876,7 @@ JobsLeft:
   **Форма вызова [`SDL_GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L12555):**
 
   ```lm2
-  os\thread\sdl\GetProcessProperties(input_process)
+  os.thread\sdl\GetProcessProperties(input_process)
   ```
 
   <details>
@@ -7915,7 +7915,7 @@ JobsLeft:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\KillProcess`](../../docs/core_catalog/bindings/os.lm2#L12266)
+- [`os.thread\KillProcess`](../../docs/core_catalog/bindings/os.lm2#L12266)
 
   Остановить процесс.
 
@@ -7924,7 +7924,7 @@ JobsLeft:
   **Форма вызова [`SDL_KillProcess`](../../docs/core_catalog/bindings/os.lm2#L12266):**
 
   ```lm2
-  os\thread\sdl\KillProcess(input_process input_force)
+  os.thread\sdl\KillProcess(input_process input_force)
   ```
 
   <a id="worked-capi_3e3ff47f2a17bf3c"></a>
@@ -7934,7 +7934,7 @@ JobsLeft:
 
   ```lm2
   matches :int 0
-  flag :native_bool os\thread\sdl\KillProcess(process force)
+  flag :native_bool os.thread\sdl\KillProcess(process force)
   if: flag
       matches += 1
   ```
@@ -7965,7 +7965,7 @@ JobsLeft:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L12298)
+- [`os.thread\ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L12298)
 
   Прочитайте весь вывод процесса.
 
@@ -7974,7 +7974,7 @@ JobsLeft:
   **Форма вызова [`SDL_ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L12298):**
 
   ```lm2
-  os\thread\sdl\ReadProcess(input_process input_datasize input_exitcode)
+  os.thread\sdl\ReadProcess(input_process input_datasize input_exitcode)
   ```
 
   <details>
@@ -8006,14 +8006,14 @@ JobsLeft:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\thread\pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L8692)
+- [`os.thread\pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L8692)
 
   Зарегистрируйте процесс, который будет завершен при выходе из строя пула.
 
   **Форма вызова [`apr_pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L8692):**
 
   ```lm2
-  os\thread\apr\pool_note_subprocess(input_a input_proc input_how)
+  os.thread\apr\pool_note_subprocess(input_a input_proc input_how)
   ```
 
   **Реализация C:** [apr_pools.c:2729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2729)
@@ -8026,14 +8026,14 @@ JobsLeft:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\thread\proc_create`](../../docs/core_catalog/bindings/os.lm2#L8752)
+- [`os.thread\proc_create`](../../docs/core_catalog/bindings/os.lm2#L8752)
 
   Создайте новый процесс и выполните новую программу внутри этого процесса.
 
   **Форма вызова [`apr_proc_create`](../../docs/core_catalog/bindings/os.lm2#L8752):**
 
   ```lm2
-  os\thread\apr\proc_create(input_new_proc input_progname input_args input_env input_attr input_pool)
+  os.thread\apr\proc_create(input_new_proc input_progname input_args input_env input_attr input_pool)
   ```
 
   <details>
@@ -8062,14 +8062,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\proc_detach`](../../docs/core_catalog/bindings/os.lm2#L8549)
+- [`os.thread\proc_detach`](../../docs/core_catalog/bindings/os.lm2#L8549)
 
   Отсоедините процесс от управляющего терминала.
 
   **Форма вызова [`apr_proc_detach`](../../docs/core_catalog/bindings/os.lm2#L8549):**
 
   ```lm2
-  os\thread\apr\proc_detach(input_daemonize)
+  os.thread\apr\proc_detach(input_daemonize)
   ```
 
   **Реализация C — варианты исходников:** [netware/procsup.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fprocsup.c&lang=ru#line-19) · [os2/proc.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fproc.c&lang=ru#line-648) · [unix/procsup.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fprocsup.c&lang=ru#line-19) · [win32/proc.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fproc.c&lang=ru#line-1147)
@@ -8082,14 +8082,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\proc_fork`](../../docs/core_catalog/bindings/os.lm2#L8794)
+- [`os.thread\proc_fork`](../../docs/core_catalog/bindings/os.lm2#L8794)
 
   На данный момент это единственный непереносимый вызов в APR. Это выполняет стандартную вилку Unix. возвращает APR_INCHILD для дочернего элемента и APR_INPARENT для родительского элемента или ошибку.
 
   **Форма вызова [`apr_proc_fork`](../../docs/core_catalog/bindings/os.lm2#L8794):**
 
   ```lm2
-  os\thread\apr\proc_fork(input_proc input_cont)
+  os.thread\apr\proc_fork(input_proc input_cont)
   ```
 
   **Реализация C — варианты исходников:** [beos/proc.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fproc.c&lang=ru#line-133) · [netware/proc.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fproc.c&lang=ru#line-221) · [os2/proc.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fproc.c&lang=ru#line-222) · [unix/proc.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fproc.c&lang=ru#line-219)
@@ -8102,14 +8102,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\proc_kill`](../../docs/core_catalog/bindings/os.lm2#L8765)
+- [`os.thread\proc_kill`](../../docs/core_catalog/bindings/os.lm2#L8765)
 
   Завершить процесс.
 
   **Форма вызова [`apr_proc_kill`](../../docs/core_catalog/bindings/os.lm2#L8765):**
 
   ```lm2
-  os\thread\apr\proc_kill(input_proc input_sig)
+  os.thread\apr\proc_kill(input_proc input_sig)
   ```
 
   **Реализация C — варианты исходников:** [netware/signals.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fsignals.c&lang=ru#line-28) · [unix/signals.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-35) · [win32/signals.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fsignals.c&lang=ru#line-36)
@@ -8122,14 +8122,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L8780)
+- [`os.thread\proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L8780)
 
   Сообщите callback обслуживания зарегистрированного другого дочернего процесса о том, что приложение обнаружило событие, например смерть. Пример кода, использующего такое поведение;
 
   **Форма вызова [`apr_proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L8780):**
 
   ```lm2
-  os\thread\apr\proc_other_child_alert(input_proc input_reason input_status)
+  os.thread\apr\proc_other_child_alert(input_proc input_reason input_status)
   ```
 
   <details>
@@ -8149,14 +8149,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L8675)
+- [`os.thread\proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L8675)
 
   Протестируйте один конкретный другой дочерний процесс и вызовите callback обслуживания с соответствующим кодом причины, если он все еще работает, или с соответствующим кодом причины, если процесс больше не работоспособен.
 
   **Форма вызова [`apr_proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L8675):**
 
   ```lm2
-  os\thread\apr\proc_other_child_refresh(input_ocr input_reason)
+  os.thread\apr\proc_other_child_refresh(input_ocr input_reason)
   ```
 
   **Реализация C — варианты исходников:** [otherchild.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-121) · [otherchild.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-210)
@@ -8169,14 +8169,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L8559)
+- [`os.thread\proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L8559)
 
   Протестируйте все зарегистрированные другие дочерние процессы и вызовите callback обслуживания с соответствующим кодом причины, если он все еще работает, или соответствующим кодом причины, если процесс больше не работоспособен.
 
   **Форма вызова [`apr_proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L8559):**
 
   ```lm2
-  os\thread\apr\proc_other_child_refresh_all(input_reason)
+  os.thread\apr\proc_other_child_refresh_all(input_reason)
   ```
 
   **Реализация C — варианты исходников:** [otherchild.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-179) · [otherchild.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-216)
@@ -8189,14 +8189,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L8729)
+- [`os.thread\proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L8729)
 
   Зарегистрируйте other_child — дочерний элемент, связанный с зарегистрированным callback обслуживания. Этот callback вызывается, когда процесс умирает, отключается или исчезает. write_fd дублирует stream proc->out, он действительно избыточен и должен быть заменен в APR 1.0 API  битовым флагом того, какие handle proc->in/out/err должны быть проверены на работоспособность. ни одна платформа в настоящее время не проверяет работоспособность каналов.
 
   **Форма вызова [`apr_proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L8729):**
 
   ```lm2
-  os\thread\apr\proc_other_child_register(input_proc input_maintenance input_data input_write_fd input_p)
+  os.thread\apr\proc_other_child_register(input_proc input_maintenance input_data input_write_fd input_p)
   ```
 
   **Реализация C — варианты исходников:** [otherchild.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-55) · [otherchild.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fotherchild.c&lang=ru#line-191)
@@ -8209,14 +8209,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L9595)
+- [`os.thread\proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L9595)
 
   Прекратите наблюдать за указанным другим ребенком.
 
   **Форма вызова [`apr_proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L9595):**
 
   ```lm2
-  os\thread\apr\proc_other_child_unregister(input_data)
+  os.thread\apr\proc_other_child_unregister(input_data)
   ```
 
   <details>
@@ -8236,14 +8236,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\proc_wait`](../../docs/core_catalog/bindings/os.lm2#L8816)
+- [`os.thread\proc_wait`](../../docs/core_catalog/bindings/os.lm2#L8816)
 
   Подождите, пока дочерний процесс завершится. Статус дочернего процесса указан в коде возврата этого процесса. Это один из:
 
   **Форма вызова [`apr_proc_wait`](../../docs/core_catalog/bindings/os.lm2#L8816):**
 
   ```lm2
-  os\thread\apr\proc_wait(input_proc input_exitcode input_exitwhy input_waithow)
+  os.thread\apr\proc_wait(input_proc input_exitcode input_exitwhy input_waithow)
   ```
 
   <details>
@@ -8273,14 +8273,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L8841)
+- [`os.thread\proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L8841)
 
   Подождите, пока любой текущий дочерний процесс завершится, и верните информацию об этом дочернем процессе. Передача proc как *proc, а не **proc была странным выбором для некоторых платформ... к этому следует вернуться в 1.0.
 
   **Форма вызова [`apr_proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L8841):**
 
   ```lm2
-  os\thread\apr\proc_wait_all_procs(input_proc input_exitcode input_exitwhy input_waithow input_p)
+  os.thread\apr\proc_wait_all_procs(input_proc input_exitcode input_exitwhy input_waithow input_p)
   ```
 
   <details>
@@ -8302,14 +8302,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L8870)
+- [`os.thread\procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L8870)
 
   Определите, должен ли дочерний элемент начинать работу в собственном address space или использовать текущее address space своего родителя.
 
   **Форма вызова [`apr_procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L8870):**
 
   ```lm2
-  os\thread\apr\procattr_addrspace_set(input_attr input_addrspace)
+  os.thread\apr\procattr_addrspace_set(input_attr input_addrspace)
   ```
 
   <details>
@@ -8331,14 +8331,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L9386)
+- [`os.thread\procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L9386)
 
   Установите для значений child_err и parent_err существующие значения apr_file_t. Это не обязательная function инициализатора. Это полезно, если вы уже открыли канал (или несколько файлов), который хотите использовать, возможно, постоянно при нескольких вызовах процесса, например файл журнала. Обратите внимание, что вызов этой function с двумя файлами NULL на некоторых платформах создает канал APR_FULL_BLOCK, но такое поведение не является переносимым и не поддерживается. Вместо этого для простых труб см. apr_procattr_io_set.
 
   **Форма вызова [`apr_procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L9386):**
 
   ```lm2
-  os\thread\apr\procattr_child_err_set(input_attr input_child_err input_parent_err)
+  os.thread\apr\procattr_child_err_set(input_attr input_child_err input_parent_err)
   ```
 
   <details>
@@ -8360,14 +8360,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L8985)
+- [`os.thread\procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L8985)
 
   Укажите function ошибки, которая будет вызываться в дочернем процессе, если APR обнаружит ошибку в дочернем процессе перед запуском указанной программы. В настоящее время он будет вызываться только из apr_proc_create() на платформах, где используется fork(). Он никогда не будет вызываться на других платформах, на этих платформах apr_proc_create() вернет ошибку в родительском процессе, а не вызовет callback в теперь разветвленном дочернем процессе.
 
   **Форма вызова [`apr_procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L8985):**
 
   ```lm2
-  os\thread\apr\procattr_child_errfn_set(input_attr input_errfn)
+  os.thread\apr\procattr_child_errfn_set(input_attr input_errfn)
   ```
 
   <details>
@@ -8389,14 +8389,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L9402)
+- [`os.thread\procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L9402)
 
   Установите для значений child_in и/или parent_in существующие значения apr_file_t.
 
   **Форма вызова [`apr_procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L9402):**
 
   ```lm2
-  os\thread\apr\procattr_child_in_set(input_attr input_child_in input_parent_in)
+  os.thread\apr\procattr_child_in_set(input_attr input_child_in input_parent_in)
   ```
 
   <details>
@@ -8425,14 +8425,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L9418)
+- [`os.thread\procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L9418)
 
   Установите для значений child_out и parent_out существующие значения apr_file_t. Это не обязательная function инициализатора. Это полезно, если вы уже открыли канал (или несколько файлов), который хотите использовать, возможно, постоянно при нескольких вызовах процесса, например файл журнала. Обратите внимание, что вызов этой function с двумя файлами NULL на некоторых платформах создает канал APR_FULL_BLOCK, но такое поведение не является переносимым и не поддерживается. Вместо этого для простых труб см. apr_procattr_io_set.
 
   **Форма вызова [`apr_procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L9418):**
 
   ```lm2
-  os\thread\apr\procattr_child_out_set(input_attr input_child_out input_parent_out)
+  os.thread\apr\procattr_child_out_set(input_attr input_child_out input_parent_out)
   ```
 
   <details>
@@ -8454,14 +8454,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L8856)
+- [`os.thread\procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L8856)
 
   Установите type команды, которую будет вызывать дочерний процесс.
 
   **Форма вызова [`apr_procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L8856):**
 
   ```lm2
-  os\thread\apr\procattr_cmdtype_set(input_attr input_cmd)
+  os.thread\apr\procattr_cmdtype_set(input_attr input_cmd)
   ```
 
   <details>
@@ -8483,14 +8483,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_create`](../../docs/core_catalog/bindings/os.lm2#L9266)
+- [`os.thread\procattr_create`](../../docs/core_catalog/bindings/os.lm2#L9266)
 
   Создайте и инициализируйте новую переменную procattr.
 
   **Форма вызова [`apr_procattr_create`](../../docs/core_catalog/bindings/os.lm2#L9266):**
 
   ```lm2
-  os\thread\apr\procattr_create(input_new_attr input_cont)
+  os.thread\apr\procattr_create(input_new_attr input_cont)
   ```
 
   <details>
@@ -8512,14 +8512,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L8898)
+- [`os.thread\procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L8898)
 
   Определите, следует ли ребенку начинать в отсоединенном состоянии.
 
   **Форма вызова [`apr_procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L8898):**
 
   ```lm2
-  os\thread\apr\procattr_detach_set(input_attr input_detach)
+  os.thread\apr\procattr_detach_set(input_attr input_detach)
   ```
 
   <details>
@@ -8541,14 +8541,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L8942)
+- [`os.thread\procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L8942)
 
   Установите, в каком каталоге должен начать выполнение дочерний процесс.
 
   **Форма вызова [`apr_procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L8942):**
 
   ```lm2
-  os\thread\apr\procattr_dir_set(input_attr input_dir)
+  os.thread\apr\procattr_dir_set(input_attr input_dir)
   ```
 
   <details>
@@ -8570,14 +8570,14 @@ JobsLeft:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`os\thread\procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L8886)
+- [`os.thread\procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L8886)
 
   Укажите, что apr_proc_create() должен делать все возможное, чтобы сообщать об ошибках вызывающей стороне apr_proc_create(), а не выяснять это у дочернего процесса. Этот flag влияет только на apr_proc_create() на платформах, где используется fork(). Это приводит к дополнительным издержкам в вызывающем процессе, но может помочь приложению более корректно обрабатывать такие ошибки.
 
   **Форма вызова [`apr_procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L8886):**
 
   ```lm2
-  os\thread\apr\procattr_error_check_set(input_attr input_chk)
+  os.thread\apr\procattr_error_check_set(input_attr input_chk)
   ```
 
   <details>
@@ -8599,14 +8599,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L8954)
+- [`os.thread\procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L8954)
 
   Установите группу, используемую для запуска процесса
 
   **Форма вызова [`apr_procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L8954):**
 
   ```lm2
-  os\thread\apr\procattr_group_set(input_attr input_groupname)
+  os.thread\apr\procattr_group_set(input_attr input_groupname)
   ```
 
   <details>
@@ -8628,14 +8628,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L8913)
+- [`os.thread\procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L8913)
 
   Определите, должны ли какие-либо из stdin, stdout или stderr быть связаны с каналами при запуске дочернего процесса.
 
   **Форма вызова [`apr_procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L8913):**
 
   ```lm2
-  os\thread\apr\procattr_io_set(input_attr input_in input_out input_err)
+  os.thread\apr\procattr_io_set(input_attr input_in input_out input_err)
   ```
 
   <details>
@@ -8664,14 +8664,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L8928)
+- [`os.thread\procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L8928)
 
   Установите ограничения использования ресурсов при запуске нового процесса.
 
   **Форма вызова [`apr_procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L8928):**
 
   ```lm2
-  os\thread\apr\procattr_limit_set(input_attr input_what input_limit)
+  os.thread\apr\procattr_limit_set(input_attr input_what input_limit)
   ```
 
   **Реализация C — варианты исходников:** [beos/proc.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fproc.c&lang=ru#line-429) · [netware/proc.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fproc.c&lang=ru#line-452) · [unix/proc.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fproc.c&lang=ru#line-681)
@@ -8684,14 +8684,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L9002)
+- [`os.thread\procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L9002)
 
   Регистрация function установки разрешений
 
   **Форма вызова [`apr_procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L9002):**
 
   ```lm2
-  os\thread\apr\procattr_perms_set_register(input_attr input_perms_set_fn input_data input_perms)
+  os.thread\apr\procattr_perms_set_register(input_attr input_perms_set_fn input_data input_perms)
   ```
 
   <details>
@@ -8713,14 +8713,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L8969)
+- [`os.thread\procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L8969)
 
   Установите имя пользователя, используемое для запуска процесса
 
   **Форма вызова [`apr_procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L8969):**
 
   ```lm2
-  os\thread\apr\procattr_user_set(input_attr input_username input_password)
+  os.thread\apr\procattr_user_set(input_attr input_username input_password)
   ```
 
   <details>
@@ -8742,14 +8742,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9253)
+- [`os.thread\proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9253)
 
   Повторно откройте mutex в дочернем процессе. Эту function необходимо вызывать для обеспечения переносимости, даже если базовый механизм lock этого не требует.
 
   **Форма вызова [`apr_proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L9253):**
 
   ```lm2
-  os\thread\apr\proc_mutex_child_init(input_mutex input_fname input_pool)
+  os.thread\apr\proc_mutex_child_init(input_mutex input_fname input_pool)
   ```
 
   <details>
@@ -8771,14 +8771,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L9605)
+- [`os.thread\proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L9605)
 
   Уничтожьте mutex и освободите memory, связанную с lock.
 
   **Форма вызова [`apr_proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L9605):**
 
   ```lm2
-  os\thread\apr\proc_mutex_cleanup(input_mutex)
+  os.thread\apr\proc_mutex_cleanup(input_mutex)
   ```
 
   <details>
@@ -8807,14 +8807,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9235)
+- [`os.thread\proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9235)
 
   Создайте и инициализируйте mutex, который можно использовать для синхронизации процессов.
 
   **Форма вызова [`apr_proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L9235):**
 
   ```lm2
-  os\thread\apr\proc_mutex_create(input_mutex input_fname input_mech input_pool)
+  os.thread\apr\proc_mutex_create(input_mutex input_fname input_mech input_pool)
   ```
 
   <details>
@@ -8844,14 +8844,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L9577)
+- [`os.thread\proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L9577)
 
   Отображение имени mutex по умолчанию: APR_LOCK_DEFAULT.
 
   **Форма вызова [`apr_proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L9577):**
 
   ```lm2
-  os\thread\apr\proc_mutex_defname()
+  os.thread\apr\proc_mutex_defname()
   ```
 
   <details>
@@ -8873,14 +8873,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9708)
+- [`os.thread\proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9708)
 
   Уничтожьте mutex и освободите memory, связанную с lock.
 
   **Форма вызова [`apr_proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L9708):**
 
   ```lm2
-  os\thread\apr\proc_mutex_destroy(input_mutex)
+  os.thread\apr\proc_mutex_destroy(input_mutex)
   ```
 
   <details>
@@ -8902,14 +8902,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9715)
+- [`os.thread\proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9715)
 
   Получите lock для данного mutex. Если mutex уже заблокирован, текущий thread будет переведен в режим сна до тех пор, пока lock не станет доступной.
 
   **Форма вызова [`apr_proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L9715):**
 
   ```lm2
-  os\thread\apr\proc_mutex_lock(input_mutex)
+  os.thread\apr\proc_mutex_lock(input_mutex)
   ```
 
   <details>
@@ -8931,14 +8931,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9740)
+- [`os.thread\proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9740)
 
   Возвращает имя файла lock для mutex или NULL, если mutex не использует файл lock.
 
   **Форма вызова [`apr_proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L9740):**
 
   ```lm2
-  os\thread\apr\proc_mutex_lockfile(input_mutex)
+  os.thread\apr\proc_mutex_lockfile(input_mutex)
   ```
 
   <details>
@@ -8960,14 +8960,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9698)
+- [`os.thread\proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9698)
 
   Получите механизм mutex, связанный с фактическим method, используемым для базового apr_proc_mutex_t.
 
   **Форма вызова [`apr_proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L9698):**
 
   ```lm2
-  os\thread\apr\proc_mutex_mech(input_mutex)
+  os.thread\apr\proc_mutex_mech(input_mutex)
   ```
 
   <details>
@@ -8989,14 +8989,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9747)
+- [`os.thread\proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9747)
 
   Получите имя механизма mutex, поскольку оно относится к фактическому method, используемому для базового apr_proc_mutex_t.
 
   **Форма вызова [`apr_proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L9747):**
 
   ```lm2
-  os\thread\apr\proc_mutex_name(input_mutex)
+  os.thread\apr\proc_mutex_name(input_mutex)
   ```
 
   <details>
@@ -9018,14 +9018,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8706)
+- [`os.thread\proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8706)
 
   Попытка получить lock для данного mutex до истечения timeout. Если время сбора данных истекло, вызов возвращается с APR_TIMEUP.
 
   **Форма вызова [`apr_proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L8706):**
 
   ```lm2
-  os\thread\apr\proc_mutex_timedlock(input_mutex input_timeout)
+  os.thread\apr\proc_mutex_timedlock(input_mutex input_timeout)
   ```
 
   <details>
@@ -9054,14 +9054,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9723)
+- [`os.thread\proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9723)
 
   Попытка получить lock для данного mutex. Если mutex уже получен, вызов немедленно возвращается с APR_EBUSY. Примечание. Важно, чтобы макрос APR_STATUS_IS_EBUSY(s) использовался для определения того, было ли return value APR_EBUSY, из соображений переносимости.
 
   **Форма вызова [`apr_proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L9723):**
 
   ```lm2
-  os\thread\apr\proc_mutex_trylock(input_mutex)
+  os.thread\apr\proc_mutex_trylock(input_mutex)
   ```
 
   <details>
@@ -9083,14 +9083,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9729)
+- [`os.thread\proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9729)
 
   Снимите lock данного mutex.
 
   **Форма вызова [`apr_proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L9729):**
 
   ```lm2
-  os\thread\apr\proc_mutex_unlock(input_mutex)
+  os.thread\apr\proc_mutex_unlock(input_mutex)
   ```
 
   <details>
@@ -9112,7 +9112,7 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L12282)
+- [`os.thread\WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L12282)
 
   Подождите завершения процесса.
 
@@ -9121,7 +9121,7 @@ JobsLeft:
   **Форма вызова [`SDL_WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L12282):**
 
   ```lm2
-  os\thread\sdl\WaitProcess(input_process input_block input_exitcode)
+  os.thread\sdl\WaitProcess(input_process input_block input_exitcode)
   ```
 
   <details>
@@ -9160,14 +9160,14 @@ JobsLeft:
 
 `signo`/`signum` выбирает сигнал; `func` — его handler. Block/unblock меняет маску сигнала, description_get возвращает описание; init получает pool `pglobal`.
 
-- [`os\thread\signal`](../../docs/core_catalog/bindings/os.lm2#L8601)
+- [`os.thread\signal`](../../docs/core_catalog/bindings/os.lm2#L8601)
 
   Установите function обработчика сигнала для данного сигнала
 
   **Форма вызова [`apr_signal`](../../docs/core_catalog/bindings/os.lm2#L8601):**
 
   ```lm2
-  os\thread\apr\signal(input_signo input_func)
+  os.thread\apr\signal(input_signo input_func)
   ```
 
   **Реализация C:** [signals.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-74)
@@ -9180,7 +9180,7 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\signal_block`](../../docs/core_catalog/bindings/os.lm2#L8570)
+- [`os.thread\signal_block`](../../docs/core_catalog/bindings/os.lm2#L8570)
 
   Блокировать доставку определенного сигнала
 
@@ -9189,7 +9189,7 @@ JobsLeft:
   **Форма вызова [`apr_signal_block`](../../docs/core_catalog/bindings/os.lm2#L8570):**
 
   ```lm2
-  os\thread\apr\signal_block(input_signum)
+  os.thread\apr\signal_block(input_signum)
   ```
 
   **Реализация C — варианты исходников:** [netware/signals.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fsignals.c&lang=ru#line-73) · [unix/signals.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-429) · [win32/signals.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fsignals.c&lang=ru#line-59)
@@ -9202,7 +9202,7 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L8588)
+- [`os.thread\signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L8588)
 
   Получить описание для конкретного номера сигнала
 
@@ -9211,7 +9211,7 @@ JobsLeft:
   **Форма вызова [`apr_signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L8588):**
 
   ```lm2
-  os\thread\apr\signal_description_get(input_signum)
+  os.thread\apr\signal_description_get(input_signum)
   ```
 
   <a id="worked-capi_d40215d10b5e8da7"></a>
@@ -9220,7 +9220,7 @@ JobsLeft:
   Сохраним адрес, возвращённый `signal_description_get`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char os\thread\apr\signal_description_get(signum)
+  const: address :@char os.thread\apr\signal_description_get(signum)
   hasAddress :int (address != 0)
   ```
 
@@ -9236,14 +9236,14 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\signal_init`](../../docs/core_catalog/bindings/os.lm2#L9687)
+- [`os.thread\signal_init`](../../docs/core_catalog/bindings/os.lm2#L9687)
 
   APR-приватная function для инициализации пакета сигналов
 
   **Форма вызова [`apr_signal_init`](../../docs/core_catalog/bindings/os.lm2#L9687):**
 
   ```lm2
-  os\thread\apr\signal_init(input_pglobal)
+  os.thread\apr\signal_init(input_pglobal)
   ```
 
   <details>
@@ -9263,7 +9263,7 @@ JobsLeft:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\thread\signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L8577)
+- [`os.thread\signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L8577)
 
   Включить доставку определенного сигнала
 
@@ -9272,7 +9272,7 @@ JobsLeft:
   **Форма вызова [`apr_signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L8577):**
 
   ```lm2
-  os\thread\apr\signal_unblock(input_signum)
+  os.thread\apr\signal_unblock(input_signum)
   ```
 
   **Реализация C — варианты исходников:** [netware/signals.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fsignals.c&lang=ru#line-78) · [unix/signals.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=ru#line-456) · [win32/signals.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fsignals.c&lang=ru#line-64)
@@ -9289,14 +9289,14 @@ JobsLeft:
 
 Для выбора числа рабочих потоков полезно знать, сколько логических процессоров доступно системе. При распределении данных между потоками пригодятся ещё две величины — размер строки кеша и общий объём оперативной памяти. Все три метода вызываются без аргументов.
 
-- [`os\thread\cute_sync\cute_cacheline_size`](../../docs/core_catalog/bindings/typed/os.lm2#L137)
+- [`os.thread\cute_sync\cute_cacheline_size`](../../docs/core_catalog/bindings/typed/os.lm2#L137)
 
   Возвращает длину строки кеша первого уровня в байтах.
 
   **Форма вызова [`cute_cacheline_size`](../../docs/core_catalog/bindings/typed/os.lm2#L137):**
 
   ```lm2
-  os\thread\cute_sync\cute_cacheline_size()
+  os.thread\cute_sync\cute_cacheline_size()
   ```
 
   <a id="worked-capi_093da2395376c214"></a>
@@ -9306,7 +9306,7 @@ JobsLeft:
 
   ```lm2
   int:
-      lineBytes := os\thread\cute_sync\cute_cacheline_size()
+      lineBytes := os.thread\cute_sync\cute_cacheline_size()
       offset := lineBytes > 0 ? 3 * lineBytes : 0
   ```
 
@@ -9320,14 +9320,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_sync\cute_core_count`](../../docs/core_catalog/bindings/typed/os.lm2#L141)
+- [`os.thread\cute_sync\cute_core_count`](../../docs/core_catalog/bindings/typed/os.lm2#L141)
 
   Возвращает число логических процессоров, доступных системе.
 
   **Форма вызова [`cute_core_count`](../../docs/core_catalog/bindings/typed/os.lm2#L141):**
 
   ```lm2
-  os\thread\cute_sync\cute_core_count()
+  os.thread\cute_sync\cute_core_count()
   ```
 
   <a id="worked-capi_1e5cf3e629de3a08"></a>
@@ -9336,7 +9336,7 @@ JobsLeft:
   Оставим один логический процессор для интерфейса программы, остальные выделим рабочим потокам.
 
   ```lm2
-  int: cores := os\thread\cute_sync\cute_core_count(), workers := cores > 1 ? cores - 1 : 1
+  int: cores := os.thread\cute_sync\cute_core_count(), workers := cores > 1 ? cores - 1 : 1
   ```
 
   При восьми процессорах получим семь рабочих потоков. Если процессор один или число неизвестно, создадим один поток.
@@ -9349,14 +9349,14 @@ JobsLeft:
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\thread\cute_sync\cute_ram_size`](../../docs/core_catalog/bindings/typed/os.lm2#L145)
+- [`os.thread\cute_sync\cute_ram_size`](../../docs/core_catalog/bindings/typed/os.lm2#L145)
 
   Возвращает общий объём оперативной памяти в мегабайтах.
 
   **Форма вызова [`cute_ram_size`](../../docs/core_catalog/bindings/typed/os.lm2#L145):**
 
   ```lm2
-  os\thread\cute_sync\cute_ram_size()
+  os.thread\cute_sync\cute_ram_size()
   ```
 
   <a id="worked-capi_60b26145a6d4b5f6"></a>
@@ -9366,7 +9366,7 @@ JobsLeft:
 
   ```lm2
   int:
-      memoryMB := os\thread\cute_sync\cute_ram_size()
+      memoryMB := os.thread\cute_sync\cute_ram_size()
       cacheMB := memoryMB > 0 ? memoryMB / 16 : 0
   ```
 

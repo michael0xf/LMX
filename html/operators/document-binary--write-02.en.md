@@ -6,7 +6,7 @@ Encoding and writing — the CMP, MPack and Nanopb libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\binary`.
+Group: `document.binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -26,14 +26,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 | `writer`, `ctx` | Encoding/decoding context, reader/writer or traversal position. Continue each object with operations for the format in which it was created. |
 | `size`, `count` | A container element count or string-data length; UsefulOutBuf positions and lengths are measured in bytes. |
 
-- [`document\binary\cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1938)
+- [`document.binary\cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1938)
 
   Writes a map to the backend.
 
   **Call shape [`cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1938):**
 
   ```lm2
-  document\binary\cmp\cmp_write_map(input_ctx input_size)
+  document.binary\cmp\cmp_write_map(input_ctx input_size)
   ```
 
   <a id="worked-capi_587d1535266d2638"></a>
@@ -43,7 +43,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\cmp\cmp_write_map(ctx size)
+  flag :native_bool document.binary\cmp\cmp_write_map(ctx size)
   if: flag
       matches += 1
   ```
@@ -60,12 +60,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1871)
+- [`document.binary\cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1871)
 
   **Call shape [`cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1871):**
 
   ```lm2
-  document\binary\cmp\cmp_write_map16(input_ctx input_size)
+  document.binary\cmp\cmp_write_map16(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1309)
@@ -78,12 +78,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1945)
+- [`document.binary\cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1945)
 
   **Call shape [`cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1945):**
 
   ```lm2
-  document\binary\cmp\cmp_write_map32(input_ctx input_size)
+  document.binary\cmp\cmp_write_map32(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1322)
@@ -96,14 +96,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6737)
+- [`document.binary\mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6737)
 
   Finishes writing an array.
 
   **Call shape [`mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6737):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_array(input_writer)
+  document.binary\mpack\mpack_finish_array(input_writer)
   ```
 
   <details>
@@ -129,14 +129,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6755)
+- [`document.binary\mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6755)
 
   Finishes writing a map.
 
   **Call shape [`mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6755):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_map(input_writer)
+  document.binary\mpack\mpack_finish_map(input_writer)
   ```
 
   <details>
@@ -162,14 +162,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5606)
+- [`document.binary\mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5606)
 
   Opens an array.
 
   **Call shape [`mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5606):**
 
   ```lm2
-  document\binary\mpack\mpack_start_array(input_writer input_count)
+  document.binary\mpack\mpack_start_array(input_writer input_count)
   ```
 
   <details>
@@ -196,14 +196,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5621)
+- [`document.binary\mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5621)
 
   Opens a map.
 
   **Call shape [`mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5621):**
 
   ```lm2
-  document\binary\mpack\mpack_start_map(input_writer input_count)
+  document.binary\mpack\mpack_start_map(input_writer input_count)
   ```
 
   <details>
@@ -242,12 +242,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 | `value`, `val`, `b`, `data` | A value to encode: number, boolean, text or byte range. Supply text/byte-buffer length in the field used by that variant. |
 | `count` | A container element count or string-data length; UsefulOutBuf positions and lengths are measured in bytes. |
 
-- [`document\binary\cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L817)
+- [`document.binary\cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L817)
 
   **Call shape [`cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L817):**
 
   ```lm2
-  document\binary\cmp\cmp_write_float(input_ctx input_f)
+  document.binary\cmp\cmp_write_float(input_ctx input_f)
   ```
 
   **C implementation:** [cmp.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-941)
@@ -260,14 +260,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L857)
+- [`document.binary\cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L857)
 
   Writes a signed integer to the backend
 
   **Call shape [`cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L857):**
 
   ```lm2
-  document\binary\cmp\cmp_write_integer(input_ctx input_d)
+  document.binary\cmp\cmp_write_integer(input_ctx input_d)
   ```
 
   <a id="worked-capi_c92bc0c0b3b53402"></a>
@@ -277,7 +277,7 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\cmp\cmp_write_integer(ctx d)
+  flag :native_bool document.binary\cmp\cmp_write_integer(ctx d)
   if: flag
       matches += 1
   ```
@@ -294,12 +294,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L830)
+- [`document.binary\cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L830)
 
   **Call shape [`cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L830):**
 
   ```lm2
-  document\binary\cmp\cmp_write_s16(input_ctx input_s)
+  document.binary\cmp\cmp_write_s16(input_ctx input_s)
   ```
 
   **C implementation:** [cmp.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-847)
@@ -312,12 +312,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L843)
+- [`document.binary\cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L843)
 
   **Call shape [`cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L843):**
 
   ```lm2
-  document\binary\cmp\cmp_write_s32(input_ctx input_i)
+  document.binary\cmp\cmp_write_s32(input_ctx input_i)
   ```
 
   **C implementation:** [cmp.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-856)
@@ -330,12 +330,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L869)
+- [`document.binary\cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L869)
 
   **Call shape [`cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L869):**
 
   ```lm2
-  document\binary\cmp\cmp_write_s64(input_ctx input_l)
+  document.binary\cmp\cmp_write_s64(input_ctx input_l)
   ```
 
   **C implementation:** [cmp.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-865)
@@ -348,12 +348,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L889)
+- [`document.binary\cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L889)
 
   **Call shape [`cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L889):**
 
   ```lm2
-  document\binary\cmp\cmp_write_s8(input_ctx input_c)
+  document.binary\cmp\cmp_write_s8(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-840)
@@ -366,12 +366,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1844)
+- [`document.binary\cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1844)
 
   **Call shape [`cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1844):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u16(input_ctx input_s)
+  document.binary\cmp\cmp_write_u16(input_ctx input_s)
   ```
 
   **C implementation:** [cmp.c:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-900)
@@ -384,12 +384,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1892)
+- [`document.binary\cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1892)
 
   **Call shape [`cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1892):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u32(input_ctx input_i)
+  document.binary\cmp\cmp_write_u32(input_ctx input_i)
   ```
 
   **C implementation:** [cmp.c:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-909)
@@ -402,12 +402,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1987)
+- [`document.binary\cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1987)
 
   **Call shape [`cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1987):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u64(input_ctx input_l)
+  document.binary\cmp\cmp_write_u64(input_ctx input_l)
   ```
 
   **C implementation:** [cmp.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-918)
@@ -420,12 +420,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L2034)
+- [`document.binary\cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L2034)
 
   **Call shape [`cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L2034):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u8(input_ctx input_c)
+  document.binary\cmp\cmp_write_u8(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-893)
@@ -438,14 +438,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2015)
+- [`document.binary\cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2015)
 
   Writes an unsigned char's value to the backend as a boolean. This is useful if you are using a different boolean type in your application.
 
   **Call shape [`cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2015):**
 
   ```lm2
-  document\binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
+  document.binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
   ```
 
   **C implementation:** [cmp.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1013)
@@ -458,14 +458,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2000)
+- [`document.binary\cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2000)
 
   Writes an unsigned integer to the backend
 
   **Call shape [`cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2000):**
 
   ```lm2
-  document\binary\cmp\cmp_write_uinteger(input_ctx input_u)
+  document.binary\cmp\cmp_write_uinteger(input_ctx input_u)
   ```
 
   **C implementation:** [cmp.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-927)
@@ -478,12 +478,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3662)
+- [`document.binary\mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3662)
 
   **Call shape [`mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3662):**
 
   ```lm2
-  document\binary\mpack\mpack_print_append(input_print input_data input_count)
+  document.binary\mpack\mpack_print_append(input_print input_data input_count)
   ```
 
   **C implementation:** [mpack-common.c:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-708)
@@ -496,12 +496,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3649)
+- [`document.binary\mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3649)
 
   **Call shape [`mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3649):**
 
   ```lm2
-  document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
+  document.binary\mpack\mpack_print_append_cstr(input_print input_cstr)
   ```
 
   **Implementation in header:** [mpack-common.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-730) · [LMX adapter: document.lm2:3643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3643)
@@ -514,12 +514,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3539)
+- [`document.binary\mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3539)
 
   **Call shape [`mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3539):**
 
   ```lm2
-  document\binary\mpack\mpack_store_double(input_p input_value)
+  document.binary\mpack\mpack_store_double(input_p input_value)
   ```
 
   **Implementation in header:** [mpack-common.h:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-986) · [LMX adapter: document.lm2:3533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3533)
@@ -532,12 +532,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3550)
+- [`document.binary\mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3550)
 
   **Call shape [`mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3550):**
 
   ```lm2
-  document\binary\mpack\mpack_store_float(input_p input_value)
+  document.binary\mpack\mpack_store_float(input_p input_value)
   ```
 
   **Implementation in header:** [mpack-common.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-974) · [LMX adapter: document.lm2:3544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3544)
@@ -550,12 +550,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3605)
+- [`document.binary\mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3605)
 
   **Call shape [`mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3605):**
 
   ```lm2
-  document\binary\mpack\mpack_store_u16(input_p input_val)
+  document.binary\mpack\mpack_store_u16(input_p input_val)
   ```
 
   **Implementation in header:** [mpack-common.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-897) · [LMX adapter: document.lm2:3599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3599)
@@ -568,12 +568,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3616)
+- [`document.binary\mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3616)
 
   **Call shape [`mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3616):**
 
   ```lm2
-  document\binary\mpack\mpack_store_u32(input_p input_val)
+  document.binary\mpack\mpack_store_u32(input_p input_val)
   ```
 
   **Implementation in header:** [mpack-common.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-908) · [LMX adapter: document.lm2:3610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3610)
@@ -586,12 +586,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3627)
+- [`document.binary\mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3627)
 
   **Call shape [`mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3627):**
 
   ```lm2
-  document\binary\mpack\mpack_store_u64(input_p input_val)
+  document.binary\mpack\mpack_store_u64(input_p input_val)
   ```
 
   **Implementation in header:** [mpack-common.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-921) · [LMX adapter: document.lm2:3621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3621)
@@ -604,12 +604,12 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3638)
+- [`document.binary\mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3638)
 
   **Call shape [`mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3638):**
 
   ```lm2
-  document\binary\mpack\mpack_store_u8(input_p input_val)
+  document.binary\mpack\mpack_store_u8(input_p input_val)
   ```
 
   **Implementation in header:** [mpack-common.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-892) · [LMX adapter: document.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3632)
@@ -622,14 +622,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5515)
+- [`document.binary\mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5515)
 
   Writes a boolean.
 
   **Call shape [`mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5515):**
 
   ```lm2
-  document\binary\mpack\mpack_write_bool(input_writer input_value)
+  document.binary\mpack\mpack_write_bool(input_writer input_value)
   ```
 
   **C implementation:** [mpack-writer.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-648)
@@ -642,14 +642,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5233)
+- [`document.binary\mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5233)
 
   Writes a double.
 
   **Call shape [`mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5233):**
 
   ```lm2
-  document\binary\mpack\mpack_write_double(input_writer input_value)
+  document.binary\mpack\mpack_write_double(input_writer input_value)
   ```
 
   **C implementation:** [mpack-writer.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1084)
@@ -662,14 +662,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5245)
+- [`document.binary\mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5245)
 
   Writes a float.
 
   **Call shape [`mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5245):**
 
   ```lm2
-  document\binary\mpack\mpack_write_float(input_writer input_value)
+  document.binary\mpack\mpack_write_float(input_writer input_value)
   ```
 
   **C implementation:** [mpack-writer.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1072)
@@ -682,14 +682,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5299)
+- [`document.binary\mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5299)
 
   Writes an integer in the most efficient packing available.
 
   **Call shape [`mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5299):**
 
   ```lm2
-  document\binary\mpack\mpack_write_int(input_writer input_value)
+  document.binary\mpack\mpack_write_int(input_writer input_value)
   ```
 
   **Implementation in header:** [mpack-writer.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-572) · [LMX adapter: document.lm2:5285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-5285)
@@ -702,14 +702,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5663)
+- [`document.binary\mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5663)
 
   Writes a double from a raw uint64_t.
 
   **Call shape [`mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5663):**
 
   ```lm2
-  document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
+  document.binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
   ```
 
   **C implementation:** [mpack-writer.c:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1089)
@@ -722,14 +722,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5640)
+- [`document.binary\mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5640)
 
   Writes a float from a raw uint32_t.
 
   **Call shape [`mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5640):**
 
   ```lm2
-  document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
+  document.binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
   ```
 
   **C implementation:** [mpack-writer.c:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1077)
@@ -742,14 +742,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5594)
+- [`document.binary\mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5594)
 
   Writes an 16-bit unsigned integer in the most efficient packing available.
 
   **Call shape [`mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5594):**
 
   ```lm2
-  document\binary\mpack\mpack_write_u16(input_writer input_value)
+  document.binary\mpack\mpack_write_u16(input_writer input_value)
   ```
 
   **C implementation:** [mpack-writer.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-924)
@@ -762,14 +762,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5651)
+- [`document.binary\mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5651)
 
   Writes an 32-bit unsigned integer in the most efficient packing available.
 
   **Call shape [`mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5651):**
 
   ```lm2
-  document\binary\mpack\mpack_write_u32(input_writer input_value)
+  document.binary\mpack\mpack_write_u32(input_writer input_value)
   ```
 
   **C implementation:** [mpack-writer.c:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-939)
@@ -782,14 +782,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5674)
+- [`document.binary\mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5674)
 
   Writes an 64-bit unsigned integer in the most efficient packing available.
 
   **Call shape [`mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5674):**
 
   ```lm2
-  document\binary\mpack\mpack_write_u64(input_writer input_value)
+  document.binary\mpack\mpack_write_u64(input_writer input_value)
   ```
 
   **C implementation:** [mpack-writer.c:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-956)
@@ -802,14 +802,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5693)
+- [`document.binary\mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5693)
 
   Writes an 8-bit unsigned integer in the most efficient packing available.
 
   **Call shape [`mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5693):**
 
   ```lm2
-  document\binary\mpack\mpack_write_u8(input_writer input_value)
+  document.binary\mpack\mpack_write_u8(input_writer input_value)
   ```
 
   **C implementation:** [mpack-writer.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-911)
@@ -822,14 +822,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5681)
+- [`document.binary\mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5681)
 
   Writes an unsigned integer in the most efficient packing available.
 
   **Call shape [`mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5681):**
 
   ```lm2
-  document\binary\mpack\mpack_write_uint(input_writer input_value)
+  document.binary\mpack\mpack_write_uint(input_writer input_value)
   ```
 
   **Implementation in header:** [mpack-writer.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-589) · [LMX adapter: document.lm2:5667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-5667)
@@ -842,14 +842,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L8149)
+- [`document.binary\pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L8149)
 
   Encode a float value so that it appears like a double in the encoded message.
 
   **Call shape [`pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L8149):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
+  document.binary\nanopb\pb_encode_float_as_double(input_stream input_value)
   ```
 
   **C implementation:** [pb_encode.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-964)
@@ -862,14 +862,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8163)
+- [`document.binary\pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8163)
 
   Encode an integer in the zig-zagged svarint format. This works for sint32 and sint64.
 
   **Call shape [`pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8163):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_svarint(input_stream input_value)
+  document.binary\nanopb\pb_encode_svarint(input_stream input_value)
   ```
 
   **C implementation:** [pb_encode.c:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-634)
@@ -882,14 +882,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8294)
+- [`document.binary\pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8294)
 
   Encode an integer in the varint format. This works for bool, enum, int32, int64, uint32 and uint64 field types.
 
   **Call shape [`pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8294):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_varint(input_stream input_value)
+  document.binary\nanopb\pb_encode_varint(input_stream input_value)
   ```
 
   **C implementation:** [pb_encode.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-616)
@@ -909,11 +909,11 @@ Encode counter 150 as a Protocol Buffers variable-length integer. Create `stream
 
 ```lm2
 WriteCounter:
-    stream :@document\binary\nanopb\pb_ostream_t
+    stream :@document.binary\nanopb\pb_ostream_t
     return: native_bool
     run:
         counter :uint64_t 150
-        return: document\binary\nanopb\pb_encode_varint(stream counter)
+        return: document.binary\nanopb\pb_encode_varint(stream counter)
 ```
 
 On success the buffer contains hexadecimal `96 01`. The high bit of the first byte signals that another byte follows.
@@ -934,12 +934,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 | `type`, `exttype`, `tag`, `wiretype`, `field_number`, `field` | A format type or semantic tag. In Protocol Buffers, field_number selects a field and wiretype defines its representation. |
 | `buffer` | A nested encoder is linked to its parent; Nanopb takes a field descriptor and source object. Finish returns the encoded range, while callbacks handle output and teardown. |
 
-- [`document\binary\cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L908)
+- [`document.binary\cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L908)
 
   **Call shape [`cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L908):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
+  document.binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
   ```
 
   **C implementation:** [cmp.c:1432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1432)
@@ -952,12 +952,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L915)
+- [`document.binary\cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L915)
 
   **Call shape [`cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L915):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
+  document.binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
   ```
 
   **C implementation:** [cmp.c:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1344)
@@ -970,12 +970,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L967)
+- [`document.binary\cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L967)
 
   **Call shape [`cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L967):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
+  document.binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
   ```
 
   **C implementation:** [cmp.c:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1377)
@@ -988,12 +988,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L922)
+- [`document.binary\cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L922)
 
   **Call shape [`cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L922):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
+  document.binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
   ```
 
   **C implementation:** [cmp.c:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1366)
@@ -1006,12 +1006,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L975)
+- [`document.binary\cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L975)
 
   **Call shape [`cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L975):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
+  document.binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
   ```
 
   **C implementation:** [cmp.c:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1399)
@@ -1024,12 +1024,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L929)
+- [`document.binary\cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L929)
 
   **Call shape [`cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L929):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
+  document.binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
   ```
 
   **C implementation:** [cmp.c:1388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1388)
@@ -1042,12 +1042,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L983)
+- [`document.binary\cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L983)
 
   **Call shape [`cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L983):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
+  document.binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
   ```
 
   **C implementation:** [cmp.c:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1421)
@@ -1060,12 +1060,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L936)
+- [`document.binary\cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L936)
 
   **Call shape [`cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L936):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
+  document.binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
   ```
 
   **C implementation:** [cmp.c:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1410)
@@ -1078,12 +1078,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L716)
+- [`document.binary\cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L716)
 
   **Call shape [`cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L716):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
+  document.binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
   ```
 
   **C implementation:** [cmp.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1028)
@@ -1096,12 +1096,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L2076)
+- [`document.binary\cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L2076)
 
   **Call shape [`cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L2076):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
+  document.binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1020)
@@ -1114,14 +1114,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2341)
+- [`document.binary\cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2341)
 
   Writes NULL to the backend
 
   **Call shape [`cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2341):**
 
   ```lm2
-  document\binary\cmp\cmp_write_nil(input_ctx)
+  document.binary\cmp\cmp_write_nil(input_ctx)
   ```
 
   <a id="worked-capi_8a6b8dfd0594c33f"></a>
@@ -1131,7 +1131,7 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\cmp\cmp_write_nil(ctx)
+  flag :native_bool document.binary\cmp\cmp_write_nil(ctx)
   if: flag
       matches += 1
   ```
@@ -1148,14 +1148,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L679)
+- [`document.binary\cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L679)
 
   Writes a string to the backend; according to the MessagePack spec, this must be encoded using UTF-8, but CMP leaves that job up to the programmer.
 
   **Call shape [`cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L679):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str(input_ctx input_data input_size)
+  document.binary\cmp\cmp_write_str(input_ctx input_data input_size)
   ```
 
   **C implementation:** [cmp.c:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1141)
@@ -1168,12 +1168,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L661)
+- [`document.binary\cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L661)
 
   **Call shape [`cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L661):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str16(input_ctx input_data input_size)
+  document.binary\cmp\cmp_write_str16(input_ctx input_data input_size)
   ```
 
   **C implementation:** [cmp.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1080)
@@ -1186,12 +1186,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1879)
+- [`document.binary\cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1879)
 
   **Call shape [`cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1879):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str16_marker(input_ctx input_size)
+  document.binary\cmp\cmp_write_str16_marker(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1067)
@@ -1204,12 +1204,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L688)
+- [`document.binary\cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L688)
 
   **Call shape [`cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L688):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str32(input_ctx input_data input_size)
+  document.binary\cmp\cmp_write_str32(input_ctx input_data input_size)
   ```
 
   **C implementation:** [cmp.c:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1107)
@@ -1222,12 +1222,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1953)
+- [`document.binary\cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1953)
 
   **Call shape [`cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1953):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str32_marker(input_ctx input_size)
+  document.binary\cmp\cmp_write_str32_marker(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1094)
@@ -1240,12 +1240,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L725)
+- [`document.binary\cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L725)
 
   **Call shape [`cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L725):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str8(input_ctx input_data input_size)
+  document.binary\cmp\cmp_write_str8(input_ctx input_data input_size)
   ```
 
   **C implementation:** [cmp.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1053)
@@ -1258,12 +1258,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L2084)
+- [`document.binary\cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L2084)
 
   **Call shape [`cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L2084):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
+  document.binary\cmp\cmp_write_str8_marker(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1042)
@@ -1276,14 +1276,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1963)
+- [`document.binary\cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1963)
 
   Writes the string marker to the backend. This is useful if you are writing data in chunks instead of a single shot.
 
   **Call shape [`cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1963):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
+  document.binary\cmp\cmp_write_str_marker(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1121)
@@ -1296,14 +1296,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1974)
+- [`document.binary\cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1974)
 
   Writes the string marker to the backend. This is useful if you are writing data in chunks instead of a single shot. This avoids using the STR8 marker, which is unsupported by MessagePack v4, the version implemented by many other MessagePack libraries. No encoding is assumed in this case, not that it matters.
 
   **Call shape [`cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1974):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
+  document.binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1132)
@@ -1316,14 +1316,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L700)
+- [`document.binary\cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L700)
 
   Writes a string to the backend. This avoids using the STR8 marker, which is unsupported by MessagePack v4, the version implemented by many other MessagePack libraries. No encoding is assumed in this case, not that it matters.
 
   **Call shape [`cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L700):**
 
   ```lm2
-  document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
+  document.binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
   ```
 
   **C implementation:** [cmp.c:1152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1152)
@@ -1336,14 +1336,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6743)
+- [`document.binary\mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6743)
 
   Finishes writing a binary blob.
 
   **Call shape [`mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6743):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_bin(input_writer)
+  document.binary\mpack\mpack_finish_bin(input_writer)
   ```
 
   <details>
@@ -1369,14 +1369,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6749)
+- [`document.binary\mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6749)
 
   Finishes writing an extended type binary data blob.
 
   **Call shape [`mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6749):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_ext(input_writer)
+  document.binary\mpack\mpack_finish_ext(input_writer)
   ```
 
   <details>
@@ -1404,14 +1404,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6761)
+- [`document.binary\mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6761)
 
   Finishes writing a string.
 
   **Call shape [`mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6761):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_str(input_writer)
+  document.binary\mpack\mpack_finish_str(input_writer)
   ```
 
   <details>
@@ -1437,14 +1437,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5614)
+- [`document.binary\mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5614)
 
   Opens a binary blob. `count` bytes should be written with calls to mpack_write_bytes(), and mpack_finish_bin() should be called when done.
 
   **Call shape [`mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5614):**
 
   ```lm2
-  document\binary\mpack\mpack_start_bin(input_writer input_count)
+  document.binary\mpack\mpack_start_bin(input_writer input_count)
   ```
 
   **C implementation:** [mpack-writer.c:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1202)
@@ -1457,14 +1457,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5368)
+- [`document.binary\mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5368)
 
   Opens an extension type. `count` bytes should be written with calls to mpack_write_bytes(), and mpack_finish_ext() should be called when done.
 
   **Call shape [`mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5368):**
 
   ```lm2
-  document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
+  document.binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
   ```
 
   <details>
@@ -1487,14 +1487,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5629)
+- [`document.binary\mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5629)
 
   Opens a string. `count` bytes should be written with calls to mpack_write_bytes(), and mpack_finish_str() should be called when done.
 
   **Call shape [`mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5629):**
 
   ```lm2
-  document\binary\mpack\mpack_start_str(input_writer input_count)
+  document.binary\mpack\mpack_start_str(input_writer input_count)
   ```
 
   <details>
@@ -1518,14 +1518,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5200)
+- [`document.binary\mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5200)
 
   Writes a binary blob.
 
   **Call shape [`mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5200):**
 
   ```lm2
-  document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
+  document.binary\mpack\mpack_write_bin(input_writer input_data input_count)
   ```
 
   <details>
@@ -1563,20 +1563,20 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
       run:
           payloadBytes :[]char "A\0B!\0"
           const: payload :@char @payloadBytes[0]
-          writer :document\binary\mpack\mpack_writer_t
-          tree :document\binary\mpack\mpack_tree_t
+          writer :document.binary\mpack\mpack_writer_t
+          tree :document.binary\mpack\mpack_tree_t
           data :@char 0
           bytes :size_t 0
-          document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
-          document\binary\mpack_write_bin(@writer, payload, 4)
-          Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
-          document\binary\mpack_tree_init_data(@tree, data, bytes)
-          document\binary\mpack_tree_parse(@tree)
-          Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-          value :document\binary\mpack\mpack_node_t document\binary\mpack_tree_root(@tree)
-          Standard\assert(document\binary\mpack_node_bin_size(value) = 4)
-          Standard\assert(Standard\memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
-          Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+          document.binary\mpack_writer_init_growable(@writer, @data, @bytes)
+          document.binary\mpack_write_bin(@writer, payload, 4)
+          Standard\assert(document.binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
+          document.binary\mpack_tree_init_data(@tree, data, bytes)
+          document.binary\mpack_tree_parse(@tree)
+          Standard\assert(document.binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
+          value :document.binary\mpack\mpack_node_t document.binary\mpack_tree_root(@tree)
+          Standard\assert(document.binary\mpack_node_bin_size(value) = 4)
+          Standard\assert(Standard\memcmp(document.binary\mpack_node_bin_data(value), payload, 4) = 0)
+          Standard\assert(document.binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
           Standard\free(data)
           Standard\puts("binary bytes: 4, zero preserved")
           return: 0
@@ -1586,14 +1586,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm3&lang=en&ref=main#line-1)
 
-- [`document\binary\mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5186)
+- [`document.binary\mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5186)
 
   Writes a portion of bytes for a string, binary blob or extension type which was opened by mpack_write_tag() or one of the mpack_start_*() functions.
 
   **Call shape [`mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5186):**
 
   ```lm2
-  document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
+  document.binary\mpack\mpack_write_bytes(input_writer input_data input_count)
   ```
 
   <details>
@@ -1629,14 +1629,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5103)
+- [`document.binary\mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5103)
 
   Writes a null-terminated string. (The null-terminator is not written.)
 
   **Call shape [`mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5103):**
 
   ```lm2
-  document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
+  document.binary\mpack\mpack_write_cstr(input_writer input_cstr)
   ```
 
   <details>
@@ -1662,14 +1662,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5111)
+- [`document.binary\mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5111)
 
   Writes a null-terminated string, or a nil node if the given cstr pointer is NULL. (The null-terminator is not written.)
 
   **Call shape [`mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5111):**
 
   ```lm2
-  document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
+  document.binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
   ```
 
   <details>
@@ -1695,14 +1695,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5353)
+- [`document.binary\mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5353)
 
   Writes an extension type.
 
   **Call shape [`mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5353):**
 
   ```lm2
-  document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
+  document.binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
   ```
 
   <details>
@@ -1730,14 +1730,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6773)
+- [`document.binary\mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6773)
 
   Writes a nil.
 
   **Call shape [`mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6773):**
 
   ```lm2
-  document\binary\mpack\mpack_write_nil(input_writer)
+  document.binary\mpack\mpack_write_nil(input_writer)
   ```
 
   **C implementation:** [mpack-writer.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-644)
@@ -1750,14 +1750,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5172)
+- [`document.binary\mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5172)
 
   Write a pre-encoded messagepack object
 
   **Call shape [`mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5172):**
 
   ```lm2
-  document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
+  document.binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
   ```
 
   **C implementation:** [mpack-writer.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-660)
@@ -1770,14 +1770,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5213)
+- [`document.binary\mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5213)
 
   Writes a string.
 
   **Call shape [`mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5213):**
 
   ```lm2
-  document\binary\mpack\mpack_write_str(input_writer input_str input_length)
+  document.binary\mpack\mpack_write_str(input_writer input_str input_length)
   ```
 
   <details>
@@ -1807,14 +1807,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5400)
+- [`document.binary\mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5400)
 
   Writes a MessagePack object header (an MPack Tag.)
 
   **Call shape [`mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5400):**
 
   ```lm2
-  document\binary\mpack\mpack_write_tag(input_writer input_tag)
+  document.binary\mpack\mpack_write_tag(input_writer input_tag)
   ```
 
   <details>
@@ -1845,14 +1845,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5412)
+- [`document.binary\mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5412)
 
   Writes a timestamp.
 
   **Call shape [`mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5412):**
 
   ```lm2
-  document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
+  document.binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
   ```
 
   <details>
@@ -1872,14 +1872,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5118)
+- [`document.binary\mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5118)
 
   Writes a null-terminated string, ensuring that it is valid UTF-8. (The null-terminator is not written.)
 
   **Call shape [`mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5118):**
 
   ```lm2
-  document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
+  document.binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
   ```
 
   <details>
@@ -1905,14 +1905,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5126)
+- [`document.binary\mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5126)
 
   Writes a null-terminated string ensuring that it is valid UTF-8, or writes nil if the given cstr pointer is NULL. (The null-terminator is not written.)
 
   **Call shape [`mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5126):**
 
   ```lm2
-  document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
+  document.binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
   ```
 
   <details>
@@ -1938,14 +1938,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6693)
+- [`document.binary\mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6693)
 
   Returns the custom context for writer callbacks.
 
   **Call shape [`mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6693):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_context(input_writer)
+  document.binary\mpack\mpack_writer_context(input_writer)
   ```
 
   <details>
@@ -1966,14 +1966,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6677)
+- [`document.binary\mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6677)
 
   Cleans up the MPack writer, flushing and closing the underlying stream, if any. Returns the final error state of the writer.
 
   **Call shape [`mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6677):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_destroy(input_writer)
+  document.binary\mpack\mpack_writer_destroy(input_writer)
   ```
 
   <details>
@@ -2013,14 +2013,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5527)
+- [`document.binary\mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5527)
 
   Sets the custom pointer to pass to the writer callbacks, such as flush or teardown.
 
   **Call shape [`mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5527):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_context(input_writer input_context)
+  document.binary\mpack\mpack_writer_set_context(input_writer input_context)
   ```
 
   <details>
@@ -2040,12 +2040,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5582)
+- [`document.binary\mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5582)
 
   **Call shape [`mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5582):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
+  document.binary\mpack\mpack_writer_track_bytes(input_writer input_count)
   ```
 
   **C implementation:** [mpack-writer.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-60)
@@ -2060,14 +2060,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8212)
+- [`document.binary\pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8212)
 
   Encode a string or bytes type field. For strings, pass strlen(s) as size.
 
   **Call shape [`pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8212):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
+  document.binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
   ```
 
   **C implementation:** [pb_encode.c:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-725)
@@ -2080,14 +2080,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8180)
+- [`document.binary\pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8180)
 
   Encode field header by manually specifying wire type. You need to use this if you want to write out packed arrays from a callback field.
 
   **Call shape [`pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8180):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
+  document.binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
   ```
 
   **C implementation:** [pb_encode.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-684)
@@ -2114,19 +2114,19 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
       return: int
       run:
           bytes :[16]uint8_t
-          output :document\binary\nanopb\pb_ostream_t document\binary\pb_ostream_from_buffer(@bytes[0], 16)
-          input :document\binary\nanopb\pb_istream_t
-          wire :document\binary\nanopb\pb_wire_type_t
+          output :document.binary\nanopb\pb_ostream_t document.binary\pb_ostream_from_buffer(@bytes[0], 16)
+          input :document.binary\nanopb\pb_istream_t
+          wire :document.binary\nanopb\pb_wire_type_t
           field :uint32_t
           value :uint64_t
           eof :native_bool
-          Standard\assert(document\binary\pb_encode_tag(@output, NanopbNative\PB_WT_VARINT(), 1))
-          Standard\assert(document\binary\pb_encode_varint(@output, 150))
+          Standard\assert(document.binary\pb_encode_tag(@output, NanopbNative\PB_WT_VARINT(), 1))
+          Standard\assert(document.binary\pb_encode_varint(@output, 150))
           Standard\assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
-          input := document\binary\pb_istream_from_buffer(@bytes[0], output\bytes_written)
-          Standard\assert(document\binary\pb_decode_tag(@input, @wire, @field, @eof))
+          input := document.binary\pb_istream_from_buffer(@bytes[0], output\bytes_written)
+          Standard\assert(document.binary\pb_decode_tag(@input, @wire, @field, @eof))
           Standard\assert(!eof && wire = NanopbNative\PB_WT_VARINT() && field = 1)
-          Standard\assert(document\binary\pb_decode_varint(@input, @value))
+          Standard\assert(document.binary\pb_decode_varint(@input, @value))
           Standard\assert(value = 150 && input\bytes_left = 0)
           Standard\puts("field 1: 150; encoded bytes: 3")
           return: 0
@@ -2136,14 +2136,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nanopb_varint.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nanopb_varint.lm3&lang=en&ref=main#line-1)
 
-- [`document\binary\pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8227)
+- [`document.binary\pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8227)
 
   Encode field header based on type and field number defined in the field structure. Call this from the callback before writing out field contents.
 
   **Call shape [`pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8227):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
+  document.binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
   ```
 
   **C implementation:** [pb_encode.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-690)
@@ -2156,14 +2156,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7840)
+- [`document.binary\pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7840)
 
   Create an output stream for writing into a memory buffer. The number of bytes written can be found in stream.bytes_written after encoding the message.
 
   **Call shape [`pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7840):**
 
   ```lm2
-  document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
+  document.binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
   ```
 
   <details>
@@ -2194,12 +2194,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 | `type` | A format type or semantic tag. In Protocol Buffers, field_number selects a field and wiretype defines its representation. |
 | `src_struct`, `fields`, `buffer`, `flush`, `teardown`, `error_fn`, `close_when_done` | A nested encoder is linked to its parent; Nanopb takes a field descriptor and source object. Finish returns the encoded range, while callbacks handle output and teardown. |
 
-- [`document\binary\cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L2068)
+- [`document.binary\cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L2068)
 
   **Call shape [`cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L2068):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixmap(input_ctx input_size)
+  document.binary\cmp\cmp_write_fixmap(input_ctx input_size)
   ```
 
   **C implementation:** [cmp.c:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1301)
@@ -2212,12 +2212,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L882)
+- [`document.binary\cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L882)
 
   **Call shape [`cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L882):**
 
   ```lm2
-  document\binary\cmp\cmp_write_nfix(input_ctx input_c)
+  document.binary\cmp\cmp_write_nfix(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-822)
@@ -2230,14 +2230,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1239)
+- [`document.binary\cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1239)
 
   Writes an object to the backend
 
   **Call shape [`cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1239):**
 
   ```lm2
-  document\binary\cmp\cmp_write_object(input_ctx input_obj)
+  document.binary\cmp\cmp_write_object(input_ctx input_obj)
   ```
 
   **C implementation:** [cmp.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1577)
@@ -2250,14 +2250,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1248)
+- [`document.binary\cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1248)
 
   Writes an object to the backend. This avoids using the STR8 marker, which is unsupported by MessagePack v4, the version implemented by many other MessagePack libraries.
 
   **Call shape [`cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1248):**
 
   ```lm2
-  document\binary\cmp\cmp_write_object_v4(input_ctx input_obj)
+  document.binary\cmp\cmp_write_object_v4(input_ctx input_obj)
   ```
 
   **C implementation:** [cmp.c:1671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-1671)
@@ -2270,12 +2270,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L2027)
+- [`document.binary\cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L2027)
 
   **Call shape [`cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L2027):**
 
   ```lm2
-  document\binary\cmp\cmp_write_pfix(input_ctx input_c)
+  document.binary\cmp\cmp_write_pfix(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-814)
@@ -2288,12 +2288,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L896)
+- [`document.binary\cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L896)
 
   **Call shape [`cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L896):**
 
   ```lm2
-  document\binary\cmp\cmp_write_sfix(input_ctx input_c)
+  document.binary\cmp\cmp_write_sfix(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-830)
@@ -2306,14 +2306,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2348)
+- [`document.binary\cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2348)
 
   Writes true to the backend
 
   **Call shape [`cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2348):**
 
   ```lm2
-  document\binary\cmp\cmp_write_true(input_ctx)
+  document.binary\cmp\cmp_write_true(input_ctx)
   ```
 
   **C implementation:** [cmp.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-998)
@@ -2326,12 +2326,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L2041)
+- [`document.binary\cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L2041)
 
   **Call shape [`cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L2041):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ufix(input_ctx input_c)
+  document.binary\cmp\cmp_write_ufix(input_ctx input_c)
   ```
 
   **C implementation:** [cmp.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-889)
@@ -2344,14 +2344,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L6795)
+- [`document.binary\mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L6795)
 
   Starts building an array.
 
   **Call shape [`mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L6795):**
 
   ```lm2
-  document\binary\mpack\mpack_build_array(input_writer)
+  document.binary\mpack\mpack_build_array(input_writer)
   ```
 
   <details>
@@ -2384,14 +2384,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L6801)
+- [`document.binary\mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L6801)
 
   Starts building a map.
 
   **Call shape [`mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L6801):**
 
   ```lm2
-  document\binary\mpack\mpack_build_map(input_writer)
+  document.binary\mpack\mpack_build_map(input_writer)
   ```
 
   <details>
@@ -2444,12 +2444,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6726)
+- [`document.binary\mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6726)
 
   **Call shape [`mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6726):**
 
   ```lm2
-  document\binary\mpack\mpack_builder_compound_pop(input_writer)
+  document.binary\mpack\mpack_builder_compound_pop(input_writer)
   ```
 
   **Implementation in header:** [mpack-writer.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-719) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6722)
@@ -2462,12 +2462,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6731)
+- [`document.binary\mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6731)
 
   **Call shape [`mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6731):**
 
   ```lm2
-  document\binary\mpack\mpack_builder_compound_push(input_writer)
+  document.binary\mpack\mpack_builder_compound_push(input_writer)
   ```
 
   **Implementation in header:** [mpack-writer.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-708) · [LMX adapter: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6722)
@@ -2480,14 +2480,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L6807)
+- [`document.binary\mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L6807)
 
   Completes an array being built.
 
   **Call shape [`mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L6807):**
 
   ```lm2
-  document\binary\mpack\mpack_complete_array(input_writer)
+  document.binary\mpack\mpack_complete_array(input_writer)
   ```
 
   <details>
@@ -2507,14 +2507,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
-- [`document\binary\mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L6813)
+- [`document.binary\mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L6813)
 
   Completes a map being built.
 
   **Call shape [`mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L6813):**
 
   ```lm2
-  document\binary\mpack\mpack_complete_map(input_writer)
+  document.binary\mpack\mpack_complete_map(input_writer)
   ```
 
   <details>
@@ -2534,14 +2534,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5424)
+- [`document.binary\mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5424)
 
   Finishes writing the given compound type.
 
   **Call shape [`mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5424):**
 
   ```lm2
-  document\binary\mpack\mpack_finish_type(input_writer input_type)
+  document.binary\mpack\mpack_finish_type(input_writer input_type)
   ```
 
   <details>
@@ -2565,12 +2565,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3561)
+- [`document.binary\mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3561)
 
   **Call shape [`mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3561):**
 
   ```lm2
-  document\binary\mpack\mpack_store_i16(input_p input_val)
+  document.binary\mpack\mpack_store_i16(input_p input_val)
   ```
 
   **Implementation in header:** [mpack-common.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-943) · [LMX adapter: document.lm2:3555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3555)
@@ -2583,12 +2583,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3572)
+- [`document.binary\mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3572)
 
   **Call shape [`mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3572):**
 
   ```lm2
-  document\binary\mpack\mpack_store_i32(input_p input_val)
+  document.binary\mpack\mpack_store_i32(input_p input_val)
   ```
 
   **Implementation in header:** [mpack-common.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-944) · [LMX adapter: document.lm2:3566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3566)
@@ -2601,12 +2601,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3583)
+- [`document.binary\mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3583)
 
   **Call shape [`mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3583):**
 
   ```lm2
-  document\binary\mpack\mpack_store_i64(input_p input_val)
+  document.binary\mpack\mpack_store_i64(input_p input_val)
   ```
 
   **Implementation in header:** [mpack-common.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-945) · [LMX adapter: document.lm2:3577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3577)
@@ -2619,12 +2619,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3594)
+- [`document.binary\mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3594)
 
   **Call shape [`mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3594):**
 
   ```lm2
-  document\binary\mpack\mpack_store_i8(input_p input_val)
+  document.binary\mpack\mpack_store_i8(input_p input_val)
   ```
 
   **Implementation in header:** [mpack-common.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-942) · [LMX adapter: document.lm2:3588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3588)
@@ -2637,14 +2637,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5326)
+- [`document.binary\mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5326)
 
   C++ generic writers for primitive values
 
   **Call shape [`mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5326):**
 
   ```lm2
-  document\binary\mpack\mpack_write(input_writer input_value)
+  document.binary\mpack\mpack_write(input_writer input_value)
   ```
 
   <details>
@@ -2674,14 +2674,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6767)
+- [`document.binary\mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6767)
 
   Writes a boolean with value false.
 
   **Call shape [`mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6767):**
 
   ```lm2
-  document\binary\mpack\mpack_write_false(input_writer)
+  document.binary\mpack\mpack_write_false(input_writer)
   ```
 
   **C implementation:** [mpack-writer.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-656)
@@ -2694,14 +2694,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5257)
+- [`document.binary\mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5257)
 
   Writes a 16-bit integer in the most efficient packing available.
 
   **Call shape [`mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5257):**
 
   ```lm2
-  document\binary\mpack\mpack_write_i16(input_writer input_value)
+  document.binary\mpack\mpack_write_i16(input_writer input_value)
   ```
 
   **C implementation:** [mpack-writer.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-986)
@@ -2714,14 +2714,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5269)
+- [`document.binary\mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5269)
 
   Writes a 32-bit integer in the most efficient packing available.
 
   **Call shape [`mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5269):**
 
   ```lm2
-  document\binary\mpack\mpack_write_i32(input_writer input_value)
+  document.binary\mpack\mpack_write_i32(input_writer input_value)
   ```
 
   **C implementation:** [mpack-writer.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1008)
@@ -2734,14 +2734,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5292)
+- [`document.binary\mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5292)
 
   Writes a 64-bit integer in the most efficient packing available.
 
   **Call shape [`mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5292):**
 
   ```lm2
-  document\binary\mpack\mpack_write_i64(input_writer input_value)
+  document.binary\mpack\mpack_write_i64(input_writer input_value)
   ```
 
   **C implementation:** [mpack-writer.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1034)
@@ -2754,14 +2754,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5337)
+- [`document.binary\mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5337)
 
   Writes an 8-bit integer in the most efficient packing available.
 
   **Call shape [`mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5337):**
 
   ```lm2
-  document\binary\mpack\mpack_write_i8(input_writer input_value)
+  document.binary\mpack\mpack_write_i8(input_writer input_value)
   ```
 
   **C implementation:** [mpack-writer.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-972)
@@ -2774,14 +2774,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5158)
+- [`document.binary\mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5158)
 
   C++ generic write for key-value pairs
 
   **Call shape [`mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5158):**
 
   ```lm2
-  document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
+  document.binary\mpack\mpack_write_kv(input_writer input_key input_value)
   ```
 
   <details>
@@ -2811,14 +2811,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5313)
+- [`document.binary\mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5313)
 
   Writes a timestamp.
 
   **Call shape [`mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5313):**
 
   ```lm2
-  document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
+  document.binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
   ```
 
   <details>
@@ -2838,14 +2838,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5281)
+- [`document.binary\mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5281)
 
   Writes a timestamp with the given number of seconds (and zero nanoseconds).
 
   **Call shape [`mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5281):**
 
   ```lm2
-  document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
+  document.binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
   ```
 
   <details>
@@ -2865,14 +2865,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6779)
+- [`document.binary\mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6779)
 
   Writes a boolean with value true.
 
   **Call shape [`mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6779):**
 
   ```lm2
-  document\binary\mpack\mpack_write_true(input_writer)
+  document.binary\mpack\mpack_write_true(input_writer)
   ```
 
   **C implementation:** [mpack-writer.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-652)
@@ -2885,14 +2885,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5221)
+- [`document.binary\mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5221)
 
   Writes a string, ensuring that it is valid UTF-8.
 
   **Call shape [`mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5221):**
 
   ```lm2
-  document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
+  document.binary\mpack\mpack_write_utf8(input_writer input_str input_length)
   ```
 
   <details>
@@ -2918,14 +2918,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6704)
+- [`document.binary\mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6704)
 
   Returns the amount of space left in the buffer. This may be reset after a write if bytes are flushed to an underlying stream.
 
   **Call shape [`mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6704):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_buffer_left(input_writer)
+  document.binary\mpack\mpack_writer_buffer_left(input_writer)
   ```
 
   **Implementation in header:** [mpack-writer.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-492) · [LMX adapter: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6697)
@@ -2938,14 +2938,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6711)
+- [`document.binary\mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6711)
 
   Returns the (current) size of the buffer. This may change after a write if the flush callback changes the buffer.
 
   **Call shape [`mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6711):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_buffer_size(input_writer)
+  document.binary\mpack\mpack_writer_buffer_size(input_writer)
   ```
 
   <a id="worked-capi_c65c200fe1e86757"></a>
@@ -2954,7 +2954,7 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   Compare the result of `mpack_writer_buffer_size` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :size_t document\binary\mpack\mpack_writer_buffer_size(writer)
+  observed :size_t document.binary\mpack\mpack_writer_buffer_size(writer)
   matches :int (observed = expected)
   ```
 
@@ -2970,14 +2970,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6718)
+- [`document.binary\mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6718)
 
   Returns the number of bytes currently stored in the buffer. This may be less than the total number of bytes written if bytes have been flushed to an underlying stream.
 
   **Call shape [`mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6718):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_buffer_used(input_writer)
+  document.binary\mpack\mpack_writer_buffer_used(input_writer)
   ```
 
   **Implementation in header:** [mpack-writer.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-484) · [LMX adapter: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6697)
@@ -2990,14 +2990,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6683)
+- [`document.binary\mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6683)
 
   Queries the error state of the MPack writer.
 
   **Call shape [`mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6683):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_error(input_writer)
+  document.binary\mpack\mpack_writer_error(input_writer)
   ```
 
   <details>
@@ -3018,14 +3018,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5380)
+- [`document.binary\mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5380)
 
   Places the writer in the given error state, calling the error callback if one is set.
 
   **Call shape [`mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5380):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
+  document.binary\mpack\mpack_writer_flag_error(input_writer input_error)
   ```
 
   <details>
@@ -3055,14 +3055,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6785)
+- [`document.binary\mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6785)
 
   Flushes any buffered data to the underlying stream.
 
   **Call shape [`mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6785):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_flush_message(input_writer)
+  document.binary\mpack\mpack_writer_flush_message(input_writer)
   ```
 
   <details>
@@ -3095,14 +3095,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5557)
+- [`document.binary\mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5557)
 
   Initializes an MPack writer with the given buffer. The writer does not assume ownership of the buffer.
 
   **Call shape [`mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5557):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
+  document.binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
   ```
 
   <details>
@@ -3125,14 +3125,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5388)
+- [`document.binary\mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5388)
 
   Initializes an MPack writer directly into an error state. Use this if you are writing a wrapper to mpack_writer_init() which can fail its setup.
 
   **Call shape [`mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5388):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_error(input_writer input_error)
+  document.binary\mpack\mpack_writer_init_error(input_writer input_error)
   ```
 
   **C implementation:** [mpack-writer.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-139)
@@ -3145,14 +3145,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5137)
+- [`document.binary\mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5137)
 
   Deprecated.
 
   **Call shape [`mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5137):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
+  document.binary\mpack\mpack_writer_init_file(input_writer input_filename)
   ```
 
   <details>
@@ -3172,14 +3172,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5144)
+- [`document.binary\mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5144)
 
   Initializes an MPack writer that writes to a file.
 
   **Call shape [`mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5144):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
+  document.binary\mpack\mpack_writer_init_filename(input_writer input_filename)
   ```
 
   <details>
@@ -3200,14 +3200,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5571)
+- [`document.binary\mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5571)
 
   Initializes an MPack writer using a growable buffer.
 
   **Call shape [`mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5571):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
+  document.binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
   ```
 
   <details>
@@ -3235,14 +3235,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5543)
+- [`document.binary\mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5543)
 
   Initializes an MPack writer that writes to a libc FILE. This can be used to write to stdout or stderr, or to a file opened separately.
 
   **Call shape [`mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5543):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
+  document.binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
   ```
 
   <details>
@@ -3265,14 +3265,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5479)
+- [`document.binary\mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5479)
 
   Sets the error function to call when an error is flagged on the writer.
 
   **Call shape [`mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5479):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
+  document.binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
   ```
 
   <details>
@@ -3298,14 +3298,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5491)
+- [`document.binary\mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5491)
 
   Sets the flush function to write out the data when the buffer is full.
 
   **Call shape [`mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5491):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
+  document.binary\mpack\mpack_writer_set_flush(input_writer input_flush)
   ```
 
   <details>
@@ -3331,14 +3331,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5503)
+- [`document.binary\mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5503)
 
   Sets the teardown function to call when the writer is destroyed.
 
   **Call shape [`mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5503):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
+  document.binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
   ```
 
   <details>
@@ -3359,14 +3359,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5467)
+- [`document.binary\mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5467)
 
   Sets the version of the MessagePack spec that will be generated.
 
   **Call shape [`mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5467):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_set_version(input_writer input_version)
+  document.binary\mpack\mpack_writer_set_version(input_writer input_version)
   ```
 
   <details>
@@ -3389,12 +3389,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5430)
+- [`document.binary\mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5430)
 
   **Call shape [`mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5430):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
+  document.binary\mpack\mpack_writer_track_pop(input_writer input_type)
   ```
 
   **C implementation:** [mpack-writer.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-50)
@@ -3409,12 +3409,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5436)
+- [`document.binary\mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5436)
 
   **Call shape [`mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5436):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
+  document.binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
   ```
 
   **C implementation:** [mpack-writer.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-55)
@@ -3429,12 +3429,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5455)
+- [`document.binary\mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5455)
 
   **Call shape [`mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5455):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
+  document.binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
   ```
 
   **C implementation:** [mpack-writer.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-40)
@@ -3449,12 +3449,12 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5442)
+- [`document.binary\mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5442)
 
   **Call shape [`mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5442):**
 
   ```lm2
-  document\binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
+  document.binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
   ```
 
   **C implementation:** [mpack-writer.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-45)
@@ -3469,14 +3469,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8247)
+- [`document.binary\pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8247)
 
   Encode a single protocol buffers message from C structure into a stream. Returns true on success, false on any failure. The actual struct pointed to by src_struct must match the description in fields. All required fields in the struct are assumed to have been filled in.
 
   **Call shape [`pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8247):**
 
   ```lm2
-  document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
+  document.binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
   ```
 
   <details>
@@ -3507,14 +3507,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8280)
+- [`document.binary\pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8280)
 
   Extended version of pb_encode, with several options to control the encoding process:
 
   **Call shape [`pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8280):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
+  document.binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
   ```
 
   <details>
@@ -3541,14 +3541,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L8127)
+- [`document.binary\pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L8127)
 
   Encode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byte wide C variable.
 
   **Call shape [`pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L8127):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
+  document.binary\nanopb\pb_encode_fixed32(input_stream input_value)
   ```
 
   **C implementation:** [pb_encode.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-646)
@@ -3561,14 +3561,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L8135)
+- [`document.binary\pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L8135)
 
   Encode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-byte wide C variable.
 
   **Call shape [`pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L8135):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
+  document.binary\nanopb\pb_encode_fixed64(input_stream input_value)
   ```
 
   **C implementation:** [pb_encode.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-663)
@@ -3581,14 +3581,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8260)
+- [`document.binary\pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8260)
 
   Encode a submessage field. You need to pass the pb_field_t array and pointer to struct, just like with pb_encode(). This internally encodes the submessage twice, first to calculate message size and then to actually write it out.
 
   **Call shape [`pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8260):**
 
   ```lm2
-  document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
+  document.binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
   ```
 
   **C implementation:** [pb_encode.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-733)
@@ -3601,14 +3601,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8311)
+- [`document.binary\pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8311)
 
   Encode the message to get the size of the encoded data, but do not store the data.
 
   **Call shape [`pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8311):**
 
   ```lm2
-  document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
+  document.binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
   ```
 
   **C implementation:** [pb_encode.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-566)
@@ -3621,14 +3621,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_write`](../../docs/core_catalog/bindings/document.lm2#L8197)
+- [`document.binary\pb_write`](../../docs/core_catalog/bindings/document.lm2#L8197)
 
   Function to write into a pb_ostream_t stream. You can use this if you need to append or prepend some custom headers to the message.
 
   **Call shape [`pb_write`](../../docs/core_catalog/bindings/document.lm2#L8197):**
 
   ```lm2
-  document\binary\nanopb\pb_write(input_stream input_buf input_count)
+  document.binary\nanopb\pb_write(input_stream input_buf input_count)
   ```
 
   **C implementation:** [pb_encode.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-93)

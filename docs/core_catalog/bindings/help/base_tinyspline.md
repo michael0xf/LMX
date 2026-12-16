@@ -9,10 +9,10 @@ Some curve formulas require the spline order. TinySpline can report the degree o
 
 ```lm2
 SplineOrder:
-    const: spline :@math\spline\tinyspline\tsBSpline
+    const: spline :@math.spline\tinyspline\tsBSpline
     return: size_t
     run:
-        degree :size_t math\spline\tinyspline\ts_bspline_degree(spline)
+        degree :size_t math.spline\tinyspline\ts_bspline_degree(spline)
         return: degree + 1
 ```
 
@@ -60,7 +60,7 @@ void TINYSPLINE_API ts_arr_fill ( tsReal * arr , size_t num , tsReal val )
 **Call shape [`ts_arr_fill`](../math.lm2#L38208):**
 
 ```lm2
-math\spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
+math.spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
 ```
 
 **C implementation:** [tinyspline.c:3457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3457)
@@ -100,7 +100,7 @@ If memory allocation failed.
 **Call shape [`ts_bspline_align`](../math.lm2#L37287):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
+math.spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
 ```
 
 **C implementation:** [tinyspline.c:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2630)
@@ -148,7 +148,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_bisect`](../math.lm2#L37765):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
+math.spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
 ```
 
 <details>
@@ -217,7 +217,7 @@ If memory allocation failed.
 **Call shape [`ts_bspline_chord_lengths`](../math.lm2#L37387):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
+math.spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
 ```
 
 <details>
@@ -264,7 +264,7 @@ If memory allocation failed.
 **Call shape [`ts_bspline_compute_rmf`](../math.lm2#L37339):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
+math.spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
 ```
 
 <details>
@@ -362,7 +362,7 @@ If `index` is out of range.
 **Call shape [`ts_bspline_control_point_at_ptr`](../math.lm2#L37502):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
+math.spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
 ```
 
 **C implementation:** [tinyspline.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-220)
@@ -399,7 +399,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_control_points`](../math.lm2#L37420):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
+math.spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
 ```
 
 **C implementation:** [tinyspline.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-208)
@@ -431,7 +431,7 @@ const tsReal TINYSPLINE_API * ts_bspline_control_points_ptr ( const tsBSpline * 
 **Call shape [`ts_bspline_control_points_ptr`](../math.lm2#L38308):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
+math.spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-202)
@@ -468,7 +468,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_copy`](../math.lm2#L37469):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
+math.spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
 ```
 
 <details>
@@ -508,7 +508,7 @@ size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )
 **Call shape [`ts_bspline_degree`](../math.lm2#L38328):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_degree(input_spline)
+math.spline\tinyspline\ts_bspline_degree(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-165)
@@ -550,7 +550,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_derive`](../math.lm2#L37627):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
+math.spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
 ```
 
 <a id="worked-capi_cc7b674cff9a5f6d"></a>
@@ -560,14 +560,14 @@ Collect the inputs of `ts_bspline_derive` in one method description.
 
 ```lm2
 ReadTsBsplineDerive:
-    const: spline :@math\spline\tinyspline\tsBSpline
+    const: spline :@math.spline\tinyspline\tsBSpline
     n :size_t
-    epsilon :math\spline\tinyspline\tsReal
-    deriv :@math\spline\tinyspline\tsBSpline
-    status :@math\spline\tinyspline\tsStatus
-    return: math\spline\tinyspline\tsError
+    epsilon :math.spline\tinyspline\tsReal
+    deriv :@math.spline\tinyspline\tsBSpline
+    status :@math.spline\tinyspline\tsStatus
+    return: math.spline\tinyspline\tsError
     run:
-        return: math\spline\tinyspline\ts_bspline_derive(spline n epsilon deriv status)
+        return: math.spline\tinyspline\ts_bspline_derive(spline n epsilon deriv status)
 ```
 
 Calling `run` yields a `tsError` value that another method of the same input type can receive.
@@ -632,7 +632,7 @@ size_t TINYSPLINE_API ts_bspline_dimension ( const tsBSpline * spline )
 **Call shape [`ts_bspline_dimension`](../math.lm2#L38336):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_dimension(input_spline)
+math.spline\tinyspline\ts_bspline_dimension(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-177)
@@ -664,7 +664,7 @@ void TINYSPLINE_API ts_bspline_domain ( const tsBSpline * spline , tsReal * min 
 **Call shape [`ts_bspline_domain`](../math.lm2#L37482):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
+math.spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
 ```
 
 **C implementation:** [tinyspline.c:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1482)
@@ -703,7 +703,7 @@ If memory allocation failed.
 **Call shape [`ts_bspline_elevate_degree`](../math.lm2#L37604):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
+math.spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
 ```
 
 **C implementation:** [tinyspline.c:2377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2377)
@@ -742,7 +742,7 @@ If memory allocation failed.
 **Call shape [`ts_bspline_equidistant_knot_seq`](../math.lm2#L37579):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
+math.spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
 ```
 
 <details>
@@ -791,7 +791,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_eval`](../math.lm2#L37708):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
+math.spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
 ```
 
 <a id="worked-capi_37afc99e7f92c7fc"></a>
@@ -801,13 +801,13 @@ Collect the inputs of `ts_bspline_eval` in one method description.
 
 ```lm2
 ReadTsBsplineEval:
-    const: spline :@math\spline\tinyspline\tsBSpline
-    knot :math\spline\tinyspline\tsReal
-    net :@math\spline\tinyspline\tsDeBoorNet
-    status :@math\spline\tinyspline\tsStatus
-    return: math\spline\tinyspline\tsError
+    const: spline :@math.spline\tinyspline\tsBSpline
+    knot :math.spline\tinyspline\tsReal
+    net :@math.spline\tinyspline\tsDeBoorNet
+    status :@math.spline\tinyspline\tsStatus
+    return: math.spline\tinyspline\tsError
     run:
-        return: math\spline\tinyspline\ts_bspline_eval(spline knot net status)
+        return: math.spline\tinyspline\ts_bspline_eval(spline knot net status)
 ```
 
 Calling `run` yields a `tsError` value that another method of the same input type can receive.
@@ -830,16 +830,16 @@ include: "../bindings/extensions/base_tinyspline.lm2"
 LinearSplinePoint:
     return: int
     run:
-        spline :math\spline\tinyspline\tsBSpline math\spline\ts_bspline_init()
-        net :math\spline\tinyspline\tsDeBoorNet math\spline\ts_deboornet_init()
+        spline :math.spline\tinyspline\tsBSpline math.spline\ts_bspline_init()
+        net :math.spline\tinyspline\tsDeBoorNet math.spline\ts_deboornet_init()
         control :[4]double [0, 0, 4, 8]
-        Standard\assert(math\spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
-        Standard\assert(math\spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
-        Standard\assert(math\spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
-        const: point :@double math\spline\ts_deboornet_result_ptr(@net)
-        Standard\assert(math\fabs(point[0] - 1) < 1e-12 && math\fabs(point[1] - 2) < 1e-12)
-        math\spline\ts_deboornet_free(@net)
-        math\spline\ts_bspline_free(@spline)
+        Standard\assert(math.spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
+        Standard\assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
+        Standard\assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
+        const: point :@double math.spline\ts_deboornet_result_ptr(@net)
+        Standard\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)
+        math.spline\ts_deboornet_free(@net)
+        math.spline\ts_bspline_free(@spline)
         Standard\puts("spline(0.25) = (1, 2)")
         return: 0
 ```
@@ -880,7 +880,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_eval_all`](../math.lm2#L37362):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
+math.spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
 ```
 
 <details>
@@ -920,7 +920,7 @@ void TINYSPLINE_API ts_bspline_free ( tsBSpline * spline )
 **Call shape [`ts_bspline_free`](../math.lm2#L38503):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_free(input_spline)
+math.spline\tinyspline\ts_bspline_free(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-568)
@@ -950,7 +950,7 @@ tsBSpline TINYSPLINE_API ts_bspline_init ( void )
 **Call shape [`ts_bspline_init`](../math.lm2#L38283):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_init()
+math.spline\tinyspline\ts_bspline_init()
 ```
 
 **C implementation:** [tinyspline.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-401)
@@ -995,7 +995,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_insert_knot`](../math.lm2#L37734):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
+math.spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
 ```
 
 **C implementation:** [tinyspline.c:2211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2211)
@@ -1042,7 +1042,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L38072):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
+math.spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
 ```
 
 <details>
@@ -1100,7 +1100,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L38037):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
+math.spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
 ```
 
 <details>
@@ -1159,7 +1159,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_is_closed`](../math.lm2#L37646):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
+math.spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
 ```
 
 **C implementation:** [tinyspline.c:1493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1493)
@@ -1197,7 +1197,7 @@ If `index` is out of range.
 **Call shape [`ts_bspline_knot_at`](../math.lm2#L37557):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
+math.spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
 ```
 
 **C implementation:** [tinyspline.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-294)
@@ -1234,7 +1234,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_knots`](../math.lm2#L37436):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
+math.spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
 ```
 
 **C implementation:** [tinyspline.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-282)
@@ -1266,7 +1266,7 @@ const tsReal TINYSPLINE_API * ts_bspline_knots_ptr ( const tsBSpline * spline )
 **Call shape [`ts_bspline_knots_ptr`](../math.lm2#L38317):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_knots_ptr(input_spline)
+math.spline\tinyspline\ts_bspline_knots_ptr(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-276)
@@ -1298,7 +1298,7 @@ size_t TINYSPLINE_API ts_bspline_len_control_points ( const tsBSpline * spline )
 **Call shape [`ts_bspline_len_control_points`](../math.lm2#L38343):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_len_control_points(input_spline)
+math.spline\tinyspline\ts_bspline_len_control_points(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-183)
@@ -1352,7 +1352,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_load`](../math.lm2#L37244):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
+math.spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
 ```
 
 **C implementation:** [tinyspline.c:3112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3112)
@@ -1392,7 +1392,7 @@ If memory allocation failed.
 **Call shape [`ts_bspline_morph`](../math.lm2#L37313):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
+math.spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
 ```
 
 <details>
@@ -1442,7 +1442,7 @@ void TINYSPLINE_API ts_bspline_move ( tsBSpline * src , tsBSpline * dest )
 **Call shape [`ts_bspline_move`](../math.lm2#L38515):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_move(input_src input_dest)
+math.spline\tinyspline\ts_bspline_move(input_src input_dest)
 ```
 
 **C implementation:** [tinyspline.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-559)
@@ -1489,7 +1489,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_new`](../math.lm2#L38272):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
+math.spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
 ```
 
 **C implementation:** [tinyspline.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-459)
@@ -1576,7 +1576,7 @@ size_t TINYSPLINE_API ts_bspline_num_control_points ( const tsBSpline * spline )
 **Call shape [`ts_bspline_num_control_points`](../math.lm2#L38350):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_num_control_points(input_spline)
+math.spline\tinyspline\ts_bspline_num_control_points(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-190)
@@ -1608,7 +1608,7 @@ size_t TINYSPLINE_API ts_bspline_num_knots ( const tsBSpline * spline )
 **Call shape [`ts_bspline_num_knots`](../math.lm2#L38357):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_num_knots(input_spline)
+math.spline\tinyspline\ts_bspline_num_knots(input_spline)
 ```
 
 <a id="worked-capi_0e7bd610b395c7f5"></a>
@@ -1617,7 +1617,7 @@ math\spline\tinyspline\ts_bspline_num_knots(input_spline)
 Compare the result of `ts_bspline_num_knots` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t math\spline\tinyspline\ts_bspline_num_knots(spline)
+measured :size_t math.spline\tinyspline\ts_bspline_num_knots(spline)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -1652,7 +1652,7 @@ size_t TINYSPLINE_API ts_bspline_order ( const tsBSpline * spline )
 **Call shape [`ts_bspline_order`](../math.lm2#L38364):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_order(input_spline)
+math.spline\tinyspline\ts_bspline_order(input_spline)
 ```
 
 <a id="worked-capi_69578d70d1f9f4d1"></a>
@@ -1661,7 +1661,7 @@ math\spline\tinyspline\ts_bspline_order(input_spline)
 Compare the result of `ts_bspline_order` with a reference value `expected` of the same type.
 
 ```lm2
-observed :size_t math\spline\tinyspline\ts_bspline_order(spline)
+observed :size_t math.spline\tinyspline\ts_bspline_order(spline)
 matches :int (observed = expected)
 ```
 
@@ -1716,7 +1716,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_parse_json`](../math.lm2#L37224):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
+math.spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
 ```
 
 **C implementation:** [tinyspline.c:3074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3074)
@@ -1755,7 +1755,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_sample`](../math.lm2#L37524):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
+math.spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
 ```
 
 <details>
@@ -1806,7 +1806,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_save`](../math.lm2#L37261):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
+math.spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
 ```
 
 **C implementation:** [tinyspline.c:3096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3096)
@@ -1844,7 +1844,7 @@ If `index` is out of range.
 **Call shape [`ts_bspline_set_control_point_at`](../math.lm2#L38138):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
+math.spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
 ```
 
 <details>
@@ -1888,7 +1888,7 @@ On success.
 **Call shape [`ts_bspline_set_control_points`](../math.lm2#L38104):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
+math.spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
 ```
 
 <details>
@@ -1939,7 +1939,7 @@ If setting the knot at `index` results in a knot vector containing
 **Call shape [`ts_bspline_set_knot_at`](../math.lm2#L38158):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
+math.spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
 ```
 
 <details>
@@ -1985,7 +1985,7 @@ If there is a knot with multiplicity > order
 **Call shape [`ts_bspline_set_knots`](../math.lm2#L38120):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
+math.spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
 ```
 
 <details>
@@ -2078,7 +2078,7 @@ size_t TINYSPLINE_API ts_bspline_sof_control_points ( const tsBSpline * spline )
 **Call shape [`ts_bspline_sof_control_points`](../math.lm2#L38372):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_sof_control_points(input_spline)
+math.spline\tinyspline\ts_bspline_sof_control_points(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-196)
@@ -2111,7 +2111,7 @@ The size of the knot array of `spline.`
 **Call shape [`ts_bspline_sof_knots`](../math.lm2#L38380):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_sof_knots(input_spline)
+math.spline\tinyspline\ts_bspline_sof_knots(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-270)
@@ -2152,7 +2152,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_split`](../math.lm2#L37669):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
+math.spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
 ```
 
 **C implementation:** [tinyspline.c:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2239)
@@ -2195,7 +2195,7 @@ If memory allocation failed.
 **Call shape [`ts_bspline_sub_spline`](../math.lm2#L37789):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
+math.spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
 ```
 
 **C implementation:** [tinyspline.c:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1743)
@@ -2233,7 +2233,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_tension`](../math.lm2#L37689):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
+math.spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
 ```
 
 <details>
@@ -2323,7 +2323,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_to_beziers`](../math.lm2#L37454):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
+math.spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
 ```
 
 **C implementation:** [tinyspline.c:2306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2306)
@@ -2360,7 +2360,7 @@ If allocating memory failed.
 **Call shape [`ts_bspline_to_json`](../math.lm2#L37403):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
+math.spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
 ```
 
 **C implementation:** [tinyspline.c:3058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3058)
@@ -2392,7 +2392,7 @@ void TINYSPLINE_API ts_bspline_uniform_knot_seq ( const tsBSpline * spline , siz
 **Call shape [`ts_bspline_uniform_knot_seq`](../math.lm2#L37539):**
 
 ```lm2
-math\spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
+math.spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
 ```
 
 **C implementation:** [tinyspline.c:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1876)
@@ -2432,7 +2432,7 @@ If `num` is `0.`
 **Call shape [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L37941):**
 
 ```lm2
-math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
+math.spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
 ```
 
 <details>
@@ -2484,7 +2484,7 @@ If `num` is `0.`
 **Call shape [`ts_chord_lengths_length_to_knot`](../math.lm2#L37965):**
 
 ```lm2
-math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
+math.spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
 ```
 
 <details>
@@ -2540,7 +2540,7 @@ If `num` is `0.`
 **Call shape [`ts_chord_lengths_t_to_knot`](../math.lm2#L37989):**
 
 ```lm2
-math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
+math.spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
 ```
 
 <details>
@@ -2587,7 +2587,7 @@ If allocating memory failed.
 **Call shape [`ts_deboornet_copy`](../math.lm2#L37838):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
+math.spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
 ```
 
 <details>
@@ -2627,7 +2627,7 @@ size_t TINYSPLINE_API ts_deboornet_dimension ( const tsDeBoorNet * net )
 **Call shape [`ts_deboornet_dimension`](../math.lm2#L38417):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_dimension(input_net)
+math.spline\tinyspline\ts_deboornet_dimension(input_net)
 ```
 
 **C implementation:** [tinyspline.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-606)
@@ -2657,7 +2657,7 @@ void TINYSPLINE_API ts_deboornet_free ( tsDeBoorNet * net )
 **Call shape [`ts_deboornet_free`](../math.lm2#L38525):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_free(input_net)
+math.spline\tinyspline\ts_deboornet_free(input_net)
 ```
 
 **C implementation:** [tinyspline.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-730)
@@ -2689,7 +2689,7 @@ size_t TINYSPLINE_API ts_deboornet_index ( const tsDeBoorNet * net )
 **Call shape [`ts_deboornet_index`](../math.lm2#L38424):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_index(input_net)
+math.spline\tinyspline\ts_deboornet_index(input_net)
 ```
 
 **C implementation:** [tinyspline.c:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-588)
@@ -2719,7 +2719,7 @@ tsDeBoorNet TINYSPLINE_API ts_deboornet_init ( void )
 **Call shape [`ts_deboornet_init`](../math.lm2#L38293):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_init()
+math.spline\tinyspline\ts_deboornet_init()
 ```
 
 **C implementation:** [tinyspline.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-693)
@@ -2751,7 +2751,7 @@ tsReal TINYSPLINE_API ts_deboornet_knot ( const tsDeBoorNet * net )
 **Call shape [`ts_deboornet_knot`](../math.lm2#L38493):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_knot(input_net)
+math.spline\tinyspline\ts_deboornet_knot(input_net)
 ```
 
 **C implementation:** [tinyspline.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-582)
@@ -2783,7 +2783,7 @@ size_t TINYSPLINE_API ts_deboornet_len_points ( const tsDeBoorNet * net )
 **Call shape [`ts_deboornet_len_points`](../math.lm2#L38431):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_len_points(input_net)
+math.spline\tinyspline\ts_deboornet_len_points(input_net)
 ```
 
 <a id="worked-capi_bd316808e8f29b56"></a>
@@ -2792,7 +2792,7 @@ math\spline\tinyspline\ts_deboornet_len_points(input_net)
 Compare the result of `ts_deboornet_len_points` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t math\spline\tinyspline\ts_deboornet_len_points(net)
+measured :size_t math.spline\tinyspline\ts_deboornet_len_points(net)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -2827,7 +2827,7 @@ size_t TINYSPLINE_API ts_deboornet_len_result ( const tsDeBoorNet * net )
 **Call shape [`ts_deboornet_len_result`](../math.lm2#L38438):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_len_result(input_net)
+math.spline\tinyspline\ts_deboornet_len_result(input_net)
 ```
 
 <a id="worked-capi_82f91564951781e9"></a>
@@ -2836,7 +2836,7 @@ math\spline\tinyspline\ts_deboornet_len_result(input_net)
 Compare the result of `ts_deboornet_len_result` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t math\spline\tinyspline\ts_deboornet_len_result(net)
+measured :size_t math.spline\tinyspline\ts_deboornet_len_result(net)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -2870,7 +2870,7 @@ void TINYSPLINE_API ts_deboornet_move ( tsDeBoorNet * src , tsDeBoorNet * dest )
 **Call shape [`ts_deboornet_move`](../math.lm2#L38537):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_move(input_src input_dest)
+math.spline\tinyspline\ts_deboornet_move(input_src input_dest)
 ```
 
 **C implementation:** [tinyspline.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-752)
@@ -2902,7 +2902,7 @@ size_t TINYSPLINE_API ts_deboornet_multiplicity ( const tsDeBoorNet * net )
 **Call shape [`ts_deboornet_multiplicity`](../math.lm2#L38445):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_multiplicity(input_net)
+math.spline\tinyspline\ts_deboornet_multiplicity(input_net)
 ```
 
 **C implementation:** [tinyspline.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-594)
@@ -2935,7 +2935,7 @@ net.
 **Call shape [`ts_deboornet_num_insertions`](../math.lm2#L38452):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_num_insertions(input_net)
+math.spline\tinyspline\ts_deboornet_num_insertions(input_net)
 ```
 
 **C implementation:** [tinyspline.c:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-600)
@@ -2967,7 +2967,7 @@ size_t TINYSPLINE_API ts_deboornet_num_points ( const tsDeBoorNet * net )
 **Call shape [`ts_deboornet_num_points`](../math.lm2#L38459):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_num_points(input_net)
+math.spline\tinyspline\ts_deboornet_num_points(input_net)
 ```
 
 **C implementation:** [tinyspline.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-619)
@@ -2999,7 +2999,7 @@ size_t TINYSPLINE_API ts_deboornet_num_result ( const tsDeBoorNet * net )
 **Call shape [`ts_deboornet_num_result`](../math.lm2#L38466):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_num_result(input_net)
+math.spline\tinyspline\ts_deboornet_num_result(input_net)
 ```
 
 **C implementation:** [tinyspline.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-656)
@@ -3036,7 +3036,7 @@ If allocating memory failed.
 **Call shape [`ts_deboornet_points`](../math.lm2#L37806):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
+math.spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
 ```
 
 **C implementation:** [tinyspline.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-637)
@@ -3068,7 +3068,7 @@ const tsReal TINYSPLINE_API * ts_deboornet_points_ptr ( const tsDeBoorNet * net 
 **Call shape [`ts_deboornet_points_ptr`](../math.lm2#L38395):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_points_ptr(input_net)
+math.spline\tinyspline\ts_deboornet_points_ptr(input_net)
 ```
 
 **C implementation:** [tinyspline.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-631)
@@ -3105,7 +3105,7 @@ If allocating memory failed.
 **Call shape [`ts_deboornet_result`](../math.lm2#L37822):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
+math.spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
 ```
 
 **C implementation:** [tinyspline.c:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-674)
@@ -3137,7 +3137,7 @@ const tsReal TINYSPLINE_API * ts_deboornet_result_ptr ( const tsDeBoorNet * net 
 **Call shape [`ts_deboornet_result_ptr`](../math.lm2#L38405):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_result_ptr(input_net)
+math.spline\tinyspline\ts_deboornet_result_ptr(input_net)
 ```
 
 **C implementation:** [tinyspline.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-668)
@@ -3169,7 +3169,7 @@ size_t TINYSPLINE_API ts_deboornet_sof_points ( const tsDeBoorNet * net )
 **Call shape [`ts_deboornet_sof_points`](../math.lm2#L38474):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_sof_points(input_net)
+math.spline\tinyspline\ts_deboornet_sof_points(input_net)
 ```
 
 **C implementation:** [tinyspline.c:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-625)
@@ -3202,7 +3202,7 @@ The size of the result array of `net.`
 **Call shape [`ts_deboornet_sof_result`](../math.lm2#L38482):**
 
 ```lm2
-math\spline\tinyspline\ts_deboornet_sof_result(input_net)
+math.spline\tinyspline\ts_deboornet_sof_result(input_net)
 ```
 
 **C implementation:** [tinyspline.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-662)
@@ -3236,7 +3236,7 @@ tsReal TINYSPLINE_API ts_distance ( const tsReal * x , const tsReal * y , size_t
 **Call shape [`ts_distance`](../math.lm2#L37886):**
 
 ```lm2
-math\spline\tinyspline\ts_distance(input_x input_y input_dim)
+math.spline\tinyspline\ts_distance(input_x input_y input_dim)
 ```
 
 **C implementation:** [tinyspline.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3466)
@@ -3272,7 +3272,7 @@ If `x` and `y` are not equal.
 **Call shape [`ts_knots_equal`](../math.lm2#L38551):**
 
 ```lm2
-math\spline\tinyspline\ts_knots_equal(input_x input_y)
+math.spline\tinyspline\ts_knots_equal(input_x input_y)
 ```
 
 <a id="worked-capi_469ec2746db6e862"></a>
@@ -3282,7 +3282,7 @@ Compare the result of `ts_knots_equal` with a reference value `expected` of the 
 
 ```lm2
 int:
-    observed := math\spline\tinyspline\ts_knots_equal(x y)
+    observed := math.spline\tinyspline\ts_knots_equal(x y)
     matches := observed = expected
 ```
 
@@ -3317,7 +3317,7 @@ void TINYSPLINE_API ts_vec2_init ( tsReal * out , tsReal x , tsReal y )
 **Call shape [`ts_vec2_init`](../math.lm2#L38221):**
 
 ```lm2
-math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
+math.spline\tinyspline\ts_vec2_init(input_out input_x input_y)
 ```
 
 <details>
@@ -3358,7 +3358,7 @@ void TINYSPLINE_API ts_vec2_set ( tsReal * out , const tsReal * x , size_t dim )
 **Call shape [`ts_vec2_set`](../math.lm2#L38174):**
 
 ```lm2
-math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
+math.spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
 ```
 
 <details>
@@ -3399,7 +3399,7 @@ void TINYSPLINE_API ts_vec3_cross ( const tsReal * x , const tsReal * y , tsReal
 **Call shape [`ts_vec3_cross`](../math.lm2#L37851):**
 
 ```lm2
-math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
+math.spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
 ```
 
 <details>
@@ -3439,7 +3439,7 @@ void TINYSPLINE_API ts_vec3_init ( tsReal * out , tsReal x , tsReal y , tsReal z
 **Call shape [`ts_vec3_init`](../math.lm2#L38235):**
 
 ```lm2
-math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
+math.spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
 ```
 
 <details>
@@ -3480,7 +3480,7 @@ void TINYSPLINE_API ts_vec3_set ( tsReal * out , const tsReal * x , size_t dim )
 **Call shape [`ts_vec3_set`](../math.lm2#L38184):**
 
 ```lm2
-math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
+math.spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
 ```
 
 <details>
@@ -3523,7 +3523,7 @@ void TINYSPLINE_API ts_vec4_init ( tsReal * out , tsReal x , tsReal y , tsReal z
 **Call shape [`ts_vec4_init`](../math.lm2#L38250):**
 
 ```lm2
-math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
+math.spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
 ```
 
 <details>
@@ -3564,7 +3564,7 @@ void TINYSPLINE_API ts_vec4_set ( tsReal * out , const tsReal * x , size_t dim )
 **Call shape [`ts_vec4_set`](../math.lm2#L38194):**
 
 ```lm2
-math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
+math.spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
 ```
 
 <details>
@@ -3606,7 +3606,7 @@ void TINYSPLINE_API ts_vec_add ( const tsReal * x , const tsReal * y , size_t di
 **Call shape [`ts_vec_add`](../math.lm2#L37910):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
+math.spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
 ```
 
 **C implementation:** [tinyspline.c:3214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3214)
@@ -3641,7 +3641,7 @@ tsReal TINYSPLINE_API ts_vec_angle ( const tsReal * x , const tsReal * y , tsRea
 **Call shape [`ts_vec_angle`](../math.lm2#L37871):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
+math.spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
 ```
 
 <details>
@@ -3685,7 +3685,7 @@ tsReal TINYSPLINE_API ts_vec_dot ( const tsReal * x , const tsReal * y , size_t 
 **Call shape [`ts_vec_dot`](../math.lm2#L37895):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
+math.spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
 ```
 
 <a id="worked-capi_ad6807bb3254aaed"></a>
@@ -3695,12 +3695,12 @@ Collect the inputs of `ts_vec_dot` in one method description.
 
 ```lm2
 ReadTsVecDot:
-    const: x :@math\spline\tinyspline\tsReal
-    const: y :@math\spline\tinyspline\tsReal
+    const: x :@math.spline\tinyspline\tsReal
+    const: y :@math.spline\tinyspline\tsReal
     dim :size_t
-    return: math\spline\tinyspline\tsReal
+    return: math.spline\tinyspline\tsReal
     run:
-        return: math\spline\tinyspline\ts_vec_dot(x y dim)
+        return: math.spline\tinyspline\ts_vec_dot(x y dim)
 ```
 
 Calling `run` yields a `tsReal` value that another method of the same input type can receive.
@@ -3744,7 +3744,7 @@ tsReal TINYSPLINE_API ts_vec_mag ( const tsReal * x , size_t dim )
 **Call shape [`ts_vec_mag`](../math.lm2#L38002):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_mag(input_x input_dim)
+math.spline\tinyspline\ts_vec_mag(input_x input_dim)
 ```
 
 <details>
@@ -3786,7 +3786,7 @@ void TINYSPLINE_API ts_vec_mul ( const tsReal * x , size_t dim , tsReal val , ts
 **Call shape [`ts_vec_mul`](../math.lm2#L38088):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
+math.spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
 ```
 
 **C implementation:** [tinyspline.c:3318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3318)
@@ -3818,7 +3818,7 @@ void TINYSPLINE_API ts_vec_norm ( const tsReal * x , size_t dim , tsReal * out )
 **Call shape [`ts_vec_norm`](../math.lm2#L38016):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
+math.spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
 ```
 
 <details>
@@ -3861,7 +3861,7 @@ void TINYSPLINE_API ts_vec_sub ( const tsReal * x , const tsReal * y , size_t di
 **Call shape [`ts_vec_sub`](../math.lm2#L37919):**
 
 ```lm2
-math\spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
+math.spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
 ```
 
 **C implementation:** [tinyspline.c:3225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3225)

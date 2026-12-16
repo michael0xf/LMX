@@ -6,7 +6,7 @@ Shaders, programs and uniforms — the SDL 3 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\gpu`.
+Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 | `source`, `string`, `strings`, `count`, `length`, `binary`, `binaryFormat` | Source-string array and lengths, or binary code with length/format. ShaderSource count counts strings; ShaderBinary count counts shader objects. |
 | `n`, `id`, `index`, `name`, `namelen`, `path`, `programInterface`, `propCount`, `props`, `params`, `bufSize`, `maxLength` | Object count/index, resource name and length, or interface and requested property list. bufSize/maxLength bounds the output array. |
 
-- [`image\gpu\CreateGPUShader`](../../docs/core_catalog/bindings/image.lm2#L44174)
+- [`image.gpu\CreateGPUShader`](../../docs/core_catalog/bindings/image.lm2#L44174)
 
   Creates a shader to be used when creating a graphics pipeline.
 
@@ -40,7 +40,7 @@ A shader describes one processing stage; a program combines stages. Uniforms car
   **Call shape [`SDL_CreateGPUShader`](../../docs/core_catalog/bindings/image.lm2#L44174):**
 
   ```lm2
-  image\gpu\sdl\CreateGPUShader(input_device input_createinfo)
+  image.gpu\sdl\CreateGPUShader(input_device input_createinfo)
   ```
 
   <a id="worked-capi_82e0d8f475065ce9"></a>
@@ -49,7 +49,7 @@ A shader describes one processing stage; a program combines stages. Uniforms car
   Save the address returned by `CreateGPUShader` and check it before accessing the data.
 
   ```lm2
-  address :@image\gpu\sdl\SDL_GPUShader image\gpu\sdl\CreateGPUShader(device createinfo)
+  address :@image.gpu\sdl\SDL_GPUShader image.gpu\sdl\CreateGPUShader(device createinfo)
   hasAddress :int (address != 0)
   ```
 
@@ -135,14 +135,14 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\ReleaseGPUShader`](../../docs/core_catalog/bindings/image.lm2#L43931)
+- [`image.gpu\ReleaseGPUShader`](../../docs/core_catalog/bindings/image.lm2#L43931)
 
   Frees the given shader as soon as it is safe to do so.
 
   **Call shape [`SDL_ReleaseGPUShader`](../../docs/core_catalog/bindings/image.lm2#L43931):**
 
   ```lm2
-  image\gpu\sdl\ReleaseGPUShader(input_device input_shader)
+  image.gpu\sdl\ReleaseGPUShader(input_device input_shader)
   ```
 
   <details>
@@ -164,12 +164,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCompileShader`](../../docs/core_catalog/bindings/image.lm2#L9656)
+- [`image.gpu\glCompileShader`](../../docs/core_catalog/bindings/image.lm2#L9656)
 
   **Call shape [`glCompileShader`](../../docs/core_catalog/bindings/image.lm2#L9656):**
 
   ```lm2
-  image\gpu\sdl\glCompileShader(input_shader)
+  image.gpu\sdl\glCompileShader(input_shader)
   ```
 
   Source: [SDL_opengl_glext.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1047) · [LMX adapter: image.lm2:9651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9651) · [glCompileShader.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCompileShader.xml)
@@ -180,12 +180,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCompileShaderARB`](../../docs/core_catalog/bindings/image.lm2#L7667)
+- [`image.gpu\glCompileShaderARB`](../../docs/core_catalog/bindings/image.lm2#L7667)
 
   **Call shape [`glCompileShaderARB`](../../docs/core_catalog/bindings/image.lm2#L7667):**
 
   ```lm2
-  image\gpu\sdl\glCompileShaderARB(input_shaderObj)
+  image.gpu\sdl\glCompileShaderARB(input_shaderObj)
   ```
 
   Source: [SDL_opengl_glext.h:4455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4455) · [LMX adapter: image.lm2:7662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7662) · [gl.xml:9394](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L9394)
@@ -196,12 +196,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCompileShaderIncludeARB`](../../docs/core_catalog/bindings/image.lm2#L39406)
+- [`image.gpu\glCompileShaderIncludeARB`](../../docs/core_catalog/bindings/image.lm2#L39406)
 
   **Call shape [`glCompileShaderIncludeARB`](../../docs/core_catalog/bindings/image.lm2#L39406):**
 
   ```lm2
-  image\gpu\sdl\glCompileShaderIncludeARB(input_shader input_count input_path input_length)
+  image.gpu\sdl\glCompileShaderIncludeARB(input_shader input_count input_path input_length)
   ```
 
   Source: [SDL_opengl_glext.h:4543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4543) · [LMX adapter: image.lm2:39395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39395) · [gl.xml:9399](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L9399)
@@ -212,12 +212,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateProgram`](../../docs/core_catalog/bindings/image.lm2#L45989)
+- [`image.gpu\glCreateProgram`](../../docs/core_catalog/bindings/image.lm2#L45989)
 
   **Call shape [`glCreateProgram`](../../docs/core_catalog/bindings/image.lm2#L45989):**
 
   ```lm2
-  image\gpu\sdl\glCreateProgram()
+  image.gpu\sdl\glCreateProgram()
   ```
 
   Source: [SDL_opengl_glext.h:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1048) · [LMX adapter: image.lm2:45984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45984)
@@ -228,12 +228,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L45973)
+- [`image.gpu\glCreateProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L45973)
 
   **Call shape [`glCreateProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L45973):**
 
   ```lm2
-  image\gpu\sdl\glCreateProgramObjectARB()
+  image.gpu\sdl\glCreateProgramObjectARB()
   ```
 
   Source: [SDL_opengl_glext.h:4456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4456) · [LMX adapter: image.lm2:45968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45968)
@@ -244,12 +244,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L29007)
+- [`image.gpu\glCreateProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L29007)
 
   **Call shape [`glCreateProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L29007):**
 
   ```lm2
-  image\gpu\sdl\glCreateProgramPipelines(input_n input_pipelines)
+  image.gpu\sdl\glCreateProgramPipelines(input_n input_pipelines)
   ```
 
   Source: [SDL_opengl_glext.h:3109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3109) · [LMX adapter: image.lm2:29000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29000) · [glCreateProgramPipelines.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateProgramPipelines.xml)
@@ -260,12 +260,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateShader`](../../docs/core_catalog/bindings/image.lm2#L6340)
+- [`image.gpu\glCreateShader`](../../docs/core_catalog/bindings/image.lm2#L6340)
 
   **Call shape [`glCreateShader`](../../docs/core_catalog/bindings/image.lm2#L6340):**
 
   ```lm2
-  image\gpu\sdl\glCreateShader(input_type)
+  image.gpu\sdl\glCreateShader(input_type)
   ```
 
   Source: [SDL_opengl_glext.h:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1049) · [LMX adapter: image.lm2:6334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6334) · [glCreateShader.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateShader.xml)
@@ -276,12 +276,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateShaderObjectARB`](../../docs/core_catalog/bindings/image.lm2#L6046)
+- [`image.gpu\glCreateShaderObjectARB`](../../docs/core_catalog/bindings/image.lm2#L6046)
 
   **Call shape [`glCreateShaderObjectARB`](../../docs/core_catalog/bindings/image.lm2#L6046):**
 
   ```lm2
-  image\gpu\sdl\glCreateShaderObjectARB(input_shaderType)
+  image.gpu\sdl\glCreateShaderObjectARB(input_shaderType)
   ```
 
   Source: [SDL_opengl_glext.h:4453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4453) · [LMX adapter: image.lm2:6039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6039) · [glCreateShader.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateShader.xml)
@@ -292,12 +292,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L24924)
+- [`image.gpu\glCreateShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L24924)
 
   **Call shape [`glCreateShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L24924):**
 
   ```lm2
-  image\gpu\sdl\glCreateShaderProgramEXT(input_type input_string)
+  image.gpu\sdl\glCreateShaderProgramEXT(input_type input_string)
   ```
 
   Source: [SDL_opengl_glext.h:8435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8435) · [LMX adapter: image.lm2:24917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24917) · [gl.xml:10505](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10505)
@@ -308,12 +308,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateShaderProgramv`](../../docs/core_catalog/bindings/image.lm2#L21837)
+- [`image.gpu\glCreateShaderProgramv`](../../docs/core_catalog/bindings/image.lm2#L21837)
 
   **Call shape [`glCreateShaderProgramv`](../../docs/core_catalog/bindings/image.lm2#L21837):**
 
   ```lm2
-  image\gpu\sdl\glCreateShaderProgramv(input_type input_count input_strings)
+  image.gpu\sdl\glCreateShaderProgramv(input_type input_count input_strings)
   ```
 
   Source: [SDL_opengl_glext.h:2240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2240) · [LMX adapter: image.lm2:21828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21828) · [gl.xml:10510](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10510)
@@ -324,12 +324,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateShaderProgramvEXT`](../../docs/core_catalog/bindings/image.lm2#L22051)
+- [`image.gpu\glCreateShaderProgramvEXT`](../../docs/core_catalog/bindings/image.lm2#L22051)
 
   **Call shape [`glCreateShaderProgramvEXT`](../../docs/core_catalog/bindings/image.lm2#L22051):**
 
   ```lm2
-  image\gpu\sdl\glCreateShaderProgramvEXT(input_type input_count input_strings)
+  image.gpu\sdl\glCreateShaderProgramvEXT(input_type input_count input_strings)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1904) · [LMX adapter: image.lm2:22041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22041) · [EXT_separate_shader_objects.gles.txt:368](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/extensions/EXT/EXT_separate_shader_objects.gles.txt#L368)
@@ -340,12 +340,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L8967)
+- [`image.gpu\glDeleteFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L8967)
 
   **Call shape [`glDeleteFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L8967):**
 
   ```lm2
-  image\gpu\sdl\glDeleteFragmentShaderATI(input_id)
+  image.gpu\sdl\glDeleteFragmentShaderATI(input_id)
   ```
 
   Source: [SDL_opengl_glext.h:6506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6506) · [LMX adapter: image.lm2:8942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8942) · [gl.xml:10742](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10742)
@@ -356,12 +356,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L28178)
+- [`image.gpu\glDeleteNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L28178)
 
   **Call shape [`glDeleteNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L28178):**
 
   ```lm2
-  image\gpu\sdl\glDeleteNamedStringARB(input_namelen input_name)
+  image.gpu\sdl\glDeleteNamedStringARB(input_namelen input_name)
   ```
 
   Source: [SDL_opengl_glext.h:4542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4542) · [LMX adapter: image.lm2:28171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28171) · [gl.xml:10775](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10775)
@@ -372,12 +372,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7639)
+- [`image.gpu\glDeleteObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7639)
 
   **Call shape [`glDeleteObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7639):**
 
   ```lm2
-  image\gpu\sdl\glDeleteObjectARB(input_obj)
+  image.gpu\sdl\glDeleteObjectARB(input_obj)
   ```
 
   Source: [SDL_opengl_glext.h:4450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4450) · [LMX adapter: image.lm2:7634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7634) · [gl.xml:10786](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10786)
@@ -388,12 +388,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteProgram`](../../docs/core_catalog/bindings/image.lm2#L9431)
+- [`image.gpu\glDeleteProgram`](../../docs/core_catalog/bindings/image.lm2#L9431)
 
   **Call shape [`glDeleteProgram`](../../docs/core_catalog/bindings/image.lm2#L9431):**
 
   ```lm2
-  image\gpu\sdl\glDeleteProgram(input_program)
+  image.gpu\sdl\glDeleteProgram(input_program)
   ```
 
   Source: [SDL_opengl_glext.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1050) · [LMX adapter: image.lm2:9421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9421) · [glDeleteProgram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteProgram.xml)
@@ -404,12 +404,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L29440)
+- [`image.gpu\glDeleteProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L29440)
 
   **Call shape [`glDeleteProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L29440):**
 
   ```lm2
-  image\gpu\sdl\glDeleteProgramPipelines(input_n input_pipelines)
+  image.gpu\sdl\glDeleteProgramPipelines(input_n input_pipelines)
   ```
 
   Source: [SDL_opengl_glext.h:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2242) · [LMX adapter: image.lm2:29433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29433) · [glDeleteProgramPipelines.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteProgramPipelines.xml)
@@ -420,12 +420,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L29451)
+- [`image.gpu\glDeleteProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L29451)
 
   **Call shape [`glDeleteProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L29451):**
 
   ```lm2
-  image\gpu\sdl\glDeleteProgramPipelinesEXT(input_n input_pipelines)
+  image.gpu\sdl\glDeleteProgramPipelinesEXT(input_n input_pipelines)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1905) · [LMX adapter: image.lm2:29444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29444) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -436,12 +436,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L29462)
+- [`image.gpu\glDeleteProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L29462)
 
   **Call shape [`glDeleteProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L29462):**
 
   ```lm2
-  image\gpu\sdl\glDeleteProgramsARB(input_n input_programs)
+  image.gpu\sdl\glDeleteProgramsARB(input_n input_programs)
   ```
 
   Source: [SDL_opengl_glext.h:3579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3579) · [LMX adapter: image.lm2:29455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29455) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -452,12 +452,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29468)
+- [`image.gpu\glDeleteProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29468)
 
   **Call shape [`glDeleteProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29468):**
 
   ```lm2
-  image\gpu\sdl\glDeleteProgramsNV(input_n input_programs)
+  image.gpu\sdl\glDeleteProgramsNV(input_n input_programs)
   ```
 
   Source: [SDL_opengl_glext.h:12084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12084) · [LMX adapter: image.lm2:29455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29455) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -468,12 +468,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteShader`](../../docs/core_catalog/bindings/image.lm2#L9661)
+- [`image.gpu\glDeleteShader`](../../docs/core_catalog/bindings/image.lm2#L9661)
 
   **Call shape [`glDeleteShader`](../../docs/core_catalog/bindings/image.lm2#L9661):**
 
   ```lm2
-  image\gpu\sdl\glDeleteShader(input_shader)
+  image.gpu\sdl\glDeleteShader(input_shader)
   ```
 
   Source: [SDL_opengl_glext.h:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1051) · [LMX adapter: image.lm2:9651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9651) · [glDeleteShader.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteShader.xml)
@@ -484,12 +484,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L8972)
+- [`image.gpu\glDeleteVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L8972)
 
   **Call shape [`glDeleteVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L8972):**
 
   ```lm2
-  image\gpu\sdl\glDeleteVertexShaderEXT(input_id)
+  image.gpu\sdl\glDeleteVertexShaderEXT(input_id)
   ```
 
   Source: [SDL_opengl_glext.h:9289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9289) · [LMX adapter: image.lm2:8942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8942) · [gl.xml:10947](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10947)
@@ -500,12 +500,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glExtGetProgramBinarySourceQCOM`](../../docs/core_catalog/bindings/image.lm2#L33467)
+- [`image.gpu\glExtGetProgramBinarySourceQCOM`](../../docs/core_catalog/bindings/image.lm2#L33467)
 
   **Call shape [`glExtGetProgramBinarySourceQCOM`](../../docs/core_catalog/bindings/image.lm2#L33467):**
 
   ```lm2
-  image\gpu\sdl\glExtGetProgramBinarySourceQCOM(input_program input_shadertype input_source input_length)
+  image.gpu\sdl\glExtGetProgramBinarySourceQCOM(input_program input_shadertype input_source input_length)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3879) · [LMX adapter: image.lm2:33456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33456) · [gl.xml:12050](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12050)
@@ -516,12 +516,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glExtIsProgramBinaryQCOM`](../../docs/core_catalog/bindings/image.lm2#L9456)
+- [`image.gpu\glExtIsProgramBinaryQCOM`](../../docs/core_catalog/bindings/image.lm2#L9456)
 
   **Call shape [`glExtIsProgramBinaryQCOM`](../../docs/core_catalog/bindings/image.lm2#L9456):**
 
   ```lm2
-  image\gpu\sdl\glExtIsProgramBinaryQCOM(input_program)
+  image.gpu\sdl\glExtIsProgramBinaryQCOM(input_program)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3878) · [LMX adapter: image.lm2:9451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9451) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -532,12 +532,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L39316)
+- [`image.gpu\glGetProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L39316)
 
   **Call shape [`glGetProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L39316):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramBinary(input_program input_bufSize input_length input_binaryFormat input_binary)
+  image.gpu\sdl\glGetProgramBinary(input_program input_bufSize input_length input_binaryFormat input_binary)
   ```
 
   Source: [SDL_opengl_glext.h:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2235) · [LMX adapter: image.lm2:39302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39302) · [glGetProgramBinary.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetProgramBinary.xml)
@@ -548,12 +548,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L39334)
+- [`image.gpu\glGetProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L39334)
 
   **Call shape [`glGetProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L39334):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramBinaryOES(input_program input_bufSize input_length input_binaryFormat input_binary)
+  image.gpu\sdl\glGetProgramBinaryOES(input_program input_bufSize input_length input_binaryFormat input_binary)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-408) · [LMX adapter: image.lm2:39320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39320) · [glGetProgramBinary.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetProgramBinary.xml)
@@ -564,12 +564,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramResourceIndex`](../../docs/core_catalog/bindings/image.lm2#L34570)
+- [`image.gpu\glGetProgramResourceIndex`](../../docs/core_catalog/bindings/image.lm2#L34570)
 
   **Call shape [`glGetProgramResourceIndex`](../../docs/core_catalog/bindings/image.lm2#L34570):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramResourceIndex(input_program input_programInterface input_name)
+  image.gpu\sdl\glGetProgramResourceIndex(input_program input_programInterface input_name)
   ```
 
   Source: [SDL_opengl_glext.h:2786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2786) · [LMX adapter: image.lm2:34561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34561) · [gl.xml:14968](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14968)
@@ -580,12 +580,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramResourceLocation`](../../docs/core_catalog/bindings/image.lm2#L34550)
+- [`image.gpu\glGetProgramResourceLocation`](../../docs/core_catalog/bindings/image.lm2#L34550)
 
   **Call shape [`glGetProgramResourceLocation`](../../docs/core_catalog/bindings/image.lm2#L34550):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramResourceLocation(input_program input_programInterface input_name)
+  image.gpu\sdl\glGetProgramResourceLocation(input_program input_programInterface input_name)
   ```
 
   Source: [SDL_opengl_glext.h:2789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2789) · [LMX adapter: image.lm2:34541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34541) · [gl.xml:14974](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14974)
@@ -596,12 +596,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramResourceLocationIndex`](../../docs/core_catalog/bindings/image.lm2#L34557)
+- [`image.gpu\glGetProgramResourceLocationIndex`](../../docs/core_catalog/bindings/image.lm2#L34557)
 
   **Call shape [`glGetProgramResourceLocationIndex`](../../docs/core_catalog/bindings/image.lm2#L34557):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramResourceLocationIndex(input_program input_programInterface input_name)
+  image.gpu\sdl\glGetProgramResourceLocationIndex(input_program input_programInterface input_name)
   ```
 
   Source: [SDL_opengl_glext.h:2790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2790) · [LMX adapter: image.lm2:34541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34541) · [gl.xml:14980](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14980)
@@ -612,12 +612,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramResourceLocationIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L34583)
+- [`image.gpu\glGetProgramResourceLocationIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L34583)
 
   **Call shape [`glGetProgramResourceLocationIndexEXT`](../../docs/core_catalog/bindings/image.lm2#L34583):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramResourceLocationIndexEXT(input_program input_programInterface input_name)
+  image.gpu\sdl\glGetProgramResourceLocationIndexEXT(input_program input_programInterface input_name)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1136) · [LMX adapter: image.lm2:34574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34574) · [gl.xml:14986](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14986)
@@ -628,12 +628,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramResourceName`](../../docs/core_catalog/bindings/image.lm2#L32909)
+- [`image.gpu\glGetProgramResourceName`](../../docs/core_catalog/bindings/image.lm2#L32909)
 
   **Call shape [`glGetProgramResourceName`](../../docs/core_catalog/bindings/image.lm2#L32909):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramResourceName(input_program input_programInterface input_index input_bufSize input_length input_name)
+  image.gpu\sdl\glGetProgramResourceName(input_program input_programInterface input_index input_bufSize input_length input_name)
   ```
 
   Source: [SDL_opengl_glext.h:2787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2787) · [LMX adapter: image.lm2:32894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32894) · [gl.xml:14992](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14992)
@@ -644,12 +644,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramResourcefvNV`](../../docs/core_catalog/bindings/image.lm2#L32968)
+- [`image.gpu\glGetProgramResourcefvNV`](../../docs/core_catalog/bindings/image.lm2#L32968)
 
   **Call shape [`glGetProgramResourcefvNV`](../../docs/core_catalog/bindings/image.lm2#L32968):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramResourcefvNV(input_program input_programInterface input_index input_propCount input_props input_count input_length input_params)
+  image.gpu\sdl\glGetProgramResourcefvNV(input_program input_programInterface input_index input_propCount input_props input_count input_length input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11102) · [LMX adapter: image.lm2:32949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32949) · [gl.xml:15001](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15001)
@@ -660,12 +660,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramResourceiv`](../../docs/core_catalog/bindings/image.lm2#L32993)
+- [`image.gpu\glGetProgramResourceiv`](../../docs/core_catalog/bindings/image.lm2#L32993)
 
   **Call shape [`glGetProgramResourceiv`](../../docs/core_catalog/bindings/image.lm2#L32993):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramResourceiv(input_program input_programInterface input_index input_propCount input_props input_count input_length input_params)
+  image.gpu\sdl\glGetProgramResourceiv(input_program input_programInterface input_index input_propCount input_props input_count input_length input_params)
   ```
 
   Source: [SDL_opengl_glext.h:2788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2788) · [LMX adapter: image.lm2:32973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32973) · [gl.xml:15012](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15012)
@@ -676,12 +676,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetShaderSource`](../../docs/core_catalog/bindings/image.lm2#L39282)
+- [`image.gpu\glGetShaderSource`](../../docs/core_catalog/bindings/image.lm2#L39282)
 
   **Call shape [`glGetShaderSource`](../../docs/core_catalog/bindings/image.lm2#L39282):**
 
   ```lm2
-  image\gpu\sdl\glGetShaderSource(input_shader input_bufSize input_length input_source)
+  image.gpu\sdl\glGetShaderSource(input_shader input_bufSize input_length input_source)
   ```
 
   Source: [SDL_opengl_glext.h:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1063) · [LMX adapter: image.lm2:39271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39271) · [glGetShaderSource.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetShaderSource.xml)
@@ -692,12 +692,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L26181)
+- [`image.gpu\glGetShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L26181)
 
   **Call shape [`glGetShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L26181):**
 
   ```lm2
-  image\gpu\sdl\glGetShaderSourceARB(input_obj input_maxLength input_length input_source)
+  image.gpu\sdl\glGetShaderSourceARB(input_obj input_maxLength input_length input_source)
   ```
 
   Source: [SDL_opengl_glext.h:4488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4488) · [LMX adapter: image.lm2:26170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26170) · [gl.xml:15321](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15321)
@@ -708,12 +708,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetTranslatedShaderSourceANGLE`](../../docs/core_catalog/bindings/image.lm2#L39297)
+- [`image.gpu\glGetTranslatedShaderSourceANGLE`](../../docs/core_catalog/bindings/image.lm2#L39297)
 
   **Call shape [`glGetTranslatedShaderSourceANGLE`](../../docs/core_catalog/bindings/image.lm2#L39297):**
 
   ```lm2
-  image\gpu\sdl\glGetTranslatedShaderSourceANGLE(input_shader input_bufSize input_length input_source)
+  image.gpu\sdl\glGetTranslatedShaderSourceANGLE(input_shader input_bufSize input_length input_source)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-932) · [LMX adapter: image.lm2:39286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39286) · [gl.xml:15793](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15793)
@@ -724,12 +724,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMaxShaderCompilerThreadsARB`](../../docs/core_catalog/bindings/image.lm2#L8809)
+- [`image.gpu\glMaxShaderCompilerThreadsARB`](../../docs/core_catalog/bindings/image.lm2#L8809)
 
   **Call shape [`glMaxShaderCompilerThreadsARB`](../../docs/core_catalog/bindings/image.lm2#L8809):**
 
   ```lm2
-  image\gpu\sdl\glMaxShaderCompilerThreadsARB(input_count)
+  image.gpu\sdl\glMaxShaderCompilerThreadsARB(input_count)
   ```
 
   Source: [SDL_opengl_glext.h:4159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4159) · [LMX adapter: image.lm2:8804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8804) · [gl.xml:17969](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17969)
@@ -740,12 +740,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMaxShaderCompilerThreadsKHR`](../../docs/core_catalog/bindings/image.lm2#L8814)
+- [`image.gpu\glMaxShaderCompilerThreadsKHR`](../../docs/core_catalog/bindings/image.lm2#L8814)
 
   **Call shape [`glMaxShaderCompilerThreadsKHR`](../../docs/core_catalog/bindings/image.lm2#L8814):**
 
   ```lm2
-  image\gpu\sdl\glMaxShaderCompilerThreadsKHR(input_count)
+  image.gpu\sdl\glMaxShaderCompilerThreadsKHR(input_count)
   ```
 
   Source: [SDL_opengl_glext.h:5284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5284) · [LMX adapter: image.lm2:8804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8804) · [gl.xml:17965](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17965)
@@ -756,12 +756,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L33409)
+- [`image.gpu\glProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L33409)
 
   **Call shape [`glProgramBinary`](../../docs/core_catalog/bindings/image.lm2#L33409):**
 
   ```lm2
-  image\gpu\sdl\glProgramBinary(input_program input_binaryFormat input_binary input_length)
+  image.gpu\sdl\glProgramBinary(input_program input_binaryFormat input_binary input_length)
   ```
 
   Source: [SDL_opengl_glext.h:2236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2236) · [LMX adapter: image.lm2:33398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33398) · [glProgramBinary.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramBinary.xml)
@@ -772,12 +772,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L33393)
+- [`image.gpu\glProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L33393)
 
   **Call shape [`glProgramBinaryOES`](../../docs/core_catalog/bindings/image.lm2#L33393):**
 
   ```lm2
-  image\gpu\sdl\glProgramBinaryOES(input_program input_binaryFormat input_binary input_length)
+  image.gpu\sdl\glProgramBinaryOES(input_program input_binaryFormat input_binary input_length)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-409) · [LMX adapter: image.lm2:33382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33382) · [glProgramBinary.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramBinary.xml)
@@ -804,7 +804,7 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 | `dst`, `dstMask`, `dstMod`, `color`, `colorNumber`, `slot_index` | Destination register and write mask/modifier, color-constant index or resource slot. |
 | `data`, `state`, `value`, `values`, `pname`, `params`, `id`, `name`, `length`, `range`, `bufSize`, `maxCount`, `maxLength` | Parameter/state data and program-query outputs. length/size/range describe the result; bufSize/maxCount/maxLength bounds output storage. |
 
-- [`image\gpu\SetGPURenderStateFragmentUniforms`](../../docs/core_catalog/bindings/image.lm2#L44444)
+- [`image.gpu\SetGPURenderStateFragmentUniforms`](../../docs/core_catalog/bindings/image.lm2#L44444)
 
   Set fragment shader uniform variables in a custom GPU render state.
 
@@ -814,7 +814,7 @@ A shader describes one processing stage; a program combines stages. Uniforms car
   **Call shape [`SDL_SetGPURenderStateFragmentUniforms`](../../docs/core_catalog/bindings/image.lm2#L44444):**
 
   ```lm2
-  image\gpu\sdl\SetGPURenderStateFragmentUniforms(input_state input_slot_index input_data input_length)
+  image.gpu\sdl\SetGPURenderStateFragmentUniforms(input_state input_slot_index input_data input_length)
   ```
 
   <a id="worked-capi_d783f9c6f9e77727"></a>
@@ -824,7 +824,7 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sdl\SetGPURenderStateFragmentUniforms(state slot_index data length)
+  flag :native_bool image.gpu\sdl\SetGPURenderStateFragmentUniforms(state slot_index data length)
   if: flag
       matches += 1
   ```
@@ -854,12 +854,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glActiveProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L9426)
+- [`image.gpu\glActiveProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L9426)
 
   **Call shape [`glActiveProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L9426):**
 
   ```lm2
-  image\gpu\sdl\glActiveProgramEXT(input_program)
+  image.gpu\sdl\glActiveProgramEXT(input_program)
   ```
 
   Source: [SDL_opengl_glext.h:8434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8434) · [LMX adapter: image.lm2:9421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9421) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -870,12 +870,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glActiveShaderProgram`](../../docs/core_catalog/bindings/image.lm2#L9320)
+- [`image.gpu\glActiveShaderProgram`](../../docs/core_catalog/bindings/image.lm2#L9320)
 
   **Call shape [`glActiveShaderProgram`](../../docs/core_catalog/bindings/image.lm2#L9320):**
 
   ```lm2
-  image\gpu\sdl\glActiveShaderProgram(input_pipeline input_program)
+  image.gpu\sdl\glActiveShaderProgram(input_pipeline input_program)
   ```
 
   Source: [SDL_opengl_glext.h:2239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2239) · [LMX adapter: image.lm2:9314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9314) · [glActiveShaderProgram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glActiveShaderProgram.xml)
@@ -886,12 +886,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glActiveShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L9330)
+- [`image.gpu\glActiveShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L9330)
 
   **Call shape [`glActiveShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L9330):**
 
   ```lm2
-  image\gpu\sdl\glActiveShaderProgramEXT(input_pipeline input_program)
+  image.gpu\sdl\glActiveShaderProgramEXT(input_pipeline input_program)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1902) · [LMX adapter: image.lm2:9324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9324) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -902,12 +902,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glAlphaFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L23682)
+- [`image.gpu\glAlphaFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L23682)
 
   **Call shape [`glAlphaFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L23682):**
 
   ```lm2
-  image\gpu\sdl\glAlphaFragmentOp1ATI(input_op input_dst input_dstMod input_arg1 input_arg1Rep input_arg1Mod)
+  image.gpu\sdl\glAlphaFragmentOp1ATI(input_op input_dst input_dstMod input_arg1 input_arg1Rep input_arg1Mod)
   ```
 
   Source: [SDL_opengl_glext.h:6514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6514) · [LMX adapter: image.lm2:23671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23671) · [gl.xml:7262](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7262)
@@ -918,12 +918,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glAlphaFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L23743)
+- [`image.gpu\glAlphaFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L23743)
 
   **Call shape [`glAlphaFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L23743):**
 
   ```lm2
-  image\gpu\sdl\glAlphaFragmentOp2ATI(input_op input_dst input_dstMod input_arg1 input_arg1Rep input_arg1Mod input_arg2 input_arg2Rep input_arg2Mod)
+  image.gpu\sdl\glAlphaFragmentOp2ATI(input_op input_dst input_dstMod input_arg1 input_arg1Rep input_arg1Mod input_arg2 input_arg2Rep input_arg2Mod)
   ```
 
   Source: [SDL_opengl_glext.h:6515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6515) · [LMX adapter: image.lm2:23729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23729) · [gl.xml:7271](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7271)
@@ -934,12 +934,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glAlphaFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L23785)
+- [`image.gpu\glAlphaFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L23785)
 
   **Call shape [`glAlphaFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L23785):**
 
   ```lm2
-  image\gpu\sdl\glAlphaFragmentOp3ATI(input_op input_dst input_dstMod input_arg1 input_arg1Rep input_arg1Mod input_arg2 input_arg2Rep input_arg2Mod input_arg3 input_arg3Rep input_arg3Mod)
+  image.gpu\sdl\glAlphaFragmentOp3ATI(input_op input_dst input_dstMod input_arg1 input_arg1Rep input_arg1Mod input_arg2 input_arg2Rep input_arg2Mod input_arg3 input_arg3Rep input_arg3Mod)
   ```
 
   Source: [SDL_opengl_glext.h:6516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6516) · [LMX adapter: image.lm2:23768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23768) · [gl.xml:7283](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7283)
@@ -950,12 +950,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glAttachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7630)
+- [`image.gpu\glAttachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7630)
 
   **Call shape [`glAttachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7630):**
 
   ```lm2
-  image\gpu\sdl\glAttachObjectARB(input_containerObj input_obj)
+  image.gpu\sdl\glAttachObjectARB(input_containerObj input_obj)
   ```
 
   Source: [SDL_opengl_glext.h:4457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4457) · [LMX adapter: image.lm2:7624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7624) · [gl.xml:7421](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7421)
@@ -966,12 +966,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glAttachShader`](../../docs/core_catalog/bindings/image.lm2#L9386)
+- [`image.gpu\glAttachShader`](../../docs/core_catalog/bindings/image.lm2#L9386)
 
   **Call shape [`glAttachShader`](../../docs/core_catalog/bindings/image.lm2#L9386):**
 
   ```lm2
-  image\gpu\sdl\glAttachShader(input_program input_shader)
+  image.gpu\sdl\glAttachShader(input_program input_shader)
   ```
 
   Source: [SDL_opengl_glext.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1045) · [LMX adapter: image.lm2:9380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9380) · [glAttachShader.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glAttachShader.xml)
@@ -982,12 +982,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBeginFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L46007)
+- [`image.gpu\glBeginFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L46007)
 
   **Call shape [`glBeginFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L46007):**
 
   ```lm2
-  image\gpu\sdl\glBeginFragmentShaderATI()
+  image.gpu\sdl\glBeginFragmentShaderATI()
   ```
 
   Source: [SDL_opengl_glext.h:6507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6507) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -998,12 +998,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBeginVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L46012)
+- [`image.gpu\glBeginVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L46012)
 
   **Call shape [`glBeginVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L46012):**
 
   ```lm2
-  image\gpu\sdl\glBeginVertexShaderEXT()
+  image.gpu\sdl\glBeginVertexShaderEXT()
   ```
 
   Source: [SDL_opengl_glext.h:9285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9285) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -1014,12 +1014,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L41841)
+- [`image.gpu\glBindFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L41841)
 
   **Call shape [`glBindFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L41841):**
 
   ```lm2
-  image\gpu\sdl\glBindFragDataLocation(input_program input_color input_name)
+  image.gpu\sdl\glBindFragDataLocation(input_program input_color input_name)
   ```
 
   Source: [SDL_opengl_glext.h:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1541) · [LMX adapter: image.lm2:41833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41833) · [gl.xml:7616](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7616)
@@ -1030,12 +1030,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L41848)
+- [`image.gpu\glBindFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L41848)
 
   **Call shape [`glBindFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L41848):**
 
   ```lm2
-  image\gpu\sdl\glBindFragDataLocationEXT(input_program input_color input_name)
+  image.gpu\sdl\glBindFragDataLocationEXT(input_program input_color input_name)
   ```
 
   Source: [SDL_opengl_glext.h:7906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7906) · [LMX adapter: image.lm2:41833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41833) · [gl.xml:7622](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7622)
@@ -1046,12 +1046,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindFragDataLocationIndexed`](../../docs/core_catalog/bindings/image.lm2#L41736)
+- [`image.gpu\glBindFragDataLocationIndexed`](../../docs/core_catalog/bindings/image.lm2#L41736)
 
   **Call shape [`glBindFragDataLocationIndexed`](../../docs/core_catalog/bindings/image.lm2#L41736):**
 
   ```lm2
-  image\gpu\sdl\glBindFragDataLocationIndexed(input_program input_colorNumber input_index input_name)
+  image.gpu\sdl\glBindFragDataLocationIndexed(input_program input_colorNumber input_index input_name)
   ```
 
   Source: [SDL_opengl_glext.h:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1868) · [LMX adapter: image.lm2:41727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41727) · [gl.xml:7629](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7629)
@@ -1062,12 +1062,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindFragDataLocationIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L41749)
+- [`image.gpu\glBindFragDataLocationIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L41749)
 
   **Call shape [`glBindFragDataLocationIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L41749):**
 
   ```lm2
-  image\gpu\sdl\glBindFragDataLocationIndexedEXT(input_program input_colorNumber input_index input_name)
+  image.gpu\sdl\glBindFragDataLocationIndexedEXT(input_program input_colorNumber input_index input_name)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1134) · [LMX adapter: image.lm2:41740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41740) · [gl.xml:7636](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7636)
@@ -1078,12 +1078,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L8957)
+- [`image.gpu\glBindFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L8957)
 
   **Call shape [`glBindFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L8957):**
 
   ```lm2
-  image\gpu\sdl\glBindFragmentShaderATI(input_id)
+  image.gpu\sdl\glBindFragmentShaderATI(input_id)
   ```
 
   Source: [SDL_opengl_glext.h:6505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6505) · [LMX adapter: image.lm2:8942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8942) · [gl.xml:7644](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7644)
@@ -1094,12 +1094,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L6370)
+- [`image.gpu\glBindParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L6370)
 
   **Call shape [`glBindParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L6370):**
 
   ```lm2
-  image\gpu\sdl\glBindParameterEXT(input_value)
+  image.gpu\sdl\glBindParameterEXT(input_value)
   ```
 
   Source: [SDL_opengl_glext.h:9315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9315) · [LMX adapter: image.lm2:6365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6365) · [gl.xml:7707](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7707)
@@ -1110,12 +1110,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindProgramARB`](../../docs/core_catalog/bindings/image.lm2#L22479)
+- [`image.gpu\glBindProgramARB`](../../docs/core_catalog/bindings/image.lm2#L22479)
 
   **Call shape [`glBindProgramARB`](../../docs/core_catalog/bindings/image.lm2#L22479):**
 
   ```lm2
-  image\gpu\sdl\glBindProgramARB(input_target input_program)
+  image.gpu\sdl\glBindProgramARB(input_target input_program)
   ```
 
   Source: [SDL_opengl_glext.h:3578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3578) · [LMX adapter: image.lm2:22472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22472) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1126,12 +1126,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindProgramNV`](../../docs/core_catalog/bindings/image.lm2#L22328)
+- [`image.gpu\glBindProgramNV`](../../docs/core_catalog/bindings/image.lm2#L22328)
 
   **Call shape [`glBindProgramNV`](../../docs/core_catalog/bindings/image.lm2#L22328):**
 
   ```lm2
-  image\gpu\sdl\glBindProgramNV(input_target input_id)
+  image.gpu\sdl\glBindProgramNV(input_target input_id)
   ```
 
   Source: [SDL_opengl_glext.h:12083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12083) · [LMX adapter: image.lm2:22307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22307) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1142,12 +1142,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9348)
+- [`image.gpu\glBindProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9348)
 
   **Call shape [`glBindProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9348):**
 
   ```lm2
-  image\gpu\sdl\glBindProgramPipeline(input_pipeline)
+  image.gpu\sdl\glBindProgramPipeline(input_pipeline)
   ```
 
   Source: [SDL_opengl_glext.h:2241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2241) · [LMX adapter: image.lm2:9343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9343) · [glBindProgramPipeline.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindProgramPipeline.xml)
@@ -1158,12 +1158,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9371)
+- [`image.gpu\glBindProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9371)
 
   **Call shape [`glBindProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9371):**
 
   ```lm2
-  image\gpu\sdl\glBindProgramPipelineEXT(input_pipeline)
+  image.gpu\sdl\glBindProgramPipelineEXT(input_pipeline)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1903) · [LMX adapter: image.lm2:9366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9366) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1174,12 +1174,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L8962)
+- [`image.gpu\glBindVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L8962)
 
   **Call shape [`glBindVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L8962):**
 
   ```lm2
-  image\gpu\sdl\glBindVertexShaderEXT(input_id)
+  image.gpu\sdl\glBindVertexShaderEXT(input_id)
   ```
 
   Source: [SDL_opengl_glext.h:9287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9287) · [LMX adapter: image.lm2:8942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8942) · [gl.xml:7838](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7838)
@@ -1190,12 +1190,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glColorFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L23724)
+- [`image.gpu\glColorFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L23724)
 
   **Call shape [`glColorFragmentOp1ATI`](../../docs/core_catalog/bindings/image.lm2#L23724):**
 
   ```lm2
-  image\gpu\sdl\glColorFragmentOp1ATI(input_op input_dst input_dstMask input_dstMod input_arg1 input_arg1Rep input_arg1Mod)
+  image.gpu\sdl\glColorFragmentOp1ATI(input_op input_dst input_dstMask input_dstMod input_arg1 input_arg1Rep input_arg1Mod)
   ```
 
   Source: [SDL_opengl_glext.h:6511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6511) · [LMX adapter: image.lm2:23712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23712) · [gl.xml:9106](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L9106)
@@ -1206,12 +1206,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glColorFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L23763)
+- [`image.gpu\glColorFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L23763)
 
   **Call shape [`glColorFragmentOp2ATI`](../../docs/core_catalog/bindings/image.lm2#L23763):**
 
   ```lm2
-  image\gpu\sdl\glColorFragmentOp2ATI(input_op input_dst input_dstMask input_dstMod input_arg1 input_arg1Rep input_arg1Mod input_arg2 input_arg2Rep input_arg2Mod)
+  image.gpu\sdl\glColorFragmentOp2ATI(input_op input_dst input_dstMask input_dstMod input_arg1 input_arg1Rep input_arg1Mod input_arg2 input_arg2Rep input_arg2Mod)
   ```
 
   Source: [SDL_opengl_glext.h:6512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6512) · [LMX adapter: image.lm2:23748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23748) · [gl.xml:9116](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L9116)
@@ -1222,12 +1222,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glColorFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L23808)
+- [`image.gpu\glColorFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L23808)
 
   **Call shape [`glColorFragmentOp3ATI`](../../docs/core_catalog/bindings/image.lm2#L23808):**
 
   ```lm2
-  image\gpu\sdl\glColorFragmentOp3ATI(input_op input_dst input_dstMask input_dstMod input_arg1 input_arg1Rep input_arg1Mod input_arg2 input_arg2Rep input_arg2Mod input_arg3 input_arg3Rep input_arg3Mod)
+  image.gpu\sdl\glColorFragmentOp3ATI(input_op input_dst input_dstMask input_dstMod input_arg1 input_arg1Rep input_arg1Mod input_arg2 input_arg2Rep input_arg2Mod input_arg3 input_arg3Rep input_arg3Mod)
   ```
 
   Source: [SDL_opengl_glext.h:6513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6513) · [LMX adapter: image.lm2:23790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23790) · [gl.xml:9129](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L9129)
@@ -1238,12 +1238,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDetachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7620)
+- [`image.gpu\glDetachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7620)
 
   **Call shape [`glDetachObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7620):**
 
   ```lm2
-  image\gpu\sdl\glDetachObjectARB(input_containerObj input_attachedObj)
+  image.gpu\sdl\glDetachObjectARB(input_containerObj input_attachedObj)
   ```
 
   Source: [SDL_opengl_glext.h:4452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4452) · [LMX adapter: image.lm2:7614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7614) · [gl.xml:11055](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11055)
@@ -1254,12 +1254,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDetachShader`](../../docs/core_catalog/bindings/image.lm2#L9392)
+- [`image.gpu\glDetachShader`](../../docs/core_catalog/bindings/image.lm2#L9392)
 
   **Call shape [`glDetachShader`](../../docs/core_catalog/bindings/image.lm2#L9392):**
 
   ```lm2
-  image\gpu\sdl\glDetachShader(input_program input_shader)
+  image.gpu\sdl\glDetachShader(input_program input_shader)
   ```
 
   Source: [SDL_opengl_glext.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1052) · [LMX adapter: image.lm2:9380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9380) · [glDetachShader.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDetachShader.xml)
@@ -1270,12 +1270,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glEndFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L46042)
+- [`image.gpu\glEndFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L46042)
 
   **Call shape [`glEndFragmentShaderATI`](../../docs/core_catalog/bindings/image.lm2#L46042):**
 
   ```lm2
-  image\gpu\sdl\glEndFragmentShaderATI()
+  image.gpu\sdl\glEndFragmentShaderATI()
   ```
 
   Source: [SDL_opengl_glext.h:6508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6508) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -1286,12 +1286,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glEndVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L46067)
+- [`image.gpu\glEndVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L46067)
 
   **Call shape [`glEndVertexShaderEXT`](../../docs/core_catalog/bindings/image.lm2#L46067):**
 
   ```lm2
-  image\gpu\sdl\glEndVertexShaderEXT()
+  image.gpu\sdl\glEndVertexShaderEXT()
   ```
 
   Source: [SDL_opengl_glext.h:9286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9286) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -1302,12 +1302,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenVertexShadersEXT`](../../docs/core_catalog/bindings/image.lm2#L9501)
+- [`image.gpu\glGenVertexShadersEXT`](../../docs/core_catalog/bindings/image.lm2#L9501)
 
   **Call shape [`glGenVertexShadersEXT`](../../docs/core_catalog/bindings/image.lm2#L9501):**
 
   ```lm2
-  image\gpu\sdl\glGenVertexShadersEXT(input_range)
+  image.gpu\sdl\glGenVertexShadersEXT(input_range)
   ```
 
   Source: [SDL_opengl_glext.h:9288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9288) · [LMX adapter: image.lm2:9491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9491) · [gl.xml:13011](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13011)
@@ -1318,12 +1318,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetActiveSubroutineName`](../../docs/core_catalog/bindings/image.lm2#L32930)
+- [`image.gpu\glGetActiveSubroutineName`](../../docs/core_catalog/bindings/image.lm2#L32930)
 
   **Call shape [`glGetActiveSubroutineName`](../../docs/core_catalog/bindings/image.lm2#L32930):**
 
   ```lm2
-  image\gpu\sdl\glGetActiveSubroutineName(input_program input_shadertype input_index input_bufSize input_length input_name)
+  image.gpu\sdl\glGetActiveSubroutineName(input_program input_shadertype input_index input_bufSize input_length input_name)
   ```
 
   Source: [SDL_opengl_glext.h:2084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2084) · [LMX adapter: image.lm2:32913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32913) · [glGetActiveSubroutineName.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetActiveSubroutineName.xml)
@@ -1334,12 +1334,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetActiveSubroutineUniformName`](../../docs/core_catalog/bindings/image.lm2#L32944)
+- [`image.gpu\glGetActiveSubroutineUniformName`](../../docs/core_catalog/bindings/image.lm2#L32944)
 
   **Call shape [`glGetActiveSubroutineUniformName`](../../docs/core_catalog/bindings/image.lm2#L32944):**
 
   ```lm2
-  image\gpu\sdl\glGetActiveSubroutineUniformName(input_program input_shadertype input_index input_bufSize input_length input_name)
+  image.gpu\sdl\glGetActiveSubroutineUniformName(input_program input_shadertype input_index input_bufSize input_length input_name)
   ```
 
   Source: [SDL_opengl_glext.h:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2083) · [LMX adapter: image.lm2:32913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32913) · [glGetActiveSubroutineUniformName.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetActiveSubroutineUniformName.xml)
@@ -1350,12 +1350,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetActiveSubroutineUniformiv`](../../docs/core_catalog/bindings/image.lm2#L32765)
+- [`image.gpu\glGetActiveSubroutineUniformiv`](../../docs/core_catalog/bindings/image.lm2#L32765)
 
   **Call shape [`glGetActiveSubroutineUniformiv`](../../docs/core_catalog/bindings/image.lm2#L32765):**
 
   ```lm2
-  image\gpu\sdl\glGetActiveSubroutineUniformiv(input_program input_shadertype input_index input_pname input_values)
+  image.gpu\sdl\glGetActiveSubroutineUniformiv(input_program input_shadertype input_index input_pname input_values)
   ```
 
   Source: [SDL_opengl_glext.h:2082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2082) · [LMX adapter: image.lm2:32749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32749) · [glGetActiveSubroutineUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetActiveSubroutineUniform.xml)
@@ -1366,12 +1366,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetActiveUniform`](../../docs/core_catalog/bindings/image.lm2#L41324)
+- [`image.gpu\glGetActiveUniform`](../../docs/core_catalog/bindings/image.lm2#L41324)
 
   **Call shape [`glGetActiveUniform`](../../docs/core_catalog/bindings/image.lm2#L41324):**
 
   ```lm2
-  image\gpu\sdl\glGetActiveUniform(input_program input_index input_bufSize input_length input_size input_type input_name)
+  image.gpu\sdl\glGetActiveUniform(input_program input_index input_bufSize input_length input_size input_type input_name)
   ```
 
   Source: [SDL_opengl_glext.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1056) · [LMX adapter: image.lm2:41293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41293) · [glGetActiveUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetActiveUniform.xml)
@@ -1382,12 +1382,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetActiveUniformARB`](../../docs/core_catalog/bindings/image.lm2#L26246)
+- [`image.gpu\glGetActiveUniformARB`](../../docs/core_catalog/bindings/image.lm2#L26246)
 
   **Call shape [`glGetActiveUniformARB`](../../docs/core_catalog/bindings/image.lm2#L26246):**
 
   ```lm2
-  image\gpu\sdl\glGetActiveUniformARB(input_programObj input_index input_maxLength input_length input_size input_type input_name)
+  image.gpu\sdl\glGetActiveUniformARB(input_programObj input_index input_maxLength input_length input_size input_type input_name)
   ```
 
   Source: [SDL_opengl_glext.h:4485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4485) · [LMX adapter: image.lm2:26218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26218) · [gl.xml:13108](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13108)
@@ -1398,12 +1398,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetActiveUniformBlockName`](../../docs/core_catalog/bindings/image.lm2#L41269)
+- [`image.gpu\glGetActiveUniformBlockName`](../../docs/core_catalog/bindings/image.lm2#L41269)
 
   **Call shape [`glGetActiveUniformBlockName`](../../docs/core_catalog/bindings/image.lm2#L41269):**
 
   ```lm2
-  image\gpu\sdl\glGetActiveUniformBlockName(input_program input_uniformBlockIndex input_bufSize input_length input_uniformBlockName)
+  image.gpu\sdl\glGetActiveUniformBlockName(input_program input_uniformBlockIndex input_bufSize input_length input_uniformBlockName)
   ```
 
   Source: [SDL_opengl_glext.h:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1675) · [LMX adapter: image.lm2:41255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41255) · [glGetActiveUniformBlockName.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetActiveUniformBlockName.xml)
@@ -1414,12 +1414,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetActiveUniformBlockiv`](../../docs/core_catalog/bindings/image.lm2#L40648)
+- [`image.gpu\glGetActiveUniformBlockiv`](../../docs/core_catalog/bindings/image.lm2#L40648)
 
   **Call shape [`glGetActiveUniformBlockiv`](../../docs/core_catalog/bindings/image.lm2#L40648):**
 
   ```lm2
-  image\gpu\sdl\glGetActiveUniformBlockiv(input_program input_uniformBlockIndex input_pname input_params)
+  image.gpu\sdl\glGetActiveUniformBlockiv(input_program input_uniformBlockIndex input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:1674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1674) · [LMX adapter: image.lm2:40638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40638) · [glGetActiveUniformBlock.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetActiveUniformBlock.xml)
@@ -1430,12 +1430,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetActiveUniformName`](../../docs/core_catalog/bindings/image.lm2#L41288)
+- [`image.gpu\glGetActiveUniformName`](../../docs/core_catalog/bindings/image.lm2#L41288)
 
   **Call shape [`glGetActiveUniformName`](../../docs/core_catalog/bindings/image.lm2#L41288):**
 
   ```lm2
-  image\gpu\sdl\glGetActiveUniformName(input_program input_uniformIndex input_bufSize input_length input_uniformName)
+  image.gpu\sdl\glGetActiveUniformName(input_program input_uniformIndex input_bufSize input_length input_uniformName)
   ```
 
   Source: [SDL_opengl_glext.h:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1672) · [LMX adapter: image.lm2:41273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41273) · [glGetActiveUniformName.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetActiveUniformName.xml)
@@ -1446,12 +1446,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetActiveUniformsiv`](../../docs/core_catalog/bindings/image.lm2#L39949)
+- [`image.gpu\glGetActiveUniformsiv`](../../docs/core_catalog/bindings/image.lm2#L39949)
 
   **Call shape [`glGetActiveUniformsiv`](../../docs/core_catalog/bindings/image.lm2#L39949):**
 
   ```lm2
-  image\gpu\sdl\glGetActiveUniformsiv(input_program input_uniformCount input_uniformIndices input_pname input_params)
+  image.gpu\sdl\glGetActiveUniformsiv(input_program input_uniformCount input_uniformIndices input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:1671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1671) · [LMX adapter: image.lm2:39932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39932) · [glGetActiveUniformsiv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetActiveUniformsiv.xml)
@@ -1462,12 +1462,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetAttachedShaders`](../../docs/core_catalog/bindings/image.lm2#L39350)
+- [`image.gpu\glGetAttachedShaders`](../../docs/core_catalog/bindings/image.lm2#L39350)
 
   **Call shape [`glGetAttachedShaders`](../../docs/core_catalog/bindings/image.lm2#L39350):**
 
   ```lm2
-  image\gpu\sdl\glGetAttachedShaders(input_program input_maxCount input_count input_shaders)
+  image.gpu\sdl\glGetAttachedShaders(input_program input_maxCount input_count input_shaders)
   ```
 
   Source: [SDL_opengl_glext.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1057) · [LMX adapter: image.lm2:39339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39339) · [glGetAttachedShaders.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetAttachedShaders.xml)
@@ -1478,12 +1478,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glLinkProgram`](../../docs/core_catalog/bindings/image.lm2#L9436)
+- [`image.gpu\glLinkProgram`](../../docs/core_catalog/bindings/image.lm2#L9436)
 
   **Call shape [`glLinkProgram`](../../docs/core_catalog/bindings/image.lm2#L9436):**
 
   ```lm2
-  image\gpu\sdl\glLinkProgram(input_program)
+  image.gpu\sdl\glLinkProgram(input_program)
   ```
 
   Source: [SDL_opengl_glext.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1073) · [LMX adapter: image.lm2:9421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9421) · [glLinkProgram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glLinkProgram.xml)
@@ -1494,12 +1494,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glLinkProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7648)
+- [`image.gpu\glLinkProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7648)
 
   **Call shape [`glLinkProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7648):**
 
   ```lm2
-  image\gpu\sdl\glLinkProgramARB(input_programObj)
+  image.gpu\sdl\glLinkProgramARB(input_programObj)
   ```
 
   Source: [SDL_opengl_glext.h:4458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4458) · [LMX adapter: image.lm2:7643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7643) · [gl.xml:17292](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17292)
@@ -1510,12 +1510,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramParameteri`](../../docs/core_catalog/bindings/image.lm2#L31534)
+- [`image.gpu\glProgramParameteri`](../../docs/core_catalog/bindings/image.lm2#L31534)
 
   **Call shape [`glProgramParameteri`](../../docs/core_catalog/bindings/image.lm2#L31534):**
 
   ```lm2
-  image\gpu\sdl\glProgramParameteri(input_program input_pname input_value)
+  image.gpu\sdl\glProgramParameteri(input_program input_pname input_value)
   ```
 
   Source: [SDL_opengl_glext.h:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2237) · [LMX adapter: image.lm2:31525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31525) · [glProgramParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramParameter.xml)
@@ -1526,12 +1526,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramParameteriARB`](../../docs/core_catalog/bindings/image.lm2#L31541)
+- [`image.gpu\glProgramParameteriARB`](../../docs/core_catalog/bindings/image.lm2#L31541)
 
   **Call shape [`glProgramParameteriARB`](../../docs/core_catalog/bindings/image.lm2#L31541):**
 
   ```lm2
-  image\gpu\sdl\glProgramParameteriARB(input_program input_pname input_value)
+  image.gpu\sdl\glProgramParameteriARB(input_program input_pname input_value)
   ```
 
   Source: [SDL_opengl_glext.h:3651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3651) · [LMX adapter: image.lm2:31525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31525) · [glProgramParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramParameter.xml)
@@ -1542,12 +1542,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L31548)
+- [`image.gpu\glProgramParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L31548)
 
   **Call shape [`glProgramParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L31548):**
 
   ```lm2
-  image\gpu\sdl\glProgramParameteriEXT(input_program input_pname input_value)
+  image.gpu\sdl\glProgramParameteriEXT(input_program input_pname input_value)
   ```
 
   Source: [SDL_opengl_glext.h:7826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7826) · [LMX adapter: image.lm2:31525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31525) · [glProgramParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramParameter.xml)
@@ -1558,12 +1558,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetAttachedObjectsARB`](../../docs/core_catalog/bindings/image.lm2#L26197)
+- [`image.gpu\glGetAttachedObjectsARB`](../../docs/core_catalog/bindings/image.lm2#L26197)
 
   **Call shape [`glGetAttachedObjectsARB`](../../docs/core_catalog/bindings/image.lm2#L26197):**
 
   ```lm2
-  image\gpu\sdl\glGetAttachedObjectsARB(input_containerObj input_maxCount input_count input_obj)
+  image.gpu\sdl\glGetAttachedObjectsARB(input_containerObj input_maxCount input_count input_obj)
   ```
 
   Source: [SDL_opengl_glext.h:4483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4483) · [LMX adapter: image.lm2:26186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26186) · [gl.xml:13176](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13176)
@@ -1587,7 +1587,7 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 | `programInterface`, `pname`, `cap`, `target`, `shadertype`, `precisiontype` | Program interface, selected property/capability and precision type to query. |
 | `bufSize`, `length`, `len`, `stringlen`, `infoLog`, `string`, `data`, `param`, `params`, `value`, `values`, `range`, `precision` | Query outputs: log, string, value, range and precision. bufSize gives capacity; length/stringlen returns actual length. |
 
-- [`image\gpu\GetGPUShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L46451)
+- [`image.gpu\GetGPUShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L46451)
 
   Returns the supported shader formats for this GPU context.
 
@@ -1597,7 +1597,7 @@ A shader describes one processing stage; a program combines stages. Uniforms car
   **Call shape [`SDL_GetGPUShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L46451):**
 
   ```lm2
-  image\gpu\sdl\GetGPUShaderFormats(input_device)
+  image.gpu\sdl\GetGPUShaderFormats(input_device)
   ```
 
   <details>
@@ -1617,12 +1617,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L42071)
+- [`image.gpu\glGetFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L42071)
 
   **Call shape [`glGetFragDataLocation`](../../docs/core_catalog/bindings/image.lm2#L42071):**
 
   ```lm2
-  image\gpu\sdl\glGetFragDataLocation(input_program input_name)
+  image.gpu\sdl\glGetFragDataLocation(input_program input_name)
   ```
 
   Source: [SDL_opengl_glext.h:1542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1542) · [LMX adapter: image.lm2:42051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42051) · [gl.xml:13710](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13710)
@@ -1633,12 +1633,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L42077)
+- [`image.gpu\glGetFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L42077)
 
   **Call shape [`glGetFragDataLocationEXT`](../../docs/core_catalog/bindings/image.lm2#L42077):**
 
   ```lm2
-  image\gpu\sdl\glGetFragDataLocationEXT(input_program input_name)
+  image.gpu\sdl\glGetFragDataLocationEXT(input_program input_name)
   ```
 
   Source: [SDL_opengl_glext.h:7907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7907) · [LMX adapter: image.lm2:42051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42051) · [gl.xml:13715](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13715)
@@ -1649,12 +1649,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetInvariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L33437)
+- [`image.gpu\glGetInvariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L33437)
 
   **Call shape [`glGetInvariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L33437):**
 
   ```lm2
-  image\gpu\sdl\glGetInvariantBooleanvEXT(input_id input_value input_data)
+  image.gpu\sdl\glGetInvariantBooleanvEXT(input_id input_value input_data)
   ```
 
   Source: [SDL_opengl_glext.h:9321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9321) · [LMX adapter: image.lm2:33428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33428) · [gl.xml:13996](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13996)
@@ -1665,12 +1665,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetInvariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L33569)
+- [`image.gpu\glGetInvariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L33569)
 
   **Call shape [`glGetInvariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L33569):**
 
   ```lm2
-  image\gpu\sdl\glGetInvariantFloatvEXT(input_id input_value input_data)
+  image.gpu\sdl\glGetInvariantFloatvEXT(input_id input_value input_data)
   ```
 
   Source: [SDL_opengl_glext.h:9323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9323) · [LMX adapter: image.lm2:33560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33560) · [gl.xml:14002](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14002)
@@ -1681,12 +1681,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetInvariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L33846)
+- [`image.gpu\glGetInvariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L33846)
 
   **Call shape [`glGetInvariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L33846):**
 
   ```lm2
-  image\gpu\sdl\glGetInvariantIntegervEXT(input_id input_value input_data)
+  image.gpu\sdl\glGetInvariantIntegervEXT(input_id input_value input_data)
   ```
 
   Source: [SDL_opengl_glext.h:9322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9322) · [LMX adapter: image.lm2:33837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33837) · [gl.xml:14008](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14008)
@@ -1697,12 +1697,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetLocalConstantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L33444)
+- [`image.gpu\glGetLocalConstantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L33444)
 
   **Call shape [`glGetLocalConstantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L33444):**
 
   ```lm2
-  image\gpu\sdl\glGetLocalConstantBooleanvEXT(input_id input_value input_data)
+  image.gpu\sdl\glGetLocalConstantBooleanvEXT(input_id input_value input_data)
   ```
 
   Source: [SDL_opengl_glext.h:9324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9324) · [LMX adapter: image.lm2:33428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33428) · [gl.xml:14058](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14058)
@@ -1713,12 +1713,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetLocalConstantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L33576)
+- [`image.gpu\glGetLocalConstantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L33576)
 
   **Call shape [`glGetLocalConstantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L33576):**
 
   ```lm2
-  image\gpu\sdl\glGetLocalConstantFloatvEXT(input_id input_value input_data)
+  image.gpu\sdl\glGetLocalConstantFloatvEXT(input_id input_value input_data)
   ```
 
   Source: [SDL_opengl_glext.h:9326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9326) · [LMX adapter: image.lm2:33560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33560) · [gl.xml:14064](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14064)
@@ -1729,12 +1729,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetLocalConstantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L33853)
+- [`image.gpu\glGetLocalConstantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L33853)
 
   **Call shape [`glGetLocalConstantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L33853):**
 
   ```lm2
-  image\gpu\sdl\glGetLocalConstantIntegervEXT(input_id input_value input_data)
+  image.gpu\sdl\glGetLocalConstantIntegervEXT(input_id input_value input_data)
   ```
 
   Source: [SDL_opengl_glext.h:9325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9325) · [LMX adapter: image.lm2:33837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33837) · [gl.xml:14070](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14070)
@@ -1745,12 +1745,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedProgramLocalParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L33148)
+- [`image.gpu\glGetNamedProgramLocalParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L33148)
 
   **Call shape [`glGetNamedProgramLocalParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L33148):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedProgramLocalParameterIivEXT(input_program input_target input_index input_params)
+  image.gpu\sdl\glGetNamedProgramLocalParameterIivEXT(input_program input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7514) · [LMX adapter: image.lm2:33137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33137) · [gl.xml:14418](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14418)
@@ -1761,12 +1761,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedProgramLocalParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L33201)
+- [`image.gpu\glGetNamedProgramLocalParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L33201)
 
   **Call shape [`glGetNamedProgramLocalParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L33201):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedProgramLocalParameterIuivEXT(input_program input_target input_index input_params)
+  image.gpu\sdl\glGetNamedProgramLocalParameterIuivEXT(input_program input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7515) · [LMX adapter: image.lm2:33190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33190) · [gl.xml:14425](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14425)
@@ -1777,12 +1777,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedProgramLocalParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L33116)
+- [`image.gpu\glGetNamedProgramLocalParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L33116)
 
   **Call shape [`glGetNamedProgramLocalParameterdvEXT`](../../docs/core_catalog/bindings/image.lm2#L33116):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedProgramLocalParameterdvEXT(input_program input_target input_index input_params)
+  image.gpu\sdl\glGetNamedProgramLocalParameterdvEXT(input_program input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7526) · [LMX adapter: image.lm2:33105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33105) · [gl.xml:14432](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14432)
@@ -1793,12 +1793,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedProgramLocalParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L33132)
+- [`image.gpu\glGetNamedProgramLocalParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L33132)
 
   **Call shape [`glGetNamedProgramLocalParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L33132):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedProgramLocalParameterfvEXT(input_program input_target input_index input_params)
+  image.gpu\sdl\glGetNamedProgramLocalParameterfvEXT(input_program input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7527) · [LMX adapter: image.lm2:33121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33121) · [gl.xml:14439](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14439)
@@ -1809,12 +1809,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L31226)
+- [`image.gpu\glGetNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L31226)
 
   **Call shape [`glGetNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L31226):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedProgramStringEXT(input_program input_target input_pname input_string)
+  image.gpu\sdl\glGetNamedProgramStringEXT(input_program input_target input_pname input_string)
   ```
 
   Source: [SDL_opengl_glext.h:7529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7529) · [LMX adapter: image.lm2:31216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31216) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1825,12 +1825,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedProgramivEXT`](../../docs/core_catalog/bindings/image.lm2#L31311)
+- [`image.gpu\glGetNamedProgramivEXT`](../../docs/core_catalog/bindings/image.lm2#L31311)
 
   **Call shape [`glGetNamedProgramivEXT`](../../docs/core_catalog/bindings/image.lm2#L31311):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedProgramivEXT(input_program input_target input_pname input_params)
+  image.gpu\sdl\glGetNamedProgramivEXT(input_program input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7528) · [LMX adapter: image.lm2:31301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31301) · [gl.xml:14453](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14453)
@@ -1841,12 +1841,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L28223)
+- [`image.gpu\glGetNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L28223)
 
   **Call shape [`glGetNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L28223):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedStringARB(input_namelen input_name input_bufSize input_stringlen input_string)
+  image.gpu\sdl\glGetNamedStringARB(input_namelen input_name input_bufSize input_stringlen input_string)
   ```
 
   Source: [SDL_opengl_glext.h:4545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4545) · [LMX adapter: image.lm2:28210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28210) · [gl.xml:14472](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14472)
@@ -1857,12 +1857,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedStringivARB`](../../docs/core_catalog/bindings/image.lm2#L28205)
+- [`image.gpu\glGetNamedStringivARB`](../../docs/core_catalog/bindings/image.lm2#L28205)
 
   **Call shape [`glGetNamedStringivARB`](../../docs/core_catalog/bindings/image.lm2#L28205):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedStringivARB(input_namelen input_name input_pname input_params)
+  image.gpu\sdl\glGetNamedStringivARB(input_namelen input_name input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:4546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4546) · [LMX adapter: image.lm2:28194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28194) · [gl.xml:14480](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14480)
@@ -1873,12 +1873,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramEnvParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L24085)
+- [`image.gpu\glGetProgramEnvParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L24085)
 
   **Call shape [`glGetProgramEnvParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L24085):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramEnvParameterIivNV(input_target input_index input_params)
+  image.gpu\sdl\glGetProgramEnvParameterIivNV(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10503) · [LMX adapter: image.lm2:24076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24076) · [gl.xml:14847](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14847)
@@ -1889,12 +1889,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramEnvParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L24161)
+- [`image.gpu\glGetProgramEnvParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L24161)
 
   **Call shape [`glGetProgramEnvParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L24161):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramEnvParameterIuivNV(input_target input_index input_params)
+  image.gpu\sdl\glGetProgramEnvParameterIuivNV(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10504) · [LMX adapter: image.lm2:24152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24152) · [gl.xml:14853](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14853)
@@ -1905,12 +1905,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramEnvParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L23930)
+- [`image.gpu\glGetProgramEnvParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L23930)
 
   **Call shape [`glGetProgramEnvParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L23930):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramEnvParameterdvARB(input_target input_index input_params)
+  image.gpu\sdl\glGetProgramEnvParameterdvARB(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3589) · [LMX adapter: image.lm2:23921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23921) · [gl.xml:14859](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14859)
@@ -1921,12 +1921,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramEnvParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L24029)
+- [`image.gpu\glGetProgramEnvParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L24029)
 
   **Call shape [`glGetProgramEnvParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L24029):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramEnvParameterfvARB(input_target input_index input_params)
+  image.gpu\sdl\glGetProgramEnvParameterfvARB(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3590) · [LMX adapter: image.lm2:24020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24020) · [gl.xml:14865](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14865)
@@ -1937,12 +1937,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramInfoLog`](../../docs/core_catalog/bindings/image.lm2#L39252)
+- [`image.gpu\glGetProgramInfoLog`](../../docs/core_catalog/bindings/image.lm2#L39252)
 
   **Call shape [`glGetProgramInfoLog`](../../docs/core_catalog/bindings/image.lm2#L39252):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramInfoLog(input_program input_bufSize input_length input_infoLog)
+  image.gpu\sdl\glGetProgramInfoLog(input_program input_bufSize input_length input_infoLog)
   ```
 
   Source: [SDL_opengl_glext.h:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1060) · [LMX adapter: image.lm2:39241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39241) · [glGetProgramInfoLog.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetProgramInfoLog.xml)
@@ -1953,12 +1953,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramInterfaceiv`](../../docs/core_catalog/bindings/image.lm2#L31279)
+- [`image.gpu\glGetProgramInterfaceiv`](../../docs/core_catalog/bindings/image.lm2#L31279)
 
   **Call shape [`glGetProgramInterfaceiv`](../../docs/core_catalog/bindings/image.lm2#L31279):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramInterfaceiv(input_program input_programInterface input_pname input_params)
+  image.gpu\sdl\glGetProgramInterfaceiv(input_program input_programInterface input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:2785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2785) · [LMX adapter: image.lm2:31269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31269) · [glGetProgramInterface.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetProgramInterface.xml)
@@ -1969,12 +1969,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramLocalParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L24092)
+- [`image.gpu\glGetProgramLocalParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L24092)
 
   **Call shape [`glGetProgramLocalParameterIivNV`](../../docs/core_catalog/bindings/image.lm2#L24092):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramLocalParameterIivNV(input_target input_index input_params)
+  image.gpu\sdl\glGetProgramLocalParameterIivNV(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10501) · [LMX adapter: image.lm2:24076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24076) · [gl.xml:14886](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14886)
@@ -1985,12 +1985,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramLocalParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L24168)
+- [`image.gpu\glGetProgramLocalParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L24168)
 
   **Call shape [`glGetProgramLocalParameterIuivNV`](../../docs/core_catalog/bindings/image.lm2#L24168):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramLocalParameterIuivNV(input_target input_index input_params)
+  image.gpu\sdl\glGetProgramLocalParameterIuivNV(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10502) · [LMX adapter: image.lm2:24152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24152) · [gl.xml:14892](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14892)
@@ -2001,12 +2001,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramLocalParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L23937)
+- [`image.gpu\glGetProgramLocalParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L23937)
 
   **Call shape [`glGetProgramLocalParameterdvARB`](../../docs/core_catalog/bindings/image.lm2#L23937):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramLocalParameterdvARB(input_target input_index input_params)
+  image.gpu\sdl\glGetProgramLocalParameterdvARB(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3591) · [LMX adapter: image.lm2:23921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23921) · [gl.xml:14898](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14898)
@@ -2017,12 +2017,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramLocalParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L24036)
+- [`image.gpu\glGetProgramLocalParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L24036)
 
   **Call shape [`glGetProgramLocalParameterfvARB`](../../docs/core_catalog/bindings/image.lm2#L24036):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramLocalParameterfvARB(input_target input_index input_params)
+  image.gpu\sdl\glGetProgramLocalParameterfvARB(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3592) · [LMX adapter: image.lm2:24020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24020) · [gl.xml:14904](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14904)
@@ -2033,12 +2033,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramNamedParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L39845)
+- [`image.gpu\glGetProgramNamedParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L39845)
 
   **Call shape [`glGetProgramNamedParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L39845):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramNamedParameterdvNV(input_id input_len input_name input_params)
+  image.gpu\sdl\glGetProgramNamedParameterdvNV(input_id input_len input_name input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10343) · [LMX adapter: image.lm2:39834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39834) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2049,12 +2049,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramNamedParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L39861)
+- [`image.gpu\glGetProgramNamedParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L39861)
 
   **Call shape [`glGetProgramNamedParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L39861):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramNamedParameterfvNV(input_id input_len input_name input_params)
+  image.gpu\sdl\glGetProgramNamedParameterfvNV(input_id input_len input_name input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10342) · [LMX adapter: image.lm2:39850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39850) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2065,12 +2065,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L22785)
+- [`image.gpu\glGetProgramParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L22785)
 
   **Call shape [`glGetProgramParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L22785):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramParameterdvNV(input_target input_index input_pname input_params)
+  image.gpu\sdl\glGetProgramParameterdvNV(input_target input_index input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12087) · [LMX adapter: image.lm2:22774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22774) · [gl.xml:14926](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14926)
@@ -2081,12 +2081,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L22809)
+- [`image.gpu\glGetProgramParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L22809)
 
   **Call shape [`glGetProgramParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L22809):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramParameterfvNV(input_target input_index input_pname input_params)
+  image.gpu\sdl\glGetProgramParameterfvNV(input_target input_index input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12088) · [LMX adapter: image.lm2:22790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22790) · [gl.xml:14934](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14934)
@@ -2097,12 +2097,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramPipelineInfoLog`](../../docs/core_catalog/bindings/image.lm2#L39222)
+- [`image.gpu\glGetProgramPipelineInfoLog`](../../docs/core_catalog/bindings/image.lm2#L39222)
 
   **Call shape [`glGetProgramPipelineInfoLog`](../../docs/core_catalog/bindings/image.lm2#L39222):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramPipelineInfoLog(input_pipeline input_bufSize input_length input_infoLog)
+  image.gpu\sdl\glGetProgramPipelineInfoLog(input_pipeline input_bufSize input_length input_infoLog)
   ```
 
   Source: [SDL_opengl_glext.h:2297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2297) · [LMX adapter: image.lm2:39208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39208) · [glGetProgramPipelineInfoLog.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetProgramPipelineInfoLog.xml)
@@ -2113,12 +2113,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramPipelineInfoLogEXT`](../../docs/core_catalog/bindings/image.lm2#L39237)
+- [`image.gpu\glGetProgramPipelineInfoLogEXT`](../../docs/core_catalog/bindings/image.lm2#L39237)
 
   **Call shape [`glGetProgramPipelineInfoLogEXT`](../../docs/core_catalog/bindings/image.lm2#L39237):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramPipelineInfoLogEXT(input_pipeline input_bufSize input_length input_infoLog)
+  image.gpu\sdl\glGetProgramPipelineInfoLogEXT(input_pipeline input_bufSize input_length input_infoLog)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1907) · [LMX adapter: image.lm2:39226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39226) · [gl.xml:14949](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14949)
@@ -2129,12 +2129,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramPipelineiv`](../../docs/core_catalog/bindings/image.lm2#L33981)
+- [`image.gpu\glGetProgramPipelineiv`](../../docs/core_catalog/bindings/image.lm2#L33981)
 
   **Call shape [`glGetProgramPipelineiv`](../../docs/core_catalog/bindings/image.lm2#L33981):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramPipelineiv(input_pipeline input_pname input_params)
+  image.gpu\sdl\glGetProgramPipelineiv(input_pipeline input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:2245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2245) · [LMX adapter: image.lm2:33971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33971) · [glGetProgramPipeline.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetProgramPipeline.xml)
@@ -2145,12 +2145,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramPipelineivEXT`](../../docs/core_catalog/bindings/image.lm2#L33994)
+- [`image.gpu\glGetProgramPipelineivEXT`](../../docs/core_catalog/bindings/image.lm2#L33994)
 
   **Call shape [`glGetProgramPipelineivEXT`](../../docs/core_catalog/bindings/image.lm2#L33994):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramPipelineivEXT(input_pipeline input_pname input_params)
+  image.gpu\sdl\glGetProgramPipelineivEXT(input_pipeline input_pname input_params)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1908) · [LMX adapter: image.lm2:33985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33985) · [gl.xml:14962](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14962)
@@ -2161,12 +2161,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramStageiv`](../../docs/core_catalog/bindings/image.lm2#L31297)
+- [`image.gpu\glGetProgramStageiv`](../../docs/core_catalog/bindings/image.lm2#L31297)
 
   **Call shape [`glGetProgramStageiv`](../../docs/core_catalog/bindings/image.lm2#L31297):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramStageiv(input_program input_shadertype input_pname input_values)
+  image.gpu\sdl\glGetProgramStageiv(input_program input_shadertype input_pname input_values)
   ```
 
   Source: [SDL_opengl_glext.h:2087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2087) · [LMX adapter: image.lm2:31283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31283) · [glGetProgramStage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetProgramStage.xml)
@@ -2177,12 +2177,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L15908)
+- [`image.gpu\glGetProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L15908)
 
   **Call shape [`glGetProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L15908):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramStringARB(input_target input_pname input_string)
+  image.gpu\sdl\glGetProgramStringARB(input_target input_pname input_string)
   ```
 
   Source: [SDL_opengl_glext.h:3594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3594) · [LMX adapter: image.lm2:15900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15900) · [gl.xml:15030](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15030)
@@ -2193,12 +2193,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramStringNV`](../../docs/core_catalog/bindings/image.lm2#L34294)
+- [`image.gpu\glGetProgramStringNV`](../../docs/core_catalog/bindings/image.lm2#L34294)
 
   **Call shape [`glGetProgramStringNV`](../../docs/core_catalog/bindings/image.lm2#L34294):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramStringNV(input_id input_pname input_program)
+  image.gpu\sdl\glGetProgramStringNV(input_id input_pname input_program)
   ```
 
   Source: [SDL_opengl_glext.h:12090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12090) · [LMX adapter: image.lm2:34285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34285) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2209,12 +2209,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramSubroutineParameteruivNV`](../../docs/core_catalog/bindings/image.lm2#L24148)
+- [`image.gpu\glGetProgramSubroutineParameteruivNV`](../../docs/core_catalog/bindings/image.lm2#L24148)
 
   **Call shape [`glGetProgramSubroutineParameteruivNV`](../../docs/core_catalog/bindings/image.lm2#L24148):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramSubroutineParameteruivNV(input_target input_index input_param)
+  image.gpu\sdl\glGetProgramSubroutineParameteruivNV(input_target input_index input_param)
   ```
 
   Source: [SDL_opengl_glext.h:10522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10522) · [LMX adapter: image.lm2:24139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24139) · [gl.xml:15043](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15043)
@@ -2225,12 +2225,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramiv`](../../docs/core_catalog/bindings/image.lm2#L34013)
+- [`image.gpu\glGetProgramiv`](../../docs/core_catalog/bindings/image.lm2#L34013)
 
   **Call shape [`glGetProgramiv`](../../docs/core_catalog/bindings/image.lm2#L34013):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramiv(input_program input_pname input_params)
+  image.gpu\sdl\glGetProgramiv(input_program input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1059) · [LMX adapter: image.lm2:33998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33998) · [glGetProgram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetProgram.xml)
@@ -2241,12 +2241,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramivARB`](../../docs/core_catalog/bindings/image.lm2#L16501)
+- [`image.gpu\glGetProgramivARB`](../../docs/core_catalog/bindings/image.lm2#L16501)
 
   **Call shape [`glGetProgramivARB`](../../docs/core_catalog/bindings/image.lm2#L16501):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramivARB(input_target input_pname input_params)
+  image.gpu\sdl\glGetProgramivARB(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3593) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16401) · [gl.xml:15056](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15056)
@@ -2257,12 +2257,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetProgramivNV`](../../docs/core_catalog/bindings/image.lm2#L33787)
+- [`image.gpu\glGetProgramivNV`](../../docs/core_catalog/bindings/image.lm2#L33787)
 
   **Call shape [`glGetProgramivNV`](../../docs/core_catalog/bindings/image.lm2#L33787):**
 
   ```lm2
-  image\gpu\sdl\glGetProgramivNV(input_id input_pname input_params)
+  image.gpu\sdl\glGetProgramivNV(input_id input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12089) · [LMX adapter: image.lm2:33771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33771) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2273,12 +2273,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetShaderInfoLog`](../../docs/core_catalog/bindings/image.lm2#L39267)
+- [`image.gpu\glGetShaderInfoLog`](../../docs/core_catalog/bindings/image.lm2#L39267)
 
   **Call shape [`glGetShaderInfoLog`](../../docs/core_catalog/bindings/image.lm2#L39267):**
 
   ```lm2
-  image\gpu\sdl\glGetShaderInfoLog(input_shader input_bufSize input_length input_infoLog)
+  image.gpu\sdl\glGetShaderInfoLog(input_shader input_bufSize input_length input_infoLog)
   ```
 
   Source: [SDL_opengl_glext.h:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1062) · [LMX adapter: image.lm2:39256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39256) · [glGetShaderInfoLog.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetShaderInfoLog.xml)
@@ -2289,12 +2289,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetShaderPrecisionFormat`](../../docs/core_catalog/bindings/image.lm2#L16748)
+- [`image.gpu\glGetShaderPrecisionFormat`](../../docs/core_catalog/bindings/image.lm2#L16748)
 
   **Call shape [`glGetShaderPrecisionFormat`](../../docs/core_catalog/bindings/image.lm2#L16748):**
 
   ```lm2
-  image\gpu\sdl\glGetShaderPrecisionFormat(input_shadertype input_precisiontype input_range input_precision)
+  image.gpu\sdl\glGetShaderPrecisionFormat(input_shadertype input_precisiontype input_range input_precision)
   ```
 
   Source: [SDL_opengl_glext.h:2232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2232) · [LMX adapter: image.lm2:16736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16736) · [glGetShaderPrecisionFormat.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetShaderPrecisionFormat.xml)
@@ -2305,12 +2305,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetShaderiv`](../../docs/core_catalog/bindings/image.lm2#L34112)
+- [`image.gpu\glGetShaderiv`](../../docs/core_catalog/bindings/image.lm2#L34112)
 
   **Call shape [`glGetShaderiv`](../../docs/core_catalog/bindings/image.lm2#L34112):**
 
   ```lm2
-  image\gpu\sdl\glGetShaderiv(input_shader input_pname input_params)
+  image.gpu\sdl\glGetShaderiv(input_shader input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1061) · [LMX adapter: image.lm2:34102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34102) · [glGetShader.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetShader.xml)
@@ -2321,12 +2321,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetSubroutineIndex`](../../docs/core_catalog/bindings/image.lm2#L34613)
+- [`image.gpu\glGetSubroutineIndex`](../../docs/core_catalog/bindings/image.lm2#L34613)
 
   **Call shape [`glGetSubroutineIndex`](../../docs/core_catalog/bindings/image.lm2#L34613):**
 
   ```lm2
-  image\gpu\sdl\glGetSubroutineIndex(input_program input_shadertype input_name)
+  image.gpu\sdl\glGetSubroutineIndex(input_program input_shadertype input_name)
   ```
 
   Source: [SDL_opengl_glext.h:2081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2081) · [LMX adapter: image.lm2:34602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34602) · [glGetSubroutineIndex.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetSubroutineIndex.xml)
@@ -2337,12 +2337,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetSubroutineUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L34598)
+- [`image.gpu\glGetSubroutineUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L34598)
 
   **Call shape [`glGetSubroutineUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L34598):**
 
   ```lm2
-  image\gpu\sdl\glGetSubroutineUniformLocation(input_program input_shadertype input_name)
+  image.gpu\sdl\glGetSubroutineUniformLocation(input_program input_shadertype input_name)
   ```
 
   Source: [SDL_opengl_glext.h:2080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2080) · [LMX adapter: image.lm2:34587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34587) · [glGetSubroutineUniformLocation.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetSubroutineUniformLocation.xml)
@@ -2353,12 +2353,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformBlockIndex`](../../docs/core_catalog/bindings/image.lm2#L42124)
+- [`image.gpu\glGetUniformBlockIndex`](../../docs/core_catalog/bindings/image.lm2#L42124)
 
   **Call shape [`glGetUniformBlockIndex`](../../docs/core_catalog/bindings/image.lm2#L42124):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformBlockIndex(input_program input_uniformBlockName)
+  image.gpu\sdl\glGetUniformBlockIndex(input_program input_uniformBlockName)
   ```
 
   Source: [SDL_opengl_glext.h:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1673) · [LMX adapter: image.lm2:42116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42116) · [glGetUniformBlockIndex.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniformBlockIndex.xml)
@@ -2369,12 +2369,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformBufferSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L35389)
+- [`image.gpu\glGetUniformBufferSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L35389)
 
   **Call shape [`glGetUniformBufferSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L35389):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformBufferSizeEXT(input_program input_location)
+  image.gpu\sdl\glGetUniformBufferSizeEXT(input_program input_location)
   ```
 
   <a id="worked-capi_0de22c7fc6106120"></a>
@@ -2384,11 +2384,11 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   ```lm2
   ReadGlGetUniformBufferSizeEXT:
-      program :image\gpu\sdl\GLuint
-      location :image\gpu\sdl\GLint
-      return: image\gpu\sdl\GLAPI_GLint_APIENTRY
+      program :image.gpu\sdl\GLuint
+      location :image.gpu\sdl\GLint
+      return: image.gpu\sdl\GLAPI_GLint_APIENTRY
       run:
-          return: image\gpu\sdl\glGetUniformBufferSizeEXT(program location)
+          return: image.gpu\sdl\glGetUniformBufferSizeEXT(program location)
   ```
 
   Calling `run` yields a `GLAPI_GLint_APIENTRY` value that another method of the same input type can receive.
@@ -2401,12 +2401,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformIndices`](../../docs/core_catalog/bindings/image.lm2#L39390)
+- [`image.gpu\glGetUniformIndices`](../../docs/core_catalog/bindings/image.lm2#L39390)
 
   **Call shape [`glGetUniformIndices`](../../docs/core_catalog/bindings/image.lm2#L39390):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformIndices(input_program input_uniformCount input_uniformNames input_uniformIndices)
+  image.gpu\sdl\glGetUniformIndices(input_program input_uniformCount input_uniformNames input_uniformIndices)
   ```
 
   Source: [SDL_opengl_glext.h:1670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1670) · [LMX adapter: image.lm2:39379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39379) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2417,12 +2417,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L42084)
+- [`image.gpu\glGetUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L42084)
 
   **Call shape [`glGetUniformLocation`](../../docs/core_catalog/bindings/image.lm2#L42084):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformLocation(input_program input_name)
+  image.gpu\sdl\glGetUniformLocation(input_program input_name)
   ```
 
   Source: [SDL_opengl_glext.h:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1064) · [LMX adapter: image.lm2:42051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42051) · [glGetUniformLocation.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniformLocation.xml)
@@ -2433,12 +2433,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformLocationARB`](../../docs/core_catalog/bindings/image.lm2#L26278)
+- [`image.gpu\glGetUniformLocationARB`](../../docs/core_catalog/bindings/image.lm2#L26278)
 
   **Call shape [`glGetUniformLocationARB`](../../docs/core_catalog/bindings/image.lm2#L26278):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformLocationARB(input_programObj input_name)
+  image.gpu\sdl\glGetUniformLocationARB(input_programObj input_name)
   ```
 
   Source: [SDL_opengl_glext.h:4484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4484) · [LMX adapter: image.lm2:26265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26265) · [gl.xml:15824](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15824)
@@ -2449,12 +2449,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L35400)
+- [`image.gpu\glGetUniformOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L35400)
 
   **Call shape [`glGetUniformOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L35400):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformOffsetEXT(input_program input_location)
+  image.gpu\sdl\glGetUniformOffsetEXT(input_program input_location)
   ```
 
   Source: [SDL_opengl_glext.h:6815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6815) · [LMX adapter: image.lm2:35393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35393) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2465,12 +2465,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformSubroutineuiv`](../../docs/core_catalog/bindings/image.lm2#L20183)
+- [`image.gpu\glGetUniformSubroutineuiv`](../../docs/core_catalog/bindings/image.lm2#L20183)
 
   **Call shape [`glGetUniformSubroutineuiv`](../../docs/core_catalog/bindings/image.lm2#L20183):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformSubroutineuiv(input_shadertype input_location input_params)
+  image.gpu\sdl\glGetUniformSubroutineuiv(input_shadertype input_location input_params)
   ```
 
   Source: [SDL_opengl_glext.h:2086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2086) · [LMX adapter: image.lm2:20171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20171) · [glGetUniformSubroutine.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniformSubroutine.xml)
@@ -2481,12 +2481,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformdv`](../../docs/core_catalog/bindings/image.lm2#L38302)
+- [`image.gpu\glGetUniformdv`](../../docs/core_catalog/bindings/image.lm2#L38302)
 
   **Call shape [`glGetUniformdv`](../../docs/core_catalog/bindings/image.lm2#L38302):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformdv(input_program input_location input_params)
+  image.gpu\sdl\glGetUniformdv(input_program input_location input_params)
   ```
 
   Source: [SDL_opengl_glext.h:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2079) · [LMX adapter: image.lm2:38293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38293) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2497,12 +2497,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformfv`](../../docs/core_catalog/bindings/image.lm2#L38316)
+- [`image.gpu\glGetUniformfv`](../../docs/core_catalog/bindings/image.lm2#L38316)
 
   **Call shape [`glGetUniformfv`](../../docs/core_catalog/bindings/image.lm2#L38316):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformfv(input_program input_location input_params)
+  image.gpu\sdl\glGetUniformfv(input_program input_location input_params)
   ```
 
   Source: [SDL_opengl_glext.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1065) · [LMX adapter: image.lm2:38307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38307) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2513,12 +2513,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L26136)
+- [`image.gpu\glGetUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L26136)
 
   **Call shape [`glGetUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L26136):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformfvARB(input_programObj input_location input_params)
+  image.gpu\sdl\glGetUniformfvARB(input_programObj input_location input_params)
   ```
 
   Source: [SDL_opengl_glext.h:4486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4486) · [LMX adapter: image.lm2:26127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26127) · [gl.xml:15853](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15853)
@@ -2529,12 +2529,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L38344)
+- [`image.gpu\glGetUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L38344)
 
   **Call shape [`glGetUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L38344):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformi64vARB(input_program input_location input_params)
+  image.gpu\sdl\glGetUniformi64vARB(input_program input_location input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3746) · [LMX adapter: image.lm2:38335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38335) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2545,12 +2545,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformi64vNV`](../../docs/core_catalog/bindings/image.lm2#L38358)
+- [`image.gpu\glGetUniformi64vNV`](../../docs/core_catalog/bindings/image.lm2#L38358)
 
   **Call shape [`glGetUniformi64vNV`](../../docs/core_catalog/bindings/image.lm2#L38358):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformi64vNV(input_program input_location input_params)
+  image.gpu\sdl\glGetUniformi64vNV(input_program input_location input_params)
   ```
 
   Source: [SDL_opengl_glext.h:5881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5881) · [LMX adapter: image.lm2:38349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38349) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2561,12 +2561,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformiv`](../../docs/core_catalog/bindings/image.lm2#L38330)
+- [`image.gpu\glGetUniformiv`](../../docs/core_catalog/bindings/image.lm2#L38330)
 
   **Call shape [`glGetUniformiv`](../../docs/core_catalog/bindings/image.lm2#L38330):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformiv(input_program input_location input_params)
+  image.gpu\sdl\glGetUniformiv(input_program input_location input_params)
   ```
 
   Source: [SDL_opengl_glext.h:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1066) · [LMX adapter: image.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38321) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2577,12 +2577,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L26150)
+- [`image.gpu\glGetUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L26150)
 
   **Call shape [`glGetUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L26150):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformivARB(input_programObj input_location input_params)
+  image.gpu\sdl\glGetUniformivARB(input_programObj input_location input_params)
   ```
 
   Source: [SDL_opengl_glext.h:4487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4487) · [LMX adapter: image.lm2:26141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26141) · [gl.xml:15878](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15878)
@@ -2593,12 +2593,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L38393)
+- [`image.gpu\glGetUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L38393)
 
   **Call shape [`glGetUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L38393):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformui64vARB(input_program input_location input_params)
+  image.gpu\sdl\glGetUniformui64vARB(input_program input_location input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3747) · [LMX adapter: image.lm2:38384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38384) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2609,12 +2609,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L38407)
+- [`image.gpu\glGetUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L38407)
 
   **Call shape [`glGetUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L38407):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformui64vNV(input_program input_location input_params)
+  image.gpu\sdl\glGetUniformui64vNV(input_program input_location input_params)
   ```
 
   Source: [SDL_opengl_glext.h:5882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5882) · [LMX adapter: image.lm2:38398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38398) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2625,12 +2625,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L38372)
+- [`image.gpu\glGetUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L38372)
 
   **Call shape [`glGetUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L38372):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformuiv(input_program input_location input_params)
+  image.gpu\sdl\glGetUniformuiv(input_program input_location input_params)
   ```
 
   Source: [SDL_opengl_glext.h:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1540) · [LMX adapter: image.lm2:38363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38363) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2641,12 +2641,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetUniformuivEXT`](../../docs/core_catalog/bindings/image.lm2#L38379)
+- [`image.gpu\glGetUniformuivEXT`](../../docs/core_catalog/bindings/image.lm2#L38379)
 
   **Call shape [`glGetUniformuivEXT`](../../docs/core_catalog/bindings/image.lm2#L38379):**
 
   ```lm2
-  image\gpu\sdl\glGetUniformuivEXT(input_program input_location input_params)
+  image.gpu\sdl\glGetUniformuivEXT(input_program input_location input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7905) · [LMX adapter: image.lm2:38363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38363) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2657,12 +2657,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetVariantArrayObjectfvATI`](../../docs/core_catalog/bindings/image.lm2#L33556)
+- [`image.gpu\glGetVariantArrayObjectfvATI`](../../docs/core_catalog/bindings/image.lm2#L33556)
 
   **Call shape [`glGetVariantArrayObjectfvATI`](../../docs/core_catalog/bindings/image.lm2#L33556):**
 
   ```lm2
-  image\gpu\sdl\glGetVariantArrayObjectfvATI(input_id input_pname input_params)
+  image.gpu\sdl\glGetVariantArrayObjectfvATI(input_id input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:6644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6644) · [LMX adapter: image.lm2:33547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33547) · [gl.xml:15921](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15921)
@@ -2673,12 +2673,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetVariantArrayObjectivATI`](../../docs/core_catalog/bindings/image.lm2#L33816)
+- [`image.gpu\glGetVariantArrayObjectivATI`](../../docs/core_catalog/bindings/image.lm2#L33816)
 
   **Call shape [`glGetVariantArrayObjectivATI`](../../docs/core_catalog/bindings/image.lm2#L33816):**
 
   ```lm2
-  image\gpu\sdl\glGetVariantArrayObjectivATI(input_id input_pname input_params)
+  image.gpu\sdl\glGetVariantArrayObjectivATI(input_id input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:6645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6645) · [LMX adapter: image.lm2:33771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33771) · [gl.xml:15927](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15927)
@@ -2689,12 +2689,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetVariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L33451)
+- [`image.gpu\glGetVariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L33451)
 
   **Call shape [`glGetVariantBooleanvEXT`](../../docs/core_catalog/bindings/image.lm2#L33451):**
 
   ```lm2
-  image\gpu\sdl\glGetVariantBooleanvEXT(input_id input_value input_data)
+  image.gpu\sdl\glGetVariantBooleanvEXT(input_id input_value input_data)
   ```
 
   Source: [SDL_opengl_glext.h:9317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9317) · [LMX adapter: image.lm2:33428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33428) · [gl.xml:15933](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15933)
@@ -2705,12 +2705,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetVariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L33583)
+- [`image.gpu\glGetVariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L33583)
 
   **Call shape [`glGetVariantFloatvEXT`](../../docs/core_catalog/bindings/image.lm2#L33583):**
 
   ```lm2
-  image\gpu\sdl\glGetVariantFloatvEXT(input_id input_value input_data)
+  image.gpu\sdl\glGetVariantFloatvEXT(input_id input_value input_data)
   ```
 
   Source: [SDL_opengl_glext.h:9319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9319) · [LMX adapter: image.lm2:33560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33560) · [gl.xml:15939](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15939)
@@ -2721,12 +2721,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetVariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L33860)
+- [`image.gpu\glGetVariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L33860)
 
   **Call shape [`glGetVariantIntegervEXT`](../../docs/core_catalog/bindings/image.lm2#L33860):**
 
   ```lm2
-  image\gpu\sdl\glGetVariantIntegervEXT(input_id input_value input_data)
+  image.gpu\sdl\glGetVariantIntegervEXT(input_id input_value input_data)
   ```
 
   Source: [SDL_opengl_glext.h:9318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9318) · [LMX adapter: image.lm2:33837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33837) · [gl.xml:15945](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15945)
@@ -2737,12 +2737,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetVariantPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L34932)
+- [`image.gpu\glGetVariantPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L34932)
 
   **Call shape [`glGetVariantPointervEXT`](../../docs/core_catalog/bindings/image.lm2#L34932):**
 
   ```lm2
-  image\gpu\sdl\glGetVariantPointervEXT(input_id input_value input_data)
+  image.gpu\sdl\glGetVariantPointervEXT(input_id input_value input_data)
   ```
 
   Source: [SDL_opengl_glext.h:9320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9320) · [LMX adapter: image.lm2:34923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34923) · [gl.xml:15951](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15951)
@@ -2753,12 +2753,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformdv`](../../docs/core_catalog/bindings/image.lm2#L37265)
+- [`image.gpu\glGetnUniformdv`](../../docs/core_catalog/bindings/image.lm2#L37265)
 
   **Call shape [`glGetnUniformdv`](../../docs/core_catalog/bindings/image.lm2#L37265):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformdv(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformdv(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3121) · [LMX adapter: image.lm2:37254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37254) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2769,12 +2769,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformdvARB`](../../docs/core_catalog/bindings/image.lm2#L37273)
+- [`image.gpu\glGetnUniformdvARB`](../../docs/core_catalog/bindings/image.lm2#L37273)
 
   **Call shape [`glGetnUniformdvARB`](../../docs/core_catalog/bindings/image.lm2#L37273):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformdvARB(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformdvARB(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengl_glext.h:4266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4266) · [LMX adapter: image.lm2:37254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37254) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2785,12 +2785,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformfv`](../../docs/core_catalog/bindings/image.lm2#L37289)
+- [`image.gpu\glGetnUniformfv`](../../docs/core_catalog/bindings/image.lm2#L37289)
 
   **Call shape [`glGetnUniformfv`](../../docs/core_catalog/bindings/image.lm2#L37289):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformfv(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformfv(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3122) · [LMX adapter: image.lm2:37278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37278) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2801,12 +2801,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L37297)
+- [`image.gpu\glGetnUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L37297)
 
   **Call shape [`glGetnUniformfvARB`](../../docs/core_catalog/bindings/image.lm2#L37297):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformfvARB(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformfvARB(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengl_glext.h:4263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4263) · [LMX adapter: image.lm2:37278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37278) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2817,12 +2817,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformfvEXT`](../../docs/core_catalog/bindings/image.lm2#L37312)
+- [`image.gpu\glGetnUniformfvEXT`](../../docs/core_catalog/bindings/image.lm2#L37312)
 
   **Call shape [`glGetnUniformfvEXT`](../../docs/core_catalog/bindings/image.lm2#L37312):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformfvEXT(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformfvEXT(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1778) · [LMX adapter: image.lm2:37301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37301) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2833,12 +2833,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformfvKHR`](../../docs/core_catalog/bindings/image.lm2#L37320)
+- [`image.gpu\glGetnUniformfvKHR`](../../docs/core_catalog/bindings/image.lm2#L37320)
 
   **Call shape [`glGetnUniformfvKHR`](../../docs/core_catalog/bindings/image.lm2#L37320):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformfvKHR(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformfvKHR(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-175) · [LMX adapter: image.lm2:37301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37301) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2849,12 +2849,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L37383)
+- [`image.gpu\glGetnUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L37383)
 
   **Call shape [`glGetnUniformi64vARB`](../../docs/core_catalog/bindings/image.lm2#L37383):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformi64vARB(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformi64vARB(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3748) · [LMX adapter: image.lm2:37372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37372) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2865,12 +2865,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformiv`](../../docs/core_catalog/bindings/image.lm2#L37336)
+- [`image.gpu\glGetnUniformiv`](../../docs/core_catalog/bindings/image.lm2#L37336)
 
   **Call shape [`glGetnUniformiv`](../../docs/core_catalog/bindings/image.lm2#L37336):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformiv(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformiv(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3123) · [LMX adapter: image.lm2:37325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37325) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2881,12 +2881,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L37344)
+- [`image.gpu\glGetnUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L37344)
 
   **Call shape [`glGetnUniformivARB`](../../docs/core_catalog/bindings/image.lm2#L37344):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformivARB(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformivARB(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengl_glext.h:4264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4264) · [LMX adapter: image.lm2:37325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37325) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2897,12 +2897,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformivEXT`](../../docs/core_catalog/bindings/image.lm2#L37359)
+- [`image.gpu\glGetnUniformivEXT`](../../docs/core_catalog/bindings/image.lm2#L37359)
 
   **Call shape [`glGetnUniformivEXT`](../../docs/core_catalog/bindings/image.lm2#L37359):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformivEXT(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformivEXT(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1779) · [LMX adapter: image.lm2:37348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37348) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2913,12 +2913,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformivKHR`](../../docs/core_catalog/bindings/image.lm2#L37367)
+- [`image.gpu\glGetnUniformivKHR`](../../docs/core_catalog/bindings/image.lm2#L37367)
 
   **Call shape [`glGetnUniformivKHR`](../../docs/core_catalog/bindings/image.lm2#L37367):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformivKHR(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformivKHR(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-176) · [LMX adapter: image.lm2:37348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37348) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2929,12 +2929,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37438)
+- [`image.gpu\glGetnUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37438)
 
   **Call shape [`glGetnUniformui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37438):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformui64vARB(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformui64vARB(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3749) · [LMX adapter: image.lm2:37427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37427) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2945,12 +2945,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L37399)
+- [`image.gpu\glGetnUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L37399)
 
   **Call shape [`glGetnUniformuiv`](../../docs/core_catalog/bindings/image.lm2#L37399):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformuiv(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformuiv(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3124) · [LMX adapter: image.lm2:37388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37388) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2961,12 +2961,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformuivARB`](../../docs/core_catalog/bindings/image.lm2#L37407)
+- [`image.gpu\glGetnUniformuivARB`](../../docs/core_catalog/bindings/image.lm2#L37407)
 
   **Call shape [`glGetnUniformuivARB`](../../docs/core_catalog/bindings/image.lm2#L37407):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformuivARB(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformuivARB(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengl_glext.h:4265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4265) · [LMX adapter: image.lm2:37388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37388) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2977,12 +2977,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnUniformuivKHR`](../../docs/core_catalog/bindings/image.lm2#L37422)
+- [`image.gpu\glGetnUniformuivKHR`](../../docs/core_catalog/bindings/image.lm2#L37422)
 
   **Call shape [`glGetnUniformuivKHR`](../../docs/core_catalog/bindings/image.lm2#L37422):**
 
   ```lm2
-  image\gpu\sdl\glGetnUniformuivKHR(input_program input_location input_bufSize input_params)
+  image.gpu\sdl\glGetnUniformuivKHR(input_program input_location input_bufSize input_params)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-177) · [LMX adapter: image.lm2:37411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37411) · [glGetUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetUniform.xml)
@@ -2993,12 +2993,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L28167)
+- [`image.gpu\glIsNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L28167)
 
   **Call shape [`glIsNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L28167):**
 
   ```lm2
-  image\gpu\sdl\glIsNamedStringARB(input_namelen input_name)
+  image.gpu\sdl\glIsNamedStringARB(input_namelen input_name)
   ```
 
   Source: [SDL_opengl_glext.h:4544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4544) · [LMX adapter: image.lm2:28160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28160) · [gl.xml:16969](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16969)
@@ -3009,12 +3009,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsProgram`](../../docs/core_catalog/bindings/image.lm2#L9412)
+- [`image.gpu\glIsProgram`](../../docs/core_catalog/bindings/image.lm2#L9412)
 
   **Call shape [`glIsProgram`](../../docs/core_catalog/bindings/image.lm2#L9412):**
 
   ```lm2
-  image\gpu\sdl\glIsProgram(input_program)
+  image.gpu\sdl\glIsProgram(input_program)
   ```
 
   Source: [SDL_opengl_glext.h:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1071) · [LMX adapter: image.lm2:9407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9407) · [glIsProgram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsProgram.xml)
@@ -3025,12 +3025,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsProgramARB`](../../docs/core_catalog/bindings/image.lm2#L9417)
+- [`image.gpu\glIsProgramARB`](../../docs/core_catalog/bindings/image.lm2#L9417)
 
   **Call shape [`glIsProgramARB`](../../docs/core_catalog/bindings/image.lm2#L9417):**
 
   ```lm2
-  image\gpu\sdl\glIsProgramARB(input_program)
+  image.gpu\sdl\glIsProgramARB(input_program)
   ```
 
   Source: [SDL_opengl_glext.h:3595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3595) · [LMX adapter: image.lm2:9407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9407) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3041,12 +3041,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsProgramNV`](../../docs/core_catalog/bindings/image.lm2#L8918)
+- [`image.gpu\glIsProgramNV`](../../docs/core_catalog/bindings/image.lm2#L8918)
 
   **Call shape [`glIsProgramNV`](../../docs/core_catalog/bindings/image.lm2#L8918):**
 
   ```lm2
-  image\gpu\sdl\glIsProgramNV(input_id)
+  image.gpu\sdl\glIsProgramNV(input_id)
   ```
 
   Source: [SDL_opengl_glext.h:12096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12096) · [LMX adapter: image.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8908) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3057,12 +3057,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9339)
+- [`image.gpu\glIsProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9339)
 
   **Call shape [`glIsProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9339):**
 
   ```lm2
-  image\gpu\sdl\glIsProgramPipeline(input_pipeline)
+  image.gpu\sdl\glIsProgramPipeline(input_pipeline)
   ```
 
   Source: [SDL_opengl_glext.h:2244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2244) · [LMX adapter: image.lm2:9334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9334) · [glIsProgramPipeline.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsProgramPipeline.xml)
@@ -3073,12 +3073,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9362)
+- [`image.gpu\glIsProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9362)
 
   **Call shape [`glIsProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9362):**
 
   ```lm2
-  image\gpu\sdl\glIsProgramPipelineEXT(input_pipeline)
+  image.gpu\sdl\glIsProgramPipelineEXT(input_pipeline)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1909) · [LMX adapter: image.lm2:9357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9357) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3089,12 +3089,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsShader`](../../docs/core_catalog/bindings/image.lm2#L9647)
+- [`image.gpu\glIsShader`](../../docs/core_catalog/bindings/image.lm2#L9647)
 
   **Call shape [`glIsShader`](../../docs/core_catalog/bindings/image.lm2#L9647):**
 
   ```lm2
-  image\gpu\sdl\glIsShader(input_shader)
+  image.gpu\sdl\glIsShader(input_shader)
   ```
 
   Source: [SDL_opengl_glext.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1072) · [LMX adapter: image.lm2:9642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9642) · [glIsShader.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsShader.xml)
@@ -3105,12 +3105,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsVariantEnabledEXT`](../../docs/core_catalog/bindings/image.lm2#L30546)
+- [`image.gpu\glIsVariantEnabledEXT`](../../docs/core_catalog/bindings/image.lm2#L30546)
 
   **Call shape [`glIsVariantEnabledEXT`](../../docs/core_catalog/bindings/image.lm2#L30546):**
 
   ```lm2
-  image\gpu\sdl\glIsVariantEnabledEXT(input_id input_cap)
+  image.gpu\sdl\glIsVariantEnabledEXT(input_id input_cap)
   ```
 
   Source: [SDL_opengl_glext.h:9316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9316) · [LMX adapter: image.lm2:30539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30539) · [gl.xml:17105](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17105)
@@ -3133,14 +3133,14 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 | `v0`, `v1`, `v2`, `x`, `y`, `z` | Individual scalar/vector components. |
 | `command_buffer`, `slot_index`, `data`, `length` | Command buffer, uniform-block slot and supplied data block. length bounds copied data in bytes. |
 
-- [`image\gpu\PushGPUComputeUniformData`](../../docs/core_catalog/bindings/image.lm2#L43443)
+- [`image.gpu\PushGPUComputeUniformData`](../../docs/core_catalog/bindings/image.lm2#L43443)
 
   Pushes data to a uniform slot on the command buffer.
 
   **Call shape [`SDL_PushGPUComputeUniformData`](../../docs/core_catalog/bindings/image.lm2#L43443):**
 
   ```lm2
-  image\gpu\sdl\PushGPUComputeUniformData(input_command_buffer input_slot_index input_data input_length)
+  image.gpu\sdl\PushGPUComputeUniformData(input_command_buffer input_slot_index input_data input_length)
   ```
 
   <details>
@@ -3166,14 +3166,14 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\PushGPUFragmentUniformData`](../../docs/core_catalog/bindings/image.lm2#L43452)
+- [`image.gpu\PushGPUFragmentUniformData`](../../docs/core_catalog/bindings/image.lm2#L43452)
 
   Pushes data to a fragment uniform slot on the command buffer.
 
   **Call shape [`SDL_PushGPUFragmentUniformData`](../../docs/core_catalog/bindings/image.lm2#L43452):**
 
   ```lm2
-  image\gpu\sdl\PushGPUFragmentUniformData(input_command_buffer input_slot_index input_data input_length)
+  image.gpu\sdl\PushGPUFragmentUniformData(input_command_buffer input_slot_index input_data input_length)
   ```
 
   <details>
@@ -3199,14 +3199,14 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\PushGPUVertexUniformData`](../../docs/core_catalog/bindings/image.lm2#L43461)
+- [`image.gpu\PushGPUVertexUniformData`](../../docs/core_catalog/bindings/image.lm2#L43461)
 
   Pushes data to a vertex uniform slot on the command buffer.
 
   **Call shape [`SDL_PushGPUVertexUniformData`](../../docs/core_catalog/bindings/image.lm2#L43461):**
 
   ```lm2
-  image\gpu\sdl\PushGPUVertexUniformData(input_command_buffer input_slot_index input_data input_length)
+  image.gpu\sdl\PushGPUVertexUniformData(input_command_buffer input_slot_index input_data input_length)
   ```
 
   <details>
@@ -3237,12 +3237,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1d`](../../docs/core_catalog/bindings/image.lm2#L35530)
+- [`image.gpu\glProgramUniform1d`](../../docs/core_catalog/bindings/image.lm2#L35530)
 
   **Call shape [`glProgramUniform1d`](../../docs/core_catalog/bindings/image.lm2#L35530):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1d(input_program input_location input_v0)
+  image.gpu\sdl\glProgramUniform1d(input_program input_location input_v0)
   ```
 
   <a id="worked-capi_161129a95ed29ead"></a>
@@ -3252,7 +3252,7 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glProgramUniform1d(program location v0)
+      image.gpu\sdl\glProgramUniform1d(program location v0)
       calls += 1
   ```
 
@@ -3266,12 +3266,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1dEXT`](../../docs/core_catalog/bindings/image.lm2#L35543)
+- [`image.gpu\glProgramUniform1dEXT`](../../docs/core_catalog/bindings/image.lm2#L35543)
 
   **Call shape [`glProgramUniform1dEXT`](../../docs/core_catalog/bindings/image.lm2#L35543):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1dEXT(input_program input_location input_x)
+  image.gpu\sdl\glProgramUniform1dEXT(input_program input_location input_x)
   ```
 
   Source: [SDL_opengl_glext.h:7578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7578) · [LMX adapter: image.lm2:35534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35534) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3282,12 +3282,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L37454)
+- [`image.gpu\glProgramUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L37454)
 
   **Call shape [`glProgramUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L37454):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1dv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform1dv(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2251) · [LMX adapter: image.lm2:37443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37443) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3298,12 +3298,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37462)
+- [`image.gpu\glProgramUniform1dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37462)
 
   **Call shape [`glProgramUniform1dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37462):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1dvEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform1dvEXT(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:7582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7582) · [LMX adapter: image.lm2:37443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37443) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3314,12 +3314,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1f`](../../docs/core_catalog/bindings/image.lm2#L36031)
+- [`image.gpu\glProgramUniform1f`](../../docs/core_catalog/bindings/image.lm2#L36031)
 
   **Call shape [`glProgramUniform1f`](../../docs/core_catalog/bindings/image.lm2#L36031):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1f(input_program input_location input_v0)
+  image.gpu\sdl\glProgramUniform1f(input_program input_location input_v0)
   ```
 
   Source: [SDL_opengl_glext.h:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2248) · [LMX adapter: image.lm2:36022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36022) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3330,12 +3330,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1fEXT`](../../docs/core_catalog/bindings/image.lm2#L36038)
+- [`image.gpu\glProgramUniform1fEXT`](../../docs/core_catalog/bindings/image.lm2#L36038)
 
   **Call shape [`glProgramUniform1fEXT`](../../docs/core_catalog/bindings/image.lm2#L36038):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1fEXT(input_program input_location input_v0)
+  image.gpu\sdl\glProgramUniform1fEXT(input_program input_location input_v0)
   ```
 
   Source: [SDL_opengl_glext.h:7464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7464) · [LMX adapter: image.lm2:36022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36022) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3346,12 +3346,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L37528)
+- [`image.gpu\glProgramUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L37528)
 
   **Call shape [`glProgramUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L37528):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1fv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform1fv(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:2249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2249) · [LMX adapter: image.lm2:37515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37515) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3362,12 +3362,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37538)
+- [`image.gpu\glProgramUniform1fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37538)
 
   **Call shape [`glProgramUniform1fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37538):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1fvEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform1fvEXT(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:7472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7472) · [LMX adapter: image.lm2:37515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37515) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3378,12 +3378,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1i`](../../docs/core_catalog/bindings/image.lm2#L36145)
+- [`image.gpu\glProgramUniform1i`](../../docs/core_catalog/bindings/image.lm2#L36145)
 
   **Call shape [`glProgramUniform1i`](../../docs/core_catalog/bindings/image.lm2#L36145):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1i(input_program input_location input_v0)
+  image.gpu\sdl\glProgramUniform1i(input_program input_location input_v0)
   ```
 
   Source: [SDL_opengl_glext.h:2246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2246) · [LMX adapter: image.lm2:36137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36137) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3394,12 +3394,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36166)
+- [`image.gpu\glProgramUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36166)
 
   **Call shape [`glProgramUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36166):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1i64ARB(input_program input_location input_x)
+  image.gpu\sdl\glProgramUniform1i64ARB(input_program input_location input_x)
   ```
 
   Source: [SDL_opengl_glext.h:3750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3750) · [LMX adapter: image.lm2:36157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36157) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3410,12 +3410,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L36180)
+- [`image.gpu\glProgramUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L36180)
 
   **Call shape [`glProgramUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L36180):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1i64NV(input_program input_location input_x)
+  image.gpu\sdl\glProgramUniform1i64NV(input_program input_location input_x)
   ```
 
   Source: [SDL_opengl_glext.h:5883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5883) · [LMX adapter: image.lm2:36171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36171) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3426,12 +3426,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37702)
+- [`image.gpu\glProgramUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37702)
 
   **Call shape [`glProgramUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37702):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1i64vARB(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform1i64vARB(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:3754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3754) · [LMX adapter: image.lm2:37691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37691) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3442,12 +3442,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37742)
+- [`image.gpu\glProgramUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37742)
 
   **Call shape [`glProgramUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37742):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1i64vNV(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform1i64vNV(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:5887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5887) · [LMX adapter: image.lm2:37731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37731) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3458,12 +3458,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1iEXT`](../../docs/core_catalog/bindings/image.lm2#L36152)
+- [`image.gpu\glProgramUniform1iEXT`](../../docs/core_catalog/bindings/image.lm2#L36152)
 
   **Call shape [`glProgramUniform1iEXT`](../../docs/core_catalog/bindings/image.lm2#L36152):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1iEXT(input_program input_location input_v0)
+  image.gpu\sdl\glProgramUniform1iEXT(input_program input_location input_v0)
   ```
 
   Source: [SDL_opengl_glext.h:7468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7468) · [LMX adapter: image.lm2:36137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36137) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3474,12 +3474,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L37616)
+- [`image.gpu\glProgramUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L37616)
 
   **Call shape [`glProgramUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L37616):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1iv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform1iv(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2247) · [LMX adapter: image.lm2:37603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37603) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3490,12 +3490,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37626)
+- [`image.gpu\glProgramUniform1ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37626)
 
   **Call shape [`glProgramUniform1ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37626):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1ivEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform1ivEXT(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:7476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7476) · [LMX adapter: image.lm2:37603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37603) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3506,12 +3506,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L38020)
+- [`image.gpu\glProgramUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L38020)
 
   **Call shape [`glProgramUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L38020):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1ui(input_program input_location input_v0)
+  image.gpu\sdl\glProgramUniform1ui(input_program input_location input_v0)
   ```
 
   Source: [SDL_opengl_glext.h:2252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2252) · [LMX adapter: image.lm2:38011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3522,12 +3522,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38074)
+- [`image.gpu\glProgramUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38074)
 
   **Call shape [`glProgramUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38074):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1ui64ARB(input_program input_location input_x)
+  image.gpu\sdl\glProgramUniform1ui64ARB(input_program input_location input_x)
   ```
 
   Source: [SDL_opengl_glext.h:3758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3758) · [LMX adapter: image.lm2:38065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38065) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3538,12 +3538,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38101)
+- [`image.gpu\glProgramUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38101)
 
   **Call shape [`glProgramUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38101):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1ui64NV(input_program input_location input_x)
+  image.gpu\sdl\glProgramUniform1ui64NV(input_program input_location input_x)
   ```
 
   Source: [SDL_opengl_glext.h:5891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5891) · [LMX adapter: image.lm2:38092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38092) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3554,12 +3554,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37870)
+- [`image.gpu\glProgramUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37870)
 
   **Call shape [`glProgramUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37870):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1ui64vARB(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform1ui64vARB(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:3762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3762) · [LMX adapter: image.lm2:37859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37859) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3570,12 +3570,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37948)
+- [`image.gpu\glProgramUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37948)
 
   **Call shape [`glProgramUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37948):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1ui64vNV(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform1ui64vNV(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:5895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5895) · [LMX adapter: image.lm2:37937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37937) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3586,12 +3586,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38027)
+- [`image.gpu\glProgramUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38027)
 
   **Call shape [`glProgramUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38027):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1uiEXT(input_program input_location input_v0)
+  image.gpu\sdl\glProgramUniform1uiEXT(input_program input_location input_v0)
   ```
 
   Source: [SDL_opengl_glext.h:7499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7499) · [LMX adapter: image.lm2:38011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3602,12 +3602,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L37784)
+- [`image.gpu\glProgramUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L37784)
 
   **Call shape [`glProgramUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L37784):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1uiv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform1uiv(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2253) · [LMX adapter: image.lm2:37771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37771) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3618,12 +3618,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37794)
+- [`image.gpu\glProgramUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37794)
 
   **Call shape [`glProgramUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37794):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform1uivEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform1uivEXT(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:7503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7503) · [LMX adapter: image.lm2:37771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37771) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3634,12 +3634,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2d`](../../docs/core_catalog/bindings/image.lm2#L35558)
+- [`image.gpu\glProgramUniform2d`](../../docs/core_catalog/bindings/image.lm2#L35558)
 
   **Call shape [`glProgramUniform2d`](../../docs/core_catalog/bindings/image.lm2#L35558):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2d(input_program input_location input_v0 input_v1)
+  image.gpu\sdl\glProgramUniform2d(input_program input_location input_v0 input_v1)
   ```
 
   Source: [SDL_opengl_glext.h:2258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2258) · [LMX adapter: image.lm2:35548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35548) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3650,12 +3650,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2dEXT`](../../docs/core_catalog/bindings/image.lm2#L35572)
+- [`image.gpu\glProgramUniform2dEXT`](../../docs/core_catalog/bindings/image.lm2#L35572)
 
   **Call shape [`glProgramUniform2dEXT`](../../docs/core_catalog/bindings/image.lm2#L35572):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2dEXT(input_program input_location input_x input_y)
+  image.gpu\sdl\glProgramUniform2dEXT(input_program input_location input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:7579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7579) · [LMX adapter: image.lm2:35562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35562) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3666,12 +3666,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L37470)
+- [`image.gpu\glProgramUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L37470)
 
   **Call shape [`glProgramUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L37470):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2dv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform2dv(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2259) · [LMX adapter: image.lm2:37443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37443) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3682,12 +3682,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37478)
+- [`image.gpu\glProgramUniform2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37478)
 
   **Call shape [`glProgramUniform2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37478):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2dvEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform2dvEXT(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:7583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7583) · [LMX adapter: image.lm2:37443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37443) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3698,12 +3698,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2f`](../../docs/core_catalog/bindings/image.lm2#L36053)
+- [`image.gpu\glProgramUniform2f`](../../docs/core_catalog/bindings/image.lm2#L36053)
 
   **Call shape [`glProgramUniform2f`](../../docs/core_catalog/bindings/image.lm2#L36053):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2f(input_program input_location input_v0 input_v1)
+  image.gpu\sdl\glProgramUniform2f(input_program input_location input_v0 input_v1)
   ```
 
   Source: [SDL_opengl_glext.h:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2256) · [LMX adapter: image.lm2:36043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36043) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3714,12 +3714,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2fEXT`](../../docs/core_catalog/bindings/image.lm2#L36061)
+- [`image.gpu\glProgramUniform2fEXT`](../../docs/core_catalog/bindings/image.lm2#L36061)
 
   **Call shape [`glProgramUniform2fEXT`](../../docs/core_catalog/bindings/image.lm2#L36061):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2fEXT(input_program input_location input_v0 input_v1)
+  image.gpu\sdl\glProgramUniform2fEXT(input_program input_location input_v0 input_v1)
   ```
 
   Source: [SDL_opengl_glext.h:7465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7465) · [LMX adapter: image.lm2:36043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36043) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3730,12 +3730,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L37548)
+- [`image.gpu\glProgramUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L37548)
 
   **Call shape [`glProgramUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L37548):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2fv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform2fv(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:2257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2257) · [LMX adapter: image.lm2:37515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37515) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3746,12 +3746,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37558)
+- [`image.gpu\glProgramUniform2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37558)
 
   **Call shape [`glProgramUniform2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37558):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2fvEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform2fvEXT(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:7473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7473) · [LMX adapter: image.lm2:37515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37515) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3762,12 +3762,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2i`](../../docs/core_catalog/bindings/image.lm2#L36311)
+- [`image.gpu\glProgramUniform2i`](../../docs/core_catalog/bindings/image.lm2#L36311)
 
   **Call shape [`glProgramUniform2i`](../../docs/core_catalog/bindings/image.lm2#L36311):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2i(input_program input_location input_v0 input_v1)
+  image.gpu\sdl\glProgramUniform2i(input_program input_location input_v0 input_v1)
   ```
 
   Source: [SDL_opengl_glext.h:2254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2254) · [LMX adapter: image.lm2:36302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36302) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3778,12 +3778,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36243)
+- [`image.gpu\glProgramUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36243)
 
   **Call shape [`glProgramUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36243):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2i64ARB(input_program input_location input_x input_y)
+  image.gpu\sdl\glProgramUniform2i64ARB(input_program input_location input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:3751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3751) · [LMX adapter: image.lm2:36233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36233) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3794,12 +3794,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L36195)
+- [`image.gpu\glProgramUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L36195)
 
   **Call shape [`glProgramUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L36195):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2i64NV(input_program input_location input_x input_y)
+  image.gpu\sdl\glProgramUniform2i64NV(input_program input_location input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:5884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5884) · [LMX adapter: image.lm2:36185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36185) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3810,12 +3810,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37710)
+- [`image.gpu\glProgramUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37710)
 
   **Call shape [`glProgramUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37710):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2i64vARB(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform2i64vARB(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:3755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3755) · [LMX adapter: image.lm2:37691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37691) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3826,12 +3826,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37750)
+- [`image.gpu\glProgramUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37750)
 
   **Call shape [`glProgramUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37750):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2i64vNV(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform2i64vNV(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:5888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5888) · [LMX adapter: image.lm2:37731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37731) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3842,12 +3842,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2iEXT`](../../docs/core_catalog/bindings/image.lm2#L36319)
+- [`image.gpu\glProgramUniform2iEXT`](../../docs/core_catalog/bindings/image.lm2#L36319)
 
   **Call shape [`glProgramUniform2iEXT`](../../docs/core_catalog/bindings/image.lm2#L36319):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2iEXT(input_program input_location input_v0 input_v1)
+  image.gpu\sdl\glProgramUniform2iEXT(input_program input_location input_v0 input_v1)
   ```
 
   Source: [SDL_opengl_glext.h:7469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7469) · [LMX adapter: image.lm2:36302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36302) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3858,12 +3858,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L37636)
+- [`image.gpu\glProgramUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L37636)
 
   **Call shape [`glProgramUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L37636):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2iv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform2iv(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2255) · [LMX adapter: image.lm2:37603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37603) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3874,12 +3874,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37646)
+- [`image.gpu\glProgramUniform2ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37646)
 
   **Call shape [`glProgramUniform2ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37646):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2ivEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform2ivEXT(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:7477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7477) · [LMX adapter: image.lm2:37603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37603) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3890,12 +3890,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L38228)
+- [`image.gpu\glProgramUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L38228)
 
   **Call shape [`glProgramUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L38228):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2ui(input_program input_location input_v0 input_v1)
+  image.gpu\sdl\glProgramUniform2ui(input_program input_location input_v0 input_v1)
   ```
 
   Source: [SDL_opengl_glext.h:2260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2260) · [LMX adapter: image.lm2:38218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38218) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3906,12 +3906,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38164)
+- [`image.gpu\glProgramUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38164)
 
   **Call shape [`glProgramUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38164):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2ui64ARB(input_program input_location input_x input_y)
+  image.gpu\sdl\glProgramUniform2ui64ARB(input_program input_location input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:3759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3759) · [LMX adapter: image.lm2:38154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38154) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3922,12 +3922,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38116)
+- [`image.gpu\glProgramUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38116)
 
   **Call shape [`glProgramUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38116):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2ui64NV(input_program input_location input_x input_y)
+  image.gpu\sdl\glProgramUniform2ui64NV(input_program input_location input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:5892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5892) · [LMX adapter: image.lm2:38106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38106) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3938,12 +3938,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37878)
+- [`image.gpu\glProgramUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37878)
 
   **Call shape [`glProgramUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37878):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2ui64vARB(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform2ui64vARB(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:3763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3763) · [LMX adapter: image.lm2:37859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37859) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3954,12 +3954,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37956)
+- [`image.gpu\glProgramUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37956)
 
   **Call shape [`glProgramUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37956):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2ui64vNV(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform2ui64vNV(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:5896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5896) · [LMX adapter: image.lm2:37937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37937) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3970,12 +3970,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38236)
+- [`image.gpu\glProgramUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38236)
 
   **Call shape [`glProgramUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38236):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2uiEXT(input_program input_location input_v0 input_v1)
+  image.gpu\sdl\glProgramUniform2uiEXT(input_program input_location input_v0 input_v1)
   ```
 
   Source: [SDL_opengl_glext.h:7500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7500) · [LMX adapter: image.lm2:38218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38218) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -3986,12 +3986,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L37804)
+- [`image.gpu\glProgramUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L37804)
 
   **Call shape [`glProgramUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L37804):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2uiv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform2uiv(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:2261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2261) · [LMX adapter: image.lm2:37771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37771) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -4002,12 +4002,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37814)
+- [`image.gpu\glProgramUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37814)
 
   **Call shape [`glProgramUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37814):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform2uivEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform2uivEXT(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:7504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7504) · [LMX adapter: image.lm2:37771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37771) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -4018,12 +4018,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform3d`](../../docs/core_catalog/bindings/image.lm2#L35588)
+- [`image.gpu\glProgramUniform3d`](../../docs/core_catalog/bindings/image.lm2#L35588)
 
   **Call shape [`glProgramUniform3d`](../../docs/core_catalog/bindings/image.lm2#L35588):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3d(input_program input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glProgramUniform3d(input_program input_location input_v0 input_v1 input_v2)
   ```
 
   Source: [SDL_opengl_glext.h:2266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2266) · [LMX adapter: image.lm2:35577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35577) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4034,12 +4034,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform3dEXT`](../../docs/core_catalog/bindings/image.lm2#L35603)
+- [`image.gpu\glProgramUniform3dEXT`](../../docs/core_catalog/bindings/image.lm2#L35603)
 
   **Call shape [`glProgramUniform3dEXT`](../../docs/core_catalog/bindings/image.lm2#L35603):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3dEXT(input_program input_location input_x input_y input_z)
+  image.gpu\sdl\glProgramUniform3dEXT(input_program input_location input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:7580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7580) · [LMX adapter: image.lm2:35592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35592) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4050,12 +4050,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L37486)
+- [`image.gpu\glProgramUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L37486)
 
   **Call shape [`glProgramUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L37486):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3dv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform3dv(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:2267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2267) · [LMX adapter: image.lm2:37443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37443) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4066,12 +4066,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramUniform3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37494)
+- [`image.gpu\glProgramUniform3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37494)
 
   **Call shape [`glProgramUniform3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37494):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3dvEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform3dvEXT(input_program input_location input_count input_value)
   ```
 
   Source: [SDL_opengl_glext.h:7584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7584) · [LMX adapter: image.lm2:37443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37443) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4094,12 +4094,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 | `n`, `numPrograms`, `maxPrograms`, `numShaders`, `maxShaders`, `residences` | Object count/list capacity and output GPU-residency flags. |
 | `id`, `name`, `namelen`, `location`, `type`, `params`, `range`, `coeffs`, `components`, `genMode` | Parameter ID/name, result location and program value-generation parameters. |
 
-- [`image\gpu\glAreProgramsResidentNV`](../../docs/core_catalog/bindings/image.lm2#L29568)
+- [`image.gpu\glAreProgramsResidentNV`](../../docs/core_catalog/bindings/image.lm2#L29568)
 
   **Call shape [`glAreProgramsResidentNV`](../../docs/core_catalog/bindings/image.lm2#L29568):**
 
   ```lm2
-  image\gpu\sdl\glAreProgramsResidentNV(input_n input_programs input_residences)
+  image.gpu\sdl\glAreProgramsResidentNV(input_n input_programs input_residences)
   ```
 
   Source: [SDL_opengl_glext.h:12082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12082) · [LMX adapter: image.lm2:29559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29559) · [gl.xml:7336](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7336)
@@ -4110,12 +4110,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glExecuteProgramNV`](../../docs/core_catalog/bindings/image.lm2#L24243)
+- [`image.gpu\glExecuteProgramNV`](../../docs/core_catalog/bindings/image.lm2#L24243)
 
   **Call shape [`glExecuteProgramNV`](../../docs/core_catalog/bindings/image.lm2#L24243):**
 
   ```lm2
-  image\gpu\sdl\glExecuteProgramNV(input_target input_id input_params)
+  image.gpu\sdl\glExecuteProgramNV(input_target input_id input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12085) · [LMX adapter: image.lm2:24234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24234) · [gl.xml:12026](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12026)
@@ -4126,12 +4126,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glExtGetProgramsQCOM`](../../docs/core_catalog/bindings/image.lm2#L43388)
+- [`image.gpu\glExtGetProgramsQCOM`](../../docs/core_catalog/bindings/image.lm2#L43388)
 
   **Call shape [`glExtGetProgramsQCOM`](../../docs/core_catalog/bindings/image.lm2#L43388):**
 
   ```lm2
-  image\gpu\sdl\glExtGetProgramsQCOM(input_programs input_maxPrograms input_numPrograms)
+  image.gpu\sdl\glExtGetProgramsQCOM(input_programs input_maxPrograms input_numPrograms)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3877) · [LMX adapter: image.lm2:43379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43379) · [gl.xml:12057](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12057)
@@ -4142,12 +4142,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glExtGetShadersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43414)
+- [`image.gpu\glExtGetShadersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43414)
 
   **Call shape [`glExtGetShadersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43414):**
 
   ```lm2
-  image\gpu\sdl\glExtGetShadersQCOM(input_shaders input_maxShaders input_numShaders)
+  image.gpu\sdl\glExtGetShadersQCOM(input_shaders input_maxShaders input_numShaders)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3876) · [LMX adapter: image.lm2:43405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43405) · [gl.xml:12069](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12069)
@@ -4158,12 +4158,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenFragmentShadersATI`](../../docs/core_catalog/bindings/image.lm2#L9496)
+- [`image.gpu\glGenFragmentShadersATI`](../../docs/core_catalog/bindings/image.lm2#L9496)
 
   **Call shape [`glGenFragmentShadersATI`](../../docs/core_catalog/bindings/image.lm2#L9496):**
 
   ```lm2
-  image\gpu\sdl\glGenFragmentShadersATI(input_range)
+  image.gpu\sdl\glGenFragmentShadersATI(input_range)
   ```
 
   <a id="worked-capi_53368d25c890b4db"></a>
@@ -4173,10 +4173,10 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   ```lm2
   ReadGlGenFragmentShadersATI:
-      range :image\gpu\sdl\GLuint
-      return: image\gpu\sdl\GLAPI_GLuint_APIENTRY
+      range :image.gpu\sdl\GLuint
+      return: image.gpu\sdl\GLAPI_GLuint_APIENTRY
       run:
-          return: image\gpu\sdl\glGenFragmentShadersATI(range)
+          return: image.gpu\sdl\glGenFragmentShadersATI(range)
   ```
 
   Calling `run` yields a `GLAPI_GLuint_APIENTRY` value that another method of the same input type can receive.
@@ -4189,12 +4189,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L29013)
+- [`image.gpu\glGenProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L29013)
 
   **Call shape [`glGenProgramPipelines`](../../docs/core_catalog/bindings/image.lm2#L29013):**
 
   ```lm2
-  image\gpu\sdl\glGenProgramPipelines(input_n input_pipelines)
+  image.gpu\sdl\glGenProgramPipelines(input_n input_pipelines)
   ```
 
   Source: [SDL_opengl_glext.h:2243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2243) · [LMX adapter: image.lm2:29000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29000) · [glGenProgramPipelines.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenProgramPipelines.xml)
@@ -4205,12 +4205,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L29024)
+- [`image.gpu\glGenProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L29024)
 
   **Call shape [`glGenProgramPipelinesEXT`](../../docs/core_catalog/bindings/image.lm2#L29024):**
 
   ```lm2
-  image\gpu\sdl\glGenProgramPipelinesEXT(input_n input_pipelines)
+  image.gpu\sdl\glGenProgramPipelinesEXT(input_n input_pipelines)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1906) · [LMX adapter: image.lm2:29017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29017) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4221,12 +4221,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L29035)
+- [`image.gpu\glGenProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L29035)
 
   **Call shape [`glGenProgramsARB`](../../docs/core_catalog/bindings/image.lm2#L29035):**
 
   ```lm2
-  image\gpu\sdl\glGenProgramsARB(input_n input_programs)
+  image.gpu\sdl\glGenProgramsARB(input_n input_programs)
   ```
 
   Source: [SDL_opengl_glext.h:3580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3580) · [LMX adapter: image.lm2:29028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29028) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4237,12 +4237,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29041)
+- [`image.gpu\glGenProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29041)
 
   **Call shape [`glGenProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29041):**
 
   ```lm2
-  image\gpu\sdl\glGenProgramsNV(input_n input_programs)
+  image.gpu\sdl\glGenProgramsNV(input_n input_programs)
   ```
 
   Source: [SDL_opengl_glext.h:12086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12086) · [LMX adapter: image.lm2:29028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29028) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4253,12 +4253,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glLoadProgramNV`](../../docs/core_catalog/bindings/image.lm2#L23207)
+- [`image.gpu\glLoadProgramNV`](../../docs/core_catalog/bindings/image.lm2#L23207)
 
   **Call shape [`glLoadProgramNV`](../../docs/core_catalog/bindings/image.lm2#L23207):**
 
   ```lm2
-  image\gpu\sdl\glLoadProgramNV(input_target input_id input_len input_program)
+  image.gpu\sdl\glLoadProgramNV(input_target input_id input_len input_program)
   ```
 
   Source: [SDL_opengl_glext.h:12097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12097) · [LMX adapter: image.lm2:23196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23196) · [gl.xml:17375](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17375)
@@ -4269,12 +4269,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L31110)
+- [`image.gpu\glNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L31110)
 
   **Call shape [`glNamedProgramStringEXT`](../../docs/core_catalog/bindings/image.lm2#L31110):**
 
   ```lm2
-  image\gpu\sdl\glNamedProgramStringEXT(input_program input_target input_format input_len input_string)
+  image.gpu\sdl\glNamedProgramStringEXT(input_program input_target input_format input_len input_string)
   ```
 
   Source: [SDL_opengl_glext.h:7521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7521) · [LMX adapter: image.lm2:31098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31098) · [gl.xml:19622](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19622)
@@ -4285,12 +4285,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L20220)
+- [`image.gpu\glNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L20220)
 
   **Call shape [`glNamedStringARB`](../../docs/core_catalog/bindings/image.lm2#L20220):**
 
   ```lm2
-  image\gpu\sdl\glNamedStringARB(input_type input_namelen input_name input_stringlen input_string)
+  image.gpu\sdl\glNamedStringARB(input_type input_namelen input_name input_stringlen input_string)
   ```
 
   Source: [SDL_opengl_glext.h:4541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4541) · [LMX adapter: image.lm2:20207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20207) · [gl.xml:19678](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19678)
@@ -4301,12 +4301,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramPathFragmentInputGenNV`](../../docs/core_catalog/bindings/image.lm2#L35827)
+- [`image.gpu\glProgramPathFragmentInputGenNV`](../../docs/core_catalog/bindings/image.lm2#L35827)
 
   **Call shape [`glProgramPathFragmentInputGenNV`](../../docs/core_catalog/bindings/image.lm2#L35827):**
 
   ```lm2
-  image\gpu\sdl\glProgramPathFragmentInputGenNV(input_program input_location input_genMode input_components input_coeffs)
+  image.gpu\sdl\glProgramPathFragmentInputGenNV(input_program input_location input_genMode input_components input_coeffs)
   ```
 
   Source: [SDL_opengl_glext.h:11101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11101) · [LMX adapter: image.lm2:35813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35813) · [gl.xml:20979](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20979)
@@ -4317,12 +4317,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L15229)
+- [`image.gpu\glProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L15229)
 
   **Call shape [`glProgramStringARB`](../../docs/core_catalog/bindings/image.lm2#L15229):**
 
   ```lm2
-  image\gpu\sdl\glProgramStringARB(input_target input_format input_len input_string)
+  image.gpu\sdl\glProgramStringARB(input_target input_format input_len input_string)
   ```
 
   Source: [SDL_opengl_glext.h:3577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3577) · [LMX adapter: image.lm2:15219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15219) · [gl.xml:20987](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20987)
@@ -4344,12 +4344,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 | `x`, `y`, `z`, `w`, `v`, `params`, `count` | Value components or parameter array and record count. |
 | `name`, `len` | Parameter name and name length. |
 
-- [`image\gpu\glNamedProgramLocalParameter4dEXT`](../../docs/core_catalog/bindings/image.lm2#L32675)
+- [`image.gpu\glNamedProgramLocalParameter4dEXT`](../../docs/core_catalog/bindings/image.lm2#L32675)
 
   **Call shape [`glNamedProgramLocalParameter4dEXT`](../../docs/core_catalog/bindings/image.lm2#L32675):**
 
   ```lm2
-  image\gpu\sdl\glNamedProgramLocalParameter4dEXT(input_program input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glNamedProgramLocalParameter4dEXT(input_program input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:7522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7522) · [LMX adapter: image.lm2:32661](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32661) · [gl.xml:19526](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19526)
@@ -4360,12 +4360,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedProgramLocalParameter4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L33217)
+- [`image.gpu\glNamedProgramLocalParameter4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L33217)
 
   **Call shape [`glNamedProgramLocalParameter4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L33217):**
 
   ```lm2
-  image\gpu\sdl\glNamedProgramLocalParameter4dvEXT(input_program input_target input_index input_params)
+  image.gpu\sdl\glNamedProgramLocalParameter4dvEXT(input_program input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7523) · [LMX adapter: image.lm2:33206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33206) · [gl.xml:19537](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19537)
@@ -4376,12 +4376,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedProgramLocalParameter4fEXT`](../../docs/core_catalog/bindings/image.lm2#L32784)
+- [`image.gpu\glNamedProgramLocalParameter4fEXT`](../../docs/core_catalog/bindings/image.lm2#L32784)
 
   **Call shape [`glNamedProgramLocalParameter4fEXT`](../../docs/core_catalog/bindings/image.lm2#L32784):**
 
   ```lm2
-  image\gpu\sdl\glNamedProgramLocalParameter4fEXT(input_program input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glNamedProgramLocalParameter4fEXT(input_program input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:7524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7524) · [LMX adapter: image.lm2:32770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32770) · [gl.xml:19544](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19544)
@@ -4392,12 +4392,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedProgramLocalParameter4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L33233)
+- [`image.gpu\glNamedProgramLocalParameter4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L33233)
 
   **Call shape [`glNamedProgramLocalParameter4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L33233):**
 
   ```lm2
-  image\gpu\sdl\glNamedProgramLocalParameter4fvEXT(input_program input_target input_index input_params)
+  image.gpu\sdl\glNamedProgramLocalParameter4fvEXT(input_program input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7525) · [LMX adapter: image.lm2:33222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33222) · [gl.xml:19555](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19555)
@@ -4408,12 +4408,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedProgramLocalParameterI4iEXT`](../../docs/core_catalog/bindings/image.lm2#L32871)
+- [`image.gpu\glNamedProgramLocalParameterI4iEXT`](../../docs/core_catalog/bindings/image.lm2#L32871)
 
   **Call shape [`glNamedProgramLocalParameterI4iEXT`](../../docs/core_catalog/bindings/image.lm2#L32871):**
 
   ```lm2
-  image\gpu\sdl\glNamedProgramLocalParameterI4iEXT(input_program input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glNamedProgramLocalParameterI4iEXT(input_program input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:7508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7508) · [LMX adapter: image.lm2:32857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32857) · [gl.xml:19562](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19562)
@@ -4424,12 +4424,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedProgramLocalParameterI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L33249)
+- [`image.gpu\glNamedProgramLocalParameterI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L33249)
 
   **Call shape [`glNamedProgramLocalParameterI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L33249):**
 
   ```lm2
-  image\gpu\sdl\glNamedProgramLocalParameterI4ivEXT(input_program input_target input_index input_params)
+  image.gpu\sdl\glNamedProgramLocalParameterI4ivEXT(input_program input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7509) · [LMX adapter: image.lm2:33238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33238) · [gl.xml:19573](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19573)
@@ -4440,12 +4440,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedProgramLocalParameterI4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L33084)
+- [`image.gpu\glNamedProgramLocalParameterI4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L33084)
 
   **Call shape [`glNamedProgramLocalParameterI4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L33084):**
 
   ```lm2
-  image\gpu\sdl\glNamedProgramLocalParameterI4uiEXT(input_program input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glNamedProgramLocalParameterI4uiEXT(input_program input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:7511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7511) · [LMX adapter: image.lm2:33071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33071) · [gl.xml:19580](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19580)
@@ -4456,12 +4456,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedProgramLocalParameterI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L33265)
+- [`image.gpu\glNamedProgramLocalParameterI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L33265)
 
   **Call shape [`glNamedProgramLocalParameterI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L33265):**
 
   ```lm2
-  image\gpu\sdl\glNamedProgramLocalParameterI4uivEXT(input_program input_target input_index input_params)
+  image.gpu\sdl\glNamedProgramLocalParameterI4uivEXT(input_program input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7512) · [LMX adapter: image.lm2:33254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33254) · [gl.xml:19591](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19591)
@@ -4472,12 +4472,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L33011)
+- [`image.gpu\glNamedProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L33011)
 
   **Call shape [`glNamedProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L33011):**
 
   ```lm2
-  image\gpu\sdl\glNamedProgramLocalParameters4fvEXT(input_program input_target input_index input_count input_params)
+  image.gpu\sdl\glNamedProgramLocalParameters4fvEXT(input_program input_target input_index input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7507) · [LMX adapter: image.lm2:32998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32998) · [gl.xml:19598](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19598)
@@ -4488,12 +4488,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedProgramLocalParametersI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L33029)
+- [`image.gpu\glNamedProgramLocalParametersI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L33029)
 
   **Call shape [`glNamedProgramLocalParametersI4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L33029):**
 
   ```lm2
-  image\gpu\sdl\glNamedProgramLocalParametersI4ivEXT(input_program input_target input_index input_count input_params)
+  image.gpu\sdl\glNamedProgramLocalParametersI4ivEXT(input_program input_target input_index input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7510) · [LMX adapter: image.lm2:33016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33016) · [gl.xml:19606](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19606)
@@ -4504,12 +4504,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedProgramLocalParametersI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L33047)
+- [`image.gpu\glNamedProgramLocalParametersI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L33047)
 
   **Call shape [`glNamedProgramLocalParametersI4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L33047):**
 
   ```lm2
-  image\gpu\sdl\glNamedProgramLocalParametersI4uivEXT(input_program input_target input_index input_count input_params)
+  image.gpu\sdl\glNamedProgramLocalParametersI4uivEXT(input_program input_target input_index input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7513) · [LMX adapter: image.lm2:33034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33034) · [gl.xml:19614](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19614)
@@ -4520,12 +4520,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramBufferParametersIivNV`](../../docs/core_catalog/bindings/image.lm2#L23620)
+- [`image.gpu\glProgramBufferParametersIivNV`](../../docs/core_catalog/bindings/image.lm2#L23620)
 
   **Call shape [`glProgramBufferParametersIivNV`](../../docs/core_catalog/bindings/image.lm2#L23620):**
 
   ```lm2
-  image\gpu\sdl\glProgramBufferParametersIivNV(input_target input_bindingIndex input_wordIndex input_count input_params)
+  image.gpu\sdl\glProgramBufferParametersIivNV(input_target input_bindingIndex input_wordIndex input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10807) · [LMX adapter: image.lm2:23608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23608) · [gl.xml:20675](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20675)
@@ -4536,12 +4536,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramBufferParametersIuivNV`](../../docs/core_catalog/bindings/image.lm2#L23637)
+- [`image.gpu\glProgramBufferParametersIuivNV`](../../docs/core_catalog/bindings/image.lm2#L23637)
 
   **Call shape [`glProgramBufferParametersIuivNV`](../../docs/core_catalog/bindings/image.lm2#L23637):**
 
   ```lm2
-  image\gpu\sdl\glProgramBufferParametersIuivNV(input_target input_bindingIndex input_wordIndex input_count input_params)
+  image.gpu\sdl\glProgramBufferParametersIuivNV(input_target input_bindingIndex input_wordIndex input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10808) · [LMX adapter: image.lm2:23625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23625) · [gl.xml:20683](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20683)
@@ -4552,12 +4552,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramBufferParametersfvNV`](../../docs/core_catalog/bindings/image.lm2#L23603)
+- [`image.gpu\glProgramBufferParametersfvNV`](../../docs/core_catalog/bindings/image.lm2#L23603)
 
   **Call shape [`glProgramBufferParametersfvNV`](../../docs/core_catalog/bindings/image.lm2#L23603):**
 
   ```lm2
-  image\gpu\sdl\glProgramBufferParametersfvNV(input_target input_bindingIndex input_wordIndex input_count input_params)
+  image.gpu\sdl\glProgramBufferParametersfvNV(input_target input_bindingIndex input_wordIndex input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10806) · [LMX adapter: image.lm2:23591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23591) · [gl.xml:20691](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20691)
@@ -4568,12 +4568,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramEnvParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L22650)
+- [`image.gpu\glProgramEnvParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L22650)
 
   **Call shape [`glProgramEnvParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L22650):**
 
   ```lm2
-  image\gpu\sdl\glProgramEnvParameter4dARB(input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramEnvParameter4dARB(input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:3581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3581) · [LMX adapter: image.lm2:22638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22638) · [gl.xml:20699](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20699)
@@ -4584,12 +4584,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramEnvParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L24196)
+- [`image.gpu\glProgramEnvParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L24196)
 
   **Call shape [`glProgramEnvParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L24196):**
 
   ```lm2
-  image\gpu\sdl\glProgramEnvParameter4dvARB(input_target input_index input_params)
+  image.gpu\sdl\glProgramEnvParameter4dvARB(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3582) · [LMX adapter: image.lm2:24187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24187) · [gl.xml:20709](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20709)
@@ -4600,12 +4600,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramEnvParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L22883)
+- [`image.gpu\glProgramEnvParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L22883)
 
   **Call shape [`glProgramEnvParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L22883):**
 
   ```lm2
-  image\gpu\sdl\glProgramEnvParameter4fARB(input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramEnvParameter4fARB(input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:3583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3583) · [LMX adapter: image.lm2:22871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22871) · [gl.xml:20715](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20715)
@@ -4616,12 +4616,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramEnvParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L24256)
+- [`image.gpu\glProgramEnvParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L24256)
 
   **Call shape [`glProgramEnvParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L24256):**
 
   ```lm2
-  image\gpu\sdl\glProgramEnvParameter4fvARB(input_target input_index input_params)
+  image.gpu\sdl\glProgramEnvParameter4fvARB(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3584) · [LMX adapter: image.lm2:24247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24247) · [gl.xml:20725](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20725)
@@ -4632,12 +4632,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramEnvParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L22920)
+- [`image.gpu\glProgramEnvParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L22920)
 
   **Call shape [`glProgramEnvParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L22920):**
 
   ```lm2
-  image\gpu\sdl\glProgramEnvParameterI4iNV(input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramEnvParameterI4iNV(input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:10495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10495) · [LMX adapter: image.lm2:22908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22908) · [gl.xml:20731](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20731)
@@ -4648,12 +4648,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramEnvParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L24303)
+- [`image.gpu\glProgramEnvParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L24303)
 
   **Call shape [`glProgramEnvParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L24303):**
 
   ```lm2
-  image\gpu\sdl\glProgramEnvParameterI4ivNV(input_target input_index input_params)
+  image.gpu\sdl\glProgramEnvParameterI4ivNV(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10496) · [LMX adapter: image.lm2:24294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24294) · [gl.xml:20741](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20741)
@@ -4664,12 +4664,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramEnvParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L23697)
+- [`image.gpu\glProgramEnvParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L23697)
 
   **Call shape [`glProgramEnvParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L23697):**
 
   ```lm2
-  image\gpu\sdl\glProgramEnvParameterI4uiNV(input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramEnvParameterI4uiNV(input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:10498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10498) · [LMX adapter: image.lm2:23686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23686) · [gl.xml:20747](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20747)
@@ -4680,12 +4680,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramEnvParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L24356)
+- [`image.gpu\glProgramEnvParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L24356)
 
   **Call shape [`glProgramEnvParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L24356):**
 
   ```lm2
-  image\gpu\sdl\glProgramEnvParameterI4uivNV(input_target input_index input_params)
+  image.gpu\sdl\glProgramEnvParameterI4uivNV(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10499) · [LMX adapter: image.lm2:24347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24347) · [gl.xml:20757](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20757)
@@ -4696,12 +4696,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramEnvParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L23121)
+- [`image.gpu\glProgramEnvParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L23121)
 
   **Call shape [`glProgramEnvParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L23121):**
 
   ```lm2
-  image\gpu\sdl\glProgramEnvParameters4fvEXT(input_target input_index input_count input_params)
+  image.gpu\sdl\glProgramEnvParameters4fvEXT(input_target input_index input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7835) · [LMX adapter: image.lm2:23110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23110) · [gl.xml:20763](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20763)
@@ -4712,12 +4712,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramEnvParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L23183)
+- [`image.gpu\glProgramEnvParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L23183)
 
   **Call shape [`glProgramEnvParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L23183):**
 
   ```lm2
-  image\gpu\sdl\glProgramEnvParametersI4ivNV(input_target input_index input_count input_params)
+  image.gpu\sdl\glProgramEnvParametersI4ivNV(input_target input_index input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10497) · [LMX adapter: image.lm2:23172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23172) · [gl.xml:20771](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20771)
@@ -4728,12 +4728,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramEnvParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L23240)
+- [`image.gpu\glProgramEnvParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L23240)
 
   **Call shape [`glProgramEnvParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L23240):**
 
   ```lm2
-  image\gpu\sdl\glProgramEnvParametersI4uivNV(input_target input_index input_count input_params)
+  image.gpu\sdl\glProgramEnvParametersI4uivNV(input_target input_index input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10500) · [LMX adapter: image.lm2:23229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23229) · [gl.xml:20778](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20778)
@@ -4744,12 +4744,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramLocalParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L22660)
+- [`image.gpu\glProgramLocalParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L22660)
 
   **Call shape [`glProgramLocalParameter4dARB`](../../docs/core_catalog/bindings/image.lm2#L22660):**
 
   ```lm2
-  image\gpu\sdl\glProgramLocalParameter4dARB(input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramLocalParameter4dARB(input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3585) · [LMX adapter: image.lm2:22638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22638) · [gl.xml:20785](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20785)
@@ -4760,12 +4760,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramLocalParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L24203)
+- [`image.gpu\glProgramLocalParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L24203)
 
   **Call shape [`glProgramLocalParameter4dvARB`](../../docs/core_catalog/bindings/image.lm2#L24203):**
 
   ```lm2
-  image\gpu\sdl\glProgramLocalParameter4dvARB(input_target input_index input_params)
+  image.gpu\sdl\glProgramLocalParameter4dvARB(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3586) · [LMX adapter: image.lm2:24187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24187) · [gl.xml:20795](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20795)
@@ -4776,12 +4776,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramLocalParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L22893)
+- [`image.gpu\glProgramLocalParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L22893)
 
   **Call shape [`glProgramLocalParameter4fARB`](../../docs/core_catalog/bindings/image.lm2#L22893):**
 
   ```lm2
-  image\gpu\sdl\glProgramLocalParameter4fARB(input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramLocalParameter4fARB(input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:3587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3587) · [LMX adapter: image.lm2:22871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22871) · [gl.xml:20801](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20801)
@@ -4792,12 +4792,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramLocalParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L24263)
+- [`image.gpu\glProgramLocalParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L24263)
 
   **Call shape [`glProgramLocalParameter4fvARB`](../../docs/core_catalog/bindings/image.lm2#L24263):**
 
   ```lm2
-  image\gpu\sdl\glProgramLocalParameter4fvARB(input_target input_index input_params)
+  image.gpu\sdl\glProgramLocalParameter4fvARB(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3588) · [LMX adapter: image.lm2:24247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24247) · [gl.xml:20811](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20811)
@@ -4808,12 +4808,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramLocalParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L22930)
+- [`image.gpu\glProgramLocalParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L22930)
 
   **Call shape [`glProgramLocalParameterI4iNV`](../../docs/core_catalog/bindings/image.lm2#L22930):**
 
   ```lm2
-  image\gpu\sdl\glProgramLocalParameterI4iNV(input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramLocalParameterI4iNV(input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:10489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10489) · [LMX adapter: image.lm2:22908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22908) · [gl.xml:20817](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20817)
@@ -4824,12 +4824,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramLocalParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L24310)
+- [`image.gpu\glProgramLocalParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L24310)
 
   **Call shape [`glProgramLocalParameterI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L24310):**
 
   ```lm2
-  image\gpu\sdl\glProgramLocalParameterI4ivNV(input_target input_index input_params)
+  image.gpu\sdl\glProgramLocalParameterI4ivNV(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10490) · [LMX adapter: image.lm2:24294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24294) · [gl.xml:20827](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20827)
@@ -4840,12 +4840,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramLocalParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L23707)
+- [`image.gpu\glProgramLocalParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L23707)
 
   **Call shape [`glProgramLocalParameterI4uiNV`](../../docs/core_catalog/bindings/image.lm2#L23707):**
 
   ```lm2
-  image\gpu\sdl\glProgramLocalParameterI4uiNV(input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramLocalParameterI4uiNV(input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:10492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10492) · [LMX adapter: image.lm2:23686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23686) · [gl.xml:20833](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20833)
@@ -4856,12 +4856,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramLocalParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L24363)
+- [`image.gpu\glProgramLocalParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L24363)
 
   **Call shape [`glProgramLocalParameterI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L24363):**
 
   ```lm2
-  image\gpu\sdl\glProgramLocalParameterI4uivNV(input_target input_index input_params)
+  image.gpu\sdl\glProgramLocalParameterI4uivNV(input_target input_index input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10493) · [LMX adapter: image.lm2:24347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24347) · [gl.xml:20843](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20843)
@@ -4872,12 +4872,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L23129)
+- [`image.gpu\glProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L23129)
 
   **Call shape [`glProgramLocalParameters4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L23129):**
 
   ```lm2
-  image\gpu\sdl\glProgramLocalParameters4fvEXT(input_target input_index input_count input_params)
+  image.gpu\sdl\glProgramLocalParameters4fvEXT(input_target input_index input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7836) · [LMX adapter: image.lm2:23110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23110) · [gl.xml:20849](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20849)
@@ -4888,12 +4888,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramLocalParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L23191)
+- [`image.gpu\glProgramLocalParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L23191)
 
   **Call shape [`glProgramLocalParametersI4ivNV`](../../docs/core_catalog/bindings/image.lm2#L23191):**
 
   ```lm2
-  image\gpu\sdl\glProgramLocalParametersI4ivNV(input_target input_index input_count input_params)
+  image.gpu\sdl\glProgramLocalParametersI4ivNV(input_target input_index input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10491) · [LMX adapter: image.lm2:23172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23172) · [gl.xml:20857](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20857)
@@ -4904,12 +4904,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramLocalParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L23248)
+- [`image.gpu\glProgramLocalParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L23248)
 
   **Call shape [`glProgramLocalParametersI4uivNV`](../../docs/core_catalog/bindings/image.lm2#L23248):**
 
   ```lm2
-  image\gpu\sdl\glProgramLocalParametersI4uivNV(input_target input_index input_count input_params)
+  image.gpu\sdl\glProgramLocalParametersI4uivNV(input_target input_index input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10494) · [LMX adapter: image.lm2:23229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23229) · [gl.xml:20864](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20864)
@@ -4920,12 +4920,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramNamedParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L39790)
+- [`image.gpu\glProgramNamedParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L39790)
 
   **Call shape [`glProgramNamedParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L39790):**
 
   ```lm2
-  image\gpu\sdl\glProgramNamedParameter4dNV(input_id input_len input_name input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramNamedParameter4dNV(input_id input_len input_name input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:10340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10340) · [LMX adapter: image.lm2:39776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39776) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4936,12 +4936,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramNamedParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L39877)
+- [`image.gpu\glProgramNamedParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L39877)
 
   **Call shape [`glProgramNamedParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L39877):**
 
   ```lm2
-  image\gpu\sdl\glProgramNamedParameter4dvNV(input_id input_len input_name input_v)
+  image.gpu\sdl\glProgramNamedParameter4dvNV(input_id input_len input_name input_v)
   ```
 
   Source: [SDL_opengl_glext.h:10341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10341) · [LMX adapter: image.lm2:39866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39866) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4952,12 +4952,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramNamedParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L39809)
+- [`image.gpu\glProgramNamedParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L39809)
 
   **Call shape [`glProgramNamedParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L39809):**
 
   ```lm2
-  image\gpu\sdl\glProgramNamedParameter4fNV(input_id input_len input_name input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramNamedParameter4fNV(input_id input_len input_name input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:10338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10338) · [LMX adapter: image.lm2:39795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39795) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4968,12 +4968,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramNamedParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L39893)
+- [`image.gpu\glProgramNamedParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L39893)
 
   **Call shape [`glProgramNamedParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L39893):**
 
   ```lm2
-  image\gpu\sdl\glProgramNamedParameter4fvNV(input_id input_len input_name input_v)
+  image.gpu\sdl\glProgramNamedParameter4fvNV(input_id input_len input_name input_v)
   ```
 
   Source: [SDL_opengl_glext.h:10339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10339) · [LMX adapter: image.lm2:39882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39882) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4984,12 +4984,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L22670)
+- [`image.gpu\glProgramParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L22670)
 
   **Call shape [`glProgramParameter4dNV`](../../docs/core_catalog/bindings/image.lm2#L22670):**
 
   ```lm2
-  image\gpu\sdl\glProgramParameter4dNV(input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramParameter4dNV(input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:12098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12098) · [LMX adapter: image.lm2:22638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22638) · [gl.xml:20909](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20909)
@@ -5000,12 +5000,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L24216)
+- [`image.gpu\glProgramParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L24216)
 
   **Call shape [`glProgramParameter4dvNV`](../../docs/core_catalog/bindings/image.lm2#L24216):**
 
   ```lm2
-  image\gpu\sdl\glProgramParameter4dvNV(input_target input_index input_v)
+  image.gpu\sdl\glProgramParameter4dvNV(input_target input_index input_v)
   ```
 
   <a id="worked-capi_742ba87155ecfb9d"></a>
@@ -5015,7 +5015,7 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glProgramParameter4dvNV(target index v)
+      image.gpu\sdl\glProgramParameter4dvNV(target index v)
       calls += 1
   ```
 
@@ -5029,12 +5029,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L22903)
+- [`image.gpu\glProgramParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L22903)
 
   **Call shape [`glProgramParameter4fNV`](../../docs/core_catalog/bindings/image.lm2#L22903):**
 
   ```lm2
-  image\gpu\sdl\glProgramParameter4fNV(input_target input_index input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramParameter4fNV(input_target input_index input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:12100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12100) · [LMX adapter: image.lm2:22871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22871) · [gl.xml:20926](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20926)
@@ -5045,12 +5045,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L24276)
+- [`image.gpu\glProgramParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L24276)
 
   **Call shape [`glProgramParameter4fvNV`](../../docs/core_catalog/bindings/image.lm2#L24276):**
 
   ```lm2
-  image\gpu\sdl\glProgramParameter4fvNV(input_target input_index input_v)
+  image.gpu\sdl\glProgramParameter4fvNV(input_target input_index input_v)
   ```
 
   Source: [SDL_opengl_glext.h:12101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12101) · [LMX adapter: image.lm2:24267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24267) · [gl.xml:20936](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20936)
@@ -5061,12 +5061,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramParameters4dvNV`](../../docs/core_catalog/bindings/image.lm2#L23105)
+- [`image.gpu\glProgramParameters4dvNV`](../../docs/core_catalog/bindings/image.lm2#L23105)
 
   **Call shape [`glProgramParameters4dvNV`](../../docs/core_catalog/bindings/image.lm2#L23105):**
 
   ```lm2
-  image\gpu\sdl\glProgramParameters4dvNV(input_target input_index input_count input_v)
+  image.gpu\sdl\glProgramParameters4dvNV(input_target input_index input_count input_v)
   ```
 
   Source: [SDL_opengl_glext.h:12102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12102) · [LMX adapter: image.lm2:23094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23094) · [gl.xml:20963](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20963)
@@ -5077,12 +5077,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramParameters4fvNV`](../../docs/core_catalog/bindings/image.lm2#L23144)
+- [`image.gpu\glProgramParameters4fvNV`](../../docs/core_catalog/bindings/image.lm2#L23144)
 
   **Call shape [`glProgramParameters4fvNV`](../../docs/core_catalog/bindings/image.lm2#L23144):**
 
   ```lm2
-  image\gpu\sdl\glProgramParameters4fvNV(input_target input_index input_count input_v)
+  image.gpu\sdl\glProgramParameters4fvNV(input_target input_index input_count input_v)
   ```
 
   Source: [SDL_opengl_glext.h:12103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12103) · [LMX adapter: image.lm2:23133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23133) · [gl.xml:20971](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20971)
@@ -5093,12 +5093,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glProgramSubroutineParametersuivNV`](../../docs/core_catalog/bindings/image.lm2#L21979)
+- [`image.gpu\glProgramSubroutineParametersuivNV`](../../docs/core_catalog/bindings/image.lm2#L21979)
 
   **Call shape [`glProgramSubroutineParametersuivNV`](../../docs/core_catalog/bindings/image.lm2#L21979):**
 
   ```lm2
-  image\gpu\sdl\glProgramSubroutineParametersuivNV(input_target input_count input_params)
+  image.gpu\sdl\glProgramSubroutineParametersuivNV(input_target input_count input_params)
   ```
 
   Source: [SDL_opengl_glext.h:10521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10521) · [LMX adapter: image.lm2:21970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21970) · [gl.xml:20994](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20994)
@@ -5118,12 +5118,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 | --- | --- |
 | `res`, `src`, `num` | Result register, source and component index to extract/insert. |
 
-- [`image\gpu\glExtractComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L9603)
+- [`image.gpu\glExtractComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L9603)
 
   **Call shape [`glExtractComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L9603):**
 
   ```lm2
-  image\gpu\sdl\glExtractComponentEXT(input_res input_src input_num)
+  image.gpu\sdl\glExtractComponentEXT(input_res input_src input_num)
   ```
 
   Source: [SDL_opengl_glext.h:9296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9296) · [LMX adapter: image.lm2:9596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9596) · [gl.xml:12113](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12113)
@@ -5134,12 +5134,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glInsertComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L9610)
+- [`image.gpu\glInsertComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L9610)
 
   **Call shape [`glInsertComponentEXT`](../../docs/core_catalog/bindings/image.lm2#L9610):**
 
   ```lm2
-  image\gpu\sdl\glInsertComponentEXT(input_res input_src input_num)
+  image.gpu\sdl\glInsertComponentEXT(input_res input_src input_num)
   ```
 
   <a id="worked-capi_5e47afd2f75c617d"></a>
@@ -5149,7 +5149,7 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glInsertComponentEXT(res src num)
+      image.gpu\sdl\glInsertComponentEXT(res src num)
       calls += 1
   ```
 
@@ -5172,12 +5172,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 | --- | --- |
 | `id` | Constant or variant-input identifier. |
 
-- [`image\gpu\glDisableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L8977)
+- [`image.gpu\glDisableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L8977)
 
   **Call shape [`glDisableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L8977):**
 
   ```lm2
-  image\gpu\sdl\glDisableVariantClientStateEXT(input_id)
+  image.gpu\sdl\glDisableVariantClientStateEXT(input_id)
   ```
 
   Source: [SDL_opengl_glext.h:9310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9310) · [LMX adapter: image.lm2:8942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8942) · [gl.xml:11103](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11103)
@@ -5188,12 +5188,12 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glEnableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L8982)
+- [`image.gpu\glEnableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L8982)
 
   **Call shape [`glEnableVariantClientStateEXT`](../../docs/core_catalog/bindings/image.lm2#L8982):**
 
   ```lm2
-  image\gpu\sdl\glEnableVariantClientStateEXT(input_id)
+  image.gpu\sdl\glEnableVariantClientStateEXT(input_id)
   ```
 
   <a id="worked-capi_0a80a992c2882d10"></a>
@@ -5203,7 +5203,7 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glEnableVariantClientStateEXT(id)
+      image.gpu\sdl\glEnableVariantClientStateEXT(id)
       settingsChanged := 0
   ```
 

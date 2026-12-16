@@ -13,7 +13,7 @@ PaddingToPowerOfTwo:
     run:
         int:
             samples := 17
-            length := math\transform\pffft\pffft_next_power_of_two(samples)
+            length := math.transform\pffft\pffft_next_power_of_two(samples)
         return: length - samples
 ```
 
@@ -63,7 +63,7 @@ PFFASTCONV_EXPORT int pffastconv_apply ( PFFASTCONV_Setup * s , const float * in
 **Форма вызова [`pffastconv_apply`](../math.lm2#L39481):**
 
 ```lm2
-math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
+math.transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
 ```
 
 <details>
@@ -111,7 +111,7 @@ PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )
 **Форма вызова [`pffastconv_destroy_setup`](../math.lm2#L39882):**
 
 ```lm2
-math\transform\pffft\pffastconv_destroy_setup(input_arg1)
+math.transform\pffft\pffastconv_destroy_setup(input_arg1)
 ```
 
 **Реализация C:** [pffastconv.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-128)
@@ -139,7 +139,7 @@ PFFASTCONV_EXPORT void pffastconv_free ( void * )
 **Форма вызова [`pffastconv_free`](../math.lm2#L39862):**
 
 ```lm2
-math\transform\pffft\pffastconv_free(input_arg1)
+math.transform\pffft\pffastconv_free(input_arg1)
 ```
 
 **Реализация C:** [pffastconv.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-32)
@@ -171,7 +171,7 @@ PFFASTCONV_EXPORT void * pffastconv_malloc ( size_t nb_bytes )
 **Форма вызова [`pffastconv_malloc`](../math.lm2#L39911):**
 
 ```lm2
-math\transform\pffft\pffastconv_malloc(input_nb_bytes)
+math.transform\pffft\pffastconv_malloc(input_nb_bytes)
 ```
 
 **Реализация C:** [pffastconv.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-27)
@@ -206,7 +206,7 @@ PFFASTCONV_EXPORT PFFASTCONV_Setup * pffastconv_new_setup ( const float * filter
 **Форма вызова [`pffastconv_new_setup`](../math.lm2#L39389):**
 
 ```lm2
-math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
+math.transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
 ```
 
 <details>
@@ -269,7 +269,7 @@ PFFFT_EXPORT void pffft_aligned_free ( void * )
 **Форма вызова [`pffft_aligned_free`](../math.lm2#L39867):**
 
 ```lm2
-math\transform\pffft\pffft_aligned_free(input_arg1)
+math.transform\pffft\pffft_aligned_free(input_arg1)
 ```
 
 **Реализация C:** [pffft_common.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-48)
@@ -301,7 +301,7 @@ PFFFT_EXPORT void * pffft_aligned_malloc ( size_t nb_bytes )
 **Форма вызова [`pffft_aligned_malloc`](../math.lm2#L39918):**
 
 ```lm2
-math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
+math.transform\pffft\pffft_aligned_malloc(input_nb_bytes)
 ```
 
 **Реализация C:** [pffft_common.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-47)
@@ -329,10 +329,10 @@ PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )
 **Форма вызова [`pffft_destroy_setup`](../math.lm2#L39900):**
 
 ```lm2
-math\transform\pffft\pffft_destroy_setup(input_arg1)
+math.transform\pffft\pffft_destroy_setup(input_arg1)
 ```
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2200) · [Адаптер LMX: math.lm2:39896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39896)
+**Реализация в заголовке:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2200) · [LMX adapter: math.lm2:39896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39896)
 
 Источник: [pffft.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-135) · [LMX adapter: math.lm2:39896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39896)
 
@@ -361,7 +361,7 @@ PFFFT_EXPORT int pffft_is_power_of_two ( int N )
 **Форма вызова [`pffft_is_power_of_two`](../math.lm2#L39350):**
 
 ```lm2
-math\transform\pffft\pffft_is_power_of_two(input_N)
+math.transform\pffft\pffft_is_power_of_two(input_N)
 ```
 
 <a id="worked-capi_188a6ab40bb54de2"></a>
@@ -374,7 +374,7 @@ BlockLength:
     return: int
     run:
         samples :int 768
-        return: math\transform\pffft\pffft_is_power_of_two(samples)
+        return: math.transform\pffft\pffft_is_power_of_two(samples)
 ```
 
 Результат равен 0. Число 768 лежит между 512 и 1024.
@@ -409,10 +409,10 @@ PFFFT_EXPORT int pffft_is_valid_size ( int N , pffft_transform_t cplx )
 **Форма вызова [`pffft_is_valid_size`](../math.lm2#L39403):**
 
 ```lm2
-math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
+math.transform\pffft\pffft_is_valid_size(input_N input_cplx)
 ```
 
-**Реализация в заголовке:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-91) · [Адаптер LMX: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
+**Реализация в заголовке:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-91) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
 
 Источник: [pffft.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-302) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394) · [pffft.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-306) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
 
@@ -441,7 +441,7 @@ PFFFT_EXPORT int pffft_min_fft_size ( pffft_transform_t transform )
 **Форма вызова [`pffft_min_fft_size`](../math.lm2#L39847):**
 
 ```lm2
-math\transform\pffft\pffft_min_fft_size(input_transform)
+math.transform\pffft\pffft_min_fft_size(input_transform)
 ```
 
 <a id="worked-capi_9e60a93b1dd3493c"></a>
@@ -451,13 +451,13 @@ math\transform\pffft\pffft_min_fft_size(input_transform)
 
 ```lm2
 int:
-    measured := math\transform\pffft\pffft_min_fft_size(transform)
+    measured := math.transform\pffft\pffft_min_fft_size(transform)
     atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
-**Реализация в заголовке:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-78) · [Адаптер LMX: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
+**Реализация в заголовке:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-78) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
 
 Источник: [pffft.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-291) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841) · [pffft.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-292) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
 
@@ -488,10 +488,10 @@ PFFFT_EXPORT int pffft_nearest_transform_size ( int N , pffft_transform_t cplx ,
 **Форма вызова [`pffft_nearest_transform_size`](../math.lm2#L39452):**
 
 ```lm2
-math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
+math.transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
 ```
 
-**Реализация в заголовке:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
+**Реализация в заголовке:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-100) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
 
 Источник: [pffft.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-308) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441) · [pffft.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-312) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
 
@@ -521,10 +521,10 @@ PFFFT_EXPORT PFFFT_Setup * pffft_new_setup ( int N , pffft_transform_t transform
 **Форма вызова [`pffft_new_setup`](../math.lm2#L39436):**
 
 ```lm2
-math\transform\pffft\pffft_new_setup(input_N input_transform)
+math.transform\pffft\pffft_new_setup(input_N input_transform)
 ```
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2147) · [Адаптер LMX: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39427)
+**Реализация в заголовке:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2147) · [LMX adapter: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39427)
 
 Источник: [pffft.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-129) · [LMX adapter: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39427) · [pffft.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-134) · [LMX adapter: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39427)
 
@@ -553,7 +553,7 @@ PFFFT_EXPORT int pffft_next_power_of_two ( int N )
 **Форма вызова [`pffft_next_power_of_two`](../math.lm2#L39356):**
 
 ```lm2
-math\transform\pffft\pffft_next_power_of_two(input_N)
+math.transform\pffft\pffft_next_power_of_two(input_N)
 ```
 
 **Реализация C:** [pffft_common.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-49)
@@ -583,10 +583,10 @@ PFFFT_EXPORT const char * pffft_simd_arch ( void )
 **Форма вызова [`pffft_simd_arch`](../math.lm2#L39827):**
 
 ```lm2
-math\transform\pffft\pffft_simd_arch()
+math.transform\pffft\pffft_simd_arch()
 ```
 
-**Реализация в заголовке:** [pffft_priv_impl.h:116 (FUNC_SIMD_ARCH)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-116) · [Адаптер LMX: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39821)
+**Реализация в заголовке:** [pffft_priv_impl.h:116 (FUNC_SIMD_ARCH)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-116) · [LMX adapter: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39821)
 
 Источник: [pffft.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-285) · [LMX adapter: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39821) · [pffft.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-286) · [LMX adapter: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39821)
 
@@ -613,10 +613,10 @@ PFFFT_EXPORT int pffft_simd_size ( void )
 **Форма вызова [`pffft_simd_size`](../math.lm2#L39836):**
 
 ```lm2
-math\transform\pffft\pffft_simd_size()
+math.transform\pffft\pffft_simd_size()
 ```
 
-**Реализация в заголовке:** [pffft_priv_impl.h:76 (FUNC_SIMD_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-76) · [Адаптер LMX: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39830)
+**Реализация в заголовке:** [pffft_priv_impl.h:76 (FUNC_SIMD_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-76) · [LMX adapter: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39830)
 
 Источник: [pffft.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-282) · [LMX adapter: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39830) · [pffft.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-283) · [LMX adapter: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39830)
 
@@ -647,7 +647,7 @@ PFFFT_EXPORT void pffft_transform ( const PFFFT_Setup * setup , const float * in
 **Форма вызова [`pffft_transform`](../math.lm2#L39804):**
 
 ```lm2
-math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
+math.transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
 ```
 
 <details>
@@ -669,7 +669,7 @@ input и output могут ссылаться на одну область memor
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026) · [Адаптер LMX: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787)
+**Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787)
 
 Источник: [pffft.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-136) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787) · [pffft.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-169) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787)
 
@@ -700,7 +700,7 @@ PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const fl
 **Форма вызова [`pffft_transform_ordered`](../math.lm2#L39817):**
 
 ```lm2
-math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
+math.transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
 ```
 
 <details>
@@ -710,7 +710,7 @@ math\transform\pffft\pffft_transform_ordered(input_setup input_input input_outpu
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030) · [Адаптер LMX: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787)
+**Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787)
 
 Источник: [pffft.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-171) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787) · [pffft.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-178) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787)
 
@@ -728,31 +728,31 @@ include: "../bindings/extensions/numeric_extra_pffft.lm2"
 RealFftRoundtrip:
     return: int
     run:
-        plan :@math\transform\pffft\PFFFT_Setup math\transform\pffft_new_setup(32 PffftNative\realTransform())
+        plan :@math.transform\pffft\PFFFT_Setup math.transform\pffft_new_setup(32 PffftNative\realTransform())
         @float:
-            input := math\transform\pffft_aligned_malloc(32 * sizeof(float))
-            spectrum := math\transform\pffft_aligned_malloc(32 * sizeof(float))
-            output := math\transform\pffft_aligned_malloc(32 * sizeof(float))
+            input := math.transform\pffft_aligned_malloc(32 * sizeof(float))
+            spectrum := math.transform\pffft_aligned_malloc(32 * sizeof(float))
+            output := math.transform\pffft_aligned_malloc(32 * sizeof(float))
         Standard\assert(plan != 0 && input != 0 && spectrum != 0 && output != 0)
         i :int 0
         while: i < 32
             input[i] := 1
             i := i + 1
-        math\transform\pffft_transform_ordered(plan input spectrum 0 PffftNative\forward())
-        Standard\assert(math\fabsf(spectrum[0] - 32) < 1e-5)
+        math.transform\pffft_transform_ordered(plan input spectrum 0 PffftNative\forward())
+        Standard\assert(math.fabsf(spectrum[0] - 32) < 1e-5)
         i := 1
         while: i < 32
-            Standard\assert(math\fabsf(spectrum[i]) < 1e-5)
+            Standard\assert(math.fabsf(spectrum[i]) < 1e-5)
             i := i + 1
-        math\transform\pffft_transform_ordered(plan spectrum output 0 PffftNative\backward())
+        math.transform\pffft_transform_ordered(plan spectrum output 0 PffftNative\backward())
         i := 0
         while: i < 32
-            Standard\assert(math\fabsf(output[i] / 32 - 1) < 1e-5)
+            Standard\assert(math.fabsf(output[i] / 32 - 1) < 1e-5)
             i := i + 1
-        math\transform\pffft_aligned_free(output)
-        math\transform\pffft_aligned_free(spectrum)
-        math\transform\pffft_aligned_free(input)
-        math\transform\pffft_destroy_setup(plan)
+        math.transform\pffft_aligned_free(output)
+        math.transform\pffft_aligned_free(spectrum)
+        math.transform\pffft_aligned_free(input)
+        math.transform\pffft_destroy_setup(plan)
         Standard\puts("DC = 32; inverse / 32 restores 32 unit samples")
         return: 0
 ```
@@ -787,7 +787,7 @@ PFFFT_EXPORT int pffft_zconvert_zp ( const PFFFT_Setup * setup , const float * i
 **Форма вызова [`pffft_zconvert_zp`](../math.lm2#L39763):**
 
 ```lm2
-math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
+math.transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
 ```
 
 <details>
@@ -803,7 +803,7 @@ pffft_zconvolve_zp() -> transform(.., BACKWARD) дает круговую све
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774) · [Адаптер LMX: math.lm2:39746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39746)
+**Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774) · [LMX adapter: math.lm2:39746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39746)
 
 Источник: [pffft.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-236) · [LMX adapter: math.lm2:39746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39746) · [pffft.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-261) · [LMX adapter: math.lm2:39746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39746)
 
@@ -833,7 +833,7 @@ PFFFT_EXPORT void pffft_zconvolve ( const PFFFT_Setup * setup , const float * df
 **Форма вызова [`pffft_zconvolve`](../math.lm2#L39668):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
+math.transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
 ```
 
 <details>
@@ -845,7 +845,7 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723) · [Адаптер LMX: math.lm2:39654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39654)
+**Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723) · [LMX adapter: math.lm2:39654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39654)
 
 Источник: [pffft.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-222) · [LMX adapter: math.lm2:39654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39654) · [pffft.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-234) · [LMX adapter: math.lm2:39654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39654)
 
@@ -876,7 +876,7 @@ PFFFT_EXPORT void pffft_zconvolve_accumulate ( const PFFFT_Setup * setup , const
 **Форма вызова [`pffft_zconvolve_accumulate`](../math.lm2#L39709):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+math.transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 <details>
@@ -888,7 +888,7 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619) · [Адаптер LMX: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693)
+**Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693)
 
 Источник: [pffft.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-194) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693) · [pffft.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-206) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693)
 
@@ -921,7 +921,7 @@ PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup *
 **Форма вызова [`pffft_zconvolve_no_accu`](../math.lm2#L39741):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+math.transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 <details>
@@ -962,7 +962,7 @@ PFFFT_EXPORT void pffft_zconvolve_scale ( const PFFFT_Setup * setup , const floa
 **Форма вызова [`pffft_zconvolve_scale`](../math.lm2#L39723):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+math.transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 <details>
@@ -974,7 +974,7 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671) · [Адаптер LMX: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693)
+**Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693)
 
 Источник: [pffft.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-208) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693) · [pffft.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-220) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693)
 
@@ -1006,7 +1006,7 @@ PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * 
 **Форма вызова [`pffft_zconvolve_zp`](../math.lm2#L39688):**
 
 ```lm2
-math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
+math.transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
 ```
 
 <details>
@@ -1016,7 +1016,7 @@ math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp in
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812) · [Адаптер LMX: math.lm2:39672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39672)
+**Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812) · [LMX adapter: math.lm2:39672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39672)
 
 Источник: [pffft.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-263) · [LMX adapter: math.lm2:39672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39672) · [pffft.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-275) · [LMX adapter: math.lm2:39672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39672)
 
@@ -1046,7 +1046,7 @@ PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * inp
 **Форма вызова [`pffft_zreorder`](../math.lm2#L39782):**
 
 ```lm2
-math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
+math.transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
 ```
 
 <details>
@@ -1058,7 +1058,7 @@ math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_d
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243) · [Адаптер LMX: math.lm2:39768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39768)
+**Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243) · [LMX adapter: math.lm2:39768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39768)
 
 Источник: [pffft.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-180) · [LMX adapter: math.lm2:39768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39768) · [pffft.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-192) · [LMX adapter: math.lm2:39768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39768)
 
@@ -1083,7 +1083,7 @@ PFFFT_EXPORT void pffftd_aligned_free ( void * )
 **Форма вызова [`pffftd_aligned_free`](../math.lm2#L39872):**
 
 ```lm2
-math\transform\pffft\pffftd_aligned_free(input_arg1)
+math.transform\pffft\pffftd_aligned_free(input_arg1)
 ```
 
 **Реализация C:** [pffft_common.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-53)
@@ -1115,7 +1115,7 @@ PFFFT_EXPORT void * pffftd_aligned_malloc ( size_t nb_bytes )
 **Форма вызова [`pffftd_aligned_malloc`](../math.lm2#L39925):**
 
 ```lm2
-math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
+math.transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
 ```
 
 **Реализация C:** [pffft_common.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-52)
@@ -1143,10 +1143,10 @@ PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )
 **Форма вызова [`pffftd_destroy_setup`](../math.lm2#L39891):**
 
 ```lm2
-math\transform\pffft\pffftd_destroy_setup(input_arg1)
+math.transform\pffft\pffftd_destroy_setup(input_arg1)
 ```
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2200) · [Адаптер LMX: math.lm2:39887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39887)
+**Реализация в заголовке:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2200) · [LMX adapter: math.lm2:39887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39887)
 
 Источник: [pffft_double.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-140) · [LMX adapter: math.lm2:39887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39887)
 
@@ -1175,7 +1175,7 @@ PFFFT_EXPORT int pffftd_is_power_of_two ( int N )
 **Форма вызова [`pffftd_is_power_of_two`](../math.lm2#L39362):**
 
 ```lm2
-math\transform\pffft\pffftd_is_power_of_two(input_N)
+math.transform\pffft\pffftd_is_power_of_two(input_N)
 ```
 
 **Реализация C:** [pffft_common.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-55)
@@ -1208,10 +1208,10 @@ PFFFT_EXPORT int pffftd_is_valid_size ( int N , pffft_transform_t cplx )
 **Форма вызова [`pffftd_is_valid_size`](../math.lm2#L39410):**
 
 ```lm2
-math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
+math.transform\pffft\pffftd_is_valid_size(input_N input_cplx)
 ```
 
-**Реализация в заголовке:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-91) · [Адаптер LMX: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
+**Реализация в заголовке:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-91) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
 
 Источник: [pffft_double.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-283) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394) · [pffft_double.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-286) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
 
@@ -1240,10 +1240,10 @@ PFFFT_EXPORT int pffftd_min_fft_size ( pffft_transform_t transform )
 **Форма вызова [`pffftd_min_fft_size`](../math.lm2#L39853):**
 
 ```lm2
-math\transform\pffft\pffftd_min_fft_size(input_transform)
+math.transform\pffft\pffftd_min_fft_size(input_transform)
 ```
 
-**Реализация в заголовке:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-78) · [Адаптер LMX: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
+**Реализация в заголовке:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-78) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
 
 Источник: [pffft_double.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-280) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841) · [pffft_double.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-281) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
 
@@ -1274,10 +1274,10 @@ PFFFT_EXPORT int pffftd_nearest_transform_size ( int N , pffft_transform_t cplx 
 **Форма вызова [`pffftd_nearest_transform_size`](../math.lm2#L39461):**
 
 ```lm2
-math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
+math.transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
 ```
 
-**Реализация в заголовке:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
+**Реализация в заголовке:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-100) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
 
 Источник: [pffft_double.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-288) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441) · [pffft_double.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-292) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
 
@@ -1307,10 +1307,10 @@ PFFFT_EXPORT PFFFTD_Setup * pffftd_new_setup ( int N , pffft_transform_t transfo
 **Форма вызова [`pffftd_new_setup`](../math.lm2#L39423):**
 
 ```lm2
-math\transform\pffft\pffftd_new_setup(input_N input_transform)
+math.transform\pffft\pffftd_new_setup(input_N input_transform)
 ```
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2147) · [Адаптер LMX: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39414)
+**Реализация в заголовке:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2147) · [LMX adapter: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39414)
 
 Источник: [pffft_double.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-134) · [LMX adapter: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39414) · [pffft_double.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-139) · [LMX adapter: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39414)
 
@@ -1339,7 +1339,7 @@ PFFFT_EXPORT int pffftd_next_power_of_two ( int N )
 **Форма вызова [`pffftd_next_power_of_two`](../math.lm2#L39368):**
 
 ```lm2
-math\transform\pffft\pffftd_next_power_of_two(input_N)
+math.transform\pffft\pffftd_next_power_of_two(input_N)
 ```
 
 <a id="worked-capi_7485ae620a95019d"></a>
@@ -1352,7 +1352,7 @@ TransformLength:
     return: int
     run:
         samples :int 1000
-        return: math\transform\pffft\pffftd_next_power_of_two(samples)
+        return: math.transform\pffft\pffftd_next_power_of_two(samples)
 ```
 
 Получаем 1024. Для дополнения блока нужно 24 нуля.
@@ -1440,7 +1440,7 @@ PFFFT_EXPORT void pffftd_transform ( const PFFFTD_Setup * setup , const double *
 **Форма вызова [`pffftd_transform`](../math.lm2#L39636):**
 
 ```lm2
-math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
+math.transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
 ```
 
 <details>
@@ -1456,7 +1456,7 @@ pointer 'work' должен указывать на область из N (2*N �
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026) · [Адаптер LMX: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619)
+**Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619)
 
 Источник: [pffft_double.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-141) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619) · [pffft_double.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-161) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619)
 
@@ -1487,7 +1487,7 @@ PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const 
 **Форма вызова [`pffftd_transform_ordered`](../math.lm2#L39649):**
 
 ```lm2
-math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
+math.transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
 ```
 
 <details>
@@ -1497,7 +1497,7 @@ math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_outp
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030) · [Адаптер LMX: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619)
+**Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619)
 
 Источник: [pffft_double.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-163) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619) · [pffft_double.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-170) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619)
 
@@ -1529,7 +1529,7 @@ PFFFT_EXPORT int pffftd_zconvert_zp ( const PFFFTD_Setup * setup , const double 
 **Форма вызова [`pffftd_zconvert_zp`](../math.lm2#L39595):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
+math.transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
 ```
 
 <details>
@@ -1546,7 +1546,7 @@ pffftd_zconvolve_zp() -> pffftd_transform(.., BACKWARD)  обеспечивае�
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774) · [Адаптер LMX: math.lm2:39578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39578)
+**Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774) · [LMX adapter: math.lm2:39578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39578)
 
 Источник: [pffft_double.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-228) · [LMX adapter: math.lm2:39578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39578) · [pffft_double.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-253) · [LMX adapter: math.lm2:39578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39578)
 
@@ -1576,7 +1576,7 @@ PFFFT_EXPORT void pffftd_zconvolve ( const PFFFTD_Setup * setup , const double *
 **Форма вызова [`pffftd_zconvolve`](../math.lm2#L39500):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
+math.transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
 ```
 
 <details>
@@ -1588,7 +1588,7 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723) · [Адаптер LMX: math.lm2:39486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39486)
+**Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723) · [LMX adapter: math.lm2:39486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39486)
 
 Источник: [pffft_double.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-214) · [LMX adapter: math.lm2:39486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39486) · [pffft_double.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-226) · [LMX adapter: math.lm2:39486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39486)
 
@@ -1619,7 +1619,7 @@ PFFFT_EXPORT void pffftd_zconvolve_accumulate ( const PFFFTD_Setup * setup , con
 **Форма вызова [`pffftd_zconvolve_accumulate`](../math.lm2#L39541):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+math.transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 <details>
@@ -1631,7 +1631,7 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619) · [Адаптер LMX: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525)
+**Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525)
 
 Источник: [pffft_double.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-186) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525) · [pffft_double.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-198) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525)
 
@@ -1664,7 +1664,7 @@ PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup
 **Форма вызова [`pffftd_zconvolve_no_accu`](../math.lm2#L39573):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+math.transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 <details>
@@ -1705,7 +1705,7 @@ PFFFT_EXPORT void pffftd_zconvolve_scale ( const PFFFTD_Setup * setup , const do
 **Форма вызова [`pffftd_zconvolve_scale`](../math.lm2#L39555):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
+math.transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
 
 <details>
@@ -1717,7 +1717,7 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671) · [Адаптер LMX: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525)
+**Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525)
 
 Источник: [pffft_double.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-200) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525) · [pffft_double.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-212) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525)
 
@@ -1749,7 +1749,7 @@ PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double
 **Форма вызова [`pffftd_zconvolve_zp`](../math.lm2#L39520):**
 
 ```lm2
-math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
+math.transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
 ```
 
 <details>
@@ -1759,7 +1759,7 @@ math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp i
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812) · [Адаптер LMX: math.lm2:39504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39504)
+**Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812) · [LMX adapter: math.lm2:39504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39504)
 
 Источник: [pffft_double.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-255) · [LMX adapter: math.lm2:39504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39504) · [pffft_double.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-267) · [LMX adapter: math.lm2:39504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39504)
 
@@ -1789,7 +1789,7 @@ PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * 
 **Форма вызова [`pffftd_zreorder`](../math.lm2#L39614):**
 
 ```lm2
-math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
+math.transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
 ```
 
 <details>
@@ -1801,7 +1801,7 @@ math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_
 
 </details>
 
-**Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243) · [Адаптер LMX: math.lm2:39600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39600)
+**Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243) · [LMX adapter: math.lm2:39600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39600)
 
 Источник: [pffft_double.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-172) · [LMX adapter: math.lm2:39600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39600) · [pffft_double.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-184) · [LMX adapter: math.lm2:39600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39600)
 

@@ -24,12 +24,12 @@ PID-регулятор хранит состояние между измерен
 | `pid` | Состояние PID. До первого обновления задают `Kp`, `Ki`, `Kd`, период `T` в секундах и ограничения выхода/интегратора. |
 | `setpoint`, `measurement` | Желаемое и измеренное значения; ошибка вычисляется как `setpoint − measurement`, результат — новое управление. |
 
-- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L37)
+- [`control.PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L37)
 
   **Форма вызова [`PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L37):**
 
   ```lm2
-  control\pid\PIDController_Init(input_pid)
+  control.pid\PIDController_Init(input_pid)
   ```
 
   <a id="worked-capi_3b81ddd5a532c191"></a>
@@ -39,7 +39,7 @@ PID-регулятор хранит состояние между измерен
 
   ```lm2
   if: settingsChanged
-      control\pid\PIDController_Init(pid)
+      control.pid\PIDController_Init(pid)
       settingsChanged := 0
   ```
 
@@ -55,12 +55,12 @@ PID-регулятор хранит состояние между измерен
 
   [По теме: Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru)
 
-- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L27)
+- [`control.PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L27)
 
   **Форма вызова [`PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L27):**
 
   ```lm2
-  control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
+  control.pid\PIDController_Update(input_pid input_setpoint input_measurement)
   ```
 
   **Реализация C:** [PID.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=ru#line-16)
@@ -85,7 +85,7 @@ PID-регулятор хранит состояние между измерен
   BoundedHeaterControl:
       return: int
       run:
-          pid :control\pid\PIDController
+          pid :control.pid\PIDController
           Standard\memset(@pid 0 sizeof(pid))
           pid\Kp := 2
           pid\T := 1
@@ -94,9 +94,9 @@ PID-регулятор хранит состояние между измерен
           pid\limMax := 8
           pid\limMinInt := 0
           pid\limMaxInt := 0
-          control\PIDController_Init(@pid)
-          Standard\assert(control\PIDController_Update(@pid 25 20) = 8)
-          Standard\assert(control\PIDController_Update(@pid 25 24) = 2)
+          control.PIDController_Init(@pid)
+          Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
+          Standard\assert(control.PIDController_Update(@pid 25 24) = 2)
           Standard\puts("heater commands = 8, 2")
           return: 0
   ```
@@ -112,11 +112,11 @@ PID-регулятор хранит состояние между измерен
 
 ```lm2
 ProportionalResponse:
-    controller :@control\pid\PIDController
+    controller :@control.pid\PIDController
     return: float
     run:
         float: desired := 3.0, actual := 1.0
-        return: control\pid\PIDController_Update(controller desired actual)
+        return: control.pid\PIDController_Update(controller desired actual)
 ```
 
 При цели 3 и измерении 1 отклонение равно 2. Умножаем его на коэффициент и получаем выход 4.

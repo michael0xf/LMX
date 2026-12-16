@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/knowledge_extra_pcre2.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text\regex](../bindings/text.lm2#L3870).
+Адаптеры: [text.regex](../bindings/text.lm2#L3870).
 
 Версия: `10.49`.
 Записей: **255**; кандидатов вызова: **241**; scalar prototypes: **0**.
 
-Пакеты: `text\regex`.
+Пакеты: `text.regex`.
 CMake: `LMX::pcre2`, `LMX::pcre2_posix`.
 
 | Категория | Записи |

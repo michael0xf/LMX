@@ -1,20 +1,6 @@
 <details>
-<summary>Related materials (52)</summary>
+<summary>Related materials (38)</summary>
 
-- [LMX adapter: document.lm2:63285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63285)
-- [LMX adapter: document.lm2:63496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63496)
-- [LMX adapter: document.lm2:63526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63526)
-- [LMX adapter: document.lm2:63538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63538)
-- [LMX adapter: document.lm2:64237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64237)
-- [LMX adapter: document.lm2:64251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64251)
-- [LMX adapter: document.lm2:64266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64266)
-- [LMX adapter: document.lm2:64294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64294)
-- [LMX adapter: document.lm2:64309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64309)
-- [LMX adapter: document.lm2:64351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64351)
-- [LMX adapter: document.lm2:65376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65376)
-- [LMX adapter: text.lm2:9333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9333)
-- [LMX adapter: text.lm2:9344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9344)
-- [LMX adapter: text.lm2:9358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9358)
 - [C source: cJSON.h:154 (cjson: cJSON\_Parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-154)
 - [C source: cJSON.h:155 (cjson: cJSON\_ParseWithLength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-155)
 - [C source: cJSON.h:158 (cjson: cJSON\_ParseWithOpts)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-158)
@@ -144,12 +130,10 @@ A search finds a matching region; validation accepts or rejects the whole input.
 digits is the C string [0-9]+. This pattern belongs to the supported tiny-regex-c subset.
 
 ```lmx
-text\tiny_regex_c\re_compile(digits)
+text.tiny_regex_c\re_compile(digits)
 ```
 
 The result uses the library’s static storage and must not be freed. The next re_compile or re_match overwrites this compiled pattern; use it with re_matchp beforehand.
-
-Example and operations: [text\\tiny\_regex\_c\\re\_compile](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9339).
 
 <a id="reading-figure-4"></a>
 
@@ -164,12 +148,10 @@ The + quantifier requires one or more digits.
 compiled came from [0-9]+, with no intervening re_compile or re_match. text is the C string moon42; length points to a writable int.
 
 ```lmx
-text\tiny_regex_c\re_matchp(compiled text length)
+text.tiny_regex_c\re_matchp(compiled text length)
 ```
 
 The match starts at offset 4 and has length 2. A successful search does not say the entire string consists of digits.
-
-Example and operations: [text\\tiny\_regex\_c\\re\_matchp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9368).
 
 <a id="reading-figure-5"></a>
 
@@ -188,12 +170,10 @@ A regex engine implements pattern matching. PCRE2 supports more constructs than 
 whole is the C string ^[0-9]+$; text is still moon42; length is a writable int pointer.
 
 ```lmx
-text\tiny_regex_c\re_match(whole text length)
+text.tiny_regex_c\re_match(whole text length)
 ```
 
 This finds no match: the ^ and $ anchors require the beginning and end. With text = 42 the same question would have a different answer.
-
-Example and operations: [text\\tiny\_regex\_c\\re\_match](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9353).
 
 <a id="reading-figure-6"></a>
 
@@ -785,22 +765,8 @@ Sources, translations and rights
 3. PCRE2 pattern syntax — Atomic grouping — [Atomic groups are not capture groups…](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
 
 <details>
-<summary>Related materials (52)</summary>
+<summary>Related materials (38)</summary>
 
-- [LMX adapter: document.lm2:63285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63285)
-- [LMX adapter: document.lm2:63496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63496)
-- [LMX adapter: document.lm2:63526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63526)
-- [LMX adapter: document.lm2:63538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63538)
-- [LMX adapter: document.lm2:64237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64237)
-- [LMX adapter: document.lm2:64251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64251)
-- [LMX adapter: document.lm2:64266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64266)
-- [LMX adapter: document.lm2:64294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64294)
-- [LMX adapter: document.lm2:64309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64309)
-- [LMX adapter: document.lm2:64351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64351)
-- [LMX adapter: document.lm2:65376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65376)
-- [LMX adapter: text.lm2:9333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9333)
-- [LMX adapter: text.lm2:9344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9344)
-- [LMX adapter: text.lm2:9358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9358)
 - [C source: cJSON.h:154 (cjson: cJSON\_Parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-154)
 - [C source: cJSON.h:155 (cjson: cJSON\_ParseWithLength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-155)
 - [C source: cJSON.h:158 (cjson: cJSON\_ParseWithOpts)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.h&lang=en#line-158)

@@ -6,7 +6,7 @@ Regular expressions — the PCRE2 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `text\regex`.
+Group: `text.regex`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -31,12 +31,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 | `arg1`, `arg2`, `arg3` | Pattern_info takes code, a property code and result storage (arg1–3); config takes a property code and result storage (arg1/arg2). Jit_compile takes code and flags; match_data_create_from_pattern takes code and a general context. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5`, `arg6` | Pattern_convert takes a source pattern, length and flags (arg1–3), returns the converted pattern and length through arg4/arg5, and uses arg6 as its convert context. Set_* takes a compile context and a setting or callback. |
 
-- [`text\regex\pcre2_compile_16`](../../docs/core_catalog/bindings/text.lm2#L3969)
+- [`text.regex\pcre2_compile_16`](../../docs/core_catalog/bindings/text.lm2#L3969)
 
   **Call shape [`pcre2_compile_16`](../../docs/core_catalog/bindings/text.lm2#L3969):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  text.regex\pcre2\pcre2_compile_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **C implementation:** [pcre2_compile.c:10308 (pcre2_compile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-10308)
@@ -49,12 +49,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4011)
+- [`text.regex\pcre2_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4011)
 
   **Call shape [`pcre2_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4011):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  text.regex\pcre2\pcre2_compile_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **C implementation:** [pcre2_compile.c:10308 (pcre2_compile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-10308)
@@ -67,12 +67,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4053)
+- [`text.regex\pcre2_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4053)
 
   **Call shape [`pcre2_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4053):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  text.regex\pcre2\pcre2_compile_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **C implementation:** [pcre2_compile.c:10308 (pcre2_compile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-10308)
@@ -100,16 +100,16 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
       run:
           error :int
           offset :size_t
-          pattern :@text\regex\pcre2\pcre2_code_8 text\regex\pcre2_compile_8((cast: (text\regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
+          pattern :@text.regex\pcre2\pcre2_code_8 text.regex\pcre2_compile_8((cast: (text.regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
           Standard\assert(pattern != 0)
-          match :@text\regex\pcre2\pcre2_match_data_8 text\regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
+          match :@text.regex\pcre2\pcre2_match_data_8 text.regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
           Standard\assert(match != 0)
-          Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=42"), 7, 0, 0, match, 0) = 3)
-          bounds :@size_t text\regex\pcre2_get_ovector_pointer_8(match)
+          Standard\assert(text.regex\pcre2_match_8(pattern, (cast: (text.regex\pcre2\PCRE2_SPTR8) "item=42"), 7, 0, 0, match, 0) = 3)
+          bounds :@size_t text.regex\pcre2_get_ovector_pointer_8(match)
           Standard\assert(bounds[2] = 0 && bounds[3] = 4 && bounds[4] = 5 && bounds[5] = 7)
-          Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=x"), 6, 0, 0, match, 0) = Pcre2Native\PCRE2_ERROR_NOMATCH())
-          text\regex\pcre2_match_data_free_8(match)
-          text\regex\pcre2_code_free_8(pattern)
+          Standard\assert(text.regex\pcre2_match_8(pattern, (cast: (text.regex\pcre2\PCRE2_SPTR8) "item=x"), 6, 0, 0, match, 0) = Pcre2Native\PCRE2_ERROR_NOMATCH())
+          text.regex\pcre2_match_data_free_8(match)
+          text.regex\pcre2_code_free_8(pattern)
           Standard\puts("capture groups: item, 42; invalid record rejected")
           return: 0
   ```
@@ -118,12 +118,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pcre2_capture.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_pcre2_capture.lm3&lang=en&ref=main#line-1)
 
-- [`text\regex\pcre2_compile_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6098)
+- [`text.regex\pcre2_compile_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6098)
 
   **Call shape [`pcre2_compile_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6098):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_copy_16(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_copy_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:243 (pcre2_compile_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-243)
@@ -136,12 +136,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_compile_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6116)
+- [`text.regex\pcre2_compile_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6116)
 
   **Call shape [`pcre2_compile_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6116):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_copy_32(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_copy_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:243 (pcre2_compile_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-243)
@@ -154,12 +154,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_compile_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6134)
+- [`text.regex\pcre2_compile_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6134)
 
   **Call shape [`pcre2_compile_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6134):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_copy_8(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_copy_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:243 (pcre2_compile_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-243)
@@ -172,12 +172,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_compile_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6230)
+- [`text.regex\pcre2_compile_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6230)
 
   **Call shape [`pcre2_compile_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6230):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_create_16(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_create_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:148 (pcre2_compile_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-148)
@@ -190,12 +190,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_compile_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6289)
+- [`text.regex\pcre2_compile_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6289)
 
   **Call shape [`pcre2_compile_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6289):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_create_32(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_create_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:148 (pcre2_compile_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-148)
@@ -208,12 +208,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_compile_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6348)
+- [`text.regex\pcre2_compile_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6348)
 
   **Call shape [`pcre2_compile_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6348):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_create_8(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_create_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:148 (pcre2_compile_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-148)
@@ -226,12 +226,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_compile_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6106)
+- [`text.regex\pcre2_compile_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6106)
 
   **Call shape [`pcre2_compile_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6106):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_free_16(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_free_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:291 (pcre2_compile_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-291)
@@ -244,12 +244,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_compile_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6124)
+- [`text.regex\pcre2_compile_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6124)
 
   **Call shape [`pcre2_compile_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6124):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_free_32(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_free_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:291 (pcre2_compile_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-291)
@@ -262,12 +262,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_compile_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6142)
+- [`text.regex\pcre2_compile_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6142)
 
   **Call shape [`pcre2_compile_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6142):**
 
   ```lm2
-  text\regex\pcre2\pcre2_compile_context_free_8(input_arg1)
+  text.regex\pcre2\pcre2_compile_context_free_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:291 (pcre2_compile_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-291)
@@ -280,12 +280,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_config_16`](../../docs/core_catalog/bindings/text.lm2#L5926)
+- [`text.regex\pcre2_config_16`](../../docs/core_catalog/bindings/text.lm2#L5926)
 
   **Call shape [`pcre2_config_16`](../../docs/core_catalog/bindings/text.lm2#L5926):**
 
   ```lm2
-  text\regex\pcre2\pcre2_config_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_config_16(input_arg1 input_arg2)
   ```
 
   **C implementation — source variants:** [pcre2_config.c:71 (pcre2_config)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_config.c&lang=en#line-71) · [pcre2test.c:2952 (pcre2_config)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2test.c&lang=en#line-2952)
@@ -298,12 +298,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_config_32`](../../docs/core_catalog/bindings/text.lm2#L5932)
+- [`text.regex\pcre2_config_32`](../../docs/core_catalog/bindings/text.lm2#L5932)
 
   **Call shape [`pcre2_config_32`](../../docs/core_catalog/bindings/text.lm2#L5932):**
 
   ```lm2
-  text\regex\pcre2\pcre2_config_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_config_32(input_arg1 input_arg2)
   ```
 
   **C implementation — source variants:** [pcre2_config.c:71 (pcre2_config)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_config.c&lang=en#line-71) · [pcre2test.c:2952 (pcre2_config)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2test.c&lang=en#line-2952)
@@ -316,12 +316,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_config_8`](../../docs/core_catalog/bindings/text.lm2#L5938)
+- [`text.regex\pcre2_config_8`](../../docs/core_catalog/bindings/text.lm2#L5938)
 
   **Call shape [`pcre2_config_8`](../../docs/core_catalog/bindings/text.lm2#L5938):**
 
   ```lm2
-  text\regex\pcre2\pcre2_config_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_config_8(input_arg1 input_arg2)
   ```
 
   **C implementation — source variants:** [pcre2_config.c:71 (pcre2_config)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_config.c&lang=en#line-71) · [pcre2test.c:2952 (pcre2_config)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2test.c&lang=en#line-2952)
@@ -334,12 +334,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_converted_pattern_free_16`](../../docs/core_catalog/bindings/text.lm2#L5983)
+- [`text.regex\pcre2_converted_pattern_free_16`](../../docs/core_catalog/bindings/text.lm2#L5983)
 
   **Call shape [`pcre2_converted_pattern_free_16`](../../docs/core_catalog/bindings/text.lm2#L5983):**
 
   ```lm2
-  text\regex\pcre2\pcre2_converted_pattern_free_16(input_arg1)
+  text.regex\pcre2\pcre2_converted_pattern_free_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_convert.c:1253 (pcre2_converted_pattern_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=en#line-1253)
@@ -352,12 +352,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_converted_pattern_free_32`](../../docs/core_catalog/bindings/text.lm2#L5997)
+- [`text.regex\pcre2_converted_pattern_free_32`](../../docs/core_catalog/bindings/text.lm2#L5997)
 
   **Call shape [`pcre2_converted_pattern_free_32`](../../docs/core_catalog/bindings/text.lm2#L5997):**
 
   ```lm2
-  text\regex\pcre2\pcre2_converted_pattern_free_32(input_arg1)
+  text.regex\pcre2\pcre2_converted_pattern_free_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_convert.c:1253 (pcre2_converted_pattern_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=en#line-1253)
@@ -370,12 +370,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_converted_pattern_free_8`](../../docs/core_catalog/bindings/text.lm2#L6011)
+- [`text.regex\pcre2_converted_pattern_free_8`](../../docs/core_catalog/bindings/text.lm2#L6011)
 
   **Call shape [`pcre2_converted_pattern_free_8`](../../docs/core_catalog/bindings/text.lm2#L6011):**
 
   ```lm2
-  text\regex\pcre2\pcre2_converted_pattern_free_8(input_arg1)
+  text.regex\pcre2\pcre2_converted_pattern_free_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_convert.c:1253 (pcre2_converted_pattern_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=en#line-1253)
@@ -388,12 +388,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_compile_16`](../../docs/core_catalog/bindings/text.lm2#L4672)
+- [`text.regex\pcre2_jit_compile_16`](../../docs/core_catalog/bindings/text.lm2#L4672)
 
   **Call shape [`pcre2_jit_compile_16`](../../docs/core_catalog/bindings/text.lm2#L4672):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_compile_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_jit_compile_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_jit_compile.c:14304 (pcre2_jit_compile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_compile.c&lang=en#line-14304)
@@ -406,12 +406,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4684)
+- [`text.regex\pcre2_jit_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4684)
 
   **Call shape [`pcre2_jit_compile_32`](../../docs/core_catalog/bindings/text.lm2#L4684):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_compile_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_jit_compile_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_jit_compile.c:14304 (pcre2_jit_compile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_compile.c&lang=en#line-14304)
@@ -424,12 +424,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4696)
+- [`text.regex\pcre2_jit_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4696)
 
   **Call shape [`pcre2_jit_compile_8`](../../docs/core_catalog/bindings/text.lm2#L4696):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_compile_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_jit_compile_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_jit_compile.c:14304 (pcre2_jit_compile)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_compile.c&lang=en#line-14304)
@@ -442,12 +442,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_data_create_from_pattern_16`](../../docs/core_catalog/bindings/text.lm2#L4318)
+- [`text.regex\pcre2_match_data_create_from_pattern_16`](../../docs/core_catalog/bindings/text.lm2#L4318)
 
   **Call shape [`pcre2_match_data_create_from_pattern_16`](../../docs/core_catalog/bindings/text.lm2#L4318):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_from_pattern_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_match_data_create_from_pattern_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_match_data.c:81 (pcre2_match_data_create_from_pattern)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-81)
@@ -460,12 +460,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_data_create_from_pattern_32`](../../docs/core_catalog/bindings/text.lm2#L4473)
+- [`text.regex\pcre2_match_data_create_from_pattern_32`](../../docs/core_catalog/bindings/text.lm2#L4473)
 
   **Call shape [`pcre2_match_data_create_from_pattern_32`](../../docs/core_catalog/bindings/text.lm2#L4473):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_from_pattern_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_match_data_create_from_pattern_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_match_data.c:81 (pcre2_match_data_create_from_pattern)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-81)
@@ -478,12 +478,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_data_create_from_pattern_8`](../../docs/core_catalog/bindings/text.lm2#L4628)
+- [`text.regex\pcre2_match_data_create_from_pattern_8`](../../docs/core_catalog/bindings/text.lm2#L4628)
 
   **Call shape [`pcre2_match_data_create_from_pattern_8`](../../docs/core_catalog/bindings/text.lm2#L4628):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_from_pattern_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_match_data_create_from_pattern_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_match_data.c:81 (pcre2_match_data_create_from_pattern)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-81)
@@ -496,12 +496,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_pattern_convert_16`](../../docs/core_catalog/bindings/text.lm2#L3991)
+- [`text.regex\pcre2_pattern_convert_16`](../../docs/core_catalog/bindings/text.lm2#L3991)
 
   **Call shape [`pcre2_pattern_convert_16`](../../docs/core_catalog/bindings/text.lm2#L3991):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_convert_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  text.regex\pcre2\pcre2_pattern_convert_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **C implementation:** [pcre2_convert.c:1117 (pcre2_pattern_convert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=en#line-1117)
@@ -514,12 +514,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_pattern_convert_32`](../../docs/core_catalog/bindings/text.lm2#L4033)
+- [`text.regex\pcre2_pattern_convert_32`](../../docs/core_catalog/bindings/text.lm2#L4033)
 
   **Call shape [`pcre2_pattern_convert_32`](../../docs/core_catalog/bindings/text.lm2#L4033):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_convert_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  text.regex\pcre2\pcre2_pattern_convert_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **C implementation:** [pcre2_convert.c:1117 (pcre2_pattern_convert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=en#line-1117)
@@ -532,12 +532,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_pattern_convert_8`](../../docs/core_catalog/bindings/text.lm2#L4075)
+- [`text.regex\pcre2_pattern_convert_8`](../../docs/core_catalog/bindings/text.lm2#L4075)
 
   **Call shape [`pcre2_pattern_convert_8`](../../docs/core_catalog/bindings/text.lm2#L4075):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_convert_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  text.regex\pcre2\pcre2_pattern_convert_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **C implementation:** [pcre2_convert.c:1117 (pcre2_pattern_convert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=en#line-1117)
@@ -550,12 +550,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_pattern_info_16`](../../docs/core_catalog/bindings/text.lm2#L4332)
+- [`text.regex\pcre2_pattern_info_16`](../../docs/core_catalog/bindings/text.lm2#L4332)
 
   **Call shape [`pcre2_pattern_info_16`](../../docs/core_catalog/bindings/text.lm2#L4332):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_info_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_pattern_info_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_pattern_info.c:62 (pcre2_pattern_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=en#line-62)
@@ -568,12 +568,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_pattern_info_32`](../../docs/core_catalog/bindings/text.lm2#L4487)
+- [`text.regex\pcre2_pattern_info_32`](../../docs/core_catalog/bindings/text.lm2#L4487)
 
   **Call shape [`pcre2_pattern_info_32`](../../docs/core_catalog/bindings/text.lm2#L4487):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_info_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_pattern_info_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_pattern_info.c:62 (pcre2_pattern_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=en#line-62)
@@ -586,12 +586,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_pattern_info_8`](../../docs/core_catalog/bindings/text.lm2#L4642)
+- [`text.regex\pcre2_pattern_info_8`](../../docs/core_catalog/bindings/text.lm2#L4642)
 
   **Call shape [`pcre2_pattern_info_8`](../../docs/core_catalog/bindings/text.lm2#L4642):**
 
   ```lm2
-  text\regex\pcre2\pcre2_pattern_info_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_pattern_info_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_pattern_info.c:62 (pcre2_pattern_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=en#line-62)
@@ -604,12 +604,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_compile_extra_options_16`](../../docs/core_catalog/bindings/text.lm2#L4758)
+- [`text.regex\pcre2_set_compile_extra_options_16`](../../docs/core_catalog/bindings/text.lm2#L4758)
 
   **Call shape [`pcre2_set_compile_extra_options_16`](../../docs/core_catalog/bindings/text.lm2#L4758):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_extra_options_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_compile_extra_options_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:396 (pcre2_set_compile_extra_options)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-396)
@@ -622,12 +622,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_compile_extra_options_32`](../../docs/core_catalog/bindings/text.lm2#L4844)
+- [`text.regex\pcre2_set_compile_extra_options_32`](../../docs/core_catalog/bindings/text.lm2#L4844)
 
   **Call shape [`pcre2_set_compile_extra_options_32`](../../docs/core_catalog/bindings/text.lm2#L4844):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_extra_options_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_compile_extra_options_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:396 (pcre2_set_compile_extra_options)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-396)
@@ -640,12 +640,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_compile_extra_options_8`](../../docs/core_catalog/bindings/text.lm2#L4930)
+- [`text.regex\pcre2_set_compile_extra_options_8`](../../docs/core_catalog/bindings/text.lm2#L4930)
 
   **Call shape [`pcre2_set_compile_extra_options_8`](../../docs/core_catalog/bindings/text.lm2#L4930):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_extra_options_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_compile_extra_options_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:396 (pcre2_set_compile_extra_options)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-396)
@@ -658,12 +658,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_compile_recursion_guard_16`](../../docs/core_catalog/bindings/text.lm2#L4722)
+- [`text.regex\pcre2_set_compile_recursion_guard_16`](../../docs/core_catalog/bindings/text.lm2#L4722)
 
   **Call shape [`pcre2_set_compile_recursion_guard_16`](../../docs/core_catalog/bindings/text.lm2#L4722):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_recursion_guard_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_compile_recursion_guard_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:403 (pcre2_set_compile_recursion_guard)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-403)
@@ -676,12 +676,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_compile_recursion_guard_32`](../../docs/core_catalog/bindings/text.lm2#L4808)
+- [`text.regex\pcre2_set_compile_recursion_guard_32`](../../docs/core_catalog/bindings/text.lm2#L4808)
 
   **Call shape [`pcre2_set_compile_recursion_guard_32`](../../docs/core_catalog/bindings/text.lm2#L4808):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_recursion_guard_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_compile_recursion_guard_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:403 (pcre2_set_compile_recursion_guard)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-403)
@@ -694,12 +694,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_compile_recursion_guard_8`](../../docs/core_catalog/bindings/text.lm2#L4894)
+- [`text.regex\pcre2_set_compile_recursion_guard_8`](../../docs/core_catalog/bindings/text.lm2#L4894)
 
   **Call shape [`pcre2_set_compile_recursion_guard_8`](../../docs/core_catalog/bindings/text.lm2#L4894):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_compile_recursion_guard_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_compile_recursion_guard_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:403 (pcre2_set_compile_recursion_guard)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-403)
@@ -712,12 +712,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_max_pattern_compiled_length_16`](../../docs/core_catalog/bindings/text.lm2#L4734)
+- [`text.regex\pcre2_set_max_pattern_compiled_length_16`](../../docs/core_catalog/bindings/text.lm2#L4734)
 
   **Call shape [`pcre2_set_max_pattern_compiled_length_16`](../../docs/core_catalog/bindings/text.lm2#L4734):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_compiled_length_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_pattern_compiled_length_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:356 (pcre2_set_max_pattern_compiled_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-356)
@@ -730,12 +730,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_max_pattern_compiled_length_32`](../../docs/core_catalog/bindings/text.lm2#L4820)
+- [`text.regex\pcre2_set_max_pattern_compiled_length_32`](../../docs/core_catalog/bindings/text.lm2#L4820)
 
   **Call shape [`pcre2_set_max_pattern_compiled_length_32`](../../docs/core_catalog/bindings/text.lm2#L4820):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_compiled_length_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_pattern_compiled_length_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:356 (pcre2_set_max_pattern_compiled_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-356)
@@ -748,12 +748,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_max_pattern_compiled_length_8`](../../docs/core_catalog/bindings/text.lm2#L4906)
+- [`text.regex\pcre2_set_max_pattern_compiled_length_8`](../../docs/core_catalog/bindings/text.lm2#L4906)
 
   **Call shape [`pcre2_set_max_pattern_compiled_length_8`](../../docs/core_catalog/bindings/text.lm2#L4906):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_compiled_length_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_pattern_compiled_length_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:356 (pcre2_set_max_pattern_compiled_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-356)
@@ -766,12 +766,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_max_pattern_length_16`](../../docs/core_catalog/bindings/text.lm2#L4740)
+- [`text.regex\pcre2_set_max_pattern_length_16`](../../docs/core_catalog/bindings/text.lm2#L4740)
 
   **Call shape [`pcre2_set_max_pattern_length_16`](../../docs/core_catalog/bindings/text.lm2#L4740):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_length_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_pattern_length_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:349 (pcre2_set_max_pattern_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-349)
@@ -784,12 +784,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_max_pattern_length_32`](../../docs/core_catalog/bindings/text.lm2#L4826)
+- [`text.regex\pcre2_set_max_pattern_length_32`](../../docs/core_catalog/bindings/text.lm2#L4826)
 
   **Call shape [`pcre2_set_max_pattern_length_32`](../../docs/core_catalog/bindings/text.lm2#L4826):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_length_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_pattern_length_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:349 (pcre2_set_max_pattern_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-349)
@@ -802,12 +802,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_max_pattern_length_8`](../../docs/core_catalog/bindings/text.lm2#L4912)
+- [`text.regex\pcre2_set_max_pattern_length_8`](../../docs/core_catalog/bindings/text.lm2#L4912)
 
   **Call shape [`pcre2_set_max_pattern_length_8`](../../docs/core_catalog/bindings/text.lm2#L4912):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_pattern_length_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_pattern_length_8(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_fe4106436edcfb85"></a>
@@ -817,7 +817,7 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   ```lm2
   int:
-      observed := text\regex\pcre2\pcre2_set_max_pattern_length_8(inputPcre2CompileContext81 inputSizeT2)
+      observed := text.regex\pcre2\pcre2_set_max_pattern_length_8(inputPcre2CompileContext81 inputSizeT2)
       matches := observed = expected
   ```
 
@@ -833,12 +833,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_newline_16`](../../docs/core_catalog/bindings/text.lm2#L4770)
+- [`text.regex\pcre2_set_newline_16`](../../docs/core_catalog/bindings/text.lm2#L4770)
 
   **Call shape [`pcre2_set_newline_16`](../../docs/core_catalog/bindings/text.lm2#L4770):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_newline_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_newline_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:363 (pcre2_set_newline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-363)
@@ -851,12 +851,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_newline_32`](../../docs/core_catalog/bindings/text.lm2#L4856)
+- [`text.regex\pcre2_set_newline_32`](../../docs/core_catalog/bindings/text.lm2#L4856)
 
   **Call shape [`pcre2_set_newline_32`](../../docs/core_catalog/bindings/text.lm2#L4856):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_newline_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_newline_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:363 (pcre2_set_newline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-363)
@@ -869,12 +869,12 @@ PCRE2 compiles a pattern with selected options. Suffixes _8, _16 and _32 specify
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_newline_8`](../../docs/core_catalog/bindings/text.lm2#L4942)
+- [`text.regex\pcre2_set_newline_8`](../../docs/core_catalog/bindings/text.lm2#L4942)
 
   **Call shape [`pcre2_set_newline_8`](../../docs/core_catalog/bindings/text.lm2#L4942):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_newline_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_newline_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:363 (pcre2_set_newline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-363)
@@ -898,12 +898,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 | --- | --- |
 | `arg1`, `arg2` | For match_context_create, arg1 is the general context; for copy/free it is the match context. Set_match_limit takes the match context as arg1 and the match-step limit as arg2. |
 
-- [`text\regex\pcre2_match_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6416)
+- [`text.regex\pcre2_match_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6416)
 
   **Call shape [`pcre2_match_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6416):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_copy_16(input_arg1)
+  text.regex\pcre2\pcre2_match_context_copy_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:255 (pcre2_match_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-255)
@@ -916,12 +916,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6434)
+- [`text.regex\pcre2_match_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6434)
 
   **Call shape [`pcre2_match_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6434):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_copy_32(input_arg1)
+  text.regex\pcre2\pcre2_match_context_copy_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:255 (pcre2_match_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-255)
@@ -934,12 +934,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6452)
+- [`text.regex\pcre2_match_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6452)
 
   **Call shape [`pcre2_match_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6452):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_copy_8(input_arg1)
+  text.regex\pcre2\pcre2_match_context_copy_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:255 (pcre2_match_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-255)
@@ -952,12 +952,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6248)
+- [`text.regex\pcre2_match_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6248)
 
   **Call shape [`pcre2_match_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6248):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_create_16(input_arg1)
+  text.regex\pcre2\pcre2_match_context_create_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:184 (pcre2_match_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-184)
@@ -970,12 +970,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6307)
+- [`text.regex\pcre2_match_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6307)
 
   **Call shape [`pcre2_match_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6307):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_create_32(input_arg1)
+  text.regex\pcre2\pcre2_match_context_create_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:184 (pcre2_match_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-184)
@@ -988,12 +988,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6366)
+- [`text.regex\pcre2_match_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6366)
 
   **Call shape [`pcre2_match_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6366):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_create_8(input_arg1)
+  text.regex\pcre2\pcre2_match_context_create_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:184 (pcre2_match_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-184)
@@ -1006,12 +1006,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6424)
+- [`text.regex\pcre2_match_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6424)
 
   **Call shape [`pcre2_match_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6424):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_free_16(input_arg1)
+  text.regex\pcre2\pcre2_match_context_free_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:299 (pcre2_match_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-299)
@@ -1024,12 +1024,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6442)
+- [`text.regex\pcre2_match_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6442)
 
   **Call shape [`pcre2_match_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6442):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_free_32(input_arg1)
+  text.regex\pcre2\pcre2_match_context_free_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:299 (pcre2_match_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-299)
@@ -1042,12 +1042,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6460)
+- [`text.regex\pcre2_match_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6460)
 
   **Call shape [`pcre2_match_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6460):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_context_free_8(input_arg1)
+  text.regex\pcre2\pcre2_match_context_free_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:299 (pcre2_match_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-299)
@@ -1060,12 +1060,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_match_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5157)
+- [`text.regex\pcre2_set_match_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5157)
 
   **Call shape [`pcre2_set_match_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5157):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_match_limit_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_match_limit_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:484 (pcre2_set_match_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-484)
@@ -1078,12 +1078,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_match_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5273)
+- [`text.regex\pcre2_set_match_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5273)
 
   **Call shape [`pcre2_set_match_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5273):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_match_limit_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_match_limit_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:484 (pcre2_set_match_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-484)
@@ -1096,12 +1096,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_match_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5389)
+- [`text.regex\pcre2_set_match_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5389)
 
   **Call shape [`pcre2_set_match_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5389):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_match_limit_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_match_limit_8(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_dafba33fdb91c090"></a>
@@ -1111,7 +1111,7 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   ```lm2
   int:
-      observed := text\regex\pcre2\pcre2_set_match_limit_8(inputPcre2MatchContext81 inputUint32T2)
+      observed := text.regex\pcre2\pcre2_set_match_limit_8(inputPcre2MatchContext81 inputUint32T2)
       matches := observed = expected
   ```
 
@@ -1133,12 +1133,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 | --- | --- |
 | `arg1`, `arg2` | For match_data_create, arg1 is the offset-pair count and arg2 the general context. Free and size queries take match data as arg1. |
 
-- [`text\regex\pcre2_get_match_data_heapframes_size_16`](../../docs/core_catalog/bindings/text.lm2#L6488)
+- [`text.regex\pcre2_get_match_data_heapframes_size_16`](../../docs/core_catalog/bindings/text.lm2#L6488)
 
   **Call shape [`pcre2_get_match_data_heapframes_size_16`](../../docs/core_catalog/bindings/text.lm2#L6488):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_heapframes_size_16(input_arg1)
+  text.regex\pcre2\pcre2_get_match_data_heapframes_size_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:179 (pcre2_get_match_data_heapframes_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-179)
@@ -1151,12 +1151,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_match_data_heapframes_size_32`](../../docs/core_catalog/bindings/text.lm2#L6543)
+- [`text.regex\pcre2_get_match_data_heapframes_size_32`](../../docs/core_catalog/bindings/text.lm2#L6543)
 
   **Call shape [`pcre2_get_match_data_heapframes_size_32`](../../docs/core_catalog/bindings/text.lm2#L6543):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_heapframes_size_32(input_arg1)
+  text.regex\pcre2\pcre2_get_match_data_heapframes_size_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:179 (pcre2_get_match_data_heapframes_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-179)
@@ -1169,12 +1169,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_match_data_heapframes_size_8`](../../docs/core_catalog/bindings/text.lm2#L6598)
+- [`text.regex\pcre2_get_match_data_heapframes_size_8`](../../docs/core_catalog/bindings/text.lm2#L6598)
 
   **Call shape [`pcre2_get_match_data_heapframes_size_8`](../../docs/core_catalog/bindings/text.lm2#L6598):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_heapframes_size_8(input_arg1)
+  text.regex\pcre2\pcre2_get_match_data_heapframes_size_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:179 (pcre2_get_match_data_heapframes_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-179)
@@ -1187,12 +1187,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_match_data_size_16`](../../docs/core_catalog/bindings/text.lm2#L6493)
+- [`text.regex\pcre2_get_match_data_size_16`](../../docs/core_catalog/bindings/text.lm2#L6493)
 
   **Call shape [`pcre2_get_match_data_size_16`](../../docs/core_catalog/bindings/text.lm2#L6493):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_size_16(input_arg1)
+  text.regex\pcre2\pcre2_get_match_data_size_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:166 (pcre2_get_match_data_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-166)
@@ -1205,12 +1205,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_match_data_size_32`](../../docs/core_catalog/bindings/text.lm2#L6548)
+- [`text.regex\pcre2_get_match_data_size_32`](../../docs/core_catalog/bindings/text.lm2#L6548)
 
   **Call shape [`pcre2_get_match_data_size_32`](../../docs/core_catalog/bindings/text.lm2#L6548):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_size_32(input_arg1)
+  text.regex\pcre2\pcre2_get_match_data_size_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:166 (pcre2_get_match_data_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-166)
@@ -1223,12 +1223,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_match_data_size_8`](../../docs/core_catalog/bindings/text.lm2#L6603)
+- [`text.regex\pcre2_get_match_data_size_8`](../../docs/core_catalog/bindings/text.lm2#L6603)
 
   **Call shape [`pcre2_get_match_data_size_8`](../../docs/core_catalog/bindings/text.lm2#L6603):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_match_data_size_8(input_arg1)
+  text.regex\pcre2\pcre2_get_match_data_size_8(input_arg1)
   ```
 
   <a id="worked-capi_007a864eb88ddccb"></a>
@@ -1237,7 +1237,7 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
   Compare the result of `pcre2_get_match_data_size_8` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t text\regex\pcre2\pcre2_get_match_data_size_8(inputPcre2MatchData81)
+  measured :size_t text.regex\pcre2\pcre2_get_match_data_size_8(inputPcre2MatchData81)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1253,12 +1253,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_data_create_16`](../../docs/core_catalog/bindings/text.lm2#L5950)
+- [`text.regex\pcre2_match_data_create_16`](../../docs/core_catalog/bindings/text.lm2#L5950)
 
   **Call shape [`pcre2_match_data_create_16`](../../docs/core_catalog/bindings/text.lm2#L5950):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_match_data_create_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_match_data.c:54 (pcre2_match_data_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-54)
@@ -1271,12 +1271,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_data_create_32`](../../docs/core_catalog/bindings/text.lm2#L5962)
+- [`text.regex\pcre2_match_data_create_32`](../../docs/core_catalog/bindings/text.lm2#L5962)
 
   **Call shape [`pcre2_match_data_create_32`](../../docs/core_catalog/bindings/text.lm2#L5962):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_match_data_create_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_match_data.c:54 (pcre2_match_data_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-54)
@@ -1289,12 +1289,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_data_create_8`](../../docs/core_catalog/bindings/text.lm2#L5974)
+- [`text.regex\pcre2_match_data_create_8`](../../docs/core_catalog/bindings/text.lm2#L5974)
 
   **Call shape [`pcre2_match_data_create_8`](../../docs/core_catalog/bindings/text.lm2#L5974):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_create_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_match_data_create_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_match_data.c:54 (pcre2_match_data_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-54)
@@ -1307,12 +1307,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_data_free_16`](../../docs/core_catalog/bindings/text.lm2#L6515)
+- [`text.regex\pcre2_match_data_free_16`](../../docs/core_catalog/bindings/text.lm2#L6515)
 
   **Call shape [`pcre2_match_data_free_16`](../../docs/core_catalog/bindings/text.lm2#L6515):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_free_16(input_arg1)
+  text.regex\pcre2\pcre2_match_data_free_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:97 (pcre2_match_data_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-97)
@@ -1325,12 +1325,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_data_free_32`](../../docs/core_catalog/bindings/text.lm2#L6570)
+- [`text.regex\pcre2_match_data_free_32`](../../docs/core_catalog/bindings/text.lm2#L6570)
 
   **Call shape [`pcre2_match_data_free_32`](../../docs/core_catalog/bindings/text.lm2#L6570):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_free_32(input_arg1)
+  text.regex\pcre2\pcre2_match_data_free_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:97 (pcre2_match_data_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-97)
@@ -1343,12 +1343,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_data_free_8`](../../docs/core_catalog/bindings/text.lm2#L6625)
+- [`text.regex\pcre2_match_data_free_8`](../../docs/core_catalog/bindings/text.lm2#L6625)
 
   **Call shape [`pcre2_match_data_free_8`](../../docs/core_catalog/bindings/text.lm2#L6625):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_data_free_8(input_arg1)
+  text.regex\pcre2\pcre2_match_data_free_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:97 (pcre2_match_data_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-97)
@@ -1368,12 +1368,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5` | For pcre2_match/dfa_match/jit_match: compiled code, subject, length, start offset and matching flags. Length/offset is measured in code units. |
 | `arg6`, `arg7`, `arg8`, `arg9` | Arg6 is match data for results; arg7 is the match context. For dfa_match, arg8/arg9 additionally supplies an integer workspace and its element count. |
 
-- [`text\regex\pcre2_dfa_match_16`](../../docs/core_catalog/bindings/text.lm2#L4229)
+- [`text.regex\pcre2_dfa_match_16`](../../docs/core_catalog/bindings/text.lm2#L4229)
 
   **Call shape [`pcre2_dfa_match_16`](../../docs/core_catalog/bindings/text.lm2#L4229):**
 
   ```lm2
-  text\regex\pcre2\pcre2_dfa_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
+  text.regex\pcre2\pcre2_dfa_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
   ```
 
   **C implementation:** [pcre2_dfa_match.c:3370 (pcre2_dfa_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_dfa_match.c&lang=en#line-3370)
@@ -1386,12 +1386,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_dfa_match_32`](../../docs/core_catalog/bindings/text.lm2#L4384)
+- [`text.regex\pcre2_dfa_match_32`](../../docs/core_catalog/bindings/text.lm2#L4384)
 
   **Call shape [`pcre2_dfa_match_32`](../../docs/core_catalog/bindings/text.lm2#L4384):**
 
   ```lm2
-  text\regex\pcre2\pcre2_dfa_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
+  text.regex\pcre2\pcre2_dfa_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
   ```
 
   **C implementation:** [pcre2_dfa_match.c:3370 (pcre2_dfa_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_dfa_match.c&lang=en#line-3370)
@@ -1404,12 +1404,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_dfa_match_8`](../../docs/core_catalog/bindings/text.lm2#L4539)
+- [`text.regex\pcre2_dfa_match_8`](../../docs/core_catalog/bindings/text.lm2#L4539)
 
   **Call shape [`pcre2_dfa_match_8`](../../docs/core_catalog/bindings/text.lm2#L4539):**
 
   ```lm2
-  text\regex\pcre2\pcre2_dfa_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
+  text.regex\pcre2\pcre2_dfa_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
   ```
 
   **C implementation:** [pcre2_dfa_match.c:3370 (pcre2_dfa_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_dfa_match.c&lang=en#line-3370)
@@ -1422,12 +1422,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_match_16`](../../docs/core_catalog/bindings/text.lm2#L4280)
+- [`text.regex\pcre2_jit_match_16`](../../docs/core_catalog/bindings/text.lm2#L4280)
 
   **Call shape [`pcre2_jit_match_16`](../../docs/core_catalog/bindings/text.lm2#L4280):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  text.regex\pcre2\pcre2_jit_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Source: [pcre2.h.in:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1026) · [LMX adapter: text.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4264) · [pcre2_jit_match_inc.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_match_inc.h&lang=en#line-91) · [LMX adapter: text.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4264)
@@ -1438,12 +1438,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_match_32`](../../docs/core_catalog/bindings/text.lm2#L4405)
+- [`text.regex\pcre2_jit_match_32`](../../docs/core_catalog/bindings/text.lm2#L4405)
 
   **Call shape [`pcre2_jit_match_32`](../../docs/core_catalog/bindings/text.lm2#L4405):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  text.regex\pcre2\pcre2_jit_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Source: [pcre2.h.in:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1030) · [LMX adapter: text.lm2:4389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4389) · [pcre2_jit_match_inc.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_match_inc.h&lang=en#line-91) · [LMX adapter: text.lm2:4389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4389)
@@ -1454,12 +1454,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_match_8`](../../docs/core_catalog/bindings/text.lm2#L4590)
+- [`text.regex\pcre2_jit_match_8`](../../docs/core_catalog/bindings/text.lm2#L4590)
 
   **Call shape [`pcre2_jit_match_8`](../../docs/core_catalog/bindings/text.lm2#L4590):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  text.regex\pcre2\pcre2_jit_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Source: [pcre2.h.in:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1022) · [LMX adapter: text.lm2:4574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4574) · [pcre2_jit_match_inc.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_match_inc.h&lang=en#line-91) · [LMX adapter: text.lm2:4574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4574)
@@ -1470,12 +1470,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_16`](../../docs/core_catalog/bindings/text.lm2#L4291)
+- [`text.regex\pcre2_match_16`](../../docs/core_catalog/bindings/text.lm2#L4291)
 
   **Call shape [`pcre2_match_16`](../../docs/core_catalog/bindings/text.lm2#L4291):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  text.regex\pcre2\pcre2_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **C implementation:** [pcre2_match.c:6973 (pcre2_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match.c&lang=en#line-6973)
@@ -1488,12 +1488,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_32`](../../docs/core_catalog/bindings/text.lm2#L4416)
+- [`text.regex\pcre2_match_32`](../../docs/core_catalog/bindings/text.lm2#L4416)
 
   **Call shape [`pcre2_match_32`](../../docs/core_catalog/bindings/text.lm2#L4416):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  text.regex\pcre2\pcre2_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **C implementation:** [pcre2_match.c:6973 (pcre2_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match.c&lang=en#line-6973)
@@ -1506,12 +1506,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_match_8`](../../docs/core_catalog/bindings/text.lm2#L4601)
+- [`text.regex\pcre2_match_8`](../../docs/core_catalog/bindings/text.lm2#L4601)
 
   **Call shape [`pcre2_match_8`](../../docs/core_catalog/bindings/text.lm2#L4601):**
 
   ```lm2
-  text\regex\pcre2\pcre2_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  text.regex\pcre2\pcre2_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **C implementation:** [pcre2_match.c:6973 (pcre2_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match.c&lang=en#line-6973)
@@ -1524,12 +1524,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_next_match_16`](../../docs/core_catalog/bindings/text.lm2#L5469)
+- [`text.regex\pcre2_next_match_16`](../../docs/core_catalog/bindings/text.lm2#L5469)
 
   **Call shape [`pcre2_next_match_16`](../../docs/core_catalog/bindings/text.lm2#L5469):**
 
   ```lm2
-  text\regex\pcre2\pcre2_next_match_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_next_match_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_match_next.c:97 (pcre2_next_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_next.c&lang=en#line-97)
@@ -1542,12 +1542,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_next_match_32`](../../docs/core_catalog/bindings/text.lm2#L5589)
+- [`text.regex\pcre2_next_match_32`](../../docs/core_catalog/bindings/text.lm2#L5589)
 
   **Call shape [`pcre2_next_match_32`](../../docs/core_catalog/bindings/text.lm2#L5589):**
 
   ```lm2
-  text\regex\pcre2\pcre2_next_match_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_next_match_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_match_next.c:97 (pcre2_next_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_next.c&lang=en#line-97)
@@ -1560,12 +1560,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_next_match_8`](../../docs/core_catalog/bindings/text.lm2#L5709)
+- [`text.regex\pcre2_next_match_8`](../../docs/core_catalog/bindings/text.lm2#L5709)
 
   **Call shape [`pcre2_next_match_8`](../../docs/core_catalog/bindings/text.lm2#L5709):**
 
   ```lm2
-  text\regex\pcre2\pcre2_next_match_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_next_match_8(input_arg1 input_arg2 input_arg3)
   ```
 
   <a id="worked-capi_973b8559d04fec29"></a>
@@ -1575,7 +1575,7 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   ```lm2
   int:
-      observed := text\regex\pcre2\pcre2_next_match_8(inputPcre2MatchData81 inputSizeT2 inputUint32T3)
+      observed := text.regex\pcre2\pcre2_next_match_8(inputPcre2MatchData81 inputSizeT2 inputUint32T3)
       matches := observed = expected
   ```
 
@@ -1591,12 +1591,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_regexec`](../../docs/core_catalog/bindings/text.lm2#L4660)
+- [`text.regex\pcre2_regexec`](../../docs/core_catalog/bindings/text.lm2#L4660)
 
   **Call shape [`pcre2_regexec`](../../docs/core_catalog/bindings/text.lm2#L4660):**
 
   ```lm2
-  text\regex\pcre2\pcre2_regexec(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  text.regex\pcre2\pcre2_regexec(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [pcre2posix.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2posix.c&lang=en#line-355)
@@ -1615,12 +1615,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 | --- | --- |
 | `arg1`, `arg2`, `arg3`, `arg4` | For substring_*_byname, arg1 is match data and arg2 the group name; copy/get returns text through arg3 and length through arg4. Nametable_scan takes code/name and returns table-entry boundaries. |
 
-- [`text\regex\pcre2_substring_copy_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5411)
+- [`text.regex\pcre2_substring_copy_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5411)
 
   **Call shape [`pcre2_substring_copy_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5411):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_copy_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:69 (pcre2_substring_copy_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-69)
@@ -1633,12 +1633,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_copy_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5531)
+- [`text.regex\pcre2_substring_copy_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5531)
 
   **Call shape [`pcre2_substring_copy_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5531):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_copy_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:69 (pcre2_substring_copy_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-69)
@@ -1651,12 +1651,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_copy_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5651)
+- [`text.regex\pcre2_substring_copy_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5651)
 
   **Call shape [`pcre2_substring_copy_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5651):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_copy_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:69 (pcre2_substring_copy_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-69)
@@ -1669,12 +1669,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_get_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5427)
+- [`text.regex\pcre2_substring_get_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5427)
 
   **Call shape [`pcre2_substring_get_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5427):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_get_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:157 (pcre2_substring_get_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-157)
@@ -1687,12 +1687,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_get_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5547)
+- [`text.regex\pcre2_substring_get_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5547)
 
   **Call shape [`pcre2_substring_get_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5547):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_get_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:157 (pcre2_substring_get_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-157)
@@ -1705,12 +1705,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_get_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5667)
+- [`text.regex\pcre2_substring_get_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5667)
 
   **Call shape [`pcre2_substring_get_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5667):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_get_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:157 (pcre2_substring_get_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-157)
@@ -1723,12 +1723,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_length_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5441)
+- [`text.regex\pcre2_substring_length_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5441)
 
   **Call shape [`pcre2_substring_length_byname_16`](../../docs/core_catalog/bindings/text.lm2#L5441):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_byname_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_length_byname_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_substring.c:265 (pcre2_substring_length_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-265)
@@ -1741,12 +1741,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_length_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5561)
+- [`text.regex\pcre2_substring_length_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5561)
 
   **Call shape [`pcre2_substring_length_byname_32`](../../docs/core_catalog/bindings/text.lm2#L5561):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_byname_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_length_byname_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_substring.c:265 (pcre2_substring_length_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-265)
@@ -1759,12 +1759,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_length_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5681)
+- [`text.regex\pcre2_substring_length_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5681)
 
   **Call shape [`pcre2_substring_length_byname_8`](../../docs/core_catalog/bindings/text.lm2#L5681):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_byname_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_length_byname_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_substring.c:265 (pcre2_substring_length_byname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-265)
@@ -1777,12 +1777,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_nametable_scan_16`](../../docs/core_catalog/bindings/text.lm2#L4204)
+- [`text.regex\pcre2_substring_nametable_scan_16`](../../docs/core_catalog/bindings/text.lm2#L4204)
 
   **Call shape [`pcre2_substring_nametable_scan_16`](../../docs/core_catalog/bindings/text.lm2#L4204):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_nametable_scan_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_nametable_scan_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:487 (pcre2_substring_nametable_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-487)
@@ -1795,12 +1795,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_nametable_scan_32`](../../docs/core_catalog/bindings/text.lm2#L4359)
+- [`text.regex\pcre2_substring_nametable_scan_32`](../../docs/core_catalog/bindings/text.lm2#L4359)
 
   **Call shape [`pcre2_substring_nametable_scan_32`](../../docs/core_catalog/bindings/text.lm2#L4359):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_nametable_scan_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_nametable_scan_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:487 (pcre2_substring_nametable_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-487)
@@ -1813,12 +1813,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_nametable_scan_8`](../../docs/core_catalog/bindings/text.lm2#L4514)
+- [`text.regex\pcre2_substring_nametable_scan_8`](../../docs/core_catalog/bindings/text.lm2#L4514)
 
   **Call shape [`pcre2_substring_nametable_scan_8`](../../docs/core_catalog/bindings/text.lm2#L4514):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_nametable_scan_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_nametable_scan_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:487 (pcre2_substring_nametable_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-487)
@@ -1831,12 +1831,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_number_from_name_16`](../../docs/core_catalog/bindings/text.lm2#L4189)
+- [`text.regex\pcre2_substring_number_from_name_16`](../../docs/core_catalog/bindings/text.lm2#L4189)
 
   **Call shape [`pcre2_substring_number_from_name_16`](../../docs/core_catalog/bindings/text.lm2#L4189):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_number_from_name_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_substring_number_from_name_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_substring.c:548 (pcre2_substring_number_from_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-548)
@@ -1849,12 +1849,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_number_from_name_32`](../../docs/core_catalog/bindings/text.lm2#L4344)
+- [`text.regex\pcre2_substring_number_from_name_32`](../../docs/core_catalog/bindings/text.lm2#L4344)
 
   **Call shape [`pcre2_substring_number_from_name_32`](../../docs/core_catalog/bindings/text.lm2#L4344):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_number_from_name_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_substring_number_from_name_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_substring.c:548 (pcre2_substring_number_from_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-548)
@@ -1867,12 +1867,12 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_number_from_name_8`](../../docs/core_catalog/bindings/text.lm2#L4499)
+- [`text.regex\pcre2_substring_number_from_name_8`](../../docs/core_catalog/bindings/text.lm2#L4499)
 
   **Call shape [`pcre2_substring_number_from_name_8`](../../docs/core_catalog/bindings/text.lm2#L4499):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_number_from_name_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_substring_number_from_name_8(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_5cae0161a2c56c27"></a>
@@ -1882,7 +1882,7 @@ Matching takes a compiled pattern, subject text and starting position. Match dat
 
   ```lm2
   int:
-      groupNumber := text\regex\pcre2\pcre2_substring_number_from_name_8(pattern groupName)
+      groupNumber := text.regex\pcre2\pcre2_substring_number_from_name_8(pattern groupName)
       found := groupNumber > 0
   ```
 
@@ -1909,12 +1909,12 @@ Substitute applies a pattern and produces replacement text in an output buffer. 
 | `arg8`, `arg9`, `arg10`, `arg11` | For pcre2_substitute, arg8/arg9 is the replacement string/length, arg10 the output buffer, and arg11 its input capacity/output length, in code units. |
 | `arg1`, `arg2`, `arg3` | For set_substitute_*, arg1 is the match context, arg2 a substitution or case-conversion callback, and arg3 the user state passed to it. |
 
-- [`text\regex\pcre2_set_substitute_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5106)
+- [`text.regex\pcre2_set_substitute_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5106)
 
   **Call shape [`pcre2_set_substitute_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5106):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_callout_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_substitute_callout_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:456 (pcre2_set_substitute_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-456)
@@ -1927,12 +1927,12 @@ Substitute applies a pattern and produces replacement text in an output buffer. 
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_substitute_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5222)
+- [`text.regex\pcre2_set_substitute_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5222)
 
   **Call shape [`pcre2_set_substitute_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5222):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_callout_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_substitute_callout_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:456 (pcre2_set_substitute_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-456)
@@ -1945,12 +1945,12 @@ Substitute applies a pattern and produces replacement text in an output buffer. 
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_substitute_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5338)
+- [`text.regex\pcre2_set_substitute_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5338)
 
   **Call shape [`pcre2_set_substitute_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5338):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_callout_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_substitute_callout_8(input_arg1 input_arg2 input_arg3)
   ```
 
   <a id="worked-capi_b56faff9bfddc8d7"></a>
@@ -1960,7 +1960,7 @@ Substitute applies a pattern and produces replacement text in an output buffer. 
 
   ```lm2
   int:
-      observed := text\regex\pcre2\pcre2_set_substitute_callout_8(inputPcre2MatchContext81 inputPcre2SetSubstituteCallout8Arg2Callback2 arg3)
+      observed := text.regex\pcre2\pcre2_set_substitute_callout_8(inputPcre2MatchContext81 inputPcre2SetSubstituteCallout8Arg2Callback2 arg3)
       matches := observed = expected
   ```
 
@@ -1976,12 +1976,12 @@ Substitute applies a pattern and produces replacement text in an output buffer. 
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_substitute_case_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5121)
+- [`text.regex\pcre2_set_substitute_case_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5121)
 
   **Call shape [`pcre2_set_substitute_case_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5121):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_case_callout_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_substitute_case_callout_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:466 (pcre2_set_substitute_case_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-466)
@@ -1994,12 +1994,12 @@ Substitute applies a pattern and produces replacement text in an output buffer. 
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_substitute_case_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5237)
+- [`text.regex\pcre2_set_substitute_case_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5237)
 
   **Call shape [`pcre2_set_substitute_case_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5237):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_case_callout_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_substitute_case_callout_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:466 (pcre2_set_substitute_case_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-466)
@@ -2012,12 +2012,12 @@ Substitute applies a pattern and produces replacement text in an output buffer. 
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_substitute_case_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5353)
+- [`text.regex\pcre2_set_substitute_case_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5353)
 
   **Call shape [`pcre2_set_substitute_case_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5353):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_substitute_case_callout_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_substitute_case_callout_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:466 (pcre2_set_substitute_case_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-466)
@@ -2030,12 +2030,12 @@ Substitute applies a pattern and produces replacement text in an output buffer. 
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substitute_16`](../../docs/core_catalog/bindings/text.lm2#L4259)
+- [`text.regex\pcre2_substitute_16`](../../docs/core_catalog/bindings/text.lm2#L4259)
 
   **Call shape [`pcre2_substitute_16`](../../docs/core_catalog/bindings/text.lm2#L4259):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substitute_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
+  text.regex\pcre2\pcre2_substitute_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
   ```
 
   **C implementation:** [pcre2_substitute.c:743 (pcre2_substitute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substitute.c&lang=en#line-743)
@@ -2048,12 +2048,12 @@ Substitute applies a pattern and produces replacement text in an output buffer. 
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substitute_32`](../../docs/core_catalog/bindings/text.lm2#L4446)
+- [`text.regex\pcre2_substitute_32`](../../docs/core_catalog/bindings/text.lm2#L4446)
 
   **Call shape [`pcre2_substitute_32`](../../docs/core_catalog/bindings/text.lm2#L4446):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substitute_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
+  text.regex\pcre2\pcre2_substitute_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
   ```
 
   **C implementation:** [pcre2_substitute.c:743 (pcre2_substitute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substitute.c&lang=en#line-743)
@@ -2066,12 +2066,12 @@ Substitute applies a pattern and produces replacement text in an output buffer. 
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substitute_8`](../../docs/core_catalog/bindings/text.lm2#L4569)
+- [`text.regex\pcre2_substitute_8`](../../docs/core_catalog/bindings/text.lm2#L4569)
 
   **Call shape [`pcre2_substitute_8`](../../docs/core_catalog/bindings/text.lm2#L4569):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substitute_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
+  text.regex\pcre2\pcre2_substitute_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
   ```
 
   **C implementation:** [pcre2_substitute.c:743 (pcre2_substitute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substitute.c&lang=en#line-743)
@@ -2096,12 +2096,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5` | Serialize_encode takes a code array, count, byte/size outputs and general context (arg1–5); decode takes a destination array, count, bytes and context (arg1–4). |
 | `arg1` | For code_copy/free, arg1 is a compiled pattern; for serialize_free/get_number_of_codes, it is the serialized bytes. |
 
-- [`text\regex\pcre2_code_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6026)
+- [`text.regex\pcre2_code_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6026)
 
   **Call shape [`pcre2_code_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6026):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_16(input_arg1)
+  text.regex\pcre2\pcre2_code_copy_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_compile.c:1132 (pcre2_code_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1132)
@@ -2114,12 +2114,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_code_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6041)
+- [`text.regex\pcre2_code_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6041)
 
   **Call shape [`pcre2_code_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6041):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_32(input_arg1)
+  text.regex\pcre2\pcre2_code_copy_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_compile.c:1132 (pcre2_code_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1132)
@@ -2132,12 +2132,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_code_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6056)
+- [`text.regex\pcre2_code_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6056)
 
   **Call shape [`pcre2_code_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6056):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_8(input_arg1)
+  text.regex\pcre2\pcre2_code_copy_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_compile.c:1132 (pcre2_code_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1132)
@@ -2150,12 +2150,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_code_copy_with_tables_16`](../../docs/core_catalog/bindings/text.lm2#L6031)
+- [`text.regex\pcre2_code_copy_with_tables_16`](../../docs/core_catalog/bindings/text.lm2#L6031)
 
   **Call shape [`pcre2_code_copy_with_tables_16`](../../docs/core_catalog/bindings/text.lm2#L6031):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_with_tables_16(input_arg1)
+  text.regex\pcre2\pcre2_code_copy_with_tables_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_compile.c:1166 (pcre2_code_copy_with_tables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1166)
@@ -2168,12 +2168,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_code_copy_with_tables_32`](../../docs/core_catalog/bindings/text.lm2#L6046)
+- [`text.regex\pcre2_code_copy_with_tables_32`](../../docs/core_catalog/bindings/text.lm2#L6046)
 
   **Call shape [`pcre2_code_copy_with_tables_32`](../../docs/core_catalog/bindings/text.lm2#L6046):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_with_tables_32(input_arg1)
+  text.regex\pcre2\pcre2_code_copy_with_tables_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_compile.c:1166 (pcre2_code_copy_with_tables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1166)
@@ -2186,12 +2186,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_code_copy_with_tables_8`](../../docs/core_catalog/bindings/text.lm2#L6061)
+- [`text.regex\pcre2_code_copy_with_tables_8`](../../docs/core_catalog/bindings/text.lm2#L6061)
 
   **Call shape [`pcre2_code_copy_with_tables_8`](../../docs/core_catalog/bindings/text.lm2#L6061):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_copy_with_tables_8(input_arg1)
+  text.regex\pcre2\pcre2_code_copy_with_tables_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_compile.c:1166 (pcre2_code_copy_with_tables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1166)
@@ -2204,12 +2204,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_code_free_16`](../../docs/core_catalog/bindings/text.lm2#L6070)
+- [`text.regex\pcre2_code_free_16`](../../docs/core_catalog/bindings/text.lm2#L6070)
 
   **Call shape [`pcre2_code_free_16`](../../docs/core_catalog/bindings/text.lm2#L6070):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_free_16(input_arg1)
+  text.regex\pcre2\pcre2_code_free_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_compile.c:1201 (pcre2_code_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1201)
@@ -2222,12 +2222,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_code_free_32`](../../docs/core_catalog/bindings/text.lm2#L6079)
+- [`text.regex\pcre2_code_free_32`](../../docs/core_catalog/bindings/text.lm2#L6079)
 
   **Call shape [`pcre2_code_free_32`](../../docs/core_catalog/bindings/text.lm2#L6079):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_free_32(input_arg1)
+  text.regex\pcre2\pcre2_code_free_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_compile.c:1201 (pcre2_code_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1201)
@@ -2240,12 +2240,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_code_free_8`](../../docs/core_catalog/bindings/text.lm2#L6088)
+- [`text.regex\pcre2_code_free_8`](../../docs/core_catalog/bindings/text.lm2#L6088)
 
   **Call shape [`pcre2_code_free_8`](../../docs/core_catalog/bindings/text.lm2#L6088):**
 
   ```lm2
-  text\regex\pcre2\pcre2_code_free_8(input_arg1)
+  text.regex\pcre2\pcre2_code_free_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_compile.c:1201 (pcre2_code_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1201)
@@ -2258,12 +2258,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_serialize_decode_16`](../../docs/core_catalog/bindings/text.lm2#L5825)
+- [`text.regex\pcre2_serialize_decode_16`](../../docs/core_catalog/bindings/text.lm2#L5825)
 
   **Call shape [`pcre2_serialize_decode_16`](../../docs/core_catalog/bindings/text.lm2#L5825):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_decode_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_serialize_decode_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_serialize.c:161 (pcre2_serialize_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-161)
@@ -2276,12 +2276,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_serialize_decode_32`](../../docs/core_catalog/bindings/text.lm2#L5841)
+- [`text.regex\pcre2_serialize_decode_32`](../../docs/core_catalog/bindings/text.lm2#L5841)
 
   **Call shape [`pcre2_serialize_decode_32`](../../docs/core_catalog/bindings/text.lm2#L5841):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_decode_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_serialize_decode_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_serialize.c:161 (pcre2_serialize_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-161)
@@ -2294,12 +2294,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_serialize_decode_8`](../../docs/core_catalog/bindings/text.lm2#L5857)
+- [`text.regex\pcre2_serialize_decode_8`](../../docs/core_catalog/bindings/text.lm2#L5857)
 
   **Call shape [`pcre2_serialize_decode_8`](../../docs/core_catalog/bindings/text.lm2#L5857):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_decode_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_serialize_decode_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_serialize.c:161 (pcre2_serialize_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-161)
@@ -2312,12 +2312,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_serialize_encode_16`](../../docs/core_catalog/bindings/text.lm2#L5773)
+- [`text.regex\pcre2_serialize_encode_16`](../../docs/core_catalog/bindings/text.lm2#L5773)
 
   **Call shape [`pcre2_serialize_encode_16`](../../docs/core_catalog/bindings/text.lm2#L5773):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_encode_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  text.regex\pcre2\pcre2_serialize_encode_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [pcre2_serialize.c:70 (pcre2_serialize_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-70)
@@ -2330,12 +2330,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_serialize_encode_32`](../../docs/core_catalog/bindings/text.lm2#L5791)
+- [`text.regex\pcre2_serialize_encode_32`](../../docs/core_catalog/bindings/text.lm2#L5791)
 
   **Call shape [`pcre2_serialize_encode_32`](../../docs/core_catalog/bindings/text.lm2#L5791):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_encode_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  text.regex\pcre2\pcre2_serialize_encode_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [pcre2_serialize.c:70 (pcre2_serialize_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-70)
@@ -2348,12 +2348,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_serialize_encode_8`](../../docs/core_catalog/bindings/text.lm2#L5809)
+- [`text.regex\pcre2_serialize_encode_8`](../../docs/core_catalog/bindings/text.lm2#L5809)
 
   **Call shape [`pcre2_serialize_encode_8`](../../docs/core_catalog/bindings/text.lm2#L5809):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_encode_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  text.regex\pcre2\pcre2_serialize_encode_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [pcre2_serialize.c:70 (pcre2_serialize_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-70)
@@ -2366,12 +2366,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_serialize_free_16`](../../docs/core_catalog/bindings/text.lm2#L6673)
+- [`text.regex\pcre2_serialize_free_16`](../../docs/core_catalog/bindings/text.lm2#L6673)
 
   **Call shape [`pcre2_serialize_free_16`](../../docs/core_catalog/bindings/text.lm2#L6673):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_free_16(input_arg1)
+  text.regex\pcre2\pcre2_serialize_free_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_serialize.c:286 (pcre2_serialize_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-286)
@@ -2384,12 +2384,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_serialize_free_32`](../../docs/core_catalog/bindings/text.lm2#L6678)
+- [`text.regex\pcre2_serialize_free_32`](../../docs/core_catalog/bindings/text.lm2#L6678)
 
   **Call shape [`pcre2_serialize_free_32`](../../docs/core_catalog/bindings/text.lm2#L6678):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_free_32(input_arg1)
+  text.regex\pcre2\pcre2_serialize_free_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_serialize.c:286 (pcre2_serialize_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-286)
@@ -2402,12 +2402,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_serialize_free_8`](../../docs/core_catalog/bindings/text.lm2#L6683)
+- [`text.regex\pcre2_serialize_free_8`](../../docs/core_catalog/bindings/text.lm2#L6683)
 
   **Call shape [`pcre2_serialize_free_8`](../../docs/core_catalog/bindings/text.lm2#L6683):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_free_8(input_arg1)
+  text.regex\pcre2\pcre2_serialize_free_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_serialize.c:286 (pcre2_serialize_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-286)
@@ -2420,12 +2420,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_serialize_get_number_of_codes_16`](../../docs/core_catalog/bindings/text.lm2#L3939)
+- [`text.regex\pcre2_serialize_get_number_of_codes_16`](../../docs/core_catalog/bindings/text.lm2#L3939)
 
   **Call shape [`pcre2_serialize_get_number_of_codes_16`](../../docs/core_catalog/bindings/text.lm2#L3939):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_get_number_of_codes_16(input_arg1)
+  text.regex\pcre2\pcre2_serialize_get_number_of_codes_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_serialize.c:268 (pcre2_serialize_get_number_of_codes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-268)
@@ -2438,12 +2438,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_serialize_get_number_of_codes_32`](../../docs/core_catalog/bindings/text.lm2#L3944)
+- [`text.regex\pcre2_serialize_get_number_of_codes_32`](../../docs/core_catalog/bindings/text.lm2#L3944)
 
   **Call shape [`pcre2_serialize_get_number_of_codes_32`](../../docs/core_catalog/bindings/text.lm2#L3944):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_get_number_of_codes_32(input_arg1)
+  text.regex\pcre2\pcre2_serialize_get_number_of_codes_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_serialize.c:268 (pcre2_serialize_get_number_of_codes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-268)
@@ -2456,12 +2456,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_serialize_get_number_of_codes_8`](../../docs/core_catalog/bindings/text.lm2#L3949)
+- [`text.regex\pcre2_serialize_get_number_of_codes_8`](../../docs/core_catalog/bindings/text.lm2#L3949)
 
   **Call shape [`pcre2_serialize_get_number_of_codes_8`](../../docs/core_catalog/bindings/text.lm2#L3949):**
 
   ```lm2
-  text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
+  text.regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
   ```
 
   <a id="worked-capi_5be393a8d5a237f2"></a>
@@ -2470,7 +2470,7 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
   Compare the result of `pcre2_serialize_get_number_of_codes_8` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :int32_t text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(inputUint8TPtr1)
+  measured :int32_t text.regex\pcre2\pcre2_serialize_get_number_of_codes_8(inputUint8TPtr1)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2492,12 +2492,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 | --- | --- |
 | `arg1`, `arg2`, `arg3`, `arg4` | For set_*, arg1 is the relevant compile/match/general context; following positions supply a setting or callback/state. General_context_create takes malloc, free and memory_data (arg1–3). |
 
-- [`text\regex\pcre2_convert_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6153)
+- [`text.regex\pcre2_convert_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6153)
 
   **Call shape [`pcre2_convert_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6153):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_copy_16(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_copy_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:267 (pcre2_convert_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-267)
@@ -2510,12 +2510,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_convert_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6173)
+- [`text.regex\pcre2_convert_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6173)
 
   **Call shape [`pcre2_convert_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6173):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_copy_32(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_copy_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:267 (pcre2_convert_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-267)
@@ -2528,12 +2528,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_convert_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6193)
+- [`text.regex\pcre2_convert_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6193)
 
   **Call shape [`pcre2_convert_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6193):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_copy_8(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_copy_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:267 (pcre2_convert_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-267)
@@ -2546,12 +2546,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_convert_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6239)
+- [`text.regex\pcre2_convert_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6239)
 
   **Call shape [`pcre2_convert_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L6239):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_create_16(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_create_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:214 (pcre2_convert_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-214)
@@ -2564,12 +2564,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_convert_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6298)
+- [`text.regex\pcre2_convert_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6298)
 
   **Call shape [`pcre2_convert_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L6298):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_create_32(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_create_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:214 (pcre2_convert_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-214)
@@ -2582,12 +2582,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_convert_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6357)
+- [`text.regex\pcre2_convert_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6357)
 
   **Call shape [`pcre2_convert_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L6357):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_create_8(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_create_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:214 (pcre2_convert_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-214)
@@ -2600,12 +2600,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_convert_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6162)
+- [`text.regex\pcre2_convert_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6162)
 
   **Call shape [`pcre2_convert_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6162):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_free_16(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_free_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:307 (pcre2_convert_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-307)
@@ -2618,12 +2618,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_convert_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6182)
+- [`text.regex\pcre2_convert_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6182)
 
   **Call shape [`pcre2_convert_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6182):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_free_32(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_free_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:307 (pcre2_convert_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-307)
@@ -2636,12 +2636,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_convert_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6202)
+- [`text.regex\pcre2_convert_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6202)
 
   **Call shape [`pcre2_convert_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6202):**
 
   ```lm2
-  text\regex\pcre2\pcre2_convert_context_free_8(input_arg1)
+  text.regex\pcre2\pcre2_convert_context_free_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:307 (pcre2_convert_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-307)
@@ -2654,12 +2654,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_general_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6212)
+- [`text.regex\pcre2_general_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6212)
 
   **Call shape [`pcre2_general_context_copy_16`](../../docs/core_catalog/bindings/text.lm2#L6212):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_copy_16(input_arg1)
+  text.regex\pcre2\pcre2_general_context_copy_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:231 (pcre2_general_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-231)
@@ -2672,12 +2672,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_general_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6271)
+- [`text.regex\pcre2_general_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6271)
 
   **Call shape [`pcre2_general_context_copy_32`](../../docs/core_catalog/bindings/text.lm2#L6271):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_copy_32(input_arg1)
+  text.regex\pcre2\pcre2_general_context_copy_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:231 (pcre2_general_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-231)
@@ -2690,12 +2690,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_general_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6330)
+- [`text.regex\pcre2_general_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6330)
 
   **Call shape [`pcre2_general_context_copy_8`](../../docs/core_catalog/bindings/text.lm2#L6330):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_copy_8(input_arg1)
+  text.regex\pcre2\pcre2_general_context_copy_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:231 (pcre2_general_context_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-231)
@@ -2708,12 +2708,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_general_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L4149)
+- [`text.regex\pcre2_general_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L4149)
 
   **Call shape [`pcre2_general_context_create_16`](../../docs/core_catalog/bindings/text.lm2#L4149):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_create_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_general_context_create_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:111 (pcre2_general_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-111)
@@ -2726,12 +2726,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_general_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L4163)
+- [`text.regex\pcre2_general_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L4163)
 
   **Call shape [`pcre2_general_context_create_32`](../../docs/core_catalog/bindings/text.lm2#L4163):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_create_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_general_context_create_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:111 (pcre2_general_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-111)
@@ -2744,12 +2744,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_general_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L4177)
+- [`text.regex\pcre2_general_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L4177)
 
   **Call shape [`pcre2_general_context_create_8`](../../docs/core_catalog/bindings/text.lm2#L4177):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_create_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_general_context_create_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:111 (pcre2_general_context_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-111)
@@ -2762,12 +2762,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_general_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6256)
+- [`text.regex\pcre2_general_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6256)
 
   **Call shape [`pcre2_general_context_free_16`](../../docs/core_catalog/bindings/text.lm2#L6256):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_free_16(input_arg1)
+  text.regex\pcre2\pcre2_general_context_free_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:283 (pcre2_general_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-283)
@@ -2780,12 +2780,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_general_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6315)
+- [`text.regex\pcre2_general_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6315)
 
   **Call shape [`pcre2_general_context_free_32`](../../docs/core_catalog/bindings/text.lm2#L6315):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_free_32(input_arg1)
+  text.regex\pcre2\pcre2_general_context_free_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:283 (pcre2_general_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-283)
@@ -2798,12 +2798,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_general_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6374)
+- [`text.regex\pcre2_general_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6374)
 
   **Call shape [`pcre2_general_context_free_8`](../../docs/core_catalog/bindings/text.lm2#L6374):**
 
   ```lm2
-  text\regex\pcre2\pcre2_general_context_free_8(input_arg1)
+  text.regex\pcre2\pcre2_general_context_free_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_context.c:283 (pcre2_general_context_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-283)
@@ -2816,12 +2816,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_maketables_16`](../../docs/core_catalog/bindings/text.lm2#L6221)
+- [`text.regex\pcre2_maketables_16`](../../docs/core_catalog/bindings/text.lm2#L6221)
 
   **Call shape [`pcre2_maketables_16`](../../docs/core_catalog/bindings/text.lm2#L6221):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_16(input_arg1)
+  text.regex\pcre2\pcre2_maketables_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_maketables.c:81 (pcre2_maketables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=en#line-81)
@@ -2834,12 +2834,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_maketables_32`](../../docs/core_catalog/bindings/text.lm2#L6280)
+- [`text.regex\pcre2_maketables_32`](../../docs/core_catalog/bindings/text.lm2#L6280)
 
   **Call shape [`pcre2_maketables_32`](../../docs/core_catalog/bindings/text.lm2#L6280):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_32(input_arg1)
+  text.regex\pcre2\pcre2_maketables_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_maketables.c:81 (pcre2_maketables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=en#line-81)
@@ -2852,12 +2852,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_maketables_8`](../../docs/core_catalog/bindings/text.lm2#L6339)
+- [`text.regex\pcre2_maketables_8`](../../docs/core_catalog/bindings/text.lm2#L6339)
 
   **Call shape [`pcre2_maketables_8`](../../docs/core_catalog/bindings/text.lm2#L6339):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_8(input_arg1)
+  text.regex\pcre2\pcre2_maketables_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_maketables.c:81 (pcre2_maketables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=en#line-81)
@@ -2870,12 +2870,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_maketables_free_16`](../../docs/core_catalog/bindings/text.lm2#L5025)
+- [`text.regex\pcre2_maketables_free_16`](../../docs/core_catalog/bindings/text.lm2#L5025)
 
   **Call shape [`pcre2_maketables_free_16`](../../docs/core_catalog/bindings/text.lm2#L5025):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_free_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_maketables_free_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_maketables.c:168 (pcre2_maketables_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=en#line-168)
@@ -2888,12 +2888,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_maketables_free_32`](../../docs/core_catalog/bindings/text.lm2#L5036)
+- [`text.regex\pcre2_maketables_free_32`](../../docs/core_catalog/bindings/text.lm2#L5036)
 
   **Call shape [`pcre2_maketables_free_32`](../../docs/core_catalog/bindings/text.lm2#L5036):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_free_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_maketables_free_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_maketables.c:168 (pcre2_maketables_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=en#line-168)
@@ -2906,12 +2906,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_maketables_free_8`](../../docs/core_catalog/bindings/text.lm2#L5047)
+- [`text.regex\pcre2_maketables_free_8`](../../docs/core_catalog/bindings/text.lm2#L5047)
 
   **Call shape [`pcre2_maketables_free_8`](../../docs/core_catalog/bindings/text.lm2#L5047):**
 
   ```lm2
-  text\regex\pcre2\pcre2_maketables_free_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_maketables_free_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_maketables.c:168 (pcre2_maketables_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=en#line-168)
@@ -2924,12 +2924,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_bsr_16`](../../docs/core_catalog/bindings/text.lm2#L4752)
+- [`text.regex\pcre2_set_bsr_16`](../../docs/core_catalog/bindings/text.lm2#L4752)
 
   **Call shape [`pcre2_set_bsr_16`](../../docs/core_catalog/bindings/text.lm2#L4752):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_bsr_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_bsr_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:334 (pcre2_set_bsr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-334)
@@ -2942,12 +2942,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_bsr_32`](../../docs/core_catalog/bindings/text.lm2#L4838)
+- [`text.regex\pcre2_set_bsr_32`](../../docs/core_catalog/bindings/text.lm2#L4838)
 
   **Call shape [`pcre2_set_bsr_32`](../../docs/core_catalog/bindings/text.lm2#L4838):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_bsr_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_bsr_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:334 (pcre2_set_bsr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-334)
@@ -2960,12 +2960,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_bsr_8`](../../docs/core_catalog/bindings/text.lm2#L4924)
+- [`text.regex\pcre2_set_bsr_8`](../../docs/core_catalog/bindings/text.lm2#L4924)
 
   **Call shape [`pcre2_set_bsr_8`](../../docs/core_catalog/bindings/text.lm2#L4924):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_bsr_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_bsr_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:334 (pcre2_set_bsr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-334)
@@ -2978,12 +2978,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5075)
+- [`text.regex\pcre2_set_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5075)
 
   **Call shape [`pcre2_set_callout_16`](../../docs/core_catalog/bindings/text.lm2#L5075):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_callout_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_callout_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:447 (pcre2_set_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-447)
@@ -2996,12 +2996,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5191)
+- [`text.regex\pcre2_set_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5191)
 
   **Call shape [`pcre2_set_callout_32`](../../docs/core_catalog/bindings/text.lm2#L5191):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_callout_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_callout_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:447 (pcre2_set_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-447)
@@ -3014,12 +3014,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5307)
+- [`text.regex\pcre2_set_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5307)
 
   **Call shape [`pcre2_set_callout_8`](../../docs/core_catalog/bindings/text.lm2#L5307):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_callout_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_set_callout_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_context.c:447 (pcre2_set_callout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-447)
@@ -3032,12 +3032,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_character_tables_16`](../../docs/core_catalog/bindings/text.lm2#L4708)
+- [`text.regex\pcre2_set_character_tables_16`](../../docs/core_catalog/bindings/text.lm2#L4708)
 
   **Call shape [`pcre2_set_character_tables_16`](../../docs/core_catalog/bindings/text.lm2#L4708):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_character_tables_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_character_tables_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:326 (pcre2_set_character_tables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-326)
@@ -3050,12 +3050,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_character_tables_32`](../../docs/core_catalog/bindings/text.lm2#L4794)
+- [`text.regex\pcre2_set_character_tables_32`](../../docs/core_catalog/bindings/text.lm2#L4794)
 
   **Call shape [`pcre2_set_character_tables_32`](../../docs/core_catalog/bindings/text.lm2#L4794):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_character_tables_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_character_tables_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:326 (pcre2_set_character_tables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-326)
@@ -3068,12 +3068,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_character_tables_8`](../../docs/core_catalog/bindings/text.lm2#L4880)
+- [`text.regex\pcre2_set_character_tables_8`](../../docs/core_catalog/bindings/text.lm2#L4880)
 
   **Call shape [`pcre2_set_character_tables_8`](../../docs/core_catalog/bindings/text.lm2#L4880):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_character_tables_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_character_tables_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:326 (pcre2_set_character_tables)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-326)
@@ -3086,12 +3086,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_depth_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5145)
+- [`text.regex\pcre2_set_depth_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5145)
 
   **Call shape [`pcre2_set_depth_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5145):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_depth_limit_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_depth_limit_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:491 (pcre2_set_depth_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-491)
@@ -3104,12 +3104,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_depth_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5261)
+- [`text.regex\pcre2_set_depth_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5261)
 
   **Call shape [`pcre2_set_depth_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5261):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_depth_limit_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_depth_limit_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:491 (pcre2_set_depth_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-491)
@@ -3122,12 +3122,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_depth_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5377)
+- [`text.regex\pcre2_set_depth_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5377)
 
   **Call shape [`pcre2_set_depth_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5377):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_depth_limit_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_depth_limit_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:491 (pcre2_set_depth_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-491)
@@ -3140,12 +3140,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_glob_escape_16`](../../docs/core_catalog/bindings/text.lm2#L4967)
+- [`text.regex\pcre2_set_glob_escape_16`](../../docs/core_catalog/bindings/text.lm2#L4967)
 
   **Call shape [`pcre2_set_glob_escape_16`](../../docs/core_catalog/bindings/text.lm2#L4967):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_escape_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_glob_escape_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:548 (pcre2_set_glob_escape)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-548)
@@ -3158,12 +3158,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_glob_escape_32`](../../docs/core_catalog/bindings/text.lm2#L4987)
+- [`text.regex\pcre2_set_glob_escape_32`](../../docs/core_catalog/bindings/text.lm2#L4987)
 
   **Call shape [`pcre2_set_glob_escape_32`](../../docs/core_catalog/bindings/text.lm2#L4987):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_escape_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_glob_escape_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:548 (pcre2_set_glob_escape)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-548)
@@ -3176,12 +3176,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_glob_escape_8`](../../docs/core_catalog/bindings/text.lm2#L5007)
+- [`text.regex\pcre2_set_glob_escape_8`](../../docs/core_catalog/bindings/text.lm2#L5007)
 
   **Call shape [`pcre2_set_glob_escape_8`](../../docs/core_catalog/bindings/text.lm2#L5007):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_escape_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_glob_escape_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:548 (pcre2_set_glob_escape)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-548)
@@ -3194,12 +3194,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_glob_separator_16`](../../docs/core_catalog/bindings/text.lm2#L4974)
+- [`text.regex\pcre2_set_glob_separator_16`](../../docs/core_catalog/bindings/text.lm2#L4974)
 
   **Call shape [`pcre2_set_glob_separator_16`](../../docs/core_catalog/bindings/text.lm2#L4974):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_separator_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_glob_separator_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:529 (pcre2_set_glob_separator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-529)
@@ -3212,12 +3212,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_glob_separator_32`](../../docs/core_catalog/bindings/text.lm2#L4994)
+- [`text.regex\pcre2_set_glob_separator_32`](../../docs/core_catalog/bindings/text.lm2#L4994)
 
   **Call shape [`pcre2_set_glob_separator_32`](../../docs/core_catalog/bindings/text.lm2#L4994):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_separator_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_glob_separator_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:529 (pcre2_set_glob_separator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-529)
@@ -3230,12 +3230,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_glob_separator_8`](../../docs/core_catalog/bindings/text.lm2#L5014)
+- [`text.regex\pcre2_set_glob_separator_8`](../../docs/core_catalog/bindings/text.lm2#L5014)
 
   **Call shape [`pcre2_set_glob_separator_8`](../../docs/core_catalog/bindings/text.lm2#L5014):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_glob_separator_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_glob_separator_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:529 (pcre2_set_glob_separator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-529)
@@ -3248,12 +3248,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_heap_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5151)
+- [`text.regex\pcre2_set_heap_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5151)
 
   **Call shape [`pcre2_set_heap_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5151):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_heap_limit_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_heap_limit_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:477 (pcre2_set_heap_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-477)
@@ -3266,12 +3266,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_heap_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5267)
+- [`text.regex\pcre2_set_heap_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5267)
 
   **Call shape [`pcre2_set_heap_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5267):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_heap_limit_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_heap_limit_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:477 (pcre2_set_heap_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-477)
@@ -3284,12 +3284,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_heap_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5383)
+- [`text.regex\pcre2_set_heap_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5383)
 
   **Call shape [`pcre2_set_heap_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5383):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_heap_limit_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_heap_limit_8(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_569b3ecf5fe62978"></a>
@@ -3299,7 +3299,7 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   ```lm2
   int:
-      observed := text\regex\pcre2\pcre2_set_heap_limit_8(inputPcre2MatchContext81 inputUint32T2)
+      observed := text.regex\pcre2\pcre2_set_heap_limit_8(inputPcre2MatchContext81 inputUint32T2)
       matches := observed = expected
   ```
 
@@ -3315,12 +3315,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_max_varlookbehind_16`](../../docs/core_catalog/bindings/text.lm2#L4764)
+- [`text.regex\pcre2_set_max_varlookbehind_16`](../../docs/core_catalog/bindings/text.lm2#L4764)
 
   **Call shape [`pcre2_set_max_varlookbehind_16`](../../docs/core_catalog/bindings/text.lm2#L4764):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_varlookbehind_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_varlookbehind_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:382 (pcre2_set_max_varlookbehind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-382)
@@ -3333,12 +3333,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_max_varlookbehind_32`](../../docs/core_catalog/bindings/text.lm2#L4850)
+- [`text.regex\pcre2_set_max_varlookbehind_32`](../../docs/core_catalog/bindings/text.lm2#L4850)
 
   **Call shape [`pcre2_set_max_varlookbehind_32`](../../docs/core_catalog/bindings/text.lm2#L4850):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_varlookbehind_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_varlookbehind_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:382 (pcre2_set_max_varlookbehind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-382)
@@ -3351,12 +3351,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_max_varlookbehind_8`](../../docs/core_catalog/bindings/text.lm2#L4936)
+- [`text.regex\pcre2_set_max_varlookbehind_8`](../../docs/core_catalog/bindings/text.lm2#L4936)
 
   **Call shape [`pcre2_set_max_varlookbehind_8`](../../docs/core_catalog/bindings/text.lm2#L4936):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_max_varlookbehind_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_max_varlookbehind_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:382 (pcre2_set_max_varlookbehind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-382)
@@ -3369,12 +3369,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_offset_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5133)
+- [`text.regex\pcre2_set_offset_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5133)
 
   **Call shape [`pcre2_set_offset_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5133):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_offset_limit_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_offset_limit_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:498 (pcre2_set_offset_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-498)
@@ -3387,12 +3387,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_offset_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5249)
+- [`text.regex\pcre2_set_offset_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5249)
 
   **Call shape [`pcre2_set_offset_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5249):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_offset_limit_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_offset_limit_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:498 (pcre2_set_offset_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-498)
@@ -3405,12 +3405,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_offset_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5365)
+- [`text.regex\pcre2_set_offset_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5365)
 
   **Call shape [`pcre2_set_offset_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5365):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_offset_limit_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_offset_limit_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:498 (pcre2_set_offset_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-498)
@@ -3423,12 +3423,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_optimize_16`](../../docs/core_catalog/bindings/text.lm2#L4776)
+- [`text.regex\pcre2_set_optimize_16`](../../docs/core_catalog/bindings/text.lm2#L4776)
 
   **Call shape [`pcre2_set_optimize_16`](../../docs/core_catalog/bindings/text.lm2#L4776):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_optimize_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_optimize_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:412 (pcre2_set_optimize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-412)
@@ -3441,12 +3441,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_optimize_32`](../../docs/core_catalog/bindings/text.lm2#L4862)
+- [`text.regex\pcre2_set_optimize_32`](../../docs/core_catalog/bindings/text.lm2#L4862)
 
   **Call shape [`pcre2_set_optimize_32`](../../docs/core_catalog/bindings/text.lm2#L4862):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_optimize_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_optimize_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:412 (pcre2_set_optimize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-412)
@@ -3459,12 +3459,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_optimize_8`](../../docs/core_catalog/bindings/text.lm2#L4948)
+- [`text.regex\pcre2_set_optimize_8`](../../docs/core_catalog/bindings/text.lm2#L4948)
 
   **Call shape [`pcre2_set_optimize_8`](../../docs/core_catalog/bindings/text.lm2#L4948):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_optimize_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_optimize_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:412 (pcre2_set_optimize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-412)
@@ -3477,12 +3477,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_parens_nest_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4782)
+- [`text.regex\pcre2_set_parens_nest_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4782)
 
   **Call shape [`pcre2_set_parens_nest_limit_16`](../../docs/core_catalog/bindings/text.lm2#L4782):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_parens_nest_limit_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_parens_nest_limit_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:389 (pcre2_set_parens_nest_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-389)
@@ -3495,12 +3495,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_parens_nest_limit_32`](../../docs/core_catalog/bindings/text.lm2#L4868)
+- [`text.regex\pcre2_set_parens_nest_limit_32`](../../docs/core_catalog/bindings/text.lm2#L4868)
 
   **Call shape [`pcre2_set_parens_nest_limit_32`](../../docs/core_catalog/bindings/text.lm2#L4868):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_parens_nest_limit_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_parens_nest_limit_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:389 (pcre2_set_parens_nest_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-389)
@@ -3513,12 +3513,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_parens_nest_limit_8`](../../docs/core_catalog/bindings/text.lm2#L4954)
+- [`text.regex\pcre2_set_parens_nest_limit_8`](../../docs/core_catalog/bindings/text.lm2#L4954)
 
   **Call shape [`pcre2_set_parens_nest_limit_8`](../../docs/core_catalog/bindings/text.lm2#L4954):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_parens_nest_limit_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_parens_nest_limit_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:389 (pcre2_set_parens_nest_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-389)
@@ -3531,12 +3531,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_recursion_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5163)
+- [`text.regex\pcre2_set_recursion_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5163)
 
   **Call shape [`pcre2_set_recursion_limit_16`](../../docs/core_catalog/bindings/text.lm2#L5163):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_limit_16(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_recursion_limit_16(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:508 (pcre2_set_recursion_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-508)
@@ -3549,12 +3549,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_recursion_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5279)
+- [`text.regex\pcre2_set_recursion_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5279)
 
   **Call shape [`pcre2_set_recursion_limit_32`](../../docs/core_catalog/bindings/text.lm2#L5279):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_limit_32(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_recursion_limit_32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:508 (pcre2_set_recursion_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-508)
@@ -3567,12 +3567,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_recursion_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5395)
+- [`text.regex\pcre2_set_recursion_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5395)
 
   **Call shape [`pcre2_set_recursion_limit_8`](../../docs/core_catalog/bindings/text.lm2#L5395):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_limit_8(input_arg1 input_arg2)
+  text.regex\pcre2\pcre2_set_recursion_limit_8(input_arg1 input_arg2)
   ```
 
   **C implementation:** [pcre2_context.c:508 (pcre2_set_recursion_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-508)
@@ -3585,12 +3585,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_recursion_memory_management_16`](../../docs/core_catalog/bindings/text.lm2#L5091)
+- [`text.regex\pcre2_set_recursion_memory_management_16`](../../docs/core_catalog/bindings/text.lm2#L5091)
 
   **Call shape [`pcre2_set_recursion_memory_management_16`](../../docs/core_catalog/bindings/text.lm2#L5091):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_memory_management_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_set_recursion_memory_management_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_context.c:514 (pcre2_set_recursion_memory_management)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-514)
@@ -3603,12 +3603,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_recursion_memory_management_32`](../../docs/core_catalog/bindings/text.lm2#L5207)
+- [`text.regex\pcre2_set_recursion_memory_management_32`](../../docs/core_catalog/bindings/text.lm2#L5207)
 
   **Call shape [`pcre2_set_recursion_memory_management_32`](../../docs/core_catalog/bindings/text.lm2#L5207):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_memory_management_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_set_recursion_memory_management_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_context.c:514 (pcre2_set_recursion_memory_management)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-514)
@@ -3621,12 +3621,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_set_recursion_memory_management_8`](../../docs/core_catalog/bindings/text.lm2#L5323)
+- [`text.regex\pcre2_set_recursion_memory_management_8`](../../docs/core_catalog/bindings/text.lm2#L5323)
 
   **Call shape [`pcre2_set_recursion_memory_management_8`](../../docs/core_catalog/bindings/text.lm2#L5323):**
 
   ```lm2
-  text\regex\pcre2\pcre2_set_recursion_memory_management_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_set_recursion_memory_management_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_context.c:514 (pcre2_set_recursion_memory_management)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-514)
@@ -3645,12 +3645,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 | --- | --- |
 | `arg1`, `arg2`, `arg3` | Jit_stack_create takes initial/maximum capacity and a general context (arg1–3); jit_stack_assign takes a match context, stack-selection callback and its data. Jit_stack_free takes the stack as arg1. |
 
-- [`text\regex\pcre2_jit_free_unused_memory_16`](../../docs/core_catalog/bindings/text.lm2#L6261)
+- [`text.regex\pcre2_jit_free_unused_memory_16`](../../docs/core_catalog/bindings/text.lm2#L6261)
 
   **Call shape [`pcre2_jit_free_unused_memory_16`](../../docs/core_catalog/bindings/text.lm2#L6261):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_free_unused_memory_16(input_arg1)
+  text.regex\pcre2\pcre2_jit_free_unused_memory_16(input_arg1)
   ```
 
   Source: [pcre2.h.in:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1026) · [LMX adapter: text.lm2:6252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6252) · [pcre2_jit_misc_inc.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-107) · [LMX adapter: text.lm2:6252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6252)
@@ -3661,12 +3661,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_free_unused_memory_32`](../../docs/core_catalog/bindings/text.lm2#L6320)
+- [`text.regex\pcre2_jit_free_unused_memory_32`](../../docs/core_catalog/bindings/text.lm2#L6320)
 
   **Call shape [`pcre2_jit_free_unused_memory_32`](../../docs/core_catalog/bindings/text.lm2#L6320):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_free_unused_memory_32(input_arg1)
+  text.regex\pcre2\pcre2_jit_free_unused_memory_32(input_arg1)
   ```
 
   Source: [pcre2.h.in:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1030) · [LMX adapter: text.lm2:6311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6311) · [pcre2_jit_misc_inc.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-107) · [LMX adapter: text.lm2:6311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6311)
@@ -3677,12 +3677,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_free_unused_memory_8`](../../docs/core_catalog/bindings/text.lm2#L6379)
+- [`text.regex\pcre2_jit_free_unused_memory_8`](../../docs/core_catalog/bindings/text.lm2#L6379)
 
   **Call shape [`pcre2_jit_free_unused_memory_8`](../../docs/core_catalog/bindings/text.lm2#L6379):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_free_unused_memory_8(input_arg1)
+  text.regex\pcre2\pcre2_jit_free_unused_memory_8(input_arg1)
   ```
 
   Source: [pcre2.h.in:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1022) · [LMX adapter: text.lm2:6370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6370) · [pcre2_jit_misc_inc.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-107) · [LMX adapter: text.lm2:6370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6370)
@@ -3693,12 +3693,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_stack_assign_16`](../../docs/core_catalog/bindings/text.lm2#L5060)
+- [`text.regex\pcre2_jit_stack_assign_16`](../../docs/core_catalog/bindings/text.lm2#L5060)
 
   **Call shape [`pcre2_jit_stack_assign_16`](../../docs/core_catalog/bindings/text.lm2#L5060):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_assign_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_jit_stack_assign_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Source: [pcre2.h.in:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1026) · [LMX adapter: text.lm2:5052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5052) · [pcre2_jit_misc_inc.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-166) · [LMX adapter: text.lm2:5052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5052)
@@ -3709,12 +3709,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_stack_assign_32`](../../docs/core_catalog/bindings/text.lm2#L5176)
+- [`text.regex\pcre2_jit_stack_assign_32`](../../docs/core_catalog/bindings/text.lm2#L5176)
 
   **Call shape [`pcre2_jit_stack_assign_32`](../../docs/core_catalog/bindings/text.lm2#L5176):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_assign_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_jit_stack_assign_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Source: [pcre2.h.in:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1030) · [LMX adapter: text.lm2:5168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5168) · [pcre2_jit_misc_inc.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-166) · [LMX adapter: text.lm2:5168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5168)
@@ -3725,12 +3725,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_stack_assign_8`](../../docs/core_catalog/bindings/text.lm2#L5292)
+- [`text.regex\pcre2_jit_stack_assign_8`](../../docs/core_catalog/bindings/text.lm2#L5292)
 
   **Call shape [`pcre2_jit_stack_assign_8`](../../docs/core_catalog/bindings/text.lm2#L5292):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_assign_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_jit_stack_assign_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Source: [pcre2.h.in:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1022) · [LMX adapter: text.lm2:5284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5284) · [pcre2_jit_misc_inc.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-166) · [LMX adapter: text.lm2:5284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5284)
@@ -3741,12 +3741,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_stack_create_16`](../../docs/core_catalog/bindings/text.lm2#L5888)
+- [`text.regex\pcre2_jit_stack_create_16`](../../docs/core_catalog/bindings/text.lm2#L5888)
 
   **Call shape [`pcre2_jit_stack_create_16`](../../docs/core_catalog/bindings/text.lm2#L5888):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_create_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_jit_stack_create_16(input_arg1 input_arg2 input_arg3)
   ```
 
   Source: [pcre2.h.in:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1026) · [LMX adapter: text.lm2:5880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5880) · [pcre2_jit_misc_inc.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-126) · [LMX adapter: text.lm2:5880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5880)
@@ -3757,12 +3757,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_stack_create_32`](../../docs/core_catalog/bindings/text.lm2#L5901)
+- [`text.regex\pcre2_jit_stack_create_32`](../../docs/core_catalog/bindings/text.lm2#L5901)
 
   **Call shape [`pcre2_jit_stack_create_32`](../../docs/core_catalog/bindings/text.lm2#L5901):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_create_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_jit_stack_create_32(input_arg1 input_arg2 input_arg3)
   ```
 
   Source: [pcre2.h.in:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1030) · [LMX adapter: text.lm2:5893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5893) · [pcre2_jit_misc_inc.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-126) · [LMX adapter: text.lm2:5893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5893)
@@ -3773,12 +3773,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_stack_create_8`](../../docs/core_catalog/bindings/text.lm2#L5914)
+- [`text.regex\pcre2_jit_stack_create_8`](../../docs/core_catalog/bindings/text.lm2#L5914)
 
   **Call shape [`pcre2_jit_stack_create_8`](../../docs/core_catalog/bindings/text.lm2#L5914):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_create_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_jit_stack_create_8(input_arg1 input_arg2 input_arg3)
   ```
 
   Source: [pcre2.h.in:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1022) · [LMX adapter: text.lm2:5906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5906) · [pcre2_jit_misc_inc.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-126) · [LMX adapter: text.lm2:5906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5906)
@@ -3789,12 +3789,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_stack_free_16`](../../docs/core_catalog/bindings/text.lm2#L6388)
+- [`text.regex\pcre2_jit_stack_free_16`](../../docs/core_catalog/bindings/text.lm2#L6388)
 
   **Call shape [`pcre2_jit_stack_free_16`](../../docs/core_catalog/bindings/text.lm2#L6388):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_free_16(input_arg1)
+  text.regex\pcre2\pcre2_jit_stack_free_16(input_arg1)
   ```
 
   Source: [pcre2.h.in:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1026) · [LMX adapter: text.lm2:6384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6384) · [pcre2_jit_misc_inc.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-188) · [LMX adapter: text.lm2:6384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6384)
@@ -3805,12 +3805,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_stack_free_32`](../../docs/core_catalog/bindings/text.lm2#L6397)
+- [`text.regex\pcre2_jit_stack_free_32`](../../docs/core_catalog/bindings/text.lm2#L6397)
 
   **Call shape [`pcre2_jit_stack_free_32`](../../docs/core_catalog/bindings/text.lm2#L6397):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_free_32(input_arg1)
+  text.regex\pcre2\pcre2_jit_stack_free_32(input_arg1)
   ```
 
   Source: [pcre2.h.in:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1030) · [LMX adapter: text.lm2:6393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6393) · [pcre2_jit_misc_inc.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-188) · [LMX adapter: text.lm2:6393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6393)
@@ -3821,12 +3821,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_jit_stack_free_8`](../../docs/core_catalog/bindings/text.lm2#L6406)
+- [`text.regex\pcre2_jit_stack_free_8`](../../docs/core_catalog/bindings/text.lm2#L6406)
 
   **Call shape [`pcre2_jit_stack_free_8`](../../docs/core_catalog/bindings/text.lm2#L6406):**
 
   ```lm2
-  text\regex\pcre2\pcre2_jit_stack_free_8(input_arg1)
+  text.regex\pcre2\pcre2_jit_stack_free_8(input_arg1)
   ```
 
   <a id="worked-capi_870bfbc9073975bf"></a>
@@ -3836,7 +3836,7 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   ```lm2
   if: releasePending
-      text\regex\pcre2\pcre2_jit_stack_free_8(inputPcre2JitStack81)
+      text.regex\pcre2\pcre2_jit_stack_free_8(inputPcre2JitStack81)
       releasePending := 0
   ```
 
@@ -3856,12 +3856,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 | --- | --- |
 | `arg1`, `arg2`, `arg3`, `arg4` | Substring_bynumber takes match data and group number, followed by result buffer/length. Callout_enumerate takes code, callback and data; get_error_message takes error code, buffer and capacity. |
 
-- [`text\regex\pcre2_callout_enumerate_16`](../../docs/core_catalog/bindings/text.lm2#L4306)
+- [`text.regex\pcre2_callout_enumerate_16`](../../docs/core_catalog/bindings/text.lm2#L4306)
 
   **Call shape [`pcre2_callout_enumerate_16`](../../docs/core_catalog/bindings/text.lm2#L4306):**
 
   ```lm2
-  text\regex\pcre2\pcre2_callout_enumerate_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_callout_enumerate_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_pattern_info.c:266 (pcre2_callout_enumerate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=en#line-266)
@@ -3874,12 +3874,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_callout_enumerate_32`](../../docs/core_catalog/bindings/text.lm2#L4461)
+- [`text.regex\pcre2_callout_enumerate_32`](../../docs/core_catalog/bindings/text.lm2#L4461)
 
   **Call shape [`pcre2_callout_enumerate_32`](../../docs/core_catalog/bindings/text.lm2#L4461):**
 
   ```lm2
-  text\regex\pcre2\pcre2_callout_enumerate_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_callout_enumerate_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_pattern_info.c:266 (pcre2_callout_enumerate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=en#line-266)
@@ -3892,12 +3892,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_callout_enumerate_8`](../../docs/core_catalog/bindings/text.lm2#L4616)
+- [`text.regex\pcre2_callout_enumerate_8`](../../docs/core_catalog/bindings/text.lm2#L4616)
 
   **Call shape [`pcre2_callout_enumerate_8`](../../docs/core_catalog/bindings/text.lm2#L4616):**
 
   ```lm2
-  text\regex\pcre2\pcre2_callout_enumerate_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_callout_enumerate_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_pattern_info.c:266 (pcre2_callout_enumerate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=en#line-266)
@@ -3910,12 +3910,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_error_message_16`](../../docs/core_catalog/bindings/text.lm2#L4089)
+- [`text.regex\pcre2_get_error_message_16`](../../docs/core_catalog/bindings/text.lm2#L4089)
 
   **Call shape [`pcre2_get_error_message_16`](../../docs/core_catalog/bindings/text.lm2#L4089):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_error_message_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_get_error_message_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_error.c:333 (pcre2_get_error_message)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_error.c&lang=en#line-333)
@@ -3928,12 +3928,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_error_message_32`](../../docs/core_catalog/bindings/text.lm2#L4103)
+- [`text.regex\pcre2_get_error_message_32`](../../docs/core_catalog/bindings/text.lm2#L4103)
 
   **Call shape [`pcre2_get_error_message_32`](../../docs/core_catalog/bindings/text.lm2#L4103):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_error_message_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_get_error_message_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_error.c:333 (pcre2_get_error_message)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_error.c&lang=en#line-333)
@@ -3946,12 +3946,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_error_message_8`](../../docs/core_catalog/bindings/text.lm2#L4117)
+- [`text.regex\pcre2_get_error_message_8`](../../docs/core_catalog/bindings/text.lm2#L4117)
 
   **Call shape [`pcre2_get_error_message_8`](../../docs/core_catalog/bindings/text.lm2#L4117):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_error_message_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_get_error_message_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_error.c:333 (pcre2_get_error_message)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_error.c&lang=en#line-333)
@@ -3964,12 +3964,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_mark_16`](../../docs/core_catalog/bindings/text.lm2#L6470)
+- [`text.regex\pcre2_get_mark_16`](../../docs/core_catalog/bindings/text.lm2#L6470)
 
   **Call shape [`pcre2_get_mark_16`](../../docs/core_catalog/bindings/text.lm2#L6470):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_mark_16(input_arg1)
+  text.regex\pcre2\pcre2_get_mark_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:118 (pcre2_get_mark)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-118)
@@ -3982,12 +3982,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_mark_32`](../../docs/core_catalog/bindings/text.lm2#L6525)
+- [`text.regex\pcre2_get_mark_32`](../../docs/core_catalog/bindings/text.lm2#L6525)
 
   **Call shape [`pcre2_get_mark_32`](../../docs/core_catalog/bindings/text.lm2#L6525):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_mark_32(input_arg1)
+  text.regex\pcre2\pcre2_get_mark_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:118 (pcre2_get_mark)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-118)
@@ -4000,12 +4000,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_mark_8`](../../docs/core_catalog/bindings/text.lm2#L6580)
+- [`text.regex\pcre2_get_mark_8`](../../docs/core_catalog/bindings/text.lm2#L6580)
 
   **Call shape [`pcre2_get_mark_8`](../../docs/core_catalog/bindings/text.lm2#L6580):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_mark_8(input_arg1)
+  text.regex\pcre2\pcre2_get_mark_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:118 (pcre2_get_mark)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-118)
@@ -4018,12 +4018,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_ovector_count_16`](../../docs/core_catalog/bindings/text.lm2#L6507)
+- [`text.regex\pcre2_get_ovector_count_16`](../../docs/core_catalog/bindings/text.lm2#L6507)
 
   **Call shape [`pcre2_get_ovector_count_16`](../../docs/core_catalog/bindings/text.lm2#L6507):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_count_16(input_arg1)
+  text.regex\pcre2\pcre2_get_ovector_count_16(input_arg1)
   ```
 
   <a id="worked-capi_1f2a32b07aed4bd4"></a>
@@ -4032,7 +4032,7 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
   Compare the result of `pcre2_get_ovector_count_16` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint32_t text\regex\pcre2\pcre2_get_ovector_count_16(inputPcre2MatchData161)
+  measured :uint32_t text.regex\pcre2\pcre2_get_ovector_count_16(inputPcre2MatchData161)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -4048,12 +4048,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_ovector_count_32`](../../docs/core_catalog/bindings/text.lm2#L6562)
+- [`text.regex\pcre2_get_ovector_count_32`](../../docs/core_catalog/bindings/text.lm2#L6562)
 
   **Call shape [`pcre2_get_ovector_count_32`](../../docs/core_catalog/bindings/text.lm2#L6562):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_count_32(input_arg1)
+  text.regex\pcre2\pcre2_get_ovector_count_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:142 (pcre2_get_ovector_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-142)
@@ -4066,12 +4066,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_ovector_count_8`](../../docs/core_catalog/bindings/text.lm2#L6617)
+- [`text.regex\pcre2_get_ovector_count_8`](../../docs/core_catalog/bindings/text.lm2#L6617)
 
   **Call shape [`pcre2_get_ovector_count_8`](../../docs/core_catalog/bindings/text.lm2#L6617):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_count_8(input_arg1)
+  text.regex\pcre2\pcre2_get_ovector_count_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:142 (pcre2_get_ovector_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-142)
@@ -4084,12 +4084,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_ovector_pointer_16`](../../docs/core_catalog/bindings/text.lm2#L6479)
+- [`text.regex\pcre2_get_ovector_pointer_16`](../../docs/core_catalog/bindings/text.lm2#L6479)
 
   **Call shape [`pcre2_get_ovector_pointer_16`](../../docs/core_catalog/bindings/text.lm2#L6479):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_pointer_16(input_arg1)
+  text.regex\pcre2\pcre2_get_ovector_pointer_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:130 (pcre2_get_ovector_pointer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-130)
@@ -4102,12 +4102,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_ovector_pointer_32`](../../docs/core_catalog/bindings/text.lm2#L6534)
+- [`text.regex\pcre2_get_ovector_pointer_32`](../../docs/core_catalog/bindings/text.lm2#L6534)
 
   **Call shape [`pcre2_get_ovector_pointer_32`](../../docs/core_catalog/bindings/text.lm2#L6534):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_pointer_32(input_arg1)
+  text.regex\pcre2\pcre2_get_ovector_pointer_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:130 (pcre2_get_ovector_pointer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-130)
@@ -4120,12 +4120,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_ovector_pointer_8`](../../docs/core_catalog/bindings/text.lm2#L6589)
+- [`text.regex\pcre2_get_ovector_pointer_8`](../../docs/core_catalog/bindings/text.lm2#L6589)
 
   **Call shape [`pcre2_get_ovector_pointer_8`](../../docs/core_catalog/bindings/text.lm2#L6589):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_ovector_pointer_8(input_arg1)
+  text.regex\pcre2\pcre2_get_ovector_pointer_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:130 (pcre2_get_ovector_pointer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-130)
@@ -4138,12 +4138,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_startchar_16`](../../docs/core_catalog/bindings/text.lm2#L6498)
+- [`text.regex\pcre2_get_startchar_16`](../../docs/core_catalog/bindings/text.lm2#L6498)
 
   **Call shape [`pcre2_get_startchar_16`](../../docs/core_catalog/bindings/text.lm2#L6498):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_startchar_16(input_arg1)
+  text.regex\pcre2\pcre2_get_startchar_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:154 (pcre2_get_startchar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-154)
@@ -4156,12 +4156,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_startchar_32`](../../docs/core_catalog/bindings/text.lm2#L6553)
+- [`text.regex\pcre2_get_startchar_32`](../../docs/core_catalog/bindings/text.lm2#L6553)
 
   **Call shape [`pcre2_get_startchar_32`](../../docs/core_catalog/bindings/text.lm2#L6553):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_startchar_32(input_arg1)
+  text.regex\pcre2\pcre2_get_startchar_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:154 (pcre2_get_startchar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-154)
@@ -4174,12 +4174,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_get_startchar_8`](../../docs/core_catalog/bindings/text.lm2#L6608)
+- [`text.regex\pcre2_get_startchar_8`](../../docs/core_catalog/bindings/text.lm2#L6608)
 
   **Call shape [`pcre2_get_startchar_8`](../../docs/core_catalog/bindings/text.lm2#L6608):**
 
   ```lm2
-  text\regex\pcre2\pcre2_get_startchar_8(input_arg1)
+  text.regex\pcre2\pcre2_get_startchar_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_match_data.c:154 (pcre2_get_startchar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-154)
@@ -4192,7 +4192,7 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_regcomp`](../../docs/core_catalog/bindings/text.lm2#L5875)
+- [`text.regex\pcre2_regcomp`](../../docs/core_catalog/bindings/text.lm2#L5875)
 
   The functions. The actual code is in functions with pcre2_xxx names for uniqueness. POSIX names are provided as macros for API compatibility with POSIX regex functions. It's done this way to ensure to they are always linked from the PCRE2 library and not by accident from elsewhere (regex_t differs in size elsewhere).
 
@@ -4202,7 +4202,7 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
   **Call shape [`pcre2_regcomp`](../../docs/core_catalog/bindings/text.lm2#L5875):**
 
   ```lm2
-  text\regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -4225,14 +4225,14 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_regerror`](../../docs/core_catalog/bindings/text.lm2#L4135)
+- [`text.regex\pcre2_regerror`](../../docs/core_catalog/bindings/text.lm2#L4135)
 
   ********************************************** Translate error code to string * ***********************************************
 
   **Call shape [`pcre2_regerror`](../../docs/core_catalog/bindings/text.lm2#L4135):**
 
   ```lm2
-  text\regex\pcre2\pcre2_regerror(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_regerror(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2posix.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2posix.c&lang=en#line-199)
@@ -4245,14 +4245,14 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_regfree`](../../docs/core_catalog/bindings/text.lm2#L6664)
+- [`text.regex\pcre2_regfree`](../../docs/core_catalog/bindings/text.lm2#L6664)
 
   ********************************************** Free store held by a regex * ***********************************************
 
   **Call shape [`pcre2_regfree`](../../docs/core_catalog/bindings/text.lm2#L6664):**
 
   ```lm2
-  text\regex\pcre2\pcre2_regfree(input_arg1)
+  text.regex\pcre2\pcre2_regfree(input_arg1)
   ```
 
   **C implementation:** [pcre2posix.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2posix.c&lang=en#line-255)
@@ -4265,12 +4265,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_copy_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5485)
+- [`text.regex\pcre2_substring_copy_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5485)
 
   **Call shape [`pcre2_substring_copy_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5485):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_copy_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:117 (pcre2_substring_copy_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-117)
@@ -4283,12 +4283,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_copy_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5605)
+- [`text.regex\pcre2_substring_copy_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5605)
 
   **Call shape [`pcre2_substring_copy_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5605):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_copy_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:117 (pcre2_substring_copy_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-117)
@@ -4301,12 +4301,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_copy_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5725)
+- [`text.regex\pcre2_substring_copy_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5725)
 
   **Call shape [`pcre2_substring_copy_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5725):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_copy_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_copy_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:117 (pcre2_substring_copy_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-117)
@@ -4319,12 +4319,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_free_16`](../../docs/core_catalog/bindings/text.lm2#L5988)
+- [`text.regex\pcre2_substring_free_16`](../../docs/core_catalog/bindings/text.lm2#L5988)
 
   **Call shape [`pcre2_substring_free_16`](../../docs/core_catalog/bindings/text.lm2#L5988):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_free_16(input_arg1)
+  text.regex\pcre2\pcre2_substring_free_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_substring.c:238 (pcre2_substring_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-238)
@@ -4337,12 +4337,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_free_32`](../../docs/core_catalog/bindings/text.lm2#L6002)
+- [`text.regex\pcre2_substring_free_32`](../../docs/core_catalog/bindings/text.lm2#L6002)
 
   **Call shape [`pcre2_substring_free_32`](../../docs/core_catalog/bindings/text.lm2#L6002):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_free_32(input_arg1)
+  text.regex\pcre2\pcre2_substring_free_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_substring.c:238 (pcre2_substring_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-238)
@@ -4355,12 +4355,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_free_8`](../../docs/core_catalog/bindings/text.lm2#L6016)
+- [`text.regex\pcre2_substring_free_8`](../../docs/core_catalog/bindings/text.lm2#L6016)
 
   **Call shape [`pcre2_substring_free_8`](../../docs/core_catalog/bindings/text.lm2#L6016):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_free_8(input_arg1)
+  text.regex\pcre2\pcre2_substring_free_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_substring.c:238 (pcre2_substring_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-238)
@@ -4373,12 +4373,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_get_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5501)
+- [`text.regex\pcre2_substring_get_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5501)
 
   **Call shape [`pcre2_substring_get_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5501):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_get_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:205 (pcre2_substring_get_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-205)
@@ -4391,12 +4391,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_get_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5621)
+- [`text.regex\pcre2_substring_get_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5621)
 
   **Call shape [`pcre2_substring_get_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5621):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_get_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:205 (pcre2_substring_get_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-205)
@@ -4409,12 +4409,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_get_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5741)
+- [`text.regex\pcre2_substring_get_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5741)
 
   **Call shape [`pcre2_substring_get_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5741):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_get_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
+  text.regex\pcre2\pcre2_substring_get_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [pcre2_substring.c:205 (pcre2_substring_get_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-205)
@@ -4427,12 +4427,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_length_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5515)
+- [`text.regex\pcre2_substring_length_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5515)
 
   **Call shape [`pcre2_substring_length_bynumber_16`](../../docs/core_catalog/bindings/text.lm2#L5515):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_bynumber_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_length_bynumber_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_substring.c:313 (pcre2_substring_length_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-313)
@@ -4445,12 +4445,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_length_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5635)
+- [`text.regex\pcre2_substring_length_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5635)
 
   **Call shape [`pcre2_substring_length_bynumber_32`](../../docs/core_catalog/bindings/text.lm2#L5635):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_bynumber_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_length_bynumber_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_substring.c:313 (pcre2_substring_length_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-313)
@@ -4463,12 +4463,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_length_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5755)
+- [`text.regex\pcre2_substring_length_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5755)
 
   **Call shape [`pcre2_substring_length_bynumber_8`](../../docs/core_catalog/bindings/text.lm2#L5755):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_length_bynumber_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_length_bynumber_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_substring.c:313 (pcre2_substring_length_bynumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-313)
@@ -4481,12 +4481,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_list_free_16`](../../docs/core_catalog/bindings/text.lm2#L6634)
+- [`text.regex\pcre2_substring_list_free_16`](../../docs/core_catalog/bindings/text.lm2#L6634)
 
   **Call shape [`pcre2_substring_list_free_16`](../../docs/core_catalog/bindings/text.lm2#L6634):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_free_16(input_arg1)
+  text.regex\pcre2\pcre2_substring_list_free_16(input_arg1)
   ```
 
   **C implementation:** [pcre2_substring.c:452 (pcre2_substring_list_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-452)
@@ -4499,12 +4499,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_list_free_32`](../../docs/core_catalog/bindings/text.lm2#L6643)
+- [`text.regex\pcre2_substring_list_free_32`](../../docs/core_catalog/bindings/text.lm2#L6643)
 
   **Call shape [`pcre2_substring_list_free_32`](../../docs/core_catalog/bindings/text.lm2#L6643):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_free_32(input_arg1)
+  text.regex\pcre2\pcre2_substring_list_free_32(input_arg1)
   ```
 
   **C implementation:** [pcre2_substring.c:452 (pcre2_substring_list_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-452)
@@ -4517,12 +4517,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_list_free_8`](../../docs/core_catalog/bindings/text.lm2#L6652)
+- [`text.regex\pcre2_substring_list_free_8`](../../docs/core_catalog/bindings/text.lm2#L6652)
 
   **Call shape [`pcre2_substring_list_free_8`](../../docs/core_catalog/bindings/text.lm2#L6652):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_free_8(input_arg1)
+  text.regex\pcre2\pcre2_substring_list_free_8(input_arg1)
   ```
 
   **C implementation:** [pcre2_substring.c:452 (pcre2_substring_list_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-452)
@@ -4535,12 +4535,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_list_get_16`](../../docs/core_catalog/bindings/text.lm2#L5455)
+- [`text.regex\pcre2_substring_list_get_16`](../../docs/core_catalog/bindings/text.lm2#L5455)
 
   **Call shape [`pcre2_substring_list_get_16`](../../docs/core_catalog/bindings/text.lm2#L5455):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_get_16(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_list_get_16(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_substring.c:379 (pcre2_substring_list_get)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-379)
@@ -4553,12 +4553,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_list_get_32`](../../docs/core_catalog/bindings/text.lm2#L5575)
+- [`text.regex\pcre2_substring_list_get_32`](../../docs/core_catalog/bindings/text.lm2#L5575)
 
   **Call shape [`pcre2_substring_list_get_32`](../../docs/core_catalog/bindings/text.lm2#L5575):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_get_32(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_list_get_32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_substring.c:379 (pcre2_substring_list_get)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-379)
@@ -4571,12 +4571,12 @@ Compiled code, match data, contexts and JIT stacks have separate creation and re
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`text\regex\pcre2_substring_list_get_8`](../../docs/core_catalog/bindings/text.lm2#L5695)
+- [`text.regex\pcre2_substring_list_get_8`](../../docs/core_catalog/bindings/text.lm2#L5695)
 
   **Call shape [`pcre2_substring_list_get_8`](../../docs/core_catalog/bindings/text.lm2#L5695):**
 
   ```lm2
-  text\regex\pcre2\pcre2_substring_list_get_8(input_arg1 input_arg2 input_arg3)
+  text.regex\pcre2\pcre2_substring_list_get_8(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [pcre2_substring.c:379 (pcre2_substring_list_get)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-379)
@@ -4596,10 +4596,10 @@ Allocate three pairs of match offsets with `pcre2_match_data_create_8`. One pair
 
 ```lm2
 CaptureCapacity:
-    matchData :@text\regex\pcre2\pcre2_match_data_8
+    matchData :@text.regex\pcre2\pcre2_match_data_8
     return: uint32_t
     run:
-        pairs :uint32_t text\regex\pcre2\pcre2_get_ovector_count_8(matchData)
+        pairs :uint32_t text.regex\pcre2\pcre2_get_ovector_count_8(matchData)
         return: pairs - 1
 ```
 

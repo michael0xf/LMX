@@ -12,6 +12,17 @@ The LMX method appears in the reference itself. Each example ends with two
 links, **C99 prototype** and **LMX source**. Both open the source viewer, whose
 **Git** button leads to the same file in the repository.
 
+Package references use one dot at the first boundary and backslashes inside the
+package: `math.cephes\sqrt`, `crypto.monocypher\crypto_aead_lock`. A package
+import is `import: math.*`. The shared formatter in
+[`package_notation.py`](../tools/package_notation.py) applies this rule to public
+names and examples. Binding indexes retain physical tree coordinates for source
+lookups. Local Structures with matching names keep their own paths; authored
+fragments can declare `local_roots` so that, for example, `net\layers` stays local.
+The formatter’s known roots are an inventory for migrating examples. Syntax
+accepts the first dot with any identifier root, including `library.member` and
+`import: library.*`; name resolution checks the referenced name.
+
 ## Reading a topic
 
 Use [the topic index](../bindings/_help_index.lmx) to find the corresponding

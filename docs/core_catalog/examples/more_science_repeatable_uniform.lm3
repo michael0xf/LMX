@@ -4,15 +4,15 @@ include: "../bindings/random.lm2"
 RepeatableUniform:
     return: int
     run:
-        random\xoshiro\lmx_rng: a b
-        random\lmx_rng_seed(@a 2026)
-        random\lmx_rng_seed(@b 2026)
+        random.xoshiro\lmx_rng: a b
+        random.lmx_rng_seed(@a 2026)
+        random.lmx_rng_seed(@b 2026)
         first :double 0
         i :int 0
         while: i < 8
             double:
-                x := random\lmx_rng_uniform(@a)
-                y := random\lmx_rng_uniform(@b)
+                x := random.lmx_rng_uniform(@a)
+                y := random.lmx_rng_uniform(@b)
             Standard\assert(x = y && x >= 0 && x < 1)
             if: i = 0
                 first := x

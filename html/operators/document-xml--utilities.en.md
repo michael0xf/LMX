@@ -6,7 +6,7 @@ Memory, errors and options — the libxml2 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\xml`.
+Group: `document.xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -23,14 +23,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 | --- | --- |
 | `dict`, `name`, `len`, `sub`, `prefix`, `str`, `limit` | An interned-string dictionary, a name/length and optional prefix. Sub supplies the parent dictionary for a new child; limit bounds memory usage. |
 
-- [`document\xml\xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L114372)
+- [`document.xml\xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L114372)
 
   Cleanup function
 
   **Call shape [`xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L114372):**
 
   ```lm2
-  document\xml\libxml2\xmlDictCleanup()
+  document.xml\libxml2\xmlDictCleanup()
   ```
 
   <details>
@@ -53,7 +53,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L114538)
+- [`document.xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L114538)
 
   Constructor and destructor.
 
@@ -62,7 +62,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L114538):**
 
   ```lm2
-  document\xml\libxml2\xmlDictCreate()
+  document.xml\libxml2\xmlDictCreate()
   ```
 
   <details>
@@ -82,7 +82,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L115836)
+- [`document.xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L115836)
 
   Create a new dictionary, inheriting strings from the read-only dictionary `sub`. On lookup, strings are first searched in the new dictionary, then in `sub`, and if not found are created in the new dictionary.
 
@@ -91,7 +91,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L115836):**
 
   ```lm2
-  document\xml\libxml2\xmlDictCreateSub(input_sub)
+  document.xml\libxml2\xmlDictCreateSub(input_sub)
   ```
 
   **C implementation:** [dict.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-297)
@@ -104,7 +104,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L108996)
+- [`document.xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L108996)
 
   Check if a string exists in the dictionary.
 
@@ -113,7 +113,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L108996):**
 
   ```lm2
-  document\xml\libxml2\xmlDictExists(input_dict input_name input_len)
+  document.xml\libxml2\xmlDictExists(input_dict input_name input_len)
   ```
 
   **C implementation:** [dict.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-869)
@@ -126,14 +126,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L115824)
+- [`document.xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L115824)
 
   Free the hash `dict` and its contents. The userdata is deallocated with `f` if provided.
 
   **Call shape [`xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L115824):**
 
   ```lm2
-  document\xml\libxml2\xmlDictFree(input_dict)
+  document.xml\libxml2\xmlDictFree(input_dict)
   ```
 
   **C implementation:** [dict.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-330)
@@ -146,7 +146,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L115815)
+- [`document.xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L115815)
 
   Get how much memory is used by a dictionary for strings Added in 2.9.0
 
@@ -155,7 +155,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L115815):**
 
   ```lm2
-  document\xml\libxml2\xmlDictGetUsage(input_dict)
+  document.xml\libxml2\xmlDictGetUsage(input_dict)
   ```
 
   **C implementation:** [dict.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-430)
@@ -168,7 +168,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L109005)
+- [`document.xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L109005)
 
   Lookup of entry in the dictionary.
 
@@ -178,7 +178,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L109005):**
 
   ```lm2
-  document\xml\libxml2\xmlDictLookup(input_dict input_name input_len)
+  document.xml\libxml2\xmlDictLookup(input_dict input_name input_len)
   ```
 
   <details>
@@ -198,7 +198,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L108980)
+- [`document.xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L108980)
 
   check if a string is owned by the dictionary
 
@@ -208,7 +208,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L108980):**
 
   ```lm2
-  document\xml\libxml2\xmlDictOwns(input_dict input_str)
+  document.xml\libxml2\xmlDictOwns(input_dict input_str)
   ```
 
   **C implementation:** [dict.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-371)
@@ -221,7 +221,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L109020)
+- [`document.xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L109020)
 
   Lookup the QName `prefix:name` and add it to the dictionary if it wasn't found.
 
@@ -231,7 +231,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L109020):**
 
   ```lm2
-  document\xml\libxml2\xmlDictQLookup(input_dict input_prefix input_name)
+  document.xml\libxml2\xmlDictQLookup(input_dict input_prefix input_name)
   ```
 
   **C implementation:** [dict.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-889)
@@ -244,7 +244,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L115797)
+- [`document.xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L115797)
 
   Increment the reference counter of a dictionary
 
@@ -253,7 +253,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L115797):**
 
   ```lm2
-  document\xml\libxml2\xmlDictReference(input_dict)
+  document.xml\libxml2\xmlDictReference(input_dict)
   ```
 
   **C implementation:** [dict.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-315)
@@ -266,7 +266,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L109034)
+- [`document.xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L109034)
 
   Set a size limit for the dictionary Added in 2.9.0
 
@@ -275,7 +275,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L109034):**
 
   ```lm2
-  document\xml\libxml2\xmlDictSetLimit(input_dict input_limit)
+  document.xml\libxml2\xmlDictSetLimit(input_dict input_limit)
   ```
 
   **C implementation:** [dict.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-412)
@@ -288,7 +288,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L115804)
+- [`document.xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L115804)
 
   Query the number of elements installed in the hash `dict`.
 
@@ -298,7 +298,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L115804):**
 
   ```lm2
-  document\xml\libxml2\xmlDictSize(input_dict)
+  document.xml\libxml2\xmlDictSize(input_dict)
   ```
 
   <a id="worked-capi_dcda9fdfbccfeb9c"></a>
@@ -307,7 +307,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   Compare the result of `xmlDictSize` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := document\xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
+  int: measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -328,7 +328,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 | --- | --- |
 | `hash`, `name`, `name2`, `userdata`, `name3`, `dealloc`, `data`, `scan` | A hash table with a one-to-three-name key and value. Scan/dealloc/copy defines traversal, value cleanup and copying. |
 
-- [`document\xml\xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L110033)
+- [`document.xml\xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L110033)
 
   Add a new entry to the hash table.
 
@@ -337,7 +337,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L110033):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAdd(input_hash input_name input_userdata)
+  document.xml\libxml2\xmlHashAdd(input_hash input_name input_userdata)
   ```
 
   <details>
@@ -362,7 +362,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L110109)
+- [`document.xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L110109)
 
   Add a hash table entry with two strings as key.
 
@@ -371,7 +371,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L110109):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAdd2(input_hash input_name input_name2 input_userdata)
+  document.xml\libxml2\xmlHashAdd2(input_hash input_name input_name2 input_userdata)
   ```
 
   <details>
@@ -393,7 +393,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L110284)
+- [`document.xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L110284)
 
   Add a hash table entry with three strings as key.
 
@@ -402,7 +402,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L110284):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAdd3(input_hash input_name input_name2 input_name3 input_userdata)
+  document.xml\libxml2\xmlHashAdd3(input_hash input_name input_name2 input_name3 input_userdata)
   ```
 
   <details>
@@ -424,7 +424,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L110044)
+- [`document.xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L110044)
 
   Add a hash table entry. If an entry with this key already exists, payload will not be updated and -1 is returned. This return value can't be distinguished from out-of-memory errors, so this function should be used with care.
 
@@ -433,7 +433,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L110044):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAddEntry(input_hash input_name input_userdata)
+  document.xml\libxml2\xmlHashAddEntry(input_hash input_name input_userdata)
   ```
 
   <details>
@@ -454,7 +454,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L110119)
+- [`document.xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L110119)
 
   Add a hash table entry with two strings as key.
 
@@ -463,7 +463,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L110119):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAddEntry2(input_hash input_name input_name2 input_userdata)
+  document.xml\libxml2\xmlHashAddEntry2(input_hash input_name input_name2 input_userdata)
   ```
 
   <details>
@@ -483,7 +483,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L110295)
+- [`document.xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L110295)
 
   Add a hash table entry with three strings as key.
 
@@ -492,7 +492,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L110295):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAddEntry3(input_hash input_name input_name2 input_name3 input_userdata)
+  document.xml\libxml2\xmlHashAddEntry3(input_hash input_name input_name2 input_name3 input_userdata)
   ```
 
   <details>
@@ -512,14 +512,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L110341)
+- [`document.xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L110341)
 
   **Result:** the new table or NULL if a memory allocation failed.
 
   **Call shape [`xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L110341):**
 
   ```lm2
-  document\xml\libxml2\xmlHashCopy(input_hash input_copy)
+  document.xml\libxml2\xmlHashCopy(input_hash input_copy)
   ```
 
   <details>
@@ -541,7 +541,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L110358)
+- [`document.xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L110358)
 
   Helpers.
 
@@ -550,7 +550,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L110358):**
 
   ```lm2
-  document\xml\libxml2\xmlHashCopySafe(input_hash input_copy input_dealloc)
+  document.xml\libxml2\xmlHashCopySafe(input_hash input_copy input_dealloc)
   ```
 
   <details>
@@ -570,7 +570,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L105714)
+- [`document.xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L105714)
 
   Constructor and destructor.
 
@@ -579,7 +579,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L105714):**
 
   ```lm2
-  document\xml\libxml2\xmlHashCreate(input_size)
+  document.xml\libxml2\xmlHashCreate(input_size)
   ```
 
   <details>
@@ -600,7 +600,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L106605)
+- [`document.xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L106605)
 
   Create a new hash table backed by a dictionary. This can reduce resource usage considerably if most keys passed to API functions originate from this dictionary.
 
@@ -609,7 +609,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L106605):**
 
   ```lm2
-  document\xml\libxml2\xmlHashCreateDict(input_size input_dict)
+  document.xml\libxml2\xmlHashCreateDict(input_size input_dict)
   ```
 
   **C implementation:** [hash.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-205)
@@ -622,12 +622,12 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L107012)
+- [`document.xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L107012)
 
   **Call shape [`xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L107012):**
 
   ```lm2
-  document\xml\libxml2\xmlHashDefaultDeallocator(input_entry input_name)
+  document.xml\libxml2\xmlHashDefaultDeallocator(input_entry input_name)
   ```
 
   **C implementation:** [hash.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-592)
@@ -640,14 +640,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L110370)
+- [`document.xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L110370)
 
   Free the hash and its contents. The payload is deallocated with `dealloc` if provided.
 
   **Call shape [`xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L110370):**
 
   ```lm2
-  document\xml\libxml2\xmlHashFree(input_hash input_dealloc)
+  document.xml\libxml2\xmlHashFree(input_hash input_dealloc)
   ```
 
   **C implementation:** [hash.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-224)
@@ -660,7 +660,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L110017)
+- [`document.xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L110017)
 
   Retrieve the payload.
 
@@ -669,7 +669,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L110017):**
 
   ```lm2
-  document\xml\libxml2\xmlHashLookup(input_hash input_name)
+  document.xml\libxml2\xmlHashLookup(input_hash input_name)
   ```
 
   <details>
@@ -689,7 +689,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L110078)
+- [`document.xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L110078)
 
   Find the payload specified by the (`key`, `key2`) tuple.
 
@@ -698,7 +698,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L110078):**
 
   ```lm2
-  document\xml\libxml2\xmlHashLookup2(input_hash input_name input_name2)
+  document.xml\libxml2\xmlHashLookup2(input_hash input_name input_name2)
   ```
 
   **C implementation:** [hash.c:824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-824)
@@ -711,7 +711,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L110266)
+- [`document.xml\xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L110266)
 
   Find the payload specified by the (`key`, `key2`, `key3`) tuple.
 
@@ -720,7 +720,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L110266):**
 
   ```lm2
-  document\xml\libxml2\xmlHashLookup3(input_hash input_name input_name2 input_name3)
+  document.xml\libxml2\xmlHashLookup3(input_hash input_name input_name2 input_name3)
   ```
 
   **C implementation:** [hash.c:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-870)
@@ -733,7 +733,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L110092)
+- [`document.xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L110092)
 
   Find the payload specified by the QName `prefix:name` or `name`.
 
@@ -742,7 +742,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L110092):**
 
   ```lm2
-  document\xml\libxml2\xmlHashQLookup(input_hash input_prefix input_name)
+  document.xml\libxml2\xmlHashQLookup(input_hash input_prefix input_name)
   ```
 
   **C implementation:** [hash.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-838)
@@ -755,7 +755,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L110155)
+- [`document.xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L110155)
 
   Find the payload specified by the QNames tuple.
 
@@ -764,7 +764,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L110155):**
 
   ```lm2
-  document\xml\libxml2\xmlHashQLookup2(input_hash input_prefix input_name input_prefix2 input_name2)
+  document.xml\libxml2\xmlHashQLookup2(input_hash input_prefix input_name input_prefix2 input_name2)
   ```
 
   **C implementation:** [hash.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-854)
@@ -777,7 +777,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L110211)
+- [`document.xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L110211)
 
   Find the payload specified by the QNames tuple.
 
@@ -786,7 +786,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L110211):**
 
   ```lm2
-  document\xml\libxml2\xmlHashQLookup3(input_hash input_prefix input_name input_prefix2 input_name2 input_prefix3 input_name3)
+  document.xml\libxml2\xmlHashQLookup3(input_hash input_prefix input_name input_prefix2 input_name2 input_prefix3 input_name3)
   ```
 
   **C implementation:** [hash.c:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-899)
@@ -799,7 +799,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L110328)
+- [`document.xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L110328)
 
   Remove an entry from the hash table.
 
@@ -808,7 +808,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L110328):**
 
   ```lm2
-  document\xml\libxml2\xmlHashRemoveEntry(input_hash input_name input_dealloc)
+  document.xml\libxml2\xmlHashRemoveEntry(input_hash input_name input_dealloc)
   ```
 
   <details>
@@ -829,7 +829,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L110312)
+- [`document.xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L110312)
 
   Remove an entry with two strings as key.
 
@@ -838,7 +838,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L110312):**
 
   ```lm2
-  document\xml\libxml2\xmlHashRemoveEntry2(input_hash input_name input_name2 input_dealloc)
+  document.xml\libxml2\xmlHashRemoveEntry2(input_hash input_name input_name2 input_dealloc)
   ```
 
   <details>
@@ -858,7 +858,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L110192)
+- [`document.xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L110192)
 
   Remove an entry with three strings as key.
 
@@ -867,7 +867,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L110192):**
 
   ```lm2
-  document\xml\libxml2\xmlHashRemoveEntry3(input_hash input_name input_name2 input_name3 input_dealloc)
+  document.xml\libxml2\xmlHashRemoveEntry3(input_hash input_name input_name2 input_name3 input_dealloc)
   ```
 
   <details>
@@ -887,14 +887,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L110398)
+- [`document.xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L110398)
 
   Scan the hash `table` and apply `scan` to each value.
 
   **Call shape [`xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L110398):**
 
   ```lm2
-  document\xml\libxml2\xmlHashScan(input_hash input_scan input_data)
+  document.xml\libxml2\xmlHashScan(input_hash input_scan input_data)
   ```
 
   **C implementation:** [hash.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-959)
@@ -907,14 +907,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L110230)
+- [`document.xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L110230)
 
   Scan the hash `table` and apply `scan` to each value matching (`key`, `key2`, `key3`) tuple. If one of the keys is null, the comparison is considered to match.
 
   **Call shape [`xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L110230):**
 
   ```lm2
-  document\xml\libxml2\xmlHashScan3(input_hash input_name input_name2 input_name3 input_scan input_data)
+  document.xml\libxml2\xmlHashScan3(input_hash input_name input_name2 input_name3 input_scan input_data)
   ```
 
   **C implementation:** [hash.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-1028)
@@ -927,14 +927,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L110384)
+- [`document.xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L110384)
 
   Scan the hash `table` and apply `scan` to each value.
 
   **Call shape [`xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L110384):**
 
   ```lm2
-  document\xml\libxml2\xmlHashScanFull(input_hash input_scan input_data)
+  document.xml\libxml2\xmlHashScanFull(input_hash input_scan input_data)
   ```
 
   **C implementation:** [hash.c:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-974)
@@ -947,14 +947,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L110174)
+- [`document.xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L110174)
 
   Scan the hash `table` and apply `scan` to each value matching (`key`, `key2`, `key3`) tuple. If one of the keys is null, the comparison is considered to match.
 
   **Call shape [`xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L110174):**
 
   ```lm2
-  document\xml\libxml2\xmlHashScanFull3(input_hash input_name input_name2 input_name3 input_scan input_data)
+  document.xml\libxml2\xmlHashScanFull3(input_hash input_name input_name2 input_name3 input_scan input_data)
   ```
 
   **C implementation:** [hash.c:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-1050)
@@ -967,7 +967,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L116031)
+- [`document.xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L116031)
 
   Query the number of elements in the hash table.
 
@@ -977,7 +977,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L116031):**
 
   ```lm2
-  document\xml\libxml2\xmlHashSize(input_hash)
+  document.xml\libxml2\xmlHashSize(input_hash)
   ```
 
   <a id="worked-capi_b9bfdc7ea780998a"></a>
@@ -986,7 +986,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   Compare the result of `xmlHashSize` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := document\xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
+  int: measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1001,7 +1001,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L110063)
+- [`document.xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L110063)
 
   Add a hash table entry. If an entry with this key already exists, the old payload will be freed and updated with the new value.
 
@@ -1010,7 +1010,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L110063):**
 
   ```lm2
-  document\xml\libxml2\xmlHashUpdateEntry(input_hash input_name input_userdata input_dealloc)
+  document.xml\libxml2\xmlHashUpdateEntry(input_hash input_name input_userdata input_dealloc)
   ```
 
   **C implementation:** [hash.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-741)
@@ -1023,7 +1023,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L110138)
+- [`document.xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L110138)
 
   Add a hash table entry with two strings as key.
 
@@ -1032,7 +1032,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L110138):**
 
   ```lm2
-  document\xml\libxml2\xmlHashUpdateEntry2(input_hash input_name input_name2 input_userdata input_dealloc)
+  document.xml\libxml2\xmlHashUpdateEntry2(input_hash input_name input_name2 input_userdata input_dealloc)
   ```
 
   <details>
@@ -1052,7 +1052,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L110250)
+- [`document.xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L110250)
 
   Add a hash table entry with three strings as key.
 
@@ -1061,7 +1061,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L110250):**
 
   ```lm2
-  document\xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input_name3 input_userdata input_dealloc)
+  document.xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input_name3 input_userdata input_dealloc)
   ```
 
   <details>
@@ -1087,14 +1087,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 | --- | --- |
 | `size`, `ptr`, `freeFunc`, `mallocFunc`, `reallocFunc`, `strdupFunc`, `file`, `line` | Allocation size/address and a compatible allocator set. File/line identifies the allocation site for memory accounting. |
 
-- [`document\xml\xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L114355)
+- [`document.xml\xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L114355)
 
   Cleanup of the memory layer.
 
   **Call shape [`xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L114355):**
 
   ```lm2
-  document\xml\libxml2\xmlCleanupMemory()
+  document.xml\libxml2\xmlCleanupMemory()
   ```
 
   <details>
@@ -1117,7 +1117,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L109985)
+- [`document.xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L109985)
 
   Provides the memory access functions set currently in use The mallocAtomicFunc is specialized for atomic block allocations (i.e. of areas useful for garbage collected memory allocators
 
@@ -1126,7 +1126,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L109985):**
 
   ```lm2
-  document\xml\libxml2\xmlGcMemGet(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
+  document.xml\libxml2\xmlGcMemGet(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
   ```
 
   <details>
@@ -1146,7 +1146,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L114129)
+- [`document.xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L114129)
 
   Override the default memory access functions with a new set This has to be called before any other libxml routines ! The mallocAtomicFunc is specialized for atomic block allocations (i.e. of areas useful for garbage collected memory allocators
 
@@ -1155,7 +1155,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L114129):**
 
   ```lm2
-  document\xml\libxml2\xmlGcMemSetup(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
+  document.xml\libxml2\xmlGcMemSetup(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
   ```
 
   <details>
@@ -1178,7 +1178,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L114321)
+- [`document.xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L114321)
 
   Initialization of the memory layer.
 
@@ -1187,7 +1187,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L114321):**
 
   ```lm2
-  document\xml\libxml2\xmlInitMemory()
+  document.xml\libxml2\xmlInitMemory()
   ```
 
   <details>
@@ -1207,12 +1207,12 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L114059)
+- [`document.xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L114059)
 
   **Call shape [`xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L114059):**
 
   ```lm2
-  document\xml\libxml2\xmlMallocAtomicLoc(input_size input_file input_line)
+  document.xml\libxml2\xmlMallocAtomicLoc(input_size input_file input_line)
   ```
 
   **C implementation:** [xmlmemory.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-82)
@@ -1225,12 +1225,12 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L114066)
+- [`document.xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L114066)
 
   **Call shape [`xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L114066):**
 
   ```lm2
-  document\xml\libxml2\xmlMallocLoc(input_size input_file input_line)
+  document.xml\libxml2\xmlMallocLoc(input_size input_file input_line)
   ```
 
   **C implementation:** [xmlmemory.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-67)
@@ -1243,7 +1243,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L114447)
+- [`document.xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L114447)
 
   Provides the number of memory areas currently allocated
 
@@ -1252,7 +1252,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L114447):**
 
   ```lm2
-  document\xml\libxml2\xmlMemBlocks()
+  document.xml\libxml2\xmlMemBlocks()
   ```
 
   **C implementation:** [xmlmemory.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-300)
@@ -1265,12 +1265,12 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L114884)
+- [`document.xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L114884)
 
   **Call shape [`xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L114884):**
 
   ```lm2
-  document\xml\libxml2\xmlMemDisplay(input_fp)
+  document.xml\libxml2\xmlMemDisplay(input_fp)
   ```
 
   **C implementation:** [xmlmemory.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-324)
@@ -1283,12 +1283,12 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L106643)
+- [`document.xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L106643)
 
   **Call shape [`xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L106643):**
 
   ```lm2
-  document\xml\libxml2\xmlMemDisplayLast(input_fp input_nbBytes)
+  document.xml\libxml2\xmlMemDisplayLast(input_fp input_nbBytes)
   ```
 
   **C implementation:** [xmlmemory.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-315)
@@ -1301,14 +1301,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L114874)
+- [`document.xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L114874)
 
   a free() equivalent, with error checking.
 
   **Call shape [`xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L114874):**
 
   ```lm2
-  document\xml\libxml2\xmlMemFree(input_ptr)
+  document.xml\libxml2\xmlMemFree(input_ptr)
   ```
 
   **C implementation:** [xmlmemory.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-185)
@@ -1321,7 +1321,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L110003)
+- [`document.xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L110003)
 
   Provides the memory access functions set currently in use
 
@@ -1330,7 +1330,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L110003):**
 
   ```lm2
-  document\xml\libxml2\xmlMemGet(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
+  document.xml\libxml2\xmlMemGet(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
   ```
 
   **C implementation:** [xmlmemory.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-480)
@@ -1343,7 +1343,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L117802)
+- [`document.xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L117802)
 
   a malloc() equivalent, with logging of the allocation info.
 
@@ -1352,7 +1352,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L117802):**
 
   ```lm2
-  document\xml\libxml2\xmlMemMalloc(input_size)
+  document.xml\libxml2\xmlMemMalloc(input_size)
   ```
 
   **C implementation:** [xmlmemory.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-95)
@@ -1365,7 +1365,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L107278)
+- [`document.xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L107278)
 
   a realloc() equivalent, with logging of the allocation info.
 
@@ -1374,7 +1374,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L107278):**
 
   ```lm2
-  document\xml\libxml2\xmlMemRealloc(input_ptr input_size)
+  document.xml\libxml2\xmlMemRealloc(input_ptr input_size)
   ```
 
   **C implementation:** [xmlmemory.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-142)
@@ -1387,7 +1387,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L114148)
+- [`document.xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L114148)
 
   The way to overload the existing functions. The xmlGc function have an extra entry for atomic block allocations useful for garbage collected memory allocators
 
@@ -1396,7 +1396,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L114148):**
 
   ```lm2
-  document\xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
+  document.xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
   ```
 
   <details>
@@ -1420,12 +1420,12 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L106631)
+- [`document.xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L106631)
 
   **Call shape [`xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L106631):**
 
   ```lm2
-  document\xml\libxml2\xmlMemShow(input_fp input_nr)
+  document.xml\libxml2\xmlMemShow(input_fp input_nr)
   ```
 
   **C implementation:** [xmlmemory.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-334)
@@ -1438,7 +1438,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L114865)
+- [`document.xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L114865)
 
   These are specific to the XML debug memory wrapper.
 
@@ -1447,7 +1447,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L114865):**
 
   ```lm2
-  document\xml\libxml2\xmlMemSize(input_ptr)
+  document.xml\libxml2\xmlMemSize(input_ptr)
   ```
 
   <a id="worked-capi_537591d3550a8c0a"></a>
@@ -1456,7 +1456,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   Compare the result of `xmlMemSize` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t document\xml\libxml2\xmlMemSize(ptr)
+  measured :size_t document.xml\libxml2\xmlMemSize(ptr)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1472,12 +1472,12 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L105939)
+- [`document.xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L105939)
 
   **Call shape [`xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L105939):**
 
   ```lm2
-  document\xml\libxml2\xmlMemStrdupLoc(input_str input_file input_line)
+  document.xml\libxml2\xmlMemStrdupLoc(input_str input_file input_line)
   ```
 
   **C implementation:** [xmlmemory.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-222)
@@ -1490,7 +1490,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L114454)
+- [`document.xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L114454)
 
   Provides the amount of memory currently allocated
 
@@ -1499,7 +1499,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L114454):**
 
   ```lm2
-  document\xml\libxml2\xmlMemUsed()
+  document.xml\libxml2\xmlMemUsed()
   ```
 
   **C implementation:** [xmlmemory.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-289)
@@ -1512,7 +1512,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L105622)
+- [`document.xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L105622)
 
   a strdup() equivalent, with logging of the allocation info.
 
@@ -1521,7 +1521,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L105622):**
 
   ```lm2
-  document\xml\libxml2\xmlMemoryStrdup(input_str)
+  document.xml\libxml2\xmlMemoryStrdup(input_str)
   ```
 
   **C implementation:** [xmlmemory.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-235)
@@ -1534,7 +1534,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L116182)
+- [`document.xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L116182)
 
   The free operations free the data associated to the module but does not unload the associated shared library which may still be in use.
 
@@ -1543,7 +1543,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L116182):**
 
   ```lm2
-  document\xml\libxml2\xmlModuleFree(input_module)
+  document.xml\libxml2\xmlModuleFree(input_module)
   ```
 
   <details>
@@ -1563,12 +1563,12 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L107294)
+- [`document.xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L107294)
 
   **Call shape [`xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L107294):**
 
   ```lm2
-  document\xml\libxml2\xmlReallocLoc(input_ptr input_size input_file input_line)
+  document.xml\libxml2\xmlReallocLoc(input_ptr input_size input_file input_line)
   ```
 
   **C implementation:** [xmlmemory.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-128)
@@ -1588,7 +1588,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 | `ctx` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `handler`, `ctx`, `err`, `module`, `data`, `channel`, `from`, `to` | An error, copy/result location and diagnostic handler with user state. Module identifies a loaded module for support operations. |
 
-- [`document\xml\xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L107922)
+- [`document.xml\xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L107922)
 
   Copy an error.
 
@@ -1597,7 +1597,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L107922):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyError(input_from input_to)
+  document.xml\libxml2\xmlCopyError(input_from input_to)
   ```
 
   **C implementation:** [error.c:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=en#line-990)
@@ -1610,14 +1610,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L107936)
+- [`document.xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L107936)
 
   Report a formatted error to a printf-like callback.
 
   **Call shape [`xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L107936):**
 
   ```lm2
-  document\xml\libxml2\xmlFormatError(input_err input_channel input_data)
+  document.xml\libxml2\xmlFormatError(input_err input_channel input_data)
   ```
 
   <details>
@@ -1640,7 +1640,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L114508)
+- [`document.xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L114508)
 
   Extended error information routines
 
@@ -1649,7 +1649,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L114508):**
 
   ```lm2
-  document\xml\libxml2\xmlGetLastError()
+  document.xml\libxml2\xmlGetLastError()
   ```
 
   <a id="worked-capi_d784b11b457f2f3d"></a>
@@ -1658,7 +1658,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   Save the address returned by `xmlGetLastError` and check it before accessing the data.
 
   ```lm2
-  const: address :@document\xml\libxml2\xmlError document\xml\libxml2\xmlGetLastError()
+  const: address :@document.xml\libxml2\xmlError document.xml\libxml2\xmlGetLastError()
   hasAddress :int (address != 0)
   ```
 
@@ -1681,7 +1681,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L114328)
+- [`document.xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L114328)
 
   Initializer
 
@@ -1690,7 +1690,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L114328):**
 
   ```lm2
-  document\xml\libxml2\xmlInitializeDict()
+  document.xml\libxml2\xmlInitializeDict()
   ```
 
   <details>
@@ -1710,7 +1710,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L116174)
+- [`document.xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L116174)
 
   The close operations unload the associated module and free the data associated to the module.
 
@@ -1720,7 +1720,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L116174):**
 
   ```lm2
-  document\xml\libxml2\xmlModuleClose(input_module)
+  document.xml\libxml2\xmlModuleClose(input_module)
   ```
 
   <details>
@@ -1740,12 +1740,12 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L106084)
+- [`document.xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L106084)
 
   **Call shape [`xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L106084):**
 
   ```lm2
-  document\xml\libxml2\xmlModuleOpen(input_filename input_options)
+  document.xml\libxml2\xmlModuleOpen(input_filename input_options)
   ```
 
   **C implementation:** [xmlmodule.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=en#line-60)
@@ -1758,7 +1758,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L110519)
+- [`document.xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L110519)
 
   Lookup for a symbol address in the given module
 
@@ -1767,7 +1767,7 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   **Call shape [`xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L110519):**
 
   ```lm2
-  document\xml\libxml2\xmlModuleSymbol(input_module input_name input_result)
+  document.xml\libxml2\xmlModuleSymbol(input_module input_name input_result)
   ```
 
   <details>
@@ -1792,14 +1792,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L116019)
+- [`document.xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L116019)
 
   Reset the error to success.
 
   **Call shape [`xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L116019):**
 
   ```lm2
-  document\xml\libxml2\xmlResetError(input_err)
+  document.xml\libxml2\xmlResetError(input_err)
   ```
 
   **C implementation:** [error.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=en#line-950)
@@ -1812,14 +1812,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L114651)
+- [`document.xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L114651)
 
   Reset the last error to success.
 
   **Call shape [`xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L114651):**
 
   ```lm2
-  document\xml\libxml2\xmlResetLastError()
+  document.xml\libxml2\xmlResetLastError()
   ```
 
   **C implementation:** [error.c:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=en#line-974)
@@ -1832,14 +1832,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107332)
+- [`document.xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107332)
 
   Thread-local variable containing user data for the structured error handler.
 
   **Call shape [`xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107332):**
 
   ```lm2
-  document\xml\libxml2\xmlSetGenericErrorFunc(input_ctx input_handler)
+  document.xml\libxml2\xmlSetGenericErrorFunc(input_ctx input_handler)
   ```
 
   <details>
@@ -1883,14 +1883,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107356)
+- [`document.xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107356)
 
   Set the thread-local "structured" handler and context for error messages.
 
   **Call shape [`xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107356):**
 
   ```lm2
-  document\xml\libxml2\xmlSetStructuredErrorFunc(input_ctx input_handler)
+  document.xml\libxml2\xmlSetStructuredErrorFunc(input_ctx input_handler)
   ```
 
   <details>
@@ -1938,14 +1938,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107321)
+- [`document.xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107321)
 
   Set per-thread default value.
 
   **Call shape [`xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107321):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefSetGenericErrorFunc(input_ctx input_handler)
+  document.xml\libxml2\xmlThrDefSetGenericErrorFunc(input_ctx input_handler)
   ```
 
   <details>
@@ -1965,14 +1965,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107345)
+- [`document.xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107345)
 
   Set per-thread default value.
 
   **Call shape [`xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107345):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefSetStructuredErrorFunc(input_ctx input_handler)
+  document.xml\libxml2\xmlThrDefSetStructuredErrorFunc(input_ctx input_handler)
   ```
 
   <details>

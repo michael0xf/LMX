@@ -33,12 +33,12 @@
 | `arg3` (`timer`), `arg4` (`delay`), `arg5` (`clicked`) | Hover-проверки читают и обновляют timer в секундах; delay — требуемая задержка. Clicked хранит факт нажатия и сбрасывается при движении. |
 | `result`, `pad_x`, `pad_y`, `arg5` (`direction`) | Triangle_from_direction записывает три вершины в result, используя заданное направление и отступы внутри r. |
 
-- [`ui\mu_draw_box`](../../docs/core_catalog/bindings/ui.lm2#L467)
+- [`ui.mu_draw_box`](../../docs/core_catalog/bindings/ui.lm2#L467)
 
   **Форма вызова [`mu_draw_box`](../../docs/core_catalog/bindings/ui.lm2#L467):**
 
   ```lm2
-  ui\microui\mu_draw_box(input_ctx input_rect input_color)
+  ui.microui\mu_draw_box(input_ctx input_rect input_color)
   ```
 
   **Реализация C:** [microui.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-477)
@@ -51,12 +51,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_draw_rect`](../../docs/core_catalog/bindings/ui.lm2#L474)
+- [`ui.mu_draw_rect`](../../docs/core_catalog/bindings/ui.lm2#L474)
 
   **Форма вызова [`mu_draw_rect`](../../docs/core_catalog/bindings/ui.lm2#L474):**
 
   ```lm2
-  ui\microui\mu_draw_rect(input_ctx input_rect input_color)
+  ui.microui\mu_draw_rect(input_ctx input_rect input_color)
   ```
 
   **Реализация C:** [microui.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-466)
@@ -69,12 +69,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_rect`](../../docs/core_catalog/bindings/ui.lm2#L43)
+- [`ui.mu_rect`](../../docs/core_catalog/bindings/ui.lm2#L43)
 
   **Форма вызова [`mu_rect`](../../docs/core_catalog/bindings/ui.lm2#L43):**
 
   ```lm2
-  ui\microui\mu_rect(input_x input_y input_w input_h)
+  ui.microui\mu_rect(input_x input_y input_w input_h)
   ```
 
   **Реализация C:** [microui.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-83)
@@ -87,12 +87,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_fill_circle`](../../docs/core_catalog/bindings/ui.lm2#L6760)
+- [`ui.nk_draw_list_fill_circle`](../../docs/core_catalog/bindings/ui.lm2#L6760)
 
   **Форма вызова [`nk_draw_list_fill_circle`](../../docs/core_catalog/bindings/ui.lm2#L6760):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_fill_circle(input_arg1 input_center input_radius input_col input_segs)
+  ui.nuklear\nk_draw_list_fill_circle(input_arg1 input_center input_radius input_col input_segs)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10890) · [LMX adapter: ui.lm2:6747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6747)
@@ -105,12 +105,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_fill_poly_convex`](../../docs/core_catalog/bindings/ui.lm2#L6575)
+- [`ui.nk_draw_list_fill_poly_convex`](../../docs/core_catalog/bindings/ui.lm2#L6575)
 
   **Форма вызова [`nk_draw_list_fill_poly_convex`](../../docs/core_catalog/bindings/ui.lm2#L6575):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_fill_poly_convex(input_arg1 input_points input_count input_arg4 input_arg5)
+  ui.nuklear\nk_draw_list_fill_poly_convex(input_arg1 input_points input_count input_arg4 input_arg5)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10506) · [LMX adapter: ui.lm2:6561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6561)
@@ -123,14 +123,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_fill_rect`](../../docs/core_catalog/bindings/ui.lm2#L6661)
+- [`ui.nk_draw_list_fill_rect`](../../docs/core_catalog/bindings/ui.lm2#L6661)
 
   заполнить
 
   **Форма вызова [`nk_draw_list_fill_rect`](../../docs/core_catalog/bindings/ui.lm2#L6661):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_fill_rect(input_arg1 input_rect input_arg3 input_rounding)
+  ui.nuklear\nk_draw_list_fill_rect(input_arg1 input_rect input_arg3 input_rounding)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10805) · [LMX adapter: ui.lm2:6649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6649)
@@ -143,12 +143,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_fill_triangle`](../../docs/core_catalog/bindings/ui.lm2#L6811)
+- [`ui.nk_draw_list_fill_triangle`](../../docs/core_catalog/bindings/ui.lm2#L6811)
 
   **Форма вызова [`nk_draw_list_fill_triangle`](../../docs/core_catalog/bindings/ui.lm2#L6811):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_fill_triangle(input_arg1 input_a input_b input_c input_arg5)
+  ui.nuklear\nk_draw_list_fill_triangle(input_arg1 input_a input_b input_c input_arg5)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10868) · [LMX adapter: ui.lm2:6800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6800)
@@ -161,7 +161,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_fill_circle`](../../docs/core_catalog/bindings/ui.lm2#L2761)
+- [`ui.nk_fill_circle`](../../docs/core_catalog/bindings/ui.lm2#L2761)
 
   **Фрагмент исходного примера:**
 
@@ -186,7 +186,7 @@
   **Форма вызова [`nk_fill_circle`](../../docs/core_catalog/bindings/ui.lm2#L2761):**
 
   ```lm2
-  ui\nuklear\nk_fill_circle(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_fill_circle(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9516) · [LMX adapter: ui.lm2:2752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2752)
@@ -199,7 +199,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_fill_polygon`](../../docs/core_catalog/bindings/ui.lm2#L2499)
+- [`ui.nk_fill_polygon`](../../docs/core_catalog/bindings/ui.lm2#L2499)
 
   **Фрагмент исходного примера:**
 
@@ -224,7 +224,7 @@
   **Форма вызова [`nk_fill_polygon`](../../docs/core_catalog/bindings/ui.lm2#L2499):**
 
   ```lm2
-  ui\nuklear\nk_fill_polygon(input_arg1 input_points input_point_count input_arg4)
+  ui.nuklear\nk_fill_polygon(input_arg1 input_points input_point_count input_arg4)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9646) · [LMX adapter: ui.lm2:2488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2488)
@@ -237,7 +237,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_fill_rect`](../../docs/core_catalog/bindings/ui.lm2#L2697)
+- [`ui.nk_fill_rect`](../../docs/core_catalog/bindings/ui.lm2#L2697)
 
   заполненные оттенки
 
@@ -264,7 +264,7 @@
   **Форма вызова [`nk_fill_rect`](../../docs/core_catalog/bindings/ui.lm2#L2697):**
 
   ```lm2
-  ui\nuklear\nk_fill_rect(input_arg1 input_arg2 input_rounding input_arg4)
+  ui.nuklear\nk_fill_rect(input_arg1 input_arg2 input_rounding input_arg4)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9445) · [LMX adapter: ui.lm2:2685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2685)
@@ -277,7 +277,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_fill_triangle`](../../docs/core_catalog/bindings/ui.lm2#L2578)
+- [`ui.nk_fill_triangle`](../../docs/core_catalog/bindings/ui.lm2#L2578)
 
   **Фрагмент исходного примера:**
 
@@ -302,7 +302,7 @@
   **Форма вызова [`nk_fill_triangle`](../../docs/core_catalog/bindings/ui.lm2#L2578):**
 
   ```lm2
-  ui\nuklear\nk_fill_triangle(input_arg1 input_x0 input_y0 input_x1 input_y1 input_x2 input_y2 input_arg8)
+  ui.nuklear\nk_fill_triangle(input_arg1 input_x0 input_y0 input_x1 input_y1 input_x2 input_y2 input_arg8)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9598) · [LMX adapter: ui.lm2:2564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2564)
@@ -315,12 +315,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_get_null_rect`](../../docs/core_catalog/bindings/ui.lm2#L7495)
+- [`ui.nk_get_null_rect`](../../docs/core_catalog/bindings/ui.lm2#L7495)
 
   **Форма вызова [`nk_get_null_rect`](../../docs/core_catalog/bindings/ui.lm2#L7495):**
 
   ```lm2
-  ui\nuklear\nk_get_null_rect()
+  ui.nuklear\nk_get_null_rect()
   ```
 
   **Реализация в заголовке:** [nuklear.h:6718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6718) · [LMX adapter: ui.lm2:7490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7490)
@@ -333,12 +333,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_any_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2046)
+- [`ui.nk_input_any_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2046)
 
   **Форма вызова [`nk_input_any_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2046):**
 
   ```lm2
-  ui\nuklear\nk_input_any_mouse_click_in_rect(input_arg1 input_arg2)
+  ui.nuklear\nk_input_any_mouse_click_in_rect(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18487) · [LMX adapter: ui.lm2:2038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
@@ -351,7 +351,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_has_mouse_click_down_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L1990)
+- [`ui.nk_input_has_mouse_click_down_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L1990)
 
   **Фрагмент исходного примера:**
 
@@ -376,7 +376,7 @@
   **Форма вызова [`nk_input_has_mouse_click_down_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L1990):**
 
   ```lm2
-  ui\nuklear\nk_input_has_mouse_click_down_in_rect(input_arg1 input_arg2 input_arg3 input_down)
+  ui.nuklear\nk_input_has_mouse_click_down_in_rect(input_arg1 input_arg2 input_arg3 input_down)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18458) · [LMX adapter: ui.lm2:1978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1978)
@@ -389,12 +389,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_has_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L1957)
+- [`ui.nk_input_has_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L1957)
 
   **Форма вызова [`nk_input_has_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L1957):**
 
   ```lm2
-  ui\nuklear\nk_input_has_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_input_has_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18431) · [LMX adapter: ui.lm2:1939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
@@ -407,12 +407,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_mouse_click_down_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2006)
+- [`ui.nk_input_is_mouse_click_down_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2006)
 
   **Форма вызова [`nk_input_is_mouse_click_down_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L2006):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_click_down_in_rect(input_i input_id input_b input_down)
+  ui.nuklear\nk_input_is_mouse_click_down_in_rect(input_i input_id input_b input_down)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18477) · [LMX adapter: ui.lm2:1994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1994)
@@ -425,12 +425,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L1965)
+- [`ui.nk_input_is_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L1965)
 
   **Форма вызова [`nk_input_is_mouse_click_in_rect`](../../docs/core_catalog/bindings/ui.lm2#L1965):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_input_is_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18467) · [LMX adapter: ui.lm2:1939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
@@ -443,12 +443,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_mouse_hovering_delay_rect`](../../docs/core_catalog/bindings/ui.lm2#L1774)
+- [`ui.nk_input_is_mouse_hovering_delay_rect`](../../docs/core_catalog/bindings/ui.lm2#L1774)
 
   **Форма вызова [`nk_input_is_mouse_hovering_delay_rect`](../../docs/core_catalog/bindings/ui.lm2#L1774):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_hovering_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
+  ui.nuklear\nk_input_is_mouse_hovering_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18528) · [LMX adapter: ui.lm2:1763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763)
@@ -461,7 +461,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_mouse_hovering_rect`](../../docs/core_catalog/bindings/ui.lm2#L2053)
+- [`ui.nk_input_is_mouse_hovering_rect`](../../docs/core_catalog/bindings/ui.lm2#L2053)
 
   **Фрагмент исходного примера:**
 
@@ -486,7 +486,7 @@
   **Форма вызова [`nk_input_is_mouse_hovering_rect`](../../docs/core_catalog/bindings/ui.lm2#L2053):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_hovering_rect(input_arg1 input_arg2)
+  ui.nuklear\nk_input_is_mouse_hovering_rect(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18495) · [LMX adapter: ui.lm2:2038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
@@ -499,12 +499,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_mouse_hovering_still_delay_clicked_rect`](../../docs/core_catalog/bindings/ui.lm2#L1801)
+- [`ui.nk_input_is_mouse_hovering_still_delay_clicked_rect`](../../docs/core_catalog/bindings/ui.lm2#L1801)
 
   **Форма вызова [`nk_input_is_mouse_hovering_still_delay_clicked_rect`](../../docs/core_catalog/bindings/ui.lm2#L1801):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_hovering_still_delay_clicked_rect(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  ui.nuklear\nk_input_is_mouse_hovering_still_delay_clicked_rect(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18602) · [LMX adapter: ui.lm2:1787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1787)
@@ -517,7 +517,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_mouse_hovering_still_delay_rect`](../../docs/core_catalog/bindings/ui.lm2#L1782)
+- [`ui.nk_input_is_mouse_hovering_still_delay_rect`](../../docs/core_catalog/bindings/ui.lm2#L1782)
 
   **Фрагмент исходного примера:**
 
@@ -542,7 +542,7 @@
   **Форма вызова [`nk_input_is_mouse_hovering_still_delay_rect`](../../docs/core_catalog/bindings/ui.lm2#L1782):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_hovering_still_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
+  ui.nuklear\nk_input_is_mouse_hovering_still_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18561) · [LMX adapter: ui.lm2:1763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763)
@@ -555,12 +555,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_mouse_hovering_still_rect`](../../docs/core_catalog/bindings/ui.lm2#L2060)
+- [`ui.nk_input_is_mouse_hovering_still_rect`](../../docs/core_catalog/bindings/ui.lm2#L2060)
 
   **Форма вызова [`nk_input_is_mouse_hovering_still_rect`](../../docs/core_catalog/bindings/ui.lm2#L2060):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_hovering_still_rect(input_arg1 input_arg2)
+  ui.nuklear\nk_input_is_mouse_hovering_still_rect(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18507) · [LMX adapter: ui.lm2:2038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
@@ -573,7 +573,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_is_mouse_prev_hovering_rect`](../../docs/core_catalog/bindings/ui.lm2#L2067)
+- [`ui.nk_input_is_mouse_prev_hovering_rect`](../../docs/core_catalog/bindings/ui.lm2#L2067)
 
   **Фрагмент исходного примера:**
 
@@ -598,7 +598,7 @@
   **Форма вызова [`nk_input_is_mouse_prev_hovering_rect`](../../docs/core_catalog/bindings/ui.lm2#L2067):**
 
   ```lm2
-  ui\nuklear\nk_input_is_mouse_prev_hovering_rect(input_arg1 input_arg2)
+  ui.nuklear\nk_input_is_mouse_prev_hovering_rect(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18634) · [LMX adapter: ui.lm2:2038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
@@ -611,7 +611,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_space_rect_to_local`](../../docs/core_catalog/bindings/ui.lm2#L1748)
+- [`ui.nk_layout_space_rect_to_local`](../../docs/core_catalog/bindings/ui.lm2#L1748)
 
   # # nk_layout_space_rect_to_local Преобразует прямоугольник из пространства макета в пространство экрана ```c struct nk_rect nk_layout_space_rect_to_local(struct nk_context*, struct nk_rect); ```
 
@@ -640,7 +640,7 @@
   **Форма вызова [`nk_layout_space_rect_to_local`](../../docs/core_catalog/bindings/ui.lm2#L1748):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
+  ui.nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
   ```
 
   <details>
@@ -661,7 +661,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_layout_space_rect_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L1758)
+- [`ui.nk_layout_space_rect_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L1758)
 
   # # nk_layout_space_rect_to_screen Преобразует прямоугольник из пространства экрана в пространство макета ```c struct nk_rect nk_layout_space_rect_to_screen(struct nk_context*, struct nk_rect); ```
 
@@ -690,7 +690,7 @@
   **Форма вызова [`nk_layout_space_rect_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L1758):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
+  ui.nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
   ```
 
   <details>
@@ -711,7 +711,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_rect`](../../docs/core_catalog/bindings/ui.lm2#L1172)
+- [`ui.nk_rect`](../../docs/core_catalog/bindings/ui.lm2#L1172)
 
   **Фрагмент исходного примера:**
 
@@ -735,7 +735,7 @@
   **Форма вызова [`nk_rect`](../../docs/core_catalog/bindings/ui.lm2#L1172):**
 
   ```lm2
-  ui\nuklear\nk_rect(input_x input_y input_w input_h)
+  ui.nuklear\nk_rect(input_x input_y input_w input_h)
   ```
 
   **Реализация в заголовке:** [nuklear.h:6723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6723) · [LMX adapter: ui.lm2:1164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1164)
@@ -748,12 +748,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_rect_pos`](../../docs/core_catalog/bindings/ui.lm2#L8390)
+- [`ui.nk_rect_pos`](../../docs/core_catalog/bindings/ui.lm2#L8390)
 
   **Форма вызова [`nk_rect_pos`](../../docs/core_catalog/bindings/ui.lm2#L8390):**
 
   ```lm2
-  ui\nuklear\nk_rect_pos(input_arg1)
+  ui.nuklear\nk_rect_pos(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:6756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6756) · [LMX adapter: ui.lm2:8385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8385)
@@ -766,12 +766,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_rect_size`](../../docs/core_catalog/bindings/ui.lm2#L8395)
+- [`ui.nk_rect_size`](../../docs/core_catalog/bindings/ui.lm2#L8395)
 
   **Форма вызова [`nk_rect_size`](../../docs/core_catalog/bindings/ui.lm2#L8395):**
 
   ```lm2
-  ui\nuklear\nk_rect_size(input_arg1)
+  ui.nuklear\nk_rect_size(input_arg1)
   ```
 
   <a id="worked-capi_95bf46e65626fbac"></a>
@@ -781,10 +781,10 @@
 
   ```lm2
   ReadNkRectSize:
-      inputStructNkRect1 :ui\nuklear\struct_nk_rect
-      return: ui\nuklear\struct_nk_vec2
+      inputStructNkRect1 :ui.nuklear\struct_nk_rect
+      return: ui.nuklear\struct_nk_vec2
       run:
-          return: ui\nuklear\nk_rect_size(inputStructNkRect1)
+          return: ui.nuklear\nk_rect_size(inputStructNkRect1)
   ```
 
   При вызове `run` получим значение типа `struct_nk_vec2`. Его можно передать следующему методу с таким же типом входа.
@@ -799,12 +799,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_recta`](../../docs/core_catalog/bindings/ui.lm2#L8406)
+- [`ui.nk_recta`](../../docs/core_catalog/bindings/ui.lm2#L8406)
 
   **Форма вызова [`nk_recta`](../../docs/core_catalog/bindings/ui.lm2#L8406):**
 
   ```lm2
-  ui\nuklear\nk_recta(input_pos input_size)
+  ui.nuklear\nk_recta(input_pos input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:6741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6741) · [LMX adapter: ui.lm2:8400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8400)
@@ -817,12 +817,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_recti`](../../docs/core_catalog/bindings/ui.lm2#L1259)
+- [`ui.nk_recti`](../../docs/core_catalog/bindings/ui.lm2#L1259)
 
   **Форма вызова [`nk_recti`](../../docs/core_catalog/bindings/ui.lm2#L1259):**
 
   ```lm2
-  ui\nuklear\nk_recti(input_x input_y input_w input_h)
+  ui.nuklear\nk_recti(input_x input_y input_w input_h)
   ```
 
   **Реализация в заголовке:** [nuklear.h:6731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6731) · [LMX adapter: ui.lm2:1251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1251)
@@ -835,12 +835,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_rectiv`](../../docs/core_catalog/bindings/ui.lm2#L1072)
+- [`ui.nk_rectiv`](../../docs/core_catalog/bindings/ui.lm2#L1072)
 
   **Форма вызова [`nk_rectiv`](../../docs/core_catalog/bindings/ui.lm2#L1072):**
 
   ```lm2
-  ui\nuklear\nk_rectiv(input_xywh)
+  ui.nuklear\nk_rectiv(input_xywh)
   ```
 
   **Реализация в заголовке:** [nuklear.h:6751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6751) · [LMX adapter: ui.lm2:1067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1067)
@@ -853,12 +853,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_rectv`](../../docs/core_catalog/bindings/ui.lm2#L1017)
+- [`ui.nk_rectv`](../../docs/core_catalog/bindings/ui.lm2#L1017)
 
   **Форма вызова [`nk_rectv`](../../docs/core_catalog/bindings/ui.lm2#L1017):**
 
   ```lm2
-  ui\nuklear\nk_rectv(input_xywh)
+  ui.nuklear\nk_rectv(input_xywh)
   ```
 
   **Реализация в заголовке:** [nuklear.h:6746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6746) · [LMX adapter: ui.lm2:1012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1012)
@@ -871,12 +871,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_triangle_from_direction`](../../docs/core_catalog/bindings/ui.lm2#L7430)
+- [`ui.nk_triangle_from_direction`](../../docs/core_catalog/bindings/ui.lm2#L7430)
 
   **Форма вызова [`nk_triangle_from_direction`](../../docs/core_catalog/bindings/ui.lm2#L7430):**
 
   ```lm2
-  ui\nuklear\nk_triangle_from_direction(input_result input_r input_pad_x input_pad_y input_arg5)
+  ui.nuklear\nk_triangle_from_direction(input_result input_r input_pad_x input_pad_y input_arg5)
   ```
 
   **Реализация в заголовке:** [nuklear.h:6831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6831) · [LMX adapter: ui.lm2:7419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7419)
@@ -901,12 +901,12 @@
 | `userdata`, `arg3` (`cb`), `usr` | Push_userdata сохраняет handle в командах списка. Push_custom добавляет обработчик cb, который при отрисовке получает usr. |
 | `id`, `rect`, `colorid`, `opt`, `color`, `arg2` (`r`), `rounding` | ID выбирает элемент или значок, rect/r — его область. Colorid выбирает цвет стиля Microui, color задаёт цвет напрямую; opt — параметры, rounding у rule — скругление концов. |
 
-- [`ui\mu_draw_control_frame`](../../docs/core_catalog/bindings/ui.lm2#L402)
+- [`ui.mu_draw_control_frame`](../../docs/core_catalog/bindings/ui.lm2#L402)
 
   **Форма вызова [`mu_draw_control_frame`](../../docs/core_catalog/bindings/ui.lm2#L402):**
 
   ```lm2
-  ui\microui\mu_draw_control_frame(input_ctx input_id input_rect input_colorid input_opt)
+  ui.microui\mu_draw_control_frame(input_ctx input_id input_rect input_colorid input_opt)
   ```
 
   **Реализация C:** [microui.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-643)
@@ -919,12 +919,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_draw_icon`](../../docs/core_catalog/bindings/ui.lm2#L341)
+- [`ui.mu_draw_icon`](../../docs/core_catalog/bindings/ui.lm2#L341)
 
   **Форма вызова [`mu_draw_icon`](../../docs/core_catalog/bindings/ui.lm2#L341):**
 
   ```lm2
-  ui\microui\mu_draw_icon(input_ctx input_id input_rect input_color)
+  ui.microui\mu_draw_icon(input_ctx input_id input_rect input_color)
   ```
 
   **Реализация C:** [microui.c:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-507)
@@ -937,7 +937,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk__draw_begin`](../../docs/core_catalog/bindings/ui.lm2#L1694)
+- [`ui.nk__draw_begin`](../../docs/core_catalog/bindings/ui.lm2#L1694)
 
   Возвращает iterator command buffer рисования vertex для перебора command buffer рисования vertex.
 
@@ -946,7 +946,7 @@
   **Форма вызова [`nk__draw_begin`](../../docs/core_catalog/bindings/ui.lm2#L1694):**
 
   ```lm2
-  ui\nuklear\nk__draw_begin(input_arg1 input_arg2)
+  ui.nuklear\nk__draw_begin(input_arg1 input_arg2)
   ```
 
   <details>
@@ -968,7 +968,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk__draw_end`](../../docs/core_catalog/bindings/ui.lm2#L1707)
+- [`ui.nk__draw_end`](../../docs/core_catalog/bindings/ui.lm2#L1707)
 
   # # nk__draw_end
 
@@ -984,7 +984,7 @@
   **Форма вызова [`nk__draw_end`](../../docs/core_catalog/bindings/ui.lm2#L1707):**
 
   ```lm2
-  ui\nuklear\nk__draw_end(input_arg1 input_arg2)
+  ui.nuklear\nk__draw_end(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:11179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11179) · [LMX adapter: ui.lm2:1683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683)
@@ -997,14 +997,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk__draw_list_begin`](../../docs/core_catalog/bindings/ui.lm2#L1879)
+- [`ui.nk__draw_list_begin`](../../docs/core_catalog/bindings/ui.lm2#L1879)
 
   рисунок
 
   **Форма вызова [`nk__draw_list_begin`](../../docs/core_catalog/bindings/ui.lm2#L1879):**
 
   ```lm2
-  ui\nuklear\nk__draw_list_begin(input_arg1 input_arg2)
+  ui.nuklear\nk__draw_list_begin(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9903) · [LMX adapter: ui.lm2:1869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869)
@@ -1017,12 +1017,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk__draw_list_end`](../../docs/core_catalog/bindings/ui.lm2#L1887)
+- [`ui.nk__draw_list_end`](../../docs/core_catalog/bindings/ui.lm2#L1887)
 
   **Форма вызова [`nk__draw_list_end`](../../docs/core_catalog/bindings/ui.lm2#L1887):**
 
   ```lm2
-  ui\nuklear\nk__draw_list_end(input_arg1 input_arg2)
+  ui.nuklear\nk__draw_list_end(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9919) · [LMX adapter: ui.lm2:1869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869)
@@ -1035,12 +1035,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk__draw_list_next`](../../docs/core_catalog/bindings/ui.lm2#L1864)
+- [`ui.nk__draw_list_next`](../../docs/core_catalog/bindings/ui.lm2#L1864)
 
   **Форма вызова [`nk__draw_list_next`](../../docs/core_catalog/bindings/ui.lm2#L1864):**
 
   ```lm2
-  ui\nuklear\nk__draw_list_next(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk__draw_list_next(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9939) · [LMX adapter: ui.lm2:1852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1852)
@@ -1053,7 +1053,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk__draw_next`](../../docs/core_catalog/bindings/ui.lm2#L1847)
+- [`ui.nk__draw_next`](../../docs/core_catalog/bindings/ui.lm2#L1847)
 
   # # nk__draw_next Увеличивает iterator buffer команды рисования vertex.
 
@@ -1062,7 +1062,7 @@
   **Форма вызова [`nk__draw_next`](../../docs/core_catalog/bindings/ui.lm2#L1847):**
 
   ```lm2
-  ui\nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -1087,14 +1087,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_init`](../../docs/core_catalog/bindings/ui.lm2#L8186)
+- [`ui.nk_draw_list_init`](../../docs/core_catalog/bindings/ui.lm2#L8186)
 
   нарисовать список
 
   **Форма вызова [`nk_draw_list_init`](../../docs/core_catalog/bindings/ui.lm2#L8186):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_init(input_arg1)
+  ui.nuklear\nk_draw_list_init(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9862) · [LMX adapter: ui.lm2:8180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8180)
@@ -1107,12 +1107,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_push_userdata`](../../docs/core_catalog/bindings/ui.lm2#L6510)
+- [`ui.nk_draw_list_push_userdata`](../../docs/core_catalog/bindings/ui.lm2#L6510)
 
   **Форма вызова [`nk_draw_list_push_userdata`](../../docs/core_catalog/bindings/ui.lm2#L6510):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_push_userdata(input_arg1 input_userdata)
+  ui.nuklear\nk_draw_list_push_userdata(input_arg1 input_userdata)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10064) · [LMX adapter: ui.lm2:6503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6503)
@@ -1125,12 +1125,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_setup`](../../docs/core_catalog/bindings/ui.lm2#L6533)
+- [`ui.nk_draw_list_setup`](../../docs/core_catalog/bindings/ui.lm2#L6533)
 
   **Форма вызова [`nk_draw_list_setup`](../../docs/core_catalog/bindings/ui.lm2#L6533):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_setup(input_arg1 input_arg2 input_cmds input_vertices input_elements input_line_aa input_shape_aa)
+  ui.nuklear\nk_draw_list_setup(input_arg1 input_arg2 input_cmds input_vertices input_elements input_line_aa input_shape_aa)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9875) · [LMX adapter: ui.lm2:6515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6515)
@@ -1143,12 +1143,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_push_custom`](../../docs/core_catalog/bindings/ui.lm2#L2713)
+- [`ui.nk_push_custom`](../../docs/core_catalog/bindings/ui.lm2#L2713)
 
   **Форма вызова [`nk_push_custom`](../../docs/core_catalog/bindings/ui.lm2#L2713):**
 
   ```lm2
-  ui\nuklear\nk_push_custom(input_arg1 input_arg2 input_arg3 input_usr)
+  ui.nuklear\nk_push_custom(input_arg1 input_arg2 input_arg3 input_usr)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9788) · [LMX adapter: ui.lm2:2702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2702)
@@ -1161,7 +1161,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_rule_horizontal`](../../docs/core_catalog/bindings/ui.lm2#L6161)
+- [`ui.nk_rule_horizontal`](../../docs/core_catalog/bindings/ui.lm2#L6161)
 
   # # nk_window_show_if Линия для визуального разделения. Рисует линию, толщина которой определяется текущей высотой строки. ```c void nk_rule_horizontal(struct nk_context *ctx, struct nk_color color, nk_bool rounding) ```
 
@@ -1188,7 +1188,7 @@
   **Форма вызова [`nk_rule_horizontal`](../../docs/core_catalog/bindings/ui.lm2#L6161):**
 
   ```lm2
-  ui\nuklear\nk_rule_horizontal(input_ctx input_color input_rounding)
+  ui.nuklear\nk_rule_horizontal(input_ctx input_color input_rounding)
   ```
 
   <details>
@@ -1209,7 +1209,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_window_get_canvas`](../../docs/core_catalog/bindings/ui.lm2#L7702)
+- [`ui.nk_window_get_canvas`](../../docs/core_catalog/bindings/ui.lm2#L7702)
 
   # # nk_window_get_canvas
 
@@ -1238,7 +1238,7 @@
   **Форма вызова [`nk_window_get_canvas`](../../docs/core_catalog/bindings/ui.lm2#L7702):**
 
   ```lm2
-  ui\nuklear\nk_window_get_canvas(input_ctx)
+  ui.nuklear\nk_window_get_canvas(input_ctx)
   ```
 
   <a id="worked-capi_11c04f70d2b9ff7c"></a>
@@ -1247,7 +1247,7 @@
   Сохраним адрес, возвращённый `nk_window_get_canvas`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ui\nuklear\struct_nk_command_buffer ui\nuklear\nk_window_get_canvas(ctx)
+  address :@ui.nuklear\struct_nk_command_buffer ui.nuklear\nk_window_get_canvas(ctx)
   hasAddress :int (address != 0)
   ```
 
@@ -1291,12 +1291,12 @@
 | `colorid`, `opt`, `color`, `arg7` (`fg`), `arg6` (`bg`) | Цвет текста и фона; colorid выбирает цвет стиля Microui, opt — параметры размещения control_text. |
 | `arg2` (`symbol`), `alignment` (`align`), `align`, `arg5` (`underline`) | Встроенный символ, выравнивание подписи и вид подчёркивания ссылки. |
 
-- [`ui\mu_draw_control_text`](../../docs/core_catalog/bindings/ui.lm2#L178)
+- [`ui.mu_draw_control_text`](../../docs/core_catalog/bindings/ui.lm2#L178)
 
   **Форма вызова [`mu_draw_control_text`](../../docs/core_catalog/bindings/ui.lm2#L178):**
 
   ```lm2
-  ui\microui\mu_draw_control_text(input_ctx input_str input_rect input_colorid input_opt)
+  ui.microui\mu_draw_control_text(input_ctx input_str input_rect input_colorid input_opt)
   ```
 
   **Реализация C:** [microui.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-652)
@@ -1309,12 +1309,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_draw_text`](../../docs/core_catalog/bindings/ui.lm2#L360)
+- [`ui.mu_draw_text`](../../docs/core_catalog/bindings/ui.lm2#L360)
 
   **Форма вызова [`mu_draw_text`](../../docs/core_catalog/bindings/ui.lm2#L360):**
 
   ```lm2
-  ui\microui\mu_draw_text(input_ctx input_font input_str input_len input_pos input_color)
+  ui.microui\mu_draw_text(input_ctx input_font input_str input_len input_pos input_color)
   ```
 
   **Реализация C:** [microui.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-485)
@@ -1327,12 +1327,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_contextual_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4814)
+- [`ui.nk_contextual_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4814)
 
   **Форма вызова [`nk_contextual_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4814):**
 
   ```lm2
-  ui\nuklear\nk_contextual_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
+  ui.nuklear\nk_contextual_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21898) · [LMX adapter: ui.lm2:4793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793)
@@ -1345,12 +1345,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_contextual_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4736)
+- [`ui.nk_contextual_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4736)
 
   **Форма вызова [`nk_contextual_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4736):**
 
   ```lm2
-  ui\nuklear\nk_contextual_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+  ui.nuklear\nk_contextual_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21868) · [LMX adapter: ui.lm2:4702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
@@ -1363,12 +1363,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_add_text`](../../docs/core_catalog/bindings/ui.lm2#L6556)
+- [`ui.nk_draw_list_add_text`](../../docs/core_catalog/bindings/ui.lm2#L6556)
 
   **Форма вызова [`nk_draw_list_add_text`](../../docs/core_catalog/bindings/ui.lm2#L6556):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_add_text(input_arg1 input_arg2 input_arg3 input_text input_len input_font_height input_arg7)
+  ui.nuklear\nk_draw_list_add_text(input_arg1 input_arg2 input_arg3 input_text input_len input_font_height input_arg7)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10981) · [LMX adapter: ui.lm2:6538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6538)
@@ -1381,12 +1381,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_text`](../../docs/core_catalog/bindings/ui.lm2#L2648)
+- [`ui.nk_draw_text`](../../docs/core_catalog/bindings/ui.lm2#L2648)
 
   **Форма вызова [`nk_draw_text`](../../docs/core_catalog/bindings/ui.lm2#L2648):**
 
   ```lm2
-  ui\nuklear\nk_draw_text(input_arg1 input_arg2 input_text input_len input_arg5 input_arg6 input_arg7)
+  ui.nuklear\nk_draw_text(input_arg1 input_arg2 input_text input_len input_arg5 input_arg6 input_arg7)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9811) · [LMX adapter: ui.lm2:2631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2631)
@@ -1399,12 +1399,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_link_text_hover_underline`](../../docs/core_catalog/bindings/ui.lm2#L3415)
+- [`ui.nk_link_text_hover_underline`](../../docs/core_catalog/bindings/ui.lm2#L3415)
 
   **Форма вызова [`nk_link_text_hover_underline`](../../docs/core_catalog/bindings/ui.lm2#L3415):**
 
   ```lm2
-  ui\nuklear\nk_link_text_hover_underline(input_arg1 input_title input_len input_align)
+  ui.nuklear\nk_link_text_hover_underline(input_arg1 input_title input_len input_align)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24566) · [LMX adapter: ui.lm2:3394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394)
@@ -1417,12 +1417,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_link_text_no_underline`](../../docs/core_catalog/bindings/ui.lm2#L3424)
+- [`ui.nk_link_text_no_underline`](../../docs/core_catalog/bindings/ui.lm2#L3424)
 
   **Форма вызова [`nk_link_text_no_underline`](../../docs/core_catalog/bindings/ui.lm2#L3424):**
 
   ```lm2
-  ui\nuklear\nk_link_text_no_underline(input_arg1 input_title input_len input_align)
+  ui.nuklear\nk_link_text_no_underline(input_arg1 input_title input_len input_align)
   ```
 
   <a id="worked-capi_7c1a3190459d4c0a"></a>
@@ -1432,7 +1432,7 @@
 
   ```lm2
   matches :int 0
-  flag :ui\nuklear\nk_bool ui\nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
+  flag :ui.nuklear\nk_bool ui.nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
   if: flag
       matches += 1
   ```
@@ -1449,12 +1449,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_link_text_underline`](../../docs/core_catalog/bindings/ui.lm2#L3443)
+- [`ui.nk_link_text_underline`](../../docs/core_catalog/bindings/ui.lm2#L3443)
 
   **Форма вызова [`nk_link_text_underline`](../../docs/core_catalog/bindings/ui.lm2#L3443):**
 
   ```lm2
-  ui\nuklear\nk_link_text_underline(input_arg1 input_title input_len input_align input_arg5)
+  ui.nuklear\nk_link_text_underline(input_arg1 input_title input_len input_align input_arg5)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24549) · [LMX adapter: ui.lm2:3429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3429)
@@ -1476,12 +1476,12 @@
 | `ctx` | Контекст, содержащий стек прямоугольников отсечения. Get читает вершину, pop снимает её. |
 | `rect` | Новый входной прямоугольник для push_clip_rect. |
 
-- [`ui\mu_get_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L619)
+- [`ui.mu_get_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L619)
 
   **Форма вызова [`mu_get_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L619):**
 
   ```lm2
-  ui\microui\mu_get_clip_rect(input_ctx)
+  ui.microui\mu_get_clip_rect(input_ctx)
   ```
 
   <a id="worked-capi_461d2d4ceb40b242"></a>
@@ -1491,10 +1491,10 @@
 
   ```lm2
   ReadMuGetClipRect:
-      ctx :@ui\microui\mu_Context
-      return: ui\microui\mu_Rect
+      ctx :@ui.microui\mu_Context
+      return: ui.microui\mu_Rect
       run:
-          return: ui\microui\mu_get_clip_rect(ctx)
+          return: ui.microui\mu_get_clip_rect(ctx)
   ```
 
   При вызове `run` получим значение типа `mu_Rect`. Его можно передать следующему методу с таким же типом входа.
@@ -1509,12 +1509,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_pop_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L686)
+- [`ui.mu_pop_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L686)
 
   **Форма вызова [`mu_pop_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L686):**
 
   ```lm2
-  ui\microui\mu_pop_clip_rect(input_ctx)
+  ui.microui\mu_pop_clip_rect(input_ctx)
   ```
 
   **Реализация C:** [microui.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-255)
@@ -1527,12 +1527,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\mu_push_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L435)
+- [`ui.mu_push_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L435)
 
   **Форма вызова [`mu_push_clip_rect`](../../docs/core_catalog/bindings/ui.lm2#L435):**
 
   ```lm2
-  ui\microui\mu_push_clip_rect(input_ctx input_rect)
+  ui.microui\mu_push_clip_rect(input_ctx input_rect)
   ```
 
   **Реализация C:** [microui.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-249)
@@ -1560,12 +1560,12 @@
 | `title`, `initial_state`, `selected`, `state` | Tree получает заголовок и начальное раскрытие. State/selected, если переданы указателями, читаются и обновляются элементом. |
 | `hash`, `len`, `seed` | Tree вычисляет ID по len входным байтам hash и seed. |
 
-- [`ui\nk_button_image`](../../docs/core_catalog/bindings/ui.lm2#L6233)
+- [`ui.nk_button_image`](../../docs/core_catalog/bindings/ui.lm2#L6233)
 
   **Форма вызова [`nk_button_image`](../../docs/core_catalog/bindings/ui.lm2#L6233):**
 
   ```lm2
-  ui\nuklear\nk_button_image(input_arg1 input_img)
+  ui.nuklear\nk_button_image(input_arg1 input_img)
   ```
 
   <a id="worked-capi_669a3ac3f8f755da"></a>
@@ -1575,7 +1575,7 @@
 
   ```lm2
   matches :int 0
-  flag :ui\nuklear\nk_bool ui\nuklear\nk_button_image(inputStructNkContext1 img)
+  flag :ui.nuklear\nk_bool ui.nuklear\nk_button_image(inputStructNkContext1 img)
   if: flag
       matches += 1
   ```
@@ -1592,12 +1592,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_button_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6401)
+- [`ui.nk_button_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6401)
 
   **Форма вызова [`nk_button_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6401):**
 
   ```lm2
-  ui\nuklear\nk_button_image_label(input_arg1 input_img input_arg3 input_text_alignment)
+  ui.nuklear\nk_button_image_label(input_arg1 input_img input_arg3 input_text_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:25600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25600) · [LMX adapter: ui.lm2:6388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6388)
@@ -1610,12 +1610,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_button_image_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L5801)
+- [`ui.nk_button_image_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L5801)
 
   **Форма вызова [`nk_button_image_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L5801):**
 
   ```lm2
-  ui\nuklear\nk_button_image_label_styled(input_arg1 input_arg2 input_img input_arg4 input_text_alignment)
+  ui.nuklear\nk_button_image_label_styled(input_arg1 input_arg2 input_img input_arg4 input_text_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:25605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25605) · [LMX adapter: ui.lm2:5785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5785)
@@ -1628,12 +1628,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_button_image_styled`](../../docs/core_catalog/bindings/ui.lm2#L5841)
+- [`ui.nk_button_image_styled`](../../docs/core_catalog/bindings/ui.lm2#L5841)
 
   **Форма вызова [`nk_button_image_styled`](../../docs/core_catalog/bindings/ui.lm2#L5841):**
 
   ```lm2
-  ui\nuklear\nk_button_image_styled(input_arg1 input_arg2 input_img)
+  ui.nuklear\nk_button_image_styled(input_arg1 input_arg2 input_img)
   ```
 
   **Реализация в заголовке:** [nuklear.h:25487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25487) · [LMX adapter: ui.lm2:5829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5829)
@@ -1646,12 +1646,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_button_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6302)
+- [`ui.nk_button_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6302)
 
   **Форма вызова [`nk_button_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6302):**
 
   ```lm2
-  ui\nuklear\nk_button_image_text(input_arg1 input_img input_arg3 input_arg4 input_alignment)
+  ui.nuklear\nk_button_image_text(input_arg1 input_img input_arg3 input_arg4 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:25595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25595) · [LMX adapter: ui.lm2:6287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6287)
@@ -1664,12 +1664,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_button_image_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5824)
+- [`ui.nk_button_image_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5824)
 
   **Форма вызова [`nk_button_image_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5824):**
 
   ```lm2
-  ui\nuklear\nk_button_image_text_styled(input_arg1 input_arg2 input_img input_arg4 input_arg5 input_alignment)
+  ui.nuklear\nk_button_image_text_styled(input_arg1 input_arg2 input_img input_arg4 input_arg5 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:25567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25567) · [LMX adapter: ui.lm2:5806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5806)
@@ -1682,7 +1682,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_button_symbol`](../../docs/core_catalog/bindings/ui.lm2#L4697)
+- [`ui.nk_button_symbol`](../../docs/core_catalog/bindings/ui.lm2#L4697)
 
   **Фрагмент исходного примера:**
 
@@ -1707,7 +1707,7 @@
   **Форма вызова [`nk_button_symbol`](../../docs/core_catalog/bindings/ui.lm2#L4697):**
 
   ```lm2
-  ui\nuklear\nk_button_symbol(input_arg1 input_arg2)
+  ui.nuklear\nk_button_symbol(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:25480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25480) · [LMX adapter: ui.lm2:4689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4689)
@@ -1720,7 +1720,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_button_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4839)
+- [`ui.nk_button_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4839)
 
   **Фрагмент исходного примера:**
 
@@ -1745,7 +1745,7 @@
   **Форма вызова [`nk_button_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4839):**
 
   ```lm2
-  ui\nuklear\nk_button_symbol_label(input_arg1 input_arg2 input_arg3 input_text_alignment)
+  ui.nuklear\nk_button_symbol_label(input_arg1 input_arg2 input_arg3 input_text_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:25555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25555) · [LMX adapter: ui.lm2:4827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4827)
@@ -1758,12 +1758,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_button_symbol_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L5764)
+- [`ui.nk_button_symbol_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L5764)
 
   **Форма вызова [`nk_button_symbol_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L5764):**
 
   ```lm2
-  ui\nuklear\nk_button_symbol_label_styled(input_ctx input_style input_symbol input_title input_align)
+  ui.nuklear\nk_button_symbol_label_styled(input_ctx input_style input_symbol input_title input_align)
   ```
 
   **Реализация в заголовке:** [nuklear.h:25560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25560) · [LMX adapter: ui.lm2:5750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5750)
@@ -1776,12 +1776,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_button_symbol_styled`](../../docs/core_catalog/bindings/ui.lm2#L5780)
+- [`ui.nk_button_symbol_styled`](../../docs/core_catalog/bindings/ui.lm2#L5780)
 
   **Форма вызова [`nk_button_symbol_styled`](../../docs/core_catalog/bindings/ui.lm2#L5780):**
 
   ```lm2
-  ui\nuklear\nk_button_symbol_styled(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_button_symbol_styled(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация в заголовке:** [nuklear.h:25455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25455) · [LMX adapter: ui.lm2:5769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5769)
@@ -1794,12 +1794,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_button_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4716)
+- [`ui.nk_button_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4716)
 
   **Форма вызова [`nk_button_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4716):**
 
   ```lm2
-  ui\nuklear\nk_button_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+  ui.nuklear\nk_button_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:25548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25548) · [LMX adapter: ui.lm2:4702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
@@ -1812,12 +1812,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_button_symbol_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5745)
+- [`ui.nk_button_symbol_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5745)
 
   **Форма вызова [`nk_button_symbol_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L5745):**
 
   ```lm2
-  ui\nuklear\nk_button_symbol_text_styled(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_alignment)
+  ui.nuklear\nk_button_symbol_text_styled(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:25520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25520) · [LMX adapter: ui.lm2:5728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5728)
@@ -1830,12 +1830,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_combo_begin_image`](../../docs/core_catalog/bindings/ui.lm2#L6472)
+- [`ui.nk_combo_begin_image`](../../docs/core_catalog/bindings/ui.lm2#L6472)
 
   **Форма вызова [`nk_combo_begin_image`](../../docs/core_catalog/bindings/ui.lm2#L6472):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_image(input_arg1 input_img input_size)
+  ui.nuklear\nk_combo_begin_image(input_arg1 input_img input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:30786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30786) · [LMX adapter: ui.lm2:6461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6461)
@@ -1848,12 +1848,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_combo_begin_image_label`](../../docs/core_catalog/bindings/ui.lm2#L4246)
+- [`ui.nk_combo_begin_image_label`](../../docs/core_catalog/bindings/ui.lm2#L4246)
 
   **Форма вызова [`nk_combo_begin_image_label`](../../docs/core_catalog/bindings/ui.lm2#L4246):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_image_label(input_arg1 input_selected input_arg3 input_size)
+  ui.nuklear\nk_combo_begin_image_label(input_arg1 input_selected input_arg3 input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:30992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30992) · [LMX adapter: ui.lm2:4233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4233)
@@ -1866,12 +1866,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_combo_begin_image_text`](../../docs/core_catalog/bindings/ui.lm2#L3736)
+- [`ui.nk_combo_begin_image_text`](../../docs/core_catalog/bindings/ui.lm2#L3736)
 
   **Форма вызова [`nk_combo_begin_image_text`](../../docs/core_catalog/bindings/ui.lm2#L3736):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_image_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
+  ui.nuklear\nk_combo_begin_image_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:30877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30877) · [LMX adapter: ui.lm2:3721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3721)
@@ -1884,12 +1884,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_combo_begin_symbol`](../../docs/core_catalog/bindings/ui.lm2#L4892)
+- [`ui.nk_combo_begin_symbol`](../../docs/core_catalog/bindings/ui.lm2#L4892)
 
   **Форма вызова [`nk_combo_begin_symbol`](../../docs/core_catalog/bindings/ui.lm2#L4892):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_symbol(input_arg1 input_arg2 input_size)
+  ui.nuklear\nk_combo_begin_symbol(input_arg1 input_arg2 input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:30583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30583) · [LMX adapter: ui.lm2:4882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4882)
@@ -1902,12 +1902,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_combo_begin_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3067)
+- [`ui.nk_combo_begin_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3067)
 
   **Форма вызова [`nk_combo_begin_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3067):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_symbol_label(input_arg1 input_selected input_arg3 input_size)
+  ui.nuklear\nk_combo_begin_symbol_label(input_arg1 input_selected input_arg3 input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:30986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30986) · [LMX adapter: ui.lm2:3055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3055)
@@ -1920,12 +1920,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_combo_begin_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L3208)
+- [`ui.nk_combo_begin_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L3208)
 
   **Форма вызова [`nk_combo_begin_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L3208):**
 
   ```lm2
-  ui\nuklear\nk_combo_begin_symbol_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
+  ui.nuklear\nk_combo_begin_symbol_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:30679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30679) · [LMX adapter: ui.lm2:3194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3194)
@@ -1938,12 +1938,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_combo_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6364)
+- [`ui.nk_combo_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6364)
 
   **Форма вызова [`nk_combo_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6364):**
 
   ```lm2
-  ui\nuklear\nk_combo_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
+  ui.nuklear\nk_combo_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:31014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31014) · [LMX adapter: ui.lm2:6351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351)
@@ -1956,12 +1956,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_combo_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6253)
+- [`ui.nk_combo_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6253)
 
   **Форма вызова [`nk_combo_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6253):**
 
   ```lm2
-  ui\nuklear\nk_combo_item_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+  ui.nuklear\nk_combo_item_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:31008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31008) · [LMX adapter: ui.lm2:6238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6238)
@@ -1974,12 +1974,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_combo_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4805)
+- [`ui.nk_combo_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4805)
 
   **Форма вызова [`nk_combo_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4805):**
 
   ```lm2
-  ui\nuklear\nk_combo_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
+  ui.nuklear\nk_combo_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:31026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31026) · [LMX adapter: ui.lm2:4793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793)
@@ -1992,12 +1992,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_combo_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4726)
+- [`ui.nk_combo_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4726)
 
   **Форма вызова [`nk_combo_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4726):**
 
   ```lm2
-  ui\nuklear\nk_combo_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+  ui.nuklear\nk_combo_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:31020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31020) · [LMX adapter: ui.lm2:4702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
@@ -2010,12 +2010,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_input_has_mouse_click_in_button_rect`](../../docs/core_catalog/bindings/ui.lm2#L1949)
+- [`ui.nk_input_has_mouse_click_in_button_rect`](../../docs/core_catalog/bindings/ui.lm2#L1949)
 
   **Форма вызова [`nk_input_has_mouse_click_in_button_rect`](../../docs/core_catalog/bindings/ui.lm2#L1949):**
 
   ```lm2
-  ui\nuklear\nk_input_has_mouse_click_in_button_rect(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_input_has_mouse_click_in_button_rect(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18442) · [LMX adapter: ui.lm2:1939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
@@ -2028,12 +2028,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_menu_begin_image`](../../docs/core_catalog/bindings/ui.lm2#L4229)
+- [`ui.nk_menu_begin_image`](../../docs/core_catalog/bindings/ui.lm2#L4229)
 
   **Форма вызова [`nk_menu_begin_image`](../../docs/core_catalog/bindings/ui.lm2#L4229):**
 
   ```lm2
-  ui\nuklear\nk_menu_begin_image(input_arg1 input_arg2 input_arg3 input_size)
+  ui.nuklear\nk_menu_begin_image(input_arg1 input_arg2 input_arg3 input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:22093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22093) · [LMX adapter: ui.lm2:4216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4216)
@@ -2046,12 +2046,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_menu_begin_image_label`](../../docs/core_catalog/bindings/ui.lm2#L4031)
+- [`ui.nk_menu_begin_image_label`](../../docs/core_catalog/bindings/ui.lm2#L4031)
 
   **Форма вызова [`nk_menu_begin_image_label`](../../docs/core_catalog/bindings/ui.lm2#L4031):**
 
   ```lm2
-  ui\nuklear\nk_menu_begin_image_label(input_arg1 input_arg2 input_align input_arg4 input_size)
+  ui.nuklear\nk_menu_begin_image_label(input_arg1 input_arg2 input_align input_arg4 input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:22169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22169) · [LMX adapter: ui.lm2:4016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4016)
@@ -2064,12 +2064,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_menu_begin_image_text`](../../docs/core_catalog/bindings/ui.lm2#L3560)
+- [`ui.nk_menu_begin_image_text`](../../docs/core_catalog/bindings/ui.lm2#L3560)
 
   **Форма вызова [`nk_menu_begin_image_text`](../../docs/core_catalog/bindings/ui.lm2#L3560):**
 
   ```lm2
-  ui\nuklear\nk_menu_begin_image_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
+  ui.nuklear\nk_menu_begin_image_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:22143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22143) · [LMX adapter: ui.lm2:3543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3543)
@@ -2082,12 +2082,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_menu_begin_symbol`](../../docs/core_catalog/bindings/ui.lm2#L3051)
+- [`ui.nk_menu_begin_symbol`](../../docs/core_catalog/bindings/ui.lm2#L3051)
 
   **Форма вызова [`nk_menu_begin_symbol`](../../docs/core_catalog/bindings/ui.lm2#L3051):**
 
   ```lm2
-  ui\nuklear\nk_menu_begin_symbol(input_arg1 input_arg2 input_arg3 input_size)
+  ui.nuklear\nk_menu_begin_symbol(input_arg1 input_arg2 input_arg3 input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:22118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22118) · [LMX adapter: ui.lm2:3039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3039)
@@ -2100,12 +2100,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_menu_begin_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3945)
+- [`ui.nk_menu_begin_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3945)
 
   **Форма вызова [`nk_menu_begin_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L3945):**
 
   ```lm2
-  ui\nuklear\nk_menu_begin_symbol_label(input_arg1 input_arg2 input_align input_arg4 input_size)
+  ui.nuklear\nk_menu_begin_symbol_label(input_arg1 input_arg2 input_align input_arg4 input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:22201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22201) · [LMX adapter: ui.lm2:3931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3931)
@@ -2118,12 +2118,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_menu_begin_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L3464)
+- [`ui.nk_menu_begin_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L3464)
 
   **Форма вызова [`nk_menu_begin_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L3464):**
 
   ```lm2
-  ui\nuklear\nk_menu_begin_symbol_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
+  ui.nuklear\nk_menu_begin_symbol_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
   ```
 
   **Реализация в заголовке:** [nuklear.h:22175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22175) · [LMX adapter: ui.lm2:3448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3448)
@@ -2136,12 +2136,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_menu_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6384)
+- [`ui.nk_menu_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6384)
 
   **Форма вызова [`nk_menu_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6384):**
 
   ```lm2
-  ui\nuklear\nk_menu_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
+  ui.nuklear\nk_menu_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:22217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22217) · [LMX adapter: ui.lm2:6351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351)
@@ -2154,12 +2154,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_menu_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6283)
+- [`ui.nk_menu_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6283)
 
   **Форма вызова [`nk_menu_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6283):**
 
   ```lm2
-  ui\nuklear\nk_menu_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
+  ui.nuklear\nk_menu_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:22223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22223) · [LMX adapter: ui.lm2:6257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257)
@@ -2172,12 +2172,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_menu_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4823)
+- [`ui.nk_menu_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4823)
 
   **Форма вызова [`nk_menu_item_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4823):**
 
   ```lm2
-  ui\nuklear\nk_menu_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
+  ui.nuklear\nk_menu_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:22233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22233) · [LMX adapter: ui.lm2:4793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793)
@@ -2190,12 +2190,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_menu_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4746)
+- [`ui.nk_menu_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4746)
 
   **Форма вызова [`nk_menu_item_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4746):**
 
   ```lm2
-  ui\nuklear\nk_menu_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+  ui.nuklear\nk_menu_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:22228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22228) · [LMX adapter: ui.lm2:4702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
@@ -2208,12 +2208,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_select_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6421)
+- [`ui.nk_select_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6421)
 
   **Форма вызова [`nk_select_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6421):**
 
   ```lm2
-  ui\nuklear\nk_select_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+  ui.nuklear\nk_select_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
   ```
 
   **Реализация в заголовке:** [nuklear.h:26362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26362) · [LMX adapter: ui.lm2:6406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6406)
@@ -2226,12 +2226,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_select_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6324)
+- [`ui.nk_select_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6324)
 
   **Форма вызова [`nk_select_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6324):**
 
   ```lm2
-  ui\nuklear\nk_select_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
+  ui.nuklear\nk_select_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
   ```
 
   **Реализация в заголовке:** [nuklear.h:26367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26367) · [LMX adapter: ui.lm2:6307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6307)
@@ -2244,12 +2244,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_select_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4858)
+- [`ui.nk_select_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4858)
 
   **Форма вызова [`nk_select_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4858):**
 
   ```lm2
-  ui\nuklear\nk_select_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+  ui.nuklear\nk_select_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
   ```
 
   **Реализация в заголовке:** [nuklear.h:26379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26379) · [LMX adapter: ui.lm2:4844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4844)
@@ -2262,12 +2262,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_select_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4767)
+- [`ui.nk_select_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4767)
 
   **Форма вызова [`nk_select_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4767):**
 
   ```lm2
-  ui\nuklear\nk_select_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
+  ui.nuklear\nk_select_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
   ```
 
   **Реализация в заголовке:** [nuklear.h:26373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26373) · [LMX adapter: ui.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4751)
@@ -2280,12 +2280,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_selectable_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6441)
+- [`ui.nk_selectable_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6441)
 
   **Форма вызова [`nk_selectable_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6441):**
 
   ```lm2
-  ui\nuklear\nk_selectable_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+  ui.nuklear\nk_selectable_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
   ```
 
   **Реализация в заголовке:** [nuklear.h:26353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26353) · [LMX adapter: ui.lm2:6426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6426)
@@ -2298,12 +2298,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_selectable_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6346)
+- [`ui.nk_selectable_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6346)
 
   **Форма вызова [`nk_selectable_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6346):**
 
   ```lm2
-  ui\nuklear\nk_selectable_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
+  ui.nuklear\nk_selectable_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
   ```
 
   **Реализация в заголовке:** [nuklear.h:26281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26281) · [LMX adapter: ui.lm2:6329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6329)
@@ -2316,7 +2316,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_selectable_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4877)
+- [`ui.nk_selectable_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4877)
 
   **Фрагмент исходного примера:**
 
@@ -2341,7 +2341,7 @@
   **Форма вызова [`nk_selectable_symbol_label`](../../docs/core_catalog/bindings/ui.lm2#L4877):**
 
   ```lm2
-  ui\nuklear\nk_selectable_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+  ui.nuklear\nk_selectable_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
   ```
 
   **Реализация в заголовке:** [nuklear.h:26339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26339) · [LMX adapter: ui.lm2:4863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4863)
@@ -2354,12 +2354,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_selectable_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4788)
+- [`ui.nk_selectable_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4788)
 
   **Форма вызова [`nk_selectable_symbol_text`](../../docs/core_catalog/bindings/ui.lm2#L4788):**
 
   ```lm2
-  ui\nuklear\nk_selectable_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
+  ui.nuklear\nk_selectable_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
   ```
 
   **Реализация в заголовке:** [nuklear.h:26310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26310) · [LMX adapter: ui.lm2:4772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4772)
@@ -2372,12 +2372,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_tree_element_image_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L5034)
+- [`ui.nk_tree_element_image_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L5034)
 
   **Форма вызова [`nk_tree_element_image_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L5034):**
 
   ```lm2
-  ui\nuklear\nk_tree_element_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_selected input_hash input_len input_seed)
+  ui.nuklear\nk_tree_element_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_selected input_hash input_len input_seed)
   ```
 
   **Реализация в заголовке:** [nuklear.h:23357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23357) · [LMX adapter: ui.lm2:5012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5012)
@@ -2390,7 +2390,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_tree_image_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L5064)
+- [`ui.nk_tree_image_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L5064)
 
   # # nk_tree_image_push_hashed Запуск свертываемого раздела UI с внутренним управлением состоянием с полным контролем над внутренним уникальным ID, используемым для хранения состояния ```c nk_bool nk_tree_image_push_hashed(struct nk_context*, enum nk_tree_type, struct nk_image, const char *title, enum nk_collapse_states initial_state, const char *hash, int len,int seed); ```.
 
@@ -2399,7 +2399,7 @@
   **Форма вызова [`nk_tree_image_push_hashed`](../../docs/core_catalog/bindings/ui.lm2#L5064):**
 
   ```lm2
-  ui\nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_hash input_len input_seed)
+  ui.nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_hash input_len input_seed)
   ```
 
   <details>
@@ -2420,7 +2420,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_tree_state_image_push`](../../docs/core_catalog/bindings/ui.lm2#L5007)
+- [`ui.nk_tree_state_image_push`](../../docs/core_catalog/bindings/ui.lm2#L5007)
 
   # # nk_tree_state_image_push Запустить свертываемый раздел UI с изображением и заголовком метки и внешним управлением состоянием ```c nk_bool nk_tree_state_image_push(struct nk_context*, enum nk_tree_type, struct nk_image, const char *title, enum nk_collapse_states *state); ```
 
@@ -2429,7 +2429,7 @@
   **Форма вызова [`nk_tree_state_image_push`](../../docs/core_catalog/bindings/ui.lm2#L5007):**
 
   ```lm2
-  ui\nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title input_state)
+  ui.nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title input_state)
   ```
 
   <details>
@@ -2464,12 +2464,12 @@
 | `l`, `t`, `r`, `b` | Ширина левой, верхней, правой и нижней полос nine-slice в пикселях. |
 | `arg3` (`label`), `alignment` (`align`), `arg3` (`text`), `len` | Подпись пункта с изображением, её длина в байтах и выравнивание. |
 
-- [`ui\nk_contextual_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6374)
+- [`ui.nk_contextual_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6374)
 
   **Форма вызова [`nk_contextual_item_image_label`](../../docs/core_catalog/bindings/ui.lm2#L6374):**
 
   ```lm2
-  ui\nuklear\nk_contextual_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
+  ui.nuklear\nk_contextual_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21862) · [LMX adapter: ui.lm2:6351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351)
@@ -2482,12 +2482,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_contextual_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6272)
+- [`ui.nk_contextual_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6272)
 
   **Форма вызова [`nk_contextual_item_image_text`](../../docs/core_catalog/bindings/ui.lm2#L6272):**
 
   ```lm2
-  ui\nuklear\nk_contextual_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
+  ui.nuklear\nk_contextual_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
   ```
 
   **Реализация в заголовке:** [nuklear.h:21832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21832) · [LMX adapter: ui.lm2:6257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257)
@@ -2500,14 +2500,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_image`](../../docs/core_catalog/bindings/ui.lm2#L2747)
+- [`ui.nk_draw_image`](../../docs/core_catalog/bindings/ui.lm2#L2747)
 
   разное
 
   **Форма вызова [`nk_draw_image`](../../docs/core_catalog/bindings/ui.lm2#L2747):**
 
   ```lm2
-  ui\nuklear\nk_draw_image(input_arg1 input_arg2 input_arg3 input_arg4)
+  ui.nuklear\nk_draw_image(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9688) · [LMX adapter: ui.lm2:2734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2734)
@@ -2520,14 +2520,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_add_image`](../../docs/core_catalog/bindings/ui.lm2#L6644)
+- [`ui.nk_draw_list_add_image`](../../docs/core_catalog/bindings/ui.lm2#L6644)
 
   разное
 
   **Форма вызова [`nk_draw_list_add_image`](../../docs/core_catalog/bindings/ui.lm2#L6644):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_add_image(input_arg1 input_texture input_rect input_arg4)
+  ui.nuklear\nk_draw_list_add_image(input_arg1 input_texture input_rect input_arg4)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10960) · [LMX adapter: ui.lm2:6631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6631)
@@ -2540,12 +2540,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_nine_slice`](../../docs/core_catalog/bindings/ui.lm2#L2729)
+- [`ui.nk_draw_nine_slice`](../../docs/core_catalog/bindings/ui.lm2#L2729)
 
   **Форма вызова [`nk_draw_nine_slice`](../../docs/core_catalog/bindings/ui.lm2#L2729):**
 
   ```lm2
-  ui\nuklear\nk_draw_nine_slice(input_arg1 input_arg2 input_arg3 input_arg4)
+  ui.nuklear\nk_draw_nine_slice(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9711) · [LMX adapter: ui.lm2:2718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2718)
@@ -2558,12 +2558,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_image`](../../docs/core_catalog/bindings/ui.lm2#L6220)
+- [`ui.nk_image`](../../docs/core_catalog/bindings/ui.lm2#L6220)
 
   **Форма вызова [`nk_image`](../../docs/core_catalog/bindings/ui.lm2#L6220):**
 
   ```lm2
-  ui\nuklear\nk_image(input_arg1 input_arg2)
+  ui.nuklear\nk_image(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24718) · [LMX adapter: ui.lm2:6212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6212)
@@ -2576,12 +2576,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_image_color`](../../docs/core_catalog/bindings/ui.lm2#L6456)
+- [`ui.nk_image_color`](../../docs/core_catalog/bindings/ui.lm2#L6456)
 
   **Форма вызова [`nk_image_color`](../../docs/core_catalog/bindings/ui.lm2#L6456):**
 
   ```lm2
-  ui\nuklear\nk_image_color(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_image_color(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24733) · [LMX adapter: ui.lm2:6446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6446)
@@ -2594,12 +2594,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_image_handle`](../../docs/core_catalog/bindings/ui.lm2#L7452)
+- [`ui.nk_image_handle`](../../docs/core_catalog/bindings/ui.lm2#L7452)
 
   **Форма вызова [`nk_image_handle`](../../docs/core_catalog/bindings/ui.lm2#L7452):**
 
   ```lm2
-  ui\nuklear\nk_image_handle(input_arg1)
+  ui.nuklear\nk_image_handle(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24672) · [LMX adapter: ui.lm2:7447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7447)
@@ -2612,12 +2612,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_image_id`](../../docs/core_catalog/bindings/ui.lm2#L1191)
+- [`ui.nk_image_id`](../../docs/core_catalog/bindings/ui.lm2#L1191)
 
   **Форма вызова [`nk_image_id`](../../docs/core_catalog/bindings/ui.lm2#L1191):**
 
   ```lm2
-  ui\nuklear\nk_image_id(input_arg1)
+  ui.nuklear\nk_image_id(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24699) · [LMX adapter: ui.lm2:1186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1186)
@@ -2630,12 +2630,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_image_is_subimage`](../../docs/core_catalog/bindings/ui.lm2#L7809)
+- [`ui.nk_image_is_subimage`](../../docs/core_catalog/bindings/ui.lm2#L7809)
 
   **Форма вызова [`nk_image_is_subimage`](../../docs/core_catalog/bindings/ui.lm2#L7809):**
 
   ```lm2
-  ui\nuklear\nk_image_is_subimage(input_img)
+  ui.nuklear\nk_image_is_subimage(input_img)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24712) · [LMX adapter: ui.lm2:7803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7803)
@@ -2648,12 +2648,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_image_ptr`](../../docs/core_catalog/bindings/ui.lm2#L7522)
+- [`ui.nk_image_ptr`](../../docs/core_catalog/bindings/ui.lm2#L7522)
 
   **Форма вызова [`nk_image_ptr`](../../docs/core_catalog/bindings/ui.lm2#L7522):**
 
   ```lm2
-  ui\nuklear\nk_image_ptr(input_arg1)
+  ui.nuklear\nk_image_ptr(input_arg1)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24685) · [LMX adapter: ui.lm2:7517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7517)
@@ -2666,12 +2666,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_nine_slice_handle`](../../docs/core_catalog/bindings/ui.lm2#L1457)
+- [`ui.nk_nine_slice_handle`](../../docs/core_catalog/bindings/ui.lm2#L1457)
 
   **Форма вызова [`nk_nine_slice_handle`](../../docs/core_catalog/bindings/ui.lm2#L1457):**
 
   ```lm2
-  ui\nuklear\nk_nine_slice_handle(input_arg1 input_l input_t input_r input_b)
+  ui.nuklear\nk_nine_slice_handle(input_arg1 input_l input_t input_r input_b)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24803) · [LMX adapter: ui.lm2:1447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1447)
@@ -2684,12 +2684,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_nine_slice_id`](../../docs/core_catalog/bindings/ui.lm2#L1407)
+- [`ui.nk_nine_slice_id`](../../docs/core_catalog/bindings/ui.lm2#L1407)
 
   **Форма вызова [`nk_nine_slice_id`](../../docs/core_catalog/bindings/ui.lm2#L1407):**
 
   ```lm2
-  ui\nuklear\nk_nine_slice_id(input_arg1 input_l input_t input_r input_b)
+  ui.nuklear\nk_nine_slice_id(input_arg1 input_l input_t input_r input_b)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24834) · [LMX adapter: ui.lm2:1397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1397)
@@ -2702,12 +2702,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_nine_slice_is_sub9slice`](../../docs/core_catalog/bindings/ui.lm2#L7830)
+- [`ui.nk_nine_slice_is_sub9slice`](../../docs/core_catalog/bindings/ui.lm2#L7830)
 
   **Форма вызова [`nk_nine_slice_is_sub9slice`](../../docs/core_catalog/bindings/ui.lm2#L7830):**
 
   ```lm2
-  ui\nuklear\nk_nine_slice_is_sub9slice(input_img)
+  ui.nuklear\nk_nine_slice_is_sub9slice(input_img)
   ```
 
   <a id="worked-capi_d1ccab77340b6ed6"></a>
@@ -2716,7 +2716,7 @@
   Сохраним ответ `nk_nine_slice_is_sub9slice` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := ui\nuklear\nk_nine_slice_is_sub9slice(img)
+  int: matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)
   if: flag
       matches += 1
   ```
@@ -2733,12 +2733,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_nine_slice_ptr`](../../docs/core_catalog/bindings/ui.lm2#L1521)
+- [`ui.nk_nine_slice_ptr`](../../docs/core_catalog/bindings/ui.lm2#L1521)
 
   **Форма вызова [`nk_nine_slice_ptr`](../../docs/core_catalog/bindings/ui.lm2#L1521):**
 
   ```lm2
-  ui\nuklear\nk_nine_slice_ptr(input_arg1 input_l input_t input_r input_b)
+  ui.nuklear\nk_nine_slice_ptr(input_arg1 input_l input_t input_r input_b)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24818) · [LMX adapter: ui.lm2:1511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1511)
@@ -2751,12 +2751,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_style_item_image`](../../docs/core_catalog/bindings/ui.lm2#L8370)
+- [`ui.nk_style_item_image`](../../docs/core_catalog/bindings/ui.lm2#L8370)
 
   **Форма вызова [`nk_style_item_image`](../../docs/core_catalog/bindings/ui.lm2#L8370):**
 
   ```lm2
-  ui\nuklear\nk_style_item_image(input_img)
+  ui.nuklear\nk_style_item_image(input_img)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18774) · [LMX adapter: ui.lm2:8364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8364)
@@ -2769,12 +2769,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_style_item_nine_slice`](../../docs/core_catalog/bindings/ui.lm2#L8380)
+- [`ui.nk_style_item_nine_slice`](../../docs/core_catalog/bindings/ui.lm2#L8380)
 
   **Форма вызова [`nk_style_item_nine_slice`](../../docs/core_catalog/bindings/ui.lm2#L8380):**
 
   ```lm2
-  ui\nuklear\nk_style_item_nine_slice(input_slice)
+  ui.nuklear\nk_style_item_nine_slice(input_slice)
   ```
 
   **Реализация в заголовке:** [nuklear.h:18782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18782) · [LMX adapter: ui.lm2:8375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8375)
@@ -2787,12 +2787,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_sub9slice_handle`](../../docs/core_catalog/bindings/ui.lm2#L1492)
+- [`ui.nk_sub9slice_handle`](../../docs/core_catalog/bindings/ui.lm2#L1492)
 
   **Форма вызова [`nk_sub9slice_handle`](../../docs/core_catalog/bindings/ui.lm2#L1492):**
 
   ```lm2
-  ui\nuklear\nk_sub9slice_handle(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
+  ui.nuklear\nk_sub9slice_handle(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24788) · [LMX adapter: ui.lm2:1477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1477)
@@ -2805,12 +2805,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_sub9slice_id`](../../docs/core_catalog/bindings/ui.lm2#L1442)
+- [`ui.nk_sub9slice_id`](../../docs/core_catalog/bindings/ui.lm2#L1442)
 
   **Форма вызова [`nk_sub9slice_id`](../../docs/core_catalog/bindings/ui.lm2#L1442):**
 
   ```lm2
-  ui\nuklear\nk_sub9slice_id(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
+  ui.nuklear\nk_sub9slice_id(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24773) · [LMX adapter: ui.lm2:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1427)
@@ -2823,12 +2823,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_sub9slice_ptr`](../../docs/core_catalog/bindings/ui.lm2#L1556)
+- [`ui.nk_sub9slice_ptr`](../../docs/core_catalog/bindings/ui.lm2#L1556)
 
   **Форма вызова [`nk_sub9slice_ptr`](../../docs/core_catalog/bindings/ui.lm2#L1556):**
 
   ```lm2
-  ui\nuklear\nk_sub9slice_ptr(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
+  ui.nuklear\nk_sub9slice_ptr(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24758) · [LMX adapter: ui.lm2:1541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1541)
@@ -2841,12 +2841,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_subimage_handle`](../../docs/core_catalog/bindings/ui.lm2#L1472)
+- [`ui.nk_subimage_handle`](../../docs/core_catalog/bindings/ui.lm2#L1472)
 
   **Форма вызова [`nk_subimage_handle`](../../docs/core_catalog/bindings/ui.lm2#L1472):**
 
   ```lm2
-  ui\nuklear\nk_subimage_handle(input_arg1 input_w input_h input_sub_region)
+  ui.nuklear\nk_subimage_handle(input_arg1 input_w input_h input_sub_region)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24659) · [LMX adapter: ui.lm2:1462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1462)
@@ -2859,12 +2859,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_subimage_id`](../../docs/core_catalog/bindings/ui.lm2#L1422)
+- [`ui.nk_subimage_id`](../../docs/core_catalog/bindings/ui.lm2#L1422)
 
   **Форма вызова [`nk_subimage_id`](../../docs/core_catalog/bindings/ui.lm2#L1422):**
 
   ```lm2
-  ui\nuklear\nk_subimage_id(input_arg1 input_w input_h input_sub_region)
+  ui.nuklear\nk_subimage_id(input_arg1 input_w input_h input_sub_region)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24646) · [LMX adapter: ui.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1412)
@@ -2877,12 +2877,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_subimage_ptr`](../../docs/core_catalog/bindings/ui.lm2#L1536)
+- [`ui.nk_subimage_ptr`](../../docs/core_catalog/bindings/ui.lm2#L1536)
 
   **Форма вызова [`nk_subimage_ptr`](../../docs/core_catalog/bindings/ui.lm2#L1536):**
 
   ```lm2
-  ui\nuklear\nk_subimage_ptr(input_arg1 input_w input_h input_sub_region)
+  ui.nuklear\nk_subimage_ptr(input_arg1 input_w input_h input_sub_region)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24633) · [LMX adapter: ui.lm2:1526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1526)
@@ -2904,12 +2904,12 @@
 | `arg1` (`list`), `rect`, `arg1` (`b`), `arg2` (`rect`) | Список рисования/буфер команд и прямоугольник для градиентной заливки. |
 | `left`, `top`, `right`, `bottom` | Четыре цвета вершин: left — верхняя левая, top — верхняя правая, right — нижняя правая, bottom — нижняя левая. Между ними цвет интерполируется. |
 
-- [`ui\nk_draw_list_fill_rect_multi_color`](../../docs/core_catalog/bindings/ui.lm2#L6695)
+- [`ui.nk_draw_list_fill_rect_multi_color`](../../docs/core_catalog/bindings/ui.lm2#L6695)
 
   **Форма вызова [`nk_draw_list_fill_rect_multi_color`](../../docs/core_catalog/bindings/ui.lm2#L6695):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_fill_rect_multi_color(input_arg1 input_rect input_left input_top input_right input_bottom)
+  ui.nuklear\nk_draw_list_fill_rect_multi_color(input_arg1 input_rect input_left input_top input_right input_bottom)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10834) · [LMX adapter: ui.lm2:6683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6683)
@@ -2922,12 +2922,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_fill_rect_multi_color`](../../docs/core_catalog/bindings/ui.lm2#L2778)
+- [`ui.nk_fill_rect_multi_color`](../../docs/core_catalog/bindings/ui.lm2#L2778)
 
   **Форма вызова [`nk_fill_rect_multi_color`](../../docs/core_catalog/bindings/ui.lm2#L2778):**
 
   ```lm2
-  ui\nuklear\nk_fill_rect_multi_color(input_arg1 input_arg2 input_left input_top input_right input_bottom)
+  ui.nuklear\nk_fill_rect_multi_color(input_arg1 input_arg2 input_left input_top input_right input_bottom)
   ```
 
   <a id="worked-capi_4a3a9444a318050c"></a>
@@ -2937,7 +2937,7 @@
 
   ```lm2
   if: hasItem
-      ui\nuklear\nk_fill_rect_multi_color(inputStructNkCommandBuffer1 inputStructNkRect2 left top right bottom)
+      ui.nuklear\nk_fill_rect_multi_color(inputStructNkCommandBuffer1 inputStructNkRect2 left top right bottom)
       calls += 1
   ```
 
@@ -2969,12 +2969,12 @@
 | `arg2` (`color`), `rounding`, `closed`, `thickness`, `arg4` (`col`), `arg6` (`col`), `arg4` (`color`), `arg5` (`closed`), `arg7` (`aliasing`), `arg3` (`col`), `arg5` (`col`), `arg7` (`c`), `line_thickness`, `arg8` (`c`), `arg4` (`c`), `arg11` (`col`), `col`, `arg5` (`c`), `line_thichness` (`line_thickness`), `arg9` (`c`) | Цвет, толщина обводки, радиус скругления, замыкание контура и сглаживание. Line_thichness — написание поля у stroke_triangle. |
 | `arg1` (`ctx`), `title`, `align`, `arg4` (`underline`) | Ссылки label получают контекст, подпись, выравнивание и вид подчёркивания. |
 
-- [`ui\nk_draw_list_path_arc_to`](../../docs/core_catalog/bindings/ui.lm2#L6725)
+- [`ui.nk_draw_list_path_arc_to`](../../docs/core_catalog/bindings/ui.lm2#L6725)
 
   **Форма вызова [`nk_draw_list_path_arc_to`](../../docs/core_catalog/bindings/ui.lm2#L6725):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_arc_to(input_arg1 input_center input_radius input_a_min input_a_max input_segments)
+  ui.nuklear\nk_draw_list_path_arc_to(input_arg1 input_center input_radius input_a_min input_a_max input_segments)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10673) · [LMX adapter: ui.lm2:6712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6712)
@@ -2987,12 +2987,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_path_arc_to_fast`](../../docs/core_catalog/bindings/ui.lm2#L6742)
+- [`ui.nk_draw_list_path_arc_to_fast`](../../docs/core_catalog/bindings/ui.lm2#L6742)
 
   **Форма вызова [`nk_draw_list_path_arc_to_fast`](../../docs/core_catalog/bindings/ui.lm2#L6742):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_arc_to_fast(input_arg1 input_center input_radius input_a_min input_a_max)
+  ui.nuklear\nk_draw_list_path_arc_to_fast(input_arg1 input_center input_radius input_a_min input_a_max)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10657) · [LMX adapter: ui.lm2:6730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6730)
@@ -3005,14 +3005,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_path_clear`](../../docs/core_catalog/bindings/ui.lm2#L8193)
+- [`ui.nk_draw_list_path_clear`](../../docs/core_catalog/bindings/ui.lm2#L8193)
 
   путь
 
   **Форма вызова [`nk_draw_list_path_clear`](../../docs/core_catalog/bindings/ui.lm2#L8193):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_clear(input_arg1)
+  ui.nuklear\nk_draw_list_path_clear(input_arg1)
   ```
 
   <a id="worked-capi_5ffcdcdfae5c0a2c"></a>
@@ -3022,7 +3022,7 @@
 
   ```lm2
   if: settingsChanged
-      ui\nuklear\nk_draw_list_path_clear(inputStructNkDrawList1)
+      ui.nuklear\nk_draw_list_path_clear(inputStructNkDrawList1)
       settingsChanged := 0
   ```
 
@@ -3038,12 +3038,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_path_curve_to`](../../docs/core_catalog/bindings/ui.lm2#L6884)
+- [`ui.nk_draw_list_path_curve_to`](../../docs/core_catalog/bindings/ui.lm2#L6884)
 
   **Форма вызова [`nk_draw_list_path_curve_to`](../../docs/core_catalog/bindings/ui.lm2#L6884):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_curve_to(input_arg1 input_p2 input_p3 input_p4 input_num_segments)
+  ui.nuklear\nk_draw_list_path_curve_to(input_arg1 input_p2 input_p3 input_p4 input_num_segments)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10741) · [LMX adapter: ui.lm2:6873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6873)
@@ -3056,12 +3056,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_path_fill`](../../docs/core_catalog/bindings/ui.lm2#L6610)
+- [`ui.nk_draw_list_path_fill`](../../docs/core_catalog/bindings/ui.lm2#L6610)
 
   **Форма вызова [`nk_draw_list_path_fill`](../../docs/core_catalog/bindings/ui.lm2#L6610):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_fill(input_arg1 input_arg2)
+  ui.nuklear\nk_draw_list_path_fill(input_arg1 input_arg2)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10768) · [LMX adapter: ui.lm2:6603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6603)
@@ -3074,12 +3074,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_path_line_to`](../../docs/core_catalog/bindings/ui.lm2#L6707)
+- [`ui.nk_draw_list_path_line_to`](../../docs/core_catalog/bindings/ui.lm2#L6707)
 
   **Форма вызова [`nk_draw_list_path_line_to`](../../docs/core_catalog/bindings/ui.lm2#L6707):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_line_to(input_arg1 input_pos)
+  ui.nuklear\nk_draw_list_path_line_to(input_arg1 input_pos)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10639) · [LMX adapter: ui.lm2:6700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6700)
@@ -3092,12 +3092,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_path_rect_to`](../../docs/core_catalog/bindings/ui.lm2#L6795)
+- [`ui.nk_draw_list_path_rect_to`](../../docs/core_catalog/bindings/ui.lm2#L6795)
 
   **Форма вызова [`nk_draw_list_path_rect_to`](../../docs/core_catalog/bindings/ui.lm2#L6795):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_rect_to(input_arg1 input_a input_b input_rounding)
+  ui.nuklear\nk_draw_list_path_rect_to(input_arg1 input_a input_b input_rounding)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10718) · [LMX adapter: ui.lm2:6785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6785)
@@ -3110,12 +3110,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_path_stroke`](../../docs/core_catalog/bindings/ui.lm2#L6626)
+- [`ui.nk_draw_list_path_stroke`](../../docs/core_catalog/bindings/ui.lm2#L6626)
 
   **Форма вызова [`nk_draw_list_path_stroke`](../../docs/core_catalog/bindings/ui.lm2#L6626):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_path_stroke(input_arg1 input_arg2 input_closed input_thickness)
+  ui.nuklear\nk_draw_list_path_stroke(input_arg1 input_arg2 input_closed input_thickness)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10778) · [LMX adapter: ui.lm2:6615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6615)
@@ -3128,12 +3128,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_stroke_circle`](../../docs/core_catalog/bindings/ui.lm2#L6780)
+- [`ui.nk_draw_list_stroke_circle`](../../docs/core_catalog/bindings/ui.lm2#L6780)
 
   **Форма вызова [`nk_draw_list_stroke_circle`](../../docs/core_catalog/bindings/ui.lm2#L6780):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_stroke_circle(input_arg1 input_center input_radius input_arg4 input_segs input_thickness)
+  ui.nuklear\nk_draw_list_stroke_circle(input_arg1 input_center input_radius input_arg4 input_segs input_thickness)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10901) · [LMX adapter: ui.lm2:6765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6765)
@@ -3146,12 +3146,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_stroke_curve`](../../docs/core_catalog/bindings/ui.lm2#L6832)
+- [`ui.nk_draw_list_stroke_curve`](../../docs/core_catalog/bindings/ui.lm2#L6832)
 
   **Форма вызова [`nk_draw_list_stroke_curve`](../../docs/core_catalog/bindings/ui.lm2#L6832):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_stroke_curve(input_arg1 input_p0 input_cp0 input_cp1 input_p1 input_arg6 input_segments input_thickness)
+  ui.nuklear\nk_draw_list_stroke_curve(input_arg1 input_p0 input_cp0 input_cp1 input_p1 input_arg6 input_segments input_thickness)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10912) · [LMX adapter: ui.lm2:6816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6816)
@@ -3164,14 +3164,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_stroke_line`](../../docs/core_catalog/bindings/ui.lm2#L6868)
+- [`ui.nk_draw_list_stroke_line`](../../docs/core_catalog/bindings/ui.lm2#L6868)
 
   инсульт
 
   **Форма вызова [`nk_draw_list_stroke_line`](../../docs/core_catalog/bindings/ui.lm2#L6868):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_stroke_line(input_arg1 input_a input_b input_arg4 input_thickness)
+  ui.nuklear\nk_draw_list_stroke_line(input_arg1 input_a input_b input_arg4 input_thickness)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10790) · [LMX adapter: ui.lm2:6855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6855)
@@ -3184,12 +3184,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_stroke_poly_line`](../../docs/core_catalog/bindings/ui.lm2#L6598)
+- [`ui.nk_draw_list_stroke_poly_line`](../../docs/core_catalog/bindings/ui.lm2#L6598)
 
   **Форма вызова [`nk_draw_list_stroke_poly_line`](../../docs/core_catalog/bindings/ui.lm2#L6598):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_stroke_poly_line(input_arg1 input_pnts input_cnt input_arg4 input_arg5 input_thickness input_arg7)
+  ui.nuklear\nk_draw_list_stroke_poly_line(input_arg1 input_pnts input_cnt input_arg4 input_arg5 input_thickness input_arg7)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10267) · [LMX adapter: ui.lm2:6580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6580)
@@ -3202,12 +3202,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_stroke_rect`](../../docs/core_catalog/bindings/ui.lm2#L6678)
+- [`ui.nk_draw_list_stroke_rect`](../../docs/core_catalog/bindings/ui.lm2#L6678)
 
   **Форма вызова [`nk_draw_list_stroke_rect`](../../docs/core_catalog/bindings/ui.lm2#L6678):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_stroke_rect(input_arg1 input_rect input_arg3 input_rounding input_thickness)
+  ui.nuklear\nk_draw_list_stroke_rect(input_arg1 input_rect input_arg3 input_rounding input_thickness)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10820) · [LMX adapter: ui.lm2:6666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6666)
@@ -3220,12 +3220,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_draw_list_stroke_triangle`](../../docs/core_catalog/bindings/ui.lm2#L6850)
+- [`ui.nk_draw_list_stroke_triangle`](../../docs/core_catalog/bindings/ui.lm2#L6850)
 
   **Форма вызова [`nk_draw_list_stroke_triangle`](../../docs/core_catalog/bindings/ui.lm2#L6850):**
 
   ```lm2
-  ui\nuklear\nk_draw_list_stroke_triangle(input_arg1 input_a input_b input_c input_arg5 input_thickness)
+  ui.nuklear\nk_draw_list_stroke_triangle(input_arg1 input_a input_b input_c input_arg5 input_thickness)
   ```
 
   **Реализация в заголовке:** [nuklear.h:10879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10879) · [LMX adapter: ui.lm2:6837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6837)
@@ -3238,7 +3238,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_fill_arc`](../../docs/core_catalog/bindings/ui.lm2#L2596)
+- [`ui.nk_fill_arc`](../../docs/core_catalog/bindings/ui.lm2#L2596)
 
   **Фрагмент исходного примера:**
 
@@ -3263,7 +3263,7 @@
   **Форма вызова [`nk_fill_arc`](../../docs/core_catalog/bindings/ui.lm2#L2596):**
 
   ```lm2
-  ui\nuklear\nk_fill_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_arg7)
+  ui.nuklear\nk_fill_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_arg7)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9554) · [LMX adapter: ui.lm2:2583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2583)
@@ -3276,7 +3276,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_link_label_hover_underline`](../../docs/core_catalog/bindings/ui.lm2#L3883)
+- [`ui.nk_link_label_hover_underline`](../../docs/core_catalog/bindings/ui.lm2#L3883)
 
   **Фрагмент исходного примера:**
 
@@ -3301,7 +3301,7 @@
   **Форма вызова [`nk_link_label_hover_underline`](../../docs/core_catalog/bindings/ui.lm2#L3883):**
 
   ```lm2
-  ui\nuklear\nk_link_label_hover_underline(input_arg1 input_title input_align)
+  ui.nuklear\nk_link_label_hover_underline(input_arg1 input_title input_align)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24572) · [LMX adapter: ui.lm2:3865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865)
@@ -3314,7 +3314,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_link_label_no_underline`](../../docs/core_catalog/bindings/ui.lm2#L3891)
+- [`ui.nk_link_label_no_underline`](../../docs/core_catalog/bindings/ui.lm2#L3891)
 
   **Фрагмент исходного примера:**
 
@@ -3339,7 +3339,7 @@
   **Форма вызова [`nk_link_label_no_underline`](../../docs/core_catalog/bindings/ui.lm2#L3891):**
 
   ```lm2
-  ui\nuklear\nk_link_label_no_underline(input_arg1 input_title input_align)
+  ui.nuklear\nk_link_label_no_underline(input_arg1 input_title input_align)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24584) · [LMX adapter: ui.lm2:3865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865)
@@ -3352,12 +3352,12 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_link_label_underline`](../../docs/core_catalog/bindings/ui.lm2#L3926)
+- [`ui.nk_link_label_underline`](../../docs/core_catalog/bindings/ui.lm2#L3926)
 
   **Форма вызова [`nk_link_label_underline`](../../docs/core_catalog/bindings/ui.lm2#L3926):**
 
   ```lm2
-  ui\nuklear\nk_link_label_underline(input_arg1 input_title input_align input_arg4)
+  ui.nuklear\nk_link_label_underline(input_arg1 input_title input_align input_arg4)
   ```
 
   **Реализация в заголовке:** [nuklear.h:24560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24560) · [LMX adapter: ui.lm2:3914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3914)
@@ -3370,7 +3370,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_stroke_arc`](../../docs/core_catalog/bindings/ui.lm2#L2560)
+- [`ui.nk_stroke_arc`](../../docs/core_catalog/bindings/ui.lm2#L2560)
 
   **Фрагмент исходного примера:**
 
@@ -3392,7 +3392,7 @@
   **Форма вызова [`nk_stroke_arc`](../../docs/core_catalog/bindings/ui.lm2#L2560):**
 
   ```lm2
-  ui\nuklear\nk_stroke_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_line_thickness input_arg8)
+  ui.nuklear\nk_stroke_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_line_thickness input_arg8)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9537) · [LMX adapter: ui.lm2:2546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2546)
@@ -3405,7 +3405,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_stroke_circle`](../../docs/core_catalog/bindings/ui.lm2#L2681)
+- [`ui.nk_stroke_circle`](../../docs/core_catalog/bindings/ui.lm2#L2681)
 
   **Фрагмент исходного примера:**
 
@@ -3429,7 +3429,7 @@
   **Форма вызова [`nk_stroke_circle`](../../docs/core_catalog/bindings/ui.lm2#L2681):**
 
   ```lm2
-  ui\nuklear\nk_stroke_circle(input_arg1 input_arg2 input_line_thickness input_arg4)
+  ui.nuklear\nk_stroke_circle(input_arg1 input_arg2 input_line_thickness input_arg4)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9494) · [LMX adapter: ui.lm2:2670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2670)
@@ -3442,7 +3442,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_stroke_curve`](../../docs/core_catalog/bindings/ui.lm2#L2521)
+- [`ui.nk_stroke_curve`](../../docs/core_catalog/bindings/ui.lm2#L2521)
 
   **Фрагмент исходного примера:**
 
@@ -3467,7 +3467,7 @@
   **Форма вызова [`nk_stroke_curve`](../../docs/core_catalog/bindings/ui.lm2#L2521):**
 
   ```lm2
-  ui\nuklear\nk_stroke_curve(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_line_thickness input_arg11)
+  ui.nuklear\nk_stroke_curve(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_line_thickness input_arg11)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9399) · [LMX adapter: ui.lm2:2504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2504)
@@ -3480,7 +3480,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_stroke_line`](../../docs/core_catalog/bindings/ui.lm2#L2614)
+- [`ui.nk_stroke_line`](../../docs/core_catalog/bindings/ui.lm2#L2614)
 
   контуры формы
 
@@ -3507,7 +3507,7 @@
   **Форма вызова [`nk_stroke_line`](../../docs/core_catalog/bindings/ui.lm2#L2614):**
 
   ```lm2
-  ui\nuklear\nk_stroke_line(input_b input_x0 input_y0 input_x1 input_y1 input_line_thickness input_arg7)
+  ui.nuklear\nk_stroke_line(input_b input_x0 input_y0 input_x1 input_y1 input_line_thickness input_arg7)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9382) · [LMX adapter: ui.lm2:2600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2600)
@@ -3520,7 +3520,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_stroke_polygon`](../../docs/core_catalog/bindings/ui.lm2#L2466)
+- [`ui.nk_stroke_polygon`](../../docs/core_catalog/bindings/ui.lm2#L2466)
 
   **Фрагмент исходного примера:**
 
@@ -3545,7 +3545,7 @@
   **Форма вызова [`nk_stroke_polygon`](../../docs/core_catalog/bindings/ui.lm2#L2466):**
 
   ```lm2
-  ui\nuklear\nk_stroke_polygon(input_arg1 input_points input_point_count input_line_thickness input_arg5)
+  ui.nuklear\nk_stroke_polygon(input_arg1 input_points input_point_count input_line_thickness input_arg5)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9625) · [LMX adapter: ui.lm2:2453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2453)
@@ -3558,7 +3558,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_stroke_polyline`](../../docs/core_catalog/bindings/ui.lm2#L2483)
+- [`ui.nk_stroke_polyline`](../../docs/core_catalog/bindings/ui.lm2#L2483)
 
   **Фрагмент исходного примера:**
 
@@ -3583,7 +3583,7 @@
   **Форма вызова [`nk_stroke_polyline`](../../docs/core_catalog/bindings/ui.lm2#L2483):**
 
   ```lm2
-  ui\nuklear\nk_stroke_polyline(input_arg1 input_points input_point_count input_line_thickness input_col)
+  ui.nuklear\nk_stroke_polyline(input_arg1 input_points input_point_count input_line_thickness input_col)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9667) · [LMX adapter: ui.lm2:2470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2470)
@@ -3596,7 +3596,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_stroke_rect`](../../docs/core_catalog/bindings/ui.lm2#L2665)
+- [`ui.nk_stroke_rect`](../../docs/core_catalog/bindings/ui.lm2#L2665)
 
   **Фрагмент исходного примера:**
 
@@ -3621,7 +3621,7 @@
   **Форма вызова [`nk_stroke_rect`](../../docs/core_catalog/bindings/ui.lm2#L2665):**
 
   ```lm2
-  ui\nuklear\nk_stroke_rect(input_arg1 input_arg2 input_rounding input_line_thickness input_arg5)
+  ui.nuklear\nk_stroke_rect(input_arg1 input_arg2 input_rounding input_line_thickness input_arg5)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9422) · [LMX adapter: ui.lm2:2653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2653)
@@ -3634,7 +3634,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\nk_stroke_triangle`](../../docs/core_catalog/bindings/ui.lm2#L2541)
+- [`ui.nk_stroke_triangle`](../../docs/core_catalog/bindings/ui.lm2#L2541)
 
   **Фрагмент исходного примера:**
 
@@ -3657,7 +3657,7 @@
   **Форма вызова [`nk_stroke_triangle`](../../docs/core_catalog/bindings/ui.lm2#L2541):**
 
   ```lm2
-  ui\nuklear\nk_stroke_triangle(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_line_thichness input_arg9)
+  ui.nuklear\nk_stroke_triangle(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_line_thichness input_arg9)
   ```
 
   **Реализация в заголовке:** [nuklear.h:9571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9571) · [LMX adapter: ui.lm2:2526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2526)

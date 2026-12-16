@@ -16,7 +16,7 @@ BlackVideoFrame:
             width := 16
             height := 16
             fps := 30
-        video\jo_mpeg\jo_write_mpeg(file pixels width height fps)
+        video.jo_mpeg\jo_write_mpeg(file pixels width height fps)
 ```
 
 The file receives one MPEG frame. The function has no return value, so inspect the output stream for write errors.
@@ -59,7 +59,7 @@ extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width ,
 **Call shape [`jo_write_mpeg`](../video.lm2#L2221):**
 
 ```lm2
-video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
+video.jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
 ```
 
 <details>
@@ -98,28 +98,28 @@ MoreSystemsMpegGrayClip:
         Standard\assert(file != 0)
         n :int 0
         while: n < 4
-            video\jo_mpeg\jo_write_mpeg(file @pixels[0] 16 16 25)
+            video.jo_mpeg\jo_write_mpeg(file @pixels[0] 16 16 25)
             n += 1
         Standard\assert(Standard\fflush(file) = 0)
         Standard\rewind(file)
-        buffer :@video\pl_mpeg\plm_buffer_t video\pl_mpeg\plm_buffer_create_with_file(file 0)
+        buffer :@video.pl_mpeg\plm_buffer_t video.pl_mpeg\plm_buffer_create_with_file(file 0)
         Standard\assert(buffer != 0)
-        decoder :@video\pl_mpeg\plm_video_t video\pl_mpeg\plm_video_create_with_buffer(buffer 1)
+        decoder :@video.pl_mpeg\plm_video_t video.pl_mpeg\plm_video_create_with_buffer(buffer 1)
         Standard\assert(decoder != 0)
-        video\pl_mpeg\plm_video_set_no_delay(decoder 1)
+        video.pl_mpeg\plm_video_set_no_delay(decoder 1)
         n := 0
         while: n < 4
-            frame :@video\pl_mpeg\plm_frame_t video\pl_mpeg\plm_video_decode(decoder)
+            frame :@video.pl_mpeg\plm_frame_t video.pl_mpeg\plm_video_decode(decoder)
             Standard\assert(frame != 0 && frame\width = 16 && frame\height = 16)
-            Standard\assert(video\pl_mpeg\plm_video_get_framerate(decoder) = 25.0)
-            video\pl_mpeg\plm_frame_to_rgb(frame @rgb[0] 48)
+            Standard\assert(video.pl_mpeg\plm_video_get_framerate(decoder) = 25.0)
+            video.pl_mpeg\plm_frame_to_rgb(frame @rgb[0] 48)
             i := 0
             while: i < 768
                 Standard\assert(rgb[i] >= 126 && rgb[i] <= 130)
                 i += 1
             n += 1
-        Standard\assert(video\pl_mpeg\plm_video_decode(decoder) = 0)
-        video\pl_mpeg\plm_video_destroy(decoder)
+        Standard\assert(video.pl_mpeg\plm_video_decode(decoder) = 0)
+        video.pl_mpeg\plm_video_destroy(decoder)
         Standard\assert(Standard\fclose(file) = 0)
         Standard\puts("MPEG-1: 4 grey 16x16 frames at 25 fps")
         return: 0

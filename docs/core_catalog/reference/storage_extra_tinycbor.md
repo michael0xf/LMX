@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/storage_extra_tinycbor.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\binary](../bindings/document.lm2#L15287).
+Адаптеры: [document.binary](../bindings/document.lm2#L15287).
 
 Версия: `CMake project 7.2, library VERSION 0.7.2; pinned snapshot`.
 Записей: **105**; кандидатов вызова: **90**; scalar prototypes: **0**.
 
-Пакеты: `document\binary`.
+Пакеты: `document.binary`.
 CMake: `LMX::tinycbor`.
 
 | Категория | Записи |

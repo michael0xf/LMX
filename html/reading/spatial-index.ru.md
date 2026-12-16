@@ -1,74 +1,6 @@
 <details>
-<summary>Связанные материалы (263)</summary>
+<summary>Связанные материалы (195)</summary>
 
-- [LMX adapter: geo.lm2:2639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2639)
-- [LMX adapter: geo.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2649)
-- [LMX adapter: geo.lm2:2658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
-- [LMX adapter: geo.lm2:2692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2692)
-- [LMX adapter: geo.lm2:2702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2702)
-- [LMX adapter: geo.lm2:2711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2711)
-- [LMX adapter: geo.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2721)
-- [LMX adapter: geo.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2733)
-- [LMX adapter: geo.lm2:2746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2746)
-- [LMX adapter: geo.lm2:2759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2759)
-- [LMX adapter: geo.lm2:2771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2771)
-- [LMX adapter: geo.lm2:2784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2784)
-- [LMX adapter: geo.lm2:2799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2799)
-- [LMX adapter: geo.lm2:2812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2812)
-- [LMX adapter: geo.lm2:2825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2825)
-- [LMX adapter: geo.lm2:2838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2838)
-- [LMX adapter: geo.lm2:2872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2872)
-- [LMX adapter: geo.lm2:2886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2886)
-- [LMX adapter: geo.lm2:2918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2918)
-- [LMX adapter: geo.lm2:2932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2932)
-- [LMX adapter: geo.lm2:2945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2945)
-- [LMX adapter: geo.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2959)
-- [LMX adapter: geo.lm2:2970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2970)
-- [LMX adapter: geo.lm2:2982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2982)
-- [LMX adapter: geo.lm2:2994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2994)
-- [LMX adapter: geo.lm2:3017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3017)
-- [LMX adapter: geo.lm2:3028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3028)
-- [LMX adapter: geo.lm2:3040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3040)
-- [LMX adapter: geo.lm2:3053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3053)
-- [LMX adapter: geo.lm2:3064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3064)
-- [LMX adapter: geo.lm2:3076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3076)
-- [LMX adapter: geo.lm2:3090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3090)
-- [LMX adapter: geo.lm2:3106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3106)
-- [LMX adapter: geo.lm2:3129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3129)
-- [LMX adapter: geo.lm2:3153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3153)
-- [LMX adapter: geo.lm2:3171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3171)
-- [LMX adapter: geo.lm2:3183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3183)
-- [LMX adapter: geo.lm2:3199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3199)
-- [LMX adapter: geo.lm2:3214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3214)
-- [LMX adapter: geo.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3226)
-- [LMX adapter: geo.lm2:3256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3256)
-- [LMX adapter: geo.lm2:3273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3273)
-- [LMX adapter: geo.lm2:3285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3285)
-- [LMX adapter: geo.lm2:3300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3300)
-- [LMX adapter: geo.lm2:3319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3319)
-- [LMX adapter: geo.lm2:3336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3336)
-- [LMX adapter: geo.lm2:3352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3352)
-- [LMX adapter: geo.lm2:3369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3369)
-- [LMX adapter: geo.lm2:3386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3386)
-- [LMX adapter: geo.lm2:3405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3405)
-- [LMX adapter: geo.lm2:3419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3419)
-- [LMX adapter: geo.lm2:3433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3433)
-- [LMX adapter: geo.lm2:3446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3446)
-- [LMX adapter: geo.lm2:3461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3461)
-- [LMX adapter: geo.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3471)
-- [LMX adapter: geo.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3481)
-- [LMX adapter: geo.lm2:4079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4079)
-- [LMX adapter: geo.lm2:4092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4092)
-- [LMX adapter: geo.lm2:4111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4111)
-- [LMX adapter: geo.lm2:4127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4127)
-- [LMX adapter: geo.lm2:4151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4151)
-- [LMX adapter: geo.lm2:4177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4177)
-- [LMX adapter: geo.lm2:4189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4189)
-- [LMX adapter: geo.lm2:4202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4202)
-- [LMX adapter: geo.lm2:4218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4218)
-- [LMX adapter: geo.lm2:4229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4229)
-- [LMX adapter: geo.lm2:4241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4241)
-- [LMX adapter: geo.lm2:4251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4251)
 - [Исходник C: h3api.h.in:121 (h3: describeH3Error)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-121)
 - [Исходник C: h3api.h.in:234 (h3: latLngToCell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-234)
 - [Исходник C: h3api.h.in:243 (h3: cellToLatLng)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-243)
@@ -340,17 +272,17 @@ R-tree хранит ограничивающие прямоугольники о
 A=[0,1]², B=[3,4]², query=[0.5,1.5]²; tree и callback готовы.
 
 ```lmx
-Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
-Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
-Standard\assert(geo\rtree_count(tree) = 2)
-geo\rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+Standard\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
+Standard\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
+Standard\assert(geo.rtree_count(tree) = 2)
+geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
 Standard\assert(result[0] = 1 && result[1] = 7)
-geo\rtree_free(tree)
+geo.rtree_free(tree)
 ```
 
 Результат содержит один match с ID 7.
 
-Пример и операции: [more\_science\_rectangle\_search.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=ru#line-20) · [geo\\rtree\_insert](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4172) · [geo\\rtree\_count](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4236) · [geo\\rtree\_search](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4106) · [geo\\rtree\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4256).
+Полный пример: [more\_science\_rectangle\_search.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=ru#line-20).
 
 <a id="reading-figure-4"></a>
 
@@ -376,17 +308,17 @@ geo\rtree_free(tree)
 cell, parent и text buffer уже объявлены.
 
 ```lmx
-Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
-Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
-Standard\assert(geo\cellToParent(cell 7 @parent) = H3Native\success())
-Standard\assert(geo\isValidCell(parent) && geo\getResolution(parent) = 7)
-Standard\assert(geo\h3ToString(parent @text[0] 17) = H3Native\success())
+Standard\assert(geo.stringToH3("8928308280fffff" @cell) = H3Native\success())
+Standard\assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)
+Standard\assert(geo.cellToParent(cell 7 @parent) = H3Native\success())
+Standard\assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)
+Standard\assert(geo.h3ToString(parent @text[0] 17) = H3Native\success())
 Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
 ```
 
 Resolution 9 получает parent resolution 7; это связь hierarchy.
 
-Пример и операции: [more\_science\_cell\_parent\_aggregation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.lm3&lang=ru#line-9) · [geo\\stringToH3](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3178) · [geo\\isValidCell](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2683) · [geo\\getResolution](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2668) · [geo\\cellToParent](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2834) · [geo\\h3ToString](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3085).
+Полный пример: [more\_science\_cell\_parent\_aggregation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.lm3&lang=ru#line-9).
 
 <a id="reading-figure-5"></a>
 
@@ -405,18 +337,18 @@ H3 resolution задаёт уровень детализации сетки. Cel
 Points a, b, point и nearest уже объявлены.
 
 ```lmx
-geo\collision\ccdVec3Set(@a 0 0 0)
-geo\collision\ccdVec3Set(@b 4 0 0)
-geo\collision\ccdVec3Set(@point 2 3 0)
-squared :double geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
-Standard\assert(math\fabs(squared - 9) < 1e-12)
-Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
-Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+geo.collision\ccdVec3Set(@a 0 0 0)
+geo.collision\ccdVec3Set(@b 4 0 0)
+geo.collision\ccdVec3Set(@point 2 3 0)
+squared :double geo.collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+Standard\assert(math.fabs(squared - 9) < 1e-12)
+Standard\assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
+Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
 ```
 
 Такой geometry test может уточнять кандидатов после отбора по bounds; здесь вычисляется только distance.
 
-Пример и операции: [more\_science\_point\_segment\_clearance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=ru#line-9) · [geo\\collision\\ccdVec3Set](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1537) · [geo\\collision\\ccdVec3PointSegmentDist2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1639) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711) · [geo\\collision\\ccdVec3X](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1735) · [geo\\collision\\ccdVec3Y](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1740) · [geo\\collision\\ccdVec3Z](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-1745).
+Полный пример: [more\_science\_point\_segment\_clearance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=ru#line-9).
 
 <a id="reading-figure-6"></a>
 
@@ -647,76 +579,8 @@ Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@
 3. H3: hierarchical grid functions — перевод [Функции возвращают более крупные parent cells или более…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
 
 <details>
-<summary>Связанные материалы (263)</summary>
+<summary>Связанные материалы (195)</summary>
 
-- [LMX adapter: geo.lm2:2639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2639)
-- [LMX adapter: geo.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2649)
-- [LMX adapter: geo.lm2:2658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
-- [LMX adapter: geo.lm2:2692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2692)
-- [LMX adapter: geo.lm2:2702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2702)
-- [LMX adapter: geo.lm2:2711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2711)
-- [LMX adapter: geo.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2721)
-- [LMX adapter: geo.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2733)
-- [LMX adapter: geo.lm2:2746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2746)
-- [LMX adapter: geo.lm2:2759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2759)
-- [LMX adapter: geo.lm2:2771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2771)
-- [LMX adapter: geo.lm2:2784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2784)
-- [LMX adapter: geo.lm2:2799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2799)
-- [LMX adapter: geo.lm2:2812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2812)
-- [LMX adapter: geo.lm2:2825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2825)
-- [LMX adapter: geo.lm2:2838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2838)
-- [LMX adapter: geo.lm2:2872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2872)
-- [LMX adapter: geo.lm2:2886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2886)
-- [LMX adapter: geo.lm2:2918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2918)
-- [LMX adapter: geo.lm2:2932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2932)
-- [LMX adapter: geo.lm2:2945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2945)
-- [LMX adapter: geo.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2959)
-- [LMX adapter: geo.lm2:2970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2970)
-- [LMX adapter: geo.lm2:2982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2982)
-- [LMX adapter: geo.lm2:2994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2994)
-- [LMX adapter: geo.lm2:3017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3017)
-- [LMX adapter: geo.lm2:3028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3028)
-- [LMX adapter: geo.lm2:3040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3040)
-- [LMX adapter: geo.lm2:3053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3053)
-- [LMX adapter: geo.lm2:3064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3064)
-- [LMX adapter: geo.lm2:3076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3076)
-- [LMX adapter: geo.lm2:3090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3090)
-- [LMX adapter: geo.lm2:3106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3106)
-- [LMX adapter: geo.lm2:3129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3129)
-- [LMX adapter: geo.lm2:3153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3153)
-- [LMX adapter: geo.lm2:3171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3171)
-- [LMX adapter: geo.lm2:3183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3183)
-- [LMX adapter: geo.lm2:3199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3199)
-- [LMX adapter: geo.lm2:3214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3214)
-- [LMX adapter: geo.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3226)
-- [LMX adapter: geo.lm2:3256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3256)
-- [LMX adapter: geo.lm2:3273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3273)
-- [LMX adapter: geo.lm2:3285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3285)
-- [LMX adapter: geo.lm2:3300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3300)
-- [LMX adapter: geo.lm2:3319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3319)
-- [LMX adapter: geo.lm2:3336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3336)
-- [LMX adapter: geo.lm2:3352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3352)
-- [LMX adapter: geo.lm2:3369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3369)
-- [LMX adapter: geo.lm2:3386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3386)
-- [LMX adapter: geo.lm2:3405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3405)
-- [LMX adapter: geo.lm2:3419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3419)
-- [LMX adapter: geo.lm2:3433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3433)
-- [LMX adapter: geo.lm2:3446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3446)
-- [LMX adapter: geo.lm2:3461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3461)
-- [LMX adapter: geo.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3471)
-- [LMX adapter: geo.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3481)
-- [LMX adapter: geo.lm2:4079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4079)
-- [LMX adapter: geo.lm2:4092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4092)
-- [LMX adapter: geo.lm2:4111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4111)
-- [LMX adapter: geo.lm2:4127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4127)
-- [LMX adapter: geo.lm2:4151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4151)
-- [LMX adapter: geo.lm2:4177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4177)
-- [LMX adapter: geo.lm2:4189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4189)
-- [LMX adapter: geo.lm2:4202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4202)
-- [LMX adapter: geo.lm2:4218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4218)
-- [LMX adapter: geo.lm2:4229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4229)
-- [LMX adapter: geo.lm2:4241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4241)
-- [LMX adapter: geo.lm2:4251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4251)
 - [Исходник C: h3api.h.in:121 (h3: describeH3Error)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-121)
 - [Исходник C: h3api.h.in:234 (h3: latLngToCell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-234)
 - [Исходник C: h3api.h.in:243 (h3: cellToLatLng)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-243)

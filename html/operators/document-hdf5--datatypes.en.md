@@ -6,7 +6,7 @@ Datatypes — the HDF5 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\hdf5`.
+Group: `document.hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 | `size`, `prec`, `offset`, `spos`, `epos`, `esize`, `mpos`, `msize` | Datatype size, precision and field layout: sign/exponent/mantissa positions and sizes, byte order and string settings. Get reads a type setting; set changes it. |
 | `lock_count`, `acquired`, `count`, `num_threads` | H5TS locking state: acquisition count, successful-acquisition flag and thread count. |
 
-- [`document\hdf5\H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L58204)
+- [`document.hdf5\H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L58204)
 
   HDF5 global library lock routines
 
@@ -36,7 +36,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5TSmutex_acquire`](../../docs/core_catalog/bindings/document.lm2#L58204):**
 
   ```lm2
-  document\hdf5\hdf5\H5TSmutex_acquire(input_lock_count input_acquired)
+  document.hdf5\hdf5\H5TSmutex_acquire(input_lock_count input_acquired)
   ```
 
   <details>
@@ -64,7 +64,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L58537)
+- [`document.hdf5\H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L58537)
 
   -------------------------------------------------------------------------- Function: H5TSmutex_get_attempt_count
 
@@ -78,7 +78,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5TSmutex_get_attempt_count`](../../docs/core_catalog/bindings/document.lm2#L58537):**
 
   ```lm2
-  document\hdf5\hdf5\H5TSmutex_get_attempt_count(input_count)
+  document.hdf5\hdf5\H5TSmutex_get_attempt_count(input_count)
   ```
 
   <a id="worked-capi_1b56109f4d003fe2"></a>
@@ -87,7 +87,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   Check the HDF5 status after `H5TSmutex_get_attempt_count`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5TSmutex_get_attempt_count(count)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5TSmutex_get_attempt_count(count)
   failed :int (status < 0)
   ```
 
@@ -110,7 +110,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L58549)
+- [`document.hdf5\H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L58549)
 
   -------------------------------------------------------------------------- Function: H5TSmutex_release
 
@@ -120,7 +120,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5TSmutex_release`](../../docs/core_catalog/bindings/document.lm2#L58549):**
 
   ```lm2
-  document\hdf5\hdf5\H5TSmutex_release(input_lock_count)
+  document.hdf5\hdf5\H5TSmutex_release(input_lock_count)
   ```
 
   <details>
@@ -148,7 +148,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L58631)
+- [`document.hdf5\H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L58631)
 
   H5TSset_internal_threads() directs the HDF5 library to us num_threads threads to accelerate parallelizable operations.
 
@@ -160,7 +160,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5TSset_internal_threads`](../../docs/core_catalog/bindings/document.lm2#L58631):**
 
   ```lm2
-  document\hdf5\hdf5\H5TSset_internal_threads(input_num_threads)
+  document.hdf5\hdf5\H5TSset_internal_threads(input_num_threads)
   ```
 
   <details>
@@ -248,7 +248,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L46263)
+- [`document.hdf5\H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L46263)
 
   H5Tset_cset() sets the character set to be used in a dataset with a string or character datatype.
 
@@ -261,7 +261,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_cset`](../../docs/core_catalog/bindings/document.lm2#L46263):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_cset(input_type_id input_cset)
+  document.hdf5\hdf5\H5Tset_cset(input_type_id input_cset)
   ```
 
   <details>
@@ -304,7 +304,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L54892)
+- [`document.hdf5\H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L54892)
 
   H5Tset_ebias() sets the exponent bias of a floating-point type.
 
@@ -317,7 +317,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_ebias`](../../docs/core_catalog/bindings/document.lm2#L54892):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_ebias(input_type_id input_ebias)
+  document.hdf5\hdf5\H5Tset_ebias(input_type_id input_ebias)
   ```
 
   <details>
@@ -342,7 +342,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L55293)
+- [`document.hdf5\H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L55293)
 
   H5Tset_fields() sets the locations and sizes of the various floating-point bit fields. The field positions are bit positions in the significant region of the datatype. Bits are numbered with the least significant bit number zero.
 
@@ -355,7 +355,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_fields`](../../docs/core_catalog/bindings/document.lm2#L55293):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
+  document.hdf5\hdf5\H5Tset_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
   ```
 
   <details>
@@ -400,7 +400,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L46328)
+- [`document.hdf5\H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L46328)
 
   H5Tset_inpad() If any internal bits of a floating point-type are unused (that is, those significant bits which are not part of the sign, exponent, or mantissa), then H5Tset_inpad() will be filled according to the value of the padding value property inpad. Valid padding types are: this H5T_pad_t_snip
 
@@ -413,7 +413,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_inpad`](../../docs/core_catalog/bindings/document.lm2#L46328):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_inpad(input_type_id input_pad)
+  document.hdf5\hdf5\H5Tset_inpad(input_type_id input_pad)
   ```
 
   <details>
@@ -441,7 +441,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L46294)
+- [`document.hdf5\H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L46294)
 
   H5Tset_norm() sets the mantissa normalization of a floating-point datatype. Valid normalization types are: this H5T_norm_t_snip
 
@@ -454,7 +454,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_norm`](../../docs/core_catalog/bindings/document.lm2#L46294):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_norm(input_type_id input_norm)
+  document.hdf5\hdf5\H5Tset_norm(input_type_id input_norm)
   ```
 
   <details>
@@ -480,7 +480,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L54909)
+- [`document.hdf5\H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L54909)
 
   H5Tset_offset() sets the bit offset of the first significant bit.
 
@@ -502,7 +502,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L54909):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_offset(input_type_id input_offset)
+  document.hdf5\hdf5\H5Tset_offset(input_type_id input_offset)
   ```
 
   <details>
@@ -557,7 +557,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L46311)
+- [`document.hdf5\H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L46311)
 
   H5Tset_order() sets the byte order of a datatype.\n Byte order can currently be set to any of the following: this H5T_order_t_snip #H5T_ORDER_MIXED (3) is a valid value for order only when returned by the function H5Tget_order(); it cannot be set with H5Tset_order().
 
@@ -570,7 +570,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_order`](../../docs/core_catalog/bindings/document.lm2#L46311):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_order(input_type_id input_order)
+  document.hdf5\hdf5\H5Tset_order(input_type_id input_order)
   ```
 
   <details>
@@ -621,7 +621,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L46344)
+- [`document.hdf5\H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L46344)
 
   H5Tset_pad() sets the least and most-significant bits padding types. Available values are: \padding_type
 
@@ -634,7 +634,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_pad`](../../docs/core_catalog/bindings/document.lm2#L46344):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_pad(input_type_id input_lsb input_msb)
+  document.hdf5\hdf5\H5Tset_pad(input_type_id input_lsb input_msb)
   ```
 
   <details>
@@ -659,7 +659,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L54924)
+- [`document.hdf5\H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L54924)
 
   H5Tset_precision() sets the precision of an atomic datatype. The precision is the number of significant bits which, unless padding is present, is 8 times larger than the value returned by H5Tget_size().
 
@@ -672,7 +672,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_precision`](../../docs/core_catalog/bindings/document.lm2#L54924):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_precision(input_type_id input_prec)
+  document.hdf5\hdf5\H5Tset_precision(input_type_id input_prec)
   ```
 
   <details>
@@ -724,7 +724,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L46359)
+- [`document.hdf5\H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L46359)
 
   H5Tset_sign() sets the sign property for an integer type: \sign_prop
 
@@ -737,7 +737,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_sign`](../../docs/core_catalog/bindings/document.lm2#L46359):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_sign(input_type_id input_sign)
+  document.hdf5\hdf5\H5Tset_sign(input_type_id input_sign)
   ```
 
   <details>
@@ -762,7 +762,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L54938)
+- [`document.hdf5\H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L54938)
 
   H5Tset_size() sets the total size, `size`, in bytes, for a datatype.
 
@@ -775,7 +775,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_size`](../../docs/core_catalog/bindings/document.lm2#L54938):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_size(input_type_id input_size)
+  document.hdf5\hdf5\H5Tset_size(input_type_id input_size)
   ```
 
   <details>
@@ -843,7 +843,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L46374)
+- [`document.hdf5\H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L46374)
 
   H5Tset_strpad() defines the type of padding used for a string datatype.
 
@@ -856,7 +856,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_strpad`](../../docs/core_catalog/bindings/document.lm2#L46374):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_strpad(input_type_id input_strpad)
+  document.hdf5\hdf5\H5Tset_strpad(input_type_id input_strpad)
   ```
 
   <details>
@@ -909,7 +909,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L47183)
+- [`document.hdf5\H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L47183)
 
   H5Tset_tag() tags an opaque datatype `type` with a descriptive ASCII identifier, `tag.`
 
@@ -922,7 +922,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tset_tag`](../../docs/core_catalog/bindings/document.lm2#L47183):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tset_tag(input_type input_tag)
+  document.hdf5\hdf5\H5Tset_tag(input_type input_tag)
   ```
 
   <details>
@@ -968,7 +968,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 | `name`, `ndims`, `dim`, `member_id`, `parent_id`, `value` | Array-type dimensions, compound member index/name or enum name/value. Two type IDs identify types to compare. |
 | `src_id`, `dst_id`, `pers`, `func`, `nelmts`, `buf`, `background`, `pcdata` | Source/destination conversion types, element count and mutable buffer. Background supplies auxiliary storage; func/pcdata identifies a registered converter and its state. |
 
-- [`document\hdf5\H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L51544)
+- [`document.hdf5\H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L51544)
 
   H5Tarray_create1() creates a new array datatype object.\n\n base_id is the datatype of every element of the array, i.e., of the number at each position in the array.
 
@@ -977,7 +977,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tarray_create1`](../../docs/core_catalog/bindings/document.lm2#L51544):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tarray_create1(input_base_id input_ndims input_dim input_perm)
+  document.hdf5\hdf5\H5Tarray_create1(input_base_id input_ndims input_dim input_perm)
   ```
 
   <details>
@@ -1013,7 +1013,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L55776)
+- [`document.hdf5\H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L55776)
 
   H5Tarray_create2() creates a new array datatype object.\n\n base_id is the datatype of every element of the array, i.e., of the number at each position in the array.
 
@@ -1022,7 +1022,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tarray_create2`](../../docs/core_catalog/bindings/document.lm2#L55776):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tarray_create2(input_base_id input_ndims input_dim)
+  document.hdf5\hdf5\H5Tarray_create2(input_base_id input_ndims input_dim)
   ```
 
   <details>
@@ -1048,7 +1048,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L42976)
+- [`document.hdf5\H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L42976)
 
   ------------------------------------------------------------------------- Function: H5Tclose
 
@@ -1059,7 +1059,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tclose`](../../docs/core_catalog/bindings/document.lm2#L42976):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tclose(input_type_id)
+  document.hdf5\hdf5\H5Tclose(input_type_id)
   ```
 
   <details>
@@ -1079,7 +1079,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L44686)
+- [`document.hdf5\H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L44686)
 
   ------------------------------------------------------------------------- Function: H5Tclose_async
 
@@ -1090,7 +1090,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tclose_async`](../../docs/core_catalog/bindings/document.lm2#L44686):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tclose_async(input_app_file input_app_func input_app_line input_type_id input_es_id)
+  document.hdf5\hdf5\H5Tclose_async(input_app_file input_app_func input_app_line input_type_id input_es_id)
   ```
 
   <details>
@@ -1110,7 +1110,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L48968)
+- [`document.hdf5\H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L48968)
 
   H5Tcommit1() commits the transient datatype (not immutable) to a file, turning it into a named datatype.
 
@@ -1123,7 +1123,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tcommit1`](../../docs/core_catalog/bindings/document.lm2#L48968):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcommit1(input_loc_id input_name input_type_id)
+  document.hdf5\hdf5\H5Tcommit1(input_loc_id input_name input_type_id)
   ```
 
   <details>
@@ -1179,7 +1179,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L49238)
+- [`document.hdf5\H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L49238)
 
   H5Tcommit2() saves a transient datatype as an immutable committed datatype in a file. The datatype specified by `dtype_id` is committed to the file with the name name at the location specified by `loc_id` and with the datatype creation and access property lists `tcpl_id` and `tapl_id`, respectively.
 
@@ -1192,7 +1192,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tcommit2`](../../docs/core_catalog/bindings/document.lm2#L49238):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcommit2(input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id)
+  document.hdf5\hdf5\H5Tcommit2(input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id)
   ```
 
   <details>
@@ -1239,7 +1239,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L42159)
+- [`document.hdf5\H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L42159)
 
   H5Tcommit_anon() explicitly includes property lists, which provides for greater control of the creation process and of the properties of the new named datatype. H5Tcommit() always uses default properties. H5Tcommit_anon() neither provides the new named datatype's name nor links it into the HDF5 file structure; those actions must be performed separately through a call to H5Olink(), which offers greater control over linking.
 
@@ -1250,7 +1250,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tcommit_anon`](../../docs/core_catalog/bindings/document.lm2#L42159):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcommit_anon(input_loc_id input_type_id input_tcpl_id input_tapl_id)
+  document.hdf5\hdf5\H5Tcommit_anon(input_loc_id input_type_id input_tcpl_id input_tapl_id)
   ```
 
   <details>
@@ -1290,7 +1290,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L44070)
+- [`document.hdf5\H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L44070)
 
   ------------------------------------------------------------------------- Function: H5Tcommit_async
 
@@ -1301,7 +1301,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tcommit_async`](../../docs/core_catalog/bindings/document.lm2#L44070):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcommit_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_es_id)
+  document.hdf5\hdf5\H5Tcommit_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_es_id)
   ```
 
   <details>
@@ -1321,7 +1321,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L43019)
+- [`document.hdf5\H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L43019)
 
   1.8.0 Fortran API was added
 
@@ -1332,7 +1332,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tcommitted`](../../docs/core_catalog/bindings/document.lm2#L43019):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcommitted(input_type_id)
+  document.hdf5\hdf5\H5Tcommitted(input_type_id)
   ```
 
   <details>
@@ -1357,7 +1357,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L51034)
+- [`document.hdf5\H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L51034)
 
   -------------------------------------------------------------------------- H5Tconvert() converts `nelmts` elements from a source datatype, specified by `src_id`, to a destination datatype, `dst_id.` The source elements are packed in `buf` and on return the destination elements will be packed in `buf.` That is, the conversion is performed in place.
 
@@ -1370,7 +1370,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tconvert`](../../docs/core_catalog/bindings/document.lm2#L51034):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tconvert(input_src_id input_dst_id input_nelmts input_buf input_background input_plist_id)
+  document.hdf5\hdf5\H5Tconvert(input_src_id input_dst_id input_nelmts input_buf input_background input_plist_id)
   ```
 
   <details>
@@ -1426,7 +1426,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L42867)
+- [`document.hdf5\H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L42867)
 
   ------------------------------------------------------------------------- Function: H5Tcopy
 
@@ -1444,7 +1444,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tcopy`](../../docs/core_catalog/bindings/document.lm2#L42867):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcopy(input_type_id)
+  document.hdf5\hdf5\H5Tcopy(input_type_id)
   ```
 
   <details>
@@ -1466,7 +1466,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L43303)
+- [`document.hdf5\H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L43303)
 
   H5Tcreate() creates a new datatype of the specified class with the specified number of bytes. This function is used only with the following datatype classes: - #H5T_COMPOUND - #H5T_OPAQUE - #H5T_ENUM - #H5T_STRING
 
@@ -1486,7 +1486,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tcreate`](../../docs/core_catalog/bindings/document.lm2#L43303):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcreate(input_type input_size)
+  document.hdf5\hdf5\H5Tcreate(input_type input_size)
   ```
 
   <details>
@@ -1533,7 +1533,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L41482)
+- [`document.hdf5\H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L41482)
 
   H5Tenum_create() creates a new enumeration datatype based on the specified base datatype, dtype_id, which must be an integer datatype.
 
@@ -1548,7 +1548,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tenum_create`](../../docs/core_catalog/bindings/document.lm2#L41482):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tenum_create(input_base_id)
+  document.hdf5\hdf5\H5Tenum_create(input_base_id)
   ```
 
   <a id="worked-capi_9bc7c4fba3113347"></a>
@@ -1558,10 +1558,10 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   ```lm2
   ReadH5TenumCreate:
-      base_id :document\hdf5\hdf5\hid_t
-      return: document\hdf5\hdf5\hid_t
+      base_id :document.hdf5\hdf5\hid_t
+      return: document.hdf5\hdf5\hid_t
       run:
-          return: document\hdf5\hdf5\H5Tenum_create(base_id)
+          return: document.hdf5\hdf5\H5Tenum_create(base_id)
   ```
 
   Calling `run` yields a `hid_t` value that another method of the same input type can receive.
@@ -1594,7 +1594,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L48809)
+- [`document.hdf5\H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L48809)
 
   H5Tenum_insert() inserts a new enumeration datatype member into an enumeration datatype.
 
@@ -1609,7 +1609,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tenum_insert`](../../docs/core_catalog/bindings/document.lm2#L48809):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tenum_insert(input_type input_name input_value)
+  document.hdf5\hdf5\H5Tenum_insert(input_type input_name input_value)
   ```
 
   <details>
@@ -1652,7 +1652,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L51010)
+- [`document.hdf5\H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L51010)
 
   H5Tfind() finds a conversion function that can handle a conversion from type `src_id` to type `dst_id.` The `pcdata` argument is a pointer to a pointer to type conversion data which was created and initialized by the soft type conversion function of this path when the conversion function was installed on the path.
 
@@ -1662,7 +1662,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tfind`](../../docs/core_catalog/bindings/document.lm2#L51010):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tfind(input_src_id input_dst_id input_pcdata)
+  document.hdf5\hdf5\H5Tfind(input_src_id input_dst_id input_pcdata)
   ```
 
   **C implementation:** [H5T.c:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3636)
@@ -1675,7 +1675,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L50129)
+- [`document.hdf5\H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L50129)
 
   H5Tinsert() adds another member to the compound datatype, specified type_id.
 
@@ -1694,7 +1694,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tinsert`](../../docs/core_catalog/bindings/document.lm2#L50129):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tinsert(input_parent_id input_name input_offset input_member_id)
+  document.hdf5\hdf5\H5Tinsert(input_parent_id input_name input_offset input_member_id)
   ```
 
   <details>
@@ -1732,7 +1732,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L42992)
+- [`document.hdf5\H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L42992)
 
   ------------------------------------------------------------------------- Function: H5Tlock
 
@@ -1743,7 +1743,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tlock`](../../docs/core_catalog/bindings/document.lm2#L42992):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tlock(input_type_id)
+  document.hdf5\hdf5\H5Tlock(input_type_id)
   ```
 
   <details>
@@ -1769,7 +1769,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L46986)
+- [`document.hdf5\H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L46986)
 
   H5Topen1() opens a named datatype at the location specified by loc_id and returns an identifier for the datatype. `loc_id` can be either a file or group identifier. The identifier should eventually be closed by calling H5Tclose() to release resources.
 
@@ -1784,7 +1784,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Topen1`](../../docs/core_catalog/bindings/document.lm2#L46986):**
 
   ```lm2
-  document\hdf5\hdf5\H5Topen1(input_loc_id input_name)
+  document.hdf5\hdf5\H5Topen1(input_loc_id input_name)
   ```
 
   <details>
@@ -1818,7 +1818,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L48952)
+- [`document.hdf5\H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L48952)
 
   -------------------------------------------------------------------------- H5Topen2() opens a committed datatype at the location specified by `loc_id` and returns an identifier for the datatype. \p loc_id is either a file or group identifier. The identifier should eventually be closed by calling H5Tclose() to release resources.
 
@@ -1833,7 +1833,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Topen2`](../../docs/core_catalog/bindings/document.lm2#L48952):**
 
   ```lm2
-  document\hdf5\hdf5\H5Topen2(input_loc_id input_name input_tapl_id)
+  document.hdf5\hdf5\H5Topen2(input_loc_id input_name input_tapl_id)
   ```
 
   <details>
@@ -1862,7 +1862,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L44280)
+- [`document.hdf5\H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L44280)
 
   ------------------------------------------------------------------------- Function: H5Topen_async
 
@@ -1875,7 +1875,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Topen_async`](../../docs/core_catalog/bindings/document.lm2#L44280):**
 
   ```lm2
-  document\hdf5\hdf5\H5Topen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_tapl_id input_es_id)
+  document.hdf5\hdf5\H5Topen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_tapl_id input_es_id)
   ```
 
   <details>
@@ -1895,7 +1895,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L43000)
+- [`document.hdf5\H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L43000)
 
   ------------------------------------------------------------------------- Function: H5Tpack
 
@@ -1906,7 +1906,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tpack`](../../docs/core_catalog/bindings/document.lm2#L43000):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tpack(input_type_id)
+  document.hdf5\hdf5\H5Tpack(input_type_id)
   ```
 
   <details>
@@ -1927,7 +1927,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L43327)
+- [`document.hdf5\H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L43327)
 
   H5Tregister() registers a hard or soft conversion function for a datatype conversion path. The parameter `pers` indicates whether a conversion function is hard (#H5T_PERS_HARD) or soft (#H5T_PERS_SOFT). User-defined functions employing compiler casting are designated as \Emph{hard}; other user-defined conversion functions registered with the HDF5 library (with H5Tregister() ) are designated as \Emph{soft}. The HDF5 library also has its own hard and soft conversion functions.
 
@@ -1940,7 +1940,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tregister`](../../docs/core_catalog/bindings/document.lm2#L43327):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tregister(input_pers input_name input_src_id input_dst_id input_func)
+  document.hdf5\hdf5\H5Tregister(input_pers input_name input_src_id input_dst_id input_func)
   ```
 
   <details>
@@ -1994,7 +1994,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L43341)
+- [`document.hdf5\H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L43341)
 
   H5Tunregister() removes a conversion function matching criteria such as soft or hard conversion, source and destination types, and the conversion function.
 
@@ -2009,7 +2009,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tunregister`](../../docs/core_catalog/bindings/document.lm2#L43341):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tunregister(input_pers input_name input_src_id input_dst_id input_func)
+  document.hdf5\hdf5\H5Tunregister(input_pers input_name input_src_id input_dst_id input_func)
   ```
 
   <details>
@@ -2050,7 +2050,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L41490)
+- [`document.hdf5\H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L41490)
 
   ------------------------------------------------------------------------- Function: H5Tvlen_create
 
@@ -2062,7 +2062,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tvlen_create`](../../docs/core_catalog/bindings/document.lm2#L41490):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tvlen_create(input_base_id)
+  document.hdf5\hdf5\H5Tvlen_create(input_base_id)
   ```
 
   <details>
@@ -2095,7 +2095,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 | `size`, `spos`, `epos`, `esize`, `mpos`, `msize` | Datatype size, precision and field layout: sign/exponent/mantissa positions and sizes, byte order and string settings. Get reads a type setting; set changes it. |
 | `membno`, `name`, `value`, `dims`, `type1_id`, `type2_id` | Array-type dimensions, compound member index/name or enum name/value. Two type IDs identify types to compare. |
 
-- [`document\hdf5\H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L42718)
+- [`document.hdf5\H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L42718)
 
   ------------------------------------------------------------------------- Function: H5Tcompiler_conv
 
@@ -2108,7 +2108,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tcompiler_conv`](../../docs/core_catalog/bindings/document.lm2#L42718):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcompiler_conv(input_src_id input_dst_id)
+  document.hdf5\hdf5\H5Tcompiler_conv(input_src_id input_dst_id)
   ```
 
   <details>
@@ -2131,7 +2131,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L41503)
+- [`document.hdf5\H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L41503)
 
   ------------------------------------------------------------------------- Function: H5Tcomplex_create
 
@@ -2143,7 +2143,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tcomplex_create`](../../docs/core_catalog/bindings/document.lm2#L41503):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tcomplex_create(input_base_type_id)
+  document.hdf5\hdf5\H5Tcomplex_create(input_base_type_id)
   ```
 
   <details>
@@ -2164,7 +2164,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L41393)
+- [`document.hdf5\H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L41393)
 
   H5Tdecode1() Given an object description of datatype in binary in a buffer, H5Tdecode() reconstructs the HDF5 datatype object and returns a new object handle for it. The binary description of the object is encoded by H5Tencode(). User is responsible for passing in the right buffer.
 
@@ -2179,7 +2179,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tdecode1`](../../docs/core_catalog/bindings/document.lm2#L41393):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tdecode1(input_buf)
+  document.hdf5\hdf5\H5Tdecode1(input_buf)
   ```
 
   <details>
@@ -2217,7 +2217,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L45435)
+- [`document.hdf5\H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L45435)
 
   H5Tdecode2() Given an object description of datatype in binary in a buffer, H5Tdecode2() reconstructs the HDF5 datatype object and returns a new object handle for it. The binary description of the object is encoded by H5Tencode(). User is responsible for passing in the right buffer.
 
@@ -2232,7 +2232,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tdecode2`](../../docs/core_catalog/bindings/document.lm2#L45435):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tdecode2(input_buf input_buf_size)
+  document.hdf5\hdf5\H5Tdecode2(input_buf input_buf_size)
   ```
 
   <details>
@@ -2262,7 +2262,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L46215)
+- [`document.hdf5\H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L46215)
 
   H5Tdetect_class() determines whether the datatype specified in type_id contains any datatypes of the datatype class specified in `dtype_class.`
 
@@ -2275,7 +2275,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tdetect_class`](../../docs/core_catalog/bindings/document.lm2#L46215):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tdetect_class(input_type_id input_cls)
+  document.hdf5\hdf5\H5Tdetect_class(input_type_id input_cls)
   ```
 
   <details>
@@ -2308,7 +2308,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L52765)
+- [`document.hdf5\H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L52765)
 
   H5Tencode() Given datatype identifier, H5Tencode() converts a datatype description into binary form in a buffer. Using this binary form in the buffer, a datatype object can be reconstructed using H5Tdecode() to return a new object handle (`hid_t`) for this datatype.
 
@@ -2323,7 +2323,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tencode`](../../docs/core_catalog/bindings/document.lm2#L52765):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tencode(input_obj_id input_buf input_nalloc)
+  document.hdf5\hdf5\H5Tencode(input_obj_id input_buf input_nalloc)
   ```
 
   <details>
@@ -2361,7 +2361,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L50397)
+- [`document.hdf5\H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L50397)
 
   H5Tenum_nameof() finds the symbol name that corresponds to the specified `value` of the enumeration datatype `type.`
 
@@ -2371,7 +2371,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tenum_nameof`](../../docs/core_catalog/bindings/document.lm2#L50397):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tenum_nameof(input_type input_value input_name input_size)
+  document.hdf5\hdf5\H5Tenum_nameof(input_type input_value input_name input_size)
   ```
 
   <details>
@@ -2396,7 +2396,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L49630)
+- [`document.hdf5\H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L49630)
 
   H5Tenum_valueof() finds the value that corresponds to the specified name of the enumeration datatype `dtype_id.`
 
@@ -2405,7 +2405,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tenum_valueof`](../../docs/core_catalog/bindings/document.lm2#L49630):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tenum_valueof(input_type input_name input_value)
+  document.hdf5\hdf5\H5Tenum_valueof(input_type input_name input_value)
   ```
 
   <details>
@@ -2433,7 +2433,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L42853)
+- [`document.hdf5\H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L42853)
 
   ------------------------------------------------------------------------- Function: H5Tequal
 
@@ -2446,7 +2446,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tequal`](../../docs/core_catalog/bindings/document.lm2#L42853):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tequal(input_type1_id input_type2_id)
+  document.hdf5\hdf5\H5Tequal(input_type1_id input_type2_id)
   ```
 
   <details>
@@ -2466,7 +2466,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L42984)
+- [`document.hdf5\H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L42984)
 
   type_id to be immediately flushed to disk without removing the data from the cache.
 
@@ -2479,7 +2479,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tflush`](../../docs/core_catalog/bindings/document.lm2#L42984):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tflush(input_type_id)
+  document.hdf5\hdf5\H5Tflush(input_type_id)
   ```
 
   <details>
@@ -2524,7 +2524,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L51375)
+- [`document.hdf5\H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L51375)
 
   H5Tget_array_dims1() returns the sizes of the dimensions and the dimension permutations of the specified array datatype object.
 
@@ -2534,7 +2534,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_array_dims1`](../../docs/core_catalog/bindings/document.lm2#L51375):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_array_dims1(input_type_id input_dims input_perm)
+  document.hdf5\hdf5\H5Tget_array_dims1(input_type_id input_dims input_perm)
   ```
 
   <details>
@@ -2563,7 +2563,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L51307)
+- [`document.hdf5\H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L51307)
 
   H5Tget_array_dims2() returns the sizes of the dimensions of the specified array datatype object in the array `dims.`
 
@@ -2573,7 +2573,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_array_dims2`](../../docs/core_catalog/bindings/document.lm2#L51307):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_array_dims2(input_type_id input_dims)
+  document.hdf5\hdf5\H5Tget_array_dims2(input_type_id input_dims)
   ```
 
   <details>
@@ -2593,7 +2593,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L43040)
+- [`document.hdf5\H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L43040)
 
   ------------------------------------------------------------------------- Function: H5Tget_array_ndims
 
@@ -2605,7 +2605,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_array_ndims`](../../docs/core_catalog/bindings/document.lm2#L43040):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_array_ndims(input_type_id)
+  document.hdf5\hdf5\H5Tget_array_ndims(input_type_id)
   ```
 
   <details>
@@ -2625,7 +2625,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L42888)
+- [`document.hdf5\H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L42888)
 
   this H5T_class_t_snip
 
@@ -2638,7 +2638,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_class`](../../docs/core_catalog/bindings/document.lm2#L42888):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_class(input_type_id)
+  document.hdf5\hdf5\H5Tget_class(input_type_id)
   ```
 
   <details>
@@ -2671,7 +2671,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42876)
+- [`document.hdf5\H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42876)
 
   ------------------------------------------------------------------------- Function: H5Tget_create_plist
 
@@ -2686,7 +2686,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42876):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_create_plist(input_type_id)
+  document.hdf5\hdf5\H5Tget_create_plist(input_type_id)
   ```
 
   <details>
@@ -2709,7 +2709,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L42900)
+- [`document.hdf5\H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L42900)
 
   ------------------------------------------------------------------------- Function: H5Tget_cset
 
@@ -2722,7 +2722,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_cset`](../../docs/core_catalog/bindings/document.lm2#L42900):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_cset(input_type_id)
+  document.hdf5\hdf5\H5Tget_cset(input_type_id)
   ```
 
   <details>
@@ -2746,7 +2746,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L43067)
+- [`document.hdf5\H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L43067)
 
   ------------------------------------------------------------------------- Function: H5Tget_ebias
 
@@ -2759,7 +2759,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_ebias`](../../docs/core_catalog/bindings/document.lm2#L43067):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_ebias(input_type_id)
+  document.hdf5\hdf5\H5Tget_ebias(input_type_id)
   ```
 
   <details>
@@ -2779,7 +2779,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L54306)
+- [`document.hdf5\H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L54306)
 
   H5Tget_fields() retrieves information about the locations of the various bit fields of a floating point datatype. The field positions are bit positions in the significant region of the datatype. Bits are numbered with the least significant bit number zero. Any (or even all) of the arguments can be null pointers.
 
@@ -2788,7 +2788,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_fields`](../../docs/core_catalog/bindings/document.lm2#L54306):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
+  document.hdf5\hdf5\H5Tget_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
   ```
 
   <details>
@@ -2808,7 +2808,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L42940)
+- [`document.hdf5\H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L42940)
 
   this H5T_pad_t_snip
 
@@ -2821,7 +2821,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_inpad`](../../docs/core_catalog/bindings/document.lm2#L42940):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_inpad(input_type_id)
+  document.hdf5\hdf5\H5Tget_inpad(input_type_id)
   ```
 
   <details>
@@ -2849,7 +2849,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L55625)
+- [`document.hdf5\H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L55625)
 
   Given a compound datatype, `dtype_id`, H5Tget_member_class() returns the datatype class of the member specified by `member_no.`
 
@@ -2865,7 +2865,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_member_class`](../../docs/core_catalog/bindings/document.lm2#L55625):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_member_class(input_type_id input_membno)
+  document.hdf5\hdf5\H5Tget_member_class(input_type_id input_membno)
   ```
 
   <details>
@@ -2893,7 +2893,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L47169)
+- [`document.hdf5\H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L47169)
 
   H5Tget_member_index() retrieves the index of a field of a compound datatype or an element of an enumeration datatype.
 
@@ -2907,7 +2907,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_member_index`](../../docs/core_catalog/bindings/document.lm2#L47169):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_member_index(input_type_id input_name)
+  document.hdf5\hdf5\H5Tget_member_index(input_type_id input_name)
   ```
 
   <details>
@@ -2940,7 +2940,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L55641)
+- [`document.hdf5\H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L55641)
 
   H5Tget_member_name() retrieves the name of a field of a compound datatype or an element of an enumeration datatype.
 
@@ -2957,7 +2957,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_member_name`](../../docs/core_catalog/bindings/document.lm2#L55641):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_member_name(input_type_id input_membno)
+  document.hdf5\hdf5\H5Tget_member_name(input_type_id input_membno)
   ```
 
   <details>
@@ -2994,7 +2994,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L55657)
+- [`document.hdf5\H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L55657)
 
   H5Tget_member_offset() retrieves the byte offset of the beginning of a field within a compound datatype with respect to the beginning of the compound datatype datum.
 
@@ -3013,7 +3013,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_member_offset`](../../docs/core_catalog/bindings/document.lm2#L55657):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_member_offset(input_type_id input_membno)
+  document.hdf5\hdf5\H5Tget_member_offset(input_type_id input_membno)
   ```
 
   <details>
@@ -3044,7 +3044,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L55609)
+- [`document.hdf5\H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L55609)
 
   H5Tget_member_type() returns the datatype of the specified member. The caller should invoke H5Tclose() to release resources associated with the type.
 
@@ -3062,7 +3062,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_member_type`](../../docs/core_catalog/bindings/document.lm2#L55609):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_member_type(input_type_id input_membno)
+  document.hdf5\hdf5\H5Tget_member_type(input_type_id input_membno)
   ```
 
   <details>
@@ -3091,7 +3091,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L55833)
+- [`document.hdf5\H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L55833)
 
   H5Tget_member_value() returns the value of the enumeration datatype member `member_no.`
 
@@ -3100,7 +3100,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_member_value`](../../docs/core_catalog/bindings/document.lm2#L55833):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_member_value(input_type_id input_membno input_value)
+  document.hdf5\hdf5\H5Tget_member_value(input_type_id input_membno input_value)
   ```
 
   <details>
@@ -3129,7 +3129,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L46278)
+- [`document.hdf5\H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L46278)
 
   H5Tget_native_type() returns the equivalent native datatype identifier for the datatype specified by `type_id.`
 
@@ -3144,7 +3144,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_native_type`](../../docs/core_catalog/bindings/document.lm2#L46278):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_native_type(input_type_id input_direction)
+  document.hdf5\hdf5\H5Tget_native_type(input_type_id input_direction)
   ```
 
   <details>
@@ -3262,7 +3262,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L43048)
+- [`document.hdf5\H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L43048)
 
   ------------------------------------------------------------------------- Function: H5Tget_nmembers
 
@@ -3277,7 +3277,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_nmembers`](../../docs/core_catalog/bindings/document.lm2#L43048):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_nmembers(input_type_id)
+  document.hdf5\hdf5\H5Tget_nmembers(input_type_id)
   ```
 
   <details>
@@ -3298,7 +3298,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L42912)
+- [`document.hdf5\H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L42912)
 
   ------------------------------------------------------------------------- Function: H5Tget_norm
 
@@ -3311,7 +3311,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_norm`](../../docs/core_catalog/bindings/document.lm2#L42912):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_norm(input_type_id)
+  document.hdf5\hdf5\H5Tget_norm(input_type_id)
   ```
 
   <details>
@@ -3332,7 +3332,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L43056)
+- [`document.hdf5\H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L43056)
 
   ------------------------------------------------------------------------- Function: H5Tget_offset
 
@@ -3353,7 +3353,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_offset`](../../docs/core_catalog/bindings/document.lm2#L43056):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_offset(input_type_id)
+  document.hdf5\hdf5\H5Tget_offset(input_type_id)
   ```
 
   <details>
@@ -3389,7 +3389,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L42928)
+- [`document.hdf5\H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L42928)
 
   this H5T_order_t_snip Members of a compound datatype need not have the same byte order. If members of a compound datatype have more than one of little endian, big endian, or VAX byte order, H5Tget_order() will return #H5T_ORDER_MIXED for the compound datatype. A byte order of #H5T_ORDER_NONE will, however, be ignored; for example, if one or more members of a compound datatype have byte order #H5T_ORDER_NONE but all other members have byte order #H5T_ORDER_LE, H5Tget_order() will return #H5T_ORDER_LE for the compound datatype.
 
@@ -3403,7 +3403,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_order`](../../docs/core_catalog/bindings/document.lm2#L42928):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_order(input_type_id)
+  document.hdf5\hdf5\H5Tget_order(input_type_id)
   ```
 
   <details>
@@ -3428,7 +3428,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L52695)
+- [`document.hdf5\H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L52695)
 
   H5Tget_pad() retrieves the padding type of the least and most-significant bit padding. Valid padding types are: this H5T_pad_t_snip
 
@@ -3437,7 +3437,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_pad`](../../docs/core_catalog/bindings/document.lm2#L52695):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_pad(input_type_id input_lsb input_msb)
+  document.hdf5\hdf5\H5Tget_pad(input_type_id input_lsb input_msb)
   ```
 
   <details>
@@ -3457,7 +3457,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L43075)
+- [`document.hdf5\H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L43075)
 
   ------------------------------------------------------------------------- Function: H5Tget_precision
 
@@ -3471,7 +3471,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_precision`](../../docs/core_catalog/bindings/document.lm2#L43075):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_precision(input_type_id)
+  document.hdf5\hdf5\H5Tget_precision(input_type_id)
   ```
 
   <details>
@@ -3494,7 +3494,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L42952)
+- [`document.hdf5\H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L42952)
 
   this H5T_sign_t_snip
 
@@ -3506,7 +3506,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_sign`](../../docs/core_catalog/bindings/document.lm2#L42952):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_sign(input_type_id)
+  document.hdf5\hdf5\H5Tget_sign(input_type_id)
   ```
 
   <details>
@@ -3531,7 +3531,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43087)
+- [`document.hdf5\H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43087)
 
   For atomic datatypes, array datatypes, compound datatypes, and other datatypes of a constant size, the returned value is the size of the actual datatype in bytes.
 
@@ -3546,7 +3546,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43087):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_size(input_type_id)
+  document.hdf5\hdf5\H5Tget_size(input_type_id)
   ```
 
   <a id="worked-capi_95c876bbc59e84bd"></a>
@@ -3555,7 +3555,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   Compare the result of `H5Tget_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t document\hdf5\hdf5\H5Tget_size(type_id)
+  measured :size_t document.hdf5\hdf5\H5Tget_size(type_id)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3587,7 +3587,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L42964)
+- [`document.hdf5\H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L42964)
 
   ------------------------------------------------------------------------- Function: H5Tget_strpad
 
@@ -3600,7 +3600,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_strpad`](../../docs/core_catalog/bindings/document.lm2#L42964):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_strpad(input_type_id)
+  document.hdf5\hdf5\H5Tget_strpad(input_type_id)
   ```
 
   <details>
@@ -3623,7 +3623,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L42840)
+- [`document.hdf5\H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L42840)
 
   type_id is derived. In the case of an enumeration type, the return value is an integer type.
 
@@ -3636,7 +3636,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_super`](../../docs/core_catalog/bindings/document.lm2#L42840):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_super(input_type)
+  document.hdf5\hdf5\H5Tget_super(input_type)
   ```
 
   <details>
@@ -3666,7 +3666,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L43099)
+- [`document.hdf5\H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L43099)
 
   type.
 
@@ -3678,7 +3678,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tget_tag`](../../docs/core_catalog/bindings/document.lm2#L43099):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tget_tag(input_type)
+  document.hdf5\hdf5\H5Tget_tag(input_type)
   ```
 
   <details>
@@ -3706,7 +3706,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L43028)
+- [`document.hdf5\H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L43028)
 
   a positive value if the specified datatype is a variable-length string 0 if the specified datatype is not a variable-length string a negative value when the function fails
 
@@ -3717,7 +3717,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Tis_variable_str`](../../docs/core_catalog/bindings/document.lm2#L43028):**
 
   ```lm2
-  document\hdf5\hdf5\H5Tis_variable_str(input_type_id)
+  document.hdf5\hdf5\H5Tis_variable_str(input_type_id)
   ```
 
   <details>
@@ -3748,7 +3748,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L50782)
+- [`document.hdf5\H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L50782)
 
   H5Treclaim() reclaims memory buffers created to store VL datatypes. It only frees the variable length data in the selection defined in the dataspace specified by `space_id.` The dataset transfer property list `plist_id` is required to find the correct allocation and/or free methods for the variable-length data in the buffer.
 
@@ -3761,7 +3761,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Treclaim`](../../docs/core_catalog/bindings/document.lm2#L50782):**
 
   ```lm2
-  document\hdf5\hdf5\H5Treclaim(input_type_id input_space_id input_plist_id input_buf)
+  document.hdf5\hdf5\H5Treclaim(input_type_id input_space_id input_plist_id input_buf)
   ```
 
   <details>
@@ -3789,7 +3789,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\hdf5\H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L43008)
+- [`document.hdf5\H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L43008)
 
   ------------------------------------------------------------------------- Function: H5Trefresh
 
@@ -3800,7 +3800,7 @@ An HDF5 datatype describes element size, byte order and structure: a number, str
   **Call shape [`H5Trefresh`](../../docs/core_catalog/bindings/document.lm2#L43008):**
 
   ```lm2
-  document\hdf5\hdf5\H5Trefresh(input_type_id)
+  document.hdf5\hdf5\H5Trefresh(input_type_id)
   ```
 
   <details>

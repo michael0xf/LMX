@@ -9,11 +9,11 @@ In the active GIF palette the background has components 10, 20 and 30. Supply th
 
 ```lm2
 IsBackground:
-    gif :@image\gifdec\gd_GIF
+    gif :@image.gifdec\gd_GIF
     rgb :@[]uint8_t
     return: int
     run:
-        return: image\gifdec\gd_is_bgcolor(gif rgb)
+        return: image.gifdec\gd_is_bgcolor(gif rgb)
 ```
 
 The result 1 confirms a match with the current palette’s background.
@@ -50,7 +50,7 @@ void gd_close_gif ( gd_GIF * gif )
 **Call shape [`gd_close_gif`](../image.lm2#L2555):**
 
 ```lm2
-image\gifdec\gd_close_gif(input_gif)
+image.gifdec\gd_close_gif(input_gif)
 ```
 
 **C implementation:** [gifdec.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-525)
@@ -82,7 +82,7 @@ int gd_get_frame ( gd_GIF * gif )
 **Call shape [`gd_get_frame`](../image.lm2#L2547):**
 
 ```lm2
-image\gifdec\gd_get_frame(input_gif)
+image.gifdec\gd_get_frame(input_gif)
 ```
 
 **C implementation:** [gifdec.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-486)
@@ -113,7 +113,7 @@ int gd_is_bgcolor ( gd_GIF * gif , uint8_t color [ 3 ] )
 **Call shape [`gd_is_bgcolor`](../image.lm2#L2536):**
 
 ```lm2
-image\gifdec\gd_is_bgcolor(input_gif input_color)
+image.gifdec\gd_is_bgcolor(input_gif input_color)
 ```
 
 **C implementation:** [gifdec.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-513)
@@ -143,7 +143,7 @@ gd_GIF * gd_open_gif ( const char * fname )
 **Call shape [`gd_open_gif`](../image.lm2#L2513):**
 
 ```lm2
-image\gifdec\gd_open_gif(input_fname)
+image.gifdec\gd_open_gif(input_fname)
 ```
 
 **C implementation:** [gifdec.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-41)
@@ -168,16 +168,16 @@ MoreSystemsGifSingleFrame:
         file :@Standard\File Standard\fopen("pixel.gif" "wb")
         Standard\assert(file != 0 && Standard\fwrite(@(SystemsFixtures\gif[0]) 1 length(SystemsFixtures\gif) file) = length(SystemsFixtures\gif))
         Standard\assert(Standard\fclose(file) = 0)
-        gif :@image\gifdec\gd_GIF image\gifdec\gd_open_gif("pixel.gif")
+        gif :@image.gifdec\gd_GIF image.gifdec\gd_open_gif("pixel.gif")
         Standard\assert(gif != 0 && gif\width = 1 && gif\height = 1)
         rgb :[3]uchar
-        Standard\assert(image\gifdec\gd_get_frame(gif) = 1)
-        image\gifdec\gd_render_frame(gif @rgb[0])
+        Standard\assert(image.gifdec\gd_get_frame(gif) = 1)
+        image.gifdec\gd_render_frame(gif @rgb[0])
         Standard\assert(rgb[0] = 255 && rgb[1] = 0 && rgb[2] = 0)
-        Standard\assert(image\gifdec\gd_get_frame(gif) = 0)
-        image\gifdec\gd_rewind(gif)
-        Standard\assert(image\gifdec\gd_get_frame(gif) = 1)
-        image\gifdec\gd_close_gif(gif)
+        Standard\assert(image.gifdec\gd_get_frame(gif) = 0)
+        image.gifdec\gd_rewind(gif)
+        Standard\assert(image.gifdec\gd_get_frame(gif) = 1)
+        image.gifdec\gd_close_gif(gif)
         Standard\assert(Standard\remove("pixel.gif") = 0)
         Standard\puts("GIF: red frame, end, rewind")
         return: 0
@@ -207,7 +207,7 @@ void gd_render_frame ( gd_GIF * gif , uint8_t * buffer )
 **Call shape [`gd_render_frame`](../image.lm2#L2524):**
 
 ```lm2
-image\gifdec\gd_render_frame(input_gif input_buffer)
+image.gifdec\gd_render_frame(input_gif input_buffer)
 ```
 
 **C implementation:** [gifdec.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-506)
@@ -235,7 +235,7 @@ void gd_rewind ( gd_GIF * gif )
 **Call shape [`gd_rewind`](../image.lm2#L2560):**
 
 ```lm2
-image\gifdec\gd_rewind(input_gif)
+image.gifdec\gd_rewind(input_gif)
 ```
 
 **C implementation:** [gifdec.c:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-519)

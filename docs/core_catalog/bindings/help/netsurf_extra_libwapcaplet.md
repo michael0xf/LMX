@@ -10,11 +10,11 @@ Supply the three bytes `LMX` and a null pointer slot. Interning lets equal names
 ```lm2
 SharedName:
     const: letters :@char
-    result :@@text\libwapcaplet\lwc_string
-    return: text\libwapcaplet\lwc_error
+    result :@@text.libwapcaplet\lwc_string
+    return: text.libwapcaplet\lwc_error
     run:
         length :size_t 3
-        return: text\libwapcaplet\lwc_intern_string(letters length result)
+        return: text.libwapcaplet\lwc_intern_string(letters length result)
 ```
 
 Status 0 indicates that `result` holds a string reference. Release it with `lwc_string_unref` when finished.
@@ -56,7 +56,7 @@ to by `ret` will not be valid.
 **Call shape [`lwc_intern_string`](../text.lm2#L3717):**
 
 ```lm2
-text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
+text.libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
 ```
 
 <details>
@@ -96,13 +96,13 @@ include: "../bindings/extensions/netsurf_extra_libwapcaplet.lm2"
 WapcapletIntern:
     return: int
     run:
-        @text\libwapcaplet\lwc_string: first again upper
+        @text.libwapcaplet\lwc_string: first again upper
         equal :native_bool false
-        Standard\assert(text\lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
-        Standard\assert(text\lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
-        Standard\assert(text\lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
+        Standard\assert(text.lwc_intern_string("color", 5, @first) = WapcapletNative\lwc_error_ok())
+        Standard\assert(text.lwc_intern_string("color", 5, @again) = WapcapletNative\lwc_error_ok())
+        Standard\assert(text.lwc_intern_string("COLOR", 5, @upper) = WapcapletNative\lwc_error_ok())
         Standard\assert(first = again)
-        Standard\assert(text\lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
+        Standard\assert(text.lwc_string_caseless_isequal(first, upper, @equal) = WapcapletNative\lwc_error_ok() && equal)
         WapcapletNative\unref(first)
         WapcapletNative\unref(again)
         WapcapletNative\unref(upper)
@@ -141,7 +141,7 @@ pointed to by `ret` will not be valid.
 **Call shape [`lwc_intern_substring`](../text.lm2#L3789):**
 
 ```lm2
-text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
+text.libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
 ```
 
 <details>
@@ -179,7 +179,7 @@ extern void lwc_iterate_strings ( lwc_iteration_callback_fn cb , void * pw )
 **Call shape [`lwc_iterate_strings`](../text.lm2#L3729):**
 
 ```lm2
-text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
+text.libwapcaplet\lwc_iterate_strings(input_cb input_pw)
 ```
 
 <details>
@@ -224,7 +224,7 @@ not be valid.
 **Call shape [`lwc_string_caseless_hash_value`](../text.lm2#L3743):**
 
 ```lm2
-text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
+text.libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
 ```
 
 **Implementation in header:** [libwapcaplet.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=en#line-308) · [LMX adapter: text.lm2:3734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3734)
@@ -259,7 +259,7 @@ not be valid.
 **Call shape [`lwc_string_caseless_isequal`](../text.lm2#L3758):**
 
 ```lm2
-text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
+text.libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
 ```
 
 **Implementation in header:** [libwapcaplet.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=en#line-243) · [LMX adapter: text.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3748)
@@ -289,7 +289,7 @@ extern void lwc_string_destroy ( lwc_string * str )
 **Call shape [`lwc_string_destroy`](../text.lm2#L3810):**
 
 ```lm2
-text\libwapcaplet\lwc_string_destroy(input_str)
+text.libwapcaplet\lwc_string_destroy(input_str)
 ```
 
 <details>
@@ -334,7 +334,7 @@ static inline lwc_string * lwc_string_ref ( lwc_string * str )
 **Call shape [`lwc_string_ref`](../text.lm2#L3801):**
 
 ```lm2
-text\libwapcaplet\lwc_string_ref(input_str)
+text.libwapcaplet\lwc_string_ref(input_str)
 ```
 
 <details>
@@ -380,7 +380,7 @@ to by `ret` will not be valid.
 **Call shape [`lwc_string_tolower`](../text.lm2#L3772):**
 
 ```lm2
-text\libwapcaplet\lwc_string_tolower(input_str input_ret)
+text.libwapcaplet\lwc_string_tolower(input_str input_ret)
 ```
 
 **C implementation:** [libwapcaplet.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=en#line-168)

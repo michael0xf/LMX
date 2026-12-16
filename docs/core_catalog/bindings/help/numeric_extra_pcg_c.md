@@ -12,7 +12,7 @@ OutputWord:
     return: uint32_t
     run:
         state :uint32_t 42
-        return: random\pcg_c\pcg_output_rxs_m_xs_32_32(state)
+        return: random.pcg_c\pcg_output_rxs_m_xs_32_32(state)
 ```
 
 This yields 2522215345. Advancing the state to generate the next word is a separate operation.
@@ -60,7 +60,7 @@ extern void pcg32_advance ( uint64_t delta )
 **Call shape [`pcg32_advance`](../random.lm2#L2521):**
 
 ```lm2
-random\pcg_c\pcg32_advance(input_delta)
+random.pcg_c\pcg32_advance(input_delta)
 ```
 
 <a id="worked-capi_a81c2d614052124c"></a>
@@ -70,7 +70,7 @@ Count calls to `pcg32_advance` while processing the next item.
 
 ```lm2
 if: hasItem
-    random\pcg_c\pcg32_advance(delta)
+    random.pcg_c\pcg32_advance(delta)
     calls += 1
 ```
 
@@ -103,7 +103,7 @@ extern uint32_t pcg32_boundedrand ( uint32_t bound )
 **Call shape [`pcg32_boundedrand`](../random.lm2#L2462):**
 
 ```lm2
-random\pcg_c\pcg32_boundedrand(input_bound)
+random.pcg_c\pcg32_boundedrand(input_bound)
 ```
 
 <a id="worked-capi_e504df620dea81e7"></a>
@@ -112,7 +112,7 @@ random\pcg_c\pcg32_boundedrand(input_bound)
 Roll a six-sided die.
 
 ```lm2
-uint32_t: sides := 6, face := random\pcg_c\pcg32_boundedrand(sides) + 1
+uint32_t: sides := 6, face := random.pcg_c\pcg32_boundedrand(sides) + 1
 ```
 
 The call yields 0 through 5. Adding one produces 1 through 6.
@@ -142,7 +142,7 @@ extern uint32_t pcg32_random ( void )
 **Call shape [`pcg32_random`](../random.lm2#L1730):**
 
 ```lm2
-random\pcg_c\pcg32_random()
+random.pcg_c\pcg32_random()
 ```
 
 <a id="worked-capi_6cacf3f78955b313"></a>
@@ -151,7 +151,7 @@ random\pcg_c\pcg32_random()
 Compare the result of `pcg32_random` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint32_t random\pcg_c\pcg32_random()
+observed :uint32_t random.pcg_c\pcg32_random()
 matches :int (observed = expected)
 ```
 
@@ -183,7 +183,7 @@ extern void pcg32_srandom ( uint64_t seed , uint64_t seq )
 **Call shape [`pcg32_srandom`](../random.lm2#L2530):**
 
 ```lm2
-random\pcg_c\pcg32_srandom(input_seed input_seq)
+random.pcg_c\pcg32_srandom(input_seed input_seq)
 ```
 
 **C implementation:** [pcg-global-32.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-global-32.c&lang=en#line-45)
@@ -211,7 +211,7 @@ extern void pcg64_advance ( pcg128_t delta )
 **Call shape [`pcg64_advance`](../random.lm2#L1747):**
 
 ```lm2
-random\pcg_c\pcg64_advance(input_delta)
+random.pcg_c\pcg64_advance(input_delta)
 ```
 
 Source: [pcg_variants.h:2503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2503) · [LMX adapter: random.lm2:1743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1743)
@@ -239,7 +239,7 @@ extern uint64_t pcg64_boundedrand ( uint64_t bound )
 **Call shape [`pcg64_boundedrand`](../random.lm2#L2513):**
 
 ```lm2
-random\pcg_c\pcg64_boundedrand(input_bound)
+random.pcg_c\pcg64_boundedrand(input_bound)
 ```
 
 Source: [pcg_variants.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2501) · [LMX adapter: random.lm2:2508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2508)
@@ -265,7 +265,7 @@ extern uint64_t pcg64_random ( void )
 **Call shape [`pcg64_random`](../random.lm2#L1738):**
 
 ```lm2
-random\pcg_c\pcg64_random()
+random.pcg_c\pcg64_random()
 ```
 
 Source: [pcg_variants.h:2500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2500) · [LMX adapter: random.lm2:1733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1733)
@@ -292,7 +292,7 @@ extern void pcg64_srandom ( pcg128_t seed , pcg128_t seq )
 **Call shape [`pcg64_srandom`](../random.lm2#L1756):**
 
 ```lm2
-random\pcg_c\pcg64_srandom(input_seed input_seq)
+random.pcg_c\pcg64_srandom(input_seed input_seq)
 ```
 
 Source: [pcg_variants.h:2502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2502) · [LMX adapter: random.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1751)
@@ -323,7 +323,7 @@ extern pcg128_t pcg_advance_lcg_128 ( pcg128_t state , pcg128_t delta , pcg128_t
 **Call shape [`pcg_advance_lcg_128`](../random.lm2#L1782):**
 
 ```lm2
-random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cur_plus)
+random.pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cur_plus)
 ```
 
 Source: [pcg_variants.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-400) · [LMX adapter: random.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1774)
@@ -356,7 +356,7 @@ extern uint16_t pcg_advance_lcg_16 ( uint16_t state , uint16_t delta , uint16_t 
 **Call shape [`pcg_advance_lcg_16`](../random.lm2#L2430):**
 
 ```lm2
-random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
+random.pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
 ```
 
 <details>
@@ -404,7 +404,7 @@ extern uint32_t pcg_advance_lcg_32 ( uint32_t state , uint32_t delta , uint32_t 
 **Call shape [`pcg_advance_lcg_32`](../random.lm2#L2484):**
 
 ```lm2
-random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
+random.pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
 ```
 
 <details>
@@ -452,7 +452,7 @@ extern uint64_t pcg_advance_lcg_64 ( uint64_t state , uint64_t delta , uint64_t 
 **Call shape [`pcg_advance_lcg_64`](../random.lm2#L2558):**
 
 ```lm2
-random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
+random.pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
 ```
 
 <details>
@@ -500,7 +500,7 @@ extern uint8_t pcg_advance_lcg_8 ( uint8_t state , uint8_t delta , uint8_t cur_m
 **Call shape [`pcg_advance_lcg_8`](../random.lm2#L2607):**
 
 ```lm2
-random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
+random.pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
 ```
 
 <details>
@@ -544,7 +544,7 @@ inline void pcg_mcg_128_advance_r ( struct pcg_state_128 * rng , pcg128_t delta 
 **Call shape [`pcg_mcg_128_advance_r`](../random.lm2#L816):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
+random.pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-625) · [LMX adapter: random.lm2:810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-810)
@@ -575,7 +575,7 @@ inline uint64_t pcg_mcg_128_rxs_m_64_boundedrand_r ( struct pcg_state_128 * rng 
 **Call shape [`pcg_mcg_128_rxs_m_64_boundedrand_r`](../random.lm2#L862):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2069) · [LMX adapter: random.lm2:855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-855)
@@ -605,7 +605,7 @@ inline uint64_t pcg_mcg_128_rxs_m_64_random_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_mcg_128_rxs_m_64_random_r`](../random.lm2#L1840):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
+random.pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2061) · [LMX adapter: random.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1835)
@@ -634,7 +634,7 @@ inline void pcg_mcg_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t initst
 **Call shape [`pcg_mcg_128_srandom_r`](../random.lm2#L838):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-812) · [LMX adapter: random.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-832)
@@ -662,7 +662,7 @@ inline void pcg_mcg_128_step_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_mcg_128_step_r`](../random.lm2#L1903):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_step_r(input_rng)
+random.pcg_c\pcg_mcg_128_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-618) · [LMX adapter: random.lm2:1899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1899)
@@ -693,7 +693,7 @@ inline uint64_t pcg_mcg_128_xsh_rr_64_boundedrand_r ( struct pcg_state_128 * rng
 **Call shape [`pcg_mcg_128_xsh_rr_64_boundedrand_r`](../random.lm2#L868):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1480) · [LMX adapter: random.lm2:855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-855)
@@ -723,7 +723,7 @@ inline uint64_t pcg_mcg_128_xsh_rr_64_random_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_mcg_128_xsh_rr_64_random_r`](../random.lm2#L1845):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
+random.pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1472) · [LMX adapter: random.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1835)
@@ -754,7 +754,7 @@ inline uint64_t pcg_mcg_128_xsh_rs_64_boundedrand_r ( struct pcg_state_128 * rng
 **Call shape [`pcg_mcg_128_xsh_rs_64_boundedrand_r`](../random.lm2#L874):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1169) · [LMX adapter: random.lm2:855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-855)
@@ -784,7 +784,7 @@ inline uint64_t pcg_mcg_128_xsh_rs_64_random_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_mcg_128_xsh_rs_64_random_r`](../random.lm2#L1850):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
+random.pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1161) · [LMX adapter: random.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1835)
@@ -815,7 +815,7 @@ inline uint64_t pcg_mcg_128_xsl_rr_64_boundedrand_r ( struct pcg_state_128 * rng
 **Call shape [`pcg_mcg_128_xsl_rr_64_boundedrand_r`](../random.lm2#L880):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2233) · [LMX adapter: random.lm2:855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-855)
@@ -845,7 +845,7 @@ inline uint64_t pcg_mcg_128_xsl_rr_64_random_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_mcg_128_xsl_rr_64_random_r`](../random.lm2#L1855):**
 
 ```lm2
-random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
+random.pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2225) · [LMX adapter: random.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1835)
@@ -874,7 +874,7 @@ inline void pcg_mcg_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta )
 **Call shape [`pcg_mcg_16_advance_r`](../random.lm2#L956):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
+random.pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-473) · [LMX adapter: random.lm2:950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-950)
@@ -905,7 +905,7 @@ inline uint8_t pcg_mcg_16_rxs_m_8_boundedrand_r ( struct pcg_state_16 * rng , ui
 **Call shape [`pcg_mcg_16_rxs_m_8_boundedrand_r`](../random.lm2#L1002):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 ```
 
 <a id="worked-capi_384b5e895951fe18"></a>
@@ -914,7 +914,7 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 Compare the result of `pcg_mcg_16_rxs_m_8_boundedrand_r` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint8_t random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
+observed :uint8_t random.pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
 matches :int (observed = expected)
 ```
 
@@ -947,7 +947,7 @@ inline uint8_t pcg_mcg_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_mcg_16_rxs_m_8_random_r`](../random.lm2#L1937):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
+random.pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
 ```
 
 <a id="worked-capi_4a0d30f716c037cc"></a>
@@ -956,7 +956,7 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
 Compare the result of `pcg_mcg_16_rxs_m_8_random_r` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint8_t random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng)
+observed :uint8_t random.pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng)
 matches :int (observed = expected)
 ```
 
@@ -988,7 +988,7 @@ inline void pcg_mcg_16_srandom_r ( struct pcg_state_16 * rng , uint16_t initstat
 **Call shape [`pcg_mcg_16_srandom_r`](../random.lm2#L978):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-710) · [LMX adapter: random.lm2:972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-972)
@@ -1016,7 +1016,7 @@ inline void pcg_mcg_16_step_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_mcg_16_step_r`](../random.lm2#L1988):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_step_r(input_rng)
+random.pcg_c\pcg_mcg_16_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-468) · [LMX adapter: random.lm2:1984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1984)
@@ -1047,7 +1047,7 @@ inline uint8_t pcg_mcg_16_xsh_rr_8_boundedrand_r ( struct pcg_state_16 * rng , u
 **Call shape [`pcg_mcg_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1008):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1424) · [LMX adapter: random.lm2:995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-995)
@@ -1077,7 +1077,7 @@ inline uint8_t pcg_mcg_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_mcg_16_xsh_rr_8_random_r`](../random.lm2#L1942):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
+random.pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1417) · [LMX adapter: random.lm2:1932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1932)
@@ -1108,7 +1108,7 @@ inline uint8_t pcg_mcg_16_xsh_rs_8_boundedrand_r ( struct pcg_state_16 * rng , u
 **Call shape [`pcg_mcg_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1014):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1113) · [LMX adapter: random.lm2:995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-995)
@@ -1138,7 +1138,7 @@ inline uint8_t pcg_mcg_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_mcg_16_xsh_rs_8_random_r`](../random.lm2#L1947):**
 
 ```lm2
-random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
+random.pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1106) · [LMX adapter: random.lm2:1932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1932)
@@ -1167,7 +1167,7 @@ inline void pcg_mcg_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta )
 **Call shape [`pcg_mcg_32_advance_r`](../random.lm2#L1138):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
+random.pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-521) · [LMX adapter: random.lm2:1132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1132)
@@ -1198,7 +1198,7 @@ inline uint16_t pcg_mcg_32_rxs_m_16_boundedrand_r ( struct pcg_state_32 * rng , 
 **Call shape [`pcg_mcg_32_rxs_m_16_boundedrand_r`](../random.lm2#L1062):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2031) · [LMX adapter: random.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1055)
@@ -1228,7 +1228,7 @@ inline uint16_t pcg_mcg_32_rxs_m_16_random_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_mcg_32_rxs_m_16_random_r`](../random.lm2#L2008):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
+random.pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2024) · [LMX adapter: random.lm2:2003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2003)
@@ -1257,7 +1257,7 @@ inline void pcg_mcg_32_srandom_r ( struct pcg_state_32 * rng , uint32_t initstat
 **Call shape [`pcg_mcg_32_srandom_r`](../random.lm2#L1160):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-743) · [LMX adapter: random.lm2:1154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1154)
@@ -1285,7 +1285,7 @@ inline void pcg_mcg_32_step_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_mcg_32_step_r`](../random.lm2#L2070):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_step_r(input_rng)
+random.pcg_c\pcg_mcg_32_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-516) · [LMX adapter: random.lm2:2066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2066)
@@ -1316,7 +1316,7 @@ inline uint16_t pcg_mcg_32_xsh_rr_16_boundedrand_r ( struct pcg_state_32 * rng ,
 **Call shape [`pcg_mcg_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1068):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1442) · [LMX adapter: random.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1055)
@@ -1346,7 +1346,7 @@ inline uint16_t pcg_mcg_32_xsh_rr_16_random_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_mcg_32_xsh_rr_16_random_r`](../random.lm2#L2013):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
+random.pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1435) · [LMX adapter: random.lm2:2003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2003)
@@ -1377,7 +1377,7 @@ inline uint16_t pcg_mcg_32_xsh_rs_16_boundedrand_r ( struct pcg_state_32 * rng ,
 **Call shape [`pcg_mcg_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1074):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1131) · [LMX adapter: random.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1055)
@@ -1407,7 +1407,7 @@ inline uint16_t pcg_mcg_32_xsh_rs_16_random_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_mcg_32_xsh_rs_16_random_r`](../random.lm2#L2018):**
 
 ```lm2
-random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
+random.pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1124) · [LMX adapter: random.lm2:2003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2003)
@@ -1436,7 +1436,7 @@ inline void pcg_mcg_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta )
 **Call shape [`pcg_mcg_64_advance_r`](../random.lm2#L1290):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
+random.pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-569) · [LMX adapter: random.lm2:1284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1284)
@@ -1467,7 +1467,7 @@ inline uint32_t pcg_mcg_64_rxs_m_32_boundedrand_r ( struct pcg_state_64 * rng , 
 **Call shape [`pcg_mcg_64_rxs_m_32_boundedrand_r`](../random.lm2#L1184):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2049) · [LMX adapter: random.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1177)
@@ -1497,7 +1497,7 @@ inline uint32_t pcg_mcg_64_rxs_m_32_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_mcg_64_rxs_m_32_random_r`](../random.lm2#L2090):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
+random.pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2042) · [LMX adapter: random.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2085)
@@ -1526,7 +1526,7 @@ inline void pcg_mcg_64_srandom_r ( struct pcg_state_64 * rng , uint64_t initstat
 **Call shape [`pcg_mcg_64_srandom_r`](../random.lm2#L1312):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-776) · [LMX adapter: random.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1306)
@@ -1554,7 +1554,7 @@ inline void pcg_mcg_64_step_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_mcg_64_step_r`](../random.lm2#L2179):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_step_r(input_rng)
+random.pcg_c\pcg_mcg_64_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-564) · [LMX adapter: random.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2175)
@@ -1585,7 +1585,7 @@ inline uint32_t pcg_mcg_64_xsh_rr_32_boundedrand_r ( struct pcg_state_64 * rng ,
 **Call shape [`pcg_mcg_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1190):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1460) · [LMX adapter: random.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1177)
@@ -1615,7 +1615,7 @@ inline uint32_t pcg_mcg_64_xsh_rr_32_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_mcg_64_xsh_rr_32_random_r`](../random.lm2#L2095):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
+random.pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1453) · [LMX adapter: random.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2085)
@@ -1646,7 +1646,7 @@ inline uint32_t pcg_mcg_64_xsh_rs_32_boundedrand_r ( struct pcg_state_64 * rng ,
 **Call shape [`pcg_mcg_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1196):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1149) · [LMX adapter: random.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1177)
@@ -1676,7 +1676,7 @@ inline uint32_t pcg_mcg_64_xsh_rs_32_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_mcg_64_xsh_rs_32_random_r`](../random.lm2#L2100):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
+random.pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1142) · [LMX adapter: random.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2085)
@@ -1707,7 +1707,7 @@ inline uint32_t pcg_mcg_64_xsl_rr_32_boundedrand_r ( struct pcg_state_64 * rng ,
 **Call shape [`pcg_mcg_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1202):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2213) · [LMX adapter: random.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1177)
@@ -1737,7 +1737,7 @@ inline uint32_t pcg_mcg_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_mcg_64_xsl_rr_32_random_r`](../random.lm2#L2105):**
 
 ```lm2
-random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
+random.pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2206) · [LMX adapter: random.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2085)
@@ -1766,7 +1766,7 @@ inline void pcg_mcg_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
 **Call shape [`pcg_mcg_8_advance_r`](../random.lm2#L1346):**
 
 ```lm2
-random\pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
+random.pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-426) · [LMX adapter: random.lm2:1340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1340)
@@ -1795,7 +1795,7 @@ inline void pcg_mcg_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
 **Call shape [`pcg_mcg_8_srandom_r`](../random.lm2#L1368):**
 
 ```lm2
-random\pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-678) · [LMX adapter: random.lm2:1362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1362)
@@ -1823,7 +1823,7 @@ inline void pcg_mcg_8_step_r ( struct pcg_state_8 * rng )
 **Call shape [`pcg_mcg_8_step_r`](../random.lm2#L2209):**
 
 ```lm2
-random\pcg_c\pcg_mcg_8_step_r(input_rng)
+random.pcg_c\pcg_mcg_8_step_r(input_rng)
 ```
 
 <a id="worked-capi_f45dd730f271d06a"></a>
@@ -1833,7 +1833,7 @@ Count calls to `pcg_mcg_8_step_r` while processing the next item.
 
 ```lm2
 if: hasItem
-    random\pcg_c\pcg_mcg_8_step_r(rng)
+    random.pcg_c\pcg_mcg_8_step_r(rng)
     calls += 1
 ```
 
@@ -1865,7 +1865,7 @@ inline void pcg_oneseq_128_advance_r ( struct pcg_state_128 * rng , pcg128_t del
 **Call shape [`pcg_oneseq_128_advance_r`](../random.lm2#L822):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
+random.pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-609) · [LMX adapter: random.lm2:810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-810)
@@ -1896,7 +1896,7 @@ inline uint64_t pcg_oneseq_128_rxs_m_64_boundedrand_r ( struct pcg_state_128 * r
 **Call shape [`pcg_oneseq_128_rxs_m_64_boundedrand_r`](../random.lm2#L886):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1839) · [LMX adapter: random.lm2:855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-855)
@@ -1926,7 +1926,7 @@ inline uint64_t pcg_oneseq_128_rxs_m_64_random_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_oneseq_128_rxs_m_64_random_r`](../random.lm2#L1860):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
+random.pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1831) · [LMX adapter: random.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1835)
@@ -1957,7 +1957,7 @@ inline pcg128_t pcg_oneseq_128_rxs_m_xs_128_boundedrand_r ( struct pcg_state_128
 **Call shape [`pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../random.lm2#L788):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1581) · [LMX adapter: random.lm2:781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-781)
@@ -1987,7 +1987,7 @@ inline pcg128_t pcg_oneseq_128_rxs_m_xs_128_random_r ( struct pcg_state_128 * rn
 **Call shape [`pcg_oneseq_128_rxs_m_xs_128_random_r`](../random.lm2#L1816):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
+random.pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1572) · [LMX adapter: random.lm2:1811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1811)
@@ -2016,7 +2016,7 @@ inline void pcg_oneseq_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t ini
 **Call shape [`pcg_oneseq_128_srandom_r`](../random.lm2#L844):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-801) · [LMX adapter: random.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-832)
@@ -2044,7 +2044,7 @@ inline void pcg_oneseq_128_step_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_oneseq_128_step_r`](../random.lm2#L1908):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_step_r(input_rng)
+random.pcg_c\pcg_oneseq_128_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-601) · [LMX adapter: random.lm2:1899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1899)
@@ -2075,7 +2075,7 @@ inline uint64_t pcg_oneseq_128_xsh_rr_64_boundedrand_r ( struct pcg_state_128 * 
 **Call shape [`pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../random.lm2#L892):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1247) · [LMX adapter: random.lm2:855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-855)
@@ -2105,7 +2105,7 @@ inline uint64_t pcg_oneseq_128_xsh_rr_64_random_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_oneseq_128_xsh_rr_64_random_r`](../random.lm2#L1865):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
+random.pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1238) · [LMX adapter: random.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1835)
@@ -2136,7 +2136,7 @@ inline uint64_t pcg_oneseq_128_xsh_rs_64_boundedrand_r ( struct pcg_state_128 * 
 **Call shape [`pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../random.lm2#L898):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-936) · [LMX adapter: random.lm2:855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-855)
@@ -2166,7 +2166,7 @@ inline uint64_t pcg_oneseq_128_xsh_rs_64_random_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_oneseq_128_xsh_rs_64_random_r`](../random.lm2#L1870):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
+random.pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-927) · [LMX adapter: random.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1835)
@@ -2197,7 +2197,7 @@ inline uint64_t pcg_oneseq_128_xsl_rr_64_boundedrand_r ( struct pcg_state_128 * 
 **Call shape [`pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../random.lm2#L904):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2111) · [LMX adapter: random.lm2:855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-855)
@@ -2227,7 +2227,7 @@ inline uint64_t pcg_oneseq_128_xsl_rr_64_random_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_oneseq_128_xsl_rr_64_random_r`](../random.lm2#L1875):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
+random.pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2102) · [LMX adapter: random.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1835)
@@ -2258,7 +2258,7 @@ inline pcg128_t pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r ( struct pcg_state_12
 **Call shape [`pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../random.lm2#L794):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2276) · [LMX adapter: random.lm2:781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-781)
@@ -2288,7 +2288,7 @@ inline pcg128_t pcg_oneseq_128_xsl_rr_rr_128_random_r ( struct pcg_state_128 * r
 **Call shape [`pcg_oneseq_128_xsl_rr_rr_128_random_r`](../random.lm2#L1821):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
+random.pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2267) · [LMX adapter: random.lm2:1811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1811)
@@ -2317,7 +2317,7 @@ inline void pcg_oneseq_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta
 **Call shape [`pcg_oneseq_16_advance_r`](../random.lm2#L962):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
+random.pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-462) · [LMX adapter: random.lm2:950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-950)
@@ -2348,7 +2348,7 @@ inline uint8_t pcg_oneseq_16_rxs_m_8_boundedrand_r ( struct pcg_state_16 * rng ,
 **Call shape [`pcg_oneseq_16_rxs_m_8_boundedrand_r`](../random.lm2#L1020):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 ```
 
 <a id="worked-capi_97bfb1fd1d0e92c1"></a>
@@ -2357,7 +2357,7 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 Compare the result of `pcg_oneseq_16_rxs_m_8_boundedrand_r` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint8_t random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
+observed :uint8_t random.pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
 matches :int (observed = expected)
 ```
 
@@ -2392,7 +2392,7 @@ inline uint8_t pcg_oneseq_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_oneseq_16_rxs_m_8_random_r`](../random.lm2#L1953):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
+random.pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
 ```
 
 <a id="worked-capi_501cd816b56f49a3"></a>
@@ -2401,7 +2401,7 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
 Compare the result of `pcg_oneseq_16_rxs_m_8_random_r` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint8_t random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng)
+observed :uint8_t random.pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng)
 matches :int (observed = expected)
 ```
 
@@ -2435,7 +2435,7 @@ inline uint16_t pcg_oneseq_16_rxs_m_xs_16_boundedrand_r ( struct pcg_state_16 * 
 **Call shape [`pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../random.lm2#L940):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1522) · [LMX adapter: random.lm2:933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-933)
@@ -2465,7 +2465,7 @@ inline uint16_t pcg_oneseq_16_rxs_m_xs_16_random_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_oneseq_16_rxs_m_xs_16_random_r`](../random.lm2#L1923):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
+random.pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1514) · [LMX adapter: random.lm2:1918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1918)
@@ -2494,7 +2494,7 @@ inline void pcg_oneseq_16_srandom_r ( struct pcg_state_16 * rng , uint16_t inits
 **Call shape [`pcg_oneseq_16_srandom_r`](../random.lm2#L984):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-701) · [LMX adapter: random.lm2:972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-972)
@@ -2522,7 +2522,7 @@ inline void pcg_oneseq_16_step_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_oneseq_16_step_r`](../random.lm2#L1993):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_step_r(input_rng)
+random.pcg_c\pcg_oneseq_16_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-456) · [LMX adapter: random.lm2:1984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1984)
@@ -2553,7 +2553,7 @@ inline uint8_t pcg_oneseq_16_xsh_rr_8_boundedrand_r ( struct pcg_state_16 * rng 
 **Call shape [`pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1026):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1190) · [LMX adapter: random.lm2:995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-995)
@@ -2585,7 +2585,7 @@ inline uint8_t pcg_oneseq_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_oneseq_16_xsh_rr_8_random_r`](../random.lm2#L1959):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
+random.pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1183) · [LMX adapter: random.lm2:1932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1932)
@@ -2616,7 +2616,7 @@ inline uint8_t pcg_oneseq_16_xsh_rs_8_boundedrand_r ( struct pcg_state_16 * rng 
 **Call shape [`pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1032):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-879) · [LMX adapter: random.lm2:995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-995)
@@ -2648,7 +2648,7 @@ inline uint8_t pcg_oneseq_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_oneseq_16_xsh_rs_8_random_r`](../random.lm2#L1965):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
+random.pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-872) · [LMX adapter: random.lm2:1932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1932)
@@ -2677,7 +2677,7 @@ inline void pcg_oneseq_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta
 **Call shape [`pcg_oneseq_32_advance_r`](../random.lm2#L1144):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
+random.pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-510) · [LMX adapter: random.lm2:1132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1132)
@@ -2708,7 +2708,7 @@ inline uint16_t pcg_oneseq_32_rxs_m_16_boundedrand_r ( struct pcg_state_32 * rng
 **Call shape [`pcg_oneseq_32_rxs_m_16_boundedrand_r`](../random.lm2#L1080):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1801) · [LMX adapter: random.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1055)
@@ -2738,7 +2738,7 @@ inline uint16_t pcg_oneseq_32_rxs_m_16_random_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_oneseq_32_rxs_m_16_random_r`](../random.lm2#L2023):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
+random.pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1794) · [LMX adapter: random.lm2:2003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2003)
@@ -2769,7 +2769,7 @@ inline uint32_t pcg_oneseq_32_rxs_m_xs_32_boundedrand_r ( struct pcg_state_32 * 
 **Call shape [`pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../random.lm2#L1122):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1541) · [LMX adapter: random.lm2:1115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1115)
@@ -2799,7 +2799,7 @@ inline uint32_t pcg_oneseq_32_rxs_m_xs_32_random_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_oneseq_32_rxs_m_xs_32_random_r`](../random.lm2#L2057):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
+random.pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1533) · [LMX adapter: random.lm2:2052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2052)
@@ -2828,7 +2828,7 @@ inline void pcg_oneseq_32_srandom_r ( struct pcg_state_32 * rng , uint32_t inits
 **Call shape [`pcg_oneseq_32_srandom_r`](../random.lm2#L1166):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-734) · [LMX adapter: random.lm2:1154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1154)
@@ -2856,7 +2856,7 @@ inline void pcg_oneseq_32_step_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_oneseq_32_step_r`](../random.lm2#L2075):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_step_r(input_rng)
+random.pcg_c\pcg_oneseq_32_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-504) · [LMX adapter: random.lm2:2066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2066)
@@ -2887,7 +2887,7 @@ inline uint16_t pcg_oneseq_32_xsh_rr_16_boundedrand_r ( struct pcg_state_32 * rn
 **Call shape [`pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1086):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1208) · [LMX adapter: random.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1055)
@@ -2917,7 +2917,7 @@ inline uint16_t pcg_oneseq_32_xsh_rr_16_random_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_oneseq_32_xsh_rr_16_random_r`](../random.lm2#L2028):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
+random.pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1201) · [LMX adapter: random.lm2:2003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2003)
@@ -2948,7 +2948,7 @@ inline uint16_t pcg_oneseq_32_xsh_rs_16_boundedrand_r ( struct pcg_state_32 * rn
 **Call shape [`pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1092):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-897) · [LMX adapter: random.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1055)
@@ -2978,7 +2978,7 @@ inline uint16_t pcg_oneseq_32_xsh_rs_16_random_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_oneseq_32_xsh_rs_16_random_r`](../random.lm2#L2033):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
+random.pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-890) · [LMX adapter: random.lm2:2003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2003)
@@ -3007,7 +3007,7 @@ inline void pcg_oneseq_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta
 **Call shape [`pcg_oneseq_64_advance_r`](../random.lm2#L1296):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
+random.pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-558) · [LMX adapter: random.lm2:1284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1284)
@@ -3038,7 +3038,7 @@ inline uint32_t pcg_oneseq_64_rxs_m_32_boundedrand_r ( struct pcg_state_64 * rng
 **Call shape [`pcg_oneseq_64_rxs_m_32_boundedrand_r`](../random.lm2#L1208):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1819) · [LMX adapter: random.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1177)
@@ -3068,7 +3068,7 @@ inline uint32_t pcg_oneseq_64_rxs_m_32_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_oneseq_64_rxs_m_32_random_r`](../random.lm2#L2110):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
+random.pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1812) · [LMX adapter: random.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2085)
@@ -3099,7 +3099,7 @@ inline uint64_t pcg_oneseq_64_rxs_m_xs_64_boundedrand_r ( struct pcg_state_64 * 
 **Call shape [`pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../random.lm2#L1262):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1560) · [LMX adapter: random.lm2:1255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1255)
@@ -3129,7 +3129,7 @@ inline uint64_t pcg_oneseq_64_rxs_m_xs_64_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_oneseq_64_rxs_m_xs_64_random_r`](../random.lm2#L2155):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
+random.pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1552) · [LMX adapter: random.lm2:2150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2150)
@@ -3158,7 +3158,7 @@ inline void pcg_oneseq_64_srandom_r ( struct pcg_state_64 * rng , uint64_t inits
 **Call shape [`pcg_oneseq_64_srandom_r`](../random.lm2#L1318):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-767) · [LMX adapter: random.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1306)
@@ -3186,7 +3186,7 @@ inline void pcg_oneseq_64_step_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_oneseq_64_step_r`](../random.lm2#L2184):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_step_r(input_rng)
+random.pcg_c\pcg_oneseq_64_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-552) · [LMX adapter: random.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2175)
@@ -3217,7 +3217,7 @@ inline uint32_t pcg_oneseq_64_xsh_rr_32_boundedrand_r ( struct pcg_state_64 * rn
 **Call shape [`pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1214):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1226) · [LMX adapter: random.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1177)
@@ -3247,7 +3247,7 @@ inline uint32_t pcg_oneseq_64_xsh_rr_32_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_oneseq_64_xsh_rr_32_random_r`](../random.lm2#L2115):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
+random.pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1219) · [LMX adapter: random.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2085)
@@ -3278,7 +3278,7 @@ inline uint32_t pcg_oneseq_64_xsh_rs_32_boundedrand_r ( struct pcg_state_64 * rn
 **Call shape [`pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1220):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-915) · [LMX adapter: random.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1177)
@@ -3308,7 +3308,7 @@ inline uint32_t pcg_oneseq_64_xsh_rs_32_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_oneseq_64_xsh_rs_32_random_r`](../random.lm2#L2120):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
+random.pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-908) · [LMX adapter: random.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2085)
@@ -3339,7 +3339,7 @@ inline uint32_t pcg_oneseq_64_xsl_rr_32_boundedrand_r ( struct pcg_state_64 * rn
 **Call shape [`pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1226):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2090) · [LMX adapter: random.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1177)
@@ -3371,7 +3371,7 @@ inline uint32_t pcg_oneseq_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_oneseq_64_xsl_rr_32_random_r`](../random.lm2#L2126):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
+random.pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2083) · [LMX adapter: random.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2085)
@@ -3402,7 +3402,7 @@ inline uint64_t pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r ( struct pcg_state_64 *
 **Call shape [`pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../random.lm2#L1268):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2255) · [LMX adapter: random.lm2:1255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1255)
@@ -3434,7 +3434,7 @@ inline uint64_t pcg_oneseq_64_xsl_rr_rr_64_random_r ( struct pcg_state_64 * rng 
 **Call shape [`pcg_oneseq_64_xsl_rr_rr_64_random_r`](../random.lm2#L2161):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
+random.pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2247) · [LMX adapter: random.lm2:2150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2150)
@@ -3463,7 +3463,7 @@ inline void pcg_oneseq_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
 **Call shape [`pcg_oneseq_8_advance_r`](../random.lm2#L1352):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
+random.pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-415) · [LMX adapter: random.lm2:1340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1340)
@@ -3494,7 +3494,7 @@ inline uint8_t pcg_oneseq_8_rxs_m_xs_8_boundedrand_r ( struct pcg_state_8 * rng 
 **Call shape [`pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../random.lm2#L1336):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1503) · [LMX adapter: random.lm2:1329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1329)
@@ -3526,7 +3526,7 @@ inline uint8_t pcg_oneseq_8_rxs_m_xs_8_random_r ( struct pcg_state_8 * rng )
 **Call shape [`pcg_oneseq_8_rxs_m_xs_8_random_r`](../random.lm2#L2201):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
+random.pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1496) · [LMX adapter: random.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2194)
@@ -3557,7 +3557,7 @@ inline void pcg_oneseq_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstat
 **Call shape [`pcg_oneseq_8_srandom_r`](../random.lm2#L1376):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-670) · [LMX adapter: random.lm2:1362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1362)
@@ -3587,7 +3587,7 @@ inline void pcg_oneseq_8_step_r ( struct pcg_state_8 * rng )
 **Call shape [`pcg_oneseq_8_step_r`](../random.lm2#L2216):**
 
 ```lm2
-random\pcg_c\pcg_oneseq_8_step_r(input_rng)
+random.pcg_c\pcg_oneseq_8_step_r(input_rng)
 ```
 
 <a id="worked-capi_6f62801bec8a7cc0"></a>
@@ -3597,7 +3597,7 @@ Count calls to `pcg_oneseq_8_step_r` while processing the next item.
 
 ```lm2
 if: hasItem
-    random\pcg_c\pcg_oneseq_8_step_r(rng)
+    random.pcg_c\pcg_oneseq_8_step_r(rng)
     calls += 1
 ```
 
@@ -3630,7 +3630,7 @@ inline uint64_t pcg_output_rxs_m_128_64 ( pcg128_t state )
 **Call shape [`pcg_output_rxs_m_128_64`](../random.lm2#L1791):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_128_64(input_state)
+random.pcg_c\pcg_output_rxs_m_128_64(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-225) · [LMX adapter: random.lm2:1786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1786)
@@ -3662,7 +3662,7 @@ inline uint8_t pcg_output_rxs_m_16_8 ( uint16_t state )
 **Call shape [`pcg_output_rxs_m_16_8`](../random.lm2#L2440):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_16_8(input_state)
+random.pcg_c\pcg_output_rxs_m_16_8(input_state)
 ```
 
 <a id="worked-capi_91cf6ca547688e22"></a>
@@ -3671,7 +3671,7 @@ random\pcg_c\pcg_output_rxs_m_16_8(input_state)
 Compare the result of `pcg_output_rxs_m_16_8` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint8_t random\pcg_c\pcg_output_rxs_m_16_8(state)
+observed :uint8_t random.pcg_c\pcg_output_rxs_m_16_8(state)
 matches :int (observed = expected)
 ```
 
@@ -3704,7 +3704,7 @@ inline uint16_t pcg_output_rxs_m_32_16 ( uint32_t state )
 **Call shape [`pcg_output_rxs_m_32_16`](../random.lm2#L2493):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_32_16(input_state)
+random.pcg_c\pcg_output_rxs_m_32_16(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-213) · [LMX adapter: random.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2488)
@@ -3734,7 +3734,7 @@ inline uint32_t pcg_output_rxs_m_64_32 ( uint64_t state )
 **Call shape [`pcg_output_rxs_m_64_32`](../random.lm2#L2567):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_64_32(input_state)
+random.pcg_c\pcg_output_rxs_m_64_32(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-218) · [LMX adapter: random.lm2:2562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2562)
@@ -3764,7 +3764,7 @@ inline pcg128_t pcg_output_rxs_m_xs_128_128 ( pcg128_t state )
 **Call shape [`pcg_output_rxs_m_xs_128_128`](../random.lm2#L1765):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
+random.pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-196) · [LMX adapter: random.lm2:1760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1760)
@@ -3794,7 +3794,7 @@ inline uint16_t pcg_output_rxs_m_xs_16_16 ( uint16_t state )
 **Call shape [`pcg_output_rxs_m_xs_16_16`](../random.lm2#L2417):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
+random.pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-176) · [LMX adapter: random.lm2:2412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2412)
@@ -3824,7 +3824,7 @@ inline uint32_t pcg_output_rxs_m_xs_32_32 ( uint32_t state )
 **Call shape [`pcg_output_rxs_m_xs_32_32`](../random.lm2#L2471):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
+random.pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-182) · [LMX adapter: random.lm2:2466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2466)
@@ -3854,7 +3854,7 @@ inline uint64_t pcg_output_rxs_m_xs_64_64 ( uint64_t state )
 **Call shape [`pcg_output_rxs_m_xs_64_64`](../random.lm2#L2539):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
+random.pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-188) · [LMX adapter: random.lm2:2534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2534)
@@ -3886,7 +3886,7 @@ inline uint8_t pcg_output_rxs_m_xs_8_8 ( uint8_t state )
 **Call shape [`pcg_output_rxs_m_xs_8_8`](../random.lm2#L2594):**
 
 ```lm2
-random\pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
+random.pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-170) · [LMX adapter: random.lm2:2588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2588)
@@ -3916,7 +3916,7 @@ inline uint64_t pcg_output_xsh_rr_128_64 ( pcg128_t state )
 **Call shape [`pcg_output_xsh_rr_128_64`](../random.lm2#L1796):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
+random.pcg_c\pcg_output_xsh_rr_128_64(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-162) · [LMX adapter: random.lm2:1786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1786)
@@ -3948,7 +3948,7 @@ inline uint8_t pcg_output_xsh_rr_16_8 ( uint16_t state )
 **Call shape [`pcg_output_xsh_rr_16_8`](../random.lm2#L2446):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rr_16_8(input_state)
+random.pcg_c\pcg_output_xsh_rr_16_8(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-146) · [LMX adapter: random.lm2:2434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2434)
@@ -3978,7 +3978,7 @@ inline uint16_t pcg_output_xsh_rr_32_16 ( uint32_t state )
 **Call shape [`pcg_output_xsh_rr_32_16`](../random.lm2#L2498):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rr_32_16(input_state)
+random.pcg_c\pcg_output_xsh_rr_32_16(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-151) · [LMX adapter: random.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2488)
@@ -4008,7 +4008,7 @@ inline uint32_t pcg_output_xsh_rr_64_32 ( uint64_t state )
 **Call shape [`pcg_output_xsh_rr_64_32`](../random.lm2#L2572):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rr_64_32(input_state)
+random.pcg_c\pcg_output_xsh_rr_64_32(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-156) · [LMX adapter: random.lm2:2562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2562)
@@ -4038,7 +4038,7 @@ inline uint64_t pcg_output_xsh_rs_128_64 ( pcg128_t state )
 **Call shape [`pcg_output_xsh_rs_128_64`](../random.lm2#L1801):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
+random.pcg_c\pcg_output_xsh_rs_128_64(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-138) · [LMX adapter: random.lm2:1786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1786)
@@ -4070,7 +4070,7 @@ inline uint8_t pcg_output_xsh_rs_16_8 ( uint16_t state )
 **Call shape [`pcg_output_xsh_rs_16_8`](../random.lm2#L2452):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rs_16_8(input_state)
+random.pcg_c\pcg_output_xsh_rs_16_8(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-121) · [LMX adapter: random.lm2:2434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2434)
@@ -4100,7 +4100,7 @@ inline uint16_t pcg_output_xsh_rs_32_16 ( uint32_t state )
 **Call shape [`pcg_output_xsh_rs_32_16`](../random.lm2#L2503):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rs_32_16(input_state)
+random.pcg_c\pcg_output_xsh_rs_32_16(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-126) · [LMX adapter: random.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2488)
@@ -4130,7 +4130,7 @@ inline uint32_t pcg_output_xsh_rs_64_32 ( uint64_t state )
 **Call shape [`pcg_output_xsh_rs_64_32`](../random.lm2#L2577):**
 
 ```lm2
-random\pcg_c\pcg_output_xsh_rs_64_32(input_state)
+random.pcg_c\pcg_output_xsh_rs_64_32(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-131) · [LMX adapter: random.lm2:2562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2562)
@@ -4160,7 +4160,7 @@ inline uint64_t pcg_output_xsl_rr_128_64 ( pcg128_t state )
 **Call shape [`pcg_output_xsl_rr_128_64`](../random.lm2#L1806):**
 
 ```lm2
-random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
+random.pcg_c\pcg_output_xsl_rr_128_64(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-243) · [LMX adapter: random.lm2:1786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1786)
@@ -4192,7 +4192,7 @@ inline uint32_t pcg_output_xsl_rr_64_32 ( uint64_t state )
 **Call shape [`pcg_output_xsl_rr_64_32`](../random.lm2#L2583):**
 
 ```lm2
-random\pcg_c\pcg_output_xsl_rr_64_32(input_state)
+random.pcg_c\pcg_output_xsl_rr_64_32(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-236) · [LMX adapter: random.lm2:2562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2562)
@@ -4222,7 +4222,7 @@ inline pcg128_t pcg_output_xsl_rr_rr_128_128 ( pcg128_t state )
 **Call shape [`pcg_output_xsl_rr_rr_128_128`](../random.lm2#L1770):**
 
 ```lm2
-random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
+random.pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-264) · [LMX adapter: random.lm2:1760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1760)
@@ -4254,7 +4254,7 @@ inline uint64_t pcg_output_xsl_rr_rr_64_64 ( uint64_t state )
 **Call shape [`pcg_output_xsl_rr_rr_64_64`](../random.lm2#L2545):**
 
 ```lm2
-random\pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
+random.pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
 ```
 
 **Implementation in header:** [pcg_variants.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-252) · [LMX adapter: random.lm2:2534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2534)
@@ -4285,7 +4285,7 @@ inline pcg128_t pcg_rotr_128 ( pcg128_t value , unsigned int rot )
 **Call shape [`pcg_rotr_128`](../random.lm2#L776):**
 
 ```lm2
-random\pcg_c\pcg_rotr_128(input_value input_rot)
+random.pcg_c\pcg_rotr_128(input_value input_rot)
 ```
 
 **Implementation in header:** [pcg_variants.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-109) · [LMX adapter: random.lm2:769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-769)
@@ -4316,7 +4316,7 @@ inline uint16_t pcg_rotr_16 ( uint16_t value , unsigned int rot )
 **Call shape [`pcg_rotr_16`](../random.lm2#L1684):**
 
 ```lm2
-random\pcg_c\pcg_rotr_16(input_value input_rot)
+random.pcg_c\pcg_rotr_16(input_value input_rot)
 ```
 
 **Implementation in header:** [pcg_variants.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-76) · [LMX adapter: random.lm2:1677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1677)
@@ -4347,7 +4347,7 @@ inline uint32_t pcg_rotr_32 ( uint32_t value , unsigned int rot )
 **Call shape [`pcg_rotr_32`](../random.lm2#L1696):**
 
 ```lm2
-random\pcg_c\pcg_rotr_32(input_value input_rot)
+random.pcg_c\pcg_rotr_32(input_value input_rot)
 ```
 
 **Implementation in header:** [pcg_variants.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-86) · [LMX adapter: random.lm2:1689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1689)
@@ -4378,7 +4378,7 @@ inline uint64_t pcg_rotr_64 ( uint64_t value , unsigned int rot )
 **Call shape [`pcg_rotr_64`](../random.lm2#L1708):**
 
 ```lm2
-random\pcg_c\pcg_rotr_64(input_value input_rot)
+random.pcg_c\pcg_rotr_64(input_value input_rot)
 ```
 
 **Implementation in header:** [pcg_variants.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-96) · [LMX adapter: random.lm2:1701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1701)
@@ -4411,7 +4411,7 @@ inline uint8_t pcg_rotr_8 ( uint8_t value , unsigned int rot )
 **Call shape [`pcg_rotr_8`](../random.lm2#L1721):**
 
 ```lm2
-random\pcg_c\pcg_rotr_8(input_value input_rot)
+random.pcg_c\pcg_rotr_8(input_value input_rot)
 ```
 
 **Implementation in header:** [pcg_variants.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-62) · [LMX adapter: random.lm2:1713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1713)
@@ -4440,7 +4440,7 @@ inline void pcg_setseq_128_advance_r ( struct pcg_state_setseq_128 * rng , pcg12
 **Call shape [`pcg_setseq_128_advance_r`](../random.lm2#L1410):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
+random.pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-657) · [LMX adapter: random.lm2:1404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1404)
@@ -4471,7 +4471,7 @@ inline uint64_t pcg_setseq_128_rxs_m_64_boundedrand_r ( struct pcg_state_setseq_
 **Call shape [`pcg_setseq_128_rxs_m_64_boundedrand_r`](../random.lm2#L1434):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1994) · [LMX adapter: random.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1427)
@@ -4501,7 +4501,7 @@ inline uint64_t pcg_setseq_128_rxs_m_64_random_r ( struct pcg_state_setseq_128 *
 **Call shape [`pcg_setseq_128_rxs_m_64_random_r`](../random.lm2#L2245):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
+random.pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1985) · [LMX adapter: random.lm2:2240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2240)
@@ -4532,7 +4532,7 @@ inline pcg128_t pcg_setseq_128_rxs_m_xs_128_boundedrand_r ( struct pcg_state_set
 **Call shape [`pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../random.lm2#L1394):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1762) · [LMX adapter: random.lm2:1387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1387)
@@ -4562,7 +4562,7 @@ inline pcg128_t pcg_setseq_128_rxs_m_xs_128_random_r ( struct pcg_state_setseq_1
 **Call shape [`pcg_setseq_128_rxs_m_xs_128_random_r`](../random.lm2#L2231):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
+random.pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1753) · [LMX adapter: random.lm2:2226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2226)
@@ -4592,7 +4592,7 @@ inline void pcg_setseq_128_srandom_r ( struct pcg_state_setseq_128 * rng , pcg12
 **Call shape [`pcg_setseq_128_srandom_r`](../random.lm2#L1422):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
+random.pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
 ```
 
 **Implementation in header:** [pcg_variants.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-830) · [LMX adapter: random.lm2:1415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1415)
@@ -4620,7 +4620,7 @@ inline void pcg_setseq_128_step_r ( struct pcg_state_setseq_128 * rng )
 **Call shape [`pcg_setseq_128_step_r`](../random.lm2#L2268):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_step_r(input_rng)
+random.pcg_c\pcg_setseq_128_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-650) · [LMX adapter: random.lm2:2264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2264)
@@ -4651,7 +4651,7 @@ inline uint64_t pcg_setseq_128_xsh_rr_64_boundedrand_r ( struct pcg_state_setseq
 **Call shape [`pcg_setseq_128_xsh_rr_64_boundedrand_r`](../random.lm2#L1440):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1405) · [LMX adapter: random.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1427)
@@ -4681,7 +4681,7 @@ inline uint64_t pcg_setseq_128_xsh_rr_64_random_r ( struct pcg_state_setseq_128 
 **Call shape [`pcg_setseq_128_xsh_rr_64_random_r`](../random.lm2#L2250):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
+random.pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1396) · [LMX adapter: random.lm2:2240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2240)
@@ -4712,7 +4712,7 @@ inline uint64_t pcg_setseq_128_xsh_rs_64_boundedrand_r ( struct pcg_state_setseq
 **Call shape [`pcg_setseq_128_xsh_rs_64_boundedrand_r`](../random.lm2#L1446):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1094) · [LMX adapter: random.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1427)
@@ -4742,7 +4742,7 @@ inline uint64_t pcg_setseq_128_xsh_rs_64_random_r ( struct pcg_state_setseq_128 
 **Call shape [`pcg_setseq_128_xsh_rs_64_random_r`](../random.lm2#L2255):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
+random.pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1085) · [LMX adapter: random.lm2:2240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2240)
@@ -4773,7 +4773,7 @@ inline uint64_t pcg_setseq_128_xsl_rr_64_boundedrand_r ( struct pcg_state_setseq
 **Call shape [`pcg_setseq_128_xsl_rr_64_boundedrand_r`](../random.lm2#L1452):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2194) · [LMX adapter: random.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1427)
@@ -4803,7 +4803,7 @@ inline uint64_t pcg_setseq_128_xsl_rr_64_random_r ( struct pcg_state_setseq_128 
 **Call shape [`pcg_setseq_128_xsl_rr_64_random_r`](../random.lm2#L2260):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
+random.pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2185) · [LMX adapter: random.lm2:2240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2240)
@@ -4834,7 +4834,7 @@ inline pcg128_t pcg_setseq_128_xsl_rr_rr_128_boundedrand_r ( struct pcg_state_se
 **Call shape [`pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../random.lm2#L1400):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2360) · [LMX adapter: random.lm2:1387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1387)
@@ -4864,7 +4864,7 @@ inline pcg128_t pcg_setseq_128_xsl_rr_rr_128_random_r ( struct pcg_state_setseq_
 **Call shape [`pcg_setseq_128_xsl_rr_rr_128_random_r`](../random.lm2#L2236):**
 
 ```lm2
-random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
+random.pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2351) · [LMX adapter: random.lm2:2226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2226)
@@ -4893,7 +4893,7 @@ inline void pcg_setseq_16_advance_r ( struct pcg_state_setseq_16 * rng , uint16_
 **Call shape [`pcg_setseq_16_advance_r`](../random.lm2#L1474):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
+random.pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-497) · [LMX adapter: random.lm2:1468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1468)
@@ -4924,7 +4924,7 @@ inline uint8_t pcg_setseq_16_rxs_m_8_boundedrand_r ( struct pcg_state_setseq_16 
 **Call shape [`pcg_setseq_16_rxs_m_8_boundedrand_r`](../random.lm2#L1498):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 ```
 
 <a id="worked-capi_0f74905c382ddc8b"></a>
@@ -4933,7 +4933,7 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 Compare the result of `pcg_setseq_16_rxs_m_8_boundedrand_r` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint8_t random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
+observed :uint8_t random.pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
 matches :int (observed = expected)
 ```
 
@@ -4966,7 +4966,7 @@ inline uint8_t pcg_setseq_16_rxs_m_8_random_r ( struct pcg_state_setseq_16 * rng
 **Call shape [`pcg_setseq_16_rxs_m_8_random_r`](../random.lm2#L2287):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
+random.pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
 ```
 
 <a id="worked-capi_db8d67e833c630e5"></a>
@@ -4975,7 +4975,7 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
 Compare the result of `pcg_setseq_16_rxs_m_8_random_r` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint8_t random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
+observed :uint8_t random.pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
 matches :int (observed = expected)
 ```
 
@@ -5009,7 +5009,7 @@ inline uint16_t pcg_setseq_16_rxs_m_xs_16_boundedrand_r ( struct pcg_state_setse
 **Call shape [`pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../random.lm2#L1464):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1700) · [LMX adapter: random.lm2:1457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1457)
@@ -5039,7 +5039,7 @@ inline uint16_t pcg_setseq_16_rxs_m_xs_16_random_r ( struct pcg_state_setseq_16 
 **Call shape [`pcg_setseq_16_rxs_m_xs_16_random_r`](../random.lm2#L2278):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
+random.pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1692) · [LMX adapter: random.lm2:2273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2273)
@@ -5069,7 +5069,7 @@ inline void pcg_setseq_16_srandom_r ( struct pcg_state_setseq_16 * rng , uint16_
 **Call shape [`pcg_setseq_16_srandom_r`](../random.lm2#L1486):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
+random.pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
 ```
 
 **Implementation in header:** [pcg_variants.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-724) · [LMX adapter: random.lm2:1479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1479)
@@ -5097,7 +5097,7 @@ inline void pcg_setseq_16_step_r ( struct pcg_state_setseq_16 * rng )
 **Call shape [`pcg_setseq_16_step_r`](../random.lm2#L2305):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_step_r(input_rng)
+random.pcg_c\pcg_setseq_16_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-492) · [LMX adapter: random.lm2:2301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2301)
@@ -5128,7 +5128,7 @@ inline uint8_t pcg_setseq_16_xsh_rr_8_boundedrand_r ( struct pcg_state_setseq_16
 **Call shape [`pcg_setseq_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1504):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1343) · [LMX adapter: random.lm2:1491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1491)
@@ -5158,7 +5158,7 @@ inline uint8_t pcg_setseq_16_xsh_rr_8_random_r ( struct pcg_state_setseq_16 * rn
 **Call shape [`pcg_setseq_16_xsh_rr_8_random_r`](../random.lm2#L2292):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
+random.pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1335) · [LMX adapter: random.lm2:2282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2282)
@@ -5189,7 +5189,7 @@ inline uint8_t pcg_setseq_16_xsh_rs_8_boundedrand_r ( struct pcg_state_setseq_16
 **Call shape [`pcg_setseq_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1510):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1032) · [LMX adapter: random.lm2:1491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1491)
@@ -5219,7 +5219,7 @@ inline uint8_t pcg_setseq_16_xsh_rs_8_random_r ( struct pcg_state_setseq_16 * rn
 **Call shape [`pcg_setseq_16_xsh_rs_8_random_r`](../random.lm2#L2297):**
 
 ```lm2
-random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
+random.pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1024) · [LMX adapter: random.lm2:2282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2282)
@@ -5248,7 +5248,7 @@ inline void pcg_setseq_32_advance_r ( struct pcg_state_setseq_32 * rng , uint32_
 **Call shape [`pcg_setseq_32_advance_r`](../random.lm2#L1556):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
+random.pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-545) · [LMX adapter: random.lm2:1550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1550)
@@ -5279,7 +5279,7 @@ inline uint16_t pcg_setseq_32_rxs_m_16_boundedrand_r ( struct pcg_state_setseq_3
 **Call shape [`pcg_setseq_32_rxs_m_16_boundedrand_r`](../random.lm2#L1522):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1953) · [LMX adapter: random.lm2:1515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1515)
@@ -5309,7 +5309,7 @@ inline uint16_t pcg_setseq_32_rxs_m_16_random_r ( struct pcg_state_setseq_32 * r
 **Call shape [`pcg_setseq_32_rxs_m_16_random_r`](../random.lm2#L2315):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
+random.pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1945) · [LMX adapter: random.lm2:2310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2310)
@@ -5340,7 +5340,7 @@ inline uint32_t pcg_setseq_32_rxs_m_xs_32_boundedrand_r ( struct pcg_state_setse
 **Call shape [`pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../random.lm2#L1546):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1720) · [LMX adapter: random.lm2:1539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1539)
@@ -5370,7 +5370,7 @@ inline uint32_t pcg_setseq_32_rxs_m_xs_32_random_r ( struct pcg_state_setseq_32 
 **Call shape [`pcg_setseq_32_rxs_m_xs_32_random_r`](../random.lm2#L2334):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
+random.pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1712) · [LMX adapter: random.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2329)
@@ -5400,7 +5400,7 @@ inline void pcg_setseq_32_srandom_r ( struct pcg_state_setseq_32 * rng , uint32_
 **Call shape [`pcg_setseq_32_srandom_r`](../random.lm2#L1568):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
+random.pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
 ```
 
 **Implementation in header:** [pcg_variants.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-757) · [LMX adapter: random.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1561)
@@ -5428,7 +5428,7 @@ inline void pcg_setseq_32_step_r ( struct pcg_state_setseq_32 * rng )
 **Call shape [`pcg_setseq_32_step_r`](../random.lm2#L2342):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_step_r(input_rng)
+random.pcg_c\pcg_setseq_32_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-540) · [LMX adapter: random.lm2:2338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2338)
@@ -5459,7 +5459,7 @@ inline uint16_t pcg_setseq_32_xsh_rr_16_boundedrand_r ( struct pcg_state_setseq_
 **Call shape [`pcg_setseq_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1528):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1363) · [LMX adapter: random.lm2:1515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1515)
@@ -5489,7 +5489,7 @@ inline uint16_t pcg_setseq_32_xsh_rr_16_random_r ( struct pcg_state_setseq_32 * 
 **Call shape [`pcg_setseq_32_xsh_rr_16_random_r`](../random.lm2#L2320):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
+random.pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1355) · [LMX adapter: random.lm2:2310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2310)
@@ -5520,7 +5520,7 @@ inline uint16_t pcg_setseq_32_xsh_rs_16_boundedrand_r ( struct pcg_state_setseq_
 **Call shape [`pcg_setseq_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1534):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1052) · [LMX adapter: random.lm2:1515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1515)
@@ -5550,7 +5550,7 @@ inline uint16_t pcg_setseq_32_xsh_rs_16_random_r ( struct pcg_state_setseq_32 * 
 **Call shape [`pcg_setseq_32_xsh_rs_16_random_r`](../random.lm2#L2325):**
 
 ```lm2
-random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
+random.pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1044) · [LMX adapter: random.lm2:2310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2310)
@@ -5579,7 +5579,7 @@ inline void pcg_setseq_64_advance_r ( struct pcg_state_setseq_64 * rng , uint64_
 **Call shape [`pcg_setseq_64_advance_r`](../random.lm2#L1626):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
+random.pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-593) · [LMX adapter: random.lm2:1620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1620)
@@ -5610,7 +5610,7 @@ inline uint32_t pcg_setseq_64_rxs_m_32_boundedrand_r ( struct pcg_state_setseq_6
 **Call shape [`pcg_setseq_64_rxs_m_32_boundedrand_r`](../random.lm2#L1580):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1972) · [LMX adapter: random.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1573)
@@ -5640,7 +5640,7 @@ inline uint32_t pcg_setseq_64_rxs_m_32_random_r ( struct pcg_state_setseq_64 * r
 **Call shape [`pcg_setseq_64_rxs_m_32_random_r`](../random.lm2#L2352):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
+random.pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1964) · [LMX adapter: random.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2347)
@@ -5671,7 +5671,7 @@ inline uint64_t pcg_setseq_64_rxs_m_xs_64_boundedrand_r ( struct pcg_state_setse
 **Call shape [`pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../random.lm2#L1610):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1740) · [LMX adapter: random.lm2:1603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1603)
@@ -5701,7 +5701,7 @@ inline uint64_t pcg_setseq_64_rxs_m_xs_64_random_r ( struct pcg_state_setseq_64 
 **Call shape [`pcg_setseq_64_rxs_m_xs_64_random_r`](../random.lm2#L2376):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
+random.pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1732) · [LMX adapter: random.lm2:2371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2371)
@@ -5731,7 +5731,7 @@ inline void pcg_setseq_64_srandom_r ( struct pcg_state_setseq_64 * rng , uint64_
 **Call shape [`pcg_setseq_64_srandom_r`](../random.lm2#L1638):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
+random.pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
 ```
 
 **Implementation in header:** [pcg_variants.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-790) · [LMX adapter: random.lm2:1631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1631)
@@ -5759,7 +5759,7 @@ inline void pcg_setseq_64_step_r ( struct pcg_state_setseq_64 * rng )
 **Call shape [`pcg_setseq_64_step_r`](../random.lm2#L2389):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_step_r(input_rng)
+random.pcg_c\pcg_setseq_64_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-588) · [LMX adapter: random.lm2:2385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2385)
@@ -5790,7 +5790,7 @@ inline uint32_t pcg_setseq_64_xsh_rr_32_boundedrand_r ( struct pcg_state_setseq_
 **Call shape [`pcg_setseq_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1586):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1383) · [LMX adapter: random.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1573)
@@ -5811,12 +5811,12 @@ include: "../bindings/random.lm2"
 PcgSixSidedDie:
     return: int
     run:
-        generator :random\pcg_c\struct_pcg_state_setseq_64
+        generator :random.pcg_c\struct_pcg_state_setseq_64
         expected :[6]uint32_t [4, 4, 3, 2, 2, 5]
-        random\pcg_setseq_64_srandom_r(@generator 42 54)
+        random.pcg_setseq_64_srandom_r(@generator 42 54)
         i :int 0
         while: i < 6
-            face :uint32_t (1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))
+            face :uint32_t (1 + random.pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))
             Standard\assert(face >= 1)
             Standard\assert(face <= 6)
             Standard\assert(face = expected[i])
@@ -5850,7 +5850,7 @@ inline uint32_t pcg_setseq_64_xsh_rr_32_random_r ( struct pcg_state_setseq_64 * 
 **Call shape [`pcg_setseq_64_xsh_rr_32_random_r`](../random.lm2#L2357):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
+random.pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1375) · [LMX adapter: random.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2347)
@@ -5871,14 +5871,14 @@ include: "../bindings/random.lm2"
 PcgRepeatableSequence:
     return: int
     run:
-        random\pcg_c\struct_pcg_state_setseq_64: first second
+        random.pcg_c\struct_pcg_state_setseq_64: first second
         sequence :[6]uint32_t
-        random\pcg_setseq_64_srandom_r(@first 42 54)
-        random\pcg_setseq_64_srandom_r(@second 42 54)
+        random.pcg_setseq_64_srandom_r(@first 42 54)
+        random.pcg_setseq_64_srandom_r(@second 42 54)
         i :int 0
         while: i < 6
-            sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
-            Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
+            sequence[i] := random.pcg_setseq_64_xsh_rr_32_random_r(@first)
+            Standard\assert(sequence[i] = random.pcg_setseq_64_xsh_rr_32_random_r(@second))
             i := i + 1
         Standard\assert(sequence[0] = 2707161783)
         Standard\assert(sequence[1] = 2068313097)
@@ -5912,7 +5912,7 @@ inline uint32_t pcg_setseq_64_xsh_rs_32_boundedrand_r ( struct pcg_state_setseq_
 **Call shape [`pcg_setseq_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1592):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1072) · [LMX adapter: random.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1573)
@@ -5942,7 +5942,7 @@ inline uint32_t pcg_setseq_64_xsh_rs_32_random_r ( struct pcg_state_setseq_64 * 
 **Call shape [`pcg_setseq_64_xsh_rs_32_random_r`](../random.lm2#L2362):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
+random.pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1064) · [LMX adapter: random.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2347)
@@ -5973,7 +5973,7 @@ inline uint32_t pcg_setseq_64_xsl_rr_32_boundedrand_r ( struct pcg_state_setseq_
 **Call shape [`pcg_setseq_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1598):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2172) · [LMX adapter: random.lm2:1573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1573)
@@ -6003,7 +6003,7 @@ inline uint32_t pcg_setseq_64_xsl_rr_32_random_r ( struct pcg_state_setseq_64 * 
 **Call shape [`pcg_setseq_64_xsl_rr_32_random_r`](../random.lm2#L2367):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
+random.pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2164) · [LMX adapter: random.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2347)
@@ -6034,7 +6034,7 @@ inline uint64_t pcg_setseq_64_xsl_rr_rr_64_boundedrand_r ( struct pcg_state_sets
 **Call shape [`pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../random.lm2#L1616):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2338) · [LMX adapter: random.lm2:1603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1603)
@@ -6064,7 +6064,7 @@ inline uint64_t pcg_setseq_64_xsl_rr_rr_64_random_r ( struct pcg_state_setseq_64
 **Call shape [`pcg_setseq_64_xsl_rr_rr_64_random_r`](../random.lm2#L2381):**
 
 ```lm2
-random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
+random.pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2330) · [LMX adapter: random.lm2:2371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2371)
@@ -6093,7 +6093,7 @@ inline void pcg_setseq_8_advance_r ( struct pcg_state_setseq_8 * rng , uint8_t d
 **Call shape [`pcg_setseq_8_advance_r`](../random.lm2#L1660):**
 
 ```lm2
-random\pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
+random.pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-449) · [LMX adapter: random.lm2:1654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1654)
@@ -6124,7 +6124,7 @@ inline uint8_t pcg_setseq_8_rxs_m_xs_8_boundedrand_r ( struct pcg_state_setseq_8
 **Call shape [`pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../random.lm2#L1650):**
 
 ```lm2
-random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1680) · [LMX adapter: random.lm2:1643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1643)
@@ -6154,7 +6154,7 @@ inline uint8_t pcg_setseq_8_rxs_m_xs_8_random_r ( struct pcg_state_setseq_8 * rn
 **Call shape [`pcg_setseq_8_rxs_m_xs_8_random_r`](../random.lm2#L2399):**
 
 ```lm2
-random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
+random.pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1672) · [LMX adapter: random.lm2:2394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2394)
@@ -6184,7 +6184,7 @@ inline void pcg_setseq_8_srandom_r ( struct pcg_state_setseq_8 * rng , uint8_t i
 **Call shape [`pcg_setseq_8_srandom_r`](../random.lm2#L1672):**
 
 ```lm2
-random\pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
+random.pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
 ```
 
 **Implementation in header:** [pcg_variants.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-691) · [LMX adapter: random.lm2:1665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1665)
@@ -6212,7 +6212,7 @@ inline void pcg_setseq_8_step_r ( struct pcg_state_setseq_8 * rng )
 **Call shape [`pcg_setseq_8_step_r`](../random.lm2#L2407):**
 
 ```lm2
-random\pcg_c\pcg_setseq_8_step_r(input_rng)
+random.pcg_c\pcg_setseq_8_step_r(input_rng)
 ```
 
 <a id="worked-capi_ef957a575cb0001c"></a>
@@ -6222,7 +6222,7 @@ Call `pcg_setseq_8_step_r` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    random\pcg_c\pcg_setseq_8_step_r(rng)
+    random.pcg_c\pcg_setseq_8_step_r(rng)
     settingsChanged := 0
 ```
 
@@ -6254,7 +6254,7 @@ inline void pcg_unique_128_advance_r ( struct pcg_state_128 * rng , pcg128_t del
 **Call shape [`pcg_unique_128_advance_r`](../random.lm2#L828):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
+random.pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-641) · [LMX adapter: random.lm2:810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-810)
@@ -6285,7 +6285,7 @@ inline uint64_t pcg_unique_128_rxs_m_64_boundedrand_r ( struct pcg_state_128 * r
 **Call shape [`pcg_unique_128_rxs_m_64_boundedrand_r`](../random.lm2#L910):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1914) · [LMX adapter: random.lm2:855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-855)
@@ -6315,7 +6315,7 @@ inline uint64_t pcg_unique_128_rxs_m_64_random_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_unique_128_rxs_m_64_random_r`](../random.lm2#L1880):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
+random.pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1906) · [LMX adapter: random.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1835)
@@ -6346,7 +6346,7 @@ inline pcg128_t pcg_unique_128_rxs_m_xs_128_boundedrand_r ( struct pcg_state_128
 **Call shape [`pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../random.lm2#L800):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1660) · [LMX adapter: random.lm2:781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-781)
@@ -6376,7 +6376,7 @@ inline pcg128_t pcg_unique_128_rxs_m_xs_128_random_r ( struct pcg_state_128 * rn
 **Call shape [`pcg_unique_128_rxs_m_xs_128_random_r`](../random.lm2#L1826):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
+random.pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1651) · [LMX adapter: random.lm2:1811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1811)
@@ -6405,7 +6405,7 @@ inline void pcg_unique_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t ini
 **Call shape [`pcg_unique_128_srandom_r`](../random.lm2#L850):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-819) · [LMX adapter: random.lm2:832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-832)
@@ -6433,7 +6433,7 @@ inline void pcg_unique_128_step_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_unique_128_step_r`](../random.lm2#L1913):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_step_r(input_rng)
+random.pcg_c\pcg_unique_128_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-633) · [LMX adapter: random.lm2:1899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1899)
@@ -6464,7 +6464,7 @@ inline uint64_t pcg_unique_128_xsh_rr_64_boundedrand_r ( struct pcg_state_128 * 
 **Call shape [`pcg_unique_128_xsh_rr_64_boundedrand_r`](../random.lm2#L916):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1323) · [LMX adapter: random.lm2:855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-855)
@@ -6494,7 +6494,7 @@ inline uint64_t pcg_unique_128_xsh_rr_64_random_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_unique_128_xsh_rr_64_random_r`](../random.lm2#L1885):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
+random.pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1314) · [LMX adapter: random.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1835)
@@ -6525,7 +6525,7 @@ inline uint64_t pcg_unique_128_xsh_rs_64_boundedrand_r ( struct pcg_state_128 * 
 **Call shape [`pcg_unique_128_xsh_rs_64_boundedrand_r`](../random.lm2#L922):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1012) · [LMX adapter: random.lm2:855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-855)
@@ -6555,7 +6555,7 @@ inline uint64_t pcg_unique_128_xsh_rs_64_random_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_unique_128_xsh_rs_64_random_r`](../random.lm2#L1890):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
+random.pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1003) · [LMX adapter: random.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1835)
@@ -6586,7 +6586,7 @@ inline uint64_t pcg_unique_128_xsl_rr_64_boundedrand_r ( struct pcg_state_128 * 
 **Call shape [`pcg_unique_128_xsl_rr_64_boundedrand_r`](../random.lm2#L928):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2151) · [LMX adapter: random.lm2:855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-855)
@@ -6616,7 +6616,7 @@ inline uint64_t pcg_unique_128_xsl_rr_64_random_r ( struct pcg_state_128 * rng )
 **Call shape [`pcg_unique_128_xsl_rr_64_random_r`](../random.lm2#L1895):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
+random.pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2142) · [LMX adapter: random.lm2:1835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1835)
@@ -6647,7 +6647,7 @@ inline pcg128_t pcg_unique_128_xsl_rr_rr_128_boundedrand_r ( struct pcg_state_12
 **Call shape [`pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../random.lm2#L806):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2317) · [LMX adapter: random.lm2:781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-781)
@@ -6677,7 +6677,7 @@ inline pcg128_t pcg_unique_128_xsl_rr_rr_128_random_r ( struct pcg_state_128 * r
 **Call shape [`pcg_unique_128_xsl_rr_rr_128_random_r`](../random.lm2#L1831):**
 
 ```lm2
-random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
+random.pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2308) · [LMX adapter: random.lm2:1811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1811)
@@ -6706,7 +6706,7 @@ inline void pcg_unique_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta
 **Call shape [`pcg_unique_16_advance_r`](../random.lm2#L968):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
+random.pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-485) · [LMX adapter: random.lm2:950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-950)
@@ -6737,7 +6737,7 @@ inline uint8_t pcg_unique_16_rxs_m_8_boundedrand_r ( struct pcg_state_16 * rng ,
 **Call shape [`pcg_unique_16_rxs_m_8_boundedrand_r`](../random.lm2#L1038):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 ```
 
 <a id="worked-capi_1e5d955c16e22d2a"></a>
@@ -6746,7 +6746,7 @@ random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 Compare the result of `pcg_unique_16_rxs_m_8_boundedrand_r` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint8_t random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
+observed :uint8_t random.pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
 matches :int (observed = expected)
 ```
 
@@ -6779,7 +6779,7 @@ inline uint8_t pcg_unique_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_unique_16_rxs_m_8_random_r`](../random.lm2#L1970):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
+random.pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
 ```
 
 <a id="worked-capi_0fb0e028e13e6874"></a>
@@ -6788,7 +6788,7 @@ random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
 Compare the result of `pcg_unique_16_rxs_m_8_random_r` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint8_t random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng)
+observed :uint8_t random.pcg_c\pcg_unique_16_rxs_m_8_random_r(rng)
 matches :int (observed = expected)
 ```
 
@@ -6822,7 +6822,7 @@ inline uint16_t pcg_unique_16_rxs_m_xs_16_boundedrand_r ( struct pcg_state_16 * 
 **Call shape [`pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../random.lm2#L946):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1601) · [LMX adapter: random.lm2:933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-933)
@@ -6852,7 +6852,7 @@ inline uint16_t pcg_unique_16_rxs_m_xs_16_random_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_unique_16_rxs_m_xs_16_random_r`](../random.lm2#L1928):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
+random.pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1593) · [LMX adapter: random.lm2:1918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1918)
@@ -6881,7 +6881,7 @@ inline void pcg_unique_16_srandom_r ( struct pcg_state_16 * rng , uint16_t inits
 **Call shape [`pcg_unique_16_srandom_r`](../random.lm2#L990):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-715) · [LMX adapter: random.lm2:972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-972)
@@ -6909,7 +6909,7 @@ inline void pcg_unique_16_step_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_unique_16_step_r`](../random.lm2#L1998):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_step_r(input_rng)
+random.pcg_c\pcg_unique_16_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-479) · [LMX adapter: random.lm2:1984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1984)
@@ -6940,7 +6940,7 @@ inline uint8_t pcg_unique_16_xsh_rr_8_boundedrand_r ( struct pcg_state_16 * rng 
 **Call shape [`pcg_unique_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1044):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1266) · [LMX adapter: random.lm2:995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-995)
@@ -6970,7 +6970,7 @@ inline uint8_t pcg_unique_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_unique_16_xsh_rr_8_random_r`](../random.lm2#L1975):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
+random.pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1259) · [LMX adapter: random.lm2:1932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1932)
@@ -7001,7 +7001,7 @@ inline uint8_t pcg_unique_16_xsh_rs_8_boundedrand_r ( struct pcg_state_16 * rng 
 **Call shape [`pcg_unique_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1050):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-955) · [LMX adapter: random.lm2:995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-995)
@@ -7031,7 +7031,7 @@ inline uint8_t pcg_unique_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
 **Call shape [`pcg_unique_16_xsh_rs_8_random_r`](../random.lm2#L1980):**
 
 ```lm2
-random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
+random.pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-948) · [LMX adapter: random.lm2:1932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1932)
@@ -7060,7 +7060,7 @@ inline void pcg_unique_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta
 **Call shape [`pcg_unique_32_advance_r`](../random.lm2#L1150):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
+random.pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-533) · [LMX adapter: random.lm2:1132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1132)
@@ -7091,7 +7091,7 @@ inline uint16_t pcg_unique_32_rxs_m_16_boundedrand_r ( struct pcg_state_32 * rng
 **Call shape [`pcg_unique_32_rxs_m_16_boundedrand_r`](../random.lm2#L1098):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1876) · [LMX adapter: random.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1055)
@@ -7121,7 +7121,7 @@ inline uint16_t pcg_unique_32_rxs_m_16_random_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_unique_32_rxs_m_16_random_r`](../random.lm2#L2038):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
+random.pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1869) · [LMX adapter: random.lm2:2003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2003)
@@ -7152,7 +7152,7 @@ inline uint32_t pcg_unique_32_rxs_m_xs_32_boundedrand_r ( struct pcg_state_32 * 
 **Call shape [`pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../random.lm2#L1128):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1620) · [LMX adapter: random.lm2:1115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1115)
@@ -7182,7 +7182,7 @@ inline uint32_t pcg_unique_32_rxs_m_xs_32_random_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_unique_32_rxs_m_xs_32_random_r`](../random.lm2#L2062):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
+random.pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1612) · [LMX adapter: random.lm2:2052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2052)
@@ -7211,7 +7211,7 @@ inline void pcg_unique_32_srandom_r ( struct pcg_state_32 * rng , uint32_t inits
 **Call shape [`pcg_unique_32_srandom_r`](../random.lm2#L1172):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-748) · [LMX adapter: random.lm2:1154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1154)
@@ -7239,7 +7239,7 @@ inline void pcg_unique_32_step_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_unique_32_step_r`](../random.lm2#L2080):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_step_r(input_rng)
+random.pcg_c\pcg_unique_32_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-527) · [LMX adapter: random.lm2:2066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2066)
@@ -7270,7 +7270,7 @@ inline uint16_t pcg_unique_32_xsh_rr_16_boundedrand_r ( struct pcg_state_32 * rn
 **Call shape [`pcg_unique_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1104):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1284) · [LMX adapter: random.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1055)
@@ -7300,7 +7300,7 @@ inline uint16_t pcg_unique_32_xsh_rr_16_random_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_unique_32_xsh_rr_16_random_r`](../random.lm2#L2043):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
+random.pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1277) · [LMX adapter: random.lm2:2003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2003)
@@ -7331,7 +7331,7 @@ inline uint16_t pcg_unique_32_xsh_rs_16_boundedrand_r ( struct pcg_state_32 * rn
 **Call shape [`pcg_unique_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1110):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-973) · [LMX adapter: random.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1055)
@@ -7361,7 +7361,7 @@ inline uint16_t pcg_unique_32_xsh_rs_16_random_r ( struct pcg_state_32 * rng )
 **Call shape [`pcg_unique_32_xsh_rs_16_random_r`](../random.lm2#L2048):**
 
 ```lm2
-random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
+random.pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-966) · [LMX adapter: random.lm2:2003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2003)
@@ -7390,7 +7390,7 @@ inline void pcg_unique_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta
 **Call shape [`pcg_unique_64_advance_r`](../random.lm2#L1302):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
+random.pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-581) · [LMX adapter: random.lm2:1284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1284)
@@ -7421,7 +7421,7 @@ inline uint32_t pcg_unique_64_rxs_m_32_boundedrand_r ( struct pcg_state_64 * rng
 **Call shape [`pcg_unique_64_rxs_m_32_boundedrand_r`](../random.lm2#L1232):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1894) · [LMX adapter: random.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1177)
@@ -7451,7 +7451,7 @@ inline uint32_t pcg_unique_64_rxs_m_32_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_unique_64_rxs_m_32_random_r`](../random.lm2#L2131):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
+random.pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1887) · [LMX adapter: random.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2085)
@@ -7482,7 +7482,7 @@ inline uint64_t pcg_unique_64_rxs_m_xs_64_boundedrand_r ( struct pcg_state_64 * 
 **Call shape [`pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../random.lm2#L1274):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1639) · [LMX adapter: random.lm2:1255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1255)
@@ -7512,7 +7512,7 @@ inline uint64_t pcg_unique_64_rxs_m_xs_64_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_unique_64_rxs_m_xs_64_random_r`](../random.lm2#L2166):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
+random.pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1631) · [LMX adapter: random.lm2:2150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2150)
@@ -7541,7 +7541,7 @@ inline void pcg_unique_64_srandom_r ( struct pcg_state_64 * rng , uint64_t inits
 **Call shape [`pcg_unique_64_srandom_r`](../random.lm2#L1324):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-781) · [LMX adapter: random.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1306)
@@ -7569,7 +7569,7 @@ inline void pcg_unique_64_step_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_unique_64_step_r`](../random.lm2#L2189):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_step_r(input_rng)
+random.pcg_c\pcg_unique_64_step_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-575) · [LMX adapter: random.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2175)
@@ -7600,7 +7600,7 @@ inline uint32_t pcg_unique_64_xsh_rr_32_boundedrand_r ( struct pcg_state_64 * rn
 **Call shape [`pcg_unique_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1238):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:1302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1302) · [LMX adapter: random.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1177)
@@ -7630,7 +7630,7 @@ inline uint32_t pcg_unique_64_xsh_rr_32_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_unique_64_xsh_rr_32_random_r`](../random.lm2#L2136):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
+random.pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:1295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-1295) · [LMX adapter: random.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2085)
@@ -7661,7 +7661,7 @@ inline uint32_t pcg_unique_64_xsh_rs_32_boundedrand_r ( struct pcg_state_64 * rn
 **Call shape [`pcg_unique_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1244):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-991) · [LMX adapter: random.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1177)
@@ -7691,7 +7691,7 @@ inline uint32_t pcg_unique_64_xsh_rs_32_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_unique_64_xsh_rs_32_random_r`](../random.lm2#L2141):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
+random.pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-984) · [LMX adapter: random.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2085)
@@ -7722,7 +7722,7 @@ inline uint32_t pcg_unique_64_xsl_rr_32_boundedrand_r ( struct pcg_state_64 * rn
 **Call shape [`pcg_unique_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1250):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2130) · [LMX adapter: random.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1177)
@@ -7752,7 +7752,7 @@ inline uint32_t pcg_unique_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
 **Call shape [`pcg_unique_64_xsl_rr_32_random_r`](../random.lm2#L2146):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
+random.pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2123) · [LMX adapter: random.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2085)
@@ -7783,7 +7783,7 @@ inline uint64_t pcg_unique_64_xsl_rr_rr_64_boundedrand_r ( struct pcg_state_64 *
 **Call shape [`pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../random.lm2#L1280):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
+random.pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 ```
 
 **Implementation in header:** [pcg_variants.h:2296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2296) · [LMX adapter: random.lm2:1255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1255)
@@ -7813,7 +7813,7 @@ inline uint64_t pcg_unique_64_xsl_rr_rr_64_random_r ( struct pcg_state_64 * rng 
 **Call shape [`pcg_unique_64_xsl_rr_rr_64_random_r`](../random.lm2#L2171):**
 
 ```lm2
-random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
+random.pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
 ```
 
 **Implementation in header:** [pcg_variants.h:2288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-2288) · [LMX adapter: random.lm2:2150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2150)
@@ -7842,7 +7842,7 @@ inline void pcg_unique_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
 **Call shape [`pcg_unique_8_advance_r`](../random.lm2#L1358):**
 
 ```lm2
-random\pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
+random.pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
 ```
 
 **Implementation in header:** [pcg_variants.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-438) · [LMX adapter: random.lm2:1340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1340)
@@ -7871,7 +7871,7 @@ inline void pcg_unique_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstat
 **Call shape [`pcg_unique_8_srandom_r`](../random.lm2#L1382):**
 
 ```lm2
-random\pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
+random.pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
 ```
 
 **Implementation in header:** [pcg_variants.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-683) · [LMX adapter: random.lm2:1362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1362)
@@ -7899,7 +7899,7 @@ inline void pcg_unique_8_step_r ( struct pcg_state_8 * rng )
 **Call shape [`pcg_unique_8_step_r`](../random.lm2#L2221):**
 
 ```lm2
-random\pcg_c\pcg_unique_8_step_r(input_rng)
+random.pcg_c\pcg_unique_8_step_r(input_rng)
 ```
 
 <a id="worked-capi_582a1125e29160ce"></a>
@@ -7909,7 +7909,7 @@ Count calls to `pcg_unique_8_step_r` while processing the next item.
 
 ```lm2
 if: hasItem
-    random\pcg_c\pcg_unique_8_step_r(rng)
+    random.pcg_c\pcg_unique_8_step_r(rng)
     calls += 1
 ```
 

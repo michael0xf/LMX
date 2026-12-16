@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\gpu`.
+Группа: `image.gpu`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -37,12 +37,12 @@ FrameParameters:
 | `desc` | Стадия shader и описание создаваемого объекта: исходный код/байткод, точка входа и ресурсы. |
 | `string`, `count`, `length`, `binary`, `binaryFormat` | Массив строк исходника и их длины либо бинарный код с длиной и форматом. count у ShaderSource — число строк, у ShaderBinary — число shader-объектов. |
 
-- [`image\gpu\glReleaseShaderCompiler`](../../docs/core_catalog/bindings/image.lm2#L46137)
+- [`image.gpu\glReleaseShaderCompiler`](../../docs/core_catalog/bindings/image.lm2#L46137)
 
   **Форма вызова [`glReleaseShaderCompiler`](../../docs/core_catalog/bindings/image.lm2#L46137):**
 
   ```lm2
-  image\gpu\sdl\glReleaseShaderCompiler()
+  image.gpu\sdl\glReleaseShaderCompiler()
   ```
 
   Источник: [SDL_opengl_glext.h:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2230) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-45997)
@@ -53,12 +53,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glShaderBinary`](../../docs/core_catalog/bindings/image.lm2#L29554)
+- [`image.gpu\glShaderBinary`](../../docs/core_catalog/bindings/image.lm2#L29554)
 
   **Форма вызова [`glShaderBinary`](../../docs/core_catalog/bindings/image.lm2#L29554):**
 
   ```lm2
-  image\gpu\sdl\glShaderBinary(input_count input_shaders input_binaryFormat input_binary input_length)
+  image.gpu\sdl\glShaderBinary(input_count input_shaders input_binaryFormat input_binary input_length)
   ```
 
   Источник: [SDL_opengl_glext.h:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2231) · [LMX adapter: image.lm2:29540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29540) · [glShaderBinary.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glShaderBinary.xml)
@@ -69,12 +69,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glShaderSource`](../../docs/core_catalog/bindings/image.lm2#L39421)
+- [`image.gpu\glShaderSource`](../../docs/core_catalog/bindings/image.lm2#L39421)
 
   **Форма вызова [`glShaderSource`](../../docs/core_catalog/bindings/image.lm2#L39421):**
 
   ```lm2
-  image\gpu\sdl\glShaderSource(input_shader input_count input_string input_length)
+  image.gpu\sdl\glShaderSource(input_shader input_count input_string input_length)
   ```
 
   Источник: [SDL_opengl_glext.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1074) · [LMX adapter: image.lm2:39410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39410) · [gl.xml:23468](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23468)
@@ -85,12 +85,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L26213)
+- [`image.gpu\glShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L26213)
 
   **Форма вызова [`glShaderSourceARB`](../../docs/core_catalog/bindings/image.lm2#L26213):**
 
   ```lm2
-  image\gpu\sdl\glShaderSourceARB(input_shaderObj input_count input_string input_length)
+  image.gpu\sdl\glShaderSourceARB(input_shaderObj input_count input_string input_length)
   ```
 
   Источник: [SDL_opengl_glext.h:4454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4454) · [LMX adapter: image.lm2:26202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26202) · [gl.xml:23475](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23475)
@@ -101,12 +101,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_alloc_shader`](../../docs/core_catalog/bindings/image.lm2#L56116)
+- [`image.gpu\sg_alloc_shader`](../../docs/core_catalog/bindings/image.lm2#L56116)
 
   **Форма вызова [`sg_alloc_shader`](../../docs/core_catalog/bindings/image.lm2#L56116):**
 
   ```lm2
-  image\gpu\sokol\sg_alloc_shader()
+  image.gpu\sokol\sg_alloc_shader()
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28936) · [LMX adapter: image.lm2:56111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56111)
@@ -119,12 +119,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_dealloc_shader`](../../docs/core_catalog/bindings/image.lm2#L57598)
+- [`image.gpu\sg_dealloc_shader`](../../docs/core_catalog/bindings/image.lm2#L57598)
 
   **Форма вызова [`sg_dealloc_shader`](../../docs/core_catalog/bindings/image.lm2#L57598):**
 
   ```lm2
-  image\gpu\sokol\sg_dealloc_shader(input_shd)
+  image.gpu\sokol\sg_dealloc_shader(input_shd)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:28996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28996) · [LMX adapter: image.lm2:57594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
@@ -137,12 +137,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_destroy_shader`](../../docs/core_catalog/bindings/image.lm2#L57603)
+- [`image.gpu\sg_destroy_shader`](../../docs/core_catalog/bindings/image.lm2#L57603)
 
   **Форма вызова [`sg_destroy_shader`](../../docs/core_catalog/bindings/image.lm2#L57603):**
 
   ```lm2
-  image\gpu\sokol\sg_destroy_shader(input_shd)
+  image.gpu\sokol\sg_destroy_shader(input_shd)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29473) · [LMX adapter: image.lm2:57594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
@@ -155,12 +155,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_fail_shader`](../../docs/core_catalog/bindings/image.lm2#L57608)
+- [`image.gpu\sg_fail_shader`](../../docs/core_catalog/bindings/image.lm2#L57608)
 
   **Форма вызова [`sg_fail_shader`](../../docs/core_catalog/bindings/image.lm2#L57608):**
 
   ```lm2
-  image\gpu\sokol\sg_fail_shader(input_shd)
+  image.gpu\sokol\sg_fail_shader(input_shd)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29254) · [LMX adapter: image.lm2:57594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
@@ -173,12 +173,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_init_shader`](../../docs/core_catalog/bindings/image.lm2#L55442)
+- [`image.gpu\sg_init_shader`](../../docs/core_catalog/bindings/image.lm2#L55442)
 
   **Форма вызова [`sg_init_shader`](../../docs/core_catalog/bindings/image.lm2#L55442):**
 
   ```lm2
-  image\gpu\sokol\sg_init_shader(input_shd input_desc)
+  image.gpu\sokol\sg_init_shader(input_shd input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29083) · [LMX adapter: image.lm2:55436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55436)
@@ -191,12 +191,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_make_shader`](../../docs/core_catalog/bindings/image.lm2#L56713)
+- [`image.gpu\sg_make_shader`](../../docs/core_catalog/bindings/image.lm2#L56713)
 
   **Форма вызова [`sg_make_shader`](../../docs/core_catalog/bindings/image.lm2#L56713):**
 
   ```lm2
-  image\gpu\sokol\sg_make_shader(input_desc)
+  image.gpu\sokol\sg_make_shader(input_desc)
   ```
 
   <a id="worked-capi_85ba67e1db2b469a"></a>
@@ -206,10 +206,10 @@ FrameParameters:
 
   ```lm2
   ReadSgMakeShader:
-      const: desc :@image\gpu\sokol\sg_shader_desc
-      return: image\gpu\sokol\sg_shader
+      const: desc :@image.gpu\sokol\sg_shader_desc
+      return: image.gpu\sokol\sg_shader
       run:
-          return: image\gpu\sokol\sg_make_shader(desc)
+          return: image.gpu\sokol\sg_make_shader(desc)
   ```
 
   При вызове `run` получим значение типа `sg_shader`. Его можно передать следующему методу с таким же типом входа.
@@ -224,12 +224,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_uninit_shader`](../../docs/core_catalog/bindings/image.lm2#L57613)
+- [`image.gpu\sg_uninit_shader`](../../docs/core_catalog/bindings/image.lm2#L57613)
 
   **Форма вызова [`sg_uninit_shader`](../../docs/core_catalog/bindings/image.lm2#L57613):**
 
   ```lm2
-  image\gpu\sokol\sg_uninit_shader(input_shd)
+  image.gpu\sokol\sg_uninit_shader(input_shd)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29173) · [LMX adapter: image.lm2:57594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
@@ -255,12 +255,12 @@ FrameParameters:
 | `op`, `arg1`, `arg2`, `arg3` | Операция расширения shader-assembly и идентификаторы её операндов; Rep выбирает компонент, Mod — преобразование операнда. |
 | `res` | Регистр результата и маска/модификатор записи, номер цветовой константы либо слот ресурса. |
 
-- [`image\gpu\glShaderOp1EXT`](../../docs/core_catalog/bindings/image.lm2#L23296)
+- [`image.gpu\glShaderOp1EXT`](../../docs/core_catalog/bindings/image.lm2#L23296)
 
   **Форма вызова [`glShaderOp1EXT`](../../docs/core_catalog/bindings/image.lm2#L23296):**
 
   ```lm2
-  image\gpu\sdl\glShaderOp1EXT(input_op input_res input_arg1)
+  image.gpu\sdl\glShaderOp1EXT(input_op input_res input_arg1)
   ```
 
   Источник: [SDL_opengl_glext.h:9290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9290) · [LMX adapter: image.lm2:23288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23288) · [gl.xml:23447](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23447)
@@ -271,12 +271,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glShaderOp2EXT`](../../docs/core_catalog/bindings/image.lm2#L23651)
+- [`image.gpu\glShaderOp2EXT`](../../docs/core_catalog/bindings/image.lm2#L23651)
 
   **Форма вызова [`glShaderOp2EXT`](../../docs/core_catalog/bindings/image.lm2#L23651):**
 
   ```lm2
-  image\gpu\sdl\glShaderOp2EXT(input_op input_res input_arg1 input_arg2)
+  image.gpu\sdl\glShaderOp2EXT(input_op input_res input_arg1 input_arg2)
   ```
 
   Источник: [SDL_opengl_glext.h:9291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9291) · [LMX adapter: image.lm2:23642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23642) · [gl.xml:23453](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23453)
@@ -287,12 +287,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glShaderOp3EXT`](../../docs/core_catalog/bindings/image.lm2#L23666)
+- [`image.gpu\glShaderOp3EXT`](../../docs/core_catalog/bindings/image.lm2#L23666)
 
   **Форма вызова [`glShaderOp3EXT`](../../docs/core_catalog/bindings/image.lm2#L23666):**
 
   ```lm2
-  image\gpu\sdl\glShaderOp3EXT(input_op input_res input_arg1 input_arg2 input_arg3)
+  image.gpu\sdl\glShaderOp3EXT(input_op input_res input_arg1 input_arg2 input_arg3)
   ```
 
   Источник: [SDL_opengl_glext.h:9292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9292) · [LMX adapter: image.lm2:23656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-23656) · [gl.xml:23460](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23460)
@@ -303,12 +303,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glShaderStorageBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9403)
+- [`image.gpu\glShaderStorageBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9403)
 
   **Форма вызова [`glShaderStorageBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9403):**
 
   ```lm2
-  image\gpu\sdl\glShaderStorageBlockBinding(input_program input_storageBlockIndex input_storageBlockBinding)
+  image.gpu\sdl\glShaderStorageBlockBinding(input_program input_storageBlockIndex input_storageBlockBinding)
   ```
 
   Источник: [SDL_opengl_glext.h:2791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2791) · [LMX adapter: image.lm2:9396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9396) · [glShaderStorageBlockBinding.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glShaderStorageBlockBinding.xml)
@@ -319,12 +319,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9468)
+- [`image.gpu\glUniformBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9468)
 
   **Форма вызова [`glUniformBlockBinding`](../../docs/core_catalog/bindings/image.lm2#L9468):**
 
   ```lm2
-  image\gpu\sdl\glUniformBlockBinding(input_program input_uniformBlockIndex input_uniformBlockBinding)
+  image.gpu\sdl\glUniformBlockBinding(input_program input_uniformBlockIndex input_uniformBlockBinding)
   ```
 
   Источник: [SDL_opengl_glext.h:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1676) · [LMX adapter: image.lm2:9460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9460) · [glUniformBlockBinding.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniformBlockBinding.xml)
@@ -335,12 +335,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUseProgram`](../../docs/core_catalog/bindings/image.lm2#L9442)
+- [`image.gpu\glUseProgram`](../../docs/core_catalog/bindings/image.lm2#L9442)
 
   **Форма вызова [`glUseProgram`](../../docs/core_catalog/bindings/image.lm2#L9442):**
 
   ```lm2
-  image\gpu\sdl\glUseProgram(input_program)
+  image.gpu\sdl\glUseProgram(input_program)
   ```
 
   Источник: [SDL_opengl_glext.h:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1075) · [LMX adapter: image.lm2:9421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9421) · [glUseProgram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUseProgram.xml)
@@ -351,12 +351,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUseProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7653)
+- [`image.gpu\glUseProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7653)
 
   **Форма вызова [`glUseProgramObjectARB`](../../docs/core_catalog/bindings/image.lm2#L7653):**
 
   ```lm2
-  image\gpu\sdl\glUseProgramObjectARB(input_programObj)
+  image.gpu\sdl\glUseProgramObjectARB(input_programObj)
   ```
 
   Источник: [SDL_opengl_glext.h:4459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4459) · [LMX adapter: image.lm2:7643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7643) · [gl.xml:26665](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26665)
@@ -367,12 +367,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUseProgramStages`](../../docs/core_catalog/bindings/image.lm2#L29980)
+- [`image.gpu\glUseProgramStages`](../../docs/core_catalog/bindings/image.lm2#L29980)
 
   **Форма вызова [`glUseProgramStages`](../../docs/core_catalog/bindings/image.lm2#L29980):**
 
   ```lm2
-  image\gpu\sdl\glUseProgramStages(input_pipeline input_stages input_program)
+  image.gpu\sdl\glUseProgramStages(input_pipeline input_stages input_program)
   ```
 
   Источник: [SDL_opengl_glext.h:2238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2238) · [LMX adapter: image.lm2:29971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29971) · [glUseProgramStages.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUseProgramStages.xml)
@@ -383,12 +383,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUseProgramStagesEXT`](../../docs/core_catalog/bindings/image.lm2#L29993)
+- [`image.gpu\glUseProgramStagesEXT`](../../docs/core_catalog/bindings/image.lm2#L29993)
 
   **Форма вызова [`glUseProgramStagesEXT`](../../docs/core_catalog/bindings/image.lm2#L29993):**
 
   ```lm2
-  image\gpu\sdl\glUseProgramStagesEXT(input_pipeline input_stages input_program)
+  image.gpu\sdl\glUseProgramStagesEXT(input_pipeline input_stages input_program)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1930) · [LMX adapter: image.lm2:29984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-29984) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -399,12 +399,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUseShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L22610)
+- [`image.gpu\glUseShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L22610)
 
   **Форма вызова [`glUseShaderProgramEXT`](../../docs/core_catalog/bindings/image.lm2#L22610):**
 
   ```lm2
-  image\gpu\sdl\glUseShaderProgramEXT(input_type input_program)
+  image.gpu\sdl\glUseShaderProgramEXT(input_type input_program)
   ```
 
   Источник: [SDL_opengl_glext.h:8433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-8433) · [LMX adapter: image.lm2:22603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22603) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -415,12 +415,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glValidateProgram`](../../docs/core_catalog/bindings/image.lm2#L9447)
+- [`image.gpu\glValidateProgram`](../../docs/core_catalog/bindings/image.lm2#L9447)
 
   **Форма вызова [`glValidateProgram`](../../docs/core_catalog/bindings/image.lm2#L9447):**
 
   ```lm2
-  image\gpu\sdl\glValidateProgram(input_program)
+  image.gpu\sdl\glValidateProgram(input_program)
   ```
 
   <a id="worked-capi_27615fe3ed2792e6"></a>
@@ -430,7 +430,7 @@ FrameParameters:
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glValidateProgram(program)
+      image.gpu\sdl\glValidateProgram(program)
       calls += 1
   ```
 
@@ -444,12 +444,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glValidateProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7658)
+- [`image.gpu\glValidateProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7658)
 
   **Форма вызова [`glValidateProgramARB`](../../docs/core_catalog/bindings/image.lm2#L7658):**
 
   ```lm2
-  image\gpu\sdl\glValidateProgramARB(input_programObj)
+  image.gpu\sdl\glValidateProgramARB(input_programObj)
   ```
 
   Источник: [SDL_opengl_glext.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4460) · [LMX adapter: image.lm2:7643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7643) · [gl.xml:26752](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26752)
@@ -460,12 +460,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glValidateProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9353)
+- [`image.gpu\glValidateProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9353)
 
   **Форма вызова [`glValidateProgramPipeline`](../../docs/core_catalog/bindings/image.lm2#L9353):**
 
   ```lm2
-  image\gpu\sdl\glValidateProgramPipeline(input_pipeline)
+  image.gpu\sdl\glValidateProgramPipeline(input_pipeline)
   ```
 
   Источник: [SDL_opengl_glext.h:2296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2296) · [LMX adapter: image.lm2:9343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9343) · [glValidateProgramPipeline.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glValidateProgramPipeline.xml)
@@ -476,12 +476,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glValidateProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9376)
+- [`image.gpu\glValidateProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9376)
 
   **Форма вызова [`glValidateProgramPipelineEXT`](../../docs/core_catalog/bindings/image.lm2#L9376):**
 
   ```lm2
-  image\gpu\sdl\glValidateProgramPipelineEXT(input_pipeline)
+  image.gpu\sdl\glValidateProgramPipelineEXT(input_pipeline)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-1931) · [LMX adapter: image.lm2:9366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-9366) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -503,12 +503,12 @@ FrameParameters:
 | `program`, `location` | Программа и location матрицы либо начала массива матриц. |
 | `count`, `value` | Число матриц и их последовательные компоненты. В имени MatrixCxR C означает число столбцов, R — число строк. |
 
-- [`image\gpu\glProgramUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L36853)
+- [`image.gpu\glProgramUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L36853)
 
   **Форма вызова [`glProgramUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L36853):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix2dv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix2dv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2281) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -519,12 +519,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36862)
+- [`image.gpu\glProgramUniformMatrix2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36862)
 
   **Форма вызова [`glProgramUniformMatrix2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36862):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix2dvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix2dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7586) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -535,12 +535,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L37027)
+- [`image.gpu\glProgramUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L37027)
 
   **Форма вызова [`glProgramUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L37027):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix2fv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix2fv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2278) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -551,12 +551,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37039)
+- [`image.gpu\glProgramUniformMatrix2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37039)
 
   **Форма вызова [`glProgramUniformMatrix2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37039):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix2fvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix2fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7480) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -567,12 +567,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L36871)
+- [`image.gpu\glProgramUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L36871)
 
   **Форма вызова [`glProgramUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L36871):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix2x3dv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix2x3dv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2290) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -583,12 +583,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix2x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36880)
+- [`image.gpu\glProgramUniformMatrix2x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36880)
 
   **Форма вызова [`glProgramUniformMatrix2x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36880):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix2x3dvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix2x3dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7589) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -599,12 +599,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L37051)
+- [`image.gpu\glProgramUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L37051)
 
   **Форма вызова [`glProgramUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L37051):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix2x3fv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix2x3fv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2284) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -615,12 +615,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix2x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37063)
+- [`image.gpu\glProgramUniformMatrix2x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37063)
 
   **Форма вызова [`glProgramUniformMatrix2x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37063):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix2x3fvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix2x3fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7483) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -631,12 +631,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L36889)
+- [`image.gpu\glProgramUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L36889)
 
   **Форма вызова [`glProgramUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L36889):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix2x4dv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix2x4dv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2292) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -647,12 +647,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix2x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36898)
+- [`image.gpu\glProgramUniformMatrix2x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36898)
 
   **Форма вызова [`glProgramUniformMatrix2x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36898):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix2x4dvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix2x4dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7590) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -663,12 +663,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L37075)
+- [`image.gpu\glProgramUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L37075)
 
   **Форма вызова [`glProgramUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L37075):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix2x4fv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix2x4fv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2286) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -679,12 +679,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix2x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37087)
+- [`image.gpu\glProgramUniformMatrix2x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37087)
 
   **Форма вызова [`glProgramUniformMatrix2x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37087):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix2x4fvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix2x4fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7485) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -695,12 +695,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L36907)
+- [`image.gpu\glProgramUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L36907)
 
   **Форма вызова [`glProgramUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L36907):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix3dv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix3dv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2282) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -711,12 +711,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36916)
+- [`image.gpu\glProgramUniformMatrix3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36916)
 
   **Форма вызова [`glProgramUniformMatrix3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36916):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix3dvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix3dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7587) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -727,12 +727,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L37099)
+- [`image.gpu\glProgramUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L37099)
 
   **Форма вызова [`glProgramUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L37099):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix3fv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix3fv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2279) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -743,12 +743,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37111)
+- [`image.gpu\glProgramUniformMatrix3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37111)
 
   **Форма вызова [`glProgramUniformMatrix3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37111):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix3fvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix3fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7481) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -759,12 +759,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L36925)
+- [`image.gpu\glProgramUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L36925)
 
   **Форма вызова [`glProgramUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L36925):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix3x2dv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix3x2dv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2291) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -775,12 +775,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix3x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36934)
+- [`image.gpu\glProgramUniformMatrix3x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36934)
 
   **Форма вызова [`glProgramUniformMatrix3x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36934):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix3x2dvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix3x2dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7591) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -791,12 +791,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L37123)
+- [`image.gpu\glProgramUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L37123)
 
   **Форма вызова [`glProgramUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L37123):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix3x2fv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix3x2fv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2285) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -807,12 +807,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix3x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37135)
+- [`image.gpu\glProgramUniformMatrix3x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37135)
 
   **Форма вызова [`glProgramUniformMatrix3x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37135):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix3x2fvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix3x2fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7484) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -823,12 +823,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L36943)
+- [`image.gpu\glProgramUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L36943)
 
   **Форма вызова [`glProgramUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L36943):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix3x4dv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix3x4dv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2294) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -839,12 +839,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix3x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36952)
+- [`image.gpu\glProgramUniformMatrix3x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36952)
 
   **Форма вызова [`glProgramUniformMatrix3x4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36952):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix3x4dvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix3x4dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7592) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -855,12 +855,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L37147)
+- [`image.gpu\glProgramUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L37147)
 
   **Форма вызова [`glProgramUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L37147):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix3x4fv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix3x4fv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2288) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -871,12 +871,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix3x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37159)
+- [`image.gpu\glProgramUniformMatrix3x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37159)
 
   **Форма вызова [`glProgramUniformMatrix3x4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37159):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix3x4fvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix3x4fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7487) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -887,12 +887,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L36961)
+- [`image.gpu\glProgramUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L36961)
 
   **Форма вызова [`glProgramUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L36961):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix4dv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix4dv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2283) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -903,12 +903,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36970)
+- [`image.gpu\glProgramUniformMatrix4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36970)
 
   **Форма вызова [`glProgramUniformMatrix4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36970):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix4dvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix4dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7588) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -919,12 +919,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L37171)
+- [`image.gpu\glProgramUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L37171)
 
   **Форма вызова [`glProgramUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L37171):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix4fv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix4fv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2280) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -935,12 +935,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37183)
+- [`image.gpu\glProgramUniformMatrix4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37183)
 
   **Форма вызова [`glProgramUniformMatrix4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37183):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix4fvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix4fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7482) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -951,12 +951,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L36979)
+- [`image.gpu\glProgramUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L36979)
 
   **Форма вызова [`glProgramUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L36979):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix4x2dv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix4x2dv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2293) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -967,12 +967,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix4x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36988)
+- [`image.gpu\glProgramUniformMatrix4x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36988)
 
   **Форма вызова [`glProgramUniformMatrix4x2dvEXT`](../../docs/core_catalog/bindings/image.lm2#L36988):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix4x2dvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix4x2dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7593) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -983,12 +983,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L37195)
+- [`image.gpu\glProgramUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L37195)
 
   **Форма вызова [`glProgramUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L37195):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix4x2fv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix4x2fv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2287) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -999,12 +999,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix4x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37207)
+- [`image.gpu\glProgramUniformMatrix4x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37207)
 
   **Форма вызова [`glProgramUniformMatrix4x2fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37207):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix4x2fvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix4x2fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7486) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1015,12 +1015,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L36997)
+- [`image.gpu\glProgramUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L36997)
 
   **Форма вызова [`glProgramUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L36997):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix4x3dv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix4x3dv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2295) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1031,12 +1031,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix4x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37006)
+- [`image.gpu\glProgramUniformMatrix4x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37006)
 
   **Форма вызова [`glProgramUniformMatrix4x3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37006):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix4x3dvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix4x3dvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7594) · [LMX adapter: image.lm2:36840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1047,12 +1047,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L37219)
+- [`image.gpu\glProgramUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L37219)
 
   **Форма вызова [`glProgramUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L37219):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix4x3fv(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix4x3fv(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2289) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1063,12 +1063,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformMatrix4x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37231)
+- [`image.gpu\glProgramUniformMatrix4x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37231)
 
   **Форма вызова [`glProgramUniformMatrix4x3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37231):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformMatrix4x3fvEXT(input_program input_location input_count input_transpose input_value)
+  image.gpu\sdl\glProgramUniformMatrix4x3fvEXT(input_program input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7488) · [LMX adapter: image.lm2:37011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37011) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1079,12 +1079,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L27174)
+- [`image.gpu\glUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L27174)
 
   **Форма вызова [`glUniformMatrix2dv`](../../docs/core_catalog/bindings/image.lm2#L27174):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix2dv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix2dv(input_location input_count input_transpose input_value)
   ```
 
   <a id="worked-capi_12f13f4f35bd91f9"></a>
@@ -1094,7 +1094,7 @@ FrameParameters:
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glUniformMatrix2dv(location count transpose givenValue)
+      image.gpu\sdl\glUniformMatrix2dv(location count transpose givenValue)
       calls += 1
   ```
 
@@ -1108,12 +1108,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L27257)
+- [`image.gpu\glUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L27257)
 
   **Форма вызова [`glUniformMatrix2fv`](../../docs/core_catalog/bindings/image.lm2#L27257):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix2fv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix2fv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1092) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1124,12 +1124,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27268)
+- [`image.gpu\glUniformMatrix2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27268)
 
   **Форма вызова [`glUniformMatrix2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27268):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix2fvARB(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix2fvARB(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:4477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4477) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1140,12 +1140,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L27182)
+- [`image.gpu\glUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L27182)
 
   **Форма вызова [`glUniformMatrix2x3dv`](../../docs/core_catalog/bindings/image.lm2#L27182):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix2x3dv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix2x3dv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2073) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1156,12 +1156,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L27279)
+- [`image.gpu\glUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L27279)
 
   **Форма вызова [`glUniformMatrix2x3fv`](../../docs/core_catalog/bindings/image.lm2#L27279):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix2x3fv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix2x3fv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1168) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1172,12 +1172,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix2x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27396)
+- [`image.gpu\glUniformMatrix2x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27396)
 
   **Форма вызова [`glUniformMatrix2x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27396):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix2x3fvNV(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix2x3fvNV(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3180) · [LMX adapter: image.lm2:27382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27382) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1188,12 +1188,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L27190)
+- [`image.gpu\glUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L27190)
 
   **Форма вызова [`glUniformMatrix2x4dv`](../../docs/core_catalog/bindings/image.lm2#L27190):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix2x4dv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix2x4dv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2074) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1204,12 +1204,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L27290)
+- [`image.gpu\glUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L27290)
 
   **Форма вызова [`glUniformMatrix2x4fv`](../../docs/core_catalog/bindings/image.lm2#L27290):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix2x4fv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix2x4fv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1170) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1220,12 +1220,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix2x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27407)
+- [`image.gpu\glUniformMatrix2x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27407)
 
   **Форма вызова [`glUniformMatrix2x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27407):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix2x4fvNV(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix2x4fvNV(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3182) · [LMX adapter: image.lm2:27382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27382) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1236,12 +1236,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L27198)
+- [`image.gpu\glUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L27198)
 
   **Форма вызова [`glUniformMatrix3dv`](../../docs/core_catalog/bindings/image.lm2#L27198):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix3dv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix3dv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2071) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1252,12 +1252,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L27301)
+- [`image.gpu\glUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L27301)
 
   **Форма вызова [`glUniformMatrix3fv`](../../docs/core_catalog/bindings/image.lm2#L27301):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix3fv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix3fv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1093) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1268,12 +1268,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27312)
+- [`image.gpu\glUniformMatrix3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27312)
 
   **Форма вызова [`glUniformMatrix3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27312):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix3fvARB(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix3fvARB(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:4478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4478) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1284,12 +1284,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L27206)
+- [`image.gpu\glUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L27206)
 
   **Форма вызова [`glUniformMatrix3x2dv`](../../docs/core_catalog/bindings/image.lm2#L27206):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix3x2dv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix3x2dv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2075) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1300,12 +1300,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L27323)
+- [`image.gpu\glUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L27323)
 
   **Форма вызова [`glUniformMatrix3x2fv`](../../docs/core_catalog/bindings/image.lm2#L27323):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix3x2fv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix3x2fv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1169) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1316,12 +1316,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix3x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27418)
+- [`image.gpu\glUniformMatrix3x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27418)
 
   **Форма вызова [`glUniformMatrix3x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27418):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix3x2fvNV(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix3x2fvNV(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3181) · [LMX adapter: image.lm2:27382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27382) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1332,12 +1332,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L27214)
+- [`image.gpu\glUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L27214)
 
   **Форма вызова [`glUniformMatrix3x4dv`](../../docs/core_catalog/bindings/image.lm2#L27214):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix3x4dv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix3x4dv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2076) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1348,12 +1348,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L27334)
+- [`image.gpu\glUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L27334)
 
   **Форма вызова [`glUniformMatrix3x4fv`](../../docs/core_catalog/bindings/image.lm2#L27334):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix3x4fv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix3x4fv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1172) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1364,12 +1364,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix3x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27429)
+- [`image.gpu\glUniformMatrix3x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27429)
 
   **Форма вызова [`glUniformMatrix3x4fvNV`](../../docs/core_catalog/bindings/image.lm2#L27429):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix3x4fvNV(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix3x4fvNV(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3184) · [LMX adapter: image.lm2:27382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27382) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1380,12 +1380,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L27222)
+- [`image.gpu\glUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L27222)
 
   **Форма вызова [`glUniformMatrix4dv`](../../docs/core_catalog/bindings/image.lm2#L27222):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix4dv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix4dv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2072) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1396,12 +1396,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L27345)
+- [`image.gpu\glUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L27345)
 
   **Форма вызова [`glUniformMatrix4fv`](../../docs/core_catalog/bindings/image.lm2#L27345):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix4fv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix4fv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1094) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1412,12 +1412,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27356)
+- [`image.gpu\glUniformMatrix4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27356)
 
   **Форма вызова [`glUniformMatrix4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27356):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix4fvARB(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix4fvARB(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:4479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4479) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1428,12 +1428,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L27230)
+- [`image.gpu\glUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L27230)
 
   **Форма вызова [`glUniformMatrix4x2dv`](../../docs/core_catalog/bindings/image.lm2#L27230):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix4x2dv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix4x2dv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2077) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1444,12 +1444,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L27367)
+- [`image.gpu\glUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L27367)
 
   **Форма вызова [`glUniformMatrix4x2fv`](../../docs/core_catalog/bindings/image.lm2#L27367):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix4x2fv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix4x2fv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1171) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1460,12 +1460,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix4x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27440)
+- [`image.gpu\glUniformMatrix4x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27440)
 
   **Форма вызова [`glUniformMatrix4x2fvNV`](../../docs/core_catalog/bindings/image.lm2#L27440):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix4x2fvNV(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix4x2fvNV(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3183) · [LMX adapter: image.lm2:27382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27382) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1476,12 +1476,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L27238)
+- [`image.gpu\glUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L27238)
 
   **Форма вызова [`glUniformMatrix4x3dv`](../../docs/core_catalog/bindings/image.lm2#L27238):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix4x3dv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix4x3dv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2078) · [LMX adapter: image.lm2:27163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27163) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1492,12 +1492,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L27378)
+- [`image.gpu\glUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L27378)
 
   **Форма вызова [`glUniformMatrix4x3fv`](../../docs/core_catalog/bindings/image.lm2#L27378):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix4x3fv(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix4x3fv(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1173) · [LMX adapter: image.lm2:27243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27243) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1508,12 +1508,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformMatrix4x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27451)
+- [`image.gpu\glUniformMatrix4x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27451)
 
   **Форма вызова [`glUniformMatrix4x3fvNV`](../../docs/core_catalog/bindings/image.lm2#L27451):**
 
   ```lm2
-  image\gpu\sdl\glUniformMatrix4x3fvNV(input_location input_count input_transpose input_value)
+  image.gpu\sdl\glUniformMatrix4x3fvNV(input_location input_count input_transpose input_value)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3185) · [LMX adapter: image.lm2:27382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27382) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -1537,12 +1537,12 @@ FrameParameters:
 | `cb`, `ub_slot`, `data`, `buffer` | Командный буфер, слот uniform-блока и передаваемый блок данных. length ограничивает копируемые данные в байтах. |
 | `shadertype`, `indices` | Стадия shader и массив индексов subroutine для её uniform-позиций. |
 
-- [`image\gpu\glProgramUniform3f`](../../docs/core_catalog/bindings/image.lm2#L36077)
+- [`image.gpu\glProgramUniform3f`](../../docs/core_catalog/bindings/image.lm2#L36077)
 
   **Форма вызова [`glProgramUniform3f`](../../docs/core_catalog/bindings/image.lm2#L36077):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3f(input_program input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glProgramUniform3f(input_program input_location input_v0 input_v1 input_v2)
   ```
 
   Источник: [SDL_opengl_glext.h:2264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2264) · [LMX adapter: image.lm2:36066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36066) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1553,12 +1553,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3fEXT`](../../docs/core_catalog/bindings/image.lm2#L36086)
+- [`image.gpu\glProgramUniform3fEXT`](../../docs/core_catalog/bindings/image.lm2#L36086)
 
   **Форма вызова [`glProgramUniform3fEXT`](../../docs/core_catalog/bindings/image.lm2#L36086):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3fEXT(input_program input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glProgramUniform3fEXT(input_program input_location input_v0 input_v1 input_v2)
   ```
 
   Источник: [SDL_opengl_glext.h:7466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7466) · [LMX adapter: image.lm2:36066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36066) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1569,12 +1569,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L37568)
+- [`image.gpu\glProgramUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L37568)
 
   **Форма вызова [`glProgramUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L37568):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3fv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform3fv(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2265) · [LMX adapter: image.lm2:37515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37515) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1585,12 +1585,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37578)
+- [`image.gpu\glProgramUniform3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37578)
 
   **Форма вызова [`glProgramUniform3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37578):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3fvEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform3fvEXT(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7474) · [LMX adapter: image.lm2:37515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37515) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1601,12 +1601,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3i`](../../docs/core_catalog/bindings/image.lm2#L36357)
+- [`image.gpu\glProgramUniform3i`](../../docs/core_catalog/bindings/image.lm2#L36357)
 
   **Форма вызова [`glProgramUniform3i`](../../docs/core_catalog/bindings/image.lm2#L36357):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3i(input_program input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glProgramUniform3i(input_program input_location input_v0 input_v1 input_v2)
   ```
 
   Источник: [SDL_opengl_glext.h:2262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2262) · [LMX adapter: image.lm2:36347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36347) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1617,12 +1617,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36259)
+- [`image.gpu\glProgramUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36259)
 
   **Форма вызова [`glProgramUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36259):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3i64ARB(input_program input_location input_x input_y input_z)
+  image.gpu\sdl\glProgramUniform3i64ARB(input_program input_location input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:3752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3752) · [LMX adapter: image.lm2:36248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36248) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1633,12 +1633,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L36211)
+- [`image.gpu\glProgramUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L36211)
 
   **Форма вызова [`glProgramUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L36211):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3i64NV(input_program input_location input_x input_y input_z)
+  image.gpu\sdl\glProgramUniform3i64NV(input_program input_location input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:5885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5885) · [LMX adapter: image.lm2:36200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36200) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1649,12 +1649,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37718)
+- [`image.gpu\glProgramUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37718)
 
   **Форма вызова [`glProgramUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37718):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3i64vARB(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform3i64vARB(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3756) · [LMX adapter: image.lm2:37691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37691) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1665,12 +1665,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37758)
+- [`image.gpu\glProgramUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37758)
 
   **Форма вызова [`glProgramUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37758):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3i64vNV(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform3i64vNV(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5889) · [LMX adapter: image.lm2:37731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37731) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1681,12 +1681,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3iEXT`](../../docs/core_catalog/bindings/image.lm2#L36366)
+- [`image.gpu\glProgramUniform3iEXT`](../../docs/core_catalog/bindings/image.lm2#L36366)
 
   **Форма вызова [`glProgramUniform3iEXT`](../../docs/core_catalog/bindings/image.lm2#L36366):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3iEXT(input_program input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glProgramUniform3iEXT(input_program input_location input_v0 input_v1 input_v2)
   ```
 
   Источник: [SDL_opengl_glext.h:7470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7470) · [LMX adapter: image.lm2:36347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36347) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1697,12 +1697,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L37656)
+- [`image.gpu\glProgramUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L37656)
 
   **Форма вызова [`glProgramUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L37656):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3iv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform3iv(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2263) · [LMX adapter: image.lm2:37603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37603) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1713,12 +1713,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37666)
+- [`image.gpu\glProgramUniform3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37666)
 
   **Форма вызова [`glProgramUniform3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37666):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3ivEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform3ivEXT(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7478) · [LMX adapter: image.lm2:37603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37603) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1729,12 +1729,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L38252)
+- [`image.gpu\glProgramUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L38252)
 
   **Форма вызова [`glProgramUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L38252):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3ui(input_program input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glProgramUniform3ui(input_program input_location input_v0 input_v1 input_v2)
   ```
 
   Источник: [SDL_opengl_glext.h:2268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2268) · [LMX adapter: image.lm2:38241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38241) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1745,12 +1745,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38180)
+- [`image.gpu\glProgramUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38180)
 
   **Форма вызова [`glProgramUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38180):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3ui64ARB(input_program input_location input_x input_y input_z)
+  image.gpu\sdl\glProgramUniform3ui64ARB(input_program input_location input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:3760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3760) · [LMX adapter: image.lm2:38169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38169) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1761,12 +1761,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38132)
+- [`image.gpu\glProgramUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38132)
 
   **Форма вызова [`glProgramUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38132):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3ui64NV(input_program input_location input_x input_y input_z)
+  image.gpu\sdl\glProgramUniform3ui64NV(input_program input_location input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:5893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5893) · [LMX adapter: image.lm2:38121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38121) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1777,12 +1777,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37886)
+- [`image.gpu\glProgramUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37886)
 
   **Форма вызова [`glProgramUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37886):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3ui64vARB(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform3ui64vARB(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3764) · [LMX adapter: image.lm2:37859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37859) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1793,12 +1793,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37964)
+- [`image.gpu\glProgramUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37964)
 
   **Форма вызова [`glProgramUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37964):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3ui64vNV(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform3ui64vNV(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5897) · [LMX adapter: image.lm2:37937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37937) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1809,12 +1809,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38261)
+- [`image.gpu\glProgramUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38261)
 
   **Форма вызова [`glProgramUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38261):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3uiEXT(input_program input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glProgramUniform3uiEXT(input_program input_location input_v0 input_v1 input_v2)
   ```
 
   Источник: [SDL_opengl_glext.h:7501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7501) · [LMX adapter: image.lm2:38241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38241) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1825,12 +1825,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L37824)
+- [`image.gpu\glProgramUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L37824)
 
   **Форма вызова [`glProgramUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L37824):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3uiv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform3uiv(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2269) · [LMX adapter: image.lm2:37771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37771) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1841,12 +1841,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37834)
+- [`image.gpu\glProgramUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37834)
 
   **Форма вызова [`glProgramUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37834):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform3uivEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform3uivEXT(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7505) · [LMX adapter: image.lm2:37771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37771) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1857,12 +1857,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4d`](../../docs/core_catalog/bindings/image.lm2#L35620)
+- [`image.gpu\glProgramUniform4d`](../../docs/core_catalog/bindings/image.lm2#L35620)
 
   **Форма вызова [`glProgramUniform4d`](../../docs/core_catalog/bindings/image.lm2#L35620):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4d(input_program input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glProgramUniform4d(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:2274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2274) · [LMX adapter: image.lm2:35608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35608) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1873,12 +1873,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4dEXT`](../../docs/core_catalog/bindings/image.lm2#L35636)
+- [`image.gpu\glProgramUniform4dEXT`](../../docs/core_catalog/bindings/image.lm2#L35636)
 
   **Форма вызова [`glProgramUniform4dEXT`](../../docs/core_catalog/bindings/image.lm2#L35636):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4dEXT(input_program input_location input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramUniform4dEXT(input_program input_location input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:7581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7581) · [LMX adapter: image.lm2:35624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35624) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1889,12 +1889,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L37502)
+- [`image.gpu\glProgramUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L37502)
 
   **Форма вызова [`glProgramUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L37502):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4dv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform4dv(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2275) · [LMX adapter: image.lm2:37443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37443) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1905,12 +1905,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37510)
+- [`image.gpu\glProgramUniform4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37510)
 
   **Форма вызова [`glProgramUniform4dvEXT`](../../docs/core_catalog/bindings/image.lm2#L37510):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4dvEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform4dvEXT(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7585) · [LMX adapter: image.lm2:37443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37443) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1921,12 +1921,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4f`](../../docs/core_catalog/bindings/image.lm2#L36103)
+- [`image.gpu\glProgramUniform4f`](../../docs/core_catalog/bindings/image.lm2#L36103)
 
   **Форма вызова [`glProgramUniform4f`](../../docs/core_catalog/bindings/image.lm2#L36103):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4f(input_program input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glProgramUniform4f(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2272) · [LMX adapter: image.lm2:36091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36091) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1937,12 +1937,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4fEXT`](../../docs/core_catalog/bindings/image.lm2#L36113)
+- [`image.gpu\glProgramUniform4fEXT`](../../docs/core_catalog/bindings/image.lm2#L36113)
 
   **Форма вызова [`glProgramUniform4fEXT`](../../docs/core_catalog/bindings/image.lm2#L36113):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4fEXT(input_program input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glProgramUniform4fEXT(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:7467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7467) · [LMX adapter: image.lm2:36091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36091) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1953,12 +1953,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L37588)
+- [`image.gpu\glProgramUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L37588)
 
   **Форма вызова [`glProgramUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L37588):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4fv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform4fv(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2273) · [LMX adapter: image.lm2:37515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37515) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1969,12 +1969,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37598)
+- [`image.gpu\glProgramUniform4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37598)
 
   **Форма вызова [`glProgramUniform4fvEXT`](../../docs/core_catalog/bindings/image.lm2#L37598):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4fvEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform4fvEXT(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7475) · [LMX adapter: image.lm2:37515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37515) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -1985,12 +1985,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4i`](../../docs/core_catalog/bindings/image.lm2#L36382)
+- [`image.gpu\glProgramUniform4i`](../../docs/core_catalog/bindings/image.lm2#L36382)
 
   **Форма вызова [`glProgramUniform4i`](../../docs/core_catalog/bindings/image.lm2#L36382):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4i(input_program input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glProgramUniform4i(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2270) · [LMX adapter: image.lm2:36371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36371) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -2001,12 +2001,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36276)
+- [`image.gpu\glProgramUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36276)
 
   **Форма вызова [`glProgramUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L36276):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4i64ARB(input_program input_location input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramUniform4i64ARB(input_program input_location input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:3753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3753) · [LMX adapter: image.lm2:36264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36264) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2017,12 +2017,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L36228)
+- [`image.gpu\glProgramUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L36228)
 
   **Форма вызова [`glProgramUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L36228):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4i64NV(input_program input_location input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramUniform4i64NV(input_program input_location input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:5886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5886) · [LMX adapter: image.lm2:36216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36216) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2033,12 +2033,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37726)
+- [`image.gpu\glProgramUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37726)
 
   **Форма вызова [`glProgramUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L37726):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4i64vARB(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform4i64vARB(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3757) · [LMX adapter: image.lm2:37691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37691) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2049,12 +2049,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37766)
+- [`image.gpu\glProgramUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37766)
 
   **Форма вызова [`glProgramUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L37766):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4i64vNV(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform4i64vNV(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5890) · [LMX adapter: image.lm2:37731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37731) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2065,12 +2065,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4iEXT`](../../docs/core_catalog/bindings/image.lm2#L36392)
+- [`image.gpu\glProgramUniform4iEXT`](../../docs/core_catalog/bindings/image.lm2#L36392)
 
   **Форма вызова [`glProgramUniform4iEXT`](../../docs/core_catalog/bindings/image.lm2#L36392):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4iEXT(input_program input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glProgramUniform4iEXT(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:7471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7471) · [LMX adapter: image.lm2:36371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36371) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -2081,12 +2081,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L37676)
+- [`image.gpu\glProgramUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L37676)
 
   **Форма вызова [`glProgramUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L37676):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4iv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform4iv(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2271) · [LMX adapter: image.lm2:37603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37603) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -2097,12 +2097,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37686)
+- [`image.gpu\glProgramUniform4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37686)
 
   **Форма вызова [`glProgramUniform4ivEXT`](../../docs/core_catalog/bindings/image.lm2#L37686):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4ivEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform4ivEXT(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7479) · [LMX adapter: image.lm2:37603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37603) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -2113,12 +2113,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L38278)
+- [`image.gpu\glProgramUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L38278)
 
   **Форма вызова [`glProgramUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L38278):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4ui(input_program input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glProgramUniform4ui(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:2276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2276) · [LMX adapter: image.lm2:38266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38266) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -2129,12 +2129,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38197)
+- [`image.gpu\glProgramUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38197)
 
   **Форма вызова [`glProgramUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38197):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4ui64ARB(input_program input_location input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramUniform4ui64ARB(input_program input_location input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:3761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3761) · [LMX adapter: image.lm2:38185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38185) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2145,12 +2145,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38149)
+- [`image.gpu\glProgramUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38149)
 
   **Форма вызова [`glProgramUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L38149):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4ui64NV(input_program input_location input_x input_y input_z input_w)
+  image.gpu\sdl\glProgramUniform4ui64NV(input_program input_location input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:5894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5894) · [LMX adapter: image.lm2:38137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38137) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2161,12 +2161,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37894)
+- [`image.gpu\glProgramUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37894)
 
   **Форма вызова [`glProgramUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37894):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4ui64vARB(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform4ui64vARB(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3765) · [LMX adapter: image.lm2:37859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37859) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2177,12 +2177,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37972)
+- [`image.gpu\glProgramUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37972)
 
   **Форма вызова [`glProgramUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37972):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4ui64vNV(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform4ui64vNV(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5898) · [LMX adapter: image.lm2:37937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37937) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2193,12 +2193,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38288)
+- [`image.gpu\glProgramUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38288)
 
   **Форма вызова [`glProgramUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L38288):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4uiEXT(input_program input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glProgramUniform4uiEXT(input_program input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:7502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7502) · [LMX adapter: image.lm2:38266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38266) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -2209,12 +2209,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L37844)
+- [`image.gpu\glProgramUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L37844)
 
   **Форма вызова [`glProgramUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L37844):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4uiv(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform4uiv(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2277) · [LMX adapter: image.lm2:37771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37771) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -2225,12 +2225,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37854)
+- [`image.gpu\glProgramUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37854)
 
   **Форма вызова [`glProgramUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L37854):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniform4uivEXT(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniform4uivEXT(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7506) · [LMX adapter: image.lm2:37771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37771) · [glProgramUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glProgramUniform.xml)
@@ -2241,12 +2241,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38041)
+- [`image.gpu\glProgramUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38041)
 
   **Форма вызова [`glProgramUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L38041):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformHandleui64ARB(input_program input_location input_value)
+  image.gpu\sdl\glProgramUniformHandleui64ARB(input_program input_location input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3239) · [LMX adapter: image.lm2:38032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38032) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2257,12 +2257,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L38061)
+- [`image.gpu\glProgramUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L38061)
 
   **Форма вызова [`glProgramUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L38061):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformHandleui64IMG(input_program input_location input_value)
+  image.gpu\sdl\glProgramUniformHandleui64IMG(input_program input_location input_value)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:2391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-2391) · [LMX adapter: image.lm2:38052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38052) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2273,12 +2273,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L38048)
+- [`image.gpu\glProgramUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L38048)
 
   **Форма вызова [`glProgramUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L38048):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformHandleui64NV(input_program input_location input_value)
+  image.gpu\sdl\glProgramUniformHandleui64NV(input_program input_location input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:9907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9907) · [LMX adapter: image.lm2:38032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38032) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2289,12 +2289,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37909)
+- [`image.gpu\glProgramUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37909)
 
   **Форма вызова [`glProgramUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L37909):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformHandleui64vARB(input_program input_location input_count input_values)
+  image.gpu\sdl\glProgramUniformHandleui64vARB(input_program input_location input_count input_values)
   ```
 
   Источник: [SDL_opengl_glext.h:3240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3240) · [LMX adapter: image.lm2:37898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37898) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2305,12 +2305,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L37932)
+- [`image.gpu\glProgramUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L37932)
 
   **Форма вызова [`glProgramUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L37932):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformHandleui64vIMG(input_program input_location input_count input_values)
+  image.gpu\sdl\glProgramUniformHandleui64vIMG(input_program input_location input_count input_values)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:2392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-2392) · [LMX adapter: image.lm2:37921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37921) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2321,12 +2321,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37917)
+- [`image.gpu\glProgramUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37917)
 
   **Форма вызова [`glProgramUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37917):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformHandleui64vNV(input_program input_location input_count input_values)
+  image.gpu\sdl\glProgramUniformHandleui64vNV(input_program input_location input_count input_values)
   ```
 
   Источник: [SDL_opengl_glext.h:9908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9908) · [LMX adapter: image.lm2:37898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37898) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2337,12 +2337,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L38088)
+- [`image.gpu\glProgramUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L38088)
 
   **Форма вызова [`glProgramUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L38088):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformui64NV(input_program input_location input_value)
+  image.gpu\sdl\glProgramUniformui64NV(input_program input_location input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:11403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11403) · [LMX adapter: image.lm2:38079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-38079) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2353,12 +2353,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glProgramUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37980)
+- [`image.gpu\glProgramUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37980)
 
   **Форма вызова [`glProgramUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L37980):**
 
   ```lm2
-  image\gpu\sdl\glProgramUniformui64vNV(input_program input_location input_count input_value)
+  image.gpu\sdl\glProgramUniformui64vNV(input_program input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:11404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11404) · [LMX adapter: image.lm2:37937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37937) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2369,12 +2369,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1d`](../../docs/core_catalog/bindings/image.lm2#L26290)
+- [`image.gpu\glUniform1d`](../../docs/core_catalog/bindings/image.lm2#L26290)
 
   **Форма вызова [`glUniform1d`](../../docs/core_catalog/bindings/image.lm2#L26290):**
 
   ```lm2
-  image\gpu\sdl\glUniform1d(input_location input_x)
+  image.gpu\sdl\glUniform1d(input_location input_x)
   ```
 
   <a id="worked-capi_d06d86cfc7cf423e"></a>
@@ -2384,7 +2384,7 @@ FrameParameters:
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glUniform1d(location x)
+      image.gpu\sdl\glUniform1d(location x)
       calls += 1
   ```
 
@@ -2398,12 +2398,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L27465)
+- [`image.gpu\glUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L27465)
 
   **Форма вызова [`glUniform1dv`](../../docs/core_catalog/bindings/image.lm2#L27465):**
 
   ```lm2
-  image\gpu\sdl\glUniform1dv(input_location input_count input_value)
+  image.gpu\sdl\glUniform1dv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2066) · [LMX adapter: image.lm2:27456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27456) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2414,12 +2414,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1f`](../../docs/core_catalog/bindings/image.lm2#L26645)
+- [`image.gpu\glUniform1f`](../../docs/core_catalog/bindings/image.lm2#L26645)
 
   **Форма вызова [`glUniform1f`](../../docs/core_catalog/bindings/image.lm2#L26645):**
 
   ```lm2
-  image\gpu\sdl\glUniform1f(input_location input_v0)
+  image.gpu\sdl\glUniform1f(input_location input_v0)
   ```
 
   Источник: [SDL_opengl_glext.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1076) · [LMX adapter: image.lm2:26638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26638) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2430,12 +2430,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1fARB`](../../docs/core_catalog/bindings/image.lm2#L26651)
+- [`image.gpu\glUniform1fARB`](../../docs/core_catalog/bindings/image.lm2#L26651)
 
   **Форма вызова [`glUniform1fARB`](../../docs/core_catalog/bindings/image.lm2#L26651):**
 
   ```lm2
-  image\gpu\sdl\glUniform1fARB(input_location input_v0)
+  image.gpu\sdl\glUniform1fARB(input_location input_v0)
   ```
 
   Источник: [SDL_opengl_glext.h:4461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4461) · [LMX adapter: image.lm2:26638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26638) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2446,12 +2446,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L27502)
+- [`image.gpu\glUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L27502)
 
   **Форма вызова [`glUniform1fv`](../../docs/core_catalog/bindings/image.lm2#L27502):**
 
   ```lm2
-  image\gpu\sdl\glUniform1fv(input_location input_count input_value)
+  image.gpu\sdl\glUniform1fv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1084) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2462,12 +2462,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1fvARB`](../../docs/core_catalog/bindings/image.lm2#L27511)
+- [`image.gpu\glUniform1fvARB`](../../docs/core_catalog/bindings/image.lm2#L27511)
 
   **Форма вызова [`glUniform1fvARB`](../../docs/core_catalog/bindings/image.lm2#L27511):**
 
   ```lm2
-  image\gpu\sdl\glUniform1fvARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform1fvARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:4469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4469) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2478,12 +2478,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1i`](../../docs/core_catalog/bindings/image.lm2#L7763)
+- [`image.gpu\glUniform1i`](../../docs/core_catalog/bindings/image.lm2#L7763)
 
   **Форма вызова [`glUniform1i`](../../docs/core_catalog/bindings/image.lm2#L7763):**
 
   ```lm2
-  image\gpu\sdl\glUniform1i(input_location input_v0)
+  image.gpu\sdl\glUniform1i(input_location input_v0)
   ```
 
   Источник: [SDL_opengl_glext.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1080) · [LMX adapter: image.lm2:7757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7757) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2494,12 +2494,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26759)
+- [`image.gpu\glUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26759)
 
   **Форма вызова [`glUniform1i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26759):**
 
   ```lm2
-  image\gpu\sdl\glUniform1i64ARB(input_location input_x)
+  image.gpu\sdl\glUniform1i64ARB(input_location input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:3730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3730) · [LMX adapter: image.lm2:26752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26752)
@@ -2510,12 +2510,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L26771)
+- [`image.gpu\glUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L26771)
 
   **Форма вызова [`glUniform1i64NV`](../../docs/core_catalog/bindings/image.lm2#L26771):**
 
   ```lm2
-  image\gpu\sdl\glUniform1i64NV(input_location input_x)
+  image.gpu\sdl\glUniform1i64NV(input_location input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:5865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5865) · [LMX adapter: image.lm2:26764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26764)
@@ -2526,12 +2526,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27658)
+- [`image.gpu\glUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27658)
 
   **Форма вызова [`glUniform1i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27658):**
 
   ```lm2
-  image\gpu\sdl\glUniform1i64vARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform1i64vARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3734) · [LMX adapter: image.lm2:27649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27649) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2542,12 +2542,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27693)
+- [`image.gpu\glUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27693)
 
   **Форма вызова [`glUniform1i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27693):**
 
   ```lm2
-  image\gpu\sdl\glUniform1i64vNV(input_location input_count input_value)
+  image.gpu\sdl\glUniform1i64vNV(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5869) · [LMX adapter: image.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27684) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2558,12 +2558,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1iARB`](../../docs/core_catalog/bindings/image.lm2#L7769)
+- [`image.gpu\glUniform1iARB`](../../docs/core_catalog/bindings/image.lm2#L7769)
 
   **Форма вызова [`glUniform1iARB`](../../docs/core_catalog/bindings/image.lm2#L7769):**
 
   ```lm2
-  image\gpu\sdl\glUniform1iARB(input_location input_v0)
+  image.gpu\sdl\glUniform1iARB(input_location input_v0)
   ```
 
   Источник: [SDL_opengl_glext.h:4465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4465) · [LMX adapter: image.lm2:7757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7757) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2574,12 +2574,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L27581)
+- [`image.gpu\glUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L27581)
 
   **Форма вызова [`glUniform1iv`](../../docs/core_catalog/bindings/image.lm2#L27581):**
 
   ```lm2
-  image\gpu\sdl\glUniform1iv(input_location input_count input_value)
+  image.gpu\sdl\glUniform1iv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1088) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2590,12 +2590,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1ivARB`](../../docs/core_catalog/bindings/image.lm2#L27590)
+- [`image.gpu\glUniform1ivARB`](../../docs/core_catalog/bindings/image.lm2#L27590)
 
   **Форма вызова [`glUniform1ivARB`](../../docs/core_catalog/bindings/image.lm2#L27590):**
 
   ```lm2
-  image\gpu\sdl\glUniform1ivARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform1ivARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:4473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4473) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2606,12 +2606,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L27909)
+- [`image.gpu\glUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L27909)
 
   **Форма вызова [`glUniform1ui`](../../docs/core_catalog/bindings/image.lm2#L27909):**
 
   ```lm2
-  image\gpu\sdl\glUniform1ui(input_location input_v0)
+  image.gpu\sdl\glUniform1ui(input_location input_v0)
   ```
 
   Источник: [SDL_opengl_glext.h:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1543) · [LMX adapter: image.lm2:27902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27902) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2622,12 +2622,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27955)
+- [`image.gpu\glUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27955)
 
   **Форма вызова [`glUniform1ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27955):**
 
   ```lm2
-  image\gpu\sdl\glUniform1ui64ARB(input_location input_x)
+  image.gpu\sdl\glUniform1ui64ARB(input_location input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:3738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3738) · [LMX adapter: image.lm2:27948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27948)
@@ -2638,12 +2638,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27978)
+- [`image.gpu\glUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27978)
 
   **Форма вызова [`glUniform1ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27978):**
 
   ```lm2
-  image\gpu\sdl\glUniform1ui64NV(input_location input_x)
+  image.gpu\sdl\glUniform1ui64NV(input_location input_x)
   ```
 
   Источник: [SDL_opengl_glext.h:5873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5873) · [LMX adapter: image.lm2:27971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27971)
@@ -2654,12 +2654,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27807)
+- [`image.gpu\glUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27807)
 
   **Форма вызова [`glUniform1ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27807):**
 
   ```lm2
-  image\gpu\sdl\glUniform1ui64vARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform1ui64vARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3742) · [LMX adapter: image.lm2:27798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27798) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2670,12 +2670,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27869)
+- [`image.gpu\glUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27869)
 
   **Форма вызова [`glUniform1ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27869):**
 
   ```lm2
-  image\gpu\sdl\glUniform1ui64vNV(input_location input_count input_value)
+  image.gpu\sdl\glUniform1ui64vNV(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5877) · [LMX adapter: image.lm2:27860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27860) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2686,12 +2686,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L27915)
+- [`image.gpu\glUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L27915)
 
   **Форма вызова [`glUniform1uiEXT`](../../docs/core_catalog/bindings/image.lm2#L27915):**
 
   ```lm2
-  image\gpu\sdl\glUniform1uiEXT(input_location input_v0)
+  image.gpu\sdl\glUniform1uiEXT(input_location input_v0)
   ```
 
   Источник: [SDL_opengl_glext.h:7908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7908) · [LMX adapter: image.lm2:27902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27902) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2702,12 +2702,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L27730)
+- [`image.gpu\glUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L27730)
 
   **Форма вызова [`glUniform1uiv`](../../docs/core_catalog/bindings/image.lm2#L27730):**
 
   ```lm2
-  image\gpu\sdl\glUniform1uiv(input_location input_count input_value)
+  image.gpu\sdl\glUniform1uiv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1547) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2718,12 +2718,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27739)
+- [`image.gpu\glUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27739)
 
   **Форма вызова [`glUniform1uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27739):**
 
   ```lm2
-  image\gpu\sdl\glUniform1uivEXT(input_location input_count input_value)
+  image.gpu\sdl\glUniform1uivEXT(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7912) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2734,12 +2734,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2d`](../../docs/core_catalog/bindings/image.lm2#L26303)
+- [`image.gpu\glUniform2d`](../../docs/core_catalog/bindings/image.lm2#L26303)
 
   **Форма вызова [`glUniform2d`](../../docs/core_catalog/bindings/image.lm2#L26303):**
 
   ```lm2
-  image\gpu\sdl\glUniform2d(input_location input_x input_y)
+  image.gpu\sdl\glUniform2d(input_location input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:2063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2063) · [LMX adapter: image.lm2:26295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26295)
@@ -2750,12 +2750,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L27472)
+- [`image.gpu\glUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L27472)
 
   **Форма вызова [`glUniform2dv`](../../docs/core_catalog/bindings/image.lm2#L27472):**
 
   ```lm2
-  image\gpu\sdl\glUniform2dv(input_location input_count input_value)
+  image.gpu\sdl\glUniform2dv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2067) · [LMX adapter: image.lm2:27456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27456) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2766,12 +2766,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2f`](../../docs/core_catalog/bindings/image.lm2#L26664)
+- [`image.gpu\glUniform2f`](../../docs/core_catalog/bindings/image.lm2#L26664)
 
   **Форма вызова [`glUniform2f`](../../docs/core_catalog/bindings/image.lm2#L26664):**
 
   ```lm2
-  image\gpu\sdl\glUniform2f(input_location input_v0 input_v1)
+  image.gpu\sdl\glUniform2f(input_location input_v0 input_v1)
   ```
 
   Источник: [SDL_opengl_glext.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1077) · [LMX adapter: image.lm2:26656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26656) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2782,12 +2782,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2fARB`](../../docs/core_catalog/bindings/image.lm2#L26671)
+- [`image.gpu\glUniform2fARB`](../../docs/core_catalog/bindings/image.lm2#L26671)
 
   **Форма вызова [`glUniform2fARB`](../../docs/core_catalog/bindings/image.lm2#L26671):**
 
   ```lm2
-  image\gpu\sdl\glUniform2fARB(input_location input_v0 input_v1)
+  image.gpu\sdl\glUniform2fARB(input_location input_v0 input_v1)
   ```
 
   Источник: [SDL_opengl_glext.h:4462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4462) · [LMX adapter: image.lm2:26656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26656) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2798,12 +2798,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L27520)
+- [`image.gpu\glUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L27520)
 
   **Форма вызова [`glUniform2fv`](../../docs/core_catalog/bindings/image.lm2#L27520):**
 
   ```lm2
-  image\gpu\sdl\glUniform2fv(input_location input_count input_value)
+  image.gpu\sdl\glUniform2fv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1085) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2814,12 +2814,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27529)
+- [`image.gpu\glUniform2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27529)
 
   **Форма вызова [`glUniform2fvARB`](../../docs/core_catalog/bindings/image.lm2#L27529):**
 
   ```lm2
-  image\gpu\sdl\glUniform2fvARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform2fvARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:4470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4470) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2830,12 +2830,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2i`](../../docs/core_catalog/bindings/image.lm2#L7780)
+- [`image.gpu\glUniform2i`](../../docs/core_catalog/bindings/image.lm2#L7780)
 
   **Форма вызова [`glUniform2i`](../../docs/core_catalog/bindings/image.lm2#L7780):**
 
   ```lm2
-  image\gpu\sdl\glUniform2i(input_location input_v0 input_v1)
+  image.gpu\sdl\glUniform2i(input_location input_v0 input_v1)
   ```
 
   Источник: [SDL_opengl_glext.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1081) · [LMX adapter: image.lm2:7773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7773) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2846,12 +2846,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26826)
+- [`image.gpu\glUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26826)
 
   **Форма вызова [`glUniform2i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26826):**
 
   ```lm2
-  image\gpu\sdl\glUniform2i64ARB(input_location input_x input_y)
+  image.gpu\sdl\glUniform2i64ARB(input_location input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:3731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3731) · [LMX adapter: image.lm2:26818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26818)
@@ -2862,12 +2862,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L26784)
+- [`image.gpu\glUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L26784)
 
   **Форма вызова [`glUniform2i64NV`](../../docs/core_catalog/bindings/image.lm2#L26784):**
 
   ```lm2
-  image\gpu\sdl\glUniform2i64NV(input_location input_x input_y)
+  image.gpu\sdl\glUniform2i64NV(input_location input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:5866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5866) · [LMX adapter: image.lm2:26776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26776)
@@ -2878,12 +2878,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27665)
+- [`image.gpu\glUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27665)
 
   **Форма вызова [`glUniform2i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27665):**
 
   ```lm2
-  image\gpu\sdl\glUniform2i64vARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform2i64vARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3735) · [LMX adapter: image.lm2:27649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27649) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2894,12 +2894,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27700)
+- [`image.gpu\glUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27700)
 
   **Форма вызова [`glUniform2i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27700):**
 
   ```lm2
-  image\gpu\sdl\glUniform2i64vNV(input_location input_count input_value)
+  image.gpu\sdl\glUniform2i64vNV(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5870) · [LMX adapter: image.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27684) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2910,12 +2910,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2iARB`](../../docs/core_catalog/bindings/image.lm2#L7787)
+- [`image.gpu\glUniform2iARB`](../../docs/core_catalog/bindings/image.lm2#L7787)
 
   **Форма вызова [`glUniform2iARB`](../../docs/core_catalog/bindings/image.lm2#L7787):**
 
   ```lm2
-  image\gpu\sdl\glUniform2iARB(input_location input_v0 input_v1)
+  image.gpu\sdl\glUniform2iARB(input_location input_v0 input_v1)
   ```
 
   Источник: [SDL_opengl_glext.h:4466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4466) · [LMX adapter: image.lm2:7773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7773) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2926,12 +2926,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L27599)
+- [`image.gpu\glUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L27599)
 
   **Форма вызова [`glUniform2iv`](../../docs/core_catalog/bindings/image.lm2#L27599):**
 
   ```lm2
-  image\gpu\sdl\glUniform2iv(input_location input_count input_value)
+  image.gpu\sdl\glUniform2iv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1089) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2942,12 +2942,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2ivARB`](../../docs/core_catalog/bindings/image.lm2#L27608)
+- [`image.gpu\glUniform2ivARB`](../../docs/core_catalog/bindings/image.lm2#L27608)
 
   **Форма вызова [`glUniform2ivARB`](../../docs/core_catalog/bindings/image.lm2#L27608):**
 
   ```lm2
-  image\gpu\sdl\glUniform2ivARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform2ivARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:4474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4474) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2958,12 +2958,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L28075)
+- [`image.gpu\glUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L28075)
 
   **Форма вызова [`glUniform2ui`](../../docs/core_catalog/bindings/image.lm2#L28075):**
 
   ```lm2
-  image\gpu\sdl\glUniform2ui(input_location input_v0 input_v1)
+  image.gpu\sdl\glUniform2ui(input_location input_v0 input_v1)
   ```
 
   Источник: [SDL_opengl_glext.h:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1544) · [LMX adapter: image.lm2:28067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28067) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -2974,12 +2974,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28033)
+- [`image.gpu\glUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28033)
 
   **Форма вызова [`glUniform2ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28033):**
 
   ```lm2
-  image\gpu\sdl\glUniform2ui64ARB(input_location input_x input_y)
+  image.gpu\sdl\glUniform2ui64ARB(input_location input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:3739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3739) · [LMX adapter: image.lm2:28025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28025)
@@ -2990,12 +2990,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27991)
+- [`image.gpu\glUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27991)
 
   **Форма вызова [`glUniform2ui64NV`](../../docs/core_catalog/bindings/image.lm2#L27991):**
 
   ```lm2
-  image\gpu\sdl\glUniform2ui64NV(input_location input_x input_y)
+  image.gpu\sdl\glUniform2ui64NV(input_location input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:5874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5874) · [LMX adapter: image.lm2:27983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27983)
@@ -3006,12 +3006,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27814)
+- [`image.gpu\glUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27814)
 
   **Форма вызова [`glUniform2ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27814):**
 
   ```lm2
-  image\gpu\sdl\glUniform2ui64vARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform2ui64vARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3743) · [LMX adapter: image.lm2:27798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27798) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3022,12 +3022,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27876)
+- [`image.gpu\glUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27876)
 
   **Форма вызова [`glUniform2ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27876):**
 
   ```lm2
-  image\gpu\sdl\glUniform2ui64vNV(input_location input_count input_value)
+  image.gpu\sdl\glUniform2ui64vNV(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5878) · [LMX adapter: image.lm2:27860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27860) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3038,12 +3038,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28082)
+- [`image.gpu\glUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28082)
 
   **Форма вызова [`glUniform2uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28082):**
 
   ```lm2
-  image\gpu\sdl\glUniform2uiEXT(input_location input_v0 input_v1)
+  image.gpu\sdl\glUniform2uiEXT(input_location input_v0 input_v1)
   ```
 
   Источник: [SDL_opengl_glext.h:7909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7909) · [LMX adapter: image.lm2:28067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28067) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3054,12 +3054,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L27748)
+- [`image.gpu\glUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L27748)
 
   **Форма вызова [`glUniform2uiv`](../../docs/core_catalog/bindings/image.lm2#L27748):**
 
   ```lm2
-  image\gpu\sdl\glUniform2uiv(input_location input_count input_value)
+  image.gpu\sdl\glUniform2uiv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1548) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3070,12 +3070,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27757)
+- [`image.gpu\glUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27757)
 
   **Форма вызова [`glUniform2uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27757):**
 
   ```lm2
-  image\gpu\sdl\glUniform2uivEXT(input_location input_count input_value)
+  image.gpu\sdl\glUniform2uivEXT(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7913) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3086,12 +3086,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3d`](../../docs/core_catalog/bindings/image.lm2#L26329)
+- [`image.gpu\glUniform3d`](../../docs/core_catalog/bindings/image.lm2#L26329)
 
   **Форма вызова [`glUniform3d`](../../docs/core_catalog/bindings/image.lm2#L26329):**
 
   ```lm2
-  image\gpu\sdl\glUniform3d(input_location input_x input_y input_z)
+  image.gpu\sdl\glUniform3d(input_location input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:2064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2064) · [LMX adapter: image.lm2:26320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26320)
@@ -3102,12 +3102,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L27479)
+- [`image.gpu\glUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L27479)
 
   **Форма вызова [`glUniform3dv`](../../docs/core_catalog/bindings/image.lm2#L27479):**
 
   ```lm2
-  image\gpu\sdl\glUniform3dv(input_location input_count input_value)
+  image.gpu\sdl\glUniform3dv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2068) · [LMX adapter: image.lm2:27456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27456) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3118,12 +3118,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3f`](../../docs/core_catalog/bindings/image.lm2#L26697)
+- [`image.gpu\glUniform3f`](../../docs/core_catalog/bindings/image.lm2#L26697)
 
   **Форма вызова [`glUniform3f`](../../docs/core_catalog/bindings/image.lm2#L26697):**
 
   ```lm2
-  image\gpu\sdl\glUniform3f(input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glUniform3f(input_location input_v0 input_v1 input_v2)
   ```
 
   Источник: [SDL_opengl_glext.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1078) · [LMX adapter: image.lm2:26688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26688) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3134,12 +3134,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3fARB`](../../docs/core_catalog/bindings/image.lm2#L26705)
+- [`image.gpu\glUniform3fARB`](../../docs/core_catalog/bindings/image.lm2#L26705)
 
   **Форма вызова [`glUniform3fARB`](../../docs/core_catalog/bindings/image.lm2#L26705):**
 
   ```lm2
-  image\gpu\sdl\glUniform3fARB(input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glUniform3fARB(input_location input_v0 input_v1 input_v2)
   ```
 
   Источник: [SDL_opengl_glext.h:4463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4463) · [LMX adapter: image.lm2:26688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26688) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3150,12 +3150,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L27538)
+- [`image.gpu\glUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L27538)
 
   **Форма вызова [`glUniform3fv`](../../docs/core_catalog/bindings/image.lm2#L27538):**
 
   ```lm2
-  image\gpu\sdl\glUniform3fv(input_location input_count input_value)
+  image.gpu\sdl\glUniform3fv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1086) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3166,12 +3166,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27547)
+- [`image.gpu\glUniform3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27547)
 
   **Форма вызова [`glUniform3fvARB`](../../docs/core_catalog/bindings/image.lm2#L27547):**
 
   ```lm2
-  image\gpu\sdl\glUniform3fvARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform3fvARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:4471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4471) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3182,12 +3182,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3i`](../../docs/core_catalog/bindings/image.lm2#L7799)
+- [`image.gpu\glUniform3i`](../../docs/core_catalog/bindings/image.lm2#L7799)
 
   **Форма вызова [`glUniform3i`](../../docs/core_catalog/bindings/image.lm2#L7799):**
 
   ```lm2
-  image\gpu\sdl\glUniform3i(input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glUniform3i(input_location input_v0 input_v1 input_v2)
   ```
 
   Источник: [SDL_opengl_glext.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1082) · [LMX adapter: image.lm2:7791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7791) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3198,12 +3198,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26840)
+- [`image.gpu\glUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26840)
 
   **Форма вызова [`glUniform3i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26840):**
 
   ```lm2
-  image\gpu\sdl\glUniform3i64ARB(input_location input_x input_y input_z)
+  image.gpu\sdl\glUniform3i64ARB(input_location input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:3732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3732) · [LMX adapter: image.lm2:26831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26831)
@@ -3214,12 +3214,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L26798)
+- [`image.gpu\glUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L26798)
 
   **Форма вызова [`glUniform3i64NV`](../../docs/core_catalog/bindings/image.lm2#L26798):**
 
   ```lm2
-  image\gpu\sdl\glUniform3i64NV(input_location input_x input_y input_z)
+  image.gpu\sdl\glUniform3i64NV(input_location input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:5867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5867) · [LMX adapter: image.lm2:26789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26789)
@@ -3230,12 +3230,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27672)
+- [`image.gpu\glUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27672)
 
   **Форма вызова [`glUniform3i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27672):**
 
   ```lm2
-  image\gpu\sdl\glUniform3i64vARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform3i64vARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3736) · [LMX adapter: image.lm2:27649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27649) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3246,12 +3246,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27707)
+- [`image.gpu\glUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27707)
 
   **Форма вызова [`glUniform3i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27707):**
 
   ```lm2
-  image\gpu\sdl\glUniform3i64vNV(input_location input_count input_value)
+  image.gpu\sdl\glUniform3i64vNV(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5871) · [LMX adapter: image.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27684) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3262,12 +3262,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3iARB`](../../docs/core_catalog/bindings/image.lm2#L7807)
+- [`image.gpu\glUniform3iARB`](../../docs/core_catalog/bindings/image.lm2#L7807)
 
   **Форма вызова [`glUniform3iARB`](../../docs/core_catalog/bindings/image.lm2#L7807):**
 
   ```lm2
-  image\gpu\sdl\glUniform3iARB(input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glUniform3iARB(input_location input_v0 input_v1 input_v2)
   ```
 
   Источник: [SDL_opengl_glext.h:4467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4467) · [LMX adapter: image.lm2:7791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7791) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3278,12 +3278,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L27617)
+- [`image.gpu\glUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L27617)
 
   **Форма вызова [`glUniform3iv`](../../docs/core_catalog/bindings/image.lm2#L27617):**
 
   ```lm2
-  image\gpu\sdl\glUniform3iv(input_location input_count input_value)
+  image.gpu\sdl\glUniform3iv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1090) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3294,12 +3294,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3ivARB`](../../docs/core_catalog/bindings/image.lm2#L27626)
+- [`image.gpu\glUniform3ivARB`](../../docs/core_catalog/bindings/image.lm2#L27626)
 
   **Форма вызова [`glUniform3ivARB`](../../docs/core_catalog/bindings/image.lm2#L27626):**
 
   ```lm2
-  image\gpu\sdl\glUniform3ivARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform3ivARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:4475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4475) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3310,12 +3310,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L28096)
+- [`image.gpu\glUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L28096)
 
   **Форма вызова [`glUniform3ui`](../../docs/core_catalog/bindings/image.lm2#L28096):**
 
   ```lm2
-  image\gpu\sdl\glUniform3ui(input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glUniform3ui(input_location input_v0 input_v1 input_v2)
   ```
 
   Источник: [SDL_opengl_glext.h:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1545) · [LMX adapter: image.lm2:28087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28087) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3326,12 +3326,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28047)
+- [`image.gpu\glUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28047)
 
   **Форма вызова [`glUniform3ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28047):**
 
   ```lm2
-  image\gpu\sdl\glUniform3ui64ARB(input_location input_x input_y input_z)
+  image.gpu\sdl\glUniform3ui64ARB(input_location input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:3740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3740) · [LMX adapter: image.lm2:28038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28038)
@@ -3342,12 +3342,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28005)
+- [`image.gpu\glUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28005)
 
   **Форма вызова [`glUniform3ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28005):**
 
   ```lm2
-  image\gpu\sdl\glUniform3ui64NV(input_location input_x input_y input_z)
+  image.gpu\sdl\glUniform3ui64NV(input_location input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:5875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5875) · [LMX adapter: image.lm2:27996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27996)
@@ -3358,12 +3358,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27821)
+- [`image.gpu\glUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27821)
 
   **Форма вызова [`glUniform3ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27821):**
 
   ```lm2
-  image\gpu\sdl\glUniform3ui64vARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform3ui64vARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3744) · [LMX adapter: image.lm2:27798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27798) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3374,12 +3374,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27883)
+- [`image.gpu\glUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27883)
 
   **Форма вызова [`glUniform3ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27883):**
 
   ```lm2
-  image\gpu\sdl\glUniform3ui64vNV(input_location input_count input_value)
+  image.gpu\sdl\glUniform3ui64vNV(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5879) · [LMX adapter: image.lm2:27860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27860) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3390,12 +3390,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28104)
+- [`image.gpu\glUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28104)
 
   **Форма вызова [`glUniform3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28104):**
 
   ```lm2
-  image\gpu\sdl\glUniform3uiEXT(input_location input_v0 input_v1 input_v2)
+  image.gpu\sdl\glUniform3uiEXT(input_location input_v0 input_v1 input_v2)
   ```
 
   Источник: [SDL_opengl_glext.h:7910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7910) · [LMX adapter: image.lm2:28087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28087) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3406,12 +3406,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L27766)
+- [`image.gpu\glUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L27766)
 
   **Форма вызова [`glUniform3uiv`](../../docs/core_catalog/bindings/image.lm2#L27766):**
 
   ```lm2
-  image\gpu\sdl\glUniform3uiv(input_location input_count input_value)
+  image.gpu\sdl\glUniform3uiv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1549) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3422,12 +3422,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27775)
+- [`image.gpu\glUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27775)
 
   **Форма вызова [`glUniform3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27775):**
 
   ```lm2
-  image\gpu\sdl\glUniform3uivEXT(input_location input_count input_value)
+  image.gpu\sdl\glUniform3uivEXT(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7914) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3438,12 +3438,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4d`](../../docs/core_catalog/bindings/image.lm2#L26344)
+- [`image.gpu\glUniform4d`](../../docs/core_catalog/bindings/image.lm2#L26344)
 
   **Форма вызова [`glUniform4d`](../../docs/core_catalog/bindings/image.lm2#L26344):**
 
   ```lm2
-  image\gpu\sdl\glUniform4d(input_location input_x input_y input_z input_w)
+  image.gpu\sdl\glUniform4d(input_location input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:2065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2065) · [LMX adapter: image.lm2:26334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26334)
@@ -3454,12 +3454,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L27486)
+- [`image.gpu\glUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L27486)
 
   **Форма вызова [`glUniform4dv`](../../docs/core_catalog/bindings/image.lm2#L27486):**
 
   ```lm2
-  image\gpu\sdl\glUniform4dv(input_location input_count input_value)
+  image.gpu\sdl\glUniform4dv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2069) · [LMX adapter: image.lm2:27456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27456) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3470,12 +3470,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4f`](../../docs/core_catalog/bindings/image.lm2#L26720)
+- [`image.gpu\glUniform4f`](../../docs/core_catalog/bindings/image.lm2#L26720)
 
   **Форма вызова [`glUniform4f`](../../docs/core_catalog/bindings/image.lm2#L26720):**
 
   ```lm2
-  image\gpu\sdl\glUniform4f(input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glUniform4f(input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1079) · [LMX adapter: image.lm2:26710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26710) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3486,12 +3486,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4fARB`](../../docs/core_catalog/bindings/image.lm2#L26729)
+- [`image.gpu\glUniform4fARB`](../../docs/core_catalog/bindings/image.lm2#L26729)
 
   **Форма вызова [`glUniform4fARB`](../../docs/core_catalog/bindings/image.lm2#L26729):**
 
   ```lm2
-  image\gpu\sdl\glUniform4fARB(input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glUniform4fARB(input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:4464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4464) · [LMX adapter: image.lm2:26710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26710) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3502,12 +3502,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L27556)
+- [`image.gpu\glUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L27556)
 
   **Форма вызова [`glUniform4fv`](../../docs/core_catalog/bindings/image.lm2#L27556):**
 
   ```lm2
-  image\gpu\sdl\glUniform4fv(input_location input_count input_value)
+  image.gpu\sdl\glUniform4fv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1087) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3518,12 +3518,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27565)
+- [`image.gpu\glUniform4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27565)
 
   **Форма вызова [`glUniform4fvARB`](../../docs/core_catalog/bindings/image.lm2#L27565):**
 
   ```lm2
-  image\gpu\sdl\glUniform4fvARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform4fvARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:4472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4472) · [LMX adapter: image.lm2:27491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27491) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3534,12 +3534,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4i`](../../docs/core_catalog/bindings/image.lm2#L7820)
+- [`image.gpu\glUniform4i`](../../docs/core_catalog/bindings/image.lm2#L7820)
 
   **Форма вызова [`glUniform4i`](../../docs/core_catalog/bindings/image.lm2#L7820):**
 
   ```lm2
-  image\gpu\sdl\glUniform4i(input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glUniform4i(input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1083) · [LMX adapter: image.lm2:7811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7811) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3550,12 +3550,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26855)
+- [`image.gpu\glUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26855)
 
   **Форма вызова [`glUniform4i64ARB`](../../docs/core_catalog/bindings/image.lm2#L26855):**
 
   ```lm2
-  image\gpu\sdl\glUniform4i64ARB(input_location input_x input_y input_z input_w)
+  image.gpu\sdl\glUniform4i64ARB(input_location input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:3733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3733) · [LMX adapter: image.lm2:26845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26845)
@@ -3566,12 +3566,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L26813)
+- [`image.gpu\glUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L26813)
 
   **Форма вызова [`glUniform4i64NV`](../../docs/core_catalog/bindings/image.lm2#L26813):**
 
   ```lm2
-  image\gpu\sdl\glUniform4i64NV(input_location input_x input_y input_z input_w)
+  image.gpu\sdl\glUniform4i64NV(input_location input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:5868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5868) · [LMX adapter: image.lm2:26803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26803)
@@ -3582,12 +3582,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27679)
+- [`image.gpu\glUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27679)
 
   **Форма вызова [`glUniform4i64vARB`](../../docs/core_catalog/bindings/image.lm2#L27679):**
 
   ```lm2
-  image\gpu\sdl\glUniform4i64vARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform4i64vARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3737) · [LMX adapter: image.lm2:27649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27649) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3598,12 +3598,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27714)
+- [`image.gpu\glUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27714)
 
   **Форма вызова [`glUniform4i64vNV`](../../docs/core_catalog/bindings/image.lm2#L27714):**
 
   ```lm2
-  image\gpu\sdl\glUniform4i64vNV(input_location input_count input_value)
+  image.gpu\sdl\glUniform4i64vNV(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5872) · [LMX adapter: image.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27684) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3614,12 +3614,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4iARB`](../../docs/core_catalog/bindings/image.lm2#L7829)
+- [`image.gpu\glUniform4iARB`](../../docs/core_catalog/bindings/image.lm2#L7829)
 
   **Форма вызова [`glUniform4iARB`](../../docs/core_catalog/bindings/image.lm2#L7829):**
 
   ```lm2
-  image\gpu\sdl\glUniform4iARB(input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glUniform4iARB(input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:4468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4468) · [LMX adapter: image.lm2:7811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7811) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3630,12 +3630,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L27635)
+- [`image.gpu\glUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L27635)
 
   **Форма вызова [`glUniform4iv`](../../docs/core_catalog/bindings/image.lm2#L27635):**
 
   ```lm2
-  image\gpu\sdl\glUniform4iv(input_location input_count input_value)
+  image.gpu\sdl\glUniform4iv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1091) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3646,12 +3646,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4ivARB`](../../docs/core_catalog/bindings/image.lm2#L27644)
+- [`image.gpu\glUniform4ivARB`](../../docs/core_catalog/bindings/image.lm2#L27644)
 
   **Форма вызова [`glUniform4ivARB`](../../docs/core_catalog/bindings/image.lm2#L27644):**
 
   ```lm2
-  image\gpu\sdl\glUniform4ivARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform4ivARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4476) · [LMX adapter: image.lm2:27570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27570) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3662,12 +3662,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L28119)
+- [`image.gpu\glUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L28119)
 
   **Форма вызова [`glUniform4ui`](../../docs/core_catalog/bindings/image.lm2#L28119):**
 
   ```lm2
-  image\gpu\sdl\glUniform4ui(input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glUniform4ui(input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:1546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1546) · [LMX adapter: image.lm2:28109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28109) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3678,12 +3678,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28062)
+- [`image.gpu\glUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28062)
 
   **Форма вызова [`glUniform4ui64ARB`](../../docs/core_catalog/bindings/image.lm2#L28062):**
 
   ```lm2
-  image\gpu\sdl\glUniform4ui64ARB(input_location input_x input_y input_z input_w)
+  image.gpu\sdl\glUniform4ui64ARB(input_location input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:3741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3741) · [LMX adapter: image.lm2:28052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28052)
@@ -3694,12 +3694,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28020)
+- [`image.gpu\glUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28020)
 
   **Форма вызова [`glUniform4ui64NV`](../../docs/core_catalog/bindings/image.lm2#L28020):**
 
   ```lm2
-  image\gpu\sdl\glUniform4ui64NV(input_location input_x input_y input_z input_w)
+  image.gpu\sdl\glUniform4ui64NV(input_location input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:5876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5876) · [LMX adapter: image.lm2:28010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28010)
@@ -3710,12 +3710,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27828)
+- [`image.gpu\glUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27828)
 
   **Форма вызова [`glUniform4ui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27828):**
 
   ```lm2
-  image\gpu\sdl\glUniform4ui64vARB(input_location input_count input_value)
+  image.gpu\sdl\glUniform4ui64vARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3745) · [LMX adapter: image.lm2:27798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27798) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3726,12 +3726,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27890)
+- [`image.gpu\glUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27890)
 
   **Форма вызова [`glUniform4ui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27890):**
 
   ```lm2
-  image\gpu\sdl\glUniform4ui64vNV(input_location input_count input_value)
+  image.gpu\sdl\glUniform4ui64vNV(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:5880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5880) · [LMX adapter: image.lm2:27860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27860) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3742,12 +3742,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28128)
+- [`image.gpu\glUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28128)
 
   **Форма вызова [`glUniform4uiEXT`](../../docs/core_catalog/bindings/image.lm2#L28128):**
 
   ```lm2
-  image\gpu\sdl\glUniform4uiEXT(input_location input_v0 input_v1 input_v2 input_v3)
+  image.gpu\sdl\glUniform4uiEXT(input_location input_v0 input_v1 input_v2 input_v3)
   ```
 
   Источник: [SDL_opengl_glext.h:7911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7911) · [LMX adapter: image.lm2:28109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28109) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3758,12 +3758,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L27784)
+- [`image.gpu\glUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L27784)
 
   **Форма вызова [`glUniform4uiv`](../../docs/core_catalog/bindings/image.lm2#L27784):**
 
   ```lm2
-  image\gpu\sdl\glUniform4uiv(input_location input_count input_value)
+  image.gpu\sdl\glUniform4uiv(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-1550) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3774,12 +3774,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27793)
+- [`image.gpu\glUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27793)
 
   **Форма вызова [`glUniform4uivEXT`](../../docs/core_catalog/bindings/image.lm2#L27793):**
 
   ```lm2
-  image\gpu\sdl\glUniform4uivEXT(input_location input_count input_value)
+  image.gpu\sdl\glUniform4uivEXT(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:7915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7915) · [LMX adapter: image.lm2:27719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27719) · [glUniform.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniform.xml)
@@ -3790,12 +3790,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L38007)
+- [`image.gpu\glUniformBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L38007)
 
   **Форма вызова [`glUniformBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L38007):**
 
   ```lm2
-  image\gpu\sdl\glUniformBufferEXT(input_program input_location input_buffer)
+  image.gpu\sdl\glUniformBufferEXT(input_program input_location input_buffer)
   ```
 
   Источник: [SDL_opengl_glext.h:6813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6813) · [LMX adapter: image.lm2:37998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-37998) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3806,12 +3806,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27927)
+- [`image.gpu\glUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27927)
 
   **Форма вызова [`glUniformHandleui64ARB`](../../docs/core_catalog/bindings/image.lm2#L27927):**
 
   ```lm2
-  image\gpu\sdl\glUniformHandleui64ARB(input_location input_value)
+  image.gpu\sdl\glUniformHandleui64ARB(input_location input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3237) · [LMX adapter: image.lm2:27920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27920)
@@ -3822,12 +3822,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L27944)
+- [`image.gpu\glUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L27944)
 
   **Форма вызова [`glUniformHandleui64IMG`](../../docs/core_catalog/bindings/image.lm2#L27944):**
 
   ```lm2
-  image\gpu\sdl\glUniformHandleui64IMG(input_location input_value)
+  image.gpu\sdl\glUniformHandleui64IMG(input_location input_value)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-2389) · [LMX adapter: image.lm2:27937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27937)
@@ -3838,12 +3838,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L27933)
+- [`image.gpu\glUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L27933)
 
   **Форма вызова [`glUniformHandleui64NV`](../../docs/core_catalog/bindings/image.lm2#L27933):**
 
   ```lm2
-  image\gpu\sdl\glUniformHandleui64NV(input_location input_value)
+  image.gpu\sdl\glUniformHandleui64NV(input_location input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:9905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9905) · [LMX adapter: image.lm2:27920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27920)
@@ -3854,12 +3854,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27835)
+- [`image.gpu\glUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27835)
 
   **Форма вызова [`glUniformHandleui64vARB`](../../docs/core_catalog/bindings/image.lm2#L27835):**
 
   ```lm2
-  image\gpu\sdl\glUniformHandleui64vARB(input_location input_count input_value)
+  image.gpu\sdl\glUniformHandleui64vARB(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:3238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3238) · [LMX adapter: image.lm2:27798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27798)
@@ -3870,12 +3870,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L27855)
+- [`image.gpu\glUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L27855)
 
   **Форма вызова [`glUniformHandleui64vIMG`](../../docs/core_catalog/bindings/image.lm2#L27855):**
 
   ```lm2
-  image\gpu\sdl\glUniformHandleui64vIMG(input_location input_count input_value)
+  image.gpu\sdl\glUniformHandleui64vIMG(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-2390) · [LMX adapter: image.lm2:27846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27846)
@@ -3886,12 +3886,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27842)
+- [`image.gpu\glUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27842)
 
   **Форма вызова [`glUniformHandleui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27842):**
 
   ```lm2
-  image\gpu\sdl\glUniformHandleui64vNV(input_location input_count input_value)
+  image.gpu\sdl\glUniformHandleui64vNV(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:9906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9906) · [LMX adapter: image.lm2:27798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27798)
@@ -3902,12 +3902,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformSubroutinesuiv`](../../docs/core_catalog/bindings/image.lm2#L21966)
+- [`image.gpu\glUniformSubroutinesuiv`](../../docs/core_catalog/bindings/image.lm2#L21966)
 
   **Форма вызова [`glUniformSubroutinesuiv`](../../docs/core_catalog/bindings/image.lm2#L21966):**
 
   ```lm2
-  image\gpu\sdl\glUniformSubroutinesuiv(input_shadertype input_count input_indices)
+  image.gpu\sdl\glUniformSubroutinesuiv(input_shadertype input_count input_indices)
   ```
 
   Источник: [SDL_opengl_glext.h:2085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2085) · [LMX adapter: image.lm2:21954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-21954) · [glUniformSubroutines.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glUniformSubroutines.xml)
@@ -3918,12 +3918,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L27967)
+- [`image.gpu\glUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L27967)
 
   **Форма вызова [`glUniformui64NV`](../../docs/core_catalog/bindings/image.lm2#L27967):**
 
   ```lm2
-  image\gpu\sdl\glUniformui64NV(input_location input_value)
+  image.gpu\sdl\glUniformui64NV(input_location input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:11401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11401) · [LMX adapter: image.lm2:27960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27960)
@@ -3934,12 +3934,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27897)
+- [`image.gpu\glUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27897)
 
   **Форма вызова [`glUniformui64vNV`](../../docs/core_catalog/bindings/image.lm2#L27897):**
 
   ```lm2
-  image\gpu\sdl\glUniformui64vNV(input_location input_count input_value)
+  image.gpu\sdl\glUniformui64vNV(input_location input_count input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:11402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11402) · [LMX adapter: image.lm2:27860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-27860)
@@ -3950,14 +3950,14 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\scb_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55235)
+- [`image.gpu\scb_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55235)
 
   записать команду применения униформы
 
   **Форма вызова [`scb_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55235):**
 
   ```lm2
-  image\gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
+  image.gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
   ```
 
   **Реализация в заголовке:** [sokol_cmdbuf.h:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1384) · [LMX adapter: image.lm2:55226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55226)
@@ -3970,12 +3970,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55016)
+- [`image.gpu\sg_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55016)
 
   **Форма вызова [`sg_apply_uniforms`](../../docs/core_catalog/bindings/image.lm2#L55016):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_uniforms(input_ub_slot input_data)
+  image.gpu\sokol\sg_apply_uniforms(input_ub_slot input_data)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29711) · [LMX adapter: image.lm2:55010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55010)
@@ -3999,12 +3999,12 @@ FrameParameters:
 | `pEntryPoint`, `pConstantIndex`, `pConstantValue`, `numSpecializationConstants` | Точка входа SPIR-V и параллельные массивы номеров/значений констант специализации с их количеством. |
 | `n` | Количество объектов/ёмкость списка и выходные признаки размещения в памяти GPU. |
 
-- [`image\gpu\glRequestResidentProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29474)
+- [`image.gpu\glRequestResidentProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29474)
 
   **Форма вызова [`glRequestResidentProgramsNV`](../../docs/core_catalog/bindings/image.lm2#L29474):**
 
   ```lm2
-  image\gpu\sdl\glRequestResidentProgramsNV(input_n input_programs)
+  image.gpu\sdl\glRequestResidentProgramsNV(input_n input_programs)
   ```
 
   <a id="worked-capi_170fc4990ec6d6cb"></a>
@@ -4014,7 +4014,7 @@ FrameParameters:
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glRequestResidentProgramsNV(n programs)
+      image.gpu\sdl\glRequestResidentProgramsNV(n programs)
       calls += 1
   ```
 
@@ -4028,12 +4028,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSpecializeShader`](../../docs/core_catalog/bindings/image.lm2#L42141)
+- [`image.gpu\glSpecializeShader`](../../docs/core_catalog/bindings/image.lm2#L42141)
 
   **Форма вызова [`glSpecializeShader`](../../docs/core_catalog/bindings/image.lm2#L42141):**
 
   ```lm2
-  image\gpu\sdl\glSpecializeShader(input_shader input_pEntryPoint input_numSpecializationConstants input_pConstantIndex input_pConstantValue)
+  image.gpu\sdl\glSpecializeShader(input_shader input_pEntryPoint input_numSpecializationConstants input_pConstantIndex input_pConstantValue)
   ```
 
   Источник: [SDL_opengl_glext.h:3171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3171) · [LMX adapter: image.lm2:42129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42129) · [gl.xml:23546](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23546)
@@ -4044,12 +4044,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSpecializeShaderARB`](../../docs/core_catalog/bindings/image.lm2#L42150)
+- [`image.gpu\glSpecializeShaderARB`](../../docs/core_catalog/bindings/image.lm2#L42150)
 
   **Форма вызова [`glSpecializeShaderARB`](../../docs/core_catalog/bindings/image.lm2#L42150):**
 
   ```lm2
-  image\gpu\sdl\glSpecializeShaderARB(input_shader input_pEntryPoint input_numSpecializationConstants input_pConstantIndex input_pConstantValue)
+  image.gpu\sdl\glSpecializeShaderARB(input_shader input_pEntryPoint input_numSpecializationConstants input_pConstantIndex input_pConstantValue)
   ```
 
   Источник: [SDL_opengl_glext.h:3672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3672) · [LMX adapter: image.lm2:42129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42129) · [gl.xml:23554](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23554)
@@ -4070,12 +4070,12 @@ FrameParameters:
 | `target` | Программа, категория/номер параметра, номер привязки или слова параметра. |
 | `limit` | Предельное число вершин, которое программа может сформировать. |
 
-- [`image\gpu\glProgramVertexLimitNV`](../../docs/core_catalog/bindings/image.lm2#L18280)
+- [`image.gpu\glProgramVertexLimitNV`](../../docs/core_catalog/bindings/image.lm2#L18280)
 
   **Форма вызова [`glProgramVertexLimitNV`](../../docs/core_catalog/bindings/image.lm2#L18280):**
 
   ```lm2
-  image\gpu\sdl\glProgramVertexLimitNV(input_target input_limit)
+  image.gpu\sdl\glProgramVertexLimitNV(input_target input_limit)
   ```
 
   <a id="worked-capi_9652e5b745440b7a"></a>
@@ -4085,7 +4085,7 @@ FrameParameters:
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glProgramVertexLimitNV(target limit)
+      image.gpu\sdl\glProgramVertexLimitNV(target limit)
       calls += 1
   ```
 
@@ -4110,12 +4110,12 @@ FrameParameters:
 | `outX`, `outY`, `outZ`, `outW` | Выбор компонентов источника для компонент результата X/Y/Z/W. |
 | `index`, `swizzlex`, `swizzley`, `swizzlez`, `swizzlew` | Индекс viewport и перестановка/знаки его четырёх координат. |
 
-- [`image\gpu\glSwizzleEXT`](../../docs/core_catalog/bindings/image.lm2#L40416)
+- [`image.gpu\glSwizzleEXT`](../../docs/core_catalog/bindings/image.lm2#L40416)
 
   **Форма вызова [`glSwizzleEXT`](../../docs/core_catalog/bindings/image.lm2#L40416):**
 
   ```lm2
-  image\gpu\sdl\glSwizzleEXT(input_res input_in input_outX input_outY input_outZ input_outW)
+  image.gpu\sdl\glSwizzleEXT(input_res input_in input_outX input_outY input_outZ input_outW)
   ```
 
   Источник: [SDL_opengl_glext.h:9293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9293) · [LMX adapter: image.lm2:40405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40405) · [gl.xml:23755](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23755)
@@ -4126,12 +4126,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glViewportSwizzleNV`](../../docs/core_catalog/bindings/image.lm2#L31017)
+- [`image.gpu\glViewportSwizzleNV`](../../docs/core_catalog/bindings/image.lm2#L31017)
 
   **Форма вызова [`glViewportSwizzleNV`](../../docs/core_catalog/bindings/image.lm2#L31017):**
 
   ```lm2
-  image\gpu\sdl\glViewportSwizzleNV(input_index input_swizzlex input_swizzley input_swizzlez input_swizzlew)
+  image.gpu\sdl\glViewportSwizzleNV(input_index input_swizzlex input_swizzley input_swizzlez input_swizzlew)
   ```
 
   <a id="worked-capi_9714d42c8d32bca2"></a>
@@ -4141,7 +4141,7 @@ FrameParameters:
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glViewportSwizzleNV(index swizzlex swizzley swizzlez swizzlew)
+      image.gpu\sdl\glViewportSwizzleNV(index swizzlex swizzley swizzlez swizzlew)
       calls += 1
   ```
 
@@ -4166,12 +4166,12 @@ FrameParameters:
 | `type`, `value`, `addr` | Тип компонента и массив значения либо выходное место адреса данных. |
 | `buffer`, `offset`, `stride` | Буфер, начальное смещение и шаг между записями в байтах. |
 
-- [`image\gpu\glSetFragmentShaderConstantATI`](../../docs/core_catalog/bindings/image.lm2#L42319)
+- [`image.gpu\glSetFragmentShaderConstantATI`](../../docs/core_catalog/bindings/image.lm2#L42319)
 
   **Форма вызова [`glSetFragmentShaderConstantATI`](../../docs/core_catalog/bindings/image.lm2#L42319):**
 
   ```lm2
-  image\gpu\sdl\glSetFragmentShaderConstantATI(input_dst input_value)
+  image.gpu\sdl\glSetFragmentShaderConstantATI(input_dst input_value)
   ```
 
   Источник: [SDL_opengl_glext.h:6517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6517) · [LMX adapter: image.lm2:42312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42312) · [gl.xml:23411](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23411)
@@ -4182,12 +4182,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSetInvariantEXT`](../../docs/core_catalog/bindings/image.lm2#L33279)
+- [`image.gpu\glSetInvariantEXT`](../../docs/core_catalog/bindings/image.lm2#L33279)
 
   **Форма вызова [`glSetInvariantEXT`](../../docs/core_catalog/bindings/image.lm2#L33279):**
 
   ```lm2
-  image\gpu\sdl\glSetInvariantEXT(input_id input_type input_addr)
+  image.gpu\sdl\glSetInvariantEXT(input_id input_type input_addr)
   ```
 
   Источник: [SDL_opengl_glext.h:9298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9298) · [LMX adapter: image.lm2:33270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-33270) · [gl.xml:23416](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23416)
@@ -4198,12 +4198,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glSetLocalConstantEXT`](../../docs/core_catalog/bindings/image.lm2#L33286)
+- [`image.gpu\glSetLocalConstantEXT`](../../docs/core_catalog/bindings/image.lm2#L33286)
 
   **Форма вызова [`glSetLocalConstantEXT`](../../docs/core_catalog/bindings/image.lm2#L33286):**
 
   ```lm2
-  image\gpu\sdl\glSetLocalConstantEXT(input_id input_type input_addr)
+  image.gpu\sdl\glSetLocalConstantEXT(input_id input_type input_addr)
   ```
 
   Источник: [SDL_opengl_glext.h:9299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9299) · [LMX adapter: image.lm2:33270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-33270) · [gl.xml:23422](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23422)
@@ -4214,12 +4214,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVariantArrayObjectATI`](../../docs/core_catalog/bindings/image.lm2#L32536)
+- [`image.gpu\glVariantArrayObjectATI`](../../docs/core_catalog/bindings/image.lm2#L32536)
 
   **Форма вызова [`glVariantArrayObjectATI`](../../docs/core_catalog/bindings/image.lm2#L32536):**
 
   ```lm2
-  image\gpu\sdl\glVariantArrayObjectATI(input_id input_type input_stride input_buffer input_offset)
+  image.gpu\sdl\glVariantArrayObjectATI(input_id input_type input_stride input_buffer input_offset)
   ```
 
   Источник: [SDL_opengl_glext.h:6643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-6643) · [LMX adapter: image.lm2:32524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-32524) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4230,12 +4230,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVariantPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L33100)
+- [`image.gpu\glVariantPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L33100)
 
   **Форма вызова [`glVariantPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L33100):**
 
   ```lm2
-  image\gpu\sdl\glVariantPointerEXT(input_id input_type input_stride input_addr)
+  image.gpu\sdl\glVariantPointerEXT(input_id input_type input_stride input_addr)
   ```
 
   Источник: [SDL_opengl_glext.h:9308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9308) · [LMX adapter: image.lm2:33089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-33089) · [gl.xml:26773](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26773)
@@ -4246,12 +4246,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVariantbvEXT`](../../docs/core_catalog/bindings/image.lm2#L41999)
+- [`image.gpu\glVariantbvEXT`](../../docs/core_catalog/bindings/image.lm2#L41999)
 
   **Форма вызова [`glVariantbvEXT`](../../docs/core_catalog/bindings/image.lm2#L41999):**
 
   ```lm2
-  image\gpu\sdl\glVariantbvEXT(input_id input_addr)
+  image.gpu\sdl\glVariantbvEXT(input_id input_addr)
   ```
 
   <a id="worked-capi_9989391b43226bee"></a>
@@ -4261,7 +4261,7 @@ FrameParameters:
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glVariantbvEXT(id addr)
+      image.gpu\sdl\glVariantbvEXT(id addr)
       calls += 1
   ```
 
@@ -4275,12 +4275,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVariantdvEXT`](../../docs/core_catalog/bindings/image.lm2#L42162)
+- [`image.gpu\glVariantdvEXT`](../../docs/core_catalog/bindings/image.lm2#L42162)
 
   **Форма вызова [`glVariantdvEXT`](../../docs/core_catalog/bindings/image.lm2#L42162):**
 
   ```lm2
-  image\gpu\sdl\glVariantdvEXT(input_id input_addr)
+  image.gpu\sdl\glVariantdvEXT(input_id input_addr)
   ```
 
   Источник: [SDL_opengl_glext.h:9304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9304) · [LMX adapter: image.lm2:42155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42155) · [gl.xml:26785](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26785)
@@ -4291,12 +4291,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVariantfvEXT`](../../docs/core_catalog/bindings/image.lm2#L42330)
+- [`image.gpu\glVariantfvEXT`](../../docs/core_catalog/bindings/image.lm2#L42330)
 
   **Форма вызова [`glVariantfvEXT`](../../docs/core_catalog/bindings/image.lm2#L42330):**
 
   ```lm2
-  image\gpu\sdl\glVariantfvEXT(input_id input_addr)
+  image.gpu\sdl\glVariantfvEXT(input_id input_addr)
   ```
 
   Источник: [SDL_opengl_glext.h:9303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9303) · [LMX adapter: image.lm2:42323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42323) · [gl.xml:26790](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26790)
@@ -4307,12 +4307,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVariantivEXT`](../../docs/core_catalog/bindings/image.lm2#L42487)
+- [`image.gpu\glVariantivEXT`](../../docs/core_catalog/bindings/image.lm2#L42487)
 
   **Форма вызова [`glVariantivEXT`](../../docs/core_catalog/bindings/image.lm2#L42487):**
 
   ```lm2
-  image\gpu\sdl\glVariantivEXT(input_id input_addr)
+  image.gpu\sdl\glVariantivEXT(input_id input_addr)
   ```
 
   Источник: [SDL_opengl_glext.h:9302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9302) · [LMX adapter: image.lm2:42480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42480) · [gl.xml:26795](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26795)
@@ -4323,12 +4323,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVariantsvEXT`](../../docs/core_catalog/bindings/image.lm2#L42664)
+- [`image.gpu\glVariantsvEXT`](../../docs/core_catalog/bindings/image.lm2#L42664)
 
   **Форма вызова [`glVariantsvEXT`](../../docs/core_catalog/bindings/image.lm2#L42664):**
 
   ```lm2
-  image\gpu\sdl\glVariantsvEXT(input_id input_addr)
+  image.gpu\sdl\glVariantsvEXT(input_id input_addr)
   ```
 
   Источник: [SDL_opengl_glext.h:9301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9301) · [LMX adapter: image.lm2:42657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42657) · [gl.xml:26800](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26800)
@@ -4339,12 +4339,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVariantubvEXT`](../../docs/core_catalog/bindings/image.lm2#L42793)
+- [`image.gpu\glVariantubvEXT`](../../docs/core_catalog/bindings/image.lm2#L42793)
 
   **Форма вызова [`glVariantubvEXT`](../../docs/core_catalog/bindings/image.lm2#L42793):**
 
   ```lm2
-  image\gpu\sdl\glVariantubvEXT(input_id input_addr)
+  image.gpu\sdl\glVariantubvEXT(input_id input_addr)
   ```
 
   Источник: [SDL_opengl_glext.h:9305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9305) · [LMX adapter: image.lm2:42786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42786) · [gl.xml:26805](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26805)
@@ -4355,12 +4355,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVariantuivEXT`](../../docs/core_catalog/bindings/image.lm2#L42859)
+- [`image.gpu\glVariantuivEXT`](../../docs/core_catalog/bindings/image.lm2#L42859)
 
   **Форма вызова [`glVariantuivEXT`](../../docs/core_catalog/bindings/image.lm2#L42859):**
 
   ```lm2
-  image\gpu\sdl\glVariantuivEXT(input_id input_addr)
+  image.gpu\sdl\glVariantuivEXT(input_id input_addr)
   ```
 
   Источник: [SDL_opengl_glext.h:9307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9307) · [LMX adapter: image.lm2:42852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42852) · [gl.xml:26810](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26810)
@@ -4371,12 +4371,12 @@ FrameParameters:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glVariantusvEXT`](../../docs/core_catalog/bindings/image.lm2#L42996)
+- [`image.gpu\glVariantusvEXT`](../../docs/core_catalog/bindings/image.lm2#L42996)
 
   **Форма вызова [`glVariantusvEXT`](../../docs/core_catalog/bindings/image.lm2#L42996):**
 
   ```lm2
-  image\gpu\sdl\glVariantusvEXT(input_id input_addr)
+  image.gpu\sdl\glVariantusvEXT(input_id input_addr)
   ```
 
   Источник: [SDL_opengl_glext.h:9306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9306) · [LMX adapter: image.lm2:42989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42989) · [gl.xml:26815](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L26815)

@@ -6,7 +6,7 @@ XPath queries — the libxml2 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\xpath`.
+Group: `document.xpath`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 | `ctxt`, `ctx`, `node` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `str`, `comp`, `res`, `node` | Expression text/compiled form and result storage. Node/here/origin selects XPath/XPointer context nodes. |
 
-- [`document\xpath\xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L123155)
+- [`document.xpath\xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L123155)
 
   Separate compilation/evaluation entry points.
 
@@ -39,7 +39,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L123155):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompile(input_str)
+  document.xpath\libxml2\xmlXPathCompile(input_str)
   ```
 
   <details>
@@ -59,7 +59,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L122402)
+- [`document.xpath\xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L122402)
 
   Evaluate the Precompiled XPath expression in the given context.
 
@@ -69,7 +69,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L122402):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompiledEval(input_comp input_ctx)
+  document.xpath\libxml2\xmlXPathCompiledEval(input_comp input_ctx)
   ```
 
   **C implementation:** [xpath.c:11969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-11969)
@@ -82,7 +82,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L122415)
+- [`document.xpath\xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L122415)
 
   Applies the XPath boolean() function on the result of the given compiled expression.
 
@@ -92,7 +92,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L122415):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompiledEvalToBoolean(input_comp input_ctxt)
+  document.xpath\libxml2\xmlXPathCompiledEvalToBoolean(input_comp input_ctxt)
   ```
 
   **C implementation:** [xpath.c:11987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-11987)
@@ -105,7 +105,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L122486)
+- [`document.xpath\xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L122486)
 
   Compile an XPath expression
 
@@ -115,7 +115,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L122486):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCtxtCompile(input_ctxt input_str)
+  document.xpath\libxml2\xmlXPathCtxtCompile(input_ctxt input_str)
   ```
 
   **C implementation:** [xpath.c:11822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-11822)
@@ -128,7 +128,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L122219)
+- [`document.xpath\xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L122219)
 
   Evaluate the XPath Location Path in the given context.
 
@@ -138,7 +138,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L122219):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEval(input_str input_ctx)
+  document.xpath\libxml2\xmlXPathEval(input_str input_ctx)
   ```
 
   **C implementation:** [xpath.c:12060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-12060)
@@ -151,14 +151,14 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L123606)
+- [`document.xpath\xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L123606)
 
   Parse and evaluate an XPath expression in the given context, then push the result on the context stack
 
   **Call shape [`xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L123606):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvalExpr(input_ctxt)
+  document.xpath\libxml2\xmlXPathEvalExpr(input_ctxt)
   ```
 
   <details>
@@ -178,7 +178,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L122232)
+- [`document.xpath\xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L122232)
 
   Alias for #xmlXPathEval.
 
@@ -188,7 +188,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L122232):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvalExpression(input_str input_ctxt)
+  document.xpath\libxml2\xmlXPathEvalExpression(input_str input_ctxt)
   ```
 
   **C implementation:** [xpath.c:12137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-12137)
@@ -201,7 +201,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L122612)
+- [`document.xpath\xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L122612)
 
   Evaluate a predicate result for the current node. A PredicateExpr is evaluated by evaluating the Expr and converting the result to a boolean. If the result is a number, the result will be converted to true if the number is equal to the position of the context node in the context node list (as returned by the position function) and will be converted to false otherwise; if the result is not a number, then the result will be converted as if by a call to the boolean function.
 
@@ -210,7 +210,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L122612):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvalPredicate(input_ctxt input_res)
+  document.xpath\libxml2\xmlXPathEvalPredicate(input_ctxt input_res)
   ```
 
   **C implementation:** [xpath.c:11589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-11589)
@@ -223,7 +223,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L123074)
+- [`document.xpath\xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L123074)
 
   Evaluate a predicate result for the current node. A PredicateExpr is evaluated by evaluating the Expr and converting the result to a boolean. If the result is a number, the result will be converted to true if the number is equal to the position of the context node in the context node list (as returned by the position function) and will be converted to false otherwise; if the result is not a number, then the result will be converted as if by a call to the boolean function.
 
@@ -232,7 +232,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L123074):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvaluatePredicateResult(input_ctxt input_res)
+  document.xpath\libxml2\xmlXPathEvaluatePredicateResult(input_ctxt input_res)
   ```
 
   **C implementation:** [xpath.c:11625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-11625)
@@ -245,14 +245,14 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L123721)
+- [`document.xpath\xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L123721)
 
   Free up an xmlXPathParserContext
 
   **Call shape [`xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L123721):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeParserContext(input_ctxt)
+  document.xpath\libxml2\xmlXPathFreeParserContext(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:4879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4879)
@@ -265,7 +265,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L122245)
+- [`document.xpath\xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L122245)
 
   Utilities to extend XPath.
 
@@ -274,7 +274,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L122245):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewParserContext(input_str input_ctxt)
+  document.xpath\libxml2\xmlXPathNewParserContext(input_str input_ctxt)
   ```
 
   <details>
@@ -294,7 +294,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L122374)
+- [`document.xpath\xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L122374)
 
   Evaluate the XPath Location Path in the given context. The node 'node' is set as the context node. The context node is not restored.
 
@@ -304,7 +304,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L122374):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeEval(input_node input_str input_ctx)
+  document.xpath\libxml2\xmlXPathNodeEval(input_node input_str input_ctx)
   ```
 
   **C implementation:** [xpath.c:12120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-12120)
@@ -317,7 +317,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L123664)
+- [`document.xpath\xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L123664)
 
   Parse an XML non-colonized name.
 
@@ -326,7 +326,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L123664):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathParseNCName(input_ctxt)
+  document.xpath\libxml2\xmlXPathParseNCName(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:8147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8147)
@@ -339,7 +339,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L123671)
+- [`document.xpath\xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L123671)
 
   parse an XML name
 
@@ -348,7 +348,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L123671):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathParseName(input_ctxt)
+  document.xpath\libxml2\xmlXPathParseName(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:8199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8199)
@@ -361,7 +361,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L123144)
+- [`document.xpath\xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L123144)
 
   Existing functions.
 
@@ -370,7 +370,7 @@ XPath evaluates against a document context and current node. Execute an expressi
   **Call shape [`xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L123144):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStringEvalNumber(input_str)
+  document.xpath\libxml2\xmlXPathStringEvalNumber(input_str)
   ```
 
   <a id="worked-capi_e6d7391c12d93fb8"></a>
@@ -380,7 +380,7 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   ```lm2
   double:
-      observed := document\xpath\libxml2\xmlXPathStringEvalNumber(str)
+      observed := document.xpath\libxml2\xmlXPathStringEvalNumber(str)
       difference := observed - reference
   ```
 
@@ -421,7 +421,7 @@ A node set stores selection results and supports combination, comparison and tra
 | `cur`, `ctxt`, `node`, `ctx` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `val`, `ns`, `nodes`, `obj`, `nodes1`, `nodes2`, `node1`, `node2` | A node set, individual node or two sets to compare/combine. Namespace nodes retain their association with their owning element. |
 
-- [`document\xpath\xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123399)
+- [`document.xpath\xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123399)
 
   Converts a node-set to its boolean value
 
@@ -430,7 +430,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123399):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeSetToBoolean(input_ns)
+  document.xpath\libxml2\xmlXPathCastNodeSetToBoolean(input_ns)
   ```
 
   **C implementation:** [xpath.c:4643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4643)
@@ -443,7 +443,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L123388)
+- [`document.xpath\xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L123388)
 
   Converts a node-set to its number value
 
@@ -452,7 +452,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L123388):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeSetToNumber(input_ns)
+  document.xpath\libxml2\xmlXPathCastNodeSetToNumber(input_ns)
   ```
 
   **C implementation:** [xpath.c:4567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4567)
@@ -465,7 +465,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L123410)
+- [`document.xpath\xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L123410)
 
   Converts a node-set to its string value.
 
@@ -474,7 +474,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L123410):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeSetToString(input_ns)
+  document.xpath\libxml2\xmlXPathCastNodeSetToString(input_ns)
   ```
 
   **C implementation:** [xpath.c:4414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4414)
@@ -487,7 +487,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L123247)
+- [`document.xpath\xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L123247)
 
   Converts a node to its number value
 
@@ -496,7 +496,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L123247):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeToNumber(input_node)
+  document.xpath\libxml2\xmlXPathCastNodeToNumber(input_node)
   ```
 
   <a id="worked-capi_a106e1bdb5922f71"></a>
@@ -506,7 +506,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   ```lm2
   double:
-      observed := document\xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
+      observed := document.xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
       difference := observed - reference
   ```
 
@@ -522,7 +522,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L123258)
+- [`document.xpath\xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L123258)
 
   Converts a node to its string value.
 
@@ -531,7 +531,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L123258):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeToString(input_node)
+  document.xpath\libxml2\xmlXPathCastNodeToString(input_node)
   ```
 
   **C implementation:** [xpath.c:4403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4403)
@@ -544,7 +544,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L123236)
+- [`document.xpath\xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L123236)
 
   Compare two nodes w.r.t document order
 
@@ -554,7 +554,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L123236):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCmpNodes(input_node1 input_node2)
+  document.xpath\libxml2\xmlXPathCmpNodes(input_node1 input_node2)
   ```
 
   **C implementation:** [xpath.c:2410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2410)
@@ -567,14 +567,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123419)
+- [`document.xpath\xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123419)
 
   Free the NodeSet compound (not the actual nodes !).
 
   **Call shape [`xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123419):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeNodeSet(input_obj)
+  document.xpath\libxml2\xmlXPathFreeNodeSet(input_obj)
   ```
 
   **C implementation:** [xpath.c:3101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3101)
@@ -587,14 +587,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L123523)
+- [`document.xpath\xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L123523)
 
   Free up the xmlXPathObject `obj` but don't deallocate the objects in the list contrary to #xmlXPathFreeObject.
 
   **Call shape [`xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L123523):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeNodeSetList(input_obj)
+  document.xpath\libxml2\xmlXPathFreeNodeSetList(input_obj)
   ```
 
   **C implementation:** [xpath.c:3288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3288)
@@ -607,7 +607,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L123377)
+- [`document.xpath\xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L123377)
 
   Implements the EXSLT - Sets has-same-nodes function: boolean set:has-same-node(node-set, node-set)
 
@@ -617,7 +617,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L123377):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathHasSameNodes(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathHasSameNodes(input_nodes1 input_nodes2)
   ```
 
   **C implementation:** [xpath.c:3443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3443)
@@ -630,7 +630,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L123133)
+- [`document.xpath\xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L123133)
 
   Is the name given a NodeType one.
 
@@ -639,7 +639,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L123133):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIsNodeType(input_name)
+  document.xpath\libxml2\xmlXPathIsNodeType(input_name)
   ```
 
   <details>
@@ -662,7 +662,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123280)
+- [`document.xpath\xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123280)
 
   Create a new xmlXPathObject of type NodeSet and initialize it with the single Node `val`
 
@@ -671,7 +671,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123280):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewNodeSet(input_val)
+  document.xpath\libxml2\xmlXPathNewNodeSet(input_val)
   ```
 
   **C implementation:** [xpath.c:3191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3191)
@@ -684,7 +684,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L123452)
+- [`document.xpath\xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L123452)
 
   Create a new xmlXPathObject of type NodeSet and initialize it with the Nodeset `val`
 
@@ -693,7 +693,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L123452):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewNodeSetList(input_val)
+  document.xpath\libxml2\xmlXPathNewNodeSetList(input_val)
   ```
 
   **C implementation:** [xpath.c:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3236)
@@ -706,7 +706,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L122945)
+- [`document.xpath\xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L122945)
 
   Traversal function for the "ancestor" direction the ancestor axis contains the ancestors of the context node; the ancestors of the context node consist of the parent of context node and the parent's parent and so on; the nodes are ordered in reverse document order; thus the parent is the first node on the axis, and the parent's parent is the second node on the axis
 
@@ -715,7 +715,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L122945):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextAncestor(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextAncestor(input_ctxt input_cur)
   ```
 
   **C implementation:** [xpath.c:6425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6425)
@@ -728,7 +728,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L122955)
+- [`document.xpath\xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L122955)
 
   Traversal function for the "ancestor-or-self" direction he ancestor-or-self axis contains the context node and ancestors of the context node in reverse document order; thus the context node is the first node on the axis, and the context node's parent the second; parent here is defined the same as with the parent axis.
 
@@ -737,7 +737,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L122955):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextAncestorOrSelf(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextAncestorOrSelf(input_ctxt input_cur)
   ```
 
   **C implementation:** [xpath.c:6541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6541)
@@ -750,7 +750,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L122963)
+- [`document.xpath\xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L122963)
 
   Traversal function for the "attribute" direction TODO: support DTD inherited default attributes
 
@@ -759,7 +759,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L122963):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextAttribute(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextAttribute(input_ctxt input_cur)
   ```
 
   **C implementation:** [xpath.c:6852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6852)
@@ -772,7 +772,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L122972)
+- [`document.xpath\xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L122972)
 
   Traversal function for the "child" direction The child axis contains the children of the context node in document order.
 
@@ -781,7 +781,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L122972):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextChild(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextChild(input_ctxt input_cur)
   ```
 
   **C implementation:** [xpath.c:6154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6154)
@@ -794,7 +794,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L122981)
+- [`document.xpath\xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L122981)
 
   Traversal function for the "descendant" direction the descendant axis contains the descendants of the context node in document order; a descendant is a child or a child of a child and so on.
 
@@ -803,7 +803,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L122981):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextDescendant(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextDescendant(input_ctxt input_cur)
   ```
 
   **C implementation:** [xpath.c:6271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6271)
@@ -816,7 +816,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L122991)
+- [`document.xpath\xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L122991)
 
   Traversal function for the "descendant-or-self" direction the descendant-or-self axis contains the context node and the descendants of the context node in document order; thus the context node is the first node on the axis, and the first child of the context node is the second node on the axis
 
@@ -825,7 +825,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L122991):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextDescendantOrSelf(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextDescendantOrSelf(input_ctxt input_cur)
   ```
 
   **C implementation:** [xpath.c:6334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6334)
@@ -838,7 +838,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L123001)
+- [`document.xpath\xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L123001)
 
   Traversal function for the "following" direction The following axis contains all nodes in the same document as the context node that are after the context node in document order, excluding any descendants and excluding attribute nodes and namespace nodes; the nodes are ordered in document order
 
@@ -847,7 +847,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L123001):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextFollowing(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextFollowing(input_ctxt input_cur)
   ```
 
   **C implementation:** [xpath.c:6622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6622)
@@ -860,7 +860,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L123010)
+- [`document.xpath\xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L123010)
 
   Traversal function for the "following-sibling" direction The following-sibling axis contains the following siblings of the context node in document order.
 
@@ -869,7 +869,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L123010):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextFollowingSibling(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextFollowingSibling(input_ctxt input_cur)
   ```
 
   **C implementation:** [xpath.c:6558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6558)
@@ -882,7 +882,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L123020)
+- [`document.xpath\xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L123020)
 
   Traversal function for the "namespace" direction the namespace axis contains the namespace nodes of the context node; the order of nodes on this axis is implementation-defined; the axis will be empty unless the context node is an element
 
@@ -891,7 +891,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L123020):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextNamespace(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextNamespace(input_ctxt input_cur)
   ```
 
   <details>
@@ -911,7 +911,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L123029)
+- [`document.xpath\xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L123029)
 
   Traversal function for the "parent" direction The parent axis contains the parent of the context node, if there is one.
 
@@ -920,7 +920,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L123029):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextParent(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextParent(input_ctxt input_cur)
   ```
 
   **C implementation:** [xpath.c:6357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6357)
@@ -933,7 +933,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L123039)
+- [`document.xpath\xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L123039)
 
   Traversal function for the "preceding" direction the preceding axis contains all nodes in the same document as the context node that are before the context node in document order, excluding any ancestors and excluding attribute nodes and namespace nodes; the nodes are ordered in reverse document order
 
@@ -942,7 +942,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L123039):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextPreceding(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextPreceding(input_ctxt input_cur)
   ```
 
   **C implementation:** [xpath.c:6705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6705)
@@ -955,7 +955,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L123049)
+- [`document.xpath\xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L123049)
 
   Traversal function for the "preceding-sibling" direction The preceding-sibling axis contains the preceding siblings of the context node in reverse document order; the first preceding sibling is first on the axis; the sibling preceding that node is the second on the axis and so on.
 
@@ -964,7 +964,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L123049):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextPrecedingSibling(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextPrecedingSibling(input_ctxt input_cur)
   ```
 
   **C implementation:** [xpath.c:6587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6587)
@@ -977,7 +977,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L123057)
+- [`document.xpath\xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L123057)
 
   Some of the axis navigation routines.
 
@@ -986,7 +986,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L123057):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextSelf(input_ctxt input_cur)
+  document.xpath\libxml2\xmlXPathNextSelf(input_ctxt input_cur)
   ```
 
   <details>
@@ -1007,7 +1007,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L122313)
+- [`document.xpath\xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L122313)
 
   Implements the EXSLT - Sets leading() function: node-set set:leading (node-set, node-set) `nodes` is sorted by document order, then exslSetsNodeLeadingSorted is called.
 
@@ -1018,7 +1018,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L122313):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeLeading(input_nodes input_node)
+  document.xpath\libxml2\xmlXPathNodeLeading(input_nodes input_node)
   ```
 
   **C implementation:** [xpath.c:3512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3512)
@@ -1031,7 +1031,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L122322)
+- [`document.xpath\xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L122322)
 
   Implements the EXSLT - Sets leading() function: node-set set:leading (node-set, node-set)
 
@@ -1042,7 +1042,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L122322):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeLeadingSorted(input_nodes input_node)
+  document.xpath\libxml2\xmlXPathNodeLeadingSorted(input_nodes input_node)
   ```
 
   **C implementation:** [xpath.c:3471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3471)
@@ -1055,7 +1055,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L122271)
+- [`document.xpath\xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L122271)
 
   add a new xmlNode to an existing NodeSet
 
@@ -1064,7 +1064,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L122271):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetAdd(input_cur input_val)
+  document.xpath\libxml2\xmlXPathNodeSetAdd(input_cur input_val)
   ```
 
   **C implementation:** [xpath.c:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2804)
@@ -1077,7 +1077,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L122357)
+- [`document.xpath\xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L122357)
 
   add a new namespace node to an existing NodeSet
 
@@ -1086,7 +1086,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L122357):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetAddNs(input_cur input_node input_ns)
+  document.xpath\libxml2\xmlXPathNodeSetAddNs(input_cur input_node input_ns)
   ```
 
   **C implementation:** [xpath.c:2761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2761)
@@ -1099,7 +1099,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L122279)
+- [`document.xpath\xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L122279)
 
   add a new xmlNode to an existing NodeSet, optimized version when we are sure the node is not already in the set.
 
@@ -1108,7 +1108,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L122279):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetAddUnique(input_cur input_val)
+  document.xpath\libxml2\xmlXPathNodeSetAddUnique(input_cur input_val)
   ```
 
   **C implementation:** [xpath.c:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2845)
@@ -1121,7 +1121,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L122287)
+- [`document.xpath\xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L122287)
 
   NodeSet handling.
 
@@ -1130,7 +1130,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L122287):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetContains(input_cur input_val)
+  document.xpath\libxml2\xmlXPathNodeSetContains(input_cur input_val)
   ```
 
   <details>
@@ -1150,7 +1150,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L123269)
+- [`document.xpath\xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L123269)
 
   Create a new xmlNodeSet of type double and of value `val`
 
@@ -1159,7 +1159,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L123269):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetCreate(input_val)
+  document.xpath\libxml2\xmlXPathNodeSetCreate(input_val)
   ```
 
   **C implementation:** [xpath.c:2667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2667)
@@ -1172,14 +1172,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L122298)
+- [`document.xpath\xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L122298)
 
   Removes an xmlNode from an existing NodeSet
 
   **Call shape [`xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L122298):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetDel(input_cur input_val)
+  document.xpath\libxml2\xmlXPathNodeSetDel(input_cur input_val)
   ```
 
   **C implementation:** [xpath.c:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3052)
@@ -1192,14 +1192,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L123469)
+- [`document.xpath\xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L123469)
 
   Really internal functions
 
   **Call shape [`xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L123469):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetFreeNs(input_ns)
+  document.xpath\libxml2\xmlXPathNodeSetFreeNs(input_ns)
   ```
 
   <details>
@@ -1221,7 +1221,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L123441)
+- [`document.xpath\xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L123441)
 
   Merges two nodesets, all nodes from `val2` are added to `val1` if `val1` is NULL, a new set is created and copied from `val2`
 
@@ -1230,7 +1230,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L123441):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetMerge(input_val1 input_val2)
+  document.xpath\libxml2\xmlXPathNodeSetMerge(input_val1 input_val2)
   ```
 
   <details>
@@ -1250,14 +1250,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L122257)
+- [`document.xpath\xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L122257)
 
   Removes an entry from an existing NodeSet list.
 
   **Call shape [`xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L122257):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetRemove(input_cur input_val)
+  document.xpath\libxml2\xmlXPathNodeSetRemove(input_cur input_val)
   ```
 
   **C implementation:** [xpath.c:3083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3083)
@@ -1270,14 +1270,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L123428)
+- [`document.xpath\xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L123428)
 
   Sort the node set in document order
 
   **Call shape [`xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L123428):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetSort(input_set)
+  document.xpath\libxml2\xmlXPathNodeSetSort(input_set)
   ```
 
   **C implementation:** [xpath.c:2552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2552)
@@ -1290,7 +1290,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L122332)
+- [`document.xpath\xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L122332)
 
   Implements the EXSLT - Sets trailing() function: node-set set:trailing (node-set, node-set) `nodes` is sorted by document order, then #xmlXPathNodeTrailingSorted is called.
 
@@ -1301,7 +1301,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L122332):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeTrailing(input_nodes input_node)
+  document.xpath\libxml2\xmlXPathNodeTrailing(input_nodes input_node)
   ```
 
   **C implementation:** [xpath.c:3612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3612)
@@ -1314,7 +1314,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L122341)
+- [`document.xpath\xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L122341)
 
   Implements the EXSLT - Sets trailing() function: node-set set:trailing (node-set, node-set)
 
@@ -1325,7 +1325,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L122341):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeTrailingSorted(input_nodes input_node)
+  document.xpath\libxml2\xmlXPathNodeTrailingSorted(input_nodes input_node)
   ```
 
   **C implementation:** [xpath.c:3570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3570)
@@ -1338,7 +1338,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123689)
+- [`document.xpath\xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123689)
 
   Pops a node-set from the stack, handling conversion if needed. Check error with xmlXPathCheckError.
 
@@ -1347,7 +1347,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123689):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopNodeSet(input_ctxt)
+  document.xpath\libxml2\xmlXPathPopNodeSet(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:2123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2123)
@@ -1360,14 +1360,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L123741)
+- [`document.xpath\xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L123741)
 
   Initialize the context to the root of the document
 
   **Call shape [`xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L123741):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRoot(input_ctxt)
+  document.xpath\libxml2\xmlXPathRoot(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:6887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6887)
@@ -1380,7 +1380,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L122388)
+- [`document.xpath\xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L122388)
 
   Sets 'node' as the context node. The node must be in the same document as that associated with the context.
 
@@ -1389,7 +1389,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L122388):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSetContextNode(input_node input_ctx)
+  document.xpath\libxml2\xmlXPathSetContextNode(input_node input_ctx)
   ```
 
   **C implementation:** [xpath.c:12098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-12098)
@@ -1402,7 +1402,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123459)
+- [`document.xpath\xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123459)
 
   Wrap the Nodeset `val` in a new xmlXPathObject
 
@@ -1411,7 +1411,7 @@ A node set stores selection results and supports combination, comparison and tra
   **Call shape [`xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L123459):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapNodeSet(input_val)
+  document.xpath\libxml2\xmlXPathWrapNodeSet(input_val)
   ```
 
   <details>
@@ -1443,7 +1443,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 | `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `val`, `obj`, `doc` | An input scalar or XPath object for value creation, conversion, copying or cleanup. |
 
-- [`document\xpath\xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L122155)
+- [`document.xpath\xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L122155)
 
   Converts a boolean to its number value
 
@@ -1452,7 +1452,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L122155):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastBooleanToNumber(input_val)
+  document.xpath\libxml2\xmlXPathCastBooleanToNumber(input_val)
   ```
 
   **C implementation:** [xpath.c:4507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4507)
@@ -1465,7 +1465,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L122166)
+- [`document.xpath\xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L122166)
 
   Converts a boolean to its string value.
 
@@ -1474,7 +1474,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L122166):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastBooleanToString(input_val)
+  document.xpath\libxml2\xmlXPathCastBooleanToString(input_val)
   ```
 
   **C implementation:** [xpath.c:4354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4354)
@@ -1487,7 +1487,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L122107)
+- [`document.xpath\xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L122107)
 
   Conversion functions to basic types.
 
@@ -1496,7 +1496,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L122107):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNumberToBoolean(input_val)
+  document.xpath\libxml2\xmlXPathCastNumberToBoolean(input_val)
   ```
 
   <details>
@@ -1516,7 +1516,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L122132)
+- [`document.xpath\xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L122132)
 
   Converts a number to its string value.
 
@@ -1525,7 +1525,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L122132):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNumberToString(input_val)
+  document.xpath\libxml2\xmlXPathCastNumberToString(input_val)
   ```
 
   <a id="worked-capi_195a69b43767252b"></a>
@@ -1534,7 +1534,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   Save the address returned by `xmlXPathCastNumberToString` and check it before accessing the data.
 
   ```lm2
-  address :@document\xpath\libxml2\xmlChar document\xpath\libxml2\xmlXPathCastNumberToString(val)
+  address :@document.xpath\libxml2\xmlChar document.xpath\libxml2\xmlXPathCastNumberToString(val)
   hasAddress :int (address != 0)
   ```
 
@@ -1550,7 +1550,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123177)
+- [`document.xpath\xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123177)
 
   Converts a string to its boolean value
 
@@ -1559,7 +1559,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123177):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastStringToBoolean(input_val)
+  document.xpath\libxml2\xmlXPathCastStringToBoolean(input_val)
   ```
 
   **C implementation:** [xpath.c:4630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4630)
@@ -1572,7 +1572,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L123166)
+- [`document.xpath\xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L123166)
 
   Converts a string to its number value
 
@@ -1581,7 +1581,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L123166):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastStringToNumber(input_val)
+  document.xpath\libxml2\xmlXPathCastStringToNumber(input_val)
   ```
 
   **C implementation:** [xpath.c:4520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4520)
@@ -1594,7 +1594,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123583)
+- [`document.xpath\xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123583)
 
   Converts an XPath object to its boolean value
 
@@ -1603,7 +1603,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L123583):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastToBoolean(input_val)
+  document.xpath\libxml2\xmlXPathCastToBoolean(input_val)
   ```
 
   **C implementation:** [xpath.c:4656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4656)
@@ -1616,7 +1616,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L123572)
+- [`document.xpath\xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L123572)
 
   Converts an XPath object to its number value
 
@@ -1625,7 +1625,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L123572):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastToNumber(input_val)
+  document.xpath\libxml2\xmlXPathCastToNumber(input_val)
   ```
 
   **C implementation:** [xpath.c:4586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4586)
@@ -1638,7 +1638,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L123595)
+- [`document.xpath\xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L123595)
 
   Converts an existing object to its string() equivalent
 
@@ -1648,7 +1648,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L123595):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastToString(input_val)
+  document.xpath\libxml2\xmlXPathCastToString(input_val)
   ```
 
   **C implementation:** [xpath.c:4431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4431)
@@ -1661,7 +1661,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L123540)
+- [`document.xpath\xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L123540)
 
   Converts an existing object to its boolean() equivalent
 
@@ -1671,7 +1671,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L123540):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConvertBoolean(input_val)
+  document.xpath\libxml2\xmlXPathConvertBoolean(input_val)
   ```
 
   **C implementation:** [xpath.c:4695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4695)
@@ -1684,7 +1684,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L123547)
+- [`document.xpath\xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L123547)
 
   Converts an existing object to its number() equivalent
 
@@ -1694,7 +1694,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L123547):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConvertNumber(input_val)
+  document.xpath\libxml2\xmlXPathConvertNumber(input_val)
   ```
 
   **C implementation:** [xpath.c:4598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4598)
@@ -1707,7 +1707,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L123554)
+- [`document.xpath\xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L123554)
 
   Converts an existing object to its string() equivalent
 
@@ -1717,7 +1717,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L123554):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConvertString(input_val)
+  document.xpath\libxml2\xmlXPathConvertString(input_val)
   ```
 
   **C implementation:** [xpath.c:4469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4469)
@@ -1730,14 +1730,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L123529)
+- [`document.xpath\xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L123529)
 
   Free up an xmlXPathObject object.
 
   **Call shape [`xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L123529):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeObject(input_obj)
+  document.xpath\libxml2\xmlXPathFreeObject(input_obj)
   ```
 
   **C implementation:** [xpath.c:4231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4231)
@@ -1750,7 +1750,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L122177)
+- [`document.xpath\xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L122177)
 
   Create a new xmlXPathObject of type boolean and of value `val`
 
@@ -1759,7 +1759,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L122177):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewBoolean(input_val)
+  document.xpath\libxml2\xmlXPathNewBoolean(input_val)
   ```
 
   **C implementation:** [xpath.c:4075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4075)
@@ -1772,7 +1772,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L122095)
+- [`document.xpath\xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L122095)
 
   Create a new xmlXPathObject of type string and of value `val`
 
@@ -1781,7 +1781,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L122095):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewCString(input_val)
+  document.xpath\libxml2\xmlXPathNewCString(input_val)
   ```
 
   **C implementation:** [xpath.c:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4142)
@@ -1794,7 +1794,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L123223)
+- [`document.xpath\xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L123223)
 
   Context handling.
 
@@ -1803,7 +1803,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L123223):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewContext(input_doc)
+  document.xpath\libxml2\xmlXPathNewContext(input_doc)
   ```
 
   <details>
@@ -1823,7 +1823,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L122143)
+- [`document.xpath\xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L122143)
 
   Create a new xmlXPathObject of type double and of value `val`
 
@@ -1832,7 +1832,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L122143):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewFloat(input_val)
+  document.xpath\libxml2\xmlXPathNewFloat(input_val)
   ```
 
   **C implementation:** [xpath.c:4056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4056)
@@ -1845,7 +1845,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L123188)
+- [`document.xpath\xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L123188)
 
   Create a new xmlXPathObject of type string and of value `val`
 
@@ -1854,7 +1854,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L123188):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewString(input_val)
+  document.xpath\libxml2\xmlXPathNewString(input_val)
   ```
 
   **C implementation:** [xpath.c:4094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4094)
@@ -1867,7 +1867,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L123287)
+- [`document.xpath\xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L123287)
 
   Create a new xmlXPathObject of type Value Tree (XSLT) and initialize it with the tree root `val`
 
@@ -1876,7 +1876,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L123287):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewValueTree(input_val)
+  document.xpath\libxml2\xmlXPathNewValueTree(input_val)
   ```
 
   **C implementation:** [xpath.c:3217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3217)
@@ -1889,7 +1889,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L123561)
+- [`document.xpath\xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L123561)
 
   allocate a new copy of a given object
 
@@ -1898,7 +1898,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L123561):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathObjectCopy(input_val)
+  document.xpath\libxml2\xmlXPathObjectCopy(input_val)
   ```
 
   **C implementation:** [xpath.c:4183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4183)
@@ -1911,7 +1911,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L123121)
+- [`document.xpath\xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L123121)
 
   Wraps a string into an XPath object.
 
@@ -1920,7 +1920,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L123121):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapCString(input_val)
+  document.xpath\libxml2\xmlXPathWrapCString(input_val)
   ```
 
   **C implementation:** [xpath.c:4153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4153)
@@ -1933,7 +1933,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L123109)
+- [`document.xpath\xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L123109)
 
   Wraps the `val` data into an XPath object.
 
@@ -1942,7 +1942,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L123109):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapExternal(input_val)
+  document.xpath\libxml2\xmlXPathWrapExternal(input_val)
   ```
 
   **C implementation:** [xpath.c:4164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4164)
@@ -1955,7 +1955,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L123200)
+- [`document.xpath\xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L123200)
 
   Wraps the `val` string into an XPath object.
 
@@ -1964,7 +1964,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L123200):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapString(input_val)
+  document.xpath\libxml2\xmlXPathWrapString(input_val)
   ```
 
   <details>
@@ -1991,14 +1991,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 | `ctxt` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `ctxt`, `nargs` | The XPath evaluation context and built-in function argument count. Actual values are taken from that context’s stack. |
 
-- [`document\xpath\xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L122712)
+- [`document.xpath\xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L122712)
 
   Implement the concat() XPath function string concat(string, string, string*) The concat function returns the concatenation of its arguments.
 
   **Call shape [`xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L122712):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConcatFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathConcatFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7388)
@@ -2011,14 +2011,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L122720)
+- [`document.xpath\xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L122720)
 
   Implement the contains() XPath function boolean contains(string, string) The contains function returns true if the first argument string contains the second argument string, and otherwise returns false.
 
   **Call shape [`xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L122720):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathContainsFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathContainsFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7434)
@@ -2031,14 +2031,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L122798)
+- [`document.xpath\xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L122798)
 
   Implement the normalize-space() XPath function string normalize-space(string?) The normalize-space function returns the argument string with white space normalized by stripping leading and trailing whitespace and replacing sequences of whitespace characters by a single space. Whitespace characters are the same allowed by the S production in XML. If the argument is omitted, it defaults to the context node converted to a string, in other words the value of the context node.
 
   **Call shape [`xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L122798):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNormalizeFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathNormalizeFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7697)
@@ -2051,7 +2051,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L123678)
+- [`document.xpath\xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L123678)
 
   Pops a string from the stack, handling conversion if needed. Check error with xmlXPathCheckError.
 
@@ -2060,7 +2060,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L123678):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopString(input_ctxt)
+  document.xpath\libxml2\xmlXPathPopString(input_ctxt)
   ```
 
   <a id="worked-capi_81f9709d689c93e5"></a>
@@ -2069,7 +2069,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   Save the address returned by `xmlXPathPopString` and check it before accessing the data.
 
   ```lm2
-  address :@document\xpath\libxml2\xmlChar document\xpath\libxml2\xmlXPathPopString(ctxt)
+  address :@document.xpath\libxml2\xmlChar document.xpath\libxml2\xmlXPathPopString(ctxt)
   hasAddress :int (address != 0)
   ```
 
@@ -2085,14 +2085,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L122839)
+- [`document.xpath\xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L122839)
 
   Implement the starts-with() XPath function boolean starts-with(string, string) The starts-with function returns true if the first argument string starts with the second argument string, and otherwise returns false.
 
   **Call shape [`xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L122839):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStartsWithFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathStartsWithFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7467)
@@ -2105,14 +2105,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L122849)
+- [`document.xpath\xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L122849)
 
   Implement the string() XPath function string string(object?) The string function converts an object to a string as follows: - A node-set is converted to a string by returning the value of the node in the node-set that is first in document order.
 
   **Call shape [`xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L122849):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStringFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathStringFunction(input_ctxt input_nargs)
   ```
 
   <details>
@@ -2139,14 +2139,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L122858)
+- [`document.xpath\xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L122858)
 
   Implement the string-length() XPath function number string-length(string?) The string-length returns the number of characters in the string (see [3.6 Strings]). If the argument is omitted, it defaults to the context node converted to a string, in other words the value of the context node.
 
   **Call shape [`xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L122858):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStringLengthFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathStringLengthFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7350)
@@ -2159,14 +2159,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L122868)
+- [`document.xpath\xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L122868)
 
   Implement the substring-after() XPath function string substring-after(string, string) The substring-after function returns the substring of the first argument string that follows the first occurrence of the second argument string in the first argument string, or the empty string if the first argument string does not contain the second argument string. For example, substring-after("1999/04/01","/") returns 04/01, and substring-after("1999/04/01","19") returns 99/04/01.
 
   **Call shape [`xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L122868):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubstringAfterFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathSubstringAfterFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7652)
@@ -2179,14 +2179,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L122878)
+- [`document.xpath\xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L122878)
 
   Implement the substring-before() XPath function string substring-before(string, string) The substring-before function returns the substring of the first argument string that precedes the first occurrence of the second argument string in the first argument string, or the empty string if the first argument string does not contain the second argument string. For example, substring-before("1999/04/01","/") returns 1999.
 
   **Call shape [`xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L122878):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubstringBeforeFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathSubstringBeforeFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7607)
@@ -2199,14 +2199,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L122888)
+- [`document.xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L122888)
 
   Implement the substring() XPath function string substring(string, number, number?) The substring function returns the substring of the first argument starting at the position specified in the second argument with length specified in the third argument. For example, substring("12345",2,3) returns "234". If the third argument is not specified, it returns the substring starting at the position specified in the second argument and continuing to the end of the string.
 
   **Call shape [`xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L122888):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubstringFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathSubstringFunction(input_ctxt input_nargs)
   ```
 
   <details>
@@ -2230,14 +2230,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L122905)
+- [`document.xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L122905)
 
   Implement the translate() XPath function string translate(string, string, string) The translate function returns the first argument string with occurrences of characters in the second argument string replaced by the character at the corresponding position in the third argument string. For example, translate("bar","abc","ABC") returns the string BAr.
 
   **Call shape [`xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L122905):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTranslateFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathTranslateFunction(input_ctxt input_nargs)
   ```
 
   <details>
@@ -2269,14 +2269,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 | `ctxt`, `nargs` | The XPath evaluation context and built-in function argument count. Actual values are taken from that context’s stack. |
 | `name`, `f`, `ns_uri`, `funcCtxt`, `output`, `depth` | A namespace-qualified function/variable name and its value or callback. Prefix registers a namespace, options configures the context, and output/depth controls diagnostic output. |
 
-- [`document\xpath\xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L122696)
+- [`document.xpath\xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L122696)
 
   Implement the boolean() XPath function boolean boolean(object) The boolean function converts its argument to a boolean as follows: - a number is true if and only if it is neither positive or negative zero nor NaN - a node-set is true if and only if it is non-empty - a string is true if and only if its length is non-zero
 
   **Call shape [`xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L122696):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathBooleanFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathBooleanFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7863)
@@ -2289,14 +2289,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L122704)
+- [`document.xpath\xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L122704)
 
   Implement the ceiling() XPath function number ceiling(number) The ceiling function returns the smallest (closest to negative infinity) number that is not less than the argument and that is an integer.
 
   **Call shape [`xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L122704):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCeilingFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathCeilingFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:8079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8079)
@@ -2309,14 +2309,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L122727)
+- [`document.xpath\xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L122727)
 
   Implement the count() XPath function number count(node-set)
 
   **Call shape [`xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L122727):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCountFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathCountFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:6950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6950)
@@ -2329,14 +2329,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L122205)
+- [`document.xpath\xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L122205)
 
   Dump the content of the object for debugging purposes
 
   **Call shape [`xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L122205):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDebugDumpObject(input_output input_cur input_depth)
+  document.xpath\libxml2\xmlXPathDebugDumpObject(input_output input_cur input_depth)
   ```
 
   **C implementation:** [xpath.c:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-1226)
@@ -2349,14 +2349,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L122734)
+- [`document.xpath\xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L122734)
 
   Implement the false() XPath function boolean false()
 
   **Call shape [`xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L122734):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFalseFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathFalseFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7916)
@@ -2369,14 +2369,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L122742)
+- [`document.xpath\xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L122742)
 
   Implement the floor() XPath function number floor(number) The floor function returns the largest (closest to positive infinity) number that is not greater than the argument and that is an integer.
 
   **Call shape [`xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L122742):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFloorFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathFloorFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:8061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8061)
@@ -2389,7 +2389,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L122459)
+- [`document.xpath\xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L122459)
 
   Search in the Function array of the context for the given function.
 
@@ -2398,7 +2398,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L122459):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFunctionLookup(input_ctxt input_name)
+  document.xpath\libxml2\xmlXPathFunctionLookup(input_ctxt input_name)
   ```
 
   **C implementation:** [xpath.c:3743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3743)
@@ -2411,7 +2411,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L122515)
+- [`document.xpath\xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L122515)
 
   Search in the Function array of the context for the given function.
 
@@ -2420,7 +2420,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L122515):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFunctionLookupNS(input_ctxt input_name input_ns_uri)
+  document.xpath\libxml2\xmlXPathFunctionLookupNS(input_ctxt input_name input_ns_uri)
   ```
 
   **C implementation:** [xpath.c:3757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3757)
@@ -2433,14 +2433,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L122752)
+- [`document.xpath\xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L122752)
 
   Implement the id() XPath function node-set id(object) The id function selects elements by their unique ID (see [5.2.1 Unique IDs]). When the argument to id is of type node-set, then the result is the union of the result of applying id to the string value of each of the nodes in the argument node-set.
 
   **Call shape [`xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L122752):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIdFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathIdFunction(input_ctxt input_nargs)
   ```
 
   <details>
@@ -2462,14 +2462,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L122762)
+- [`document.xpath\xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L122762)
 
   Implement the lang() XPath function boolean lang(string) The lang function returns true or false depending on whether the language of the context node as specified by xml:lang attributes is the same as or is a sublanguage of the language specified by the argument string. The language of the context node is determined by the value of the xml:lang attribute on the context node, or, if the context node has no xml:lang attribute, by the value of the xml:lang attribute on the nearest ancestor of the context node that has an xml:lang attribute. If there is no such attribute, then lang returns false.
 
   **Call shape [`xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L122762):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLangFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathLangFunction(input_ctxt input_nargs)
   ```
 
   <details>
@@ -2491,14 +2491,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L122769)
+- [`document.xpath\xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L122769)
 
   The official core of XPath functions.
 
   **Call shape [`xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L122769):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLastFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathLastFunction(input_ctxt input_nargs)
   ```
 
   <details>
@@ -2520,14 +2520,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L122779)
+- [`document.xpath\xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L122779)
 
   Implement the local-name() XPath function string local-name(node-set?) The local-name function returns a string containing the local part of the name of the node in the argument node-set that is first in document order. If the node-set is empty or the first node has no name, an empty string is returned. If the argument is omitted it defaults to the context node.
 
   **Call shape [`xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L122779):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLocalNameFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathLocalNameFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7108)
@@ -2540,14 +2540,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L122788)
+- [`document.xpath\xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L122788)
 
   Implement the namespace-uri() XPath function string namespace-uri(node-set?) The namespace-uri function returns a string containing the namespace URI of the expanded name of the node in the argument node-set that is first in document order. If the node-set is empty, the first node has no name, or the expanded name has no namespace URI, an empty string is returned. If the argument is omitted it defaults to the context node.
 
   **Call shape [`xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L122788):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNamespaceURIFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathNamespaceURIFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7164)
@@ -2560,14 +2560,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L122806)
+- [`document.xpath\xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L122806)
 
   Implement the not() XPath function boolean not(boolean) The not function returns true if its argument is false, and false otherwise.
 
   **Call shape [`xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L122806):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNotFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathNotFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7888)
@@ -2580,14 +2580,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L122813)
+- [`document.xpath\xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L122813)
 
   Implement the number() XPath function number number(object?)
 
   **Call shape [`xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L122813):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNumberFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathNumberFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7987)
@@ -2600,7 +2600,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L123642)
+- [`document.xpath\xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L123642)
 
   Get the context node of an XPath context.
 
@@ -2611,7 +2611,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L123642):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopBoolean(input_ctxt)
+  document.xpath\libxml2\xmlXPathPopBoolean(input_ctxt)
   ```
 
   <details>
@@ -2632,7 +2632,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L123653)
+- [`document.xpath\xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L123653)
 
   Pops an external object from the stack, handling conversion if needed. Check error with xmlXPathCheckError.
 
@@ -2641,7 +2641,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L123653):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopExternal(input_ctxt)
+  document.xpath\libxml2\xmlXPathPopExternal(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2151)
@@ -2654,7 +2654,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L123617)
+- [`document.xpath\xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L123617)
 
   Pops a number from the stack, handling conversion if needed. Check error with xmlXPathCheckError.
 
@@ -2663,7 +2663,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L123617):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopNumber(input_ctxt)
+  document.xpath\libxml2\xmlXPathPopNumber(input_ctxt)
   ```
 
   <a id="worked-capi_52e00a71d1694920"></a>
@@ -2673,7 +2673,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   ```lm2
   double:
-      observed := document\xpath\libxml2\xmlXPathPopNumber(ctxt)
+      observed := document.xpath\libxml2\xmlXPathPopNumber(ctxt)
       difference := observed - reference
   ```
 
@@ -2689,14 +2689,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L122822)
+- [`document.xpath\xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L122822)
 
   Implement the position() XPath function number position() The position function returns the position of the context node in the context node list. The first position is 1, and so the last position will be equal to last().
 
   **Call shape [`xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L122822):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPositionFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathPositionFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:6932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6932)
@@ -2709,12 +2709,12 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L123495)
+- [`document.xpath\xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L123495)
 
   **Call shape [`xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L123495):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterAllFunctions(input_ctxt)
+  document.xpath\libxml2\xmlXPathRegisterAllFunctions(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:12149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-12149)
@@ -2727,7 +2727,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L122595)
+- [`document.xpath\xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L122595)
 
   Register a new function. If `f` is NULL it unregisters the function
 
@@ -2736,7 +2736,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L122595):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterFunc(input_ctxt input_name input_f)
+  document.xpath\libxml2\xmlXPathRegisterFunc(input_ctxt input_name input_f)
   ```
 
   **C implementation:** [xpath.c:3674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3674)
@@ -2749,14 +2749,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L122641)
+- [`document.xpath\xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L122641)
 
   Function Lookup forwarding.
 
   **Call shape [`xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L122641):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterFuncLookup(input_ctxt input_f input_funcCtxt)
+  document.xpath\libxml2\xmlXPathRegisterFuncLookup(input_ctxt input_f input_funcCtxt)
   ```
 
   <details>
@@ -2776,7 +2776,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L122563)
+- [`document.xpath\xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L122563)
 
   Register a new function. If `f` is NULL it unregisters the function
 
@@ -2785,7 +2785,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L122563):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterFuncNS(input_ctxt input_name input_ns_uri input_f)
+  document.xpath\libxml2\xmlXPathRegisterFuncNS(input_ctxt input_name input_ns_uri input_f)
   ```
 
   **C implementation:** [xpath.c:3689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3689)
@@ -2798,14 +2798,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L123501)
+- [`document.xpath\xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L123501)
 
   Cleanup the XPath context data associated to registered functions
 
   **Call shape [`xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L123501):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisteredFuncsCleanup(input_ctxt)
+  document.xpath\libxml2\xmlXPathRegisteredFuncsCleanup(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:3807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3807)
@@ -2818,14 +2818,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L122831)
+- [`document.xpath\xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L122831)
 
   Implement the round() XPath function number round(number) The round function returns the number that is closest to the argument and that is an integer. If there are two such numbers, then the one that is closest to positive infinity is returned.
 
   **Call shape [`xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L122831):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRoundFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathRoundFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:8103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8103)
@@ -2838,14 +2838,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L122896)
+- [`document.xpath\xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L122896)
 
   Implement the sum() XPath function number sum(node-set) The sum function returns the sum of the values of the nodes in the argument node-set.
 
   **Call shape [`xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L122896):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSumFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathSumFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:8029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8029)
@@ -2858,14 +2858,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L122912)
+- [`document.xpath\xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L122912)
 
   Implement the true() XPath function boolean true()
 
   **Call shape [`xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L122912):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTrueFunction(input_ctxt input_nargs)
+  document.xpath\libxml2\xmlXPathTrueFunction(input_ctxt input_nargs)
   ```
 
   **C implementation:** [xpath.c:7903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7903)
@@ -2878,7 +2878,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L123700)
+- [`document.xpath\xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L123700)
 
   Pops the top XPath object from the value stack
 
@@ -2887,7 +2887,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   **Call shape [`xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L123700):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathValuePop(input_ctxt)
+  document.xpath\libxml2\xmlXPathValuePop(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-1978)
@@ -2910,14 +2910,14 @@ A context holds the current node, namespaces, variables and available functions.
 | `ctxt`, `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `name`, `value`, `ns_uri`, `prefix`, `f`, `data`, `handler`, `error` | A namespace-qualified function/variable name and its value or callback. Prefix registers a namespace, options configures the context, and output/depth controls diagnostic output. |
 
-- [`document\xpath\xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L123710)
+- [`document.xpath\xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L123710)
 
   Implement the add operation on XPath objects: The numeric operators convert their operands to numbers as if by calling the number function.
 
   **Call shape [`xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L123710):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathAddValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathAddValues(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:5991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-5991)
@@ -2930,7 +2930,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L122928)
+- [`document.xpath\xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L122928)
 
   Implement the compare operation on XPath objects: `arg1` < `arg2` (1, 1, ... `arg1` <= `arg2` (1, 0, ... `arg1` > `arg2` (0, 1, ... `arg1` >= `arg2` (0, 0, ...
 
@@ -2939,7 +2939,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L122928):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompareValues(input_ctxt input_inf input_strict)
+  document.xpath\libxml2\xmlXPathCompareValues(input_ctxt input_inf input_strict)
   ```
 
   <details>
@@ -2967,7 +2967,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L122432)
+- [`document.xpath\xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L122432)
 
   Creates/frees an object cache on the XPath context. If activates XPath objects (xmlXPathObject) will be cached internally to be reused.
 
@@ -2976,7 +2976,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L122432):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathContextSetCache(input_ctxt input_active input_value input_options)
+  document.xpath\libxml2\xmlXPathContextSetCache(input_ctxt input_active input_value input_options)
   ```
 
   <details>
@@ -3001,14 +3001,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L122191)
+- [`document.xpath\xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L122191)
 
   Dumps the tree of the compiled XPath expression.
 
   **Call shape [`xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L122191):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDebugDumpCompExpr(input_output input_comp input_depth)
+  document.xpath\libxml2\xmlXPathDebugDumpCompExpr(input_output input_comp input_depth)
   ```
 
   **C implementation:** [xpath.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-1474)
@@ -3021,7 +3021,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L123319)
+- [`document.xpath\xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L123319)
 
   Implements the EXSLT - Sets difference() function: node-set set:difference (node-set, node-set)
 
@@ -3031,7 +3031,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L123319):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDifference(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathDifference(input_nodes1 input_nodes2)
   ```
 
   **C implementation:** [xpath.c:3303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3303)
@@ -3044,7 +3044,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L123300)
+- [`document.xpath\xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L123300)
 
   Implements the EXSLT - Sets distinct() function: node-set set:distinct (node-set) `nodes` is sorted by document order, then exslSetsDistinctSorted is called with the sorted node-set
 
@@ -3054,7 +3054,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L123300):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDistinct(input_nodes)
+  document.xpath\libxml2\xmlXPathDistinct(input_nodes)
   ```
 
   **C implementation:** [xpath.c:3425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3425)
@@ -3067,7 +3067,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L123307)
+- [`document.xpath\xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L123307)
 
   Implements the EXSLT - Sets distinct() function: node-set set:distinct (node-set)
 
@@ -3077,7 +3077,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L123307):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDistinctSorted(input_nodes)
+  document.xpath\libxml2\xmlXPathDistinctSorted(input_nodes)
   ```
 
   **C implementation:** [xpath.c:3376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3376)
@@ -3090,12 +3090,12 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L123715)
+- [`document.xpath\xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L123715)
 
   **Call shape [`xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L123715):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDivValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathDivValues(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:6058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6058)
@@ -3108,7 +3108,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L123628)
+- [`document.xpath\xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L123628)
 
   Implement the equal operation on XPath objects content: `arg1` == `arg2`
 
@@ -3117,7 +3117,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L123628):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEqualValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathEqualValues(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:5702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-5702)
@@ -3130,14 +3130,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L122683)
+- [`document.xpath\xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L122683)
 
   Handle an XPath error
 
   **Call shape [`xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L122683):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathErr(input_ctxt input_error)
+  document.xpath\libxml2\xmlXPathErr(input_ctxt input_error)
   ```
 
   **C implementation:** [xpath.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-777)
@@ -3150,14 +3150,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L123479)
+- [`document.xpath\xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L123479)
 
   Free up the memory allocated by `comp`
 
   **Call shape [`xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L123479):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeCompExpr(input_comp)
+  document.xpath\libxml2\xmlXPathFreeCompExpr(input_comp)
   ```
 
   **C implementation:** [xpath.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-970)
@@ -3170,14 +3170,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L123489)
+- [`document.xpath\xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L123489)
 
   Free up an xmlXPathContext
 
   **Call shape [`xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L123489):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeContext(input_ctxt)
+  document.xpath\libxml2\xmlXPathFreeContext(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:4762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4762)
@@ -3190,12 +3190,12 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L123097)
+- [`document.xpath\xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L123097)
 
   **Call shape [`xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L123097):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathInit()
+  document.xpath\libxml2\xmlXPathInit()
   ```
 
   <details>
@@ -3215,7 +3215,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L123327)
+- [`document.xpath\xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L123327)
 
   Implements the EXSLT - Sets intersection() function: node-set set:intersection (node-set, node-set)
 
@@ -3225,7 +3225,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L123327):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIntersection(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathIntersection(input_nodes1 input_nodes2)
   ```
 
   **C implementation:** [xpath.c:3341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3341)
@@ -3238,7 +3238,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L122114)
+- [`document.xpath\xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L122114)
 
   Checks whether a double is an infinity.
 
@@ -3247,7 +3247,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L122114):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIsInf(input_val)
+  document.xpath\libxml2\xmlXPathIsInf(input_val)
   ```
 
   <a id="worked-capi_650358de62fd89d5"></a>
@@ -3256,7 +3256,7 @@ A context holds the current node, namespaces, variables and available functions.
   Record the answer from `xmlXPathIsInf` and count true results.
 
   ```lm2
-  int: matches := 0, flag := document\xpath\libxml2\xmlXPathIsInf(val)
+  int: matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)
   if: flag
       matches += 1
   ```
@@ -3273,7 +3273,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L122121)
+- [`document.xpath\xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L122121)
 
   Checks whether a double is a NaN.
 
@@ -3282,7 +3282,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L122121):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIsNaN(input_val)
+  document.xpath\libxml2\xmlXPathIsNaN(input_val)
   ```
 
   **C implementation:** [xpath.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-250)
@@ -3295,7 +3295,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L123337)
+- [`document.xpath\xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L123337)
 
   Implements the EXSLT - Sets leading() function: node-set set:leading (node-set, node-set) `nodes1` and `nodes2` are sorted by document order, then exslSetsLeadingSorted is called.
 
@@ -3306,7 +3306,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L123337):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLeading(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathLeading(input_nodes1 input_nodes2)
   ```
 
   **C implementation:** [xpath.c:3548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3548)
@@ -3319,7 +3319,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L123346)
+- [`document.xpath\xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L123346)
 
   Implements the EXSLT - Sets leading() function: node-set set:leading (node-set, node-set)
 
@@ -3330,7 +3330,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L123346):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLeadingSorted(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathLeadingSorted(input_nodes1 input_nodes2)
   ```
 
   **C implementation:** [xpath.c:3528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3528)
@@ -3343,14 +3343,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L123728)
+- [`document.xpath\xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L123728)
 
   Implement the mod operation on XPath objects: `arg1` / `arg2` The numeric operators convert their operands to numbers as if by calling the number function.
 
   **Call shape [`xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L123728):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathModValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathModValues(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:6080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6080)
@@ -3363,14 +3363,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L123735)
+- [`document.xpath\xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L123735)
 
   Implement the multiply operation on XPath objects: The numeric operators convert their operands to numbers as if by calling the number function.
 
   **Call shape [`xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L123735):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathMultValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathMultValues(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:6035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6035)
@@ -3383,7 +3383,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L123635)
+- [`document.xpath\xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L123635)
 
   Implement the equal operation on XPath objects content: `arg1` == `arg2`
 
@@ -3392,7 +3392,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L123635):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNotEqualValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathNotEqualValues(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:5775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-5775)
@@ -3405,7 +3405,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L122473)
+- [`document.xpath\xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L122473)
 
   Search in the namespace declaration array of the context for the given namespace name associated to the given prefix
 
@@ -3414,7 +3414,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L122473):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNsLookup(input_ctxt input_prefix)
+  document.xpath\libxml2\xmlXPathNsLookup(input_ctxt input_prefix)
   ```
 
   **C implementation:** [xpath.c:4005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4005)
@@ -3427,7 +3427,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L123212)
+- [`document.xpath\xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L123212)
 
   Evaluation functions.
 
@@ -3437,7 +3437,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L123212):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathOrderDocElems(input_doc)
+  document.xpath\libxml2\xmlXPathOrderDocElems(input_doc)
   ```
 
   <details>
@@ -3461,7 +3461,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L122529)
+- [`document.xpath\xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L122529)
 
   Extending a context.
 
@@ -3470,7 +3470,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L122529):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterNs(input_ctxt input_prefix input_ns_uri)
+  document.xpath\libxml2\xmlXPathRegisterNs(input_ctxt input_prefix input_ns_uri)
   ```
 
   <details>
@@ -3491,7 +3491,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L122579)
+- [`document.xpath\xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L122579)
 
   Register a new variable value. If `value` is NULL it unregisters the variable
 
@@ -3500,7 +3500,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L122579):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterVariable(input_ctxt input_name input_value)
+  document.xpath\libxml2\xmlXPathRegisterVariable(input_ctxt input_name input_value)
   ```
 
   **C implementation:** [xpath.c:3831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3831)
@@ -3513,14 +3513,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L122655)
+- [`document.xpath\xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L122655)
 
   Variable Lookup forwarding.
 
   **Call shape [`xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L122655):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterVariableLookup(input_ctxt input_f input_data)
+  document.xpath\libxml2\xmlXPathRegisterVariableLookup(input_ctxt input_f input_data)
   ```
 
   <details>
@@ -3540,7 +3540,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L122546)
+- [`document.xpath\xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L122546)
 
   Register a new variable value. If `value` is NULL it unregisters the variable
 
@@ -3549,7 +3549,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L122546):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterVariableNS(input_ctxt input_name input_ns_uri input_value)
+  document.xpath\libxml2\xmlXPathRegisterVariableNS(input_ctxt input_name input_ns_uri input_value)
   ```
 
   **C implementation:** [xpath.c:3847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3847)
@@ -3562,14 +3562,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L123507)
+- [`document.xpath\xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L123507)
 
   Cleanup the XPath context data associated to registered variables
 
   **Call shape [`xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L123507):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisteredNsCleanup(input_ctxt)
+  document.xpath\libxml2\xmlXPathRegisteredNsCleanup(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:4033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4033)
@@ -3582,14 +3582,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L123513)
+- [`document.xpath\xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L123513)
 
   Cleanup the XPath context data associated to registered variables
 
   **Call shape [`xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L123513):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisteredVariablesCleanup(input_ctxt)
+  document.xpath\libxml2\xmlXPathRegisteredVariablesCleanup(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:3942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3942)
@@ -3602,14 +3602,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L122627)
+- [`document.xpath\xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L122627)
 
   Register a callback function that will be called on errors and warnings. If handler is NULL, the error handler will be deactivated.
 
   **Call shape [`xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L122627):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSetErrorHandler(input_ctxt input_handler input_context)
+  document.xpath\libxml2\xmlXPathSetErrorHandler(input_ctxt input_handler input_context)
   ```
 
   <details>
@@ -3629,14 +3629,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L123748)
+- [`document.xpath\xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L123748)
 
   Implement the subtraction operation on XPath objects: The numeric operators convert their operands to numbers as if by calling the number function.
 
   **Call shape [`xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L123748):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubValues(input_ctxt)
+  document.xpath\libxml2\xmlXPathSubValues(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:6013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6013)
@@ -3649,7 +3649,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L123356)
+- [`document.xpath\xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L123356)
 
   Implements the EXSLT - Sets trailing() function: node-set set:trailing (node-set, node-set) `nodes1` and `nodes2` are sorted by document order, then #xmlXPathTrailingSorted is called.
 
@@ -3660,7 +3660,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L123356):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTrailing(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathTrailing(input_nodes1 input_nodes2)
   ```
 
   **C implementation:** [xpath.c:3648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3648)
@@ -3673,7 +3673,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L123365)
+- [`document.xpath\xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L123365)
 
   Implements the EXSLT - Sets trailing() function: node-set set:trailing (node-set, node-set)
 
@@ -3684,7 +3684,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L123365):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTrailingSorted(input_nodes1 input_nodes2)
+  document.xpath\libxml2\xmlXPathTrailingSorted(input_nodes1 input_nodes2)
   ```
 
   **C implementation:** [xpath.c:3628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3628)
@@ -3697,14 +3697,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L123755)
+- [`document.xpath\xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L123755)
 
   Implement the unary - operation on an XPath object The numeric operators convert their operands to numbers as if by calling the number function.
 
   **Call shape [`xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L123755):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathValueFlipSign(input_ctxt)
+  document.xpath\libxml2\xmlXPathValueFlipSign(input_ctxt)
   ```
 
   **C implementation:** [xpath.c:5976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-5976)
@@ -3717,7 +3717,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L123088)
+- [`document.xpath\xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L123088)
 
   Pushes a new XPath object on top of the value stack. If value is NULL, a memory error is recorded in the parser context.
 
@@ -3726,7 +3726,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L123088):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathValuePush(input_ctxt input_value)
+  document.xpath\libxml2\xmlXPathValuePush(input_ctxt input_value)
   ```
 
   <details>
@@ -3746,7 +3746,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L122446)
+- [`document.xpath\xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L122446)
 
   Search in the Variable array of the context for the given variable value.
 
@@ -3755,7 +3755,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L122446):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathVariableLookup(input_ctxt input_name)
+  document.xpath\libxml2\xmlXPathVariableLookup(input_ctxt input_name)
   ```
 
   **C implementation:** [xpath.c:3891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3891)
@@ -3768,7 +3768,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L122501)
+- [`document.xpath\xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L122501)
 
   Search in the Variable array of the context for the given variable value.
 
@@ -3777,7 +3777,7 @@ A context holds the current node, namespaces, variables and available functions.
   **Call shape [`xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L122501):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathVariableLookupNS(input_ctxt input_name input_ns_uri)
+  document.xpath\libxml2\xmlXPathVariableLookupNS(input_ctxt input_name input_ns_uri)
   ```
 
   **C implementation:** [xpath.c:3915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3915)
@@ -3790,14 +3790,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xpath\xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L122671)
+- [`document.xpath\xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L122671)
 
   Error reporting.
 
   **Call shape [`xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L122671):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPatherror(input_ctxt input_file input_line input_no)
+  document.xpath\libxml2\xmlXPatherror(input_ctxt input_file input_line input_no)
   ```
 
   **C implementation:** [xpath.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-790)

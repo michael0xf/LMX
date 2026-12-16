@@ -36,8 +36,8 @@ C99Help_systems_libvterm:
     ---
     Fixture:
         entry :[]char "capi_1c04d5e5b12cc7e6"
-        adapter :[]char "ui\\terminal\\vterm_input_write"
-        call :[]char "ui\\terminal\\vterm_input_write"
+        adapter :[]char "ui.terminal\\vterm_input_write"
+        call :[]char "ui.terminal\\vterm_input_write"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "vt"
@@ -51,17 +51,17 @@ C99Help_systems_libvterm:
             valueNotation :[]char "3"
     ---
     Contracts:
-        ObserveCursorRow :: (input0 :@ui\terminal\libvterm\VTerm; const: input1 :@char; size_t: input2 nativeResult; return: int)
-        ObserveCursorCol :: (input0 :@ui\terminal\libvterm\VTerm; const: input1 :@char; size_t: input2 nativeResult; return: int)
+        ObserveCursorRow :: (input0 :@ui.terminal\libvterm\VTerm; const: input1 :@char; size_t: input2 nativeResult; return: int)
+        ObserveCursorCol :: (input0 :@ui.terminal\libvterm\VTerm; const: input1 :@char; size_t: input2 nativeResult; return: int)
     ---
     Examples:
         usage:
-            vt :@ui\terminal\libvterm\VTerm
+            vt :@ui.terminal\libvterm\VTerm
             const: bytes :@char
             len :size_t
             return: size_t
             run:
-                return: ui\terminal\vterm_input_write(vt bytes len)
+                return: ui.terminal\vterm_input_write(vt bytes len)
     ---
     Tests:
         file :[]char "systems_libvterm.help.lm2"
@@ -81,7 +81,7 @@ C99Help_systems_libvterm:
             resultType :[]char "int"
             expected :[]char "3"
         behavior:
-            vt :@ui\terminal\libvterm\VTerm
+            vt :@ui.terminal\libvterm\VTerm
             const: bytes :@char
             len :size_t
             observeCursorRow :@C99Help_systems_libvterm\Contracts\ObserveCursorRow
@@ -91,7 +91,7 @@ C99Help_systems_libvterm:
                 throws: copy(@(observeCursorRow\throws)) copy(@(observeCursorCol\throws))
                 savedCursorRow :@C99Help_systems_libvterm\Contracts\ObserveCursorRow observeCursorRow
                 savedCursorCol :@C99Help_systems_libvterm\Contracts\ObserveCursorCol observeCursorCol
-                input00_00 :@ui\terminal\libvterm\VTerm vt
+                input00_00 :@ui.terminal\libvterm\VTerm vt
                 const: input00_01 :@char bytes
                 size_t:
                     input00_02 := len

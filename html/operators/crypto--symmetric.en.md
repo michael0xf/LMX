@@ -37,7 +37,7 @@ Variants differ in nonce and counter representation; HChaCha20 derives a subkey.
 
 For a new message, use a new nonce with the same key. Monocypher continues from the returned ctr; to match a single call, all intermediate chunks must be multiples of 64 bytes. These stream functions encrypt without a MAC.
 
-- [`crypto\crypto_chacha20_djb`](../../docs/core_catalog/bindings/crypto.lm2#L26011)
+- [`crypto.crypto_chacha20_djb`](../../docs/core_catalog/bindings/crypto.lm2#L26011)
 
   ChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 8-byte nonce and a 64-bit block counter. A null plain_text requests the raw stream.
 
@@ -46,7 +46,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   **Call shape [`crypto_chacha20_djb`](../../docs/core_catalog/bindings/crypto.lm2#L26011):**
 
   ```lm2
-  crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
+  crypto.monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
   <details>
@@ -66,7 +66,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_chacha20_h`](../../docs/core_catalog/bindings/crypto.lm2#L26309)
+- [`crypto.crypto_chacha20_h`](../../docs/core_catalog/bindings/crypto.lm2#L26309)
 
   HChaCha20 derives a 32-byte output from a 32-byte key and 16-byte input. The XChaCha20 implementation uses it to obtain its subkey before calling ChaCha20.
 
@@ -75,7 +75,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   **Call shape [`crypto_chacha20_h`](../../docs/core_catalog/bindings/crypto.lm2#L26309):**
 
   ```lm2
-  crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
+  crypto.monocypher\crypto_chacha20_h(input_out input_key input_in)
   ```
 
   <details>
@@ -95,7 +95,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25985)
+- [`crypto.crypto_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25985)
 
   ChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 12-byte nonce and a 32-bit block counter. A null plain_text requests the raw stream.
 
@@ -104,7 +104,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   **Call shape [`crypto_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25985):**
 
   ```lm2
-  crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
+  crypto.monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
   <details>
@@ -124,7 +124,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_chacha20_x`](../../docs/core_catalog/bindings/crypto.lm2#L26037)
+- [`crypto.crypto_chacha20_x`](../../docs/core_catalog/bindings/crypto.lm2#L26037)
 
   XChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 24-byte nonce and a 64-bit block counter. A null plain_text requests the raw stream.
 
@@ -133,7 +133,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   **Call shape [`crypto_chacha20_x`](../../docs/core_catalog/bindings/crypto.lm2#L26037):**
 
   ```lm2
-  crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
+  crypto.monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
   <details>
@@ -153,12 +153,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_hchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L3875)
+- [`crypto.crypto_core_hchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L3875)
 
   **Call shape [`crypto_core_hchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L3875):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
+  crypto.libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
   ```
 
   **C implementation:** [core_hchacha20.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=en#line-17)
@@ -171,12 +171,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_hchacha20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6815)
+- [`crypto.crypto_core_hchacha20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6815)
 
   **Call shape [`crypto_core_hchacha20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6815):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hchacha20_constbytes()
+  crypto.libsodium\crypto_core_hchacha20_constbytes()
   ```
 
   **C implementation:** [core_hchacha20.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=en#line-90)
@@ -189,12 +189,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6820)
+- [`crypto.crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6820)
 
   **Call shape [`crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6820):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hchacha20_inputbytes()
+  crypto.libsodium\crypto_core_hchacha20_inputbytes()
   ```
 
   **C implementation:** [core_hchacha20.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=en#line-78)
@@ -207,12 +207,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_hchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6825)
+- [`crypto.crypto_core_hchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6825)
 
   **Call shape [`crypto_core_hchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6825):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hchacha20_keybytes()
+  crypto.libsodium\crypto_core_hchacha20_keybytes()
   ```
 
   **C implementation:** [core_hchacha20.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=en#line-84)
@@ -225,12 +225,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6830)
+- [`crypto.crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6830)
 
   **Call shape [`crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6830):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hchacha20_outputbytes()
+  crypto.libsodium\crypto_core_hchacha20_outputbytes()
   ```
 
   **C implementation:** [core_hchacha20.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=en#line-72)
@@ -243,14 +243,14 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20`](../../docs/core_catalog/bindings/crypto.lm2#L5659)
+- [`crypto.crypto_stream_chacha20`](../../docs/core_catalog/bindings/crypto.lm2#L5659)
 
   ChaCha20 with a 64-bit nonce and a 64-bit counter, as originally designed
 
   **Call shape [`crypto_stream_chacha20`](../../docs/core_catalog/bindings/crypto.lm2#L5659):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [stream_chacha20.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-60)
@@ -263,12 +263,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L5669)
+- [`crypto.crypto_stream_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L5669)
 
   **Call shape [`crypto_stream_chacha20_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L5669):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [stream_chacha20.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-126)
@@ -281,14 +281,14 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7880)
+- [`crypto.crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7880)
 
   ChaCha20 with a 96-bit nonce and a 32-bit counter (IETF)
 
   **Call shape [`crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7880):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
+  crypto.libsodium\crypto_stream_chacha20_ietf_keybytes()
   ```
 
   <a id="worked-capi_04fb3d65982a0ea6"></a>
@@ -298,7 +298,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
+      bytes := crypto.libsodium\crypto_stream_chacha20_ietf_keybytes()
       hexDigits := bytes * 2
   ```
 
@@ -314,12 +314,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8636)
+- [`crypto.crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8636)
 
   **Call shape [`crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8636):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
+  crypto.libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
   ```
 
   **C implementation:** [stream_chacha20.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-160)
@@ -332,12 +332,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7885)
+- [`crypto.crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7885)
 
   **Call shape [`crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7885):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
+  crypto.libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
   ```
 
   **C implementation:** [stream_chacha20.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-54)
@@ -350,12 +350,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7890)
+- [`crypto.crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7890)
 
   **Call shape [`crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7890):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_noncebytes()
+  crypto.libsodium\crypto_stream_chacha20_ietf_noncebytes()
   ```
 
   **C implementation:** [stream_chacha20.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-49)
@@ -368,12 +368,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4382)
+- [`crypto.crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4382)
 
   **Call shape [`crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4382):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [stream_chacha20.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-149)
@@ -386,12 +386,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4601)
+- [`crypto.crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4601)
 
   **Call shape [`crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4601):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+  crypto.libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   **C implementation:** [stream_chacha20.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-136)
@@ -404,12 +404,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7895)
+- [`crypto.crypto_stream_chacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7895)
 
   **Call shape [`crypto_stream_chacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7895):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_keybytes()
+  crypto.libsodium\crypto_stream_chacha20_keybytes()
   ```
 
   **C implementation:** [stream_chacha20.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-28)
@@ -422,12 +422,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8626)
+- [`crypto.crypto_stream_chacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8626)
 
   **Call shape [`crypto_stream_chacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8626):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_keygen(input_k)
+  crypto.libsodium\crypto_stream_chacha20_keygen(input_k)
   ```
 
   **C implementation:** [stream_chacha20.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-166)
@@ -440,12 +440,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7900)
+- [`crypto.crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7900)
 
   **Call shape [`crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7900):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_messagebytes_max()
+  crypto.libsodium\crypto_stream_chacha20_messagebytes_max()
   ```
 
   **C implementation:** [stream_chacha20.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-38)
@@ -458,12 +458,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7905)
+- [`crypto.crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7905)
 
   **Call shape [`crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7905):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_noncebytes()
+  crypto.libsodium\crypto_stream_chacha20_noncebytes()
   ```
 
   **C implementation:** [stream_chacha20.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-33)
@@ -476,12 +476,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4393)
+- [`crypto.crypto_stream_chacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4393)
 
   **Call shape [`crypto_stream_chacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4393):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [stream_chacha20.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-82)
@@ -494,12 +494,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4623)
+- [`crypto.crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4623)
 
   **Call shape [`crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4623):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+  crypto.libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   **C implementation:** [stream_chacha20.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=en#line-70)
@@ -512,12 +512,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L5711)
+- [`crypto.crypto_stream_xchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L5711)
 
   **Call shape [`crypto_stream_xchacha20`](../../docs/core_catalog/bindings/crypto.lm2#L5711):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [stream_xchacha20.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=en#line-29)
@@ -530,12 +530,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7971)
+- [`crypto.crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7971)
 
   **Call shape [`crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7971):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_keybytes()
+  crypto.libsodium\crypto_stream_xchacha20_keybytes()
   ```
 
   **C implementation:** [stream_xchacha20.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=en#line-11)
@@ -548,12 +548,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xchacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8676)
+- [`crypto.crypto_stream_xchacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8676)
 
   **Call shape [`crypto_stream_xchacha20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8676):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_keygen(input_k)
+  crypto.libsodium\crypto_stream_xchacha20_keygen(input_k)
   ```
 
   **C implementation:** [stream_xchacha20.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=en#line-65)
@@ -566,12 +566,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7976)
+- [`crypto.crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7976)
 
   **Call shape [`crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7976):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_messagebytes_max()
+  crypto.libsodium\crypto_stream_xchacha20_messagebytes_max()
   ```
 
   **C implementation:** [stream_xchacha20.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=en#line-23)
@@ -584,12 +584,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7981)
+- [`crypto.crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7981)
 
   **Call shape [`crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7981):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_noncebytes()
+  crypto.libsodium\crypto_stream_xchacha20_noncebytes()
   ```
 
   **C implementation:** [stream_xchacha20.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=en#line-17)
@@ -602,12 +602,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xchacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4437)
+- [`crypto.crypto_stream_xchacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4437)
 
   **Call shape [`crypto_stream_xchacha20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4437):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [stream_xchacha20.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=en#line-57)
@@ -620,12 +620,12 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4647)
+- [`crypto.crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4647)
 
   **Call shape [`crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4647):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+  crypto.libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   **C implementation:** [stream_xchacha20.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=en#line-45)
@@ -638,7 +638,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chacha20_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L10581)
+- [`crypto.mbedtls_chacha20_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L10581)
 
   This function encrypts or decrypts data with ChaCha20 and the given key and nonce.
 
@@ -651,7 +651,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   **Call shape [`mbedtls_chacha20_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L10581):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_crypt(input_key input_nonce input_counter input_size input_input input_output)
+  crypto.mbedtls\mbedtls_chacha20_crypt(input_key input_nonce input_counter input_size input_input input_output)
   ```
 
   <details>
@@ -679,14 +679,14 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chacha20_free`](../../docs/core_catalog/bindings/crypto.lm2#L21831)
+- [`crypto.mbedtls_chacha20_free`](../../docs/core_catalog/bindings/crypto.lm2#L21831)
 
   This function releases and clears the specified ChaCha20 context.
 
   **Call shape [`mbedtls_chacha20_free`](../../docs/core_catalog/bindings/crypto.lm2#L21831):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_free(input_ctx)
+  crypto.mbedtls\mbedtls_chacha20_free(input_ctx)
   ```
 
   <details>
@@ -706,14 +706,14 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chacha20_init`](../../docs/core_catalog/bindings/crypto.lm2#L21837)
+- [`crypto.mbedtls_chacha20_init`](../../docs/core_catalog/bindings/crypto.lm2#L21837)
 
   This function initializes the specified ChaCha20 context.
 
   **Call shape [`mbedtls_chacha20_init`](../../docs/core_catalog/bindings/crypto.lm2#L21837):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_init(input_ctx)
+  crypto.mbedtls\mbedtls_chacha20_init(input_ctx)
   ```
 
   <details>
@@ -740,7 +740,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chacha20_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10078)
+- [`crypto.mbedtls_chacha20_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10078)
 
   The ChaCha20 checkup routine.
 
@@ -750,7 +750,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   **Call shape [`mbedtls_chacha20_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10078):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_chacha20_self_test(input_verbose)
   ```
 
   **C implementation:** [chacha20.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=en#line-526)
@@ -763,7 +763,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chacha20_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14373)
+- [`crypto.mbedtls_chacha20_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14373)
 
   This function sets the encryption/decryption key.
 
@@ -773,7 +773,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   **Call shape [`mbedtls_chacha20_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14373):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_setkey(input_ctx input_key)
+  crypto.mbedtls\mbedtls_chacha20_setkey(input_ctx input_key)
   ```
 
   <details>
@@ -797,7 +797,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chacha20_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14358)
+- [`crypto.mbedtls_chacha20_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14358)
 
   This function sets the nonce and initial counter value.
 
@@ -808,7 +808,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   **Call shape [`mbedtls_chacha20_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14358):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_starts(input_ctx input_nonce input_counter)
+  crypto.mbedtls\mbedtls_chacha20_starts(input_ctx input_nonce input_counter)
   ```
 
   <details>
@@ -833,7 +833,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_chacha20_update`](../../docs/core_catalog/bindings/crypto.lm2#L14394)
+- [`crypto.mbedtls_chacha20_update`](../../docs/core_catalog/bindings/crypto.lm2#L14394)
 
   This function encrypts or decrypts data.
 
@@ -846,7 +846,7 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   **Call shape [`mbedtls_chacha20_update`](../../docs/core_catalog/bindings/crypto.lm2#L14394):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chacha20_update(input_ctx input_size input_input input_output)
+  crypto.mbedtls\mbedtls_chacha20_update(input_ctx input_size input_input input_output)
   ```
 
   <details>
@@ -888,14 +888,14 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 | `m`, `mlen`, `c`, `clen` | Xor reads m and writes the same number of bytes to c; stream without xor writes clen keystream bytes. |
 | Core: `in`, `out`, `c` | Core takes in[16] and optional constant c[16]; out is 64 bytes for Salsa20 and 32 for HSalsa20. NULL c selects the standard constant. |
 
-- [`crypto\crypto_core_hsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3884)
+- [`crypto.crypto_core_hsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3884)
 
   version 20080912 D. J. Bernstein Public domain.
 
   **Call shape [`crypto_core_hsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3884):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
+  crypto.libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
   ```
 
   **C implementation:** [core_hsalsa20_ref2.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fref2%2Fcore_hsalsa20_ref2.c&lang=en#line-17)
@@ -908,12 +908,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6835)
+- [`crypto.crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6835)
 
   **Call shape [`crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6835):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hsalsa20_constbytes()
+  crypto.libsodium\crypto_core_hsalsa20_constbytes()
   ```
 
   **C implementation:** [core_hsalsa20.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=en#line-19)
@@ -926,12 +926,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6840)
+- [`crypto.crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6840)
 
   **Call shape [`crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6840):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hsalsa20_inputbytes()
+  crypto.libsodium\crypto_core_hsalsa20_inputbytes()
   ```
 
   **C implementation:** [core_hsalsa20.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=en#line-9)
@@ -944,12 +944,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6845)
+- [`crypto.crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6845)
 
   **Call shape [`crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6845):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hsalsa20_keybytes()
+  crypto.libsodium\crypto_core_hsalsa20_keybytes()
   ```
 
   **C implementation:** [core_hsalsa20.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=en#line-14)
@@ -962,12 +962,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6850)
+- [`crypto.crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6850)
 
   **Call shape [`crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6850):**
 
   ```lm2
-  crypto\libsodium\crypto_core_hsalsa20_outputbytes()
+  crypto.libsodium\crypto_core_hsalsa20_outputbytes()
   ```
 
   **C implementation:** [core_hsalsa20.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=en#line-4)
@@ -980,12 +980,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3892)
+- [`crypto.crypto_core_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3892)
 
   **Call shape [`crypto_core_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L3892):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
+  crypto.libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
   ```
 
   **C implementation:** [core_salsa_ref.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-98)
@@ -998,14 +998,14 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L3901)
+- [`crypto.crypto_core_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L3901)
 
   LCOV_EXCL_START
 
   **Call shape [`crypto_core_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L3901):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
+  crypto.libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
   ```
 
   **C implementation:** [core_salsa_ref.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-132)
@@ -1018,12 +1018,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa2012_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6880)
+- [`crypto.crypto_core_salsa2012_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6880)
 
   **Call shape [`crypto_core_salsa2012_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6880):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa2012_constbytes()
+  crypto.libsodium\crypto_core_salsa2012_constbytes()
   ```
 
   **C implementation:** [core_salsa_ref.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-158)
@@ -1036,12 +1036,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6885)
+- [`crypto.crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6885)
 
   **Call shape [`crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6885):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa2012_inputbytes()
+  crypto.libsodium\crypto_core_salsa2012_inputbytes()
   ```
 
   **C implementation:** [core_salsa_ref.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-146)
@@ -1054,12 +1054,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6890)
+- [`crypto.crypto_core_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6890)
 
   **Call shape [`crypto_core_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6890):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa2012_keybytes()
+  crypto.libsodium\crypto_core_salsa2012_keybytes()
   ```
 
   **C implementation:** [core_salsa_ref.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-152)
@@ -1072,12 +1072,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6895)
+- [`crypto.crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6895)
 
   **Call shape [`crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6895):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa2012_outputbytes()
+  crypto.libsodium\crypto_core_salsa2012_outputbytes()
   ```
 
   **C implementation:** [core_salsa_ref.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-140)
@@ -1090,12 +1090,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L3909)
+- [`crypto.crypto_core_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L3909)
 
   **Call shape [`crypto_core_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L3909):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
+  crypto.libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
   ```
 
   **C implementation:** [core_salsa_ref.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-164)
@@ -1108,12 +1108,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa208_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6900)
+- [`crypto.crypto_core_salsa208_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6900)
 
   **Call shape [`crypto_core_salsa208_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6900):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa208_constbytes()
+  crypto.libsodium\crypto_core_salsa208_constbytes()
   ```
 
   **C implementation:** [core_salsa_ref.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-190)
@@ -1126,12 +1126,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa208_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6905)
+- [`crypto.crypto_core_salsa208_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6905)
 
   **Call shape [`crypto_core_salsa208_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6905):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa208_inputbytes()
+  crypto.libsodium\crypto_core_salsa208_inputbytes()
   ```
 
   **C implementation:** [core_salsa_ref.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-178)
@@ -1144,12 +1144,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6910)
+- [`crypto.crypto_core_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6910)
 
   **Call shape [`crypto_core_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6910):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa208_keybytes()
+  crypto.libsodium\crypto_core_salsa208_keybytes()
   ```
 
   **C implementation:** [core_salsa_ref.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-184)
@@ -1162,12 +1162,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa208_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6915)
+- [`crypto.crypto_core_salsa208_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6915)
 
   **Call shape [`crypto_core_salsa208_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6915):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa208_outputbytes()
+  crypto.libsodium\crypto_core_salsa208_outputbytes()
   ```
 
   **C implementation:** [core_salsa_ref.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-172)
@@ -1180,12 +1180,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6920)
+- [`crypto.crypto_core_salsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6920)
 
   **Call shape [`crypto_core_salsa20_constbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6920):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa20_constbytes()
+  crypto.libsodium\crypto_core_salsa20_constbytes()
   ```
 
   **C implementation:** [core_salsa_ref.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-124)
@@ -1198,12 +1198,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6925)
+- [`crypto.crypto_core_salsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6925)
 
   **Call shape [`crypto_core_salsa20_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6925):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa20_inputbytes()
+  crypto.libsodium\crypto_core_salsa20_inputbytes()
   ```
 
   **C implementation:** [core_salsa_ref.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-112)
@@ -1216,12 +1216,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930)
+- [`crypto.crypto_core_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930)
 
   **Call shape [`crypto_core_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6930):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa20_keybytes()
+  crypto.libsodium\crypto_core_salsa20_keybytes()
   ```
 
   **C implementation:** [core_salsa_ref.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-118)
@@ -1234,12 +1234,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_salsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935)
+- [`crypto.crypto_core_salsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935)
 
   **Call shape [`crypto_core_salsa20_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6935):**
 
   ```lm2
-  crypto\libsodium\crypto_core_salsa20_outputbytes()
+  crypto.libsodium\crypto_core_salsa20_outputbytes()
   ```
 
   **C implementation:** [core_salsa_ref.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=en#line-106)
@@ -1252,12 +1252,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L5679)
+- [`crypto.crypto_stream_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L5679)
 
   **Call shape [`crypto_stream_salsa20`](../../docs/core_catalog/bindings/crypto.lm2#L5679):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [stream_salsa20.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=en#line-53)
@@ -1270,14 +1270,14 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L5690)
+- [`crypto.crypto_stream_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L5690)
 
   version 20140420 D. J. Bernstein Public domain.
 
   **Call shape [`crypto_stream_salsa2012`](../../docs/core_catalog/bindings/crypto.lm2#L5690):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [stream_salsa2012_ref.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=en#line-14)
@@ -1290,12 +1290,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7925)
+- [`crypto.crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7925)
 
   **Call shape [`crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7925):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012_keybytes()
+  crypto.libsodium\crypto_stream_salsa2012_keybytes()
   ```
 
   **C implementation:** [stream_salsa2012.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=en#line-5)
@@ -1308,12 +1308,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa2012_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8646)
+- [`crypto.crypto_stream_salsa2012_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8646)
 
   **Call shape [`crypto_stream_salsa2012_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8646):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012_keygen(input_k)
+  crypto.libsodium\crypto_stream_salsa2012_keygen(input_k)
   ```
 
   **C implementation:** [stream_salsa2012.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=en#line-23)
@@ -1326,12 +1326,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7930)
+- [`crypto.crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7930)
 
   **Call shape [`crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7930):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012_messagebytes_max()
+  crypto.libsodium\crypto_stream_salsa2012_messagebytes_max()
   ```
 
   **C implementation:** [stream_salsa2012.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=en#line-17)
@@ -1344,12 +1344,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7935)
+- [`crypto.crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7935)
 
   **Call shape [`crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7935):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012_noncebytes()
+  crypto.libsodium\crypto_stream_salsa2012_noncebytes()
   ```
 
   **C implementation:** [stream_salsa2012.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=en#line-11)
@@ -1362,12 +1362,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa2012_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4404)
+- [`crypto.crypto_stream_salsa2012_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4404)
 
   **Call shape [`crypto_stream_salsa2012_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4404):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [stream_salsa2012_ref.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=en#line-59)
@@ -1380,14 +1380,14 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L5701)
+- [`crypto.crypto_stream_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L5701)
 
   LCOV_EXCL_START
 
   **Call shape [`crypto_stream_salsa208`](../../docs/core_catalog/bindings/crypto.lm2#L5701):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [stream_salsa208_ref.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=en#line-16)
@@ -1400,14 +1400,14 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7941)
+- [`crypto.crypto_stream_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7941)
 
   LCOV_EXCL_START
 
   **Call shape [`crypto_stream_salsa208_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7941):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208_keybytes()
+  crypto.libsodium\crypto_stream_salsa208_keybytes()
   ```
 
   <a id="worked-capi_47edd2f31d67d4c3"></a>
@@ -1417,7 +1417,7 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_stream_salsa208_keybytes()
+      bytes := crypto.libsodium\crypto_stream_salsa208_keybytes()
       hexDigits := bytes * 2
   ```
 
@@ -1433,12 +1433,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa208_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8656)
+- [`crypto.crypto_stream_salsa208_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8656)
 
   **Call shape [`crypto_stream_salsa208_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8656):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208_keygen(input_k)
+  crypto.libsodium\crypto_stream_salsa208_keygen(input_k)
   ```
 
   **C implementation:** [stream_salsa208.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=en#line-25)
@@ -1451,12 +1451,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7946)
+- [`crypto.crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7946)
 
   **Call shape [`crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7946):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208_messagebytes_max()
+  crypto.libsodium\crypto_stream_salsa208_messagebytes_max()
   ```
 
   **C implementation:** [stream_salsa208.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=en#line-19)
@@ -1469,12 +1469,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7951)
+- [`crypto.crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7951)
 
   **Call shape [`crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7951):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208_noncebytes()
+  crypto.libsodium\crypto_stream_salsa208_noncebytes()
   ```
 
   **C implementation:** [stream_salsa208.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=en#line-13)
@@ -1487,12 +1487,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa208_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4415)
+- [`crypto.crypto_stream_salsa208_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4415)
 
   **Call shape [`crypto_stream_salsa208_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4415):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [stream_salsa208_ref.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=en#line-61)
@@ -1505,12 +1505,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7956)
+- [`crypto.crypto_stream_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7956)
 
   **Call shape [`crypto_stream_salsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7956):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_keybytes()
+  crypto.libsodium\crypto_stream_salsa20_keybytes()
   ```
 
   **C implementation:** [stream_salsa20.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=en#line-35)
@@ -1523,12 +1523,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8666)
+- [`crypto.crypto_stream_salsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8666)
 
   **Call shape [`crypto_stream_salsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8666):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_keygen(input_k)
+  crypto.libsodium\crypto_stream_salsa20_keygen(input_k)
   ```
 
   **C implementation:** [stream_salsa20.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=en#line-77)
@@ -1541,12 +1541,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7961)
+- [`crypto.crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7961)
 
   **Call shape [`crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7961):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_messagebytes_max()
+  crypto.libsodium\crypto_stream_salsa20_messagebytes_max()
   ```
 
   **C implementation:** [stream_salsa20.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=en#line-47)
@@ -1559,12 +1559,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7966)
+- [`crypto.crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7966)
 
   **Call shape [`crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7966):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_noncebytes()
+  crypto.libsodium\crypto_stream_salsa20_noncebytes()
   ```
 
   **C implementation:** [stream_salsa20.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=en#line-41)
@@ -1577,12 +1577,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4426)
+- [`crypto.crypto_stream_salsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4426)
 
   **Call shape [`crypto_stream_salsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4426):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [stream_salsa20.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=en#line-69)
@@ -1595,12 +1595,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4635)
+- [`crypto.crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4635)
 
   **Call shape [`crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4635):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+  crypto.libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   **C implementation:** [stream_salsa20.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=en#line-60)
@@ -1613,12 +1613,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L5721)
+- [`crypto.crypto_stream_xsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L5721)
 
   **Call shape [`crypto_stream_xsalsa20`](../../docs/core_catalog/bindings/crypto.lm2#L5721):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [stream_xsalsa20.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=en#line-8)
@@ -1631,12 +1631,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7986)
+- [`crypto.crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7986)
 
   **Call shape [`crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7986):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_keybytes()
+  crypto.libsodium\crypto_stream_xsalsa20_keybytes()
   ```
 
   **C implementation:** [stream_xsalsa20.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=en#line-45)
@@ -1649,12 +1649,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8686)
+- [`crypto.crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8686)
 
   **Call shape [`crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8686):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_keygen(input_k)
+  crypto.libsodium\crypto_stream_xsalsa20_keygen(input_k)
   ```
 
   **C implementation:** [stream_xsalsa20.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=en#line-63)
@@ -1667,12 +1667,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7991)
+- [`crypto.crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7991)
 
   **Call shape [`crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7991):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_messagebytes_max()
+  crypto.libsodium\crypto_stream_xsalsa20_messagebytes_max()
   ```
 
   **C implementation:** [stream_xsalsa20.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=en#line-57)
@@ -1685,12 +1685,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7996)
+- [`crypto.crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7996)
 
   **Call shape [`crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7996):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_noncebytes()
+  crypto.libsodium\crypto_stream_xsalsa20_noncebytes()
   ```
 
   **C implementation:** [stream_xsalsa20.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=en#line-51)
@@ -1703,12 +1703,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xsalsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4457)
+- [`crypto.crypto_stream_xsalsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4457)
 
   **Call shape [`crypto_stream_xsalsa20_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4457):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [stream_xsalsa20.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=en#line-37)
@@ -1721,12 +1721,12 @@ Stream operations produce keystream bytes or apply them to data with XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4659)
+- [`crypto.crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4659)
 
   **Call shape [`crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/bindings/crypto.lm2#L4659):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+  crypto.libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
   ```
 
   **C implementation:** [stream_xsalsa20.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=en#line-22)
@@ -1748,12 +1748,12 @@ This family transforms addresses with a selected key; variants differ in input f
 | `in`, `out` | In contains a binary IP address or ciphertext; out receives the transformed representation. Encrypt/decrypt selects the direction. |
 | `k`, `t` | K is the selected IPcrypt variant’s key; ND/NDX encrypt also takes a tweak t. Corresponding size functions define key/input/output/tweak sizes. |
 
-- [`crypto\crypto_ipcrypt_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7065)
+- [`crypto.crypto_ipcrypt_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7065)
 
   **Call shape [`crypto_ipcrypt_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7065):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_bytes()
+  crypto.libsodium\crypto_ipcrypt_bytes()
   ```
 
   <a id="worked-capi_b591a47b11475341"></a>
@@ -1762,7 +1762,7 @@ This family transforms addresses with a selected key; variants differ in input f
   How much space does a hexadecimal display of `crypto_ipcrypt_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -1777,12 +1777,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5866)
+- [`crypto.crypto_ipcrypt_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5866)
 
   **Call shape [`crypto_ipcrypt_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5866):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
+  crypto.libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
   ```
 
   **C implementation:** [crypto_ipcrypt.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-128)
@@ -1795,12 +1795,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5874)
+- [`crypto.crypto_ipcrypt_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5874)
 
   **Call shape [`crypto_ipcrypt_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5874):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
+  crypto.libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
   ```
 
   **C implementation:** [crypto_ipcrypt.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-120)
@@ -1813,12 +1813,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7070)
+- [`crypto.crypto_ipcrypt_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7070)
 
   **Call shape [`crypto_ipcrypt_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7070):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_keybytes()
+  crypto.libsodium\crypto_ipcrypt_keybytes()
   ```
 
   **C implementation:** [crypto_ipcrypt.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-30)
@@ -1831,12 +1831,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8491)
+- [`crypto.crypto_ipcrypt_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8491)
 
   **Call shape [`crypto_ipcrypt_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8491):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_keygen(input_k)
+  crypto.libsodium\crypto_ipcrypt_keygen(input_k)
   ```
 
   **C implementation:** [crypto_ipcrypt.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-96)
@@ -1849,12 +1849,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5918)
+- [`crypto.crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5918)
 
   **Call shape [`crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5918):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
+  crypto.libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
   ```
 
   **C implementation:** [crypto_ipcrypt.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-145)
@@ -1867,12 +1867,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5934)
+- [`crypto.crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5934)
 
   **Call shape [`crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5934):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
+  crypto.libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
   ```
 
   **C implementation:** [crypto_ipcrypt.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-136)
@@ -1885,12 +1885,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7075)
+- [`crypto.crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7075)
 
   **Call shape [`crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7075):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_inputbytes()
+  crypto.libsodium\crypto_ipcrypt_nd_inputbytes()
   ```
 
   **C implementation:** [crypto_ipcrypt.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-48)
@@ -1903,12 +1903,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7080)
+- [`crypto.crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7080)
 
   **Call shape [`crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7080):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_keybytes()
+  crypto.libsodium\crypto_ipcrypt_nd_keybytes()
   ```
 
   **C implementation:** [crypto_ipcrypt.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-36)
@@ -1921,12 +1921,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8509)
+- [`crypto.crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8509)
 
   **Call shape [`crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8509):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_keygen(input_k)
+  crypto.libsodium\crypto_ipcrypt_nd_keygen(input_k)
   ```
 
   **C implementation:** [crypto_ipcrypt.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-102)
@@ -1939,12 +1939,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7085)
+- [`crypto.crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7085)
 
   **Call shape [`crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7085):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_outputbytes()
+  crypto.libsodium\crypto_ipcrypt_nd_outputbytes()
   ```
 
   **C implementation:** [crypto_ipcrypt.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-54)
@@ -1957,12 +1957,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7090)
+- [`crypto.crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7090)
 
   **Call shape [`crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7090):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_nd_tweakbytes()
+  crypto.libsodium\crypto_ipcrypt_nd_tweakbytes()
   ```
 
   **C implementation:** [crypto_ipcrypt.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-42)
@@ -1975,12 +1975,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5888)
+- [`crypto.crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5888)
 
   **Call shape [`crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5888):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
+  crypto.libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
   ```
 
   **C implementation:** [crypto_ipcrypt.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-162)
@@ -1993,12 +1993,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5904)
+- [`crypto.crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5904)
 
   **Call shape [`crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5904):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
+  crypto.libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
   ```
 
   **C implementation:** [crypto_ipcrypt.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-153)
@@ -2011,12 +2011,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7095)
+- [`crypto.crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7095)
 
   **Call shape [`crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7095):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_inputbytes()
+  crypto.libsodium\crypto_ipcrypt_ndx_inputbytes()
   ```
 
   **C implementation:** [crypto_ipcrypt.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-72)
@@ -2029,12 +2029,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7100)
+- [`crypto.crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7100)
 
   **Call shape [`crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7100):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_keybytes()
+  crypto.libsodium\crypto_ipcrypt_ndx_keybytes()
   ```
 
   **C implementation:** [crypto_ipcrypt.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-60)
@@ -2047,12 +2047,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8500)
+- [`crypto.crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8500)
 
   **Call shape [`crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8500):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_keygen(input_k)
+  crypto.libsodium\crypto_ipcrypt_ndx_keygen(input_k)
   ```
 
   **C implementation:** [crypto_ipcrypt.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-108)
@@ -2065,12 +2065,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7105)
+- [`crypto.crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7105)
 
   **Call shape [`crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7105):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_outputbytes()
+  crypto.libsodium\crypto_ipcrypt_ndx_outputbytes()
   ```
 
   **C implementation:** [crypto_ipcrypt.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-78)
@@ -2083,12 +2083,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7110)
+- [`crypto.crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7110)
 
   **Call shape [`crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7110):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_ndx_tweakbytes()
+  crypto.libsodium\crypto_ipcrypt_ndx_tweakbytes()
   ```
 
   **C implementation:** [crypto_ipcrypt.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-66)
@@ -2101,12 +2101,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7115)
+- [`crypto.crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7115)
 
   **Call shape [`crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7115):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_bytes()
+  crypto.libsodium\crypto_ipcrypt_pfx_bytes()
   ```
 
   **C implementation:** [crypto_ipcrypt.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-90)
@@ -2119,12 +2119,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5948)
+- [`crypto.crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5948)
 
   **Call shape [`crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5948):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
+  crypto.libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
   ```
 
   **C implementation:** [crypto_ipcrypt.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-178)
@@ -2137,12 +2137,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5957)
+- [`crypto.crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5957)
 
   **Call shape [`crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5957):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
+  crypto.libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
   ```
 
   **C implementation:** [crypto_ipcrypt.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-170)
@@ -2155,12 +2155,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7120)
+- [`crypto.crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7120)
 
   **Call shape [`crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7120):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_keybytes()
+  crypto.libsodium\crypto_ipcrypt_pfx_keybytes()
   ```
 
   **C implementation:** [crypto_ipcrypt.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-84)
@@ -2173,12 +2173,12 @@ This family transforms addresses with a selected key; variants differ in input f
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8518)
+- [`crypto.crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8518)
 
   **Call shape [`crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8518):**
 
   ```lm2
-  crypto\libsodium\crypto_ipcrypt_pfx_keygen(input_k)
+  crypto.libsodium\crypto_ipcrypt_pfx_keygen(input_k)
   ```
 
   **C implementation:** [crypto_ipcrypt.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=en#line-114)
@@ -2200,12 +2200,12 @@ Functions produce a byte stream or combine it with a message using XOR.
 | `k`, `n` | Key and nonce of the selected libsodium stream primitive; keybytes and noncebytes return their sizes. |
 | `c`, `clen`, `m`, `mlen` | Crypto_stream writes clen keystream bytes to c; crypto_stream_xor reads m and writes mlen transformed bytes to c. |
 
-- [`crypto\crypto_stream`](../../docs/core_catalog/bindings/crypto.lm2#L5648)
+- [`crypto.crypto_stream`](../../docs/core_catalog/bindings/crypto.lm2#L5648)
 
   **Call shape [`crypto_stream`](../../docs/core_catalog/bindings/crypto.lm2#L5648):**
 
   ```lm2
-  crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_stream(input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [crypto_stream.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=en#line-30)
@@ -2218,12 +2218,12 @@ Functions produce a byte stream or combine it with a message using XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7910)
+- [`crypto.crypto_stream_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7910)
 
   **Call shape [`crypto_stream_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7910):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_keybytes()
+  crypto.libsodium\crypto_stream_keybytes()
   ```
 
   <a id="worked-capi_f293857cdcc5cce1"></a>
@@ -2232,7 +2232,7 @@ Functions produce a byte stream or combine it with a message using XOR.
   How much space does a hexadecimal display of `crypto_stream_keybytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -2247,12 +2247,12 @@ Functions produce a byte stream or combine it with a message using XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8616)
+- [`crypto.crypto_stream_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8616)
 
   **Call shape [`crypto_stream_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8616):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_keygen(input_k)
+  crypto.libsodium\crypto_stream_keygen(input_k)
   ```
 
   **C implementation:** [crypto_stream.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=en#line-46)
@@ -2265,12 +2265,12 @@ Functions produce a byte stream or combine it with a message using XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7915)
+- [`crypto.crypto_stream_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7915)
 
   **Call shape [`crypto_stream_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7915):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_messagebytes_max()
+  crypto.libsodium\crypto_stream_messagebytes_max()
   ```
 
   **C implementation:** [crypto_stream.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=en#line-18)
@@ -2283,12 +2283,12 @@ Functions produce a byte stream or combine it with a message using XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7920)
+- [`crypto.crypto_stream_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7920)
 
   **Call shape [`crypto_stream_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7920):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_noncebytes()
+  crypto.libsodium\crypto_stream_noncebytes()
   ```
 
   **C implementation:** [crypto_stream.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=en#line-12)
@@ -2301,12 +2301,12 @@ Functions produce a byte stream or combine it with a message using XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6393)
+- [`crypto.crypto_stream_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6393)
 
   **Call shape [`crypto_stream_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6393):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_primitive()
+  crypto.libsodium\crypto_stream_primitive()
   ```
 
   **C implementation:** [crypto_stream.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=en#line-24)
@@ -2319,12 +2319,12 @@ Functions produce a byte stream or combine it with a message using XOR.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_stream_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4446)
+- [`crypto.crypto_stream_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4446)
 
   **Call shape [`crypto_stream_xor`](../../docs/core_catalog/bindings/crypto.lm2#L4446):**
 
   ```lm2
-  crypto\libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [crypto_stream.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=en#line-38)
@@ -2350,7 +2350,7 @@ The mode defines block processing, the IV and state between message chunks.
 | `data_unit` | XTS takes a 16-byte data-unit number and processes length from 16 to 2²⁴ bytes. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\mbedtls_aes_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L13636)
+- [`crypto.mbedtls_aes_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L13636)
 
   This function performs an AES-CBC encryption or decryption operation on full blocks.
 
@@ -2361,7 +2361,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_aes_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L13636):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   <details>
@@ -2400,7 +2400,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L13610)
+- [`crypto.mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L13610)
 
   This function performs an AES-CFB128 encryption or decryption operation.
 
@@ -2409,7 +2409,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L13610):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
 
   <details>
@@ -2447,7 +2447,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/bindings/crypto.lm2#L13651)
+- [`crypto.mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/bindings/crypto.lm2#L13651)
 
   This function performs an AES-CFB8 encryption or decryption operation.
 
@@ -2456,7 +2456,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/bindings/crypto.lm2#L13651):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_cfb8(input_ctx input_mode input_length input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_cfb8(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   <details>
@@ -2493,7 +2493,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L13679)
+- [`crypto.mbedtls_aes_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L13679)
 
   This function performs an AES-CTR encryption or decryption operation.
 
@@ -2502,7 +2502,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_aes_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L13679):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
   <details>
@@ -2571,7 +2571,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L13583)
+- [`crypto.mbedtls_aes_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L13583)
 
   This function performs an AES single-block encryption or decryption operation.
 
@@ -2580,7 +2580,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_aes_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L13583):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_ecb(input_ctx input_mode input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_ecb(input_ctx input_mode input_input input_output)
   ```
 
   <details>
@@ -2608,7 +2608,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_crypt_ofb`](../../docs/core_catalog/bindings/crypto.lm2#L13704)
+- [`crypto.mbedtls_aes_crypt_ofb`](../../docs/core_catalog/bindings/crypto.lm2#L13704)
 
   This function performs an AES-OFB (Output Feedback Mode) encryption or decryption operation.
 
@@ -2617,7 +2617,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_aes_crypt_ofb`](../../docs/core_catalog/bindings/crypto.lm2#L13704):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_ofb(input_ctx input_length input_iv_off input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_ofb(input_ctx input_length input_iv_off input_iv input_input input_output)
   ```
 
   <details>
@@ -2664,7 +2664,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_crypt_xts`](../../docs/core_catalog/bindings/crypto.lm2#L13762)
+- [`crypto.mbedtls_aes_crypt_xts`](../../docs/core_catalog/bindings/crypto.lm2#L13762)
 
   This function performs an AES-XTS encryption or decryption operation for an entire XTS data unit.
 
@@ -2676,7 +2676,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_aes_crypt_xts`](../../docs/core_catalog/bindings/crypto.lm2#L13762):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_crypt_xts(input_ctx input_mode input_length input_data_unit input_input input_output)
+  crypto.mbedtls\mbedtls_aes_crypt_xts(input_ctx input_mode input_length input_data_unit input_input input_output)
   ```
 
   <details>
@@ -2707,14 +2707,14 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_free`](../../docs/core_catalog/bindings/crypto.lm2#L21712)
+- [`crypto.mbedtls_aes_free`](../../docs/core_catalog/bindings/crypto.lm2#L21712)
 
   This function releases and clears the specified AES context.
 
   **Call shape [`mbedtls_aes_free`](../../docs/core_catalog/bindings/crypto.lm2#L21712):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_free(input_ctx)
+  crypto.mbedtls\mbedtls_aes_free(input_ctx)
   ```
 
   **C implementation:** [aes.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-497)
@@ -2727,14 +2727,14 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_init`](../../docs/core_catalog/bindings/crypto.lm2#L21718)
+- [`crypto.mbedtls_aes_init`](../../docs/core_catalog/bindings/crypto.lm2#L21718)
 
   This function initializes the specified AES context.
 
   **Call shape [`mbedtls_aes_init`](../../docs/core_catalog/bindings/crypto.lm2#L21718):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_init(input_ctx)
+  crypto.mbedtls\mbedtls_aes_init(input_ctx)
   ```
 
   <details>
@@ -2755,7 +2755,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10243)
+- [`crypto.mbedtls_aes_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10243)
 
   Checkup routine.
 
@@ -2765,7 +2765,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_aes_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10243):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_aes_self_test(input_verbose)
   ```
 
   <a id="worked-capi_6355911b98313bfc"></a>
@@ -2776,7 +2776,7 @@ The mode defines block processing, the IV and state between message chunks.
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_aes_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_aes_self_test(verbose)
       passed := status = 0
   ```
 
@@ -2799,7 +2799,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13552)
+- [`crypto.mbedtls_aes_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13552)
 
   This function sets the decryption key.
 
@@ -2809,7 +2809,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_aes_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13552):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_setkey_dec(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_aes_setkey_dec(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -2829,7 +2829,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13562)
+- [`crypto.mbedtls_aes_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13562)
 
   This function sets the encryption key.
 
@@ -2839,7 +2839,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_aes_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13562):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_setkey_enc(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_aes_setkey_enc(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -2859,14 +2859,14 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_xts_free`](../../docs/core_catalog/bindings/crypto.lm2#L21729)
+- [`crypto.mbedtls_aes_xts_free`](../../docs/core_catalog/bindings/crypto.lm2#L21729)
 
   This function releases and clears the specified AES XTS context.
 
   **Call shape [`mbedtls_aes_xts_free`](../../docs/core_catalog/bindings/crypto.lm2#L21729):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_xts_free(input_ctx)
+  crypto.mbedtls\mbedtls_aes_xts_free(input_ctx)
   ```
 
   **C implementation:** [aes.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-513)
@@ -2879,14 +2879,14 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_xts_init`](../../docs/core_catalog/bindings/crypto.lm2#L21735)
+- [`crypto.mbedtls_aes_xts_init`](../../docs/core_catalog/bindings/crypto.lm2#L21735)
 
   This function initializes the specified AES XTS context.
 
   **Call shape [`mbedtls_aes_xts_init`](../../docs/core_catalog/bindings/crypto.lm2#L21735):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_xts_init(input_ctx)
+  crypto.mbedtls\mbedtls_aes_xts_init(input_ctx)
   ```
 
   <details>
@@ -2907,7 +2907,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13722)
+- [`crypto.mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13722)
 
   This function prepares an XTS context for decryption and sets the decryption key.
 
@@ -2917,7 +2917,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13722):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_xts_setkey_dec(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_aes_xts_setkey_dec(input_ctx input_key input_keybits)
   ```
 
   **C implementation:** [aes.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-806)
@@ -2930,7 +2930,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13733)
+- [`crypto.mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13733)
 
   This function prepares an XTS context for encryption and sets the encryption key.
 
@@ -2940,7 +2940,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13733):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_xts_setkey_enc(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_aes_xts_setkey_enc(input_ctx input_key input_keybits)
   ```
 
   **C implementation:** [aes.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-782)
@@ -2953,7 +2953,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_internal_aes_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13525)
+- [`crypto.mbedtls_internal_aes_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13525)
 
   Internal AES block decryption function. This is only exposed to allow overriding it using see MBEDTLS_AES_DECRYPT_ALT.
 
@@ -2962,7 +2962,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_internal_aes_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13525):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_aes_decrypt(input_ctx input_input input_output)
+  crypto.mbedtls\mbedtls_internal_aes_decrypt(input_ctx input_input input_output)
   ```
 
   <details>
@@ -2982,7 +2982,7 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_internal_aes_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13535)
+- [`crypto.mbedtls_internal_aes_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13535)
 
   Internal AES block encryption function. This is only exposed to allow overriding it using MBEDTLS_AES_ENCRYPT_ALT.
 
@@ -2991,7 +2991,7 @@ The mode defines block processing, the IV and state between message chunks.
   **Call shape [`mbedtls_internal_aes_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13535):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_aes_encrypt(input_ctx input_input input_output)
+  crypto.mbedtls\mbedtls_internal_aes_encrypt(input_ctx input_input input_output)
   ```
 
   <details>
@@ -3011,12 +3011,12 @@ The mode defines block processing, the IV and state between message chunks.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\runtime_has_aesni`](../../docs/core_catalog/bindings/crypto.lm2#L6245)
+- [`crypto.runtime_has_aesni`](../../docs/core_catalog/bindings/crypto.lm2#L6245)
 
   **Call shape [`sodium_runtime_has_aesni`](../../docs/core_catalog/bindings/crypto.lm2#L6245):**
 
   ```lm2
-  crypto\libsodium\runtime_has_aesni()
+  crypto.libsodium\runtime_has_aesni()
   ```
 
   **C implementation:** [runtime.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=en#line-391)
@@ -3042,7 +3042,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 | `info` | Cipher descriptor queried for variable IV-size or key-size support. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\mbedtls_aria_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L13862)
+- [`crypto.mbedtls_aria_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L13862)
 
   This function performs an ARIA-CBC encryption or decryption operation on full blocks.
 
@@ -3052,7 +3052,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Call shape [`mbedtls_aria_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L13862):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_aria_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   <details>
@@ -3091,7 +3091,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L13835)
+- [`crypto.mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L13835)
 
   This function performs an ARIA-CFB128 encryption or decryption operation.
 
@@ -3101,7 +3101,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Call shape [`mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L13835):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_aria_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
 
   <details>
@@ -3139,7 +3139,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_aria_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L13891)
+- [`crypto.mbedtls_aria_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L13891)
 
   This function performs an ARIA-CTR encryption or decryption operation.
 
@@ -3149,7 +3149,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Call shape [`mbedtls_aria_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L13891):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
+  crypto.mbedtls\mbedtls_aria_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
   <details>
@@ -3218,7 +3218,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_aria_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L13806)
+- [`crypto.mbedtls_aria_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L13806)
 
   This function performs an ARIA single-block encryption or decryption operation.
 
@@ -3228,7 +3228,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Call shape [`mbedtls_aria_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L13806):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_crypt_ecb(input_ctx input_input input_output)
+  crypto.mbedtls\mbedtls_aria_crypt_ecb(input_ctx input_input input_output)
   ```
 
   <details>
@@ -3256,14 +3256,14 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_aria_free`](../../docs/core_catalog/bindings/crypto.lm2#L21746)
+- [`crypto.mbedtls_aria_free`](../../docs/core_catalog/bindings/crypto.lm2#L21746)
 
   This function releases and clears the specified ARIA context.
 
   **Call shape [`mbedtls_aria_free`](../../docs/core_catalog/bindings/crypto.lm2#L21746):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_free(input_ctx)
+  crypto.mbedtls\mbedtls_aria_free(input_ctx)
   ```
 
   <details>
@@ -3283,14 +3283,14 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_aria_init`](../../docs/core_catalog/bindings/crypto.lm2#L21752)
+- [`crypto.mbedtls_aria_init`](../../docs/core_catalog/bindings/crypto.lm2#L21752)
 
   This function initializes the specified ARIA context.
 
   **Call shape [`mbedtls_aria_init`](../../docs/core_catalog/bindings/crypto.lm2#L21752):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_init(input_ctx)
+  crypto.mbedtls\mbedtls_aria_init(input_ctx)
   ```
 
   <details>
@@ -3313,7 +3313,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_aria_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10050)
+- [`crypto.mbedtls_aria_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10050)
 
   Checkup routine.
 
@@ -3322,7 +3322,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Call shape [`mbedtls_aria_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10050):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_aria_self_test(input_verbose)
   ```
 
   <details>
@@ -3342,7 +3342,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_aria_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13779)
+- [`crypto.mbedtls_aria_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13779)
 
   This function sets the decryption key.
 
@@ -3352,7 +3352,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Call shape [`mbedtls_aria_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13779):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_setkey_dec(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_aria_setkey_dec(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -3372,7 +3372,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_aria_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13789)
+- [`crypto.mbedtls_aria_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13789)
 
   This function sets the encryption key.
 
@@ -3382,7 +3382,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Call shape [`mbedtls_aria_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L13789):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aria_setkey_enc(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_aria_setkey_enc(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -3402,7 +3402,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21174)
+- [`crypto.mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21174)
 
   This function returns a non-zero value if the IV size for the given cipher is variable.
 
@@ -3412,7 +3412,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Call shape [`mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21174):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_has_variable_iv_size(input_info)
   ```
 
   <a id="worked-capi_e628d2c2d29ecf36"></a>
@@ -3422,7 +3422,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   ```lm2
   int:
-      observed := crypto\mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
+      observed := crypto.mbedtls\mbedtls_cipher_info_has_variable_iv_size(info)
       matches := observed = expected
   ```
 
@@ -3438,7 +3438,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21181)
+- [`crypto.mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21181)
 
   This function returns a non-zero value if the key length for the given cipher is variable.
 
@@ -3448,7 +3448,7 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   **Call shape [`mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21181):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_has_variable_key_bitlen(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_has_variable_key_bitlen(input_info)
   ```
 
   **Implementation in header:** [cipher.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-564) · [LMX adapter: crypto.lm2:21167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21167)
@@ -3473,7 +3473,7 @@ After key setup, the selected mode processes message blocks.
 | `nonce_counter`, `stream_block`, `nc_off` | CTR uses two 16-byte working buffers and an offset from 0 to 15. Start the first call with nc_off = 0; retain all three values for continuation. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14071)
+- [`crypto.mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14071)
 
   Perform a CAMELLIA-CBC buffer encryption/decryption operation.
 
@@ -3483,7 +3483,7 @@ After key setup, the selected mode processes message blocks.
   **Call shape [`mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L14071):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_camellia_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   <details>
@@ -3511,7 +3511,7 @@ After key setup, the selected mode processes message blocks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14046)
+- [`crypto.mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14046)
 
   Perform a CAMELLIA-CFB128 buffer encryption/decryption operation.
 
@@ -3521,7 +3521,7 @@ After key setup, the selected mode processes message blocks.
   **Call shape [`mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/bindings/crypto.lm2#L14046):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_camellia_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
 
   <details>
@@ -3555,7 +3555,7 @@ After key setup, the selected mode processes message blocks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14097)
+- [`crypto.mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14097)
 
   Perform a CAMELLIA-CTR buffer encryption/decryption operation.
 
@@ -3565,7 +3565,7 @@ After key setup, the selected mode processes message blocks.
   **Call shape [`mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/bindings/crypto.lm2#L14097):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
+  crypto.mbedtls\mbedtls_camellia_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
   <details>
@@ -3636,7 +3636,7 @@ After key setup, the selected mode processes message blocks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14018)
+- [`crypto.mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14018)
 
   Perform a CAMELLIA-ECB block encryption/decryption operation.
 
@@ -3646,7 +3646,7 @@ After key setup, the selected mode processes message blocks.
   **Call shape [`mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L14018):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_crypt_ecb(input_ctx input_mode input_input input_output)
+  crypto.mbedtls\mbedtls_camellia_crypt_ecb(input_ctx input_mode input_input input_output)
   ```
 
   <details>
@@ -3666,14 +3666,14 @@ After key setup, the selected mode processes message blocks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_camellia_free`](../../docs/core_catalog/bindings/crypto.lm2#L21796)
+- [`crypto.mbedtls_camellia_free`](../../docs/core_catalog/bindings/crypto.lm2#L21796)
 
   Clear a CAMELLIA context.
 
   **Call shape [`mbedtls_camellia_free`](../../docs/core_catalog/bindings/crypto.lm2#L21796):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_free(input_ctx)
+  crypto.mbedtls\mbedtls_camellia_free(input_ctx)
   ```
 
   <details>
@@ -3693,14 +3693,14 @@ After key setup, the selected mode processes message blocks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_camellia_init`](../../docs/core_catalog/bindings/crypto.lm2#L21802)
+- [`crypto.mbedtls_camellia_init`](../../docs/core_catalog/bindings/crypto.lm2#L21802)
 
   Initialize a CAMELLIA context.
 
   **Call shape [`mbedtls_camellia_init`](../../docs/core_catalog/bindings/crypto.lm2#L21802):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_init(input_ctx)
+  crypto.mbedtls\mbedtls_camellia_init(input_ctx)
   ```
 
   **C implementation:** [camellia.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=en#line-274)
@@ -3713,7 +3713,7 @@ After key setup, the selected mode processes message blocks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_camellia_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10064)
+- [`crypto.mbedtls_camellia_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10064)
 
   Checkup routine
 
@@ -3722,7 +3722,7 @@ After key setup, the selected mode processes message blocks.
   **Call shape [`mbedtls_camellia_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10064):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_camellia_self_test(input_verbose)
   ```
 
   <a id="worked-capi_e27e9e53b0f35970"></a>
@@ -3733,7 +3733,7 @@ After key setup, the selected mode processes message blocks.
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_camellia_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_camellia_self_test(verbose)
       passed := status = 0
   ```
 
@@ -3749,7 +3749,7 @@ After key setup, the selected mode processes message blocks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_camellia_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13991)
+- [`crypto.mbedtls_camellia_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13991)
 
   Perform a CAMELLIA key schedule operation for decryption.
 
@@ -3759,7 +3759,7 @@ After key setup, the selected mode processes message blocks.
   **Call shape [`mbedtls_camellia_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L13991):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_setkey_dec(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_camellia_setkey_dec(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -3781,7 +3781,7 @@ After key setup, the selected mode processes message blocks.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_camellia_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14000)
+- [`crypto.mbedtls_camellia_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14000)
 
   Perform a CAMELLIA key schedule operation for encryption.
 
@@ -3791,7 +3791,7 @@ After key setup, the selected mode processes message blocks.
   **Call shape [`mbedtls_camellia_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L14000):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_camellia_setkey_enc(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_camellia_setkey_enc(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -3827,7 +3827,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 | `ad`, `ad_len`, `tag`, `tag_len`, `taglen` | Additional authenticated data and tag, with byte lengths. Encryption produces the tag; decryption checks the supplied tag. |
 | `invalid_padding` | Output of `finish_padded`: 0 for valid padding, all bits set for invalid padding. |
 
-- [`crypto\mbedtls_cipher_check_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14654)
+- [`crypto.mbedtls_cipher_check_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14654)
 
   This function checks the tag for AEAD ciphers. Currently supported with GCM and ChaCha20+Poly1305. This must be called after mbedtls_cipher_finish() or mbedtls_cipher_finish_padded().
 
@@ -3837,7 +3837,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_check_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14654):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_check_tag(input_ctx input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_cipher_check_tag(input_ctx input_tag input_tag_len)
   ```
 
   **C implementation:** [cipher.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1254)
@@ -3850,7 +3850,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L14757)
+- [`crypto.mbedtls_cipher_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L14757)
 
   The generic all-in-one encryption/decryption function, for all ciphers except AEAD constructs.
 
@@ -3866,7 +3866,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_crypt`](../../docs/core_catalog/bindings/crypto.lm2#L14757):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_crypt(input_ctx input_iv input_iv_len input_input input_ilen input_output input_olen)
+  crypto.mbedtls\mbedtls_cipher_crypt(input_ctx input_iv input_iv_len input_input input_ilen input_output input_olen)
   ```
 
   <details>
@@ -3891,7 +3891,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14873)
+- [`crypto.mbedtls_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14873)
 
   The generic cipher finalization function. If data still needs to be flushed from an incomplete block, the data contained in it is padded to the size of the last block, and written to the `output` buffer.
 
@@ -3928,7 +3928,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14873):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_finish(input_ctx input_output input_olen)
+  crypto.mbedtls\mbedtls_cipher_finish(input_ctx input_output input_olen)
   ```
 
   <details>
@@ -3959,7 +3959,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_finish_padded`](../../docs/core_catalog/bindings/crypto.lm2#L14897)
+- [`crypto.mbedtls_cipher_finish_padded`](../../docs/core_catalog/bindings/crypto.lm2#L14897)
 
   The generic cipher finalization function. If data still needs to be flushed from an incomplete block, the data contained in it is padded to the size of the last block, and written to the `output` buffer.
 
@@ -3974,7 +3974,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_finish_padded`](../../docs/core_catalog/bindings/crypto.lm2#L14897):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_finish_padded(input_ctx input_output input_olen input_invalid_padding)
+  crypto.mbedtls\mbedtls_cipher_finish_padded(input_ctx input_output input_olen input_invalid_padding)
   ```
 
   <details>
@@ -4009,7 +4009,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_free`](../../docs/core_catalog/bindings/crypto.lm2#L21884)
+- [`crypto.mbedtls_cipher_free`](../../docs/core_catalog/bindings/crypto.lm2#L21884)
 
   This function frees and clears the cipher-specific context of `ctx.` Freeing `ctx` itself remains the responsibility of the caller.
 
@@ -4036,7 +4036,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_free`](../../docs/core_catalog/bindings/crypto.lm2#L21884):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_free(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_free(input_ctx)
   ```
 
   **C implementation:** [cipher.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-207)
@@ -4049,7 +4049,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L21150)
+- [`crypto.mbedtls_cipher_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L21150)
 
   This function returns the block size of the given cipher in bytes.
 
@@ -4060,7 +4060,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L21150):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_block_size(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_block_size(input_ctx)
   ```
 
   **Implementation in header:** [cipher.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-685) · [LMX adapter: crypto.lm2:21142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21142)
@@ -4073,7 +4073,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21115)
+- [`crypto.mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21115)
 
   This function returns the mode of operation for the cipher. For example, MBEDTLS_MODE_CBC.
 
@@ -4103,7 +4103,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21115):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_cipher_mode(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_cipher_mode(input_ctx)
   ```
 
   **Implementation in header:** [cipher.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-704) · [LMX adapter: crypto.lm2:21108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21108)
@@ -4116,7 +4116,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21097)
+- [`crypto.mbedtls_cipher_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21097)
 
   This function returns the size of the IV or nonce of the cipher, in Bytes.
 
@@ -4127,7 +4127,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21097):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_iv_size(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_iv_size(input_ctx)
   ```
 
   <a id="worked-capi_3aa2417f793de706"></a>
@@ -4137,7 +4137,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   ```lm2
   int:
-      observed := crypto\mbedtls\mbedtls_cipher_get_iv_size(ctx)
+      observed := crypto.mbedtls\mbedtls_cipher_get_iv_size(ctx)
       matches := observed = expected
   ```
 
@@ -4153,7 +4153,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21104)
+- [`crypto.mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21104)
 
   This function returns the key length of the cipher.
 
@@ -4184,7 +4184,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21104):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_key_bitlen(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_key_bitlen(input_ctx)
   ```
 
   **Implementation in header:** [cipher.h:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-785) · [LMX adapter: crypto.lm2:21089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21089)
@@ -4197,7 +4197,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21085)
+- [`crypto.mbedtls_cipher_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21085)
 
   This function returns the name of the given cipher as a string.
 
@@ -4207,7 +4207,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21085):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_name(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_name(input_ctx)
   ```
 
   **Implementation in header:** [cipher.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-766) · [LMX adapter: crypto.lm2:21078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21078)
@@ -4220,7 +4220,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_get_operation`](../../docs/core_catalog/bindings/crypto.lm2#L21138)
+- [`crypto.mbedtls_cipher_get_operation`](../../docs/core_catalog/bindings/crypto.lm2#L21138)
 
   This function returns the operation of the given cipher.
 
@@ -4230,7 +4230,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_get_operation`](../../docs/core_catalog/bindings/crypto.lm2#L21138):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_operation(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_operation(input_ctx)
   ```
 
   **Implementation in header:** [cipher.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-804) · [LMX adapter: crypto.lm2:21130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21130)
@@ -4243,7 +4243,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21126)
+- [`crypto.mbedtls_cipher_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21126)
 
   This function returns the type of the given cipher.
 
@@ -4273,7 +4273,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21126):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_get_type(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_get_type(input_ctx)
   ```
 
   **Implementation in header:** [cipher.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-747) · [LMX adapter: crypto.lm2:21119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21119)
@@ -4286,7 +4286,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9916)
+- [`crypto.mbedtls_cipher_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9916)
 
   This function retrieves the cipher-information structure associated with the given cipher name.
 
@@ -4297,7 +4297,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9916):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_from_string(input_cipher_name)
+  crypto.mbedtls\mbedtls_cipher_info_from_string(input_cipher_name)
   ```
 
   <details>
@@ -4317,7 +4317,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9965)
+- [`crypto.mbedtls_cipher_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9965)
 
   This function retrieves the cipher-information structure associated with the given cipher type.
 
@@ -4348,7 +4348,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9965):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_from_type(input_cipher_type)
+  crypto.mbedtls\mbedtls_cipher_info_from_type(input_cipher_type)
   ```
 
   **C implementation:** [cipher.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-86)
@@ -4361,7 +4361,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_info_from_values`](../../docs/core_catalog/bindings/crypto.lm2#L10558)
+- [`crypto.mbedtls_cipher_info_from_values`](../../docs/core_catalog/bindings/crypto.lm2#L10558)
 
   This function retrieves the cipher-information structure associated with the given cipher ID, key size and mode.
 
@@ -4372,7 +4372,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_info_from_values`](../../docs/core_catalog/bindings/crypto.lm2#L10558):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_from_values(input_cipher_id input_key_bitlen input_mode)
+  crypto.mbedtls\mbedtls_cipher_info_from_values(input_cipher_id input_key_bitlen input_mode)
   ```
 
   **C implementation:** [cipher.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-118)
@@ -4385,7 +4385,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L21214)
+- [`crypto.mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L21214)
 
   This function returns the block size of the given cipher info structure in bytes.
 
@@ -4396,7 +4396,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/bindings/crypto.lm2#L21214):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_block_size(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_get_block_size(input_info)
   ```
 
   **Implementation in header:** [cipher.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-545) · [LMX adapter: crypto.lm2:21207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21207)
@@ -4409,7 +4409,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21221)
+- [`crypto.mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21221)
 
   This function returns the size of the IV or nonce for the cipher info structure, in bytes.
 
@@ -4420,7 +4420,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/bindings/crypto.lm2#L21221):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_iv_size(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_get_iv_size(input_info)
   ```
 
   **Implementation in header:** [cipher.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-525) · [LMX adapter: crypto.lm2:21207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21207)
@@ -4433,7 +4433,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21229)
+- [`crypto.mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21229)
 
   Retrieve the key size for a cipher info structure.
 
@@ -4445,7 +4445,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21229):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_key_bitlen(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_get_key_bitlen(input_info)
   ```
 
   **Implementation in header:** [cipher.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-484) · [LMX adapter: crypto.lm2:21207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21207)
@@ -4458,7 +4458,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_info_get_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21192)
+- [`crypto.mbedtls_cipher_info_get_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21192)
 
   Retrieve the operation mode for a cipher info structure.
 
@@ -4468,7 +4468,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_info_get_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21192):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_mode(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_get_mode(input_info)
   ```
 
   **Implementation in header:** [cipher.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-463) · [LMX adapter: crypto.lm2:21185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21185)
@@ -4481,7 +4481,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_info_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21163)
+- [`crypto.mbedtls_cipher_info_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21163)
 
   Retrieve the human-readable name for a cipher info structure.
 
@@ -4512,7 +4512,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_info_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21163):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_name(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_get_name(input_info)
   ```
 
   **Implementation in header:** [cipher.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-505) · [LMX adapter: crypto.lm2:21155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21155)
@@ -4525,7 +4525,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_info_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21203)
+- [`crypto.mbedtls_cipher_info_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21203)
 
   Retrieve the identifier for a cipher info structure.
 
@@ -4535,7 +4535,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_info_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21203):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_info_get_type(input_info)
+  crypto.mbedtls\mbedtls_cipher_info_get_type(input_info)
   ```
 
   **Implementation in header:** [cipher.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=en#line-444) · [LMX adapter: crypto.lm2:21196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21196)
@@ -4548,7 +4548,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_init`](../../docs/core_catalog/bindings/crypto.lm2#L21890)
+- [`crypto.mbedtls_cipher_init`](../../docs/core_catalog/bindings/crypto.lm2#L21890)
 
   This function initializes a `ctx` as NONE.
 
@@ -4575,7 +4575,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_init`](../../docs/core_catalog/bindings/crypto.lm2#L21890):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_init(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_init(input_ctx)
   ```
 
   **C implementation:** [cipher.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-202)
@@ -4588,7 +4588,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_list`](../../docs/core_catalog/bindings/crypto.lm2#L20742)
+- [`crypto.mbedtls_cipher_list`](../../docs/core_catalog/bindings/crypto.lm2#L20742)
 
   This function retrieves the list of ciphers supported by the generic cipher module.
 
@@ -4598,7 +4598,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_list`](../../docs/core_catalog/bindings/crypto.lm2#L20742):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_list()
+  crypto.mbedtls\mbedtls_cipher_list()
   ```
 
   <details>
@@ -4621,7 +4621,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21873)
+- [`crypto.mbedtls_cipher_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21873)
 
   This function resets the cipher state.
 
@@ -4652,7 +4652,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21873):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_reset(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_reset(input_ctx)
   ```
 
   <details>
@@ -4694,7 +4694,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L14619)
+- [`crypto.mbedtls_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L14619)
 
   This function sets the initialization vector (IV) or nonce.
 
@@ -4725,7 +4725,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L14619):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_set_iv(input_ctx input_iv input_iv_len)
+  crypto.mbedtls\mbedtls_cipher_set_iv(input_ctx input_iv input_iv_len)
   ```
 
   <details>
@@ -4752,7 +4752,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L14801)
+- [`crypto.mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L14801)
 
   This function sets the padding mode, for cipher modes that use padding.
 
@@ -4765,7 +4765,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L14801):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_set_padding_mode(input_ctx input_mode)
+  crypto.mbedtls\mbedtls_cipher_set_padding_mode(input_ctx input_mode)
   ```
 
   **C implementation:** [cipher.c:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1148)
@@ -4778,7 +4778,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14569)
+- [`crypto.mbedtls_cipher_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14569)
 
   This function sets the key to use with the given context.
 
@@ -4810,7 +4810,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14569):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_setkey(input_ctx input_key input_key_bitlen input_operation)
+  crypto.mbedtls\mbedtls_cipher_setkey(input_ctx input_key input_key_bitlen input_operation)
   ```
 
   **C implementation:** [cipher.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-303)
@@ -4823,7 +4823,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_setup`](../../docs/core_catalog/bindings/crypto.lm2#L14817)
+- [`crypto.mbedtls_cipher_setup`](../../docs/core_catalog/bindings/crypto.lm2#L14817)
 
   This function prepares a cipher context for use with the given cipher primitive.
 
@@ -4856,7 +4856,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_setup`](../../docs/core_catalog/bindings/crypto.lm2#L14817):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_setup(input_ctx input_cipher_info)
+  crypto.mbedtls\mbedtls_cipher_setup(input_ctx input_cipher_info)
   ```
 
   <details>
@@ -4886,7 +4886,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_setup_psa`](../../docs/core_catalog/bindings/crypto.lm2#L14836)
+- [`crypto.mbedtls_cipher_setup_psa`](../../docs/core_catalog/bindings/crypto.lm2#L14836)
 
   This function initializes a cipher context for PSA-based use with the given cipher primitive.
 
@@ -4899,7 +4899,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_setup_psa`](../../docs/core_catalog/bindings/crypto.lm2#L14836):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_setup_psa(input_ctx input_cipher_info input_taglen)
+  crypto.mbedtls\mbedtls_cipher_setup_psa(input_ctx input_cipher_info input_taglen)
   ```
 
   <details>
@@ -4924,7 +4924,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L14785)
+- [`crypto.mbedtls_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L14785)
 
   The generic cipher update function. It encrypts or decrypts using the given cipher context. Writes as many block-sized blocks of data as possible to output. Any data that cannot be written immediately is either added to the next block, or flushed when mbedtls_cipher_finish() or mbedtls_cipher_finish_padded() is called. Exception: For MBEDTLS_MODE_ECB, expects a single block in size. For example, 16 Bytes for AES.
 
@@ -4958,7 +4958,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L14785):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_update(input_ctx input_input input_ilen input_output input_olen)
+  crypto.mbedtls\mbedtls_cipher_update(input_ctx input_input input_ilen input_output input_olen)
   ```
 
   <details>
@@ -4978,7 +4978,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14586)
+- [`crypto.mbedtls_cipher_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14586)
 
   This function adds additional data for AEAD ciphers. Currently supported with GCM and ChaCha20+Poly1305.
 
@@ -5008,7 +5008,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14586):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_update_ad(input_ctx input_ad input_ad_len)
+  crypto.mbedtls\mbedtls_cipher_update_ad(input_ctx input_ad input_ad_len)
   ```
 
   **C implementation:** [cipher.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-532)
@@ -5021,7 +5021,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_cipher_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14916)
+- [`crypto.mbedtls_cipher_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14916)
 
   This function writes a tag for AEAD ciphers. Currently supported with GCM and ChaCha20+Poly1305. This must be called after mbedtls_cipher_finish() or mbedtls_cipher_finish_padded().
 
@@ -5051,7 +5051,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`mbedtls_cipher_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14916):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_write_tag(input_ctx input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_cipher_write_tag(input_ctx input_tag input_tag_len)
   ```
 
   **C implementation:** [cipher.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1208)
@@ -5064,7 +5064,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\psa_can_do_cipher`](../../docs/core_catalog/bindings/crypto.lm2#L11822)
+- [`crypto.psa_can_do_cipher`](../../docs/core_catalog/bindings/crypto.lm2#L11822)
 
   Tell if PSA is ready for this cipher.
 
@@ -5073,7 +5073,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`psa_can_do_cipher`](../../docs/core_catalog/bindings/crypto.lm2#L11822):**
 
   ```lm2
-  crypto\mbedtls\psa_can_do_cipher(input_key_type input_cipher_alg)
+  crypto.mbedtls\psa_can_do_cipher(input_key_type input_cipher_alg)
   ```
 
   <details>
@@ -5096,7 +5096,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_cipher_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22581)
+- [`crypto.psa_cipher_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22581)
 
   Abort a cipher operation.
 
@@ -5112,7 +5112,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`psa_cipher_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22581):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_abort(input_operation)
+  crypto.mbedtls\psa_cipher_abort(input_operation)
   ```
 
   <details>
@@ -5142,7 +5142,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_cipher_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11422)
+- [`crypto.psa_cipher_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11422)
 
   Decrypt a message using a symmetric cipher.
 
@@ -5166,7 +5166,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`psa_cipher_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11422):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_decrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_cipher_decrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -5189,7 +5189,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_cipher_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19007)
+- [`crypto.psa_cipher_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19007)
 
   Set the key for a multipart symmetric decryption operation.
 
@@ -5213,7 +5213,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`psa_cipher_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19007):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_decrypt_setup(input_operation input_key input_alg)
+  crypto.mbedtls\psa_cipher_decrypt_setup(input_operation input_key input_alg)
   ```
 
   <details>
@@ -5261,7 +5261,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_cipher_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11444)
+- [`crypto.psa_cipher_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11444)
 
   Encrypt a message using a symmetric cipher.
 
@@ -5285,7 +5285,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`psa_cipher_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11444):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_encrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_cipher_encrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -5310,7 +5310,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_cipher_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19025)
+- [`crypto.psa_cipher_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19025)
 
   Set the key for a multipart symmetric encryption operation.
 
@@ -5334,7 +5334,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`psa_cipher_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19025):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_encrypt_setup(input_operation input_key input_alg)
+  crypto.mbedtls\psa_cipher_encrypt_setup(input_operation input_key input_alg)
   ```
 
   <details>
@@ -5382,7 +5382,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19074)
+- [`crypto.psa_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19074)
 
   Finish encrypting or decrypting a message in a cipher operation.
 
@@ -5413,7 +5413,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`psa_cipher_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19074):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_finish(input_operation input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_cipher_finish(input_operation input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -5444,7 +5444,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_cipher_generate_iv`](../../docs/core_catalog/bindings/crypto.lm2#L19048)
+- [`crypto.psa_cipher_generate_iv`](../../docs/core_catalog/bindings/crypto.lm2#L19048)
 
   Generate an IV for a symmetric encryption operation.
 
@@ -5467,7 +5467,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`psa_cipher_generate_iv`](../../docs/core_catalog/bindings/crypto.lm2#L19048):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_generate_iv(input_operation input_iv input_iv_size input_iv_length)
+  crypto.mbedtls\psa_cipher_generate_iv(input_operation input_iv input_iv_size input_iv_length)
   ```
 
   <details>
@@ -5495,14 +5495,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_cipher_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20796)
+- [`crypto.psa_cipher_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20796)
 
   Return an initial value for a cipher operation object.
 
   **Call shape [`psa_cipher_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20796):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_operation_init()
+  crypto.mbedtls\psa_cipher_operation_init()
   ```
 
   **Implementation in header:** [crypto_struct.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-121) · [LMX adapter: crypto.lm2:20790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20790)
@@ -5515,7 +5515,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L18955)
+- [`crypto.psa_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L18955)
 
   Set the IV for a symmetric encryption or decryption operation.
 
@@ -5539,7 +5539,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`psa_cipher_set_iv`](../../docs/core_catalog/bindings/crypto.lm2#L18955):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_set_iv(input_operation input_iv input_iv_length)
+  crypto.mbedtls\psa_cipher_set_iv(input_operation input_iv input_iv_length)
   ```
 
   <details>
@@ -5570,7 +5570,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L18982)
+- [`crypto.psa_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L18982)
 
   Encrypt or decrypt a message fragment in an active cipher operation.
 
@@ -5593,7 +5593,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`psa_cipher_update`](../../docs/core_catalog/bindings/crypto.lm2#L18982):**
 
   ```lm2
-  crypto\mbedtls\psa_cipher_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_cipher_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -5621,7 +5621,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_block_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L433)
+- [`crypto.crypto_block_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L433)
 
   Clean encryption / decryption context.
 
@@ -5630,7 +5630,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`apr_crypto_block_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L433):**
 
   ```lm2
-  crypto\apr_util\crypto_block_cleanup(input_ctx)
+  crypto.apr_util\crypto_block_cleanup(input_ctx)
   ```
 
   <details>
@@ -5650,7 +5650,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_block_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L381)
+- [`crypto.crypto_block_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L381)
 
   Decrypt data provided by in, write it to out.
 
@@ -5660,7 +5660,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`apr_crypto_block_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L381):**
 
   ```lm2
-  crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
+  crypto.apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
   ```
 
   <details>
@@ -5686,7 +5686,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_block_decrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L410)
+- [`crypto.crypto_block_decrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L410)
 
   Decrypt final data block, write it to out.
 
@@ -5698,7 +5698,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`apr_crypto_block_decrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L410):**
 
   ```lm2
-  crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
+  crypto.apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
   ```
 
   <details>
@@ -5723,7 +5723,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_block_decrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L214)
+- [`crypto.crypto_block_decrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L214)
 
   Initialise a context for decrypting arbitrary data using the given key.
 
@@ -5734,7 +5734,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`apr_crypto_block_decrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L214):**
 
   ```lm2
-  crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
+  crypto.apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
   ```
 
   <details>
@@ -5755,7 +5755,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_block_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L392)
+- [`crypto.crypto_block_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L392)
 
   Encrypt data provided by in, write it to out.
 
@@ -5765,7 +5765,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`apr_crypto_block_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L392):**
 
   ```lm2
-  crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
+  crypto.apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
   ```
 
   <details>
@@ -5791,7 +5791,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_block_encrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L421)
+- [`crypto.crypto_block_encrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L421)
 
   Encrypt final data block, write it to out.
 
@@ -5803,7 +5803,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`apr_crypto_block_encrypt_finish`](../../docs/core_catalog/bindings/crypto.lm2#L421):**
 
   ```lm2
-  crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
+  crypto.apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
   ```
 
   <details>
@@ -5828,7 +5828,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_block_encrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L193)
+- [`crypto.crypto_block_encrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L193)
 
   Initialise a context for encrypting arbitrary data using the given key.
 
@@ -5839,7 +5839,7 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   **Call shape [`apr_crypto_block_encrypt_init`](../../docs/core_catalog/bindings/crypto.lm2#L193):**
 
   ```lm2
-  crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
+  crypto.apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
   ```
 
   <details>
@@ -5870,7 +5870,7 @@ This family contains key setup, key-property checks and block processing.
 | `input`, `output`, `mode`, `length`, `iv` | ECB processes 8 bytes; CBC takes a length divisible by 8 and a mutable IV[8]. Mode selects the direction. |
 | `SK`, `verbose` | Low-level setkey writes the schedule to SK; verbose enables detailed self-test output. |
 
-- [`crypto\mbedtls_des3_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15135)
+- [`crypto.mbedtls_des3_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15135)
 
   3DES-CBC buffer encryption/decryption
 
@@ -5879,7 +5879,7 @@ This family contains key setup, key-property checks and block processing.
   **Call shape [`mbedtls_des3_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15135):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_des3_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   <details>
@@ -5909,7 +5909,7 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des3_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15069)
+- [`crypto.mbedtls_des3_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15069)
 
   3DES-ECB block encryption/decryption
 
@@ -5918,7 +5918,7 @@ This family contains key setup, key-property checks and block processing.
   **Call shape [`mbedtls_des3_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15069):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_crypt_ecb(input_ctx input_input input_output)
+  crypto.mbedtls\mbedtls_des3_crypt_ecb(input_ctx input_input input_output)
   ```
 
   <details>
@@ -5940,14 +5940,14 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des3_free`](../../docs/core_catalog/bindings/crypto.lm2#L21917)
+- [`crypto.mbedtls_des3_free`](../../docs/core_catalog/bindings/crypto.lm2#L21917)
 
   Clear Triple-DES context
 
   **Call shape [`mbedtls_des3_free`](../../docs/core_catalog/bindings/crypto.lm2#L21917):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_free(input_ctx)
+  crypto.mbedtls\mbedtls_des3_free(input_ctx)
   ```
 
   <details>
@@ -5969,14 +5969,14 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des3_init`](../../docs/core_catalog/bindings/crypto.lm2#L21923)
+- [`crypto.mbedtls_des3_init`](../../docs/core_catalog/bindings/crypto.lm2#L21923)
 
   Initialize Triple-DES context
 
   **Call shape [`mbedtls_des3_init`](../../docs/core_catalog/bindings/crypto.lm2#L21923):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_init(input_ctx)
+  crypto.mbedtls\mbedtls_des3_init(input_ctx)
   ```
 
   <details>
@@ -5998,7 +5998,7 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des3_set2key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15083)
+- [`crypto.mbedtls_des3_set2key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15083)
 
   Triple-DES key schedule (112-bit, decryption)
 
@@ -6007,7 +6007,7 @@ This family contains key setup, key-property checks and block processing.
   **Call shape [`mbedtls_des3_set2key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15083):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_set2key_dec(input_ctx input_key)
+  crypto.mbedtls\mbedtls_des3_set2key_dec(input_ctx input_key)
   ```
 
   <details>
@@ -6029,7 +6029,7 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des3_set2key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15091)
+- [`crypto.mbedtls_des3_set2key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15091)
 
   Triple-DES key schedule (112-bit, encryption)
 
@@ -6038,7 +6038,7 @@ This family contains key setup, key-property checks and block processing.
   **Call shape [`mbedtls_des3_set2key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15091):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_set2key_enc(input_ctx input_key)
+  crypto.mbedtls\mbedtls_des3_set2key_enc(input_ctx input_key)
   ```
 
   <details>
@@ -6060,7 +6060,7 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des3_set3key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15105)
+- [`crypto.mbedtls_des3_set3key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15105)
 
   Triple-DES key schedule (168-bit, decryption)
 
@@ -6069,7 +6069,7 @@ This family contains key setup, key-property checks and block processing.
   **Call shape [`mbedtls_des3_set3key_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15105):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_set3key_dec(input_ctx input_key)
+  crypto.mbedtls\mbedtls_des3_set3key_dec(input_ctx input_key)
   ```
 
   <details>
@@ -6091,7 +6091,7 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des3_set3key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15113)
+- [`crypto.mbedtls_des3_set3key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15113)
 
   Triple-DES key schedule (168-bit, encryption)
 
@@ -6100,7 +6100,7 @@ This family contains key setup, key-property checks and block processing.
   **Call shape [`mbedtls_des3_set3key_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15113):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des3_set3key_enc(input_ctx input_key)
+  crypto.mbedtls\mbedtls_des3_set3key_enc(input_ctx input_key)
   ```
 
   <details>
@@ -6122,14 +6122,14 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15194)
+- [`crypto.mbedtls_des_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15194)
 
   DES-CBC buffer encryption/decryption
 
   **Call shape [`mbedtls_des_crypt_cbc`](../../docs/core_catalog/bindings/crypto.lm2#L15194):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
+  crypto.mbedtls\mbedtls_des_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
   <details>
@@ -6159,7 +6159,7 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15151)
+- [`crypto.mbedtls_des_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15151)
 
   DES-ECB block encryption/decryption
 
@@ -6168,7 +6168,7 @@ This family contains key setup, key-property checks and block processing.
   **Call shape [`mbedtls_des_crypt_ecb`](../../docs/core_catalog/bindings/crypto.lm2#L15151):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_crypt_ecb(input_ctx input_input input_output)
+  crypto.mbedtls\mbedtls_des_crypt_ecb(input_ctx input_input input_output)
   ```
 
   <details>
@@ -6190,14 +6190,14 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des_free`](../../docs/core_catalog/bindings/crypto.lm2#L21933)
+- [`crypto.mbedtls_des_free`](../../docs/core_catalog/bindings/crypto.lm2#L21933)
 
   Clear DES context
 
   **Call shape [`mbedtls_des_free`](../../docs/core_catalog/bindings/crypto.lm2#L21933):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_free(input_ctx)
+  crypto.mbedtls\mbedtls_des_free(input_ctx)
   ```
 
   <details>
@@ -6219,14 +6219,14 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des_init`](../../docs/core_catalog/bindings/crypto.lm2#L21939)
+- [`crypto.mbedtls_des_init`](../../docs/core_catalog/bindings/crypto.lm2#L21939)
 
   Initialize DES context
 
   **Call shape [`mbedtls_des_init`](../../docs/core_catalog/bindings/crypto.lm2#L21939):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_init(input_ctx)
+  crypto.mbedtls\mbedtls_des_init(input_ctx)
   ```
 
   <details>
@@ -6248,7 +6248,7 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des_key_check_key_parity`](../../docs/core_catalog/bindings/crypto.lm2#L10002)
+- [`crypto.mbedtls_des_key_check_key_parity`](../../docs/core_catalog/bindings/crypto.lm2#L10002)
 
   Check that key parity on the given key is odd.
 
@@ -6257,7 +6257,7 @@ This family contains key setup, key-property checks and block processing.
   **Call shape [`mbedtls_des_key_check_key_parity`](../../docs/core_catalog/bindings/crypto.lm2#L10002):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_key_check_key_parity(input_key)
+  crypto.mbedtls\mbedtls_des_key_check_key_parity(input_key)
   ```
 
   <details>
@@ -6284,7 +6284,7 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des_key_check_weak`](../../docs/core_catalog/bindings/crypto.lm2#L10009)
+- [`crypto.mbedtls_des_key_check_weak`](../../docs/core_catalog/bindings/crypto.lm2#L10009)
 
   Check that key is not a weak or semi-weak DES key
 
@@ -6293,7 +6293,7 @@ This family contains key setup, key-property checks and block processing.
   **Call shape [`mbedtls_des_key_check_weak`](../../docs/core_catalog/bindings/crypto.lm2#L10009):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_key_check_weak(input_key)
+  crypto.mbedtls\mbedtls_des_key_check_weak(input_key)
   ```
 
   <details>
@@ -6315,14 +6315,14 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des_key_set_parity`](../../docs/core_catalog/bindings/crypto.lm2#L22831)
+- [`crypto.mbedtls_des_key_set_parity`](../../docs/core_catalog/bindings/crypto.lm2#L22831)
 
   Set key parity on the given key to odd.
 
   **Call shape [`mbedtls_des_key_set_parity`](../../docs/core_catalog/bindings/crypto.lm2#L22831):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_key_set_parity(input_key)
+  crypto.mbedtls\mbedtls_des_key_set_parity(input_key)
   ```
 
   <details>
@@ -6347,7 +6347,7 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10250)
+- [`crypto.mbedtls_des_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10250)
 
   Checkup routine
 
@@ -6356,7 +6356,7 @@ This family contains key setup, key-property checks and block processing.
   **Call shape [`mbedtls_des_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10250):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_des_self_test(input_verbose)
   ```
 
   <a id="worked-capi_7e7511bfd0c09f6e"></a>
@@ -6367,7 +6367,7 @@ This family contains key setup, key-property checks and block processing.
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_des_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_des_self_test(verbose)
       passed := status = 0
   ```
 
@@ -6383,14 +6383,14 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L20718)
+- [`crypto.mbedtls_des_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L20718)
 
   Internal function for key expansion. (Only exposed to allow overriding it, see MBEDTLS_DES_SETKEY_ALT)
 
   **Call shape [`mbedtls_des_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L20718):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_setkey(input_SK input_key)
+  crypto.mbedtls\mbedtls_des_setkey(input_SK input_key)
   ```
 
   <details>
@@ -6412,7 +6412,7 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15165)
+- [`crypto.mbedtls_des_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15165)
 
   DES key schedule (56-bit, decryption)
 
@@ -6421,7 +6421,7 @@ This family contains key setup, key-property checks and block processing.
   **Call shape [`mbedtls_des_setkey_dec`](../../docs/core_catalog/bindings/crypto.lm2#L15165):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_setkey_dec(input_ctx input_key)
+  crypto.mbedtls\mbedtls_des_setkey_dec(input_ctx input_key)
   ```
 
   <details>
@@ -6443,7 +6443,7 @@ This family contains key setup, key-property checks and block processing.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_des_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15173)
+- [`crypto.mbedtls_des_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15173)
 
   DES key schedule (56-bit, encryption)
 
@@ -6452,7 +6452,7 @@ This family contains key setup, key-property checks and block processing.
   **Call shape [`mbedtls_des_setkey_enc`](../../docs/core_catalog/bindings/crypto.lm2#L15173):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_des_setkey_enc(input_ctx input_key)
+  crypto.mbedtls\mbedtls_des_setkey_enc(input_ctx input_key)
   ```
 
   <details>
@@ -6480,7 +6480,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `oid` is an ASN.1 object identifier; `cipher_alg` receives the corresponding mbedtls_cipher_type_t.
 
-- [`crypto\mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12114)
+- [`crypto.mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12114)
 
   Translate encryption algorithm OID into cipher_type
 
@@ -6489,7 +6489,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12114):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_cipher_alg(input_oid input_cipher_alg)
+  crypto.mbedtls\mbedtls_oid_get_cipher_alg(input_oid input_cipher_alg)
   ```
 
   <a id="worked-capi_13cf316e51bfea61"></a>
@@ -6499,7 +6499,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   int:
-      status := crypto\mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
+      status := crypto.mbedtls\mbedtls_oid_get_cipher_alg(oid cipher_alg)
       succeeded := status = 0
   ```
 

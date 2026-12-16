@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `audio\dsp`.
+Группа: `audio.dsp`.
 
 AGC оценивает уровень входного сигнала и изменяет усиление. Сначала задайте параметры реакции, затем передавайте отсчёты или блоки. Оценки уровня, состояние squelch и текущее усиление можно читать из того же объекта.
 
@@ -30,14 +30,14 @@ AGC оценивает уровень входного сигнала и изм�
 | `_rssi`, `_thresh` | RSSI и порог squelch в dB. |
 | `_timeout` | Число отсчётов до срабатывания timeout squelch. |
 
-- [`audio\dsp\agc_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4881)
+- [`audio.dsp\agc_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4881)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`agc_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L4881):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_copy(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-92)
@@ -50,14 +50,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27416)
+- [`audio.dsp\agc_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27416)
 
   Создайте object автоматической регулировки усиления.
 
   **Форма вызова [`agc_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_create()
+  audio.dsp\liquid_dsp\agc_crcf_create()
   ```
 
   **Реализация C:** [agc.proto.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-68)
@@ -70,14 +70,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4939)
+- [`audio.dsp\agc_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4939)
 
   Уничтожить object, освободив всю внутренне выделенную memory.
 
   **Форма вызова [`agc_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4939):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-105)
@@ -90,14 +90,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9762)
+- [`audio.dsp\agc_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9762)
 
   Выполните автоматическую регулировку усиления на одном входном отсчете
 
   **Форма вызова [`agc_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9762):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\agc_crcf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [agc.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-148)
@@ -110,14 +110,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L9795)
+- [`audio.dsp\agc_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L9795)
 
   Выполните автоматическую регулировку усиления для блока выборок, на который указывает _x, и сохраните результат в array той же длины _y.
 
   **Форма вызова [`agc_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L9795):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\agc_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [agc.proto.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-186)
@@ -130,14 +130,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L4892)
+- [`audio.dsp\agc_crcf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L4892)
 
   Получите полосу пропускания контурного фильтра object agc.
 
   **Форма вызова [`agc_crcf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L4892):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_get_bandwidth(input__q)
   ```
 
   <a id="worked-capi_df1fb95fb188e1e6"></a>
@@ -147,7 +147,7 @@ AGC оценивает уровень входного сигнала и изм�
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\agc_crcf_get_bandwidth(_q)
+      observed := audio.dsp\liquid_dsp\agc_crcf_get_bandwidth(_q)
       difference := observed - reference
   ```
 
@@ -163,14 +163,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L4899)
+- [`audio.dsp\agc_crcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L4899)
 
   Получите значение усиления, которое в данный момент применяется к входному сигналу (линейное).
 
   **Форма вызова [`agc_crcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L4899):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_get_gain(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_get_gain(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-294)
@@ -183,14 +183,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L4907)
+- [`audio.dsp\agc_crcf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L4907)
 
   Получите индикацию предполагаемого уровня принятого сигнала object agc (RSSI) на входном сигнале. Это похоже на получение уровня сигнала (см. выше), но возвращает результат в формате dB, а не в линейном масштабе.
 
   **Форма вызова [`agc_crcf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L4907):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_get_rssi(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_get_rssi(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-272)
@@ -203,14 +203,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L4914)
+- [`audio.dsp\agc_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L4914)
 
   Получите выходное масштабирование, примененное к каждому образцу (линейное).
 
   **Форма вызова [`agc_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L4914):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_get_scale(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_get_scale(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-314)
@@ -223,14 +223,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L4921)
+- [`audio.dsp\agc_crcf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L4921)
 
   Получите предполагаемый уровень энергии входного сигнала относительно единицы. Результатом является линейное значение.
 
   **Форма вызова [`agc_crcf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L4921):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_get_signal_level(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_get_signal_level(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-249)
@@ -243,14 +243,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_init`](../../docs/core_catalog/bindings/audio.lm2#L9777)
+- [`audio.dsp\agc_crcf_init`](../../docs/core_catalog/bindings/audio.lm2#L9777)
 
   Оцените уровень сигнала и инициализируйте внутреннее усиление во входном array.
 
   **Форма вызова [`agc_crcf_init`](../../docs/core_catalog/bindings/audio.lm2#L9777):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_init(input__q input__x input__n)
+  audio.dsp\liquid_dsp\agc_crcf_init(input__q input__x input__n)
   ```
 
   **Реализация C:** [agc.proto.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-336)
@@ -263,14 +263,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L4946)
+- [`audio.dsp\agc_crcf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L4946)
 
   Получить состояние lock object agc
 
   **Форма вызова [`agc_crcf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L4946):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_is_locked(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_is_locked(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-216)
@@ -283,14 +283,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_lock`](../../docs/core_catalog/bindings/audio.lm2#L4955)
+- [`audio.dsp\agc_crcf_lock`](../../docs/core_catalog/bindings/audio.lm2#L4955)
 
   Заблокировать object agc. В заблокированном состоянии object agc по-прежнему оценивает уровень сигнала, но настройка усиления фиксирована и не изменяется. Это полезно для обеспечения грубой коррекции уровня входного сигнала и быстрого обнаружения packet packet, но без искажения сигналов изменением амплитуды из-за модуляции.
 
   **Форма вызова [`agc_crcf_lock`](../../docs/core_catalog/bindings/audio.lm2#L4955):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_lock(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_lock(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-201)
@@ -303,14 +303,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L4963)
+- [`audio.dsp\agc_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L4963)
 
   Вывод свойств object на стандартный вывод, включая индикацию уровня полученного сигнала (RSSI), полосу пропускания контура, состояние lock и состояние шумоподавления.
 
   **Форма вызова [`agc_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L4963):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_print(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_print(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-114)
@@ -323,14 +323,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4972)
+- [`audio.dsp\agc_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4972)
 
   Сброс внутреннего состояния object agc, включая оценку усиления, оценку уровня входного сигнала, состояние lock и режим шумоподавления. Если режим шумоподавления отключен, он остается отключенным, но все включенные режимы (например, LIQUID_AGC_SQUELCH_TIMEOUT) сбрасываются только на LIQUID_AGC_SQUELCH_ENABLED.
 
   **Форма вызова [`agc_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_reset(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-126)
@@ -343,14 +343,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L9684)
+- [`audio.dsp\agc_crcf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L9684)
 
   Установите полосу пропускания контурного фильтра: время атаки/восстановления.
 
   **Форма вызова [`agc_crcf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L9684):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_set_bandwidth(input__q input__bt)
+  audio.dsp\liquid_dsp\agc_crcf_set_bandwidth(input__q input__bt)
   ```
 
   **Реализация C:** [agc.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-230)
@@ -363,14 +363,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L9696)
+- [`audio.dsp\agc_crcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L9696)
 
   Установите внутреннее усиление object agc, указав явное линейное значение.
 
   **Форма вызова [`agc_crcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L9696):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_set_gain(input__q input__gain)
+  audio.dsp\liquid_dsp\agc_crcf_set_gain(input__q input__gain)
   ```
 
   **Реализация C:** [agc.proto.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-300)
@@ -383,14 +383,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L9709)
+- [`audio.dsp\agc_crcf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L9709)
 
   Установите индикацию предполагаемого уровня полученного сигнала object agc (RSSI) для входного сигнала, указав явное значение в dB.
 
   **Форма вызова [`agc_crcf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L9709):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_set_rssi(input__q input__rssi)
+  audio.dsp\liquid_dsp\agc_crcf_set_rssi(input__q input__rssi)
   ```
 
   **Реализация C:** [agc.proto.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-278)
@@ -403,14 +403,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L9722)
+- [`audio.dsp\agc_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L9722)
 
   Установите масштабирование вывода object agc (линейное). Обратите внимание, что это влияет на ответ AGC. _gain: усиление, применяемое к входному сигналу, _gain > 0
 
   **Форма вызова [`agc_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L9722):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\agc_crcf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [agc.proto.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-320)
@@ -423,14 +423,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L9747)
+- [`audio.dsp\agc_crcf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L9747)
 
   Установите оценку object agc входного сигнала путем указания явного линейного значения. Это полезно для инициализации object agc с предварительной оценкой уровня сигнала, чтобы помочь добиться сходимости.
 
   **Форма вызова [`agc_crcf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L9747):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_set_signal_level(input__q input__x2)
+  audio.dsp\liquid_dsp\agc_crcf_set_signal_level(input__q input__x2)
   ```
 
   **Реализация C:** [agc.proto.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-255)
@@ -443,14 +443,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L4979)
+- [`audio.dsp\agc_crcf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L4979)
 
   Отключите режим шумоподавления.
 
   **Форма вызова [`agc_crcf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L4979):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_disable(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_squelch_disable(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-367)
@@ -463,14 +463,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L4986)
+- [`audio.dsp\agc_crcf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L4986)
 
   Включите режим шумоподавления.
 
   **Форма вызова [`agc_crcf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L4986):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_enable(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_squelch_enable(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-360)
@@ -483,14 +483,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L4993)
+- [`audio.dsp\agc_crcf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L4993)
 
   Получить статус шумоподавления (например, LIQUID_AGC_SQUELCH_TIMEOUT)
 
   **Форма вызова [`agc_crcf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L4993):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_get_status(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_squelch_get_status(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-412)
@@ -503,14 +503,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L4928)
+- [`audio.dsp\agc_crcf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L4928)
 
   Получить порог шумоподавления (значение в dB)
 
   **Форма вызова [`agc_crcf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L4928):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_get_threshold(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_squelch_get_threshold(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-390)
@@ -523,14 +523,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L5018)
+- [`audio.dsp\agc_crcf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L5018)
 
   Получить timeout шумоподавления (количество выборок)
 
   **Форма вызова [`agc_crcf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L5018):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_get_timeout(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_squelch_get_timeout(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-406)
@@ -543,14 +543,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L5000)
+- [`audio.dsp\agc_crcf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L5000)
 
   Возвращаемый flag, указывающий, включено ли шумоподавление или нет.
 
   **Форма вызова [`agc_crcf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L5000):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_is_enabled(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_squelch_is_enabled(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-374)
@@ -563,14 +563,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9734)
+- [`audio.dsp\agc_crcf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9734)
 
   Установите порог включения/выключения шумоподавления.
 
   **Форма вызова [`agc_crcf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9734):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_set_threshold(input__q input__thresh)
+  audio.dsp\liquid_dsp\agc_crcf_squelch_set_threshold(input__q input__thresh)
   ```
 
   **Реализация C:** [agc.proto.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-382)
@@ -583,14 +583,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L9808)
+- [`audio.dsp\agc_crcf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L9808)
 
   Установите timeout перед включением шумоподавителя.
 
   **Форма вызова [`agc_crcf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L9808):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_squelch_set_timeout(input__q input__timeout)
+  audio.dsp\liquid_dsp\agc_crcf_squelch_set_timeout(input__q input__timeout)
   ```
 
   **Реализация C:** [agc.proto.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-398)
@@ -603,14 +603,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_crcf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L5007)
+- [`audio.dsp\agc_crcf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L5007)
 
   Разблокируйте object agc и возобновите коррекцию амплитуды.
 
   **Форма вызова [`agc_crcf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L5007):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_crcf_unlock(input__q)
+  audio.dsp\liquid_dsp\agc_crcf_unlock(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-209)
@@ -623,14 +623,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5030)
+- [`audio.dsp\agc_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5030)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`agc_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5030):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_copy(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-92)
@@ -643,14 +643,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L27425)
+- [`audio.dsp\agc_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L27425)
 
   Создайте object автоматической регулировки усиления.
 
   **Форма вызова [`agc_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L27425):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_create()
+  audio.dsp\liquid_dsp\agc_rrrf_create()
   ```
 
   **Реализация C:** [agc.proto.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-68)
@@ -663,14 +663,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5088)
+- [`audio.dsp\agc_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5088)
 
   Уничтожить object, освободив всю внутренне выделенную memory.
 
   **Форма вызова [`agc_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5088):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-105)
@@ -683,14 +683,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9899)
+- [`audio.dsp\agc_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9899)
 
   Выполните автоматическую регулировку усиления на одном входном отсчете
 
   **Форма вызова [`agc_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L9899):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\agc_rrrf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [agc.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-148)
@@ -703,14 +703,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L9932)
+- [`audio.dsp\agc_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L9932)
 
   Выполните автоматическую регулировку усиления для блока выборок, на который указывает _x, и сохраните результат в array той же длины _y.
 
   **Форма вызова [`agc_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L9932):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\agc_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [agc.proto.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-186)
@@ -723,14 +723,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L5041)
+- [`audio.dsp\agc_rrrf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L5041)
 
   Получите полосу пропускания контурного фильтра object agc.
 
   **Форма вызова [`agc_rrrf_get_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L5041):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_get_bandwidth(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_get_bandwidth(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-222)
@@ -743,14 +743,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L5048)
+- [`audio.dsp\agc_rrrf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L5048)
 
   Получите значение усиления, которое в данный момент применяется к входному сигналу (линейное).
 
   **Форма вызова [`agc_rrrf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L5048):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_get_gain(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_get_gain(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-294)
@@ -763,14 +763,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L5056)
+- [`audio.dsp\agc_rrrf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L5056)
 
   Получите индикацию предполагаемого уровня принятого сигнала object agc (RSSI) на входном сигнале. Это похоже на получение уровня сигнала (см. выше), но возвращает результат в формате dB, а не в линейном масштабе.
 
   **Форма вызова [`agc_rrrf_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L5056):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_get_rssi(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_get_rssi(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-272)
@@ -783,14 +783,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L5063)
+- [`audio.dsp\agc_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L5063)
 
   Получите выходное масштабирование, примененное к каждому образцу (линейное).
 
   **Форма вызова [`agc_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L5063):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_get_scale(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_get_scale(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-314)
@@ -803,14 +803,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L5070)
+- [`audio.dsp\agc_rrrf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L5070)
 
   Получите предполагаемый уровень энергии входного сигнала относительно единицы. Результатом является линейное значение.
 
   **Форма вызова [`agc_rrrf_get_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L5070):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_get_signal_level(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_get_signal_level(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-249)
@@ -823,14 +823,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_init`](../../docs/core_catalog/bindings/audio.lm2#L9914)
+- [`audio.dsp\agc_rrrf_init`](../../docs/core_catalog/bindings/audio.lm2#L9914)
 
   Оцените уровень сигнала и инициализируйте внутреннее усиление во входном array.
 
   **Форма вызова [`agc_rrrf_init`](../../docs/core_catalog/bindings/audio.lm2#L9914):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_init(input__q input__x input__n)
+  audio.dsp\liquid_dsp\agc_rrrf_init(input__q input__x input__n)
   ```
 
   **Реализация C:** [agc.proto.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-336)
@@ -843,14 +843,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L5095)
+- [`audio.dsp\agc_rrrf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L5095)
 
   Получить состояние lock object agc
 
   **Форма вызова [`agc_rrrf_is_locked`](../../docs/core_catalog/bindings/audio.lm2#L5095):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_is_locked(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_is_locked(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-216)
@@ -863,14 +863,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_lock`](../../docs/core_catalog/bindings/audio.lm2#L5104)
+- [`audio.dsp\agc_rrrf_lock`](../../docs/core_catalog/bindings/audio.lm2#L5104)
 
   Заблокировать object agc. В заблокированном состоянии object agc по-прежнему оценивает уровень сигнала, но настройка усиления фиксирована и не изменяется. Это полезно для обеспечения грубой коррекции уровня входного сигнала и быстрого обнаружения packet packet, но без искажения сигналов изменением амплитуды из-за модуляции.
 
   **Форма вызова [`agc_rrrf_lock`](../../docs/core_catalog/bindings/audio.lm2#L5104):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_lock(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_lock(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-201)
@@ -883,14 +883,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5112)
+- [`audio.dsp\agc_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5112)
 
   Вывод свойств object на стандартный вывод, включая индикацию уровня полученного сигнала (RSSI), полосу пропускания контура, состояние lock и состояние шумоподавления.
 
   **Форма вызова [`agc_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5112):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_print(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-114)
@@ -903,14 +903,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5121)
+- [`audio.dsp\agc_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5121)
 
   Сброс внутреннего состояния object agc, включая оценку усиления, оценку уровня входного сигнала, состояние lock и режим шумоподавления. Если режим шумоподавления отключен, он остается отключенным, но все включенные режимы (например, LIQUID_AGC_SQUELCH_TIMEOUT) сбрасываются только на LIQUID_AGC_SQUELCH_ENABLED.
 
   **Форма вызова [`agc_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5121):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-126)
@@ -923,14 +923,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L9821)
+- [`audio.dsp\agc_rrrf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L9821)
 
   Установите полосу пропускания контурного фильтра: время атаки/восстановления.
 
   **Форма вызова [`agc_rrrf_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L9821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_set_bandwidth(input__q input__bt)
+  audio.dsp\liquid_dsp\agc_rrrf_set_bandwidth(input__q input__bt)
   ```
 
   **Реализация C:** [agc.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-230)
@@ -943,14 +943,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L9833)
+- [`audio.dsp\agc_rrrf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L9833)
 
   Установите внутреннее усиление object agc, указав явное линейное значение.
 
   **Форма вызова [`agc_rrrf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L9833):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_set_gain(input__q input__gain)
+  audio.dsp\liquid_dsp\agc_rrrf_set_gain(input__q input__gain)
   ```
 
   **Реализация C:** [agc.proto.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-300)
@@ -963,14 +963,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L9846)
+- [`audio.dsp\agc_rrrf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L9846)
 
   Установите индикацию предполагаемого уровня полученного сигнала object agc (RSSI) для входного сигнала, указав явное значение в dB.
 
   **Форма вызова [`agc_rrrf_set_rssi`](../../docs/core_catalog/bindings/audio.lm2#L9846):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_set_rssi(input__q input__rssi)
+  audio.dsp\liquid_dsp\agc_rrrf_set_rssi(input__q input__rssi)
   ```
 
   **Реализация C:** [agc.proto.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-278)
@@ -983,14 +983,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L9859)
+- [`audio.dsp\agc_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L9859)
 
   Установите масштабирование вывода object agc (линейное). Обратите внимание, что это влияет на ответ AGC. _gain: усиление, применяемое к входному сигналу, _gain > 0
 
   **Форма вызова [`agc_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L9859):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\agc_rrrf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [agc.proto.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-320)
@@ -1003,14 +1003,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L9884)
+- [`audio.dsp\agc_rrrf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L9884)
 
   Установите оценку object agc входного сигнала путем указания явного линейного значения. Это полезно для инициализации object agc с предварительной оценкой уровня сигнала, чтобы помочь добиться сходимости.
 
   **Форма вызова [`agc_rrrf_set_signal_level`](../../docs/core_catalog/bindings/audio.lm2#L9884):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_set_signal_level(input__q input__x2)
+  audio.dsp\liquid_dsp\agc_rrrf_set_signal_level(input__q input__x2)
   ```
 
   **Реализация C:** [agc.proto.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-255)
@@ -1023,14 +1023,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L5128)
+- [`audio.dsp\agc_rrrf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L5128)
 
   Отключите режим шумоподавления.
 
   **Форма вызова [`agc_rrrf_squelch_disable`](../../docs/core_catalog/bindings/audio.lm2#L5128):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_disable(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_squelch_disable(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-367)
@@ -1043,14 +1043,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L5135)
+- [`audio.dsp\agc_rrrf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L5135)
 
   Включите режим шумоподавления.
 
   **Форма вызова [`agc_rrrf_squelch_enable`](../../docs/core_catalog/bindings/audio.lm2#L5135):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_enable(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_squelch_enable(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-360)
@@ -1063,14 +1063,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L5142)
+- [`audio.dsp\agc_rrrf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L5142)
 
   Получить статус шумоподавления (например, LIQUID_AGC_SQUELCH_TIMEOUT)
 
   **Форма вызова [`agc_rrrf_squelch_get_status`](../../docs/core_catalog/bindings/audio.lm2#L5142):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_get_status(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_squelch_get_status(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-412)
@@ -1083,14 +1083,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L5077)
+- [`audio.dsp\agc_rrrf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L5077)
 
   Получить порог шумоподавления (значение в dB)
 
   **Форма вызова [`agc_rrrf_squelch_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L5077):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_get_threshold(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_squelch_get_threshold(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-390)
@@ -1103,14 +1103,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L5167)
+- [`audio.dsp\agc_rrrf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L5167)
 
   Получить timeout шумоподавления (количество выборок)
 
   **Форма вызова [`agc_rrrf_squelch_get_timeout`](../../docs/core_catalog/bindings/audio.lm2#L5167):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_get_timeout(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_squelch_get_timeout(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-406)
@@ -1123,14 +1123,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L5149)
+- [`audio.dsp\agc_rrrf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L5149)
 
   Возвращаемый flag, указывающий, включено ли шумоподавление или нет.
 
   **Форма вызова [`agc_rrrf_squelch_is_enabled`](../../docs/core_catalog/bindings/audio.lm2#L5149):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_is_enabled(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_squelch_is_enabled(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-374)
@@ -1143,14 +1143,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9871)
+- [`audio.dsp\agc_rrrf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9871)
 
   Установите порог включения/выключения шумоподавления.
 
   **Форма вызова [`agc_rrrf_squelch_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9871):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_set_threshold(input__q input__thresh)
+  audio.dsp\liquid_dsp\agc_rrrf_squelch_set_threshold(input__q input__thresh)
   ```
 
   **Реализация C:** [agc.proto.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-382)
@@ -1163,14 +1163,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L9945)
+- [`audio.dsp\agc_rrrf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L9945)
 
   Установите timeout перед включением шумоподавителя.
 
   **Форма вызова [`agc_rrrf_squelch_set_timeout`](../../docs/core_catalog/bindings/audio.lm2#L9945):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_squelch_set_timeout(input__q input__timeout)
+  audio.dsp\liquid_dsp\agc_rrrf_squelch_set_timeout(input__q input__timeout)
   ```
 
   **Реализация C:** [agc.proto.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-398)
@@ -1183,14 +1183,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\agc_rrrf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L5156)
+- [`audio.dsp\agc_rrrf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L5156)
 
   Разблокируйте object agc и возобновите коррекцию амплитуды.
 
   **Форма вызова [`agc_rrrf_unlock`](../../docs/core_catalog/bindings/audio.lm2#L5156):**
 
   ```lm2
-  audio\dsp\liquid_dsp\agc_rrrf_unlock(input__q)
+  audio.dsp\liquid_dsp\agc_rrrf_unlock(input__q)
   ```
 
   **Реализация C:** [agc.proto.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fagc%2Fsrc%2Fagc.proto.c&lang=ru#line-209)
@@ -1211,12 +1211,12 @@ AGC оценивает уровень входного сигнала и изм�
 | `_x`, `_y` | Входное значение и место для комплексного результата; вещественные формы возвращают результат значением. |
 | `_mu` | Параметр μ compander: определяет нелинейность компрессии/экспандирования. |
 
-- [`audio\dsp\compress_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L16371)
+- [`audio.dsp\compress_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L16371)
 
   **Форма вызова [`compress_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L16371):**
 
   ```lm2
-  audio\dsp\liquid_dsp\compress_cf_mulaw(input__x input__mu input__y)
+  audio.dsp\liquid_dsp\compress_cf_mulaw(input__x input__mu input__y)
   ```
 
   **Реализация C:** [compand.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fcompand.c&lang=ru#line-59)
@@ -1229,14 +1229,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\compress_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L8381)
+- [`audio.dsp\compress_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L8381)
 
   MODULE : квантование
 
   **Форма вызова [`compress_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L8381):**
 
   ```lm2
-  audio\dsp\liquid_dsp\compress_mulaw(input__x input__mu)
+  audio.dsp\liquid_dsp\compress_mulaw(input__x input__mu)
   ```
 
   <a id="worked-capi_bf76420926511032"></a>
@@ -1246,7 +1246,7 @@ AGC оценивает уровень входного сигнала и изм�
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\compress_mulaw(_x _mu)
+      observed := audio.dsp\liquid_dsp\compress_mulaw(_x _mu)
       difference := observed - reference
   ```
 
@@ -1262,12 +1262,12 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\expand_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L16384)
+- [`audio.dsp\expand_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L16384)
 
   **Форма вызова [`expand_cf_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L16384):**
 
   ```lm2
-  audio\dsp\liquid_dsp\expand_cf_mulaw(input__y input__mu input__x)
+  audio.dsp\liquid_dsp\expand_cf_mulaw(input__y input__mu input__x)
   ```
 
   **Реализация C:** [compand.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fcompand.c&lang=ru#line-69)
@@ -1280,12 +1280,12 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\expand_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L8387)
+- [`audio.dsp\expand_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L8387)
 
   **Форма вызова [`expand_mulaw`](../../docs/core_catalog/bindings/audio.lm2#L8387):**
 
   ```lm2
-  audio\dsp\liquid_dsp\expand_mulaw(input__x input__mu)
+  audio.dsp\liquid_dsp\expand_mulaw(input__x input__mu)
   ```
 
   **Реализация C:** [compand.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fcompand.c&lang=ru#line-47)
@@ -1307,14 +1307,14 @@ AGC оценивает уровень входного сигнала и изм�
 | `_r`, `_a`, `_b` | Корни либо коэффициенты множителей `x×_b[i]−_a[i]`. |
 | `_p` | Выходные коэффициенты по возрастанию степени; их на один больше степени полинома. |
 
-- [`audio\dsp\poly_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L25058)
+- [`audio.dsp\poly_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L25058)
 
   Выполните биномиальное разложение многочлена \( P_n(x) = (1+x)^n \) как \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) примечание: _p имеет порядок n (коэффициенты имеют длину n+1)
 
   **Форма вызова [`poly_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L25058):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_expandbinomial(input__n input__p)
+  audio.dsp\liquid_dsp\poly_expandbinomial(input__n input__p)
   ```
 
   <a id="worked-capi_65c9d73b858c37f4"></a>
@@ -1324,7 +1324,7 @@ AGC оценивает уровень входного сигнала и изм�
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\poly_expandbinomial(_n _p)
+      observed := audio.dsp\liquid_dsp\poly_expandbinomial(_n _p)
       matches := observed = expected
   ```
 
@@ -1340,14 +1340,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\poly_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L26081)
+- [`audio.dsp\poly_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L26081)
 
   Выполните положительное/отрицательное биномиальное разложение многочлена \( P_n(x) = (1+x)^m (1-x)^k \) как \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) примечание: _p имеет порядок n=m+k (array is length n+1)
 
   **Форма вызова [`poly_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L26081):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_expandbinomial_pm(input__m input__k input__p)
+  audio.dsp\liquid_dsp\poly_expandbinomial_pm(input__m input__k input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-66)
@@ -1360,14 +1360,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\poly_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L18626)
+- [`audio.dsp\poly_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L18626)
 
   Выполните разложение корня многочлена \( P_n(x) = (x-r[0]) (x-r[1]) ... (x-r[n-1]) \) как \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) где \( r[0],r[1],...,r[n-1]\) — корни \( P_n(x) \). примечание: _p имеет порядок _n (array is length _n+1)
 
   **Форма вызова [`poly_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L18626):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_expandroots(input__r input__n input__p)
+  audio.dsp\liquid_dsp\poly_expandroots(input__r input__n input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-152)
@@ -1380,14 +1380,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\poly_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L18533)
+- [`audio.dsp\poly_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L18533)
 
   Выполните разложение корня полинома \( P_n(x) = (xb[0]-a[0]) (xb[1]-a[1])...(xb[n-1]-a[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) примечание: _p имеет порядок _n (array is length _n+1)
 
   **Форма вызова [`poly_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L18533):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_expandroots2(input__a input__b input__n input__p)
+  audio.dsp\liquid_dsp\poly_expandroots2(input__a input__b input__n input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-189)
@@ -1400,14 +1400,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyc_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L25336)
+- [`audio.dsp\polyc_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L25336)
 
   Выполните биномиальное разложение многочлена \( P_n(x) = (1+x)^n \) как \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) примечание: _p имеет порядок n (коэффициенты имеют длину n+1)
 
   **Форма вызова [`polyc_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L25336):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_expandbinomial(input__n input__p)
+  audio.dsp\liquid_dsp\polyc_expandbinomial(input__n input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-37)
@@ -1420,14 +1420,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyc_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L26204)
+- [`audio.dsp\polyc_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L26204)
 
   Выполните положительное/отрицательное биномиальное разложение многочлена \( P_n(x) = (1+x)^m (1-x)^k \) как \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) примечание: _p имеет порядок n=m+k (array is length n+1)
 
   **Форма вызова [`polyc_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L26204):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_expandbinomial_pm(input__m input__k input__p)
+  audio.dsp\liquid_dsp\polyc_expandbinomial_pm(input__m input__k input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-66)
@@ -1440,14 +1440,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyc_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L20348)
+- [`audio.dsp\polyc_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L20348)
 
   Выполните разложение корня многочлена \( P_n(x) = (x-r[0]) (x-r[1]) ... (x-r[n-1]) \) как \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) где \( r[0],r[1],...,r[n-1]\) — корни \( P_n(x) \). примечание: _p имеет порядок _n (array is length _n+1)
 
   **Форма вызова [`polyc_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L20348):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_expandroots(input__r input__n input__p)
+  audio.dsp\liquid_dsp\polyc_expandroots(input__r input__n input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-152)
@@ -1460,14 +1460,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyc_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L20259)
+- [`audio.dsp\polyc_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L20259)
 
   Выполните разложение корня полинома \( P_n(x) = (xb[0]-a[0]) (xb[1]-a[1])...(xb[n-1]-a[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) примечание: _p имеет порядок _n (array is length _n+1)
 
   **Форма вызова [`polyc_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L20259):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_expandroots2(input__a input__b input__n input__p)
+  audio.dsp\liquid_dsp\polyc_expandroots2(input__a input__b input__n input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-189)
@@ -1480,14 +1480,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polycf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L25350)
+- [`audio.dsp\polycf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L25350)
 
   Выполните биномиальное разложение многочлена \( P_n(x) = (1+x)^n \) как \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) примечание: _p имеет порядок n (коэффициенты имеют длину n+1)
 
   **Форма вызова [`polycf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L25350):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_expandbinomial(input__n input__p)
+  audio.dsp\liquid_dsp\polycf_expandbinomial(input__n input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-37)
@@ -1500,14 +1500,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polycf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L26219)
+- [`audio.dsp\polycf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L26219)
 
   Выполните положительное/отрицательное биномиальное разложение многочлена \( P_n(x) = (1+x)^m (1-x)^k \) как \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) примечание: _p имеет порядок n=m+k (array is length n+1)
 
   **Форма вызова [`polycf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L26219):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_expandbinomial_pm(input__m input__k input__p)
+  audio.dsp\liquid_dsp\polycf_expandbinomial_pm(input__m input__k input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-66)
@@ -1520,14 +1520,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polycf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L21337)
+- [`audio.dsp\polycf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L21337)
 
   Выполните разложение корня многочлена \( P_n(x) = (x-r[0]) (x-r[1]) ... (x-r[n-1]) \) как \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) где \( r[0],r[1],...,r[n-1]\) — корни \( P_n(x) \). примечание: _p имеет порядок _n (array is length _n+1)
 
   **Форма вызова [`polycf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L21337):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_expandroots(input__r input__n input__p)
+  audio.dsp\liquid_dsp\polycf_expandroots(input__r input__n input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-152)
@@ -1540,14 +1540,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polycf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L20910)
+- [`audio.dsp\polycf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L20910)
 
   Выполните разложение корня полинома \( P_n(x) = (xb[0]-a[0]) (xb[1]-a[1])...(xb[n-1]-a[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) примечание: _p имеет порядок _n (array is length _n+1)
 
   **Форма вызова [`polycf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L20910):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_expandroots2(input__a input__b input__n input__p)
+  audio.dsp\liquid_dsp\polycf_expandroots2(input__a input__b input__n input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-189)
@@ -1560,14 +1560,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L25072)
+- [`audio.dsp\polyf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L25072)
 
   Выполните биномиальное разложение многочлена \( P_n(x) = (1+x)^n \) как \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) примечание: _p имеет порядок n (коэффициенты имеют длину n+1)
 
   **Форма вызова [`polyf_expandbinomial`](../../docs/core_catalog/bindings/audio.lm2#L25072):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_expandbinomial(input__n input__p)
+  audio.dsp\liquid_dsp\polyf_expandbinomial(input__n input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-37)
@@ -1580,14 +1580,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L26096)
+- [`audio.dsp\polyf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L26096)
 
   Выполните положительное/отрицательное биномиальное разложение многочлена \( P_n(x) = (1+x)^m (1-x)^k \) как \( P_n(x) = p[0] + p[1]x + p[2]x^2 + ... + p[n]x^n \) примечание: _p имеет порядок n=m+k (array is length n+1)
 
   **Форма вызова [`polyf_expandbinomial_pm`](../../docs/core_catalog/bindings/audio.lm2#L26096):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_expandbinomial_pm(input__m input__k input__p)
+  audio.dsp\liquid_dsp\polyf_expandbinomial_pm(input__m input__k input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-66)
@@ -1600,14 +1600,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L19550)
+- [`audio.dsp\polyf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L19550)
 
   Выполните разложение корня многочлена \( P_n(x) = (x-r[0]) (x-r[1]) ... (x-r[n-1]) \) как \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) где \( r[0],r[1],...,r[n-1]\) — корни \( P_n(x) \). примечание: _p имеет порядок _n (array is length _n+1)
 
   **Форма вызова [`polyf_expandroots`](../../docs/core_catalog/bindings/audio.lm2#L19550):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_expandroots(input__r input__n input__p)
+  audio.dsp\liquid_dsp\polyf_expandroots(input__r input__n input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-152)
@@ -1620,14 +1620,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L19144)
+- [`audio.dsp\polyf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L19144)
 
   Выполните разложение корня полинома \( P_n(x) = (xb[0]-a[0]) (xb[1]-a[1])...(xb[n-1]-a[n-1]) \) as \( P_n(x) = p[0] + p[1]x + ... + p[n]x^n \) примечание: _p имеет порядок _n (array is length _n+1)
 
   **Форма вызова [`polyf_expandroots2`](../../docs/core_catalog/bindings/audio.lm2#L19144):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_expandroots2(input__a input__b input__n input__p)
+  audio.dsp\liquid_dsp\polyf_expandroots2(input__a input__b input__n input__p)
   ```
 
   **Реализация C:** [poly.expand.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-189)
@@ -1645,14 +1645,14 @@ AGC оценивает уровень входного сигнала и изм�
 
 **Аргументы:** `_q` — Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние.
 
-- [`audio\dsp\smatrixb_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L29242)
+- [`audio.dsp\smatrixb_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L29242)
 
   Вывести разреженную матрицу в развернутом виде на стандартный вывод
 
   **Форма вызова [`smatrixb_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L29242):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_print_expanded(input__q)
+  audio.dsp\liquid_dsp\smatrixb_print_expanded(input__q)
   ```
 
   <a id="worked-capi_6196b710f0dd35ce"></a>
@@ -1662,7 +1662,7 @@ AGC оценивает уровень входного сигнала и изм�
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\smatrixb_print_expanded(_q)
+      observed := audio.dsp\liquid_dsp\smatrixb_print_expanded(_q)
       matches := observed = expected
   ```
 
@@ -1678,14 +1678,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L29296)
+- [`audio.dsp\smatrixf_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L29296)
 
   Вывести разреженную матрицу в развернутом виде на стандартный вывод
 
   **Форма вызова [`smatrixf_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L29296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_print_expanded(input__q)
+  audio.dsp\liquid_dsp\smatrixf_print_expanded(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-221)
@@ -1698,14 +1698,14 @@ AGC оценивает уровень входного сигнала и изм�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L29350)
+- [`audio.dsp\smatrixi_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L29350)
 
   Вывести разреженную матрицу в развернутом виде на стандартный вывод
 
   **Форма вызова [`smatrixi_print_expanded`](../../docs/core_catalog/bindings/audio.lm2#L29350):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_print_expanded(input__q)
+  audio.dsp\liquid_dsp\smatrixi_print_expanded(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-221)

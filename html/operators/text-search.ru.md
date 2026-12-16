@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `text\search`.
+Группа: `text.search`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@
 | --- | --- |
 | `p`, `s`, `case_sensitive` | Пул памяти APR, искомый строковый шаблон и признак сравнения с учётом регистра. Подготовленный шаблон живёт в переданном пуле. |
 
-- [`text\search\strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L8841)
+- [`text.search\strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L8841)
 
   Предварительно скомпилируйте шаблон для сопоставления с помощью алгоритма Бойера-Мура-Хорспула.
 
@@ -37,7 +37,7 @@
   **Форма вызова [`apr_strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L8841):**
 
   ```lm2
-  text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
+  text.search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
   ```
 
   <a id="worked-capi_3e7359a2f60634b1"></a>
@@ -46,7 +46,7 @@
   Сохраним адрес, возвращённый `strmatch_precompile`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@text\search\apr_util\apr_strmatch_pattern text\search\apr_util\strmatch_precompile(p s case_sensitive)
+  const: address :@text.search\apr_util\apr_strmatch_pattern text.search\apr_util\strmatch_precompile(p s case_sensitive)
   hasAddress :int (address != 0)
   ```
 
@@ -71,7 +71,7 @@
 | --- | --- |
 | `T`, `Tsize`, `SA`, `SAsize`, `left`, `P`, `Psize`, `c` | Исходный текст и suffix array с их размерами, шаблон P с длиной или один символ c. Left получает начало диапазона совпадений в индексе. |
 
-- [`text\search\strmatch`](../../docs/core_catalog/bindings/text.lm2#L8857)
+- [`text.search\strmatch`](../../docs/core_catalog/bindings/text.lm2#L8857)
 
   Поиск предварительно скомпилированного шаблона в string
 
@@ -80,7 +80,7 @@
   **Форма вызова [`apr_strmatch`](../../docs/core_catalog/bindings/text.lm2#L8857):**
 
   ```lm2
-  text\search\apr_util\strmatch(input_pattern input_s input_slen)
+  text.search\apr_util\strmatch(input_pattern input_s input_slen)
   ```
 
   <a id="worked-capi_43bcca599d1a80e1"></a>
@@ -89,7 +89,7 @@
   Сохраним адрес, возвращённый `strmatch`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char text\search\apr_util\strmatch(pattern s slen)
+  const: address :@char text.search\apr_util\strmatch(pattern s slen)
   hasAddress :int (address != 0)
   ```
 
@@ -103,7 +103,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`text\search\sa_search`](../../docs/core_catalog/bindings/text.lm2#L9141)
+- [`text.search\sa_search`](../../docs/core_catalog/bindings/text.lm2#L9141)
 
   Найдите шаблон P в string T.
 
@@ -112,7 +112,7 @@
   **Форма вызова [`sa_search`](../../docs/core_catalog/bindings/text.lm2#L9141):**
 
   ```lm2
-  text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
+  text.search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
   ```
 
   **Реализация C:** [utils.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-259)
@@ -125,7 +125,7 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\sa_search64`](../../docs/core_catalog/bindings/text.lm2#L9093)
+- [`text.search\sa_search64`](../../docs/core_catalog/bindings/text.lm2#L9093)
 
   Найдите шаблон P в string T.
 
@@ -134,7 +134,7 @@
   **Форма вызова [`sa_search64`](../../docs/core_catalog/bindings/text.lm2#L9093):**
 
   ```lm2
-  text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
+  text.search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
   ```
 
   **Реализация C:** [utils.c:259 (sa_search)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-259)
@@ -147,7 +147,7 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L9116)
+- [`text.search\sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L9116)
 
   Найдите символ c в string T.
 
@@ -156,7 +156,7 @@
   **Форма вызова [`sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L9116):**
 
   ```lm2
-  text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
+  text.search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
   ```
 
   **Реализация C:** [utils.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-329)
@@ -169,7 +169,7 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L9068)
+- [`text.search\sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L9068)
 
   Найдите символ c в string T.
 
@@ -178,7 +178,7 @@
   **Форма вызова [`sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L9068):**
 
   ```lm2
-  text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
+  text.search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
   ```
 
   **Реализация C:** [utils.c:329 (sa_simplesearch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-329)
@@ -198,16 +198,16 @@
 
 ```lm2
 CountOccurrences:
-    const: original :@text\search\libdivsufsort\sauchar_t
-    const: pattern :@text\search\libdivsufsort\sauchar_t
-    const: suffixes :@text\search\libdivsufsort\saidx_t
-    firstMatch :@text\search\libdivsufsort\saidx_t
-    return: text\search\libdivsufsort\saidx_t
+    const: original :@text.search\libdivsufsort\sauchar_t
+    const: pattern :@text.search\libdivsufsort\sauchar_t
+    const: suffixes :@text.search\libdivsufsort\saidx_t
+    firstMatch :@text.search\libdivsufsort\saidx_t
+    return: text.search\libdivsufsort\saidx_t
     run:
-        textSize :text\search\libdivsufsort\saidx_t 6
-        patternSize :text\search\libdivsufsort\saidx_t 3
-        count :text\search\libdivsufsort\saidx_t 6
-        return: text\search\libdivsufsort\sa_search(original textSize pattern patternSize suffixes count firstMatch)
+        textSize :text.search\libdivsufsort\saidx_t 6
+        patternSize :text.search\libdivsufsort\saidx_t 3
+        count :text.search\libdivsufsort\saidx_t 6
+        return: text.search\libdivsufsort\sa_search(original textSize pattern patternSize suffixes count firstMatch)
 ```
 
 Функция вернёт 2. Вхождения начинаются на позициях 1 и 3 в исходном слове и имеют общую букву.
@@ -227,7 +227,7 @@ CountOccurrences:
 | --- | --- |
 | `T`, `n`, `U`, `SA`, `A`, `idx`, `verbose` | Исходная строка T, результат U и рабочий индекс SA/A. N задаёт длину; idx хранит первичную позицию BWT, нужную для обратного преобразования. |
 
-- [`text\search\bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9026)
+- [`text.search\bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9026)
 
   Создает преобразованную string Берроуза-Уиллера для заданной string и array суффиксов.
 
@@ -236,7 +236,7 @@ CountOccurrences:
   **Форма вызова [`bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9026):**
 
   ```lm2
-  text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
+  text.search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
   ```
 
   <details>
@@ -256,7 +256,7 @@ CountOccurrences:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8969)
+- [`text.search\bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8969)
 
   Создает преобразованную string Берроуза-Уиллера для заданной string и array суффиксов.
 
@@ -265,7 +265,7 @@ CountOccurrences:
   **Форма вызова [`bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8969):**
 
   ```lm2
-  text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
+  text.search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
   ```
 
   **Реализация C:** [utils.c:53 (bw_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-53)
@@ -278,7 +278,7 @@ CountOccurrences:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\divbwt`](../../docs/core_catalog/bindings/text.lm2#L9006)
+- [`text.search\divbwt`](../../docs/core_catalog/bindings/text.lm2#L9006)
 
   Создает преобразованную string Берроуза-Уиллера для заданной string.
 
@@ -287,7 +287,7 @@ CountOccurrences:
   **Форма вызова [`divbwt`](../../docs/core_catalog/bindings/text.lm2#L9006):**
 
   ```lm2
-  text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
+  text.search\libdivsufsort\divbwt(input_T input_U input_A input_n)
   ```
 
   **Реализация C:** [divsufsort.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-361)
@@ -300,7 +300,7 @@ CountOccurrences:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\divbwt64`](../../docs/core_catalog/bindings/text.lm2#L8949)
+- [`text.search\divbwt64`](../../docs/core_catalog/bindings/text.lm2#L8949)
 
   Создает преобразованную string Берроуза-Уиллера для заданной string.
 
@@ -309,7 +309,7 @@ CountOccurrences:
   **Форма вызова [`divbwt64`](../../docs/core_catalog/bindings/text.lm2#L8949):**
 
   ```lm2
-  text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
+  text.search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
   ```
 
   **Реализация C:** [divsufsort.c:361 (divbwt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-361)
@@ -322,7 +322,7 @@ CountOccurrences:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\divsufsort`](../../docs/core_catalog/bindings/text.lm2#L8931)
+- [`text.search\divsufsort`](../../docs/core_catalog/bindings/text.lm2#L8931)
 
   Создает array суффиксов заданной string.
 
@@ -331,7 +331,7 @@ CountOccurrences:
   **Форма вызова [`divsufsort`](../../docs/core_catalog/bindings/text.lm2#L8931):**
 
   ```lm2
-  text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
+  text.search\libdivsufsort\divsufsort(input_T input_SA input_n)
   ```
 
   <details>
@@ -368,10 +368,10 @@ CountOccurrences:
               expected := [5, 3, 1, 0, 4, 2]
               suffixes
           first :int32_t -1
-          Standard\assert(text\search\divsufsort((cast: (const: @(text\search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6) = 0)
-          Standard\assert(text\search\sufcheck((cast: (const: @(text\search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6, 0) = 0)
+          Standard\assert(text.search\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6) = 0)
+          Standard\assert(text.search\sufcheck((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6, 0) = 0)
           Standard\assert(Standard\memcmp(@suffixes[0], @expected[0], 6 * sizeof(expected[0])) = 0)
-          Standard\assert(text\search\sa_search((cast: (const: @(text\search\libdivsufsort\sauchar_t)) @sourceText[0]), 6, (cast: (const: @(text\search\libdivsufsort\sauchar_t)) "ana"), 3, @suffixes[0], 6, @first) = 2)
+          Standard\assert(text.search\sa_search((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), 6, (cast: (const: @(text.search\libdivsufsort\sauchar_t)) "ana"), 3, @suffixes[0], 6, @first) = 2)
           Standard\assert(first = 1 && suffixes[first] = 3 && suffixes[first + 1] = 1)
           Standard\puts("banana: ana occurs at positions 1 and 3")
           return: 0
@@ -381,7 +381,7 @@ CountOccurrences:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_divsufsort_search.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_divsufsort_search.lm3&lang=ru&ref=main#line-1)
 
-- [`text\search\divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L8915)
+- [`text.search\divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L8915)
 
   Создает array суффиксов заданной string.
 
@@ -390,7 +390,7 @@ CountOccurrences:
   **Форма вызова [`divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L8915):**
 
   ```lm2
-  text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
+  text.search\libdivsufsort\divsufsort64(input_T input_SA input_n)
   ```
 
   **Реализация C:** [divsufsort.c:332 (divsufsort)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-332)
@@ -403,7 +403,7 @@ CountOccurrences:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L9152)
+- [`text.search\divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L9152)
 
   Возвращает версию библиотеки divsufsort.
 
@@ -412,7 +412,7 @@ CountOccurrences:
   **Форма вызова [`divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L9152):**
 
   ```lm2
-  text\search\libdivsufsort\divsufsort64_version()
+  text.search\libdivsufsort\divsufsort64_version()
   ```
 
   **Реализация C:** [divsufsort.c:396 (divsufsort_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-396)
@@ -425,7 +425,7 @@ CountOccurrences:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L9159)
+- [`text.search\divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L9159)
 
   Возвращает версию библиотеки divsufsort.
 
@@ -434,7 +434,7 @@ CountOccurrences:
   **Форма вызова [`divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L9159):**
 
   ```lm2
-  text\search\libdivsufsort\divsufsort_version()
+  text.search\libdivsufsort\divsufsort_version()
   ```
 
   <a id="worked-capi_9125061f60b06864"></a>
@@ -443,7 +443,7 @@ CountOccurrences:
   Сохраним адрес, возвращённый `divsufsort_version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char text\search\libdivsufsort\divsufsort_version()
+  const: address :@char text.search\libdivsufsort\divsufsort_version()
   hasAddress :int (address != 0)
   ```
 
@@ -459,7 +459,7 @@ CountOccurrences:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9045)
+- [`text.search\inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9045)
 
   Inverse BW — преобразует заданную string BWTed.
 
@@ -468,7 +468,7 @@ CountOccurrences:
   **Форма вызова [`inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9045):**
 
   ```lm2
-  text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
+  text.search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
   ```
 
   <details>
@@ -488,7 +488,7 @@ CountOccurrences:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8988)
+- [`text.search\inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8988)
 
   Inverse BW — преобразует заданную string BWTed.
 
@@ -497,7 +497,7 @@ CountOccurrences:
   **Форма вызова [`inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8988):**
 
   ```lm2
-  text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
+  text.search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
   ```
 
   **Реализация C:** [utils.c:112 (inverse_bw_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-112)
@@ -510,7 +510,7 @@ CountOccurrences:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\sufcheck`](../../docs/core_catalog/bindings/text.lm2#L8899)
+- [`text.search\sufcheck`](../../docs/core_catalog/bindings/text.lm2#L8899)
 
   Проверяет правильность данного array суффиксов.
 
@@ -519,7 +519,7 @@ CountOccurrences:
   **Форма вызова [`sufcheck`](../../docs/core_catalog/bindings/text.lm2#L8899):**
 
   ```lm2
-  text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
+  text.search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
   ```
 
   <details>
@@ -539,7 +539,7 @@ CountOccurrences:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`text\search\sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L8881)
+- [`text.search\sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L8881)
 
   Проверяет правильность данного array суффиксов.
 
@@ -548,7 +548,7 @@ CountOccurrences:
   **Форма вызова [`sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L8881):**
 
   ```lm2
-  text\search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
+  text.search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
   ```
 
   **Реализация C:** [utils.c:161 (sufcheck)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-161)

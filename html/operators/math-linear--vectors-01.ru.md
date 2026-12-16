@@ -32,14 +32,14 @@
 | `n`, `eta`, `angle`, `axis` | В отражении `n` — нормаль, в преломлении `eta` — отношение показателей преломления. `angle` измеряется в радианах; `axis` задаёт ось поворота. |
 | `mask` | `pack`/`unpack` преобразуют `len` векторов между массивами и структурами, записывая `dst`; `mask` выбирает компоненты для `swizzle`. |
 
-- [`math\linear\cross`](../../docs/core_catalog/bindings/math.lm2#L25842)
+- [`math.linear\cross`](../../docs/core_catalog/bindings/math.lm2#L25842)
 
   векторное произведение vec3
 
   **Форма вызова [`glm_cross`](../../docs/core_catalog/bindings/math.lm2#L25842):**
 
   ```lm2
-  math\linear\cglm\cross(input_a input_b input_d)
+  math.linear\cglm\cross(input_a input_b input_d)
   ```
 
   <details>
@@ -59,7 +59,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\dot`](../../docs/core_catalog/bindings/math.lm2#L25743)
+- [`math.linear\dot`](../../docs/core_catalog/bindings/math.lm2#L25743)
 
   скалярное произведение vec3
 
@@ -68,7 +68,7 @@
   **Форма вызова [`glm_dot`](../../docs/core_catalog/bindings/math.lm2#L25743):**
 
   ```lm2
-  math\linear\cglm\dot(input_a input_b)
+  math.linear\cglm\dot(input_a input_b)
   ```
 
   <details>
@@ -88,14 +88,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\normalize`](../../docs/core_catalog/bindings/math.lm2#L26254)
+- [`math.linear\normalize`](../../docs/core_catalog/bindings/math.lm2#L26254)
 
   нормализовать vec3 и сохранить результат в том же vec
 
   **Форма вызова [`glm_normalize`](../../docs/core_catalog/bindings/math.lm2#L26254):**
 
   ```lm2
-  math\linear\cglm\normalize(input_v)
+  math.linear\cglm\normalize(input_v)
   ```
 
   <details>
@@ -115,14 +115,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\normalize_to`](../../docs/core_catalog/bindings/math.lm2#L25999)
+- [`math.linear\normalize_to`](../../docs/core_catalog/bindings/math.lm2#L25999)
 
   нормализовать vec3 до dest
 
   **Форма вызова [`glm_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L25999):**
 
   ```lm2
-  math\linear\cglm\normalize_to(input_v input_dest)
+  math.linear\cglm\normalize_to(input_v input_dest)
   ```
 
   <details>
@@ -142,7 +142,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L25931)
+- [`math.linear\perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L25931)
 
   Классический шум Перлина
 
@@ -151,7 +151,7 @@
   **Форма вызова [`glm_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L25931):**
 
   ```lm2
-  math\linear\cglm\perlin_vec3(input_point)
+  math.linear\cglm\perlin_vec3(input_point)
   ```
 
   **Реализация в заголовке:** [noise.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fnoise.h&lang=ru#line-508) · [LMX adapter: math.lm2:25919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25919)
@@ -164,14 +164,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3`](../../docs/core_catalog/bindings/math.lm2#L22901)
+- [`math.linear\vec3`](../../docs/core_catalog/bindings/math.lm2#L22901)
 
   инициализировать vec3 с помощью vec4
 
   **Форма вызова [`glm_vec3`](../../docs/core_catalog/bindings/math.lm2#L22901):**
 
   ```lm2
-  math\linear\cglm\vec3(input_v4 input_dest)
+  math.linear\cglm\vec3(input_v4 input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-144) · [LMX adapter: math.lm2:22887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22887)
@@ -184,14 +184,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L26006)
+- [`math.linear\vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L26006)
 
   абсолютное значение каждого элемента вектора
 
   **Форма вызова [`glm_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L26006):**
 
   ```lm2
-  math\linear\cglm\vec3_abs(input_v input_dest)
+  math.linear\cglm\vec3_abs(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-239) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25945)
@@ -204,14 +204,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_add`](../../docs/core_catalog/bindings/math.lm2#L25545)
+- [`math.linear\vec3_add`](../../docs/core_catalog/bindings/math.lm2#L25545)
 
   добавить вектор в вектор b, сохранить результат в dest
 
   **Форма вызова [`glm_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L25545):**
 
   ```lm2
-  math\linear\cglm\vec3_add(input_a input_b input_dest)
+  math.linear\cglm\vec3_add(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-283) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25405)
@@ -224,14 +224,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L25553)
+- [`math.linear\vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L25553)
 
   добавить два вектора и добавить результат к сумме
 
   **Форма вызова [`glm_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L25553):**
 
   ```lm2
-  math\linear\cglm\vec3_addadd(input_a input_b input_dest)
+  math.linear\cglm\vec3_addadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -251,14 +251,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L20618)
+- [`math.linear\vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L20618)
 
   добавить скаляр к вектору v, сохранить результат в dest (d = v + s)
 
   **Форма вызова [`glm_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L20618):**
 
   ```lm2
-  math\linear\cglm\vec3_adds(input_v input_s input_dest)
+  math.linear\cglm\vec3_adds(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-298) · [LMX adapter: math.lm2:20574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20574)
@@ -271,14 +271,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L25561)
+- [`math.linear\vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L25561)
 
   добавить два вектора и дополнительный результат в dest
 
   **Форма вызова [`glm_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L25561):**
 
   ```lm2
-  math\linear\cglm\vec3_addsub(input_a input_b input_dest)
+  math.linear\cglm\vec3_addsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -298,7 +298,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L25775)
+- [`math.linear\vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L25775)
 
   угол между двумя векторами
 
@@ -307,7 +307,7 @@
   **Форма вызова [`glm_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L25775):**
 
   ```lm2
-  math\linear\cglm\vec3_angle(input_a input_b)
+  math.linear\cglm\vec3_angle(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-727) · [LMX adapter: math.lm2:25735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25735)
@@ -320,7 +320,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L26225)
+- [`math.linear\vec3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L26225)
 
   конвертирует vec3 в SIMD type Apple simd_float3
 
@@ -329,7 +329,7 @@
   **Форма вызова [`glm_vec3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L26225):**
 
   ```lm2
-  math\linear\cglm\vec3_applesimd(input_v)
+  math.linear\cglm\vec3_applesimd(input_v)
   ```
 
   **Реализация в заголовке:** [applesimd.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fapplesimd.h&lang=ru#line-91) · [LMX adapter: math.lm2:26218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26218)
@@ -342,14 +342,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L13986)
+- [`math.linear\vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L13986)
 
   заполнить вектор указанным значением
 
   **Форма вызова [`glm_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L13986):**
 
   ```lm2
-  math\linear\cglm\vec3_broadcast(input_val input_d)
+  math.linear\cglm\vec3_broadcast(input_val input_d)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-51) · [LMX adapter: math.lm2:13973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13973)
@@ -362,14 +362,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_center`](../../docs/core_catalog/bindings/math.lm2#L25569)
+- [`math.linear\vec3_center`](../../docs/core_catalog/bindings/math.lm2#L25569)
 
   найти центральную точку двух векторов
 
   **Форма вызова [`glm_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L25569):**
 
   ```lm2
-  math\linear\cglm\vec3_center(input_a input_b input_dest)
+  math.linear\cglm\vec3_center(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-854) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25405)
@@ -382,14 +382,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L20487)
+- [`math.linear\vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L20487)
 
   зафиксировать отдельные элементы вектора между минимальным и максимальным значениями
 
   **Форма вызова [`glm_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L20487):**
 
   ```lm2
-  math\linear\cglm\vec3_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\vec3_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Реализация в заголовке:** [vec3.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-941) · [LMX adapter: math.lm2:20472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20472)
@@ -402,14 +402,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L25713)
+- [`math.linear\vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L25713)
 
   скопировать все member [a] в [dest]
 
   **Форма вызова [`glm_vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L25713):**
 
   ```lm2
-  math\linear\cglm\vec3_copy(input_a input_dest)
+  math.linear\cglm\vec3_copy(input_a input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-158) · [LMX adapter: math.lm2:25701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25701)
@@ -422,14 +422,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L25577)
+- [`math.linear\vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L25577)
 
   векторное произведение двух векторов (RH)
 
   **Форма вызова [`glm_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L25577):**
 
   ```lm2
-  math\linear\cglm\vec3_cross(input_a input_b input_dest)
+  math.linear\cglm\vec3_cross(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-694) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25405)
@@ -442,14 +442,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L25585)
+- [`math.linear\vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L25585)
 
   векторное произведение двух векторов (RH) и нормализовать результат
 
   **Форма вызова [`glm_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L25585):**
 
   ```lm2
-  math\linear\cglm\vec3_crossn(input_a input_b input_dest)
+  math.linear\cglm\vec3_crossn(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-712) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25405)
@@ -462,7 +462,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L25783)
+- [`math.linear\vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L25783)
 
   расстояние между двумя векторами
 
@@ -471,7 +471,7 @@
   **Форма вызова [`glm_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L25783):**
 
   ```lm2
-  math\linear\cglm\vec3_distance(input_a input_b)
+  math.linear\cglm\vec3_distance(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-883) · [LMX adapter: math.lm2:25735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25735)
@@ -484,7 +484,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L25791)
+- [`math.linear\vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L25791)
 
   квадрат расстояния между двумя векторами
 
@@ -493,7 +493,7 @@
   **Форма вызова [`glm_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L25791):**
 
   ```lm2
-  math\linear\cglm\vec3_distance2(input_a input_b)
+  math.linear\cglm\vec3_distance2(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-868) · [LMX adapter: math.lm2:25735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25735)
@@ -506,14 +506,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_div`](../../docs/core_catalog/bindings/math.lm2#L25593)
+- [`math.linear\vec3_div`](../../docs/core_catalog/bindings/math.lm2#L25593)
 
   вектор div с другим покомпонентным делением: d = a/b
 
   **Форма вызова [`glm_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L25593):**
 
   ```lm2
-  math\linear\cglm\vec3_div(input_a input_b input_dest)
+  math.linear\cglm\vec3_div(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-394) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25405)
@@ -526,14 +526,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L20626)
+- [`math.linear\vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L20626)
 
   вектор div со скаляром: d = v/s
 
   **Форма вызова [`glm_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L20626):**
 
   ```lm2
-  math\linear\cglm\vec3_divs(input_v input_s input_dest)
+  math.linear\cglm\vec3_divs(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-409) · [LMX adapter: math.lm2:20574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20574)
@@ -546,7 +546,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L25799)
+- [`math.linear\vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L25799)
 
   скалярное произведение vec3
 
@@ -555,7 +555,7 @@
   **Форма вызова [`glm_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L25799):**
 
   ```lm2
-  math\linear\cglm\vec3_dot(input_a input_b)
+  math.linear\cglm\vec3_dot(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-196) · [LMX adapter: math.lm2:25735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25735)
@@ -568,14 +568,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L20426)
+- [`math.linear\vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L20426)
 
   проверьте, равен ли вектор значению (без эпсилон)
 
   **Форма вызова [`glm_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L20426):**
 
   ```lm2
-  math\linear\cglm\vec3_eq(input_v input_val)
+  math.linear\cglm\vec3_eq(input_v input_val)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-75) · [LMX adapter: math.lm2:20418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20418)
@@ -588,14 +588,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L26083)
+- [`math.linear\vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L26083)
 
   проверить, равны ли member вектора (без эпсилона)
 
   **Форма вызова [`glm_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L26083):**
 
   ```lm2
-  math\linear\cglm\vec3_eq_all(input_v)
+  math.linear\cglm\vec3_eq_all(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-100) · [LMX adapter: math.lm2:26077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26077)
@@ -608,14 +608,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20433)
+- [`math.linear\vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20433)
 
   проверьте, равен ли вектор значению (с эпсилоном)
 
   **Форма вызова [`glm_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20433):**
 
   ```lm2
-  math\linear\cglm\vec3_eq_eps(input_v input_val)
+  math.linear\cglm\vec3_eq_eps(input_v input_val)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-87) · [LMX adapter: math.lm2:20418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20418)
@@ -628,14 +628,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L25724)
+- [`math.linear\vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L25724)
 
   проверить, равен ли вектор другому (без эпсилона)
 
   **Форма вызова [`glm_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L25724):**
 
   ```lm2
-  math\linear\cglm\vec3_eqv(input_a input_b)
+  math.linear\cglm\vec3_eqv(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-112) · [LMX adapter: math.lm2:25717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25717)
@@ -648,14 +648,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L25731)
+- [`math.linear\vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L25731)
 
   проверьте, равен ли вектор другому (с эпсилоном)
 
   **Форма вызова [`glm_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L25731):**
 
   ```lm2
-  math\linear\cglm\vec3_eqv_eps(input_a input_b)
+  math.linear\cglm\vec3_eqv_eps(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-126) · [LMX adapter: math.lm2:25717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25717)
@@ -668,14 +668,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L25915)
+- [`math.linear\vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L25915)
 
   вектор, указывающий в том же направлении, что и другой
 
   **Форма вызова [`glm_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L25915):**
 
   ```lm2
-  math\linear\cglm\vec3_faceforward(input_n input_v input_nref input_dest)
+  math.linear\cglm\vec3_faceforward(input_n input_v input_nref input_dest)
   ```
 
   <details>
@@ -695,14 +695,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L20467)
+- [`math.linear\vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L20467)
 
   заполнить вектор указанным значением
 
   **Форма вызова [`glm_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L20467):**
 
   ```lm2
-  math\linear\cglm\vec3_fill(input_v input_val)
+  math.linear\cglm\vec3_fill(input_v input_val)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-63) · [LMX adapter: math.lm2:20454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20454)
@@ -715,14 +715,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L26013)
+- [`math.linear\vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L26013)
 
   пол каждого векторного элемента
 
   **Форма вызова [`glm_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L26013):**
 
   ```lm2
-  math\linear\cglm\vec3_floor(input_v input_dest)
+  math.linear\cglm\vec3_floor(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-267) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25945)
@@ -735,14 +735,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L26020)
+- [`math.linear\vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L26020)
 
   дробная часть каждого элемента вектора
 
   **Форма вызова [`glm_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L26020):**
 
   ```lm2
-  math\linear\cglm\vec3_fract(input_v input_dest)
+  math.linear\cglm\vec3_fract(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-253) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25945)
@@ -755,7 +755,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L26147)
+- [`math.linear\vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L26147)
 
   векторное сокращение путем суммирования
 
@@ -764,7 +764,7 @@
   **Форма вызова [`glm_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L26147):**
 
   ```lm2
-  math\linear\cglm\vec3_hadd(input_v)
+  math.linear\cglm\vec3_hadd(input_v)
   ```
 
   <a id="worked-capi_c7d59a88860f5568"></a>
@@ -773,7 +773,7 @@
   Измерим отклонение результата `vec3_hadd` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\vec3_hadd(v), difference := observed - reference
+  float: observed := math.linear\cglm\vec3_hadd(v), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -795,14 +795,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L26089)
+- [`math.linear\vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L26089)
 
   проверьте, является ли один из элементов INFINITY, вы должны использовать его только в режиме DEBUG или при очень критических утверждениях.
 
   **Форма вызова [`glm_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L26089):**
 
   ```lm2
-  math\linear\cglm\vec3_isinf(input_v)
+  math.linear\cglm\vec3_isinf(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-195) · [LMX adapter: math.lm2:26077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26077)
@@ -815,14 +815,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L26095)
+- [`math.linear\vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L26095)
 
   проверьте, является ли один из элементов NaN (а не числом), вы должны использовать это только в режиме DEBUG или в очень критических утверждениях
 
   **Форма вызова [`glm_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L26095):**
 
   ```lm2
-  math\linear\cglm\vec3_isnan(input_v)
+  math.linear\cglm\vec3_isnan(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-178) · [LMX adapter: math.lm2:26077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26077)
@@ -835,14 +835,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26101)
+- [`math.linear\vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26101)
 
   проверьте, все ли элементы действительны. Номер следует использовать только в режиме DEBUG или при очень критических утверждениях.
 
   **Форма вызова [`glm_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26101):**
 
   ```lm2
-  math\linear\cglm\vec3_isvalid(input_v)
+  math.linear\cglm\vec3_isvalid(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-212) · [LMX adapter: math.lm2:26077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26077)
@@ -855,14 +855,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L21093)
+- [`math.linear\vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L21093)
 
   линейная интерполяция между двумя векторами
 
   **Форма вызова [`glm_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L21093):**
 
   ```lm2
-  math\linear\cglm\vec3_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\vec3_lerp(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -882,14 +882,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L21102)
+- [`math.linear\vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L21102)
 
   линейная интерполяция между двумя векторами (с фиксированием)
 
   **Форма вызова [`glm_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L21102):**
 
   ```lm2
-  math\linear\cglm\vec3_lerpc(input_from input_to input_t input_dest)
+  math.linear\cglm\vec3_lerpc(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -909,14 +909,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_make`](../../docs/core_catalog/bindings/math.lm2#L12998)
+- [`math.linear\vec3_make`](../../docs/core_catalog/bindings/math.lm2#L12998)
 
   Создать трехмерный вектор из pointer
 
   **Форма вызова [`glm_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L12998):**
 
   ```lm2
-  math\linear\cglm\vec3_make(input_src input_dest)
+  math.linear\cglm\vec3_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1189) · [LMX adapter: math.lm2:12985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12985)
@@ -929,14 +929,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_max`](../../docs/core_catalog/bindings/math.lm2#L26153)
+- [`math.linear\vec3_max`](../../docs/core_catalog/bindings/math.lm2#L26153)
 
   максимальное значение вектора
 
   **Форма вызова [`glm_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L26153):**
 
   ```lm2
-  math\linear\cglm\vec3_max(input_v)
+  math.linear\cglm\vec3_max(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-139) · [LMX adapter: math.lm2:26105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26105)
@@ -949,14 +949,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25601)
+- [`math.linear\vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25601)
 
   добавить максимум два вектора в результат/назначение
 
   **Форма вызова [`glm_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25601):**
 
   ```lm2
-  math\linear\cglm\vec3_maxadd(input_a input_b input_dest)
+  math.linear\cglm\vec3_maxadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -976,14 +976,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25609)
+- [`math.linear\vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25609)
 
   субмакс. из двух векторов для результата/назначения
 
   **Форма вызова [`glm_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25609):**
 
   ```lm2
-  math\linear\cglm\vec3_maxsub(input_a input_b input_dest)
+  math.linear\cglm\vec3_maxsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -1003,14 +1003,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L25617)
+- [`math.linear\vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L25617)
 
   максимальные значения векторов
 
   **Форма вызова [`glm_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L25617):**
 
   ```lm2
-  math\linear\cglm\vec3_maxv(input_a input_b input_dest)
+  math.linear\cglm\vec3_maxv(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-896) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25405)
@@ -1023,14 +1023,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_min`](../../docs/core_catalog/bindings/math.lm2#L26159)
+- [`math.linear\vec3_min`](../../docs/core_catalog/bindings/math.lm2#L26159)
 
   минимальное значение вектора
 
   **Форма вызова [`glm_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L26159):**
 
   ```lm2
-  math\linear\cglm\vec3_min(input_v)
+  math.linear\cglm\vec3_min(input_v)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-158) · [LMX adapter: math.lm2:26105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26105)
@@ -1043,14 +1043,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L25625)
+- [`math.linear\vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L25625)
 
   добавить минимум двух векторов в результат/назначение
 
   **Форма вызова [`glm_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L25625):**
 
   ```lm2
-  math\linear\cglm\vec3_minadd(input_a input_b input_dest)
+  math.linear\cglm\vec3_minadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -1070,14 +1070,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L25633)
+- [`math.linear\vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L25633)
 
   субминимум двух векторов для результата/назначения
 
   **Форма вызова [`glm_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L25633):**
 
   ```lm2
-  math\linear\cglm\vec3_minsub(input_a input_b input_dest)
+  math.linear\cglm\vec3_minsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -1097,14 +1097,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L25641)
+- [`math.linear\vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L25641)
 
   минимальные значения векторов
 
   **Форма вызова [`glm_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L25641):**
 
   ```lm2
-  math\linear\cglm\vec3_minv(input_a input_b input_dest)
+  math.linear\cglm\vec3_minv(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-911) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25405)
@@ -1117,14 +1117,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L21111)
+- [`math.linear\vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L21111)
 
   линейная интерполяция между двумя векторами
 
   **Форма вызова [`glm_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L21111):**
 
   ```lm2
-  math\linear\cglm\vec3_mix(input_from input_to input_t input_dest)
+  math.linear\cglm\vec3_mix(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -1144,14 +1144,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L21120)
+- [`math.linear\vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L21120)
 
   линейная интерполяция между двумя векторами (с фиксированием)
 
   **Форма вызова [`glm_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L21120):**
 
   ```lm2
-  math\linear\cglm\vec3_mixc(input_from input_to input_t input_dest)
+  math.linear\cglm\vec3_mixc(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -1171,14 +1171,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L20634)
+- [`math.linear\vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L20634)
 
   mod каждого элемента вектора, результат записывается в dest (dest = v % s)
 
   **Форма вызова [`glm_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L20634):**
 
   ```lm2
-  math\linear\cglm\vec3_mods(input_v input_s input_dest)
+  math.linear\cglm\vec3_mods(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-282) · [LMX adapter: math.lm2:20574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20574)
@@ -1191,14 +1191,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L25649)
+- [`math.linear\vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L25649)
 
   умножить два вектора (покомпонентное умножение)
 
   **Форма вызова [`glm_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L25649):**
 
   ```lm2
-  math\linear\cglm\vec3_mul(input_a input_b input_dest)
+  math.linear\cglm\vec3_mul(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-343) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25405)
@@ -1211,14 +1211,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L25657)
+- [`math.linear\vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L25657)
 
   mul двух векторов и добавить результат в dest
 
   **Форма вызова [`glm_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L25657):**
 
   ```lm2
-  math\linear\cglm\vec3_muladd(input_a input_b input_dest)
+  math.linear\cglm\vec3_muladd(input_a input_b input_dest)
   ```
 
   <details>
@@ -1238,14 +1238,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L20522)
+- [`math.linear\vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L20522)
 
   вектор mul со скаляром и добавить результат к сумме
 
   **Форма вызова [`glm_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L20522):**
 
   ```lm2
-  math\linear\cglm\vec3_muladds(input_a input_s input_dest)
+  math.linear\cglm\vec3_muladds(input_a input_s input_dest)
   ```
 
   <details>
@@ -1265,14 +1265,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25665)
+- [`math.linear\vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25665)
 
   mul двух векторов и дополнительный результат в dest
 
   **Форма вызова [`glm_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25665):**
 
   ```lm2
-  math\linear\cglm\vec3_mulsub(input_a input_b input_dest)
+  math.linear\cglm\vec3_mulsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -1292,14 +1292,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20530)
+- [`math.linear\vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20530)
 
   вектор mul со скаляром и дополнительным результатом для dest
 
   **Форма вызова [`glm_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20530):**
 
   ```lm2
-  math\linear\cglm\vec3_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\vec3_mulsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -1319,14 +1319,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L26260)
+- [`math.linear\vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L26260)
 
   отрицание векторных компонентов
 
   **Форма вызова [`glm_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L26260):**
 
   ```lm2
-  math\linear\cglm\vec3_negate(input_v)
+  math.linear\cglm\vec3_negate(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-640) · [LMX adapter: math.lm2:26229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26229)
@@ -1339,14 +1339,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L26027)
+- [`math.linear\vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L26027)
 
   инвертировать компоненты вектора и сохранить результат в dest
 
   **Форма вызова [`glm_vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L26027):**
 
   ```lm2
-  math\linear\cglm\vec3_negate_to(input_v input_dest)
+  math.linear\cglm\vec3_negate_to(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-627) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25945)
@@ -1359,7 +1359,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L26166)
+- [`math.linear\vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L26166)
 
   евклидова норма (величина), также называемая нормой L2, это даст величину вектора в евклидовом пространстве.
 
@@ -1368,7 +1368,7 @@
   **Форма вызова [`glm_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L26166):**
 
   ```lm2
-  math\linear\cglm\vec3_norm(input_v)
+  math.linear\cglm\vec3_norm(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-227) · [LMX adapter: math.lm2:26105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26105)
@@ -1381,7 +1381,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L26173)
+- [`math.linear\vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L26173)
 
   норма * норма (величина) vec
 
@@ -1390,7 +1390,7 @@
   **Форма вызова [`glm_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L26173):**
 
   ```lm2
-  math\linear\cglm\vec3_norm2(input_v)
+  math.linear\cglm\vec3_norm2(input_v)
   ```
 
   <details>
@@ -1410,7 +1410,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L26181)
+- [`math.linear\vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L26181)
 
   норма бесконечности vec3 Также известна как максимальная норма. Норма бесконечности — это наибольшая величина среди каждого элемента вектора. Он рассчитывается как максимальное из абсолютных значений компонент вектора.
 
@@ -1419,7 +1419,7 @@
   **Форма вызова [`glm_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L26181):**
 
   ```lm2
-  math\linear\cglm\vec3_norm_inf(input_v)
+  math.linear\cglm\vec3_norm_inf(input_v)
   ```
 
   <details>
@@ -1440,7 +1440,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L26190)
+- [`math.linear\vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L26190)
 
   L1 норма vec3 Также известна как норма Манхэттенского расстояния или норма такси. L1 Норма — это сумма величин векторов в пространстве. Он рассчитывается как сумма абсолютных значений компонент вектора. В этой норме все компоненты вектора имеют одинаковый вес.
 
@@ -1449,7 +1449,7 @@
   **Форма вызова [`glm_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L26190):**
 
   ```lm2
-  math\linear\cglm\vec3_norm_one(input_v)
+  math.linear\cglm\vec3_norm_one(input_v)
   ```
 
   <details>
@@ -1470,14 +1470,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L26266)
+- [`math.linear\vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L26266)
 
   нормализовать vec3 и сохранить результат в том же vec
 
   **Форма вызова [`glm_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L26266):**
 
   ```lm2
-  math\linear\cglm\vec3_normalize(input_v)
+  math.linear\cglm\vec3_normalize(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-651) · [LMX adapter: math.lm2:26229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26229)
@@ -1490,14 +1490,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L26034)
+- [`math.linear\vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L26034)
 
   нормализовать vec3 до dest
 
   **Форма вызова [`glm_vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L26034):**
 
   ```lm2
-  math\linear\cglm\vec3_normalize_to(input_v input_dest)
+  math.linear\cglm\vec3_normalize_to(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-672) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25945)
@@ -1510,14 +1510,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_one`](../../docs/core_catalog/bindings/math.lm2#L26272)
+- [`math.linear\vec3_one`](../../docs/core_catalog/bindings/math.lm2#L26272)
 
   сделать вектор одним
 
   **Форма вызова [`glm_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L26272):**
 
   ```lm2
-  math\linear\cglm\vec3_one(input_v)
+  math.linear\cglm\vec3_one(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-182) · [LMX adapter: math.lm2:26229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26229)
@@ -1530,14 +1530,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L26041)
+- [`math.linear\vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L26041)
 
   возможный ортогональный/перпендикулярный вектор
 
   **Форма вызова [`glm_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L26041):**
 
   ```lm2
-  math\linear\cglm\vec3_ortho(input_v input_dest)
+  math.linear\cglm\vec3_ortho(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-925) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25945)
@@ -1550,12 +1550,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_print`](../../docs/core_catalog/bindings/math.lm2#L20413)
+- [`math.linear\vec3_print`](../../docs/core_catalog/bindings/math.lm2#L20413)
 
   **Форма вызова [`glm_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L20413):**
 
   ```lm2
-  math\linear\cglm\vec3_print(input_vec input_ostream)
+  math.linear\cglm\vec3_print(input_vec input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-287) · [LMX adapter: math.lm2:20401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20401)
@@ -1568,14 +1568,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L25673)
+- [`math.linear\vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L25673)
 
   проецировать вектор на вектор b
 
   **Форма вызова [`glm_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L25673):**
 
   ```lm2
-  math\linear\cglm\vec3_proj(input_a input_b input_dest)
+  math.linear\cglm\vec3_proj(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-839) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25405)
@@ -1588,14 +1588,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L26073)
+- [`math.linear\vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L26073)
 
   вектор отражения с использованием падающего луча и нормали к поверхности
 
   **Форма вызова [`glm_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L26073):**
 
   ```lm2
-  math\linear\cglm\vec3_reflect(input_v input_n input_dest)
+  math.linear\cglm\vec3_reflect(input_v input_n input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1226) · [LMX adapter: math.lm2:26059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26059)
@@ -1608,7 +1608,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L21176)
+- [`math.linear\vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L21176)
 
   вычисляет вектор преломления для вектора падения и нормали к поверхности.
 
@@ -1617,7 +1617,7 @@
   **Форма вызова [`glm_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L21176):**
 
   ```lm2
-  math\linear\cglm\vec3_refract(input_v input_n input_eta input_dest)
+  math.linear\cglm\vec3_refract(input_v input_n input_eta input_dest)
   ```
 
   <details>
@@ -1638,14 +1638,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L20570)
+- [`math.linear\vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L20570)
 
   повернуть vec3 вокруг оси на угол, используя формулу вращения Родригеса
 
   **Форма вызова [`glm_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L20570):**
 
   ```lm2
-  math\linear\cglm\vec3_rotate(input_v input_angle input_axis)
+  math.linear\cglm\vec3_rotate(input_v input_angle input_axis)
   ```
 
   **Реализация в заголовке:** [vec3.h:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-751) · [LMX adapter: math.lm2:20554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20554)
@@ -1658,14 +1658,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L16094)
+- [`math.linear\vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L16094)
 
   применить матрицу вращения к вектору
 
   **Форма вызова [`glm_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L16094):**
 
   ```lm2
-  math\linear\cglm\vec3_rotate_m3(input_m input_v input_dest)
+  math.linear\cglm\vec3_rotate_m3(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-812) · [LMX adapter: math.lm2:16064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16064)
@@ -1678,14 +1678,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L17992)
+- [`math.linear\vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L17992)
 
   применить матрицу вращения к вектору
 
   **Форма вызова [`glm_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L17992):**
 
   ```lm2
-  math\linear\cglm\vec3_rotate_m4(input_m input_v input_dest)
+  math.linear\cglm\vec3_rotate_m4(input_m input_v input_dest)
   ```
 
   <details>
@@ -1706,14 +1706,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L20642)
+- [`math.linear\vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L20642)
 
   умножить/масштабировать вектор vec3 со скаляром: результат = v * s
 
   **Форма вызова [`glm_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L20642):**
 
   ```lm2
-  math\linear\cglm\vec3_scale(input_v input_s input_dest)
+  math.linear\cglm\vec3_scale(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-358) · [LMX adapter: math.lm2:20574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20574)
@@ -1726,14 +1726,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20650)
+- [`math.linear\vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20650)
 
   сделайте векторный масштаб vec3, как указано: результат = единица (v) * s
 
   **Форма вызова [`glm_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20650):**
 
   ```lm2
-  math\linear\cglm\vec3_scale_as(input_v input_s input_dest)
+  math.linear\cglm\vec3_scale_as(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-373) · [LMX adapter: math.lm2:20574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20574)
@@ -1746,14 +1746,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L26048)
+- [`math.linear\vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L26048)
 
   получить знак bit 32 float как +1, -1, 0
 
   **Форма вызова [`glm_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L26048):**
 
   ```lm2
-  math\linear\cglm\vec3_sign(input_v input_dest)
+  math.linear\cglm\vec3_sign(input_v input_dest)
   ```
 
   <details>
@@ -1773,14 +1773,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L21129)
+- [`math.linear\vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L21129)
 
   гладкая интерполяция Эрмита между двумя векторами
 
   **Форма вызова [`glm_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L21129):**
 
   ```lm2
-  math\linear\cglm\vec3_smoothinterp(input_from input_to input_t input_dest)
+  math.linear\cglm\vec3_smoothinterp(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -1800,14 +1800,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L21138)
+- [`math.linear\vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L21138)
 
   гладкая интерполяция Эрмита между двумя векторами (с фиксированием)
 
   **Форма вызова [`glm_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L21138):**
 
   ```lm2
-  math\linear\cglm\vec3_smoothinterpc(input_from input_to input_t input_dest)
+  math.linear\cglm\vec3_smoothinterpc(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -1827,14 +1827,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L25877)
+- [`math.linear\vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L25877)
 
   пороговая function с плавным переходом
 
   **Форма вызова [`glm_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L25877):**
 
   ```lm2
-  math\linear\cglm\vec3_smoothstep(input_edge0 input_edge1 input_x input_dest)
+  math.linear\cglm\vec3_smoothstep(input_edge0 input_edge1 input_x input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1058) · [LMX adapter: math.lm2:25861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25861)
@@ -1847,14 +1847,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L13589)
+- [`math.linear\vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L13589)
 
   пороговая function с плавным переходом (одномерная)
 
   **Форма вызова [`glm_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L13589):**
 
   ```lm2
-  math\linear\cglm\vec3_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
+  math.linear\cglm\vec3_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1042) · [LMX adapter: math.lm2:13572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13572)
@@ -1867,14 +1867,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L26055)
+- [`math.linear\vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L26055)
 
   квадратный корень из каждого элемента вектора
 
   **Форма вызова [`glm_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L26055):**
 
   ```lm2
-  math\linear\cglm\vec3_sqrt(input_v input_dest)
+  math.linear\cglm\vec3_sqrt(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-341) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25945)
@@ -1887,14 +1887,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_step`](../../docs/core_catalog/bindings/math.lm2#L25895)
+- [`math.linear\vec3_step`](../../docs/core_catalog/bindings/math.lm2#L25895)
 
   пороговая function
 
   **Форма вызова [`glm_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L25895):**
 
   ```lm2
-  math\linear\cglm\vec3_step(input_edge input_x input_dest)
+  math.linear\cglm\vec3_step(input_edge input_x input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1026) · [LMX adapter: math.lm2:25881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25881)
@@ -1907,14 +1907,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L20550)
+- [`math.linear\vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L20550)
 
   пороговое значение с *вектором* в качестве порогового условия: (x <edge[i]) ? 0.0 : 1.0
 
   **Форма вызова [`glm_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L20550):**
 
   ```lm2
-  math\linear\cglm\vec3_stepr(input_edge input_x input_dest)
+  math.linear\cglm\vec3_stepr(input_edge input_x input_dest)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-314) · [LMX adapter: math.lm2:20534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20534)
@@ -1927,14 +1927,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14006)
+- [`math.linear\vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14006)
 
   пороговое значение каждого элемента вектора со скалярным условием: (x[i] < ребро) ? 0.0 : 1.0
 
   **Форма вызова [`glm_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14006):**
 
   ```lm2
-  math\linear\cglm\vec3_steps(input_edge input_x input_dest)
+  math.linear\cglm\vec3_steps(input_edge input_x input_dest)
   ```
 
   **Реализация в заголовке:** [vec3-ext.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-298) · [LMX adapter: math.lm2:13991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13991)
@@ -1947,14 +1947,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L25681)
+- [`math.linear\vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L25681)
 
   вычесть вектор b из векторного хранилища результата в dest
 
   **Форма вызова [`glm_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L25681):**
 
   ```lm2
-  math\linear\cglm\vec3_sub(input_a input_b input_dest)
+  math.linear\cglm\vec3_sub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-313) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25405)
@@ -1967,14 +1967,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L25689)
+- [`math.linear\vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L25689)
 
   под два вектора и добавить результат в dest
 
   **Форма вызова [`glm_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L25689):**
 
   ```lm2
-  math\linear\cglm\vec3_subadd(input_a input_b input_dest)
+  math.linear\cglm\vec3_subadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -1994,14 +1994,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L20658)
+- [`math.linear\vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L20658)
 
   вычесть скаляр из вектора v, сохранить результат в dest (d = v - s)
 
   **Форма вызова [`glm_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L20658):**
 
   ```lm2
-  math\linear\cglm\vec3_subs(input_v input_s input_dest)
+  math.linear\cglm\vec3_subs(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec3.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-328) · [LMX adapter: math.lm2:20574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20574)
@@ -2014,14 +2014,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L25697)
+- [`math.linear\vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L25697)
 
   под два вектора и подрезультат к dest
 
   **Форма вызова [`glm_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L25697):**
 
   ```lm2
-  math\linear\cglm\vec3_subsub(input_a input_b input_dest)
+  math.linear\cglm\vec3_subsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -2041,14 +2041,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L25831)
+- [`math.linear\vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L25831)
 
   поменять местами два вектора
 
   **Форма вызова [`glm_vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L25831):**
 
   ```lm2
-  math\linear\cglm\vec3_swap(input_a input_b)
+  math.linear\cglm\vec3_swap(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec3.h:1270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1270) · [LMX adapter: math.lm2:25819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25819)
@@ -2061,14 +2061,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L20727)
+- [`math.linear\vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L20727)
 
   Компоненты вектора Swizzle
 
   **Форма вызова [`glm_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L20727):**
 
   ```lm2
-  math\linear\cglm\vec3_swizzle(input_v input_mask input_dest)
+  math.linear\cglm\vec3_swizzle(input_v input_mask input_dest)
   ```
 
   <details>
@@ -2088,14 +2088,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L26278)
+- [`math.linear\vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L26278)
 
   сделать вектор нулевым
 
   **Форма вызова [`glm_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L26278):**
 
   ```lm2
-  math\linear\cglm\vec3_zero(input_v)
+  math.linear\cglm\vec3_zero(input_v)
   ```
 
   **Реализация в заголовке:** [vec3.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-171) · [LMX adapter: math.lm2:26229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26229)
@@ -2117,14 +2117,14 @@
 | `dest` | Результат записывается в этот вектор; накопительные формы `addadd`, `muladd` используют и его прежнее значение. У `glms_*` вектор-структура возвращается значением. |
 | `s`, `val`, `minVal`, `maxVal` | Скаляр для арифметики или заполнения; `minVal`/`maxVal` (либо `minval`/`maxval`) ограничивают каждый компонент. |
 
-- [`math\linear\ivec2`](../../docs/core_catalog/bindings/math.lm2#L14133)
+- [`math.linear\ivec2`](../../docs/core_catalog/bindings/math.lm2#L14133)
 
   инициализировать ivec2, используя vec3 или vec4
 
   **Форма вызова [`glm_ivec2`](../../docs/core_catalog/bindings/math.lm2#L14133):**
 
   ```lm2
-  math\linear\cglm\ivec2(input_v input_dest)
+  math.linear\cglm\ivec2(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-78) · [LMX adapter: math.lm2:14120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14120)
@@ -2137,14 +2137,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10261)
+- [`math.linear\ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10261)
 
   абсолютное значение v
 
   **Форма вызова [`glm_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10261):**
 
   ```lm2
-  math\linear\cglm\ivec2_abs(input_v input_dest)
+  math.linear\cglm\ivec2_abs(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-654) · [LMX adapter: math.lm2:10249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10249)
@@ -2157,14 +2157,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10016)
+- [`math.linear\ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10016)
 
   добавить вектор [a] к вектору [b] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10016):**
 
   ```lm2
-  math\linear\cglm\ivec2_add(input_a input_b input_dest)
+  math.linear\cglm\ivec2_add(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-157) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9890)
@@ -2177,14 +2177,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10024)
+- [`math.linear\ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10024)
 
   добавить вектор [a] с вектором [b] и добавить результат в вектор [dest]
 
   **Форма вызова [`glm_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10024):**
 
   ```lm2
-  math\linear\cglm\ivec2_addadd(input_a input_b input_dest)
+  math.linear\cglm\ivec2_addadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -2204,14 +2204,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L14277)
+- [`math.linear\ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L14277)
 
   добавить скаляр [s] к вектору [a] и добавить результат к вектору [dest]
 
   **Форма вызова [`glm_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L14277):**
 
   ```lm2
-  math\linear\cglm\ivec2_addadds(input_a input_s input_dest)
+  math.linear\cglm\ivec2_addadds(input_a input_s input_dest)
   ```
 
   <details>
@@ -2231,14 +2231,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L14358)
+- [`math.linear\ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L14358)
 
   добавить скаляр к вектору [v] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L14358):**
 
   ```lm2
-  math\linear\cglm\ivec2_adds(input_v input_s input_dest)
+  math.linear\cglm\ivec2_adds(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-171) · [LMX adapter: math.lm2:14321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14321)
@@ -2251,14 +2251,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10032)
+- [`math.linear\ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10032)
 
   добавить вектор [a] к вектору [b] и вычесть результат из [dest]
 
   **Форма вызова [`glm_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10032):**
 
   ```lm2
-  math\linear\cglm\ivec2_addsub(input_a input_b input_dest)
+  math.linear\cglm\ivec2_addsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -2278,14 +2278,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L14285)
+- [`math.linear\ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L14285)
 
   добавить скаляр [s] к вектору [a] и вычесть результат из [dest]
 
   **Форма вызова [`glm_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L14285):**
 
   ```lm2
-  math\linear\cglm\ivec2_addsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec2_addsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -2305,14 +2305,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L14221)
+- [`math.linear\ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L14221)
 
   зажмите каждый member [v] между minVal и maxVal (включительно)
 
   **Форма вызова [`glm_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L14221):**
 
   ```lm2
-  math\linear\cglm\ivec2_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\ivec2_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Реализация в заголовке:** [ivec2.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-634) · [LMX adapter: math.lm2:14206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14206)
@@ -2325,14 +2325,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L10160)
+- [`math.linear\ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L10160)
 
   скопировать все member [a] в [dest]
 
   **Форма вызова [`glm_ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L10160):**
 
   ```lm2
-  math\linear\cglm\ivec2_copy(input_a input_dest)
+  math.linear\cglm\ivec2_copy(input_a input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-91) · [LMX adapter: math.lm2:10148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10148)
@@ -2345,7 +2345,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10219)
+- [`math.linear\ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10219)
 
   перекрестное произведение ivec2
 
@@ -2354,7 +2354,7 @@
   **Форма вызова [`glm_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10219):**
 
   ```lm2
-  math\linear\cglm\ivec2_cross(input_a input_b)
+  math.linear\cglm\ivec2_cross(input_a input_b)
   ```
 
   <details>
@@ -2374,7 +2374,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10189)
+- [`math.linear\ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10189)
 
   расстояние между двумя векторами
 
@@ -2383,7 +2383,7 @@
   **Форма вызова [`glm_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10189):**
 
   ```lm2
-  math\linear\cglm\ivec2_distance(input_a input_b)
+  math.linear\cglm\ivec2_distance(input_a input_b)
   ```
 
   **Реализация в заголовке:** [ivec2.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-555) · [LMX adapter: math.lm2:10175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10175)
@@ -2396,7 +2396,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10227)
+- [`math.linear\ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10227)
 
   квадрат расстояния между двумя векторами
 
@@ -2405,7 +2405,7 @@
   **Форма вызова [`glm_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10227):**
 
   ```lm2
-  math\linear\cglm\ivec2_distance2(input_a input_b)
+  math.linear\cglm\ivec2_distance2(input_a input_b)
   ```
 
   **Реализация в заголовке:** [ivec2.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-539) · [LMX adapter: math.lm2:10193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10193)
@@ -2418,14 +2418,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10040)
+- [`math.linear\ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10040)
 
   вектор div с другим покомпонентным делением: d = a/b
 
   **Форма вызова [`glm_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10040):**
 
   ```lm2
-  math\linear\cglm\ivec2_div(input_a input_b input_dest)
+  math.linear\cglm\ivec2_div(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-241) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9890)
@@ -2438,14 +2438,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L14366)
+- [`math.linear\ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L14366)
 
   вектор div со скаляром: d = v/s
 
   **Форма вызова [`glm_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L14366):**
 
   ```lm2
-  math\linear\cglm\ivec2_divs(input_v input_s input_dest)
+  math.linear\cglm\ivec2_divs(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-255) · [LMX adapter: math.lm2:14321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14321)
@@ -2458,7 +2458,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10235)
+- [`math.linear\ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10235)
 
   ivec2 скалярное произведение
 
@@ -2467,7 +2467,7 @@
   **Форма вызова [`glm_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10235):**
 
   ```lm2
-  math\linear\cglm\ivec2_dot(input_a input_b)
+  math.linear\cglm\ivec2_dot(input_a input_b)
   ```
 
   <a id="worked-capi_bbd7383ce32b8f69"></a>
@@ -2476,7 +2476,7 @@
   Проверим, перпендикулярны ли два ненулевых вектора сетки с координатами (2, 1) и (−1, 2).
 
   ```lm2
-  int: product := math\linear\cglm\ivec2_dot(first second), perpendicular := product = 0
+  int: product := math.linear\cglm\ivec2_dot(first second), perpendicular := product = 0
   ```
 
   Скалярное произведение равно −2 + 2 = 0. Направления образуют прямой угол.
@@ -2491,14 +2491,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L14173)
+- [`math.linear\ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L14173)
 
   проверьте, равен ли вектор значению
 
   **Форма вызова [`glm_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L14173):**
 
   ```lm2
-  math\linear\cglm\ivec2_eq(input_v input_val)
+  math.linear\cglm\ivec2_eq(input_v input_val)
   ```
 
   **Реализация в заголовке:** [ivec2.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-580) · [LMX adapter: math.lm2:14165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14165)
@@ -2511,14 +2511,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10171)
+- [`math.linear\ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10171)
 
   проверить, равен ли вектор другому
 
   **Форма вызова [`glm_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10171):**
 
   ```lm2
-  math\linear\cglm\ivec2_eqv(input_a input_b)
+  math.linear\cglm\ivec2_eqv(input_a input_b)
   ```
 
   **Реализация в заголовке:** [ivec2.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-592) · [LMX adapter: math.lm2:10164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10164)
@@ -2531,14 +2531,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L14201)
+- [`math.linear\ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L14201)
 
   заполнить вектор указанным значением
 
   **Форма вызова [`glm_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L14201):**
 
   ```lm2
-  math\linear\cglm\ivec2_fill(input_v input_val)
+  math.linear\cglm\ivec2_fill(input_v input_val)
   ```
 
   **Реализация в заголовке:** [ivec2.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-568) · [LMX adapter: math.lm2:14188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14188)
@@ -2551,14 +2551,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10048)
+- [`math.linear\ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10048)
 
   добавить максимум вектора [a] и вектора [b] к вектору [dest]
 
   **Форма вызова [`glm_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10048):**
 
   ```lm2
-  math\linear\cglm\ivec2_maxadd(input_a input_b input_dest)
+  math.linear\cglm\ivec2_maxadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -2578,14 +2578,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10056)
+- [`math.linear\ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10056)
 
   вычесть максимум вектора [a] и вектора [b] из вектора [dest]
 
   **Форма вызова [`glm_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10056):**
 
   ```lm2
-  math\linear\cglm\ivec2_maxsub(input_a input_b input_dest)
+  math.linear\cglm\ivec2_maxsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -2605,14 +2605,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10064)
+- [`math.linear\ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10064)
 
   установите каждый member dest на большее из векторов a и b
 
   **Форма вызова [`glm_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10064):**
 
   ```lm2
-  math\linear\cglm\ivec2_maxv(input_a input_b input_dest)
+  math.linear\cglm\ivec2_maxv(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-606) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9890)
@@ -2625,14 +2625,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10072)
+- [`math.linear\ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10072)
 
   добавить минимум вектора [a] и вектора [b] к вектору [dest]
 
   **Форма вызова [`glm_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10072):**
 
   ```lm2
-  math\linear\cglm\ivec2_minadd(input_a input_b input_dest)
+  math.linear\cglm\ivec2_minadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -2652,14 +2652,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10080)
+- [`math.linear\ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10080)
 
   вычесть минимум вектора [a] и вектора [b] из вектора [dest]
 
   **Форма вызова [`glm_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10080):**
 
   ```lm2
-  math\linear\cglm\ivec2_minsub(input_a input_b input_dest)
+  math.linear\cglm\ivec2_minsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -2679,14 +2679,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10088)
+- [`math.linear\ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10088)
 
   установите каждый member dest на меньший из векторов a и b
 
   **Форма вызова [`glm_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10088):**
 
   ```lm2
-  math\linear\cglm\ivec2_minv(input_a input_b input_dest)
+  math.linear\cglm\ivec2_minv(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-620) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9890)
@@ -2699,14 +2699,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10096)
+- [`math.linear\ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10096)
 
   вектор mod с другим покомпонентным модулем: d = a % b
 
   **Форма вызова [`glm_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10096):**
 
   ```lm2
-  math\linear\cglm\ivec2_mod(input_a input_b input_dest)
+  math.linear\cglm\ivec2_mod(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-269) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9890)
@@ -2719,14 +2719,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10104)
+- [`math.linear\ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10104)
 
   умножить вектор [a] на вектор [b] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10104):**
 
   ```lm2
-  math\linear\cglm\ivec2_mul(input_a input_b input_dest)
+  math.linear\cglm\ivec2_mul(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-213) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9890)
@@ -2739,14 +2739,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10112)
+- [`math.linear\ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10112)
 
   умножьте вектор [a] на вектор [b] и добавьте результат в [dest]
 
   **Форма вызова [`glm_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10112):**
 
   ```lm2
-  math\linear\cglm\ivec2_muladd(input_a input_b input_dest)
+  math.linear\cglm\ivec2_muladd(input_a input_b input_dest)
   ```
 
   <details>
@@ -2766,14 +2766,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L14293)
+- [`math.linear\ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L14293)
 
   умножьте вектор [a] на скаляр [s] и добавьте результат в [dest]
 
   **Форма вызова [`glm_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L14293):**
 
   ```lm2
-  math\linear\cglm\ivec2_muladds(input_a input_s input_dest)
+  math.linear\cglm\ivec2_muladds(input_a input_s input_dest)
   ```
 
   <details>
@@ -2793,14 +2793,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10120)
+- [`math.linear\ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10120)
 
   умножьте вектор [a] и вектор [b] и вычтите результат из [dest]
 
   **Форма вызова [`glm_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10120):**
 
   ```lm2
-  math\linear\cglm\ivec2_mulsub(input_a input_b input_dest)
+  math.linear\cglm\ivec2_mulsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -2820,14 +2820,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L14301)
+- [`math.linear\ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L14301)
 
   умножьте вектор [a] на скаляр [s] и вычтите результат из [dest]
 
   **Форма вызова [`glm_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L14301):**
 
   ```lm2
-  math\linear\cglm\ivec2_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec2_mulsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -2847,14 +2847,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L10280)
+- [`math.linear\ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L10280)
 
   установить все member [v] в одно
 
   **Форма вызова [`glm_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L10280):**
 
   ```lm2
-  math\linear\cglm\ivec2_one(input_v)
+  math.linear\cglm\ivec2_one(input_v)
   ```
 
   **Реализация в заголовке:** [ivec2.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-114) · [LMX adapter: math.lm2:10265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10265)
@@ -2867,12 +2867,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L14160)
+- [`math.linear\ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L14160)
 
   **Форма вызова [`glm_ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L14160):**
 
   ```lm2
-  math\linear\cglm\ivec2_print(input_vec input_ostream)
+  math.linear\cglm\ivec2_print(input_vec input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-349) · [LMX adapter: math.lm2:14154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14154)
@@ -2885,14 +2885,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L14374)
+- [`math.linear\ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L14374)
 
   умножить вектор [a] на скаляр s и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L14374):**
 
   ```lm2
-  math\linear\cglm\ivec2_scale(input_v input_s input_dest)
+  math.linear\cglm\ivec2_scale(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-227) · [LMX adapter: math.lm2:14321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14321)
@@ -2905,14 +2905,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10128)
+- [`math.linear\ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10128)
 
   вычесть вектор [b] из вектора [a] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10128):**
 
   ```lm2
-  math\linear\cglm\ivec2_sub(input_a input_b input_dest)
+  math.linear\cglm\ivec2_sub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-185) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9890)
@@ -2925,14 +2925,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10136)
+- [`math.linear\ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10136)
 
   вычесть вектор [a] из вектора [b] и добавить результат в [dest]
 
   **Форма вызова [`glm_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10136):**
 
   ```lm2
-  math\linear\cglm\ivec2_subadd(input_a input_b input_dest)
+  math.linear\cglm\ivec2_subadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -2952,14 +2952,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L14309)
+- [`math.linear\ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L14309)
 
   вычесть скаляр [s] из вектора [a] и добавить результат в [dest]
 
   **Форма вызова [`glm_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L14309):**
 
   ```lm2
-  math\linear\cglm\ivec2_subadds(input_a input_s input_dest)
+  math.linear\cglm\ivec2_subadds(input_a input_s input_dest)
   ```
 
   <details>
@@ -2979,14 +2979,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L14382)
+- [`math.linear\ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L14382)
 
   вычесть скаляр s из вектора [v] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L14382):**
 
   ```lm2
-  math\linear\cglm\ivec2_subs(input_v input_s input_dest)
+  math.linear\cglm\ivec2_subs(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [ivec2.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-199) · [LMX adapter: math.lm2:14321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14321)
@@ -2999,14 +2999,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10144)
+- [`math.linear\ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10144)
 
   вычесть вектор [a] из вектора [b] и вычесть результат из [dest]
 
   **Форма вызова [`glm_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10144):**
 
   ```lm2
-  math\linear\cglm\ivec2_subsub(input_a input_b input_dest)
+  math.linear\cglm\ivec2_subsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -3026,14 +3026,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L14317)
+- [`math.linear\ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L14317)
 
   вычесть скаляр [s] из вектора [a] и вычесть результат из [dest]
 
   **Форма вызова [`glm_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L14317):**
 
   ```lm2
-  math\linear\cglm\ivec2_subsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec2_subsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -3053,14 +3053,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L10286)
+- [`math.linear\ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L10286)
 
   установить все member [v] в ноль
 
   **Форма вызова [`glm_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L10286):**
 
   ```lm2
-  math\linear\cglm\ivec2_zero(input_v)
+  math.linear\cglm\ivec2_zero(input_v)
   ```
 
   **Реализация в заголовке:** [ivec2.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-103) · [LMX adapter: math.lm2:10265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10265)
@@ -3082,14 +3082,14 @@
 | `dest` | Результат записывается в этот вектор; накопительные формы `addadd`, `muladd` используют и его прежнее значение. У `glms_*` вектор-структура возвращается значением. |
 | `s`, `val`, `minVal`, `maxVal` | Скаляр для арифметики или заполнения; `minVal`/`maxVal` (либо `minval`/`maxval`) ограничивают каждый компонент. |
 
-- [`math\linear\ivec3`](../../docs/core_catalog/bindings/math.lm2#L15176)
+- [`math.linear\ivec3`](../../docs/core_catalog/bindings/math.lm2#L15176)
 
   инициализировать ivec3 с помощью ivec4
 
   **Форма вызова [`glm_ivec3`](../../docs/core_catalog/bindings/math.lm2#L15176):**
 
   ```lm2
-  math\linear\cglm\ivec3(input_v4 input_dest)
+  math.linear\cglm\ivec3(input_v4 input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-79) · [LMX adapter: math.lm2:15163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15163)
@@ -3102,14 +3102,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L10844)
+- [`math.linear\ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L10844)
 
   абсолютное значение v
 
   **Форма вызова [`glm_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L10844):**
 
   ```lm2
-  math\linear\cglm\ivec3_abs(input_v input_dest)
+  math.linear\cglm\ivec3_abs(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-707) · [LMX adapter: math.lm2:10832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10832)
@@ -3122,14 +3122,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L10613)
+- [`math.linear\ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L10613)
 
   добавить вектор [a] к вектору [b] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L10613):**
 
   ```lm2
-  math\linear\cglm\ivec3_add(input_a input_b input_dest)
+  math.linear\cglm\ivec3_add(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-175) · [LMX adapter: math.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10487)
@@ -3142,14 +3142,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L10621)
+- [`math.linear\ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L10621)
 
   добавить вектор [a] с вектором [b] и добавить результат в вектор [dest]
 
   **Форма вызова [`glm_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L10621):**
 
   ```lm2
-  math\linear\cglm\ivec3_addadd(input_a input_b input_dest)
+  math.linear\cglm\ivec3_addadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -3169,14 +3169,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L14676)
+- [`math.linear\ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L14676)
 
   добавить скаляр [s] к вектору [a] и добавить результат к вектору [dest]
 
   **Форма вызова [`glm_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L14676):**
 
   ```lm2
-  math\linear\cglm\ivec3_addadds(input_a input_s input_dest)
+  math.linear\cglm\ivec3_addadds(input_a input_s input_dest)
   ```
 
   <details>
@@ -3196,14 +3196,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L14757)
+- [`math.linear\ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L14757)
 
   добавить скаляр к вектору [v] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L14757):**
 
   ```lm2
-  math\linear\cglm\ivec3_adds(input_v input_s input_dest)
+  math.linear\cglm\ivec3_adds(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-190) · [LMX adapter: math.lm2:14720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14720)
@@ -3216,14 +3216,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L10629)
+- [`math.linear\ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L10629)
 
   добавить вектор [a] к вектору [b] и вычесть результат из [dest]
 
   **Форма вызова [`glm_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L10629):**
 
   ```lm2
-  math\linear\cglm\ivec3_addsub(input_a input_b input_dest)
+  math.linear\cglm\ivec3_addsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -3243,14 +3243,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L14684)
+- [`math.linear\ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L14684)
 
   добавить скаляр [s] к вектору [a] и вычесть результат из [dest]
 
   **Форма вызова [`glm_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L14684):**
 
   ```lm2
-  math\linear\cglm\ivec3_addsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec3_addsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -3270,14 +3270,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L14620)
+- [`math.linear\ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L14620)
 
   зажмите каждый member [v] между minVal и maxVal (включительно)
 
   **Форма вызова [`glm_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L14620):**
 
   ```lm2
-  math\linear\cglm\ivec3_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\ivec3_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Реализация в заголовке:** [ivec3.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-682) · [LMX adapter: math.lm2:14605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14605)
@@ -3290,14 +3290,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L10757)
+- [`math.linear\ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L10757)
 
   скопировать все member [a] в [dest]
 
   **Форма вызова [`glm_ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L10757):**
 
   ```lm2
-  math\linear\cglm\ivec3_copy(input_a input_dest)
+  math.linear\cglm\ivec3_copy(input_a input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-93) · [LMX adapter: math.lm2:10745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10745)
@@ -3310,7 +3310,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L10786)
+- [`math.linear\ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L10786)
 
   расстояние между двумя векторами
 
@@ -3319,7 +3319,7 @@
   **Форма вызова [`glm_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L10786):**
 
   ```lm2
-  math\linear\cglm\ivec3_distance(input_a input_b)
+  math.linear\cglm\ivec3_distance(input_a input_b)
   ```
 
   **Реализация в заголовке:** [ivec3.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-601) · [LMX adapter: math.lm2:10772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10772)
@@ -3332,7 +3332,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L10810)
+- [`math.linear\ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L10810)
 
   квадрат расстояния между двумя векторами
 
@@ -3341,7 +3341,7 @@
   **Форма вызова [`glm_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L10810):**
 
   ```lm2
-  math\linear\cglm\ivec3_distance2(input_a input_b)
+  math.linear\cglm\ivec3_distance2(input_a input_b)
   ```
 
   **Реализация в заголовке:** [ivec3.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-584) · [LMX adapter: math.lm2:10790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10790)
@@ -3354,14 +3354,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L10637)
+- [`math.linear\ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L10637)
 
   вектор div с другим покомпонентным делением: d = a/b
 
   **Форма вызова [`glm_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L10637):**
 
   ```lm2
-  math\linear\cglm\ivec3_div(input_a input_b input_dest)
+  math.linear\cglm\ivec3_div(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-265) · [LMX adapter: math.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10487)
@@ -3374,14 +3374,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L14765)
+- [`math.linear\ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L14765)
 
   вектор div со скаляром: d = v/s
 
   **Форма вызова [`glm_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L14765):**
 
   ```lm2
-  math\linear\cglm\ivec3_divs(input_v input_s input_dest)
+  math.linear\cglm\ivec3_divs(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-280) · [LMX adapter: math.lm2:14720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14720)
@@ -3394,7 +3394,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L10818)
+- [`math.linear\ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L10818)
 
   ivec3 скалярное произведение
 
@@ -3403,7 +3403,7 @@
   **Форма вызова [`glm_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L10818):**
 
   ```lm2
-  math\linear\cglm\ivec3_dot(input_a input_b)
+  math.linear\cglm\ivec3_dot(input_a input_b)
   ```
 
   **Реализация в заголовке:** [ivec3.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-131) · [LMX adapter: math.lm2:10790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10790)
@@ -3416,14 +3416,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L14572)
+- [`math.linear\ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L14572)
 
   проверьте, равен ли вектор значению
 
   **Форма вызова [`glm_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L14572):**
 
   ```lm2
-  math\linear\cglm\ivec3_eq(input_v input_val)
+  math.linear\cglm\ivec3_eq(input_v input_val)
   ```
 
   **Реализация в заголовке:** [ivec3.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-625) · [LMX adapter: math.lm2:14564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14564)
@@ -3436,14 +3436,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L10768)
+- [`math.linear\ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L10768)
 
   проверить, равен ли вектор другому
 
   **Форма вызова [`glm_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L10768):**
 
   ```lm2
-  math\linear\cglm\ivec3_eqv(input_a input_b)
+  math.linear\cglm\ivec3_eqv(input_a input_b)
   ```
 
   **Реализация в заголовке:** [ivec3.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-637) · [LMX adapter: math.lm2:10761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10761)
@@ -3456,14 +3456,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L14600)
+- [`math.linear\ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L14600)
 
   заполнить вектор указанным значением
 
   **Форма вызова [`glm_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L14600):**
 
   ```lm2
-  math\linear\cglm\ivec3_fill(input_v input_val)
+  math.linear\cglm\ivec3_fill(input_v input_val)
   ```
 
   **Реализация в заголовке:** [ivec3.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-613) · [LMX adapter: math.lm2:14587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14587)
@@ -3476,14 +3476,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10645)
+- [`math.linear\ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10645)
 
   добавить максимум вектора [a] и вектора [b] к вектору [dest]
 
   **Форма вызова [`glm_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10645):**
 
   ```lm2
-  math\linear\cglm\ivec3_maxadd(input_a input_b input_dest)
+  math.linear\cglm\ivec3_maxadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -3503,14 +3503,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10653)
+- [`math.linear\ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10653)
 
   вычесть максимум вектора [a] и вектора [b] из вектора [dest]
 
   **Форма вызова [`glm_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10653):**
 
   ```lm2
-  math\linear\cglm\ivec3_maxsub(input_a input_b input_dest)
+  math.linear\cglm\ivec3_maxsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -3530,14 +3530,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L10661)
+- [`math.linear\ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L10661)
 
   установите каждый member dest на большее из векторов a и b
 
   **Форма вызова [`glm_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L10661):**
 
   ```lm2
-  math\linear\cglm\ivec3_maxv(input_a input_b input_dest)
+  math.linear\cglm\ivec3_maxv(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-652) · [LMX adapter: math.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10487)
@@ -3550,14 +3550,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L10669)
+- [`math.linear\ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L10669)
 
   добавить минимум вектора [a] и вектора [b] к вектору [dest]
 
   **Форма вызова [`glm_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L10669):**
 
   ```lm2
-  math\linear\cglm\ivec3_minadd(input_a input_b input_dest)
+  math.linear\cglm\ivec3_minadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -3577,14 +3577,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L10677)
+- [`math.linear\ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L10677)
 
   вычесть минимум вектора [a] и вектора [b] из вектора [dest]
 
   **Форма вызова [`glm_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L10677):**
 
   ```lm2
-  math\linear\cglm\ivec3_minsub(input_a input_b input_dest)
+  math.linear\cglm\ivec3_minsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -3604,14 +3604,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L10685)
+- [`math.linear\ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L10685)
 
   установите каждый member dest на меньший из векторов a и b
 
   **Форма вызова [`glm_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L10685):**
 
   ```lm2
-  math\linear\cglm\ivec3_minv(input_a input_b input_dest)
+  math.linear\cglm\ivec3_minv(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-667) · [LMX adapter: math.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10487)
@@ -3624,14 +3624,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L10693)
+- [`math.linear\ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L10693)
 
   Поэлементная операция по модулю над векторами ivec3: dest = a % b
 
   **Форма вызова [`glm_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L10693):**
 
   ```lm2
-  math\linear\cglm\ivec3_mod(input_a input_b input_dest)
+  math.linear\cglm\ivec3_mod(input_a input_b input_dest)
   ```
 
   <details>
@@ -3651,14 +3651,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L10701)
+- [`math.linear\ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L10701)
 
   умножить вектор [a] на вектор [b] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L10701):**
 
   ```lm2
-  math\linear\cglm\ivec3_mul(input_a input_b input_dest)
+  math.linear\cglm\ivec3_mul(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-235) · [LMX adapter: math.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10487)
@@ -3671,14 +3671,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L10709)
+- [`math.linear\ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L10709)
 
   умножьте вектор [a] на вектор [b] и добавьте результат в [dest]
 
   **Форма вызова [`glm_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L10709):**
 
   ```lm2
-  math\linear\cglm\ivec3_muladd(input_a input_b input_dest)
+  math.linear\cglm\ivec3_muladd(input_a input_b input_dest)
   ```
 
   <details>
@@ -3698,14 +3698,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L14692)
+- [`math.linear\ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L14692)
 
   умножьте вектор [a] на скаляр [s] и добавьте результат в [dest]
 
   **Форма вызова [`glm_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L14692):**
 
   ```lm2
-  math\linear\cglm\ivec3_muladds(input_a input_s input_dest)
+  math.linear\cglm\ivec3_muladds(input_a input_s input_dest)
   ```
 
   <details>
@@ -3725,14 +3725,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10717)
+- [`math.linear\ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10717)
 
   умножьте вектор [a] и вектор [b] и вычтите результат из [dest]
 
   **Форма вызова [`glm_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10717):**
 
   ```lm2
-  math\linear\cglm\ivec3_mulsub(input_a input_b input_dest)
+  math.linear\cglm\ivec3_mulsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -3752,14 +3752,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L14700)
+- [`math.linear\ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L14700)
 
   умножьте вектор [a] на скаляр [s] и вычтите результат из [dest]
 
   **Форма вызова [`glm_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L14700):**
 
   ```lm2
-  math\linear\cglm\ivec3_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec3_mulsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -3779,7 +3779,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L10865)
+- [`math.linear\ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L10865)
 
   евклидова норма (величина), также называемая нормой L2, это даст величину вектора в евклидовом пространстве.
 
@@ -3788,7 +3788,7 @@
   **Форма вызова [`glm_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L10865):**
 
   ```lm2
-  math\linear\cglm\ivec3_norm(input_v)
+  math.linear\cglm\ivec3_norm(input_v)
   ```
 
   <a id="worked-capi_7b8a3b71460854ec"></a>
@@ -3797,7 +3797,7 @@
   Сверим ответ `ivec3_norm` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := math\linear\cglm\ivec3_norm(v), matches := observed = expected
+  int: observed := math.linear\cglm\ivec3_norm(v), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3812,7 +3812,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L10872)
+- [`math.linear\ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L10872)
 
   норма * норма (величина) vec
 
@@ -3821,7 +3821,7 @@
   **Форма вызова [`glm_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L10872):**
 
   ```lm2
-  math\linear\cglm\ivec3_norm2(input_v)
+  math.linear\cglm\ivec3_norm2(input_v)
   ```
 
   <details>
@@ -3841,14 +3841,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L10891)
+- [`math.linear\ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L10891)
 
   установить все member [v] в одно
 
   **Форма вызова [`glm_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L10891):**
 
   ```lm2
-  math\linear\cglm\ivec3_one(input_v)
+  math.linear\cglm\ivec3_one(input_v)
   ```
 
   **Реализация в заголовке:** [ivec3.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-117) · [LMX adapter: math.lm2:10876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10876)
@@ -3861,12 +3861,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L14559)
+- [`math.linear\ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L14559)
 
   **Форма вызова [`glm_ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L14559):**
 
   ```lm2
-  math\linear\cglm\ivec3_print(input_vec input_ostream)
+  math.linear\cglm\ivec3_print(input_vec input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-309) · [LMX adapter: math.lm2:14553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14553)
@@ -3879,14 +3879,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L14773)
+- [`math.linear\ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L14773)
 
   умножить вектор [a] на скаляр s и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L14773):**
 
   ```lm2
-  math\linear\cglm\ivec3_scale(input_v input_s input_dest)
+  math.linear\cglm\ivec3_scale(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-250) · [LMX adapter: math.lm2:14720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14720)
@@ -3899,14 +3899,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L10725)
+- [`math.linear\ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L10725)
 
   вычесть вектор [b] из вектора [a] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L10725):**
 
   ```lm2
-  math\linear\cglm\ivec3_sub(input_a input_b input_dest)
+  math.linear\cglm\ivec3_sub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-205) · [LMX adapter: math.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10487)
@@ -3919,14 +3919,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L10733)
+- [`math.linear\ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L10733)
 
   вычесть вектор [a] из вектора [b] и добавить результат в [dest]
 
   **Форма вызова [`glm_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L10733):**
 
   ```lm2
-  math\linear\cglm\ivec3_subadd(input_a input_b input_dest)
+  math.linear\cglm\ivec3_subadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -3946,14 +3946,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L14708)
+- [`math.linear\ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L14708)
 
   вычесть скаляр [s] из вектора [a] и добавить результат в [dest]
 
   **Форма вызова [`glm_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L14708):**
 
   ```lm2
-  math\linear\cglm\ivec3_subadds(input_a input_s input_dest)
+  math.linear\cglm\ivec3_subadds(input_a input_s input_dest)
   ```
 
   <details>
@@ -3973,14 +3973,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L14781)
+- [`math.linear\ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L14781)
 
   вычесть скаляр s из вектора [v] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L14781):**
 
   ```lm2
-  math\linear\cglm\ivec3_subs(input_v input_s input_dest)
+  math.linear\cglm\ivec3_subs(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [ivec3.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-220) · [LMX adapter: math.lm2:14720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14720)
@@ -3993,14 +3993,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L10741)
+- [`math.linear\ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L10741)
 
   вычесть вектор [a] из вектора [b] и вычесть результат из [dest]
 
   **Форма вызова [`glm_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L10741):**
 
   ```lm2
-  math\linear\cglm\ivec3_subsub(input_a input_b input_dest)
+  math.linear\cglm\ivec3_subsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -4020,14 +4020,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L14716)
+- [`math.linear\ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L14716)
 
   вычесть скаляр [s] из вектора [a] и вычесть результат из [dest]
 
   **Форма вызова [`glm_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L14716):**
 
   ```lm2
-  math\linear\cglm\ivec3_subsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec3_subsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -4047,14 +4047,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L10897)
+- [`math.linear\ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L10897)
 
   установить все member [v] в ноль
 
   **Форма вызова [`glm_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L10897):**
 
   ```lm2
-  math\linear\cglm\ivec3_zero(input_v)
+  math.linear\cglm\ivec3_zero(input_v)
   ```
 
   **Реализация в заголовке:** [ivec3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-106) · [LMX adapter: math.lm2:10876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-10876)
@@ -4076,14 +4076,14 @@
 | `dest` | Результат записывается в этот вектор; накопительные формы `addadd`, `muladd` используют и его прежнее значение. У `glms_*` вектор-структура возвращается значением. |
 | `s`, `minVal`, `maxVal` | Скаляр для арифметики или заполнения; `minVal`/`maxVal` (либо `minval`/`maxval`) ограничивают каждый компонент. |
 
-- [`math\linear\ivec4`](../../docs/core_catalog/bindings/math.lm2#L14802)
+- [`math.linear\ivec4`](../../docs/core_catalog/bindings/math.lm2#L14802)
 
   инициализировать ivec4 с помощью ivec3
 
   **Форма вызова [`glm_ivec4`](../../docs/core_catalog/bindings/math.lm2#L14802):**
 
   ```lm2
-  math\linear\cglm\ivec4(input_v3 input_last input_dest)
+  math.linear\cglm\ivec4(input_v3 input_last input_dest)
   ```
 
   **Реализация в заголовке:** [ivec4.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-71) · [LMX adapter: math.lm2:14786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14786)
@@ -4096,14 +4096,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L11397)
+- [`math.linear\ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L11397)
 
   абсолютное значение v
 
   **Форма вызова [`glm_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L11397):**
 
   ```lm2
-  math\linear\cglm\ivec4_abs(input_v input_dest)
+  math.linear\cglm\ivec4_abs(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [ivec4.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-601) · [LMX adapter: math.lm2:11385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11385)
@@ -4116,14 +4116,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11217)
+- [`math.linear\ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11217)
 
   добавить вектор [a] к вектору [b] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11217):**
 
   ```lm2
-  math\linear\cglm\ivec4_add(input_a input_b input_dest)
+  math.linear\cglm\ivec4_add(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec4.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-124) · [LMX adapter: math.lm2:11105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11105)
@@ -4136,14 +4136,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11225)
+- [`math.linear\ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11225)
 
   добавить вектор [a] с вектором [b] и добавить результат в вектор [dest]
 
   **Форма вызова [`glm_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11225):**
 
   ```lm2
-  math\linear\cglm\ivec4_addadd(input_a input_b input_dest)
+  math.linear\cglm\ivec4_addadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -4163,14 +4163,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L15068)
+- [`math.linear\ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L15068)
 
   добавить скаляр [s] к вектору [a] и добавить результат к вектору [dest]
 
   **Форма вызова [`glm_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L15068):**
 
   ```lm2
-  math\linear\cglm\ivec4_addadds(input_a input_s input_dest)
+  math.linear\cglm\ivec4_addadds(input_a input_s input_dest)
   ```
 
   <details>
@@ -4190,14 +4190,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L15142)
+- [`math.linear\ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L15142)
 
   добавить скаляр к вектору [v] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L15142):**
 
   ```lm2
-  math\linear\cglm\ivec4_adds(input_v input_s input_dest)
+  math.linear\cglm\ivec4_adds(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [ivec4.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-140) · [LMX adapter: math.lm2:15112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15112)
@@ -4210,14 +4210,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11233)
+- [`math.linear\ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11233)
 
   добавить вектор [a] к вектору [b] и вычесть результат из [dest]
 
   **Форма вызова [`glm_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11233):**
 
   ```lm2
-  math\linear\cglm\ivec4_addsub(input_a input_b input_dest)
+  math.linear\cglm\ivec4_addsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -4237,14 +4237,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15076)
+- [`math.linear\ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15076)
 
   добавить скаляр [s] к вектору [a] и вычесть результат из [dest]
 
   **Форма вызова [`glm_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15076):**
 
   ```lm2
-  math\linear\cglm\ivec4_addsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec4_addsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -4264,14 +4264,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15012)
+- [`math.linear\ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15012)
 
   зажмите каждый member [v] между minVal и maxVal (включительно)
 
   **Форма вызова [`glm_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15012):**
 
   ```lm2
-  math\linear\cglm\ivec4_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\ivec4_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Реализация в заголовке:** [ivec4.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-571) · [LMX adapter: math.lm2:14997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14997)
@@ -4284,14 +4284,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L11345)
+- [`math.linear\ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L11345)
 
   скопировать все member [a] в [dest]
 
   **Форма вызова [`glm_ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L11345):**
 
   ```lm2
-  math\linear\cglm\ivec4_copy(input_a input_dest)
+  math.linear\cglm\ivec4_copy(input_a input_dest)
   ```
 
   **Реализация в заголовке:** [ivec4.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-86) · [LMX adapter: math.lm2:11333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11333)
@@ -4304,7 +4304,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11363)
+- [`math.linear\ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11363)
 
   расстояние между двумя векторами
 
@@ -4313,7 +4313,7 @@
   **Форма вызова [`glm_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11363):**
 
   ```lm2
-  math\linear\cglm\ivec4_distance(input_a input_b)
+  math.linear\cglm\ivec4_distance(input_a input_b)
   ```
 
   <a id="worked-capi_f9eb8dcdc35706b4"></a>
@@ -4323,7 +4323,7 @@
 
   ```lm2
   float:
-      observed := math\linear\cglm\ivec4_distance(a b)
+      observed := math.linear\cglm\ivec4_distance(a b)
       difference := observed - reference
   ```
 
@@ -4339,7 +4339,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11381)
+- [`math.linear\ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11381)
 
   квадрат расстояния между двумя векторами
 
@@ -4348,7 +4348,7 @@
   **Форма вызова [`glm_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11381):**
 
   ```lm2
-  math\linear\cglm\ivec4_distance2(input_a input_b)
+  math.linear\cglm\ivec4_distance2(input_a input_b)
   ```
 
   **Реализация в заголовке:** [ivec4.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-508) · [LMX adapter: math.lm2:11367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11367)
@@ -4361,14 +4361,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11241)
+- [`math.linear\ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11241)
 
   добавить максимум вектора [a] и вектора [b] к вектору [dest]
 
   **Форма вызова [`glm_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11241):**
 
   ```lm2
-  math\linear\cglm\ivec4_maxadd(input_a input_b input_dest)
+  math.linear\cglm\ivec4_maxadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -4388,14 +4388,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11249)
+- [`math.linear\ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11249)
 
   вычесть максимум вектора [a] и вектора [b] из вектора [dest]
 
   **Форма вызова [`glm_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11249):**
 
   ```lm2
-  math\linear\cglm\ivec4_maxsub(input_a input_b input_dest)
+  math.linear\cglm\ivec4_maxsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -4415,14 +4415,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11257)
+- [`math.linear\ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11257)
 
   установите каждый member dest на большее из векторов a и b
 
   **Форма вызова [`glm_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11257):**
 
   ```lm2
-  math\linear\cglm\ivec4_maxv(input_a input_b input_dest)
+  math.linear\cglm\ivec4_maxv(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec4.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-539) · [LMX adapter: math.lm2:11105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11105)
@@ -4435,14 +4435,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11265)
+- [`math.linear\ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11265)
 
   добавить минимум вектора [a] и вектора [b] к вектору [dest]
 
   **Форма вызова [`glm_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11265):**
 
   ```lm2
-  math\linear\cglm\ivec4_minadd(input_a input_b input_dest)
+  math.linear\cglm\ivec4_minadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -4462,14 +4462,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11273)
+- [`math.linear\ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11273)
 
   вычесть минимум вектора [a] и вектора [b] из вектора [dest]
 
   **Форма вызова [`glm_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11273):**
 
   ```lm2
-  math\linear\cglm\ivec4_minsub(input_a input_b input_dest)
+  math.linear\cglm\ivec4_minsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -4489,14 +4489,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11281)
+- [`math.linear\ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11281)
 
   установите каждый member dest на меньший из векторов a и b
 
   **Форма вызова [`glm_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11281):**
 
   ```lm2
-  math\linear\cglm\ivec4_minv(input_a input_b input_dest)
+  math.linear\cglm\ivec4_minv(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec4.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-555) · [LMX adapter: math.lm2:11105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11105)
@@ -4509,14 +4509,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11289)
+- [`math.linear\ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11289)
 
   умножить вектор [a] на вектор [b] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11289):**
 
   ```lm2
-  math\linear\cglm\ivec4_mul(input_a input_b input_dest)
+  math.linear\cglm\ivec4_mul(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec4.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-188) · [LMX adapter: math.lm2:11105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11105)
@@ -4529,14 +4529,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11297)
+- [`math.linear\ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11297)
 
   умножьте вектор [a] на вектор [b] и добавьте результат в [dest]
 
   **Форма вызова [`glm_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11297):**
 
   ```lm2
-  math\linear\cglm\ivec4_muladd(input_a input_b input_dest)
+  math.linear\cglm\ivec4_muladd(input_a input_b input_dest)
   ```
 
   <details>
@@ -4556,14 +4556,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L15084)
+- [`math.linear\ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L15084)
 
   умножьте вектор [a] на скаляр [s] и добавьте результат в [dest]
 
   **Форма вызова [`glm_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L15084):**
 
   ```lm2
-  math\linear\cglm\ivec4_muladds(input_a input_s input_dest)
+  math.linear\cglm\ivec4_muladds(input_a input_s input_dest)
   ```
 
   <details>
@@ -4583,14 +4583,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11305)
+- [`math.linear\ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11305)
 
   умножьте вектор [a] и вектор [b] и вычтите результат из [dest]
 
   **Форма вызова [`glm_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11305):**
 
   ```lm2
-  math\linear\cglm\ivec4_mulsub(input_a input_b input_dest)
+  math.linear\cglm\ivec4_mulsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -4610,14 +4610,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15092)
+- [`math.linear\ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15092)
 
   умножьте вектор [a] на скаляр [s] и вычтите результат из [dest]
 
   **Форма вызова [`glm_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15092):**
 
   ```lm2
-  math\linear\cglm\ivec4_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec4_mulsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -4637,14 +4637,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L11416)
+- [`math.linear\ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L11416)
 
   установить все member [v] в одно
 
   **Форма вызова [`glm_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L11416):**
 
   ```lm2
-  math\linear\cglm\ivec4_one(input_v)
+  math.linear\cglm\ivec4_one(input_v)
   ```
 
   **Реализация в заголовке:** [ivec4.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-111) · [LMX adapter: math.lm2:11401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11401)
@@ -4657,12 +4657,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L14992)
+- [`math.linear\ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L14992)
 
   **Форма вызова [`glm_ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L14992):**
 
   ```lm2
-  math\linear\cglm\ivec4_print(input_vec input_ostream)
+  math.linear\cglm\ivec4_print(input_vec input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-269) · [LMX adapter: math.lm2:14986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14986)
@@ -4675,14 +4675,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L15150)
+- [`math.linear\ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L15150)
 
   умножить вектор [a] на скаляр s и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L15150):**
 
   ```lm2
-  math\linear\cglm\ivec4_scale(input_v input_s input_dest)
+  math.linear\cglm\ivec4_scale(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [ivec4.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-204) · [LMX adapter: math.lm2:15112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15112)
@@ -4695,14 +4695,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11313)
+- [`math.linear\ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11313)
 
   вычесть вектор [b] из вектора [a] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11313):**
 
   ```lm2
-  math\linear\cglm\ivec4_sub(input_a input_b input_dest)
+  math.linear\cglm\ivec4_sub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [ivec4.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-156) · [LMX adapter: math.lm2:11105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11105)
@@ -4715,14 +4715,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11321)
+- [`math.linear\ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11321)
 
   вычесть вектор [a] из вектора [b] и добавить результат в [dest]
 
   **Форма вызова [`glm_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11321):**
 
   ```lm2
-  math\linear\cglm\ivec4_subadd(input_a input_b input_dest)
+  math.linear\cglm\ivec4_subadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -4742,14 +4742,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L15100)
+- [`math.linear\ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L15100)
 
   вычесть скаляр [s] из вектора [a] и добавить результат в [dest]
 
   **Форма вызова [`glm_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L15100):**
 
   ```lm2
-  math\linear\cglm\ivec4_subadds(input_a input_s input_dest)
+  math.linear\cglm\ivec4_subadds(input_a input_s input_dest)
   ```
 
   <details>
@@ -4769,14 +4769,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L15158)
+- [`math.linear\ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L15158)
 
   вычесть скаляр s из вектора [v] и сохранить результат в [dest]
 
   **Форма вызова [`glm_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L15158):**
 
   ```lm2
-  math\linear\cglm\ivec4_subs(input_v input_s input_dest)
+  math.linear\cglm\ivec4_subs(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [ivec4.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-172) · [LMX adapter: math.lm2:15112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15112)
@@ -4789,14 +4789,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11329)
+- [`math.linear\ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11329)
 
   вычесть вектор [a] из вектора [b] и вычесть результат из [dest]
 
   **Форма вызова [`glm_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11329):**
 
   ```lm2
-  math\linear\cglm\ivec4_subsub(input_a input_b input_dest)
+  math.linear\cglm\ivec4_subsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -4816,14 +4816,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15108)
+- [`math.linear\ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15108)
 
   вычесть скаляр [s] из вектора [a] и вычесть результат из [dest]
 
   **Форма вызова [`glm_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15108):**
 
   ```lm2
-  math\linear\cglm\ivec4_subsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec4_subsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -4843,14 +4843,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L11422)
+- [`math.linear\ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L11422)
 
   установить все member [v] в ноль
 
   **Форма вызова [`glm_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L11422):**
 
   ```lm2
-  math\linear\cglm\ivec4_zero(input_v)
+  math.linear\cglm\ivec4_zero(input_v)
   ```
 
   **Реализация в заголовке:** [ivec4.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-100) · [LMX adapter: math.lm2:11401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11401)
@@ -4875,7 +4875,7 @@
 | `n`, `eta`, `angle` | В отражении `n` — нормаль, в преломлении `eta` — отношение показателей преломления. `angle` измеряется в радианах; `axis` задаёт ось поворота. |
 | `mask` | `pack`/`unpack` преобразуют `len` векторов между массивами и структурами, записывая `dst`; `mask` выбирает компоненты для `swizzle`. |
 
-- [`math\linear\perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L24667)
+- [`math.linear\perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L24667)
 
   Классический шум Перлина
 
@@ -4884,7 +4884,7 @@
   **Форма вызова [`glm_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L24667):**
 
   ```lm2
-  math\linear\cglm\perlin_vec2(input_point)
+  math.linear\cglm\perlin_vec2(input_point)
   ```
 
   **Реализация в заголовке:** [noise.h:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fnoise.h&lang=ru#line-635) · [LMX adapter: math.lm2:24655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24655)
@@ -4897,14 +4897,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2`](../../docs/core_catalog/bindings/math.lm2#L13934)
+- [`math.linear\vec2`](../../docs/core_catalog/bindings/math.lm2#L13934)
 
   инициализировать vec2, используя другой вектор
 
   **Форма вызова [`glm_vec2`](../../docs/core_catalog/bindings/math.lm2#L13934):**
 
   ```lm2
-  math\linear\cglm\vec2(input_v input_dest)
+  math.linear\cglm\vec2(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-86) · [LMX adapter: math.lm2:13921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13921)
@@ -4917,14 +4917,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L24707)
+- [`math.linear\vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L24707)
 
   абсолютное значение v
 
   **Форма вызова [`glm_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L24707):**
 
   ```lm2
-  math\linear\cglm\vec2_abs(input_v input_dest)
+  math.linear\cglm\vec2_abs(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-203) · [LMX adapter: math.lm2:24671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24671)
@@ -4937,14 +4937,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_add`](../../docs/core_catalog/bindings/math.lm2#L24356)
+- [`math.linear\vec2_add`](../../docs/core_catalog/bindings/math.lm2#L24356)
 
   добавить вектор в вектор b, сохранить результат в dest
 
   **Форма вызова [`glm_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L24356):**
 
   ```lm2
-  math\linear\cglm\vec2_add(input_a input_b input_dest)
+  math.linear\cglm\vec2_add(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-196) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24216)
@@ -4957,14 +4957,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L24364)
+- [`math.linear\vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L24364)
 
   добавить два вектора и добавить результат к сумме
 
   **Форма вызова [`glm_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L24364):**
 
   ```lm2
-  math\linear\cglm\vec2_addadd(input_a input_b input_dest)
+  math.linear\cglm\vec2_addadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -4984,14 +4984,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L19629)
+- [`math.linear\vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L19629)
 
   добавить скаляр к вектору v, сохранить результат в dest (d = v + s)
 
   **Форма вызова [`glm_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L19629):**
 
   ```lm2
-  math\linear\cglm\vec2_adds(input_v input_s input_dest)
+  math.linear\cglm\vec2_adds(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-210) · [LMX adapter: math.lm2:19578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19578)
@@ -5004,14 +5004,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L24372)
+- [`math.linear\vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L24372)
 
   добавить два вектора и дополнительный результат в dest
 
   **Форма вызова [`glm_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L24372):**
 
   ```lm2
-  math\linear\cglm\vec2_addsub(input_a input_b input_dest)
+  math.linear\cglm\vec2_addsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -5031,14 +5031,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_center`](../../docs/core_catalog/bindings/math.lm2#L24380)
+- [`math.linear\vec2_center`](../../docs/core_catalog/bindings/math.lm2#L24380)
 
   найти центральную точку двух векторов
 
   **Форма вызова [`glm_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L24380):**
 
   ```lm2
-  math\linear\cglm\vec2_center(input_a input_b input_dest)
+  math.linear\cglm\vec2_center(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-612) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24216)
@@ -5051,14 +5051,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L19498)
+- [`math.linear\vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L19498)
 
   зафиксировать отдельные элементы вектора между минимальным и максимальным значениями
 
   **Форма вызова [`glm_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L19498):**
 
   ```lm2
-  math\linear\cglm\vec2_clamp(input_v input_minval input_maxval)
+  math.linear\cglm\vec2_clamp(input_v input_minval input_maxval)
   ```
 
   **Реализация в заголовке:** [vec2.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-680) · [LMX adapter: math.lm2:19483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19483)
@@ -5071,14 +5071,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L24522)
+- [`math.linear\vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L24522)
 
   рассматривайте вектор как комплексное число и сопрягайте его как таковое.
 
   **Форма вызова [`glm_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L24522):**
 
   ```lm2
-  math\linear\cglm\vec2_complex_conjugate(input_a input_dest)
+  math.linear\cglm\vec2_complex_conjugate(input_a input_dest)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-334) · [LMX adapter: math.lm2:24504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24504)
@@ -5091,14 +5091,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L24388)
+- [`math.linear\vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L24388)
 
   рассматривать векторы как комплексные числа и делить их как таковые.
 
   **Форма вызова [`glm_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L24388):**
 
   ```lm2
-  math\linear\cglm\vec2_complex_div(input_a input_b input_dest)
+  math.linear\cglm\vec2_complex_div(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-317) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24216)
@@ -5111,14 +5111,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L24396)
+- [`math.linear\vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L24396)
 
   относитесь к векторам как к комплексным числам и умножайте их как таковые.
 
   **Форма вызова [`glm_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L24396):**
 
   ```lm2
-  math\linear\cglm\vec2_complex_mul(input_a input_b input_dest)
+  math.linear\cglm\vec2_complex_mul(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-270) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24216)
@@ -5131,14 +5131,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L24529)
+- [`math.linear\vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L24529)
 
   скопировать все member [a] в [dest]
 
   **Форма вызова [`glm_vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L24529):**
 
   ```lm2
-  math\linear\cglm\vec2_copy(input_a input_dest)
+  math.linear\cglm\vec2_copy(input_a input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-99) · [LMX adapter: math.lm2:24504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24504)
@@ -5151,7 +5151,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L24583)
+- [`math.linear\vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L24583)
 
   векторное произведение vec2
 
@@ -5160,7 +5160,7 @@
   **Форма вызова [`glm_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L24583):**
 
   ```lm2
-  math\linear\cglm\vec2_cross(input_a input_b)
+  math.linear\cglm\vec2_cross(input_a input_b)
   ```
 
   <details>
@@ -5180,7 +5180,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L24591)
+- [`math.linear\vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L24591)
 
   расстояние между двумя векторами
 
@@ -5189,7 +5189,7 @@
   **Форма вызова [`glm_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L24591):**
 
   ```lm2
-  math\linear\cglm\vec2_distance(input_a input_b)
+  math.linear\cglm\vec2_distance(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec2.h:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-639) · [LMX adapter: math.lm2:24551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24551)
@@ -5202,7 +5202,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L24599)
+- [`math.linear\vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L24599)
 
   квадрат расстояния между двумя векторами
 
@@ -5211,7 +5211,7 @@
   **Форма вызова [`glm_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L24599):**
 
   ```lm2
-  math\linear\cglm\vec2_distance2(input_a input_b)
+  math.linear\cglm\vec2_distance2(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec2.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-626) · [LMX adapter: math.lm2:24551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24551)
@@ -5224,14 +5224,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_div`](../../docs/core_catalog/bindings/math.lm2#L24404)
+- [`math.linear\vec2_div`](../../docs/core_catalog/bindings/math.lm2#L24404)
 
   вектор div с другим покомпонентным делением: d = a/b
 
   **Форма вызова [`glm_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L24404):**
 
   ```lm2
-  math\linear\cglm\vec2_div(input_a input_b input_dest)
+  math.linear\cglm\vec2_div(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-301) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24216)
@@ -5244,14 +5244,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L19637)
+- [`math.linear\vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L19637)
 
   вектор div со скаляром: d = v/s
 
   **Форма вызова [`glm_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L19637):**
 
   ```lm2
-  math\linear\cglm\vec2_divs(input_v input_s input_dest)
+  math.linear\cglm\vec2_divs(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-315) · [LMX adapter: math.lm2:19578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19578)
@@ -5264,7 +5264,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L24607)
+- [`math.linear\vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L24607)
 
   скалярное произведение vec2
 
@@ -5273,7 +5273,7 @@
   **Форма вызова [`glm_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L24607):**
 
   ```lm2
-  math\linear\cglm\vec2_dot(input_a input_b)
+  math.linear\cglm\vec2_dot(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec2.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-136) · [LMX adapter: math.lm2:24551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24551)
@@ -5286,14 +5286,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L19443)
+- [`math.linear\vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L19443)
 
   проверьте, равен ли вектор значению (без эпсилон)
 
   **Форма вызова [`glm_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L19443):**
 
   ```lm2
-  math\linear\cglm\vec2_eq(input_v input_val)
+  math.linear\cglm\vec2_eq(input_v input_val)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-60) · [LMX adapter: math.lm2:19435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19435)
@@ -5306,14 +5306,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L24777)
+- [`math.linear\vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L24777)
 
   проверить, равны ли member вектора (без эпсилона)
 
   **Форма вызова [`glm_vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L24777):**
 
   ```lm2
-  math\linear\cglm\vec2_eq_all(input_v)
+  math.linear\cglm\vec2_eq_all(input_v)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-84) · [LMX adapter: math.lm2:24771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24771)
@@ -5326,14 +5326,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L19450)
+- [`math.linear\vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L19450)
 
   проверьте, равен ли вектор значению (с эпсилоном)
 
   **Форма вызова [`glm_vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L19450):**
 
   ```lm2
-  math\linear\cglm\vec2_eq_eps(input_v input_val)
+  math.linear\cglm\vec2_eq_eps(input_v input_val)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-72) · [LMX adapter: math.lm2:19435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19435)
@@ -5346,14 +5346,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L24540)
+- [`math.linear\vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L24540)
 
   проверить, равен ли вектор другому (без эпсилона)
 
   **Форма вызова [`glm_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L24540):**
 
   ```lm2
-  math\linear\cglm\vec2_eqv(input_a input_b)
+  math.linear\cglm\vec2_eqv(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-96) · [LMX adapter: math.lm2:24533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24533)
@@ -5366,14 +5366,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L24547)
+- [`math.linear\vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L24547)
 
   проверьте, равен ли вектор другому (с эпсилоном)
 
   **Форма вызова [`glm_vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L24547):**
 
   ```lm2
-  math\linear\cglm\vec2_eqv_eps(input_a input_b)
+  math.linear\cglm\vec2_eqv_eps(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-108) · [LMX adapter: math.lm2:24533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24533)
@@ -5386,14 +5386,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L19478)
+- [`math.linear\vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L19478)
 
   заполнить вектор указанным значением
 
   **Форма вызова [`glm_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L19478):**
 
   ```lm2
-  math\linear\cglm\vec2_fill(input_v input_val)
+  math.linear\cglm\vec2_fill(input_v input_val)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-48) · [LMX adapter: math.lm2:19465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19465)
@@ -5406,14 +5406,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L24714)
+- [`math.linear\vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L24714)
 
   пол каждого векторного элемента
 
   **Форма вызова [`glm_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L24714):**
 
   ```lm2
-  math\linear\cglm\vec2_floor(input_v input_dest)
+  math.linear\cglm\vec2_floor(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-229) · [LMX adapter: math.lm2:24671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24671)
@@ -5426,14 +5426,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L24721)
+- [`math.linear\vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L24721)
 
   дробная часть каждого элемента вектора
 
   **Форма вызова [`glm_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L24721):**
 
   ```lm2
-  math\linear\cglm\vec2_fract(input_v input_dest)
+  math.linear\cglm\vec2_fract(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-216) · [LMX adapter: math.lm2:24671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24671)
@@ -5446,14 +5446,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L24783)
+- [`math.linear\vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L24783)
 
   проверьте, является ли один из элементов INFINITY, вы должны использовать его только в режиме DEBUG или при очень критических утверждениях.
 
   **Форма вызова [`glm_vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L24783):**
 
   ```lm2
-  math\linear\cglm\vec2_isinf(input_v)
+  math.linear\cglm\vec2_isinf(input_v)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-160) · [LMX adapter: math.lm2:24771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24771)
@@ -5466,14 +5466,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L24789)
+- [`math.linear\vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L24789)
 
   проверьте, является ли один из элементов NaN (а не числом), вы должны использовать это только в режиме DEBUG или в очень критических утверждениях
 
   **Форма вызова [`glm_vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L24789):**
 
   ```lm2
-  math\linear\cglm\vec2_isnan(input_v)
+  math.linear\cglm\vec2_isnan(input_v)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-143) · [LMX adapter: math.lm2:24771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24771)
@@ -5486,14 +5486,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24795)
+- [`math.linear\vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24795)
 
   проверьте, все ли элементы действительны. Номер следует использовать только в режиме DEBUG или при очень критических утверждениях.
 
   **Форма вызова [`glm_vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24795):**
 
   ```lm2
-  math\linear\cglm\vec2_isvalid(input_v)
+  math.linear\cglm\vec2_isvalid(input_v)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-177) · [LMX adapter: math.lm2:24771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24771)
@@ -5506,14 +5506,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L19736)
+- [`math.linear\vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L19736)
 
   линейная интерполяция между двумя векторами
 
   **Форма вызова [`glm_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L19736):**
 
   ```lm2
-  math\linear\cglm\vec2_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\vec2_lerp(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -5533,14 +5533,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_make`](../../docs/core_catalog/bindings/math.lm2#L12980)
+- [`math.linear\vec2_make`](../../docs/core_catalog/bindings/math.lm2#L12980)
 
   Создать двумерный вектор из pointer
 
   **Форма вызова [`glm_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L12980):**
 
   ```lm2
-  math\linear\cglm\vec2_make(input_src input_dest)
+  math.linear\cglm\vec2_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-747) · [LMX adapter: math.lm2:12967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12967)
@@ -5553,14 +5553,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_max`](../../docs/core_catalog/bindings/math.lm2#L24815)
+- [`math.linear\vec2_max`](../../docs/core_catalog/bindings/math.lm2#L24815)
 
   максимальное значение вектора
 
   **Форма вызова [`glm_vec2_max`](../../docs/core_catalog/bindings/math.lm2#L24815):**
 
   ```lm2
-  math\linear\cglm\vec2_max(input_v)
+  math.linear\cglm\vec2_max(input_v)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-120) · [LMX adapter: math.lm2:24799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24799)
@@ -5573,14 +5573,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L24412)
+- [`math.linear\vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L24412)
 
   добавить максимум два вектора в результат/назначение
 
   **Форма вызова [`glm_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L24412):**
 
   ```lm2
-  math\linear\cglm\vec2_maxadd(input_a input_b input_dest)
+  math.linear\cglm\vec2_maxadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -5600,14 +5600,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L24420)
+- [`math.linear\vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L24420)
 
   субмакс. из двух векторов для результата/назначения
 
   **Форма вызова [`glm_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L24420):**
 
   ```lm2
-  math\linear\cglm\vec2_maxsub(input_a input_b input_dest)
+  math.linear\cglm\vec2_maxsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -5627,14 +5627,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L24428)
+- [`math.linear\vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L24428)
 
   максимальные значения векторов
 
   **Форма вызова [`glm_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L24428):**
 
   ```lm2
-  math\linear\cglm\vec2_maxv(input_a input_b input_dest)
+  math.linear\cglm\vec2_maxv(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-652) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24216)
@@ -5647,14 +5647,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_min`](../../docs/core_catalog/bindings/math.lm2#L24821)
+- [`math.linear\vec2_min`](../../docs/core_catalog/bindings/math.lm2#L24821)
 
   минимальное значение вектора
 
   **Форма вызова [`glm_vec2_min`](../../docs/core_catalog/bindings/math.lm2#L24821):**
 
   ```lm2
-  math\linear\cglm\vec2_min(input_v)
+  math.linear\cglm\vec2_min(input_v)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-131) · [LMX adapter: math.lm2:24799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24799)
@@ -5667,14 +5667,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L24436)
+- [`math.linear\vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L24436)
 
   добавить минимум двух векторов в результат/назначение
 
   **Форма вызова [`glm_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L24436):**
 
   ```lm2
-  math\linear\cglm\vec2_minadd(input_a input_b input_dest)
+  math.linear\cglm\vec2_minadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -5694,14 +5694,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L24444)
+- [`math.linear\vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L24444)
 
   субминимум двух векторов для результата/назначения
 
   **Форма вызова [`glm_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L24444):**
 
   ```lm2
-  math\linear\cglm\vec2_minsub(input_a input_b input_dest)
+  math.linear\cglm\vec2_minsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -5721,14 +5721,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L24452)
+- [`math.linear\vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L24452)
 
   минимальные значения векторов
 
   **Форма вызова [`glm_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L24452):**
 
   ```lm2
-  math\linear\cglm\vec2_minv(input_a input_b input_dest)
+  math.linear\cglm\vec2_minv(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-666) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24216)
@@ -5741,14 +5741,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L19645)
+- [`math.linear\vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L19645)
 
   mod каждого элемента вектора, результат записывается в dest (dest = v % s)
 
   **Форма вызова [`glm_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L19645):**
 
   ```lm2
-  math\linear\cglm\vec2_mods(input_v input_s input_dest)
+  math.linear\cglm\vec2_mods(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-243) · [LMX adapter: math.lm2:19578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19578)
@@ -5761,14 +5761,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L24460)
+- [`math.linear\vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L24460)
 
   умножить два вектора (покомпонентное умножение)
 
   **Форма вызова [`glm_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L24460):**
 
   ```lm2
-  math\linear\cglm\vec2_mul(input_a input_b input_dest)
+  math.linear\cglm\vec2_mul(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-252) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24216)
@@ -5781,14 +5781,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L24468)
+- [`math.linear\vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L24468)
 
   mul двух векторов и добавить результат в dest
 
   **Форма вызова [`glm_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L24468):**
 
   ```lm2
-  math\linear\cglm\vec2_muladd(input_a input_b input_dest)
+  math.linear\cglm\vec2_muladd(input_a input_b input_dest)
   ```
 
   <details>
@@ -5808,14 +5808,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L19526)
+- [`math.linear\vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L19526)
 
   вектор mul со скаляром и добавить результат к сумме
 
   **Форма вызова [`glm_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L19526):**
 
   ```lm2
-  math\linear\cglm\vec2_muladds(input_a input_s input_dest)
+  math.linear\cglm\vec2_muladds(input_a input_s input_dest)
   ```
 
   <details>
@@ -5835,14 +5835,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L24476)
+- [`math.linear\vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L24476)
 
   mul двух векторов и дополнительный результат в dest
 
   **Форма вызова [`glm_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L24476):**
 
   ```lm2
-  math\linear\cglm\vec2_mulsub(input_a input_b input_dest)
+  math.linear\cglm\vec2_mulsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -5862,14 +5862,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L19534)
+- [`math.linear\vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L19534)
 
   вектор mul со скаляром и дополнительным результатом для суммирования
 
   **Форма вызова [`glm_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L19534):**
 
   ```lm2
-  math\linear\cglm\vec2_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\vec2_mulsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -5889,14 +5889,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L24857)
+- [`math.linear\vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L24857)
 
   отрицание векторных компонентов
 
   **Форма вызова [`glm_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L24857):**
 
   ```lm2
-  math\linear\cglm\vec2_negate(input_v)
+  math.linear\cglm\vec2_negate(input_v)
   ```
 
   **Реализация в заголовке:** [vec2.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-532) · [LMX adapter: math.lm2:24832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24832)
@@ -5909,14 +5909,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L24728)
+- [`math.linear\vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L24728)
 
   инвертировать компоненты вектора и сохранить результат в dest
 
   **Форма вызова [`glm_vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L24728):**
 
   ```lm2
-  math\linear\cglm\vec2_negate_to(input_v input_dest)
+  math.linear\cglm\vec2_negate_to(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-520) · [LMX adapter: math.lm2:24671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24671)
@@ -5929,7 +5929,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L24886)
+- [`math.linear\vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L24886)
 
   норма (величина) vec2
 
@@ -5938,7 +5938,7 @@
   **Форма вызова [`glm_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L24886):**
 
   ```lm2
-  math\linear\cglm\vec2_norm(input_vec)
+  math.linear\cglm\vec2_norm(input_vec)
   ```
 
   <a id="worked-capi_a028f3301369c1d8"></a>
@@ -5947,7 +5947,7 @@
   Указатель мыши сместился на 6 пикселей по горизонтали и 8 по вертикали. Проверим порог перетаскивания в 5 пикселей.
 
   ```lm2
-  pixels :float math\linear\cglm\vec2_norm(delta)
+  pixels :float math.linear\cglm\vec2_norm(delta)
   dragging :int (pixels >= 5.0)
   ```
 
@@ -5963,7 +5963,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L24828)
+- [`math.linear\vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L24828)
 
   норма * норма (величина) vec
 
@@ -5972,7 +5972,7 @@
   **Форма вызова [`glm_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L24828):**
 
   ```lm2
-  math\linear\cglm\vec2_norm2(input_v)
+  math.linear\cglm\vec2_norm2(input_v)
   ```
 
   <details>
@@ -5992,14 +5992,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L24863)
+- [`math.linear\vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L24863)
 
   нормализовать вектор и сохранить результат в том же векторе
 
   **Форма вызова [`glm_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L24863):**
 
   ```lm2
-  math\linear\cglm\vec2_normalize(input_v)
+  math.linear\cglm\vec2_normalize(input_v)
   ```
 
   **Реализация в заголовке:** [vec2.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-543) · [LMX adapter: math.lm2:24832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24832)
@@ -6012,14 +6012,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L24735)
+- [`math.linear\vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L24735)
 
   нормализовать вектор до dest
 
   **Форма вызова [`glm_vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L24735):**
 
   ```lm2
-  math\linear\cglm\vec2_normalize_to(input_v input_dest)
+  math.linear\cglm\vec2_normalize_to(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-564) · [LMX adapter: math.lm2:24671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24671)
@@ -6032,14 +6032,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_one`](../../docs/core_catalog/bindings/math.lm2#L24869)
+- [`math.linear\vec2_one`](../../docs/core_catalog/bindings/math.lm2#L24869)
 
   сделать вектор одним
 
   **Форма вызова [`glm_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L24869):**
 
   ```lm2
-  math\linear\cglm\vec2_one(input_v)
+  math.linear\cglm\vec2_one(input_v)
   ```
 
   **Реализация в заголовке:** [vec2.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-122) · [LMX adapter: math.lm2:24832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24832)
@@ -6052,12 +6052,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_print`](../../docs/core_catalog/bindings/math.lm2#L19430)
+- [`math.linear\vec2_print`](../../docs/core_catalog/bindings/math.lm2#L19430)
 
   **Форма вызова [`glm_vec2_print`](../../docs/core_catalog/bindings/math.lm2#L19430):**
 
   ```lm2
-  math\linear\cglm\vec2_print(input_vec input_ostream)
+  math.linear\cglm\vec2_print(input_vec input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-327) · [LMX adapter: math.lm2:19424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19424)
@@ -6070,14 +6070,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L24767)
+- [`math.linear\vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L24767)
 
   вектор отражения с использованием падающего луча и нормали к поверхности
 
   **Форма вызова [`glm_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L24767):**
 
   ```lm2
-  math\linear\cglm\vec2_reflect(input_v input_n input_dest)
+  math.linear\cglm\vec2_reflect(input_v input_n input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-760) · [LMX adapter: math.lm2:24753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24753)
@@ -6090,7 +6090,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L19752)
+- [`math.linear\vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L19752)
 
   вычисляет вектор преломления для вектора падения и нормали к поверхности.
 
@@ -6099,7 +6099,7 @@
   **Форма вызова [`glm_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L19752):**
 
   ```lm2
-  math\linear\cglm\vec2_refract(input_v input_n input_eta input_dest)
+  math.linear\cglm\vec2_refract(input_v input_n input_eta input_dest)
   ```
 
   <details>
@@ -6120,14 +6120,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L19574)
+- [`math.linear\vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L19574)
 
   повернуть vec2 вокруг начала координат на угол (CCW: против часовой стрелки)
 
   **Форма вызова [`glm_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L19574):**
 
   ```lm2
-  math\linear\cglm\vec2_rotate(input_v input_angle input_dest)
+  math.linear\cglm\vec2_rotate(input_v input_angle input_dest)
   ```
 
   <details>
@@ -6148,14 +6148,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L19653)
+- [`math.linear\vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L19653)
 
   вектор умножения/масштабирования со скаляром: результат = v * s
 
   **Форма вызова [`glm_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L19653):**
 
   ```lm2
-  math\linear\cglm\vec2_scale(input_v input_s input_dest)
+  math.linear\cglm\vec2_scale(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-266) · [LMX adapter: math.lm2:19578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19578)
@@ -6168,14 +6168,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L19661)
+- [`math.linear\vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L19661)
 
   масштабировать как указанный вектор: результат = единица (v) * с
 
   **Форма вызова [`glm_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L19661):**
 
   ```lm2
-  math\linear\cglm\vec2_scale_as(input_v input_s input_dest)
+  math.linear\cglm\vec2_scale_as(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-280) · [LMX adapter: math.lm2:19578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19578)
@@ -6188,14 +6188,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L24742)
+- [`math.linear\vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L24742)
 
   получить знак bit 32 float как +1, -1, 0
 
   **Форма вызова [`glm_vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L24742):**
 
   ```lm2
-  math\linear\cglm\vec2_sign(input_v input_dest)
+  math.linear\cglm\vec2_sign(input_v input_dest)
   ```
 
   <details>
@@ -6215,14 +6215,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L24749)
+- [`math.linear\vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L24749)
 
   квадратный корень из каждого элемента вектора
 
   **Форма вызова [`glm_vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L24749):**
 
   ```lm2
-  math\linear\cglm\vec2_sqrt(input_v input_dest)
+  math.linear\cglm\vec2_sqrt(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-256) · [LMX adapter: math.lm2:24671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24671)
@@ -6235,14 +6235,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_step`](../../docs/core_catalog/bindings/math.lm2#L24651)
+- [`math.linear\vec2_step`](../../docs/core_catalog/bindings/math.lm2#L24651)
 
   пороговая function
 
   **Форма вызова [`glm_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L24651):**
 
   ```lm2
-  math\linear\cglm\vec2_step(input_edge input_x input_dest)
+  math.linear\cglm\vec2_step(input_edge input_x input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-734) · [LMX adapter: math.lm2:24637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24637)
@@ -6255,14 +6255,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L19554)
+- [`math.linear\vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L19554)
 
   пороговое значение с *вектором* в качестве порогового условия: (x <edge[i]) ? 0.0 : 1.0
 
   **Форма вызова [`glm_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L19554):**
 
   ```lm2
-  math\linear\cglm\vec2_stepr(input_edge input_x input_dest)
+  math.linear\cglm\vec2_stepr(input_edge input_x input_dest)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-303) · [LMX adapter: math.lm2:19538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19538)
@@ -6275,14 +6275,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L13954)
+- [`math.linear\vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L13954)
 
   пороговое значение каждого элемента вектора со скалярным условием: (x[i] < ребро) ? 0.0 : 1.0
 
   **Форма вызова [`glm_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L13954):**
 
   ```lm2
-  math\linear\cglm\vec2_steps(input_edge input_x input_dest)
+  math.linear\cglm\vec2_steps(input_edge input_x input_dest)
   ```
 
   **Реализация в заголовке:** [vec2-ext.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-288) · [LMX adapter: math.lm2:13939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13939)
@@ -6295,14 +6295,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L24484)
+- [`math.linear\vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L24484)
 
   вычесть вектор b из векторного хранилища результата в dest
 
   **Форма вызова [`glm_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L24484):**
 
   ```lm2
-  math\linear\cglm\vec2_sub(input_a input_b input_dest)
+  math.linear\cglm\vec2_sub(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-224) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24216)
@@ -6315,14 +6315,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L24492)
+- [`math.linear\vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L24492)
 
   под два вектора и добавить результат в dest
 
   **Форма вызова [`glm_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L24492):**
 
   ```lm2
-  math\linear\cglm\vec2_subadd(input_a input_b input_dest)
+  math.linear\cglm\vec2_subadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -6342,14 +6342,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L19669)
+- [`math.linear\vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L19669)
 
   вычесть скаляр из вектора v, сохранить результат в dest (d = v - s)
 
   **Форма вызова [`glm_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L19669):**
 
   ```lm2
-  math\linear\cglm\vec2_subs(input_v input_s input_dest)
+  math.linear\cglm\vec2_subs(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-238) · [LMX adapter: math.lm2:19578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19578)
@@ -6362,14 +6362,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L24500)
+- [`math.linear\vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L24500)
 
   под два вектора и подрезультат к dest
 
   **Форма вызова [`glm_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L24500):**
 
   ```lm2
-  math\linear\cglm\vec2_subsub(input_a input_b input_dest)
+  math.linear\cglm\vec2_subsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -6389,14 +6389,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L24633)
+- [`math.linear\vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L24633)
 
   поменять местами два вектора
 
   **Форма вызова [`glm_vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L24633):**
 
   ```lm2
-  math\linear\cglm\vec2_swap(input_a input_b)
+  math.linear\cglm\vec2_swap(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec2.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-804) · [LMX adapter: math.lm2:24621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24621)
@@ -6409,14 +6409,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L19690)
+- [`math.linear\vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L19690)
 
   Компоненты вектора Swizzle
 
   **Форма вызова [`glm_vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L19690):**
 
   ```lm2
-  math\linear\cglm\vec2_swizzle(input_v input_mask input_dest)
+  math.linear\cglm\vec2_swizzle(input_v input_mask input_dest)
   ```
 
   **Реализация в заголовке:** [vec2.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-694) · [LMX adapter: math.lm2:19674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19674)
@@ -6429,14 +6429,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24875)
+- [`math.linear\vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24875)
 
   сделать вектор нулевым
 
   **Форма вызова [`glm_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24875):**
 
   ```lm2
-  math\linear\cglm\vec2_zero(input_v)
+  math.linear\cglm\vec2_zero(input_v)
   ```
 
   **Реализация в заголовке:** [vec2.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-111) · [LMX adapter: math.lm2:24832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24832)
@@ -6458,7 +6458,7 @@
 | `dest` | Результат записывается в этот вектор; накопительные формы `addadd`, `muladd` используют и его прежнее значение. У `glms_*` вектор-структура возвращается значением. |
 | `s`, `val`, `minVal`, `maxVal` | Скаляр для арифметики или заполнения; `minVal`/`maxVal` (либо `minval`/`maxval`) ограничивают каждый компонент. |
 
-- [`math\linear\perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L27625)
+- [`math.linear\perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L27625)
 
   Классический шум Перлина
 
@@ -6467,7 +6467,7 @@
   **Форма вызова [`glm_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L27625):**
 
   ```lm2
-  math\linear\cglm\perlin_vec4(input_point)
+  math.linear\cglm\perlin_vec4(input_point)
   ```
 
   <a id="worked-capi_35a2e3dae8c83f74"></a>
@@ -6476,7 +6476,7 @@
   Измерим отклонение результата `perlin_vec4` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\perlin_vec4(point), difference := observed - reference
+  float: observed := math.linear\cglm\perlin_vec4(point), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -6491,14 +6491,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L27609)
+- [`math.linear\plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L27609)
 
   нормализует самолет
 
   **Форма вызова [`glm_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L27609):**
 
   ```lm2
-  math\linear\cglm\plane_normalize(input_plane)
+  math.linear\cglm\plane_normalize(input_plane)
   ```
 
   **Реализация в заголовке:** [plane.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fplane.h&lang=ru#line-33) · [LMX adapter: math.lm2:27599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27599)
@@ -6511,14 +6511,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4`](../../docs/core_catalog/bindings/math.lm2#L20680)
+- [`math.linear\vec4`](../../docs/core_catalog/bindings/math.lm2#L20680)
 
   инициализировать vec4 с помощью vec3
 
   **Форма вызова [`glm_vec4`](../../docs/core_catalog/bindings/math.lm2#L20680):**
 
   ```lm2
-  math\linear\cglm\vec4(input_v3 input_last input_dest)
+  math.linear\cglm\vec4(input_v3 input_last input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-121) · [LMX adapter: math.lm2:20663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20663)
@@ -6531,14 +6531,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L27744)
+- [`math.linear\vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L27744)
 
   абсолютное значение каждого элемента вектора
 
   **Форма вызова [`glm_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L27744):**
 
   ```lm2
-  math\linear\cglm\vec4_abs(input_v input_dest)
+  math.linear\cglm\vec4_abs(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=ru#line-267) · [LMX adapter: math.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27684)
@@ -6551,14 +6551,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_add`](../../docs/core_catalog/bindings/math.lm2#L27323)
+- [`math.linear\vec4_add`](../../docs/core_catalog/bindings/math.lm2#L27323)
 
   добавить вектор b в результат векторного сохранения в dest
 
   **Форма вызова [`glm_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L27323):**
 
   ```lm2
-  math\linear\cglm\vec4_add(input_a input_b input_dest)
+  math.linear\cglm\vec4_add(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-344) · [LMX adapter: math.lm2:27211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27211)
@@ -6571,14 +6571,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L27331)
+- [`math.linear\vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L27331)
 
   добавить два вектора и добавить результат к сумме
 
   **Форма вызова [`glm_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L27331):**
 
   ```lm2
-  math\linear\cglm\vec4_addadd(input_a input_b input_dest)
+  math.linear\cglm\vec4_addadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -6598,14 +6598,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L22744)
+- [`math.linear\vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L22744)
 
   добавить скаляр к вектору v, сохранить результат в dest (d = v + vec(s))
 
   **Форма вызова [`glm_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L22744):**
 
   ```lm2
-  math\linear\cglm\vec4_adds(input_v input_s input_dest)
+  math.linear\cglm\vec4_adds(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-368) · [LMX adapter: math.lm2:22693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22693)
@@ -6618,14 +6618,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L27339)
+- [`math.linear\vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L27339)
 
   добавить два вектора и дополнительный результат в dest
 
   **Форма вызова [`glm_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L27339):**
 
   ```lm2
-  math\linear\cglm\vec4_addsub(input_a input_b input_dest)
+  math.linear\cglm\vec4_addsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -6645,7 +6645,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L27970)
+- [`math.linear\vec4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L27970)
 
   конвертирует vec4 в SIMD type Apple simd_float4
 
@@ -6654,7 +6654,7 @@
   **Форма вызова [`glm_vec4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L27970):**
 
   ```lm2
-  math\linear\cglm\vec4_applesimd(input_v)
+  math.linear\cglm\vec4_applesimd(input_v)
   ```
 
   **Реализация в заголовке:** [applesimd.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fapplesimd.h&lang=ru#line-81) · [LMX adapter: math.lm2:27963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27963)
@@ -6667,14 +6667,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14081)
+- [`math.linear\vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14081)
 
   заполнить вектор указанным значением
 
   **Форма вызова [`glm_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14081):**
 
   ```lm2
-  math\linear\cglm\vec4_broadcast(input_val input_d)
+  math.linear\cglm\vec4_broadcast(input_val input_d)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=ru#line-51) · [LMX adapter: math.lm2:14068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14068)
@@ -6687,14 +6687,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L22633)
+- [`math.linear\vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L22633)
 
   зафиксировать отдельные элементы вектора между минимальным и максимальным значениями
 
   **Форма вызова [`glm_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L22633):**
 
   ```lm2
-  math\linear\cglm\vec4_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\vec4_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Реализация в заголовке:** [vec4.h:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-1063) · [LMX adapter: math.lm2:22618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22618)
@@ -6707,14 +6707,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L27751)
+- [`math.linear\vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L27751)
 
   скопировать все member [a] в [dest]
 
   **Форма вызова [`glm_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L27751):**
 
   ```lm2
-  math\linear\cglm\vec4_copy(input_v input_dest)
+  math.linear\cglm\vec4_copy(input_v input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-150) · [LMX adapter: math.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27684)
@@ -6727,14 +6727,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L22860)
+- [`math.linear\vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L22860)
 
   скопировать первые элементы 3 из [a] в [dest]
 
   **Форма вызова [`glm_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L22860):**
 
   ```lm2
-  math\linear\cglm\vec4_copy3(input_a input_dest)
+  math.linear\cglm\vec4_copy3(input_a input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-136) · [LMX adapter: math.lm2:22853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22853)
@@ -6747,14 +6747,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L14064)
+- [`math.linear\vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L14064)
 
   помощник для заполнения vec4 как [S^3, S^2, S, 1]
 
   **Форма вызова [`glm_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L14064):**
 
   ```lm2
-  math\linear\cglm\vec4_cubic(input_s input_dest)
+  math.linear\cglm\vec4_cubic(input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-1247) · [LMX adapter: math.lm2:14051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-14051)
@@ -6767,7 +6767,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L27491)
+- [`math.linear\vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L27491)
 
   расстояние между двумя векторами
 
@@ -6776,7 +6776,7 @@
   **Форма вызова [`glm_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L27491):**
 
   ```lm2
-  math\linear\cglm\vec4_distance(input_a input_b)
+  math.linear\cglm\vec4_distance(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-975) · [LMX adapter: math.lm2:27465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27465)
@@ -6789,7 +6789,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L27499)
+- [`math.linear\vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L27499)
 
   квадрат расстояния между двумя векторами
 
@@ -6798,7 +6798,7 @@
   **Форма вызова [`glm_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L27499):**
 
   ```lm2
-  math\linear\cglm\vec4_distance2(input_a input_b)
+  math.linear\cglm\vec4_distance2(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-999) · [LMX adapter: math.lm2:27465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27465)
@@ -6811,14 +6811,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_div`](../../docs/core_catalog/bindings/math.lm2#L27347)
+- [`math.linear\vec4_div`](../../docs/core_catalog/bindings/math.lm2#L27347)
 
   вектор div с другим покомпонентным делением: d = a/b
 
   **Форма вызова [`glm_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L27347):**
 
   ```lm2
-  math\linear\cglm\vec4_div(input_a input_b input_dest)
+  math.linear\cglm\vec4_div(input_a input_b input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-509) · [LMX adapter: math.lm2:27211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27211)
@@ -6831,14 +6831,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L22752)
+- [`math.linear\vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L22752)
 
   Вектор div vec4 со скаляром: d = v/s
 
   **Форма вызова [`glm_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L22752):**
 
   ```lm2
-  math\linear\cglm\vec4_divs(input_v input_s input_dest)
+  math.linear\cglm\vec4_divs(input_v input_s input_dest)
   ```
 
   **Реализация в заголовке:** [vec4.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-529) · [LMX adapter: math.lm2:22693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22693)
@@ -6851,7 +6851,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L27507)
+- [`math.linear\vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L27507)
 
   скалярное произведение vec4
 
@@ -6860,7 +6860,7 @@
   **Форма вызова [`glm_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L27507):**
 
   ```lm2
-  math\linear\cglm\vec4_dot(input_a input_b)
+  math.linear\cglm\vec4_dot(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vec4.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-241) · [LMX adapter: math.lm2:27465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27465)
@@ -6873,14 +6873,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L22572)
+- [`math.linear\vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L22572)
 
   проверьте, равен ли вектор значению (без эпсилон)
 
   **Форма вызова [`glm_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L22572):**
 
   ```lm2
-  math\linear\cglm\vec4_eq(input_v input_val)
+  math.linear\cglm\vec4_eq(input_v input_val)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=ru#line-87) · [LMX adapter: math.lm2:22564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22564)
@@ -6893,14 +6893,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27828)
+- [`math.linear\vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27828)
 
   проверить, равны ли member вектора (без эпсилона)
 
   **Форма вызова [`glm_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27828):**
 
   ```lm2
-  math\linear\cglm\vec4_eq_all(input_v)
+  math.linear\cglm\vec4_eq_all(input_v)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=ru#line-116) · [LMX adapter: math.lm2:27822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27822)
@@ -6913,14 +6913,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L22579)
+- [`math.linear\vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L22579)
 
   проверьте, равен ли вектор значению (с эпсилоном)
 
   **Форма вызова [`glm_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L22579):**
 
   ```lm2
-  math\linear\cglm\vec4_eq_eps(input_v input_val)
+  math.linear\cglm\vec4_eq_eps(input_v input_val)
   ```
 
   **Реализация в заголовке:** [vec4-ext.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=ru#line-102) · [LMX adapter: math.lm2:22564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22564)

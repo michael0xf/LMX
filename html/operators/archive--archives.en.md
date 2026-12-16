@@ -35,12 +35,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 | `comment`, `extrafield_local`, `size_extrafield_local`, `extrafield_global`, `size_extrafield_global`, `pComment`, `comment_size` | A ZIP comment and extra fields. Each field is supplied with its own length. |
 | `pCallback`, `pOpaque`, `read_callback`, `callback_opaque`, `on_extract`, `arg` | A read or extraction callback and the data passed back to that callback by the archive API. |
 
-- [`archive\mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L8108)
+- [`archive.mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L8108)
 
   **Call shape [`mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L8108):**
 
   ```lm2
-  archive\microtar\mtar_find(input_tar input_name input_h)
+  archive.microtar\mtar_find(input_tar input_name input_h)
   ```
 
   **C implementation:** [microtar.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-244)
@@ -53,12 +53,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8206)
+- [`archive.mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8206)
 
   **Call shape [`mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8206):**
 
   ```lm2
-  archive\microtar\mtar_next(input_tar)
+  archive.microtar\mtar_next(input_tar)
   ```
 
   **C implementation:** [microtar.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-230)
@@ -71,12 +71,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L8150)
+- [`archive.mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L8150)
 
   **Call shape [`mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L8150):**
 
   ```lm2
-  archive\microtar\mtar_read_data(input_tar input_ptr input_size)
+  archive.microtar\mtar_read_data(input_tar input_ptr input_size)
   ```
 
   **C implementation:** [microtar.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-290)
@@ -89,12 +89,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8174)
+- [`archive.mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8174)
 
   **Call shape [`mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8174):**
 
   ```lm2
-  archive\microtar\mtar_read_header(input_tar input_h)
+  archive.microtar\mtar_read_header(input_tar input_h)
   ```
 
   **C implementation:** [microtar.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-270)
@@ -107,12 +107,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L8136)
+- [`archive.mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L8136)
 
   **Call shape [`mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L8136):**
 
   ```lm2
-  archive\microtar\mtar_write_data(input_tar input_data input_size)
+  archive.microtar\mtar_write_data(input_tar input_data input_size)
   ```
 
   **C implementation:** [microtar.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-357)
@@ -125,12 +125,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8081)
+- [`archive.mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8081)
 
   **Call shape [`mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8081):**
 
   ```lm2
-  archive\microtar\mtar_write_dir_header(input_tar input_name)
+  archive.microtar\mtar_write_dir_header(input_tar input_name)
   ```
 
   **C implementation:** [microtar.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-345)
@@ -143,12 +143,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L8122)
+- [`archive.mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L8122)
 
   **Call shape [`mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L8122):**
 
   ```lm2
-  archive\microtar\mtar_write_file_header(input_tar input_name input_size)
+  archive.microtar\mtar_write_file_header(input_tar input_name input_size)
   ```
 
   **C implementation:** [microtar.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-332)
@@ -161,12 +161,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8162)
+- [`archive.mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8162)
 
   **Call shape [`mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8162):**
 
   ```lm2
-  archive\microtar\mtar_write_header(input_tar input_h)
+  archive.microtar\mtar_write_header(input_tar input_h)
   ```
 
   **C implementation:** [microtar.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-323)
@@ -179,12 +179,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9055)
+- [`archive.mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9055)
 
   **Call shape [`mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9055):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
+  archive.miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:2099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2099)
@@ -197,12 +197,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9027)
+- [`archive.mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9027)
 
   **Call shape [`mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9027):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
+  archive.miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:1962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1962)
@@ -215,12 +215,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9137)
+- [`archive.mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9137)
 
   **Call shape [`mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9137):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
+  archive.miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:2333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2333)
@@ -233,12 +233,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8844)
+- [`archive.mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8844)
 
   **Call shape [`mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8844):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
+  archive.miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2311)
@@ -251,12 +251,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9233)
+- [`archive.mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9233)
 
   **Call shape [`mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9233):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
+  archive.miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:1750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1750)
@@ -269,12 +269,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9192)
+- [`archive.mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9192)
 
   **Call shape [`mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9192):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
+  archive.miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:1709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1709)
@@ -287,12 +287,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9216)
+- [`archive.mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9216)
 
   **Call shape [`mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9216):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
+  archive.miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
   ```
 
   **C implementation:** [miniz_zip.c:1696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1696)
@@ -305,12 +305,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L10114)
+- [`archive.mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L10114)
 
   **Call shape [`mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L10114):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
+  archive.miniz\mz_zip_reader_extract_iter_free(input_pState)
   ```
 
   **C implementation:** [miniz_zip.c:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2228)
@@ -323,14 +323,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9419)
+- [`archive.mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9419)
 
   Extract a file iteratively
 
   **Call shape [`mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9419):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
+  archive.miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1971)
@@ -343,12 +343,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L9654)
+- [`archive.mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L9654)
 
   **Call shape [`mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L9654):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
+  archive.miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
   ```
 
   **C implementation:** [miniz_zip.c:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2111)
@@ -361,14 +361,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9389)
+- [`archive.mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9389)
 
   Extracts a archive file using a callback function to output the file's data.
 
   **Call shape [`mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9389):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
+  archive.miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:1762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1762)
@@ -381,14 +381,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9437)
+- [`archive.mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9437)
 
   Extracts a archive file starting at the current position in the destination FILE stream.
 
   **Call shape [`mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9437):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
+  archive.miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:2320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2320)
@@ -401,14 +401,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L9368)
+- [`archive.mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L9368)
 
   This function only extracts files, not archive directory records.
 
   **Call shape [`mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L9368):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
+  archive.miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2277)
@@ -421,14 +421,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9534)
+- [`archive.mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9534)
 
   Returns NULL and sets the last error on failure.
 
   **Call shape [`mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9534):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
+  archive.miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:1714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1714)
@@ -441,14 +441,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9457)
+- [`archive.mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9457)
 
   Extracts a archive file to a memory buffer.
 
   **Call shape [`mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9457):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
+  archive.miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1704)
@@ -461,14 +461,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9482)
+- [`archive.mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9482)
 
   There must be at least enough room on the stack to store the inflator's state (~34KB or so).
 
   **Call shape [`mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9482):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
+  archive.miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
   ```
 
   **C implementation:** [miniz_zip.c:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1691)
@@ -481,14 +481,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9173)
+- [`archive.mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9173)
 
   Like mz_zip_writer_add_file(), except the file data is read from the specified FILE stream.
 
   **Call shape [`mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9173):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
+  archive.miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
   ```
 
   **C implementation:** [miniz_zip.c:3925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3925)
@@ -501,14 +501,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L8828)
+- [`archive.mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L8828)
 
   level_and_flags - compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION.
 
   **Call shape [`mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L8828):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
+  archive.miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
   ```
 
   **C implementation:** [miniz_zip.c:3932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3932)
@@ -521,14 +521,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L9596)
+- [`archive.mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L9596)
 
   This function fully clones the source file's compressed data (no recompression), along with its full filename, extra data (it may add or modify the zip64 local header extra data field), and the optional descriptor following the compressed data.
 
   **Call shape [`mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L9596):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
+  archive.miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
   ```
 
   <details>
@@ -548,14 +548,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L8968)
+- [`archive.mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L8968)
 
   level_and_flags - compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION.
 
   **Call shape [`mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L8968):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
+  archive.miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
   ```
 
   <details>
@@ -591,34 +591,34 @@ An archive contains named entries with sizes and data. Open the archive, then se
               payload := "mode=offline"
               entryName := "config.txt\0"
               missingName := "missing.txt\0"
-          archive\miniz\mz_zip_archive: writer reader
+          archive.miniz\mz_zip_archive: writer reader
           Standard\memset(@writer 0 sizeof(writer))
           Standard\memset(@reader 0 sizeof(reader))
           zipData :@ 0
           zipSize :size_t 0
-          if: archive\mz_zip_writer_init_heap(@writer 0 0) = 0
+          if: archive.mz_zip_writer_init_heap(@writer 0 0) = 0
               return: 1
-          ok :int archive\mz_zip_writer_add_mem(@writer @entryName[0] @payload[0] 12 9)
+          ok :int archive.mz_zip_writer_add_mem(@writer @entryName[0] @payload[0] 12 9)
           if: ok != 0
-              ok := archive\mz_zip_writer_finalize_heap_archive(@writer @zipData @zipSize)
-          closed :int archive\mz_zip_writer_end(@writer)
+              ok := archive.mz_zip_writer_finalize_heap_archive(@writer @zipData @zipSize)
+          closed :int archive.mz_zip_writer_end(@writer)
           if: ok = 0 || closed = 0
-              archive\mz_free(zipData)
+              archive.mz_free(zipData)
               return: 1
-          if: archive\mz_zip_reader_init_mem(@reader zipData zipSize 0) = 0
-              archive\mz_free(zipData)
+          if: archive.mz_zip_reader_init_mem(@reader zipData zipSize 0) = 0
+              archive.mz_free(zipData)
               return: 1
-          index :int archive\mz_zip_reader_locate_file(@reader @entryName[0] 0 0)
+          index :int archive.mz_zip_reader_locate_file(@reader @entryName[0] 0 0)
           restored :[12]char
           ok := index >= 0
           if: ok != 0
-              ok := archive\mz_zip_reader_extract_to_mem(@reader index @restored[0] 12 0)
+              ok := archive.mz_zip_reader_extract_to_mem(@reader index @restored[0] 12 0)
           if: ok != 0
               ok := Standard\memcmp(@restored[0] @payload[0] 12) = 0
-          if: archive\mz_zip_reader_locate_file(@reader @missingName[0] 0 0) >= 0
+          if: archive.mz_zip_reader_locate_file(@reader @missingName[0] 0 0) >= 0
               ok := 0
-          closed := archive\mz_zip_reader_end(@reader)
-          archive\mz_free(zipData)
+          closed := archive.mz_zip_reader_end(@reader)
+          archive.mz_free(zipData)
           if: ok = 0 || closed = 0
               return: 1
           Standard\puts("miniz-memory-zip: ok")
@@ -629,14 +629,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.lm3&lang=en&ref=main#line-1)
 
-- [`archive\mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L8906)
+- [`archive.mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L8906)
 
   uncomp_size/uncomp_crc32 are only used if the MZ_ZIP_FLAG_COMPRESSED_DATA flag is specified.
 
   **Call shape [`mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L8906):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
+  archive.miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
   ```
 
   **C implementation:** [miniz_zip.c:3260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3260)
@@ -649,12 +649,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L8946)
+- [`archive.mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L8946)
 
   **Call shape [`mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L8946):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
+  archive.miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
   ```
 
   **C implementation:** [miniz_zip.c:3266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3266)
@@ -667,14 +667,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L9007)
+- [`archive.mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L9007)
 
   File data is supplied via a read callback function. User mz_zip_writer_add_(c)file to add a file directly.
 
   **Call shape [`mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L9007):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
+  archive.miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
   ```
 
   **C implementation:** [miniz_zip.c:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3552)
@@ -687,14 +687,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11550)
+- [`archive.unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11550)
 
   Same than unzOpenCurrentFile, but open for read raw the file (not uncompress) if raw==1 method will receive method of compression, *level will receive level of compression note : you can set level parameter as NULL (if you did not want known level, but you CANNOT set method parameter as NULL
 
   **Call shape [`unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11550):**
 
   ```lm2
-  archive\minizip\unzCloseCurrentFile(input_file)
+  archive.minizip\unzCloseCurrentFile(input_file)
   ```
 
   <details>
@@ -715,14 +715,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11569)
+- [`archive.unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11569)
 
   for reading the content of the current zipfile, you can open it, read data from it, and close it (you can close it before reading all the file)
 
   **Call shape [`unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11569):**
 
   ```lm2
-  archive\minizip\unzOpenCurrentFile(input_file)
+  archive.minizip\unzOpenCurrentFile(input_file)
   ```
 
   **C implementation:** [unzip.c:1510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1510)
@@ -735,14 +735,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L10968)
+- [`archive.unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L10968)
 
   Open for reading data the current file in the zipfile. password is a crypting password If there is no error, the return value is UNZ_OK.
 
   **Call shape [`unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L10968):**
 
   ```lm2
-  archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
+  archive.minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
   ```
 
   **C implementation:** [unzip.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1518)
@@ -755,14 +755,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L10988)
+- [`archive.unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L10988)
 
   Same than unzOpenCurrentFile, but open for read raw the file (not uncompress) if raw==1 method will receive method of compression, *level will receive level of compression note : you can set level parameter as NULL (if you did not want known level, but you CANNOT set method parameter as NULL
 
   **Call shape [`unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L10988):**
 
   ```lm2
-  archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
+  archive.minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
   ```
 
   <details>
@@ -783,14 +783,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L10904)
+- [`archive.unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L10904)
 
   Open for reading data the current file in the zipfile. If there is no error, the return value is UNZ_OK.
 
   **Call shape [`unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L10904):**
 
   ```lm2
-  archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
+  archive.minizip\unzOpenCurrentFilePassword(input_file input_password)
   ```
 
   **C implementation:** [unzip.c:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1514)
@@ -803,14 +803,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11139)
+- [`archive.unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11139)
 
   Close the file in zip opened with unzOpenCurrentFile Return UNZ_CRCERROR if all the file was read but the CRC is not good
 
   **Call shape [`unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11139):**
 
   ```lm2
-  archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
+  archive.minizip\unzReadCurrentFile(input_file input_buf input_len)
   ```
 
   <details>
@@ -837,12 +837,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11419)
+- [`archive.zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11419)
 
   **Call shape [`zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11419):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
+  archive.minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
   ```
 
   **C implementation:** [zip.c:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1578)
@@ -868,19 +868,19 @@ An archive contains named entries with sizes and data. Open the archive, then se
   MinizipEntry:
       return: int
       run:
-          writer :archive\minizip\zipFile archive\zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
+          writer :archive.minizip\zipFile archive.zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
           text :[3]char
           Standard\memset(@text[0], 0, 3)
           Standard\assert(writer != 0)
-          Standard\assert(archive\zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
-          Standard\assert(archive\zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
-          Standard\assert(archive\zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive\zipClose(writer, 0) = MinizipNative\ZIP_OK())
-          reader :archive\minizip\unzFile archive\unzOpen("value.zip")
+          Standard\assert(archive.zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
+          Standard\assert(archive.zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
+          Standard\assert(archive.zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive.zipClose(writer, 0) = MinizipNative\ZIP_OK())
+          reader :archive.minizip\unzFile archive.unzOpen("value.zip")
           Standard\assert(reader != 0)
-          Standard\assert(archive\unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive\unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
-          Standard\assert(archive\unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
-          Standard\assert(archive\unzReadCurrentFile(reader, @text[2], 1) = 0)
-          Standard\assert(archive\unzCloseCurrentFile(reader) = MinizipNative\UNZ_OK() && archive\unzClose(reader) = MinizipNative\UNZ_OK())
+          Standard\assert(archive.unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive.unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
+          Standard\assert(archive.unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
+          Standard\assert(archive.unzReadCurrentFile(reader, @text[2], 1) = 0)
+          Standard\assert(archive.unzCloseCurrentFile(reader) = MinizipNative\UNZ_OK() && archive.unzClose(reader) = MinizipNative\UNZ_OK())
           Standard\assert(Standard\remove("value.zip") = 0)
           Standard\puts("MiniZip value.txt: 42; checksum valid")
           return: 0
@@ -890,14 +890,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_minizip_entry.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_minizip_entry.lm3&lang=en&ref=main#line-1)
 
-- [`archive\zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11320)
+- [`archive.zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11320)
 
   Open a file in the ZIP for writing. zipfi contain supplemental information if extrafield_local!=NULL and size_extrafield_local>0, extrafield_local contains the extrafield data for the local header if extrafield_global!=NULL and size_extrafield_global>0, extrafield_global contains the extrafield data for the global header size_extrafield_local and size_extrafield_global are limited to 65535 by the format, or less depending on the presence of Zip64 subfields -- size_extrafield_local needs to leave room for a 20-byte Zip64 subfield if zip64 is true, and size_extrafield_global needs to leave room for a 12 to 28 byte Zip64 subfield in case the offset or length exceeds 2^32-1 if comment != NULL, comment contains the comment string method contains the compression method (0 for store, Z_DEFLATED for deflate) level contains the level of compression (can be Z_DEFAULT_COMPRESSION) zip64 is set to 1 if a zip64 extended information block should be added to the local file header. this MUST be '1' if the uncompressed size is >= 0xffffffff.
 
   **Call shape [`zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11320):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
+  archive.minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
   ```
 
   <details>
@@ -917,12 +917,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11288)
+- [`archive.zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11288)
 
   **Call shape [`zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11288):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
+  archive.minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
   ```
 
   **C implementation:** [zip.c:1554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1554)
@@ -935,14 +935,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L11219)
+- [`archive.zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L11219)
 
   Same than zipOpenNewFileInZip, except if raw=1, we write raw file
 
   **Call shape [`zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L11219):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
+  archive.minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
   ```
 
   **C implementation:** [zip.c:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1514)
@@ -955,12 +955,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11459)
+- [`archive.zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11459)
 
   **Call shape [`zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11459):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
+  archive.minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
   ```
 
   **C implementation:** [zip.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1528)
@@ -973,14 +973,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L11258)
+- [`archive.zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L11258)
 
   Same than zipOpenNewFileInZip2, except windowBits,memLevel,,strategy : see parameter strategy in deflateInit2
 
   **Call shape [`zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L11258):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
+  archive.minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
   ```
 
   **C implementation:** [zip.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1499)
@@ -993,14 +993,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L11392)
+- [`archive.zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L11392)
 
   NOTE. When writing RAW the ZIP64 extended information in extrafield_local and extrafield_global needs to be stripped before calling this function it can be done with zipRemoveExtraInfoBlock
 
   **Call shape [`zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L11392):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
+  archive.minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
   ```
 
   <details>
@@ -1021,12 +1021,12 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11348)
+- [`archive.zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11348)
 
   **Call shape [`zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11348):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
+  archive.minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
   ```
 
   **C implementation:** [zip.c:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1566)
@@ -1039,7 +1039,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L739)
+- [`archive.zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L739)
 
   Closes a zip entry, flushes buffer and releases resources.
 
@@ -1068,7 +1068,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   **Call shape [`zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L739):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_close(input_zip)
+  archive.kuba_zip\zip_entry_close(input_zip)
   ```
 
   <a id="worked-capi_a9d9a36d16d6e7df"></a>
@@ -1077,7 +1077,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Check whether `zip_entry_close` succeeded.
 
   ```lm2
-  int: status := archive\kuba_zip\zip_entry_close(zip), succeeded := status = 0
+  int: status := archive.kuba_zip\zip_entry_close(zip), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1092,7 +1092,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L716)
+- [`archive.zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L716)
 
   Extracts the current zip entry using a callback function (on_extract).
 
@@ -1101,7 +1101,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   **Call shape [`zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L716):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
+  archive.kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
   ```
 
   **C implementation:** [zip.c:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2906)
@@ -1114,7 +1114,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L570)
+- [`archive.zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L570)
 
   Extracts the current zip entry into output file.
 
@@ -1143,7 +1143,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   **Call shape [`zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L570):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_fread(input_zip input_filename)
+  archive.kuba_zip\zip_entry_fread(input_zip input_filename)
   ```
 
   **C implementation:** [zip.c:2837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2837)
@@ -1156,7 +1156,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L578)
+- [`archive.zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L578)
 
   Compresses a file for the current zip entry.
 
@@ -1185,7 +1185,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   **Call shape [`zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L578):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
+  archive.kuba_zip\zip_entry_fwrite(input_zip input_filename)
   ```
 
   **C implementation:** [zip.c:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2461)
@@ -1198,7 +1198,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L611)
+- [`archive.zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L611)
 
   Extracts the current zip entry into a memory buffer using no memory allocation.
 
@@ -1209,7 +1209,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   **Call shape [`zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L611):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
+  archive.kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
   ```
 
   <details>
@@ -1232,7 +1232,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L699)
+- [`archive.zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L699)
 
   Extracts the part of the current zip entry into a memory buffer using no memory allocation for the buffer.
 
@@ -1243,7 +1243,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   **Call shape [`zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L699):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
+  archive.kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
   ```
 
   <details>
@@ -1264,7 +1264,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L549)
+- [`archive.zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L549)
 
   Opens an entry by name in the zip archive.
 
@@ -1293,7 +1293,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   **Call shape [`zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L549):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_open(input_zip input_entryname)
+  archive.kuba_zip\zip_entry_open(input_zip input_entryname)
   ```
 
   <details>
@@ -1315,7 +1315,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L665)
+- [`archive.zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L665)
 
   Opens a new entry by index in the zip archive.
 
@@ -1344,7 +1344,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   **Call shape [`zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L665):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
+  archive.kuba_zip\zip_entry_openbyindex(input_zip input_index)
   ```
 
   <details>
@@ -1365,7 +1365,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L557)
+- [`archive.zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L557)
 
   Opens an entry by name in the zip archive.
 
@@ -1374,7 +1374,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   **Call shape [`zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L557):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
+  archive.kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
   ```
 
   <details>
@@ -1396,7 +1396,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L628)
+- [`archive.zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L628)
 
   Extracts the current zip entry into output buffer.
 
@@ -1426,7 +1426,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   **Call shape [`zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L628):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
+  archive.kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
   ```
 
   <details>
@@ -1449,7 +1449,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L594)
+- [`archive.zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L594)
 
   Compresses an input buffer for the current zip entry.
 
@@ -1458,7 +1458,7 @@ An archive contains named entries with sizes and data. Open the archive, then se
   **Call shape [`zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L594):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
+  archive.kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
   ```
 
   **C implementation:** [zip.c:2407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2407)
@@ -1483,20 +1483,20 @@ An archive contains named entries with sizes and data. Open the archive, then se
   KubaZipEntry:
       return: int
       run:
-          zipArchive :@archive\kuba_zip\struct_zip_t archive\zip_open("notes.zip", 6, 'w')
+          zipArchive :@archive.kuba_zip\struct_zip_t archive.zip_open("notes.zip", 6, 'w')
           text :[6]char
           Standard\memset(@text[0], 0, 6)
           Standard\assert(zipArchive != 0)
-          Standard\assert(archive\zip_entry_open(zipArchive, "notes.txt") = 0)
-          Standard\assert(archive\zip_entry_write(zipArchive, "hello", 5) = 0)
-          Standard\assert(archive\zip_entry_close(zipArchive) = 0)
-          archive\zip_close(zipArchive)
-          zipArchive := archive\zip_open("notes.zip", 0, 'r')
-          Standard\assert(zipArchive != 0 && archive\zip_entry_open(zipArchive, "notes.txt") = 0)
-          Standard\assert(archive\zip_entry_size(zipArchive) = 5)
-          Standard\assert(archive\zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && Standard\strcmp(@text[0], "hello") = 0)
-          Standard\assert(archive\zip_entry_close(zipArchive) = 0)
-          archive\zip_close(zipArchive)
+          Standard\assert(archive.zip_entry_open(zipArchive, "notes.txt") = 0)
+          Standard\assert(archive.zip_entry_write(zipArchive, "hello", 5) = 0)
+          Standard\assert(archive.zip_entry_close(zipArchive) = 0)
+          archive.zip_close(zipArchive)
+          zipArchive := archive.zip_open("notes.zip", 0, 'r')
+          Standard\assert(zipArchive != 0 && archive.zip_entry_open(zipArchive, "notes.txt") = 0)
+          Standard\assert(archive.zip_entry_size(zipArchive) = 5)
+          Standard\assert(archive.zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && Standard\strcmp(@text[0], "hello") = 0)
+          Standard\assert(archive.zip_entry_close(zipArchive) = 0)
+          archive.zip_close(zipArchive)
           Standard\assert(Standard\remove("notes.zip") = 0)
           Standard\puts("ZIP notes.txt: hello")
           return: 0
@@ -1513,11 +1513,11 @@ Read a TAR header from a block of 512 zero bytes. Supply storage for the header.
 
 ```lm2
 EndOfArchive:
-    archiveFile :@archive\microtar\mtar_t
-    header :@archive\microtar\mtar_header_t
+    archiveFile :@archive.microtar\mtar_t
+    header :@archive.microtar\mtar_header_t
     return: int
     run:
-        return: archive\microtar\mtar_read_header(archiveFile header)
+        return: archive.microtar\mtar_read_header(archiveFile header)
 ```
 
 Code −7 marks the normal end of the archive. Do not interpret the output header as a file entry in this case.
@@ -1538,14 +1538,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 | `szFileName`, `pfile_info`, `pglobal_info`, `fileNameBufferSize`, `szComment`, `commentBufferSize`, `pStat` | Entry or archive headers and metadata. Get operations receive result storage; text-buffer capacity bounds the written name or comment. |
 | `file_pos`, `pos`, `folderIndex`, `offset`, `indexInFolder` | A saved position or index in the archive structure, used to revisit an entry or locate its contents. |
 
-- [`archive\SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L6399)
+- [`archive.SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L6399)
 
   if dest == NULL, the return value specifies the required size of the buffer, in 16-bit characters, including the null-terminating character. if dest != NULL, the return value specifies the number of 16-bit characters that are written to the dest, including the null-terminating character.
 
   **Call shape [`SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L6399):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
+  archive.lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
   ```
 
   **C implementation:** [7zArcIn.c:1680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-1680)
@@ -1558,7 +1558,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SzArEx_GetFolderFullPackSize`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_891e9f66a39807ee)
+- [`archive.SzArEx_GetFolderFullPackSize`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_891e9f66a39807ee)
 
   **Call form `SzArEx_GetFolderFullPackSize`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -1570,7 +1570,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SzArEx_GetFolderStreamPos`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_402528a16b0f02bc)
+- [`archive.SzArEx_GetFolderStreamPos`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_402528a16b0f02bc)
 
   **Call form `SzArEx_GetFolderStreamPos`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -1582,12 +1582,12 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L10032)
+- [`archive.mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L10032)
 
   **Call shape [`mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L10032):**
 
   ```lm2
-  archive\miniz\mz_zip_get_archive_file_start_offset(input_pZip)
+  archive.miniz\mz_zip_get_archive_file_start_offset(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:4828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4828)
@@ -1600,14 +1600,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L9516)
+- [`archive.mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L9516)
 
   Returns detailed information about an archive file entry.
 
   **Call shape [`mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L9516):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
+  archive.miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
   ```
 
   **C implementation:** [miniz_zip.c:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4871)
@@ -1620,14 +1620,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L9500)
+- [`archive.mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L9500)
 
   Returns the number of bytes written to pFilename, or if filename_buf_size is 0 this function returns the number of bytes needed to fully store the filename.
 
   **Call shape [`mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L9500):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
+  archive.miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
   ```
 
   **C implementation:** [miniz_zip.c:4850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4850)
@@ -1640,14 +1640,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L10023)
+- [`archive.mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L10023)
 
   Returns the total number of files in the archive.
 
   **Call shape [`mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L10023):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_get_num_files(input_pZip)
+  archive.miniz\mz_zip_reader_get_num_files(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:4816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4816)
@@ -1660,14 +1660,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L9263)
+- [`archive.mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L9263)
 
   MZ_TRUE if the archive file entry is a directory entry.
 
   **Call shape [`mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L9263):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
+  archive.miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
   ```
 
   **C implementation:** [miniz_zip.c:1250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1250)
@@ -1680,14 +1680,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L9270)
+- [`archive.mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L9270)
 
   MZ_TRUE if the file is encrypted/strong encrypted.
 
   **Call shape [`mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L9270):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
+  archive.miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
   ```
 
   **C implementation:** [miniz_zip.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1200)
@@ -1700,14 +1700,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L9278)
+- [`archive.mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L9278)
 
   MZ_TRUE if the compression method is supported, and the file is not encrypted, and the file is not a compressed patch file.
 
   **Call shape [`mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L9278):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
+  archive.miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
   ```
 
   **C implementation:** [miniz_zip.c:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1214)
@@ -1720,14 +1720,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L9291)
+- [`archive.mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L9291)
 
   Validates an entire archive by calling mz_zip_validate_file() on each file.
 
   **Call shape [`mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L9291):**
 
   ```lm2
-  archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
+  archive.miniz\mz_zip_validate_archive(input_pZip input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2566)
@@ -1740,14 +1740,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L9405)
+- [`archive.mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L9405)
 
   It also validates that each file can be successfully uncompressed unless the MZ_ZIP_FLAG_VALIDATE_HEADERS_ONLY is specified.
 
   **Call shape [`mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L9405):**
 
   ```lm2
-  archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
+  archive.miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:2351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2351)
@@ -1760,12 +1760,12 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L8411)
+- [`archive.mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L8411)
 
   **Call shape [`mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L8411):**
 
   ```lm2
-  archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
+  archive.miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
   ```
 
   **C implementation:** [miniz_zip.c:2658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2658)
@@ -1778,14 +1778,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L8487)
+- [`archive.mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L8487)
 
   Misc utils/helpers, valid for ZIP reading or writing
 
   **Call shape [`mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L8487):**
 
   ```lm2
-  archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
+  archive.miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
   ```
 
   **C implementation:** [miniz_zip.c:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2616)
@@ -1798,12 +1798,12 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11055)
+- [`archive.unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11055)
 
   **Call shape [`unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11055):**
 
   ```lm2
-  archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
+  archive.minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
   ```
 
   **C implementation:** [unzip.c:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1019)
@@ -1816,14 +1816,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11030)
+- [`archive.unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11030)
 
   Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
 
   **Call shape [`unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11030):**
 
   ```lm2
-  archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
+  archive.minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
   ```
 
   **C implementation:** [unzip.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1008)
@@ -1836,12 +1836,12 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11068)
+- [`archive.unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11068)
 
   **Call shape [`unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11068):**
 
   ```lm2
-  archive\minizip\unzGetFilePos(input_file input_file_pos)
+  archive.minizip\unzGetFilePos(input_file input_file_pos)
   ```
 
   **C implementation:** [unzip.c:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1201)
@@ -1854,14 +1854,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11003)
+- [`archive.unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11003)
 
   typedef struct unz_file_pos_s { ZPOS64_T pos_in_zip_directory; // offset in file ZPOS64_T num_of_file; // # of file } unz_file_pos;
 
   **Call shape [`unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11003):**
 
   ```lm2
-  archive\minizip\unzGetFilePos64(input_file input_file_pos)
+  archive.minizip\unzGetFilePos64(input_file input_file_pos)
   ```
 
   **C implementation:** [unzip.c:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1186)
@@ -1874,14 +1874,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L11089)
+- [`archive.unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L11089)
 
   Close a ZipFile opened with unzOpen. If there is files inside the .Zip opened with unzOpenCurrentFile (see later), these files MUST be closed with unzCloseCurrentFile before call unzClose. return UNZ_OK if there is no problem.
 
   **Call shape [`unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L11089):**
 
   ```lm2
-  archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
+  archive.minizip\unzGetGlobalInfo(input_file input_pglobal_info)
   ```
 
   **C implementation:** [unzip.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-696)
@@ -1894,14 +1894,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11103)
+- [`archive.unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11103)
 
   Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
 
   **Call shape [`unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11103):**
 
   ```lm2
-  archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
+  archive.minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
   ```
 
   **C implementation:** [unzip.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-687)
@@ -1914,12 +1914,12 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11584)
+- [`archive.unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11584)
 
   **Call shape [`unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11584):**
 
   ```lm2
-  archive\minizip\unzGetOffset(input_file)
+  archive.minizip\unzGetOffset(input_file)
   ```
 
   **C implementation:** [unzip.c:1954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1954)
@@ -1932,14 +1932,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11526)
+- [`archive.unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11526)
 
   Get the current file offset
 
   **Call shape [`unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11526):**
 
   ```lm2
-  archive\minizip\unzGetOffset64(input_file)
+  archive.minizip\unzGetOffset64(input_file)
   ```
 
   <details>
@@ -1959,12 +1959,12 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11074)
+- [`archive.unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11074)
 
   **Call shape [`unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11074):**
 
   ```lm2
-  archive\minizip\unzGoToFilePos(input_file input_file_pos)
+  archive.minizip\unzGoToFilePos(input_file input_file_pos)
   ```
 
   **C implementation:** [unzip.c:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1233)
@@ -1977,12 +1977,12 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L10951)
+- [`archive.unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L10951)
 
   **Call shape [`unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L10951):**
 
   ```lm2
-  archive\minizip\unzGoToFilePos64(input_file input_file_pos)
+  archive.minizip\unzGoToFilePos64(input_file input_file_pos)
   ```
 
   **C implementation:** [unzip.c:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1212)
@@ -1995,14 +1995,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L11556)
+- [`archive.unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L11556)
 
   Unzip package allow you browse the directory of the zipfile
 
   **Call shape [`unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L11556):**
 
   ```lm2
-  archive\minizip\unzGoToFirstFile(input_file)
+  archive.minizip\unzGoToFirstFile(input_file)
   ```
 
   <details>
@@ -2023,14 +2023,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L11562)
+- [`archive.unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L11562)
 
   Set the current file of the zipfile to the first file. return UNZ_OK if there is no problem
 
   **Call shape [`unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L11562):**
 
   ```lm2
-  archive\minizip\unzGoToNextFile(input_file)
+  archive.minizip\unzGoToNextFile(input_file)
   ```
 
   <details>
@@ -2052,7 +2052,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L10923)
+- [`archive.unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L10923)
 
   Set the current file of the zipfile to the next file. return UNZ_OK if there is no problem return UNZ_END_OF_LIST_OF_FILE if the actual file was the latest.
 
@@ -2062,7 +2062,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   **Call shape [`unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L10923):**
 
   ```lm2
-  archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
+  archive.minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
   ```
 
   <details>
@@ -2083,12 +2083,12 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11115)
+- [`archive.unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11115)
 
   **Call shape [`unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11115):**
 
   ```lm2
-  archive\minizip\unzSetOffset(input_file input_pos)
+  archive.minizip\unzSetOffset(input_file input_pos)
   ```
 
   **C implementation:** [unzip.c:1980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1980)
@@ -2101,14 +2101,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L10891)
+- [`archive.unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L10891)
 
   Set the current file offset
 
   **Call shape [`unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L10891):**
 
   ```lm2
-  archive\minizip\unzSetOffset64(input_file input_pos)
+  archive.minizip\unzSetOffset64(input_file input_pos)
   ```
 
   **C implementation:** [unzip.c:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1963)
@@ -2121,14 +2121,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L10685)
+- [`archive.unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L10685)
 
   Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison is case sensitive (like strcmp) If iCaseSensitivity = 2, comparison is not case sensitive (like strcmpi or strcasecmp) If iCaseSensitivity = 0, case sensitivity is default of your operating system (like 1 on Unix, 2 on Windows)
 
   **Call shape [`unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L10685):**
 
   ```lm2
-  archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
+  archive.minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
   ```
 
   **C implementation:** [unzip.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-301)
@@ -2141,7 +2141,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L800)
+- [`archive.zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L800)
 
   Returns the compressed size of the current zip entry.
 
@@ -2170,7 +2170,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   **Call shape [`zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L800):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_comp_size(input_zip)
+  archive.kuba_zip\zip_entry_comp_size(input_zip)
   ```
 
   <a id="worked-capi_00c60ebb8e58b467"></a>
@@ -2179,7 +2179,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   Compare the result of `zip_entry_comp_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :ulonglong archive\kuba_zip\zip_entry_comp_size(zip)
+  measured :ulonglong archive.kuba_zip\zip_entry_comp_size(zip)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2195,7 +2195,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L807)
+- [`archive.zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L807)
 
   Returns byte offset of the current zip entry in the archive's central directory.
 
@@ -2204,7 +2204,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   **Call shape [`zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L807):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_dir_offset(input_zip)
+  archive.kuba_zip\zip_entry_dir_offset(input_zip)
   ```
 
   **C implementation:** [zip.c:2397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2397)
@@ -2217,7 +2217,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L814)
+- [`archive.zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L814)
 
   Returns the current zip entry's local header file offset in bytes.
 
@@ -2226,7 +2226,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   **Call shape [`zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L814):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_header_offset(input_zip)
+  archive.kuba_zip\zip_entry_header_offset(input_zip)
   ```
 
   **C implementation:** [zip.c:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2401)
@@ -2239,7 +2239,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L778)
+- [`archive.zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L778)
 
   Returns an index of the current zip entry.
 
@@ -2248,7 +2248,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   **Call shape [`zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L778):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_index(input_zip)
+  archive.kuba_zip\zip_entry_index(input_zip)
   ```
 
   **C implementation:** [zip.c:2334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2334)
@@ -2261,7 +2261,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L746)
+- [`archive.zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L746)
 
   Determines if the current zip entry is a directory entry.
 
@@ -2291,7 +2291,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   **Call shape [`zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L746):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_isdir(input_zip)
+  archive.kuba_zip\zip_entry_isdir(input_zip)
   ```
 
   **C implementation:** [zip.c:2343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2343)
@@ -2304,7 +2304,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L753)
+- [`archive.zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L753)
 
   Determines if the current zip entry is a symlink.
 
@@ -2314,7 +2314,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   **Call shape [`zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L753):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_issymlink(input_zip)
+  archive.kuba_zip\zip_entry_issymlink(input_zip)
   ```
 
   **C implementation:** [zip.c:2366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2366)
@@ -2327,7 +2327,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L728)
+- [`archive.zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L728)
 
   Returns a local name of the current zip entry.
 
@@ -2356,7 +2356,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   **Call shape [`zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L728):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_name(input_zip)
+  archive.kuba_zip\zip_entry_name(input_zip)
   ```
 
   <details>
@@ -2381,7 +2381,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L822)
+- [`archive.zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L822)
 
   Returns the uncompressed size of the current zip entry. Alias for zip_entry_uncomp_size (for backward compatibility).
 
@@ -2410,7 +2410,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   **Call shape [`zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L822):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_size(input_zip)
+  archive.kuba_zip\zip_entry_size(input_zip)
   ```
 
   **C implementation:** [zip.c:2381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2381)
@@ -2423,7 +2423,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L829)
+- [`archive.zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L829)
 
   Returns the uncompressed size of the current zip entry.
 
@@ -2432,7 +2432,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   **Call shape [`zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L829):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_uncomp_size(input_zip)
+  archive.kuba_zip\zip_entry_uncomp_size(input_zip)
   ```
 
   **C implementation:** [zip.c:2385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2385)
@@ -2445,7 +2445,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L651)
+- [`archive.zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L651)
 
   Returns the offset in the stream where the zip header is located.
 
@@ -2454,7 +2454,7 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   **Call shape [`zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L651):**
 
   ```lm2
-  archive\kuba_zip\zip_offset(input_zip input_offset)
+  archive.kuba_zip\zip_offset(input_zip input_offset)
   ```
 
   **C implementation:** [zip.c:1717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1717)
@@ -2480,7 +2480,7 @@ SameEntryName:
     run:
         int:
             mode := 2
-            order := archive\minizip\unzStringFileNameCompare(first second mode)
+            order := archive.minizip\unzStringFileNameCompare(first second mode)
         return: order = 0
 ```
 
@@ -2499,10 +2499,10 @@ Open a ZIP entry containing the three bytes `abc`. Before reading it, check whet
 
 ```lm2
 EntryFitsBuffer:
-    archiveFile :@archive\kuba_zip\struct_zip_t
+    archiveFile :@archive.kuba_zip\struct_zip_t
     return: int
     run:
-        size :ulonglong archive\kuba_zip\zip_entry_size(archiveFile)
+        size :ulonglong archive.kuba_zip\zip_entry_size(archiveFile)
         return: size <= 4
 ```
 
@@ -2524,14 +2524,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 | `szComment`, `uSizeBuf`, `buf`, `len` | Storage for a comment or extra field and the permitted write length. |
 | `level`, `mode`, `stream`, `zipname`, `password`, `size` | ZIP-stream settings: source, open mode, compression level and password; size specifies the length of an in-memory source. |
 
-- [`archive\gzerror`](../../docs/core_catalog/bindings/archive.lm2#L12170)
+- [`archive.gzerror`](../../docs/core_catalog/bindings/archive.lm2#L12170)
 
   Same as gzclose(), but gzclose_r() is only for use when reading, and gzclose_w() is only for use when writing or appending. The advantage to using these instead of gzclose() is that they avoid linking in zlib compression or decompression code that is not used when only reading or only writing respectively. If gzclose() is used, then both compression and decompression code will be included the application when linking to a static zlib library.
 
   **Call shape [`gzerror`](../../docs/core_catalog/bindings/archive.lm2#L12170):**
 
   ```lm2
-  archive\zlib\gzerror(input_file input_errnum)
+  archive.zlib\gzerror(input_file input_errnum)
   ```
 
   <details>
@@ -2551,12 +2551,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8069)
+- [`archive.mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8069)
 
   **Call shape [`mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8069):**
 
   ```lm2
-  archive\microtar\mtar_strerror(input_err)
+  archive.microtar\mtar_strerror(input_err)
   ```
 
   **C implementation:** [microtar.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-140)
@@ -2569,12 +2569,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10046)
+- [`archive.mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10046)
 
   **Call shape [`mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10046):**
 
   ```lm2
-  archive\miniz\mz_zip_clear_last_error(input_pZip)
+  archive.miniz\mz_zip_clear_last_error(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:4704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4704)
@@ -2587,12 +2587,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L10037)
+- [`archive.mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L10037)
 
   **Call shape [`mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L10037):**
 
   ```lm2
-  archive\miniz\mz_zip_get_archive_size(input_pZip)
+  archive.miniz\mz_zip_get_archive_size(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:4821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4821)
@@ -2605,14 +2605,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L10094)
+- [`archive.mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L10094)
 
   The current max supported size is <= MZ_UINT32_MAX.
 
   **Call shape [`mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L10094):**
 
   ```lm2
-  archive\miniz\mz_zip_get_central_dir_size(input_pZip)
+  archive.miniz\mz_zip_get_central_dir_size(input_pZip)
   ```
 
   <a id="worked-capi_677316e56f9910b4"></a>
@@ -2621,7 +2621,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   Compare the result of `mz_zip_get_central_dir_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t archive\miniz\mz_zip_get_central_dir_size(pZip)
+  measured :size_t archive.miniz\mz_zip_get_central_dir_size(pZip)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2637,12 +2637,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L10084)
+- [`archive.mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L10084)
 
   **Call shape [`mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L10084):**
 
   ```lm2
-  archive\miniz\mz_zip_get_cfile(input_pZip)
+  archive.miniz\mz_zip_get_cfile(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:4835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4835)
@@ -2655,12 +2655,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L9926)
+- [`archive.mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L9926)
 
   **Call shape [`mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L9926):**
 
   ```lm2
-  archive\miniz\mz_zip_get_error_string(input_mz_err)
+  archive.miniz\mz_zip_get_error_string(input_mz_err)
   ```
 
   **C implementation:** [miniz_zip.c:4722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4722)
@@ -2673,12 +2673,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10051)
+- [`archive.mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10051)
 
   **Call shape [`mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10051):**
 
   ```lm2
-  archive\miniz\mz_zip_get_last_error(input_pZip)
+  archive.miniz\mz_zip_get_last_error(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:4709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4709)
@@ -2691,14 +2691,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L10066)
+- [`archive.mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L10066)
 
   ------------------- Misc utils
 
   **Call shape [`mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L10066):**
 
   ```lm2
-  archive\miniz\mz_zip_get_mode(input_pZip)
+  archive.miniz\mz_zip_get_mode(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:4673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4673)
@@ -2711,12 +2711,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L10075)
+- [`archive.mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L10075)
 
   **Call shape [`mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L10075):**
 
   ```lm2
-  archive\miniz\mz_zip_get_type(input_pZip)
+  archive.miniz\mz_zip_get_type(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:4678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4678)
@@ -2729,14 +2729,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L9993)
+- [`archive.mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L9993)
 
   A file is considered zip64 if it contained a zip64 end of central directory marker, or if it contained any zip64 extended file information fields in the central directory.
 
   **Call shape [`mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L9993):**
 
   ```lm2
-  archive\miniz\mz_zip_is_zip64(input_pZip)
+  archive.miniz\mz_zip_is_zip64(input_pZip)
   ```
 
   <details>
@@ -2756,12 +2756,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10056)
+- [`archive.mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10056)
 
   **Call shape [`mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10056):**
 
   ```lm2
-  archive\miniz\mz_zip_peek_last_error(input_pZip)
+  archive.miniz\mz_zip_peek_last_error(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:4696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4696)
@@ -2774,14 +2774,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9547)
+- [`archive.mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9547)
 
   Note that the m_last_error functionality is not thread safe.
 
   **Call shape [`mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9547):**
 
   ```lm2
-  archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
+  archive.miniz\mz_zip_set_last_error(input_pZip input_err_num)
   ```
 
   **C implementation:** [miniz_zip.c:4683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4683)
@@ -2794,14 +2794,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L11520)
+- [`archive.unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L11520)
 
   Addition for GDAL : START
 
   **Call shape [`unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L11520):**
 
   ```lm2
-  archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
+  archive.minizip\unzGetCurrentFileZStreamPos64(input_file)
   ```
 
   **C implementation:** [unzip.c:1524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1524)
@@ -2814,14 +2814,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L10939)
+- [`archive.unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L10939)
 
   Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
 
   **Call shape [`unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L10939):**
 
   ```lm2
-  archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
+  archive.minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
   ```
 
   <details>
@@ -2843,14 +2843,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L11130)
+- [`archive.unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L11130)
 
   return 1 if the end of file was reached, 0 elsewhere
 
   **Call shape [`unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L11130):**
 
   ```lm2
-  archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
+  archive.minizip\unzGetLocalExtrafield(input_file input_buf input_len)
   ```
 
   <details>
@@ -2879,14 +2879,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzeof`](../../docs/core_catalog/bindings/archive.lm2#L11575)
+- [`archive.unzeof`](../../docs/core_catalog/bindings/archive.lm2#L11575)
 
   Give the current position in uncompressed data
 
   **Call shape [`unzeof`](../../docs/core_catalog/bindings/archive.lm2#L11575):**
 
   ```lm2
-  archive\minizip\unzeof(input_file)
+  archive.minizip\unzeof(input_file)
   ```
 
   <details>
@@ -2906,14 +2906,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unztell`](../../docs/core_catalog/bindings/archive.lm2#L11595)
+- [`archive.unztell`](../../docs/core_catalog/bindings/archive.lm2#L11595)
 
   Read bytes from the current file (opened by unzOpenCurrentFile) buf contain buffer where data must be copied len the size of buf.
 
   **Call shape [`unztell`](../../docs/core_catalog/bindings/archive.lm2#L11595):**
 
   ```lm2
-  archive\minizip\unztell(input_file)
+  archive.minizip\unztell(input_file)
   ```
 
   <details>
@@ -2938,12 +2938,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11531)
+- [`archive.unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11531)
 
   **Call shape [`unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11531):**
 
   ```lm2
-  archive\minizip\unztell64(input_file)
+  archive.minizip\unztell64(input_file)
   ```
 
   **C implementation:** [unzip.c:1770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1770)
@@ -2956,7 +2956,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L519)
+- [`archive.zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L519)
 
   Opens zip archive from existing FILE stream with compression level using the given mode. The function additionally returns @param errnum - The stream will not be closed when calling zip_close.
 
@@ -2965,7 +2965,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L519):**
 
   ```lm2
-  archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
+  archive.kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
   ```
 
   **C implementation:** [zip.c:3237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3237)
@@ -2978,7 +2978,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L771)
+- [`archive.zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L771)
 
   Returns the number of all entries (files and directories) in the zip archive.
 
@@ -3008,7 +3008,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L771):**
 
   ```lm2
-  archive\kuba_zip\zip_entries_total(input_zip)
+  archive.kuba_zip\zip_entries_total(input_zip)
   ```
 
   **C implementation:** [zip.c:2947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2947)
@@ -3021,7 +3021,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L760)
+- [`archive.zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L760)
 
   Determines if the archive has a zip64 end of central directory headers.
 
@@ -3031,7 +3031,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L760):**
 
   ```lm2
-  archive\kuba_zip\zip_is64(input_zip)
+  archive.kuba_zip\zip_is64(input_zip)
   ```
 
   **C implementation:** [zip.c:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1708)
@@ -3044,7 +3044,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L379)
+- [`archive.zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L379)
 
   Opens zip archive with a password, additionally returning an error code.
 
@@ -3073,7 +3073,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L379):**
 
   ```lm2
-  archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
+  archive.kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
   ```
 
   **C implementation:** [zip.c:1594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1594)
@@ -3086,7 +3086,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L398)
+- [`archive.zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L398)
 
   Opens zip archive with compression level using the given mode. The function additionally returns @param errnum -
 
@@ -3115,7 +3115,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L398):**
 
   ```lm2
-  archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
+  archive.kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
   ```
 
   **C implementation:** [zip.c:1487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1487)
@@ -3128,7 +3128,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L480)
+- [`archive.zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L480)
 
   Opens zip archive stream into memory. The function additionally returns @param errnum -
 
@@ -3137,7 +3137,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L480):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
+  archive.kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
   ```
 
   **C implementation:** [zip.c:3077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3077)
@@ -3150,7 +3150,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L289)
+- [`archive.zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L289)
 
   Looks up the error message string corresponding to an error number.
 
@@ -3180,7 +3180,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L289):**
 
   ```lm2
-  archive\kuba_zip\zip_strerror(input_errnum)
+  archive.kuba_zip\zip_strerror(input_errnum)
   ```
 
   **C implementation:** [zip.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-355)
@@ -3205,14 +3205,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 | `outBuffer`, `outBufferSize`, `offset`, `outSizeProcessed`, `blockIndex` | In SzArEx_Extract, the buffer and its size retain the decompressed block; offset and outSizeProcessed identify the requested file within it. blockIndex allows that block to be reused. |
 | `entries`, `len`, `dir` | Entries to delete and their count, or an extraction destination directory and filename. |
 
-- [`archive\SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L6381)
+- [`archive.SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L6381)
 
   SzArEx_Extract extracts file from archive
 
   **Call shape [`SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L6381):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
+  archive.lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
   ```
 
   <details>
@@ -3246,14 +3246,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L8353)
+- [`archive.mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L8353)
 
   TODO: Perhaps add an option to leave the existing central dir in place in case the add dies? We could then truncate the file (so the old central dir would be at the end) if something goes wrong.
 
   **Call shape [`mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L8353):**
 
   ```lm2
-  archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
+  archive.miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
   ```
 
   **C implementation:** [miniz_zip.c:4525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4525)
@@ -3266,12 +3266,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8378)
+- [`archive.mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8378)
 
   **Call shape [`mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8378):**
 
   ```lm2
-  archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
+  archive.miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
   ```
 
   **C implementation:** [miniz_zip.c:4530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4530)
@@ -3284,14 +3284,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8396)
+- [`archive.mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8396)
 
   Returns NULL on failure.
 
   **Call shape [`mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8396):**
 
   ```lm2
-  archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
+  archive.miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:4662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4662)
@@ -3304,12 +3304,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8328)
+- [`archive.mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8328)
 
   **Call shape [`mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8328):**
 
   ```lm2
-  archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
+  archive.miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
   ```
 
   **C implementation:** [miniz_zip.c:4623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4623)
@@ -3322,7 +3322,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L535)
+- [`archive.zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L535)
 
   Deletes zip archive entries.
 
@@ -3331,7 +3331,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L535):**
 
   ```lm2
-  archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
+  archive.kuba_zip\zip_entries_delete(input_zip input_entries input_len)
   ```
 
   <a id="worked-capi_58c22a1bf46c20dd"></a>
@@ -3341,12 +3341,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   ```lm2
   ReadZipEntriesDelete:
-      zip :@archive\kuba_zip\struct_zip_t
+      zip :@archive.kuba_zip\struct_zip_t
       const: entries :@[]@char
       len :size_t
       return: native_ssize_t
       run:
-          return: archive\kuba_zip\zip_entries_delete(zip entries len)
+          return: archive.kuba_zip\zip_entries_delete(zip entries len)
   ```
 
   Calling `run` yields a `native_ssize_t` value that another method of the same input type can receive.
@@ -3361,7 +3361,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L681)
+- [`archive.zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L681)
 
   Deletes zip archive entries.
 
@@ -3370,7 +3370,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L681):**
 
   ```lm2
-  archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
+  archive.kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
   ```
 
   **C implementation:** [zip.c:2996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2996)
@@ -3383,7 +3383,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L322)
+- [`archive.zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L322)
 
   Extracts a zip archive file into directory.
 
@@ -3392,7 +3392,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L322):**
 
   ```lm2
-  archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
+  archive.kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
   ```
 
   <details>
@@ -3416,7 +3416,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L418)
+- [`archive.zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L418)
 
   Extracts a zip archive stream into directory.
 
@@ -3425,7 +3425,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L418):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
+  archive.kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
   ```
 
   <details>
@@ -3460,12 +3460,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 | `size_to_reserve_at_beginning`, `initial_allocation_size`, `file_start_ofs`, `file_ofs`, `ppBuf`, `pSize` | Allocation reserves and offsets control archive placement. When finalizing a heap archive, ppBuf and pSize receive its buffer and size. |
 | `p`, `pzlib_filefunc_def`, `alloc`, `allocMain`, `allocTemp` | Archive API state and its allocators or file callbacks. Cleanup uses the same set of functions as creation. |
 
-- [`archive\SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L5747)
+- [`archive.SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L5747)
 
   **Call shape [`SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L5747):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
+  archive.lzma_sdk\SzArEx_Free(input_p input_alloc)
   ```
 
   Source: [7z.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-136) · [LMX adapter: archive.lm2:5741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5741)
@@ -3476,12 +3476,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L7262)
+- [`archive.SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L7262)
 
   **Call shape [`SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L7262):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_Init(input_p)
+  archive.lzma_sdk\SzArEx_Init(input_p)
   ```
 
   Source: [7z.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=en#line-135) · [LMX adapter: archive.lm2:7258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7258)
@@ -3492,14 +3492,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L5736)
+- [`archive.SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L5736)
 
   SzArEx_Open Errors: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ_ERROR_MEM SZ_ERROR_CRC SZ_ERROR_INPUT_EOF SZ_ERROR_FAIL
 
   **Call shape [`SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L5736):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
+  archive.lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
   ```
 
   **C implementation:** [7zArcIn.c:1593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-1593)
@@ -3512,12 +3512,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8196)
+- [`archive.mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8196)
 
   **Call shape [`mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8196):**
 
   ```lm2
-  archive\microtar\mtar_close(input_tar)
+  archive.microtar\mtar_close(input_tar)
   ```
 
   **C implementation:** [microtar.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-211)
@@ -3530,12 +3530,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L8201)
+- [`archive.mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L8201)
 
   **Call shape [`mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L8201):**
 
   ```lm2
-  archive\microtar\mtar_finalize(input_tar)
+  archive.microtar\mtar_finalize(input_tar)
   ```
 
   **C implementation:** [microtar.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-373)
@@ -3548,12 +3548,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8094)
+- [`archive.mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8094)
 
   **Call shape [`mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8094):**
 
   ```lm2
-  archive\microtar\mtar_open(input_tar input_filename input_mode)
+  archive.microtar\mtar_open(input_tar input_filename input_mode)
   ```
 
   **C implementation:** [microtar.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-177)
@@ -3579,22 +3579,22 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   MoreSystemsTarMember:
       return: int
       run:
-          tar :archive\microtar\mtar_t
-          header :archive\microtar\mtar_header_t
+          tar :archive.microtar\mtar_t
+          header :archive.microtar\mtar_header_t
           text :[]char "milk, bread"
           restored :[12]char
           Standard\memset(@restored[0] 0 12)
-          Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive\microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive\microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive\microtar\mtar_finalize(@tar) = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive\microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_finalize(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative\MTAR_ESUCCESS())
           Standard\assert(header\size = 11)
-          Standard\assert(archive\microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative\MTAR_ESUCCESS())
           Standard\assert(Standard\strcmp(@restored[0] @text[0]) = 0)
-          Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
           Standard\assert(Standard\remove("notes.tar") = 0)
           Standard\puts("TAR: notes.txt contains 11 bytes")
           return: 0
@@ -3604,12 +3604,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tar_member.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tar_member.lm3&lang=en&ref=main#line-1)
 
-- [`archive\mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8211)
+- [`archive.mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8211)
 
   **Call shape [`mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8211):**
 
   ```lm2
-  archive\microtar\mtar_rewind(input_tar)
+  archive.microtar\mtar_rewind(input_tar)
   ```
 
   **C implementation:** [microtar.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-223)
@@ -3622,12 +3622,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8186)
+- [`archive.mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8186)
 
   **Call shape [`mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8186):**
 
   ```lm2
-  archive\microtar\mtar_seek(input_tar input_pos)
+  archive.microtar\mtar_seek(input_tar input_pos)
   ```
 
   **C implementation:** [microtar.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=en#line-216)
@@ -3640,14 +3640,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L9986)
+- [`archive.mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L9986)
 
   Universal end function - calls either mz_zip_reader_end() or mz_zip_writer_end().
 
   **Call shape [`mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L9986):**
 
   ```lm2
-  archive\miniz\mz_zip_end(input_pZip)
+  archive.miniz\mz_zip_end(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4876)
@@ -3660,14 +3660,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L9350)
+- [`archive.mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L9350)
 
   Reads n bytes of raw archive data, starting at file offset file_ofs, to pBuf.
 
   **Call shape [`mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L9350):**
 
   ```lm2
-  archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
+  archive.miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
   ```
 
   **C implementation:** [miniz_zip.c:4842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4842)
@@ -3680,14 +3680,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L10000)
+- [`archive.mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L10000)
 
   Ends archive reading, freeing all allocations, and closing the input archive file if mz_zip_reader_init_file() was used.
 
   **Call shape [`mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L10000):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_end(input_pZip)
+  archive.miniz\mz_zip_reader_end(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1012)
@@ -3700,14 +3700,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L9333)
+- [`archive.mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L9333)
 
   These functions read and validate the archive's central directory.
 
   **Call shape [`mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L9333):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
+  archive.miniz\mz_zip_reader_init(input_pZip input_size input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1016)
@@ -3720,14 +3720,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9580)
+- [`archive.mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9580)
 
   The FILE will NOT be closed when mz_zip_reader_end() is called.
 
   **Call shape [`mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9580):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
+  archive.miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:1151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1151)
@@ -3740,14 +3740,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9072)
+- [`archive.mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9072)
 
   actual_archive_size is the true total size of the archive, which may be smaller than the file's actual size on disk. If zero the entire file is treated as the archive.
 
   **Call shape [`mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9072):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
+  archive.miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1092)
@@ -3760,12 +3760,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9120)
+- [`archive.mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9120)
 
   **Call shape [`mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9120):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
+  archive.miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
   ```
 
   **C implementation:** [miniz_zip.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1097)
@@ -3778,12 +3778,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9250)
+- [`archive.mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9250)
 
   **Call shape [`mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9250):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
+  archive.miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1044)
@@ -3796,14 +3796,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L8859)
+- [`archive.mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L8859)
 
   Returns -1 if the file cannot be found.
 
   **Call shape [`mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L8859):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
+  archive.miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:1470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1470)
@@ -3816,12 +3816,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L8876)
+- [`archive.mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L8876)
 
   **Call shape [`mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L8876):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
+  archive.miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
   ```
 
   **C implementation:** [miniz_zip.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-1479)
@@ -3834,14 +3834,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L10007)
+- [`archive.mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L10007)
 
   Note for the archive to be valid, it *must* have been finalized before ending (this function will not do it for you).
 
   **Call shape [`mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L10007):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_end(input_pZip)
+  archive.miniz\mz_zip_writer_end(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:4519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4519)
@@ -3854,14 +3854,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L10013)
+- [`archive.mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L10013)
 
   An archive must be manually finalized by calling this function for it to be valid.
 
   **Call shape [`mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L10013):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
+  archive.miniz\mz_zip_writer_finalize_archive(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:4406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4406)
@@ -3874,14 +3874,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L9611)
+- [`archive.mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L9611)
 
   The heap block will be allocated using the mz_zip_archive's alloc/realloc callbacks.
 
   **Call shape [`mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L9611):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
+  archive.miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
   ```
 
   **C implementation:** [miniz_zip.c:4494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4494)
@@ -3894,14 +3894,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L9304)
+- [`archive.mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L9304)
 
   The output is streamable, i.e. file_ofs in mz_file_write_func always increases only by n
 
   **Call shape [`mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L9304):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
+  archive.miniz\mz_zip_writer_init(input_pZip input_existing_size)
   ```
 
   **C implementation:** [miniz_zip.c:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2859)
@@ -3914,12 +3914,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9561)
+- [`archive.mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9561)
 
   **Call shape [`mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9561):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
+  archive.miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:2966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2966)
@@ -3932,12 +3932,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9086)
+- [`archive.mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9086)
 
   **Call shape [`mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9086):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
+  archive.miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
   ```
 
   **C implementation:** [miniz_zip.c:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2914)
@@ -3950,12 +3950,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9102)
+- [`archive.mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9102)
 
   **Call shape [`mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9102):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
+  archive.miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:2919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2919)
@@ -3968,14 +3968,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L8804)
+- [`archive.mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L8804)
 
   the archive is finalized the file's central directory will be hosed.
 
   **Call shape [`mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L8804):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
+  archive.miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
   ```
 
   **C implementation:** [miniz_zip.c:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3075)
@@ -3988,12 +3988,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9041)
+- [`archive.mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9041)
 
   **Call shape [`mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9041):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
+  archive.miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:2987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2987)
@@ -4006,12 +4006,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L9624)
+- [`archive.mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L9624)
 
   **Call shape [`mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L9624):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
+  archive.miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
   ```
 
   **C implementation:** [miniz_zip.c:2892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2892)
@@ -4024,12 +4024,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9639)
+- [`archive.mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9639)
 
   **Call shape [`mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9639):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
+  archive.miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2864)
@@ -4042,12 +4042,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9318)
+- [`archive.mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9318)
 
   **Call shape [`mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9318):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
+  archive.miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
   ```
 
   **C implementation:** [miniz_zip.c:2810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-2810)
@@ -4060,14 +4060,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L10103)
+- [`archive.mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L10103)
 
   Important: This must be done before passing the struct to any mz_zip functions.
 
   **Call shape [`mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L10103):**
 
   ```lm2
-  archive\miniz\mz_zip_zero_struct(input_pZip)
+  archive.miniz\mz_zip_zero_struct(input_pZip)
   ```
 
   **C implementation:** [miniz_zip.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-959)
@@ -4080,14 +4080,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\unzClose`](../../docs/core_catalog/bindings/archive.lm2#L11542)
+- [`archive.unzClose`](../../docs/core_catalog/bindings/archive.lm2#L11542)
 
   Open a Zip file, like unz64Open, but provide a set of file low level API for read/write the zip file (see ioapi.h)
 
   **Call shape [`unzClose`](../../docs/core_catalog/bindings/archive.lm2#L11542):**
 
   ```lm2
-  archive\minizip\unzClose(input_file)
+  archive.minizip\unzClose(input_file)
   ```
 
   <a id="worked-capi_e62997b436c6391e"></a>
@@ -4096,7 +4096,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   Compare the result of `unzClose` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := archive\minizip\unzClose(file), matches := observed = expected
+  int: observed := archive.minizip\unzClose(file), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4121,14 +4121,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L10641)
+- [`archive.unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L10641)
 
   Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison is case sensitive (like strcmp) If iCaseSensitivity = 2, comparison is not case sensitive (like strcmpi or strcasecmp) If iCaseSensitivity = 0, case sensitivity is default of your operating system (like 1 on Unix, 2 on Windows)
 
   **Call shape [`unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L10641):**
 
   ```lm2
-  archive\minizip\unzOpen(input_path)
+  archive.minizip\unzOpen(input_path)
   ```
 
   **C implementation:** [unzip.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-655)
@@ -4141,14 +4141,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10734)
+- [`archive.unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10734)
 
   Open a Zip file. path contain the full pathname (by example, on a Windows XP computer "c:\\zlib\\zlib113.zip" or on an Unix computer "zlib/zlib113.zip".
 
   **Call shape [`unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10734):**
 
   ```lm2
-  archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
+  archive.minizip\unzOpen2(input_path input_pzlib_filefunc_def)
   ```
 
   <details>
@@ -4168,14 +4168,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10803)
+- [`archive.unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10803)
 
   Open a Zip file, like unzOpen, but provide a set of file low level API for read/write the zip file (see ioapi.h)
 
   **Call shape [`unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10803):**
 
   ```lm2
-  archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
+  archive.minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
   ```
 
   **C implementation:** [unzip.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-640)
@@ -4188,12 +4188,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10652)
+- [`archive.unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10652)
 
   **Call shape [`unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10652):**
 
   ```lm2
-  archive\minizip\unzOpen64(input_path)
+  archive.minizip\unzOpen64(input_path)
   ```
 
   **C implementation:** [unzip.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-659)
@@ -4206,14 +4206,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L10668)
+- [`archive.unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L10668)
 
   Repair a ZIP file (missing central directory)
 
   **Call shape [`unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L10668):**
 
   ```lm2
-  archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
+  archive.minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
   ```
 
   **C implementation:** [mztools.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.c&lang=en#line-33)
@@ -4226,7 +4226,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_close`](../../docs/core_catalog/bindings/archive.lm2#L838)
+- [`archive.zip_close`](../../docs/core_catalog/bindings/archive.lm2#L838)
 
   Closes the zip archive, releases resources - always finalize.
 
@@ -4253,7 +4253,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_close`](../../docs/core_catalog/bindings/archive.lm2#L838):**
 
   ```lm2
-  archive\kuba_zip\zip_close(input_zip)
+  archive.kuba_zip\zip_close(input_zip)
   ```
 
   **C implementation:** [zip.c:1685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1685)
@@ -4266,7 +4266,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_create`](../../docs/core_catalog/bindings/archive.lm2#L305)
+- [`archive.zip_create`](../../docs/core_catalog/bindings/archive.lm2#L305)
 
   Creates a new archive and puts files into a single zip archive.
 
@@ -4275,7 +4275,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_create`](../../docs/core_catalog/bindings/archive.lm2#L305):**
 
   ```lm2
-  archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
+  archive.kuba_zip\zip_create(input_zipname input_filenames input_len)
   ```
 
   **C implementation:** [zip.c:3333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3333)
@@ -4288,14 +4288,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L844)
+- [`archive.zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L844)
 
   Closes the zip archive, releases resources - always finalize. This function is an alias for zip_close function.
 
   **Call shape [`zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L844):**
 
   ```lm2
-  archive\kuba_zip\zip_cstream_close(input_zip)
+  archive.kuba_zip\zip_cstream_close(input_zip)
   ```
 
   **C implementation:** [zip.c:3327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3327)
@@ -4308,7 +4308,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L499)
+- [`archive.zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L499)
 
   Opens zip archive from existing FILE stream with compression level using the given mode. The stream will not be closed when calling zip_close.
 
@@ -4317,7 +4317,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L499):**
 
   ```lm2
-  archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
+  archive.kuba_zip\zip_cstream_open(input_stream input_level input_mode)
   ```
 
   **C implementation:** [zip.c:3232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3232)
@@ -4330,7 +4330,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_open`](../../docs/core_catalog/bindings/archive.lm2#L339)
+- [`archive.zip_open`](../../docs/core_catalog/bindings/archive.lm2#L339)
 
   Opens zip archive with compression level using the given mode.
 
@@ -4359,7 +4359,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_open`](../../docs/core_catalog/bindings/archive.lm2#L339):**
 
   ```lm2
-  archive\kuba_zip\zip_open(input_zipname input_level input_mode)
+  archive.kuba_zip\zip_open(input_zipname input_level input_mode)
   ```
 
   **C implementation:** [zip.c:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1482)
@@ -4372,7 +4372,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L358)
+- [`archive.zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L358)
 
   Opens zip archive with a password for encryption/decryption using Traditional PKWARE Encryption.
 
@@ -4401,7 +4401,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L358):**
 
   ```lm2
-  archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
+  archive.kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
   ```
 
   **C implementation:** [zip.c:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1587)
@@ -4414,14 +4414,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L850)
+- [`archive.zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L850)
 
   Close zip archive releases resources.
 
   **Call shape [`zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L850):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_close(input_zip)
+  archive.kuba_zip\zip_stream_close(input_zip)
   ```
 
   **C implementation:** [zip.c:3207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3207)
@@ -4434,7 +4434,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L637)
+- [`archive.zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L637)
 
   Copy zip archive stream output buffer.
 
@@ -4443,7 +4443,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L637):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
+  archive.kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
   ```
 
   **C implementation:** [zip.c:3176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3176)
@@ -4456,7 +4456,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L438)
+- [`archive.zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L438)
 
   Opens zip archive stream into memory.
 
@@ -4465,7 +4465,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L438):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
+  archive.kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
   ```
 
   **C implementation:** [zip.c:3059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3059)
@@ -4478,7 +4478,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L458)
+- [`archive.zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L458)
 
   Opens zip archive stream into memory with a password.
 
@@ -4487,7 +4487,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L458):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
+  archive.kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
   ```
 
   **C implementation:** [zip.c:3065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3065)
@@ -4509,12 +4509,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 | `file`, `p`, `stream` | File, stream or match-finder state. Pass the object prepared by the matching open/init operation and retain it between successive operations. |
 | `name`, `path`, `mode`, `pos`, `origin`, `offset`, `processedSize`, `flush` | The name and open mode select a file; position and origin specify a seek. processedSize reports transferred bytes, while flush controls buffered-write completion. |
 
-- [`archive\FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6866)
+- [`archive.FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6866)
 
   **Call shape [`FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6866):**
 
   ```lm2
-  archive\lzma_sdk\FileInStream_CreateVTable(input_p)
+  archive.lzma_sdk\FileInStream_CreateVTable(input_p)
   ```
 
   **C implementation:** [7zFile.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-423)
@@ -4527,12 +4527,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6876)
+- [`archive.FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6876)
 
   **Call shape [`FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6876):**
 
   ```lm2
-  archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
+  archive.lzma_sdk\FileOutStream_CreateVTable(input_p)
   ```
 
   **C implementation:** [7zFile.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-440)
@@ -4545,12 +4545,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6886)
+- [`archive.FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6886)
 
   **Call shape [`FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6886):**
 
   ```lm2
-  archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
+  archive.lzma_sdk\FileSeqInStream_CreateVTable(input_p)
   ```
 
   **C implementation:** [7zFile.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-399)
@@ -4563,12 +4563,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\File_Close`](../../docs/core_catalog/bindings/archive.lm2#L7272)
+- [`archive.File_Close`](../../docs/core_catalog/bindings/archive.lm2#L7272)
 
   **Call shape [`File_Close`](../../docs/core_catalog/bindings/archive.lm2#L7272):**
 
   ```lm2
-  archive\lzma_sdk\File_Close(input_p)
+  archive.lzma_sdk\File_Close(input_p)
   ```
 
   **C implementation:** [7zFile.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-115)
@@ -4581,14 +4581,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7284)
+- [`archive.File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7284)
 
   ReadFile and WriteFile functions in Windows have BUG: If you Read or Write 64MB or more (probably min_failure_size = 64MB - 32KB + 1) from/to Network file, it returns ERROR_NO_SYSTEM_RESOURCES (Insufficient system resources exist to complete the requested service). Probably in some version of Windows there are problems with other sizes: for 32 MB (maybe also for 16 MB). And message can be "Network connection was lost"
 
   **Call shape [`File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7284):**
 
   ```lm2
-  archive\lzma_sdk\File_Construct(input_p)
+  archive.lzma_sdk\File_Construct(input_p)
   ```
 
   **C implementation:** [7zFile.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-40)
@@ -4601,12 +4601,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5806)
+- [`archive.File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5806)
 
   **Call shape [`File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5806):**
 
   ```lm2
-  archive\lzma_sdk\File_GetLength(input_p input_length)
+  archive.lzma_sdk\File_GetLength(input_p input_length)
   ```
 
   <a id="worked-capi_1c281f14de85fefe"></a>
@@ -4616,11 +4616,11 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   ```lm2
   ReadFileGetLength:
-      p :@archive\lzma_sdk\CSzFile
-      length :@archive\lzma_sdk\UInt64
-      return: archive\lzma_sdk\WRes
+      p :@archive.lzma_sdk\CSzFile
+      length :@archive.lzma_sdk\UInt64
+      return: archive.lzma_sdk\WRes
       run:
-          return: archive\lzma_sdk\File_GetLength(p length)
+          return: archive.lzma_sdk\File_GetLength(p length)
   ```
 
   Calling `run` yields a `WRes` value that another method of the same input type can receive.
@@ -4635,14 +4635,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\File_Read`](../../docs/core_catalog/bindings/archive.lm2#L5821)
+- [`archive.File_Read`](../../docs/core_catalog/bindings/archive.lm2#L5821)
 
   reads max(*size, remain file's size) bytes
 
   **Call shape [`File_Read`](../../docs/core_catalog/bindings/archive.lm2#L5821):**
 
   ```lm2
-  archive\lzma_sdk\File_Read(input_p input_data input_size)
+  archive.lzma_sdk\File_Read(input_p input_data input_size)
   ```
 
   **C implementation:** [7zFile.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-155)
@@ -4655,12 +4655,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L5794)
+- [`archive.File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L5794)
 
   **Call shape [`File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L5794):**
 
   ```lm2
-  archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
+  archive.lzma_sdk\File_Seek(input_p input_pos input_origin)
   ```
 
   **C implementation:** [7zFile.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-283)
@@ -4673,14 +4673,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\File_Write`](../../docs/core_catalog/bindings/archive.lm2#L5780)
+- [`archive.File_Write`](../../docs/core_catalog/bindings/archive.lm2#L5780)
 
   writes *size bytes
 
   **Call shape [`File_Write`](../../docs/core_catalog/bindings/archive.lm2#L5780):**
 
   ```lm2
-  archive\lzma_sdk\File_Write(input_p input_data input_size)
+  archive.lzma_sdk\File_Write(input_p input_data input_size)
   ```
 
   **C implementation:** [7zFile.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-221)
@@ -4693,12 +4693,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5759)
+- [`archive.InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5759)
 
   **Call shape [`InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5759):**
 
   ```lm2
-  archive\lzma_sdk\InFile_Open(input_p input_name)
+  archive.lzma_sdk\InFile_Open(input_p input_name)
   ```
 
   **C implementation:** [7zFile.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-86)
@@ -4711,12 +4711,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5833)
+- [`archive.InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5833)
 
   **Call shape [`InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5833):**
 
   ```lm2
-  archive\lzma_sdk\InFile_OpenW(input_p input_name)
+  archive.lzma_sdk\InFile_OpenW(input_p input_name)
   ```
 
   **C implementation:** [7zFile.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-111)
@@ -4729,12 +4729,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L4558)
+- [`archive.LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L4558)
 
   **Call shape [`LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L4558):**
 
   ```lm2
-  archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
+  archive.lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
   ```
 
   **C implementation:** [7zStream.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-67)
@@ -4747,12 +4747,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L4572)
+- [`archive.LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L4572)
 
   **Call shape [`LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L4572):**
 
   ```lm2
-  archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
+  archive.lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
   ```
 
   **C implementation:** [7zStream.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-91)
@@ -4765,14 +4765,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L4589)
+- [`archive.LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L4589)
 
   reads via ILookInStream::Read
 
   **Call shape [`LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L4589):**
 
   ```lm2
-  archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
+  archive.lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
   ```
 
   **C implementation:** [7zStream.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-77)
@@ -4785,12 +4785,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4543)
+- [`archive.LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4543)
 
   **Call shape [`LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4543):**
 
   ```lm2
-  archive\lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
+  archive.lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
   ```
 
   **C implementation:** [7zStream.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-61)
@@ -4803,12 +4803,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5765)
+- [`archive.OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5765)
 
   **Call shape [`OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5765):**
 
   ```lm2
-  archive\lzma_sdk\OutFile_Open(input_p input_name)
+  archive.lzma_sdk\OutFile_Open(input_p input_name)
   ```
 
   **C implementation:** [7zFile.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-88)
@@ -4821,12 +4821,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5839)
+- [`archive.OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5839)
 
   **Call shape [`OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5839):**
 
   ```lm2
-  archive\lzma_sdk\OutFile_OpenW(input_p input_name)
+  archive.lzma_sdk\OutFile_OpenW(input_p input_name)
   ```
 
   **C implementation:** [7zFile.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=en#line-112)
@@ -4839,14 +4839,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L4603)
+- [`archive.SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L4603)
 
   SRes SeqInStream_Read(ISeqInStreamPtr stream, void *buf, size_t size); SRes SeqInStream_Read2(ISeqInStreamPtr stream, void *buf, size_t size, SRes errorType);
 
   **Call shape [`SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L4603):**
 
   ```lm2
-  archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
+  archive.lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
   ```
 
   <details>
@@ -4883,14 +4883,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L4619)
+- [`archive.SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L4619)
 
   try to read as much as avail in stream and limited by (*processedSize)
 
   **Call shape [`SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L4619):**
 
   ```lm2
-  archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
+  archive.lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
   ```
 
   <details>
@@ -4911,14 +4911,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L12034)
+- [`archive.gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L12034)
 
   Return the error message for the last error which occurred on file. If errnum is not NULL, *errnum is set to zlib error number. If an error occurred in the file system and not in the compression library, *errnum is set to Z_ERRNO and the application may consult errno to get the exact error code. The error is reported by gzerror() as soon as it is detected, which may be before all of the data read prior to the error has been returned.
 
   **Call shape [`gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L12034):**
 
   ```lm2
-  archive\zlib\gzclearerr(input_file)
+  archive.zlib\gzclearerr(input_file)
   ```
 
   <details>
@@ -4946,14 +4946,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzclose`](../../docs/core_catalog/bindings/archive.lm2#L11974)
+- [`archive.gzclose`](../../docs/core_catalog/bindings/archive.lm2#L11974)
 
   Return true (1) if file is being copied directly while reading, or false (0) if file is a gzip stream being decompressed.
 
   **Call shape [`gzclose`](../../docs/core_catalog/bindings/archive.lm2#L11974):**
 
   ```lm2
-  archive\zlib\gzclose(input_file)
+  archive.zlib\gzclose(input_file)
   ```
 
   <details>
@@ -4993,14 +4993,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L11982)
+- [`archive.gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L11982)
 
   Flush all pending output for file, if necessary, close file and deallocate the (de)compression state. Note that once file is closed, you cannot call gzerror with file, since its structures have been deallocated. gzclose must not be called more than once on the same file, just as free must not be called more than once on the same allocation.
 
   **Call shape [`gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L11982):**
 
   ```lm2
-  archive\zlib\gzclose_r(input_file)
+  archive.zlib\gzclose_r(input_file)
   ```
 
   <details>
@@ -5024,14 +5024,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L11988)
+- [`archive.gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L11988)
 
   -- see zlib.h --
 
   **Call shape [`gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L11988):**
 
   ```lm2
-  archive\zlib\gzclose_w(input_file)
+  archive.zlib\gzclose_w(input_file)
   ```
 
   **C implementation:** [gzwrite.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-702)
@@ -5044,14 +5044,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzeof`](../../docs/core_catalog/bindings/archive.lm2#L12003)
+- [`archive.gzeof`](../../docs/core_catalog/bindings/archive.lm2#L12003)
 
   ZEXTERN z_off_t ZEXPORT gzoffset(gzFile file);
 
   **Call shape [`gzeof`](../../docs/core_catalog/bindings/archive.lm2#L12003):**
 
   ```lm2
-  archive\zlib\gzeof(input_file)
+  archive.zlib\gzeof(input_file)
   ```
 
   <details>
@@ -5077,14 +5077,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzflush`](../../docs/core_catalog/bindings/archive.lm2#L12121)
+- [`archive.gzflush`](../../docs/core_catalog/bindings/archive.lm2#L12121)
 
   Push c back onto the stream for file to be read as the first character on the next read. At least one character of push-back is always allowed. gzungetc() returns the character pushed, or -1 on failure. gzungetc() will fail if c is -1, and may fail if a character has been pushed but not read yet. If gzungetc is used immediately after gzopen or gzdopen, at least the output buffer size of pushed characters is allowed. (See gzbuffer above.) The pushed character will be discarded if the stream is repositioned with gzseek() or gzrewind().
 
   **Call shape [`gzflush`](../../docs/core_catalog/bindings/archive.lm2#L12121):**
 
   ```lm2
-  archive\zlib\gzflush(input_file input_flush)
+  archive.zlib\gzflush(input_file input_flush)
   ```
 
   <details>
@@ -5109,14 +5109,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L12010)
+- [`archive.gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L12010)
 
   Compress and write c, converted to an unsigned char, into file. gzputc returns the value that was written, or -1 in case of error.
 
   **Call shape [`gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L12010):**
 
   ```lm2
-  archive\zlib\gzgetc(input_file)
+  archive.zlib\gzgetc(input_file)
   ```
 
   <details>
@@ -5136,14 +5136,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L12016)
+- [`archive.gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L12016)
 
   backward compatibility
 
   **Call shape [`gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L12016):**
 
   ```lm2
-  archive\zlib\gzgetc_(input_file)
+  archive.zlib\gzgetc_(input_file)
   ```
 
   **C implementation:** [gzread.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-546)
@@ -5156,14 +5156,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzopen`](../../docs/core_catalog/bindings/archive.lm2#L11921)
+- [`archive.gzopen`](../../docs/core_catalog/bindings/archive.lm2#L11921)
 
   -- see zlib.h --
 
   **Call shape [`gzopen`](../../docs/core_catalog/bindings/archive.lm2#L11921):**
 
   ```lm2
-  archive\zlib\gzopen(input_arg1 input_arg2)
+  archive.zlib\gzopen(input_arg1 input_arg2)
   ```
 
   **C implementation:** [gzlib.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-293)
@@ -5176,14 +5176,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L11930)
+- [`archive.gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L11930)
 
   provide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or change the regular functions to 64 bits if _FILE_OFFSET_BITS is 64 (if both are true, the application gets the *64 functions, and the regular functions are changed to 64 bits) -- in case these are set on systems without large file support, _LFS64_LARGEFILE must also be true, except on native Windows, where 64-bit offsets are always available
 
   **Call shape [`gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L11930):**
 
   ```lm2
-  archive\zlib\gzopen64(input_arg1 input_arg2)
+  archive.zlib\gzopen64(input_arg1 input_arg2)
   ```
 
   <details>
@@ -5203,14 +5203,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L12058)
+- [`archive.gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L12058)
 
   -- see zlib.h --
 
   **Call shape [`gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L12058):**
 
   ```lm2
-  archive\zlib\gzopen_w(input_path input_mode)
+  archive.zlib\gzopen_w(input_path input_mode)
   ```
 
   **C implementation:** [gzlib.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-321)
@@ -5223,7 +5223,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzprintf`](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b87b4f410281082)
+- [`archive.gzprintf`](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b87b4f410281082)
 
   Compress and write nitems items of size size from buf to file, duplicating the interface of stdio's fwrite(), with size_t request and return types. If the library defines size_t, then z_size_t is identical to size_t. If not, then z_size_t is an unsigned integer type that can contain a pointer.
 
@@ -5254,14 +5254,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzputc`](../../docs/core_catalog/bindings/archive.lm2#L12105)
+- [`archive.gzputc`](../../docs/core_catalog/bindings/archive.lm2#L12105)
 
   Read and decompress bytes from file into buf, until len-1 characters are read, or until a newline character is read and transferred to buf, or an end-of-file condition is encountered. If any characters are read or if len is one, the string is terminated with a null character. If no characters are read due to an end-of-file or len is less than one, then the buffer is left untouched.
 
   **Call shape [`gzputc`](../../docs/core_catalog/bindings/archive.lm2#L12105):**
 
   ```lm2
-  archive\zlib\gzputc(input_file input_c)
+  archive.zlib\gzputc(input_file input_c)
   ```
 
   <details>
@@ -5290,14 +5290,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzputs`](../../docs/core_catalog/bindings/archive.lm2#L12074)
+- [`archive.gzputs`](../../docs/core_catalog/bindings/archive.lm2#L12074)
 
   Convert, format, compress, and write the arguments (...) to file under control of the string format, as in fprintf. gzprintf returns the number of uncompressed bytes actually written, or a negative zlib error code in case of error. The number of uncompressed bytes written is limited to 8191, or one less than the buffer size given to gzbuffer(). The caller should assure that this limit is not exceeded. If it is exceeded, then gzprintf() will return an error (0) with nothing written.
 
   **Call shape [`gzputs`](../../docs/core_catalog/bindings/archive.lm2#L12074):**
 
   ```lm2
-  archive\zlib\gzputs(input_file input_s)
+  archive.zlib\gzputs(input_file input_s)
   ```
 
   <details>
@@ -5329,14 +5329,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzread`](../../docs/core_catalog/bindings/archive.lm2#L12202)
+- [`archive.gzread`](../../docs/core_catalog/bindings/archive.lm2#L12202)
 
   Dynamically update the compression level and strategy for file. See the description of deflateInit2 for the meaning of these parameters. Previously provided data is flushed before applying the parameter changes.
 
   **Call shape [`gzread`](../../docs/core_catalog/bindings/archive.lm2#L12202):**
 
   ```lm2
-  archive\zlib\gzread(input_file input_buf input_len)
+  archive.zlib\gzread(input_file input_buf input_len)
   ```
 
   <details>
@@ -5360,14 +5360,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzseek`](../../docs/core_catalog/bindings/archive.lm2#L12250)
+- [`archive.gzseek`](../../docs/core_catalog/bindings/archive.lm2#L12250)
 
   -- see zlib.h --
 
   **Call shape [`gzseek`](../../docs/core_catalog/bindings/archive.lm2#L12250):**
 
   ```lm2
-  archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
+  archive.zlib\gzseek(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [gzlib.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-442)
@@ -5380,14 +5380,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L12235)
+- [`archive.gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L12235)
 
   -- see zlib.h --
 
   **Call shape [`gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L12235):**
 
   ```lm2
-  archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
+  archive.zlib\gzseek64(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [gzlib.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-372)
@@ -5400,14 +5400,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gztell`](../../docs/core_catalog/bindings/archive.lm2#L11963)
+- [`archive.gztell`](../../docs/core_catalog/bindings/archive.lm2#L11963)
 
   -- see zlib.h --
 
   **Call shape [`gztell`](../../docs/core_catalog/bindings/archive.lm2#L11963):**
 
   ```lm2
-  archive\zlib\gztell(input_arg1)
+  archive.zlib\gztell(input_arg1)
   ```
 
   **C implementation:** [gzlib.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-465)
@@ -5420,14 +5420,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gztell64`](../../docs/core_catalog/bindings/archive.lm2#L11947)
+- [`archive.gztell64`](../../docs/core_catalog/bindings/archive.lm2#L11947)
 
   -- see zlib.h --
 
   **Call shape [`gztell64`](../../docs/core_catalog/bindings/archive.lm2#L11947):**
 
   ```lm2
-  archive\zlib\gztell64(input_arg1)
+  archive.zlib\gztell64(input_arg1)
   ```
 
   **C implementation:** [gzlib.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-450)
@@ -5440,14 +5440,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L12220)
+- [`archive.gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L12220)
 
   Read and decompress up to nitems items of size size from file into buf, otherwise operating as gzread() does. This duplicates the interface of stdio's fread(), with size_t request and return types. If the library defines size_t, then z_size_t is identical to size_t. If not, then z_size_t is an unsigned integer type that can contain a pointer.
 
   **Call shape [`gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L12220):**
 
   ```lm2
-  archive\zlib\gzwrite(input_file input_buf input_len)
+  archive.zlib\gzwrite(input_file input_buf input_len)
   ```
 
   <details>
@@ -5487,14 +5487,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11475)
+- [`archive.zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11475)
 
   Same than zipOpenNewFileInZip4, except versionMadeBy : value for Version made by field flag : value for flag field (compression level info will be added)
 
   **Call shape [`zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11475):**
 
   ```lm2
-  archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)
+  archive.minizip\zipWriteInFileInZip(input_file input_buf input_len)
   ```
 
   **C implementation:** [zip.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1628)
@@ -5517,12 +5517,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 | `distances`, `num`, `lim`, `lookahead`, `offset`, `origin` | For a match finder, distances receives match lengths and distances, and num specifies positions to skip. In seek operations, offset and origin specify the stream position. |
 | `pImage`, `w`, `h`, `num_chans`, `pLen_out`, `flip` | The PNG helper takes pixels, width, height, channel count and row direction; pLen_out receives the encoded image length. |
 
-- [`archive\Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5527)
+- [`archive.Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5527)
 
   **Call shape [`Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5527):**
 
   ```lm2
-  archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
+  archive.lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
   ```
 
   Source: [LzFind.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-150) · [LMX adapter: archive.lm2:5519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5519)
@@ -5533,12 +5533,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5478)
+- [`archive.Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5478)
 
   **Call shape [`Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5478):**
 
   ```lm2
-  archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
+  archive.lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
   ```
 
   Source: [LzFind.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-153) · [LMX adapter: archive.lm2:5472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5472)
@@ -5549,12 +5549,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L5162)
+- [`archive.Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L5162)
 
   **Call shape [`Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L5162):**
 
   ```lm2
-  archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
+  archive.lzma_sdk\Buf_Create(input_p input_size input_alloc)
   ```
 
   **C implementation:** [7zBuf.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=en#line-14)
@@ -5567,12 +5567,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5148)
+- [`archive.Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5148)
 
   **Call shape [`Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5148):**
 
   ```lm2
-  archive\lzma_sdk\Buf_Free(input_p input_alloc)
+  archive.lzma_sdk\Buf_Free(input_p input_alloc)
   ```
 
   **C implementation:** [7zBuf.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=en#line-31)
@@ -5585,14 +5585,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L6788)
+- [`archive.Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L6788)
 
   7zBuf.c -- Byte Buffer 2017-04-03 : Igor Pavlov : Public domain
 
   **Call shape [`Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L6788):**
 
   ```lm2
-  archive\lzma_sdk\Buf_Init(input_p)
+  archive.lzma_sdk\Buf_Init(input_p)
   ```
 
   **C implementation:** [7zBuf.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=en#line-8)
@@ -5605,14 +5605,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6826)
+- [`archive.DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6826)
 
   7zBuf2.c -- Byte Buffer 2017-04-03 : Igor Pavlov : Public domain
 
   **Call shape [`DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6826):**
 
   ```lm2
-  archive\lzma_sdk\DynBuf_Construct(input_p)
+  archive.lzma_sdk\DynBuf_Construct(input_p)
   ```
 
   **C implementation:** [7zBuf2.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-10)
@@ -5625,12 +5625,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5173)
+- [`archive.DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5173)
 
   **Call shape [`DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5173):**
 
   ```lm2
-  archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
+  archive.lzma_sdk\DynBuf_Free(input_p input_alloc)
   ```
 
   **C implementation:** [7zBuf2.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-46)
@@ -5643,12 +5643,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L6831)
+- [`archive.DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L6831)
 
   **Call shape [`DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L6831):**
 
   ```lm2
-  archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
+  archive.lzma_sdk\DynBuf_SeekToBeg(input_p)
   ```
 
   **C implementation:** [7zBuf2.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-17)
@@ -5661,12 +5661,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L5189)
+- [`archive.DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L5189)
 
   **Call shape [`DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L5189):**
 
   ```lm2
-  archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
+  archive.lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
   ```
 
   **C implementation:** [7zBuf2.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=en#line-22)
@@ -5679,12 +5679,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5534)
+- [`archive.Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5534)
 
   **Call shape [`Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5534):**
 
   ```lm2
-  archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
+  archive.lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
   ```
 
   Source: [LzFind.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-151) · [LMX adapter: archive.lm2:5519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5519)
@@ -5695,12 +5695,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5484)
+- [`archive.Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5484)
 
   **Call shape [`Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5484):**
 
   ```lm2
-  archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
+  archive.lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
   ```
 
   Source: [LzFind.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=en#line-154) · [LMX adapter: archive.lm2:5472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5472)
@@ -5711,7 +5711,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1900)
+- [`archive.LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1900)
 
   Read lz4file content to buffer. `lz4f` must use LZ4_readOpen to set first. `buf` read data buffer. `size` read data buffer size.
 
@@ -5722,7 +5722,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1900):**
 
   ```lm2
-  archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
+  archive.lz4\LZ4F_read(input_lz4fRead input_buf input_size)
   ```
 
   **C implementation:** [lz4file.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-292)
@@ -5735,14 +5735,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2778)
+- [`archive.LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2778)
 
   Close lz4file handle. `lz4f` must use LZ4_readOpen to set first.
 
   **Call shape [`LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2778):**
 
   ```lm2
-  archive\lz4\LZ4F_readClose(input_lz4fRead)
+  archive.lz4\LZ4F_readClose(input_lz4fRead)
   ```
 
   **C implementation:** [lz4file.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-448)
@@ -5755,7 +5755,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2515)
+- [`archive.LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2515)
 
   Opens an LZ4 file for reading. Note that the FILE* handle `fp` must be opened in binary mode.
 
@@ -5765,7 +5765,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2515):**
 
   ```lm2
-  archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
+  archive.lz4\LZ4F_readOpen(input_lz4fRead input_fp)
   ```
 
   <details>
@@ -5785,14 +5785,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2532)
+- [`archive.LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2532)
 
   v1.11.0+ Same as LZ4F_readOpen(), with all allocations performed by @customMem : the handle, its buffers, and its decompression context, up to LZ4F_readClose().
 
   **Call shape [`LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2532):**
 
   ```lm2
-  archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
+  archive.lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
   ```
 
   **C implementation:** [lz4file.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-180)
@@ -5805,7 +5805,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1881)
+- [`archive.LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1881)
 
   v1.11.0+ Moves the reading position within decoded data, like fseek(). : SEEK_SET (from the beginning) or SEEK_CUR (from current position). SEEK_END is not supported. Seeking forward decodes and discards data up to the requested position. Seeking backward requires the FILE* to be seekable : decoding restarts from the closest preceding resume point, recorded automatically while reading : frame starts, and block starts within frames using independent blocks. Within frames using linked blocks, decoding restarts from the frame start : prefer independent blocks for files meant for random access.
 
@@ -5815,7 +5815,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1881):**
 
   ```lm2
-  archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
+  archive.lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
   ```
 
   **C implementation:** [lz4file.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-397)
@@ -5828,7 +5828,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L2889)
+- [`archive.LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L2889)
 
   v1.11.0+
 
@@ -5837,7 +5837,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L2889):**
 
   ```lm2
-  archive\lz4\LZ4F_tell(input_lz4fRead)
+  archive.lz4\LZ4F_tell(input_lz4fRead)
   ```
 
   <a id="worked-capi_c34335bc4eeab175"></a>
@@ -5846,7 +5846,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   Compare the result of `LZ4F_tell` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :ulonglong archive\lz4\LZ4F_tell(lz4fRead)
+  observed :ulonglong archive.lz4\LZ4F_tell(lz4fRead)
   matches :int (observed = expected)
   ```
 
@@ -5862,14 +5862,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2201)
+- [`archive.LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2201)
 
   Write buffer to lz4file. `lz4f` must use LZ4F_writeOpen to set first. `buf` write data buffer. `size` write data buffer size.
 
   **Call shape [`LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2201):**
 
   ```lm2
-  archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
+  archive.lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
   ```
 
   **C implementation:** [lz4file.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-558)
@@ -5882,7 +5882,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2833)
+- [`archive.LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2833)
 
   Close lz4file handle. `lz4f` must use LZ4F_writeOpen to set first.
 
@@ -5893,7 +5893,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2833):**
 
   ```lm2
-  archive\lz4\LZ4F_writeClose(input_lz4fWrite)
+  archive.lz4\LZ4F_writeClose(input_lz4fWrite)
   ```
 
   **C implementation:** [lz4file.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-593)
@@ -5906,7 +5906,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2551)
+- [`archive.LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2551)
 
   Opens an LZ4 file for writing. Note that the FILE* handle `fp` must be opened in write binary mode.
 
@@ -5916,7 +5916,7 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   **Call shape [`LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2551):**
 
   ```lm2
-  archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
+  archive.lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
   ```
 
   <details>
@@ -5936,14 +5936,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2571)
+- [`archive.LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2571)
 
   v1.11.0+ Same as LZ4F_writeOpen(), with all allocations performed by @customMem : the handle, its buffer, and its compression context, up to LZ4F_writeClose().
 
   **Call shape [`LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2571):**
 
   ```lm2
-  archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
+  archive.lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
   ```
 
   **C implementation:** [lz4file.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-497)
@@ -5956,12 +5956,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5201)
+- [`archive.LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5201)
 
   **Call shape [`LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5201):**
 
   ```lm2
-  archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
+  archive.lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
   ```
 
   **C implementation:** [7zStream.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-167)
@@ -5974,14 +5974,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L5622)
+- [`archive.Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L5622)
 
   void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
 
   **Call shape [`Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L5622):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
+  archive.lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
   ```
 
   Source: [Ppmd7.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-176) · [LMX adapter: archive.lm2:5614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5614) · [Ppmd7.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-177) · [LMX adapter: archive.lm2:5614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-5614)
@@ -5992,12 +5992,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7177)
+- [`archive.Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7177)
 
   **Call shape [`Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7177):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
+  archive.lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
   ```
 
   Source: [Ppmd7.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-175) · [LMX adapter: archive.lm2:7151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7151)
@@ -6008,12 +6008,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7182)
+- [`archive.Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7182)
 
   **Call shape [`Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7182):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
+  archive.lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
   ```
 
   Source: [Ppmd7.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=en#line-174) · [LMX adapter: archive.lm2:7151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-7151)
@@ -6024,12 +6024,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7210)
+- [`archive.SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7210)
 
   **Call shape [`SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7210):**
 
   ```lm2
-  archive\lzma_sdk\SecToLook_CreateVTable(input_p)
+  archive.lzma_sdk\SecToLook_CreateVTable(input_p)
   ```
 
   **C implementation:** [7zStream.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-185)
@@ -6042,12 +6042,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7219)
+- [`archive.SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7219)
 
   **Call shape [`SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7219):**
 
   ```lm2
-  archive\lzma_sdk\SecToRead_CreateVTable(input_p)
+  archive.lzma_sdk\SecToRead_CreateVTable(input_p)
   ```
 
   **C implementation:** [7zStream.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-196)
@@ -6060,14 +6060,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L4677)
+- [`archive.SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L4677)
 
   7zAlloc.h -- Allocation functions 2023-03-04 : Igor Pavlov : Public domain
 
   **Call shape [`SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L4677):**
 
   ```lm2
-  archive\lzma_sdk\SzAlloc(input_p input_size)
+  archive.lzma_sdk\SzAlloc(input_p input_size)
   ```
 
   **C implementation:** [7zAlloc.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=en#line-38)
@@ -6080,12 +6080,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L4665)
+- [`archive.SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L4665)
 
   **Call shape [`SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L4665):**
 
   ```lm2
-  archive\lzma_sdk\SzAllocTemp(input_p input_size)
+  archive.lzma_sdk\SzAllocTemp(input_p input_size)
   ```
 
   **C implementation:** [7zAlloc.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=en#line-59)
@@ -6098,12 +6098,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SzFree`](../../docs/core_catalog/bindings/archive.lm2#L4647)
+- [`archive.SzFree`](../../docs/core_catalog/bindings/archive.lm2#L4647)
 
   **Call shape [`SzFree`](../../docs/core_catalog/bindings/archive.lm2#L4647):**
 
   ```lm2
-  archive\lzma_sdk\SzFree(input_p input_address)
+  archive.lzma_sdk\SzFree(input_p input_address)
   ```
 
   **C implementation:** [7zAlloc.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=en#line-49)
@@ -6116,12 +6116,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L4653)
+- [`archive.SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L4653)
 
   **Call shape [`SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L4653):**
 
   ```lm2
-  archive\lzma_sdk\SzFreeTemp(input_p input_address)
+  archive.lzma_sdk\SzFreeTemp(input_p input_address)
   ```
 
   **C implementation:** [7zAlloc.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=en#line-75)
@@ -6134,12 +6134,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L5851)
+- [`archive.SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L5851)
 
   **Call shape [`SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L5851):**
 
   ```lm2
-  archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
+  archive.lzma_sdk\SzGetNextFolderItem(input_f input_sd)
   ```
 
   **C implementation:** [7zArcIn.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-424)
@@ -6152,12 +6152,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11499)
+- [`archive.fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11499)
 
   **Call shape [`fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11499):**
 
   ```lm2
-  archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
+  archive.minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
   ```
 
   **C implementation:** [ioapi.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-222)
@@ -6170,12 +6170,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11509)
+- [`archive.fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11509)
 
   **Call shape [`fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11509):**
 
   ```lm2
-  archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
+  archive.minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
   ```
 
   **C implementation:** [ioapi.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-211)
@@ -6188,12 +6188,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L10878)
+- [`archive.fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L10878)
 
   **Call shape [`fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L10878):**
 
   ```lm2
-  archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
+  archive.minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
   ```
 
   **C implementation:** [ioapi.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-66)
@@ -6206,14 +6206,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L8308)
+- [`archive.tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L8308)
 
   strategy may be either MZ_DEFAULT_STRATEGY, MZ_FILTERED, MZ_HUFFMAN_ONLY, MZ_RLE, or MZ_FIXED
 
   **Call shape [`tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L8308):**
 
   ```lm2
-  archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
+  archive.miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
   ```
 
   <details>
@@ -6233,12 +6233,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8427)
+- [`archive.tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8427)
 
   **Call shape [`tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8427):**
 
   ```lm2
-  archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
+  archive.miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
   ```
 
   **C implementation:** [miniz_tdef.c:1573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1573)
@@ -6251,14 +6251,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L8449)
+- [`archive.tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L8449)
 
   The caller must mz_free() the returned heap block (which will typically be larger than *pLen_out) when it's no longer needed.
 
   **Call shape [`tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L8449):**
 
   ```lm2
-  archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
+  archive.miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
   ```
 
   <details>
@@ -6280,14 +6280,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
-- [`archive\zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L11181)
+- [`archive.zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L11181)
 
   Return 0 if name is not in the central directory so far, 1 if it is, -1 if the central directory is invalid, -2 if out of memory, or ZIP_PARAMERROR if file is NULL.
 
   **Call shape [`zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L11181):**
 
   ```lm2
-  archive\minizip\zipAlreadyThere(input_file input_name)
+  archive.minizip\zipAlreadyThere(input_file input_name)
   ```
 
   **C implementation:** [zip.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-470)
@@ -6300,14 +6300,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipClose`](../../docs/core_catalog/bindings/archive.lm2#L11168)
+- [`archive.zipClose`](../../docs/core_catalog/bindings/archive.lm2#L11168)
 
   Close the current file in the zipfile, for file opened with parameter raw=1 in zipOpenNewFileInZip2 uncompressed_size and crc32 are value for the uncompressed size
 
   **Call shape [`zipClose`](../../docs/core_catalog/bindings/archive.lm2#L11168):**
 
   ```lm2
-  archive\minizip\zipClose(input_file input_global_comment)
+  archive.minizip\zipClose(input_file input_global_comment)
   ```
 
   **C implementation:** [zip.c:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-2107)
@@ -6320,14 +6320,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11606)
+- [`archive.zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11606)
 
   Write data in the zipfile
 
   **Call shape [`zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11606):**
 
   ```lm2
-  archive\minizip\zipCloseFileInZip(input_file)
+  archive.minizip\zipCloseFileInZip(input_file)
   ```
 
   **C implementation:** [zip.c:1979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1979)
@@ -6340,14 +6340,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L11489)
+- [`archive.zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L11489)
 
   Close the current file in the zipfile
 
   **Call shape [`zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L11489):**
 
   ```lm2
-  archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
+  archive.minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
   ```
 
   **C implementation:** [zip.c:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1729)
@@ -6360,12 +6360,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11154)
+- [`archive.zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11154)
 
   **Call shape [`zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11154):**
 
   ```lm2
-  archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
+  archive.minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
   ```
 
   **C implementation:** [zip.c:1733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1733)
@@ -6378,12 +6378,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L10698)
+- [`archive.zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L10698)
 
   **Call shape [`zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L10698):**
 
   ```lm2
-  archive\minizip\zipOpen(input_pathname input_append)
+  archive.minizip\zipOpen(input_pathname input_append)
   ```
 
   **C implementation:** [zip.c:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1131)
@@ -6396,14 +6396,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10719)
+- [`archive.zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10719)
 
   Note : there is no delete function into a zipfile. If you want delete file into a zipfile, you must open a zipfile, and create another Of course, you can use RAW reading and writing to copy the file you did not want delete
 
   **Call shape [`zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10719):**
 
   ```lm2
-  archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
+  archive.minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
   ```
 
   **C implementation:** [zip.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1104)
@@ -6416,12 +6416,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10788)
+- [`archive.zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10788)
 
   **Call shape [`zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10788):**
 
   ```lm2
-  archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
+  archive.minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
   ```
 
   **C implementation:** [zip.c:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1115)
@@ -6434,12 +6434,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L10768)
+- [`archive.zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L10768)
 
   **Call shape [`zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L10768):**
 
   ```lm2
-  archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
+  archive.minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
   ```
 
   **C implementation:** [zip.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1030)
@@ -6452,12 +6452,12 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10748)
+- [`archive.zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10748)
 
   **Call shape [`zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10748):**
 
   ```lm2
-  archive\minizip\zipOpen64(input_pathname input_append)
+  archive.minizip\zipOpen64(input_pathname input_append)
   ```
 
   **C implementation:** [zip.c:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1135)
@@ -6470,14 +6470,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
-- [`archive\zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L10818)
+- [`archive.zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L10818)
 
   Close the zipfile
 
   **Call shape [`zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L10818):**
 
   ```lm2
-  archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
+  archive.minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
   ```
 
   **C implementation:** [zip.c:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-2177)

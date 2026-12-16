@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/numeric_extra_libbf.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\real](../bindings/number.lm2#L15790).
+Адаптеры: [number.real](../bindings/number.lm2#L15790).
 
 Версия: `2025-06-03`.
 Записей: **162**; кандидатов вызова: **151**; scalar prototypes: **5**.
 
-Пакеты: `number\real`.
+Пакеты: `number.real`.
 CMake: `LMX::libbf`, `LMX::real`.
 
 | Категория | Записи |

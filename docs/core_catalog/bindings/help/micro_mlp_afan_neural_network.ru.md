@@ -12,7 +12,7 @@ PredictionLoss:
     return: double
     run:
         double: prediction := 3.0, target := 1.0
-        return: ml\afan_neural_network\compute_error(prediction target)
+        return: ml.afan_neural_network\compute_error(prediction target)
 ```
 
 Разность равна 2, а половина её квадрата тоже равна 2. При совпадении прогноза с целью результат был бы нулевым.
@@ -56,7 +56,7 @@ double activation_function ( double x , ActivationFunction func )
 **Форма вызова [`activation_function`](../ml.lm2#L72):**
 
 ```lm2
-ml\afan_neural_network\activation_function(input_x input_func)
+ml.afan_neural_network\activation_function(input_x input_func)
 ```
 
 **Реализация C:** [neural_network.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-65)
@@ -87,7 +87,7 @@ double activation_function_derivative ( double x , ActivationFunction func )
 **Форма вызова [`activation_function_derivative`](../ml.lm2#L78):**
 
 ```lm2
-ml\afan_neural_network\activation_function_derivative(input_x input_func)
+ml.afan_neural_network\activation_function_derivative(input_x input_func)
 ```
 
 **Реализация C:** [neural_network.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-82)
@@ -117,7 +117,7 @@ void backward_propagation ( NeuralNetwork * network , double * expected_output ,
 **Форма вызова [`backward_propagation`](../ml.lm2#L160):**
 
 ```lm2
-ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
+ml.afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
 ```
 
 **Реализация C:** [neural_network.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-160)
@@ -148,7 +148,7 @@ double compute_error ( double output , double expected_output )
 **Пример LMX:**
 
 ```lm2
-ml\afan_neural_network\compute_error(3.0 1.0)
+ml.afan_neural_network\compute_error(3.0 1.0)
 ```
 
 Ожидаемый результат — `2.0`.
@@ -156,7 +156,7 @@ ml\afan_neural_network\compute_error(3.0 1.0)
 **Форма вызова [`compute_error`](../ml.lm2#L60):**
 
 ```lm2
-ml\afan_neural_network\compute_error(input_output input_expected_output)
+ml.afan_neural_network\compute_error(input_output input_expected_output)
 ```
 
 **Реализация C:** [neural_network.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-141)
@@ -189,7 +189,7 @@ double compute_loss ( double * output , double * expected_output , int length , 
 **Форма вызова [`compute_loss`](../ml.lm2#L175):**
 
 ```lm2
-ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
+ml.afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
 ```
 
 **Реализация C:** [neural_network.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-99)
@@ -221,7 +221,7 @@ double compute_loss_derivative ( double output , double expected_output , LossFu
 **Форма вызова [`compute_loss_derivative`](../ml.lm2#L91):**
 
 ```lm2
-ml\afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
+ml.afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
 ```
 
 <a id="worked-capi_abaccd0c59cda47f"></a>
@@ -231,7 +231,7 @@ ml\afan_neural_network\compute_loss_derivative(input_output input_expected_outpu
 
 ```lm2
 double:
-    observed := ml\afan_neural_network\compute_loss_derivative(output expected_output loss_function)
+    observed := ml.afan_neural_network\compute_loss_derivative(output expected_output loss_function)
     difference := observed - reference
 ```
 
@@ -269,7 +269,7 @@ NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer 
 **Форма вызова [`create_network`](../ml.lm2#L108):**
 
 ```lm2
-ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
+ml.afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
 ```
 
 **Реализация C:** [neural_network.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-7)
@@ -298,7 +298,7 @@ void forward_propagation ( NeuralNetwork * network , const double * input )
 **Форма вызова [`forward_propagation`](../ml.lm2#L132):**
 
 ```lm2
-ml\afan_neural_network\forward_propagation(input_network input_input)
+ml.afan_neural_network\forward_propagation(input_network input_input)
 ```
 
 **Реализация C:** [neural_network.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-145)
@@ -321,13 +321,13 @@ LinearNeuron:
     run:
         sizes :[2]int [1, 1]
         input :[1]double [3]
-        net :@ml\afan_neural_network\NeuralNetwork ml\create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
+        net :@ml.afan_neural_network\NeuralNetwork ml.create_network(2 @sizes[0] AfanNeuralNetworkNative\linearActivation() AfanNeuralNetworkNative\meanSquaredError())
         Standard\assert(net != 0)
         net\layers[1]\neurons[0]\weights[0] := 2
         net\layers[1]\neurons[0]\bias := 1
-        ml\forward_propagation(net @input[0])
+        ml.forward_propagation(net @input[0])
         Standard\assert(net\layers[1]\neurons[0]\output = 7)
-        ml\free_network(net)
+        ml.free_network(net)
         Standard\puts("linear neuron: 2 * 3 + 1 = 7")
         return: 0
 ```
@@ -355,7 +355,7 @@ void free_network ( NeuralNetwork * network )
 **Форма вызова [`free_network`](../ml.lm2#L185):**
 
 ```lm2
-ml\afan_neural_network\free_network(input_network)
+ml.afan_neural_network\free_network(input_network)
 ```
 
 **Реализация C:** [neural_network.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-188)
@@ -385,7 +385,7 @@ void initialize_weights ( NeuralNetwork * network , double min , double max )
 **Форма вызова [`initialize_weights`](../ml.lm2#L146):**
 
 ```lm2
-ml\afan_neural_network\initialize_weights(input_network input_min input_max)
+ml.afan_neural_network\initialize_weights(input_network input_min input_max)
 ```
 
 **Реализация C:** [neural_network.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-47)
@@ -415,7 +415,7 @@ NeuralNetwork * load_network ( const char * filename )
 **Форма вызова [`load_network`](../ml.lm2#L49):**
 
 ```lm2
-ml\afan_neural_network\load_network(input_filename)
+ml.afan_neural_network\load_network(input_filename)
 ```
 
 <a id="worked-capi_6dd628d2b2abb103"></a>
@@ -424,7 +424,7 @@ ml\afan_neural_network\load_network(input_filename)
 Сохраним адрес, возвращённый `load_network`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@ml\afan_neural_network\NeuralNetwork ml\afan_neural_network\load_network(filename)
+address :@ml.afan_neural_network\NeuralNetwork ml.afan_neural_network\load_network(filename)
 hasAddress :int (address != 0)
 ```
 
@@ -456,7 +456,7 @@ void save_network ( NeuralNetwork * network , const char * filename )
 **Форма вызова [`save_network`](../ml.lm2#L120):**
 
 ```lm2
-ml\afan_neural_network\save_network(input_network input_filename)
+ml.afan_neural_network\save_network(input_network input_filename)
 ```
 
 **Реализация C:** [neural_network.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-201)

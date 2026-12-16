@@ -47,14 +47,14 @@ C99SignatureData_graphics_nanojpeg:
 
 C99Signatures_graphics_nanojpeg:
     Facades:
-        njDecode :: image\nanojpeg\case\mixed_const_void_ptr_const_int\jpeg_size_to_nj_result_t
-        njDone :: image\nanojpeg\case\none\empty_to_void
-        njGetHeight :: image\nanojpeg\case\none\empty_to_int
-        njGetImage :: image\nanojpeg\case\none\empty_to_ref_uchar
-        njGetImageSize :: image\nanojpeg\case\none\empty_to_int
-        njGetWidth :: image\nanojpeg\case\none\empty_to_int
-        njInit :: image\nanojpeg\case\none\empty_to_void
-        njIsColor :: image\nanojpeg\case\none\empty_to_int
+        njDecode :: image.nanojpeg\case\mixed_const_void_ptr_const_int\jpeg_size_to_nj_result_t
+        njDone :: image.nanojpeg\case\none\empty_to_void
+        njGetHeight :: image.nanojpeg\case\none\empty_to_int
+        njGetImage :: image.nanojpeg\case\none\empty_to_ref_uchar
+        njGetImageSize :: image.nanojpeg\case\none\empty_to_int
+        njGetWidth :: image.nanojpeg\case\none\empty_to_int
+        njInit :: image.nanojpeg\case\none\empty_to_void
+        njIsColor :: image.nanojpeg\case\none\empty_to_int
     Native:
         main :: C99SignatureData_graphics_nanojpeg\d_2fae58abd04ecb70c948
         njAllocMem_be3efb01af4e97c2 :: C99SignatureData_graphics_nanojpeg\d_4d778fb444b407460e54
@@ -62,7 +62,7 @@ C99Signatures_graphics_nanojpeg:
         njClip :: C99SignatureData_graphics_nanojpeg\d_3f5d62c04633d99d448d
         njColIDCT :: C99SignatureData_graphics_nanojpeg\d_0558bb100347c8696b08
         njConvert :: C99SignatureData_graphics_nanojpeg\d_08896be2c6da41363a8c
-        njDecode :: image\nanojpeg\case\mixed_const_void_ptr_const_int\jpeg_size_to_nj_result_t
+        njDecode :: image.nanojpeg\case\mixed_const_void_ptr_const_int\jpeg_size_to_nj_result_t
         njDecode16 :: C99SignatureData_graphics_nanojpeg\d_21dc08dc69c7643c9460
         njDecodeBlock :: C99SignatureData_graphics_nanojpeg\d_28ed5a2493034901fb2b
         njDecodeDHT :: C99SignatureData_graphics_nanojpeg\d_08896be2c6da41363a8c
@@ -71,16 +71,16 @@ C99Signatures_graphics_nanojpeg:
         njDecodeLength :: C99SignatureData_graphics_nanojpeg\d_bb5bb1b3a77487eecdeb
         njDecodeSOF :: C99SignatureData_graphics_nanojpeg\d_08896be2c6da41363a8c
         njDecodeScan :: C99SignatureData_graphics_nanojpeg\d_08896be2c6da41363a8c
-        njDone :: image\nanojpeg\case\none\empty_to_void
+        njDone :: image.nanojpeg\case\none\empty_to_void
         njFreeMem_cd28f2fff051b3fd :: C99SignatureData_graphics_nanojpeg\d_654a6282e629fed178df
         njGetBits :: C99SignatureData_graphics_nanojpeg\d_9bc7d7620536b19716ee
-        njGetHeight :: image\nanojpeg\case\none\empty_to_int
-        njGetImage :: image\nanojpeg\case\none\empty_to_ref_uchar
-        njGetImageSize :: image\nanojpeg\case\none\empty_to_int
+        njGetHeight :: image.nanojpeg\case\none\empty_to_int
+        njGetImage :: image.nanojpeg\case\none\empty_to_ref_uchar
+        njGetImageSize :: image.nanojpeg\case\none\empty_to_int
         njGetVLC :: C99SignatureData_graphics_nanojpeg\d_ae1dcf48f00993a0598b
-        njGetWidth :: image\nanojpeg\case\none\empty_to_int
-        njInit :: image\nanojpeg\case\none\empty_to_void
-        njIsColor :: image\nanojpeg\case\none\empty_to_int
+        njGetWidth :: image.nanojpeg\case\none\empty_to_int
+        njInit :: image.nanojpeg\case\none\empty_to_void
+        njIsColor :: image.nanojpeg\case\none\empty_to_int
         njRowIDCT :: C99SignatureData_graphics_nanojpeg\d_3ad603355ae5c2423751
         njShowBits :: C99SignatureData_graphics_nanojpeg\d_2de06b190e87f17b468e
         njSkip :: C99SignatureData_graphics_nanojpeg\d_e69e95fe0d7537dbde72

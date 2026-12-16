@@ -32,14 +32,14 @@
 | `col1`, `col2`, `row1`, `row2` | Индексы переставляемых столбцов или строк, начиная с нуля. |
 | `r`, `c` | В `rmc` — входные векторы строки и столбца: возвращается скаляр `r × m × c`. |
 
-- [`math\linear\mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L11713)
+- [`math.linear\mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L11713)
 
   Скопируйте mat2 (mat) в mat2 (dest).
 
   **Форма вызова [`glm_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L11713):**
 
   ```lm2
-  math\linear\cglm\mat2_copy(input_mat input_dest)
+  math.linear\cglm\mat2_copy(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat2.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-82) · [LMX adapter: math.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11689)
@@ -52,7 +52,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_det`](../../docs/core_catalog/bindings/math.lm2#L11642)
+- [`math.linear\mat2_det`](../../docs/core_catalog/bindings/math.lm2#L11642)
 
   Возвращает определитель mat2.
 
@@ -61,7 +61,7 @@
   **Форма вызова [`glm_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L11642):**
 
   ```lm2
-  math\linear\cglm\mat2_det(input_m)
+  math.linear\cglm\mat2_det(input_m)
   ```
 
   <a id="worked-capi_fc312f325503e453"></a>
@@ -70,7 +70,7 @@
   Измерим отклонение результата `mat2_det` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\mat2_det(m), difference := observed - reference
+  float: observed := math.linear\cglm\mat2_det(m), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -85,7 +85,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L11673)
+- [`math.linear\mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L11673)
 
   Скопируйте идентификатор mat2 в mat2 (m) или сделайте mat2 (m) идентификатором.
 
@@ -101,7 +101,7 @@
   **Форма вызова [`glm_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L11673):**
 
   ```lm2
-  math\linear\cglm\mat2_identity(input_m)
+  math.linear\cglm\mat2_identity(input_m)
   ```
 
   <details>
@@ -121,14 +121,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15393)
+- [`math.linear\mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15393)
 
   Учитывая array mat2 (матов), сделайте каждую матрицу единичной матрицей.
 
   **Форма вызова [`glm_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15393):**
 
   ```lm2
-  math\linear\cglm\mat2_identity_array(input_mats input_count)
+  math.linear\cglm\mat2_identity_array(input_mats input_count)
   ```
 
   **Реализация в заголовке:** [mat2.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-117) · [LMX adapter: math.lm2:15380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15380)
@@ -141,14 +141,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L11720)
+- [`math.linear\mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L11720)
 
   Инвертируйте mat2 (mat) и сохраните в mat2 (dest).
 
   **Форма вызова [`glm_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L11720):**
 
   ```lm2
-  math\linear\cglm\mat2_inv(input_mat input_dest)
+  math.linear\cglm\mat2_inv(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat2.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-255) · [LMX adapter: math.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11689)
@@ -161,14 +161,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_make`](../../docs/core_catalog/bindings/math.lm2#L12818)
+- [`math.linear\mat2_make`](../../docs/core_catalog/bindings/math.lm2#L12818)
 
   Создайте mat2 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L12818):**
 
   ```lm2
-  math\linear\cglm\mat2_make(input_src input_dest)
+  math.linear\cglm\mat2_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-67) · [LMX adapter: math.lm2:12805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12805)
@@ -181,7 +181,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11621)
+- [`math.linear\mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11621)
 
   Умножьте mat2 (m1) на mat2 (m2) и сохраните в mat2 (dest).
 
@@ -195,7 +195,7 @@
   **Форма вызова [`glm_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11621):**
 
   ```lm2
-  math\linear\cglm\mat2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat2_mul(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -215,14 +215,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15413)
+- [`math.linear\mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15413)
 
   Умножьте mat2 (m) на vec2 (v) и сохраните в vec2 (dest).
 
   **Форма вызова [`glm_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15413):**
 
   ```lm2
-  math\linear\cglm\mat2_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat2_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat2.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-183) · [LMX adapter: math.lm2:15398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15398)
@@ -235,12 +235,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_print`](../../docs/core_catalog/bindings/math.lm2#L15318)
+- [`math.linear\mat2_print`](../../docs/core_catalog/bindings/math.lm2#L15318)
 
   **Форма вызова [`glm_mat2_print`](../../docs/core_catalog/bindings/math.lm2#L15318):**
 
   ```lm2
-  math\linear\cglm\mat2_print(input_matrix input_ostream)
+  math.linear\cglm\mat2_print(input_matrix input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-205) · [LMX adapter: math.lm2:15312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15312)
@@ -253,7 +253,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L19713)
+- [`math.linear\mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L19713)
 
   Помощник для R (вектор-строка) * M (матрица) * C (вектор-столбец)
 
@@ -262,7 +262,7 @@
   **Форма вызова [`glm_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L19713):**
 
   ```lm2
-  math\linear\cglm\mat2_rmc(input_r input_m input_c)
+  math.linear\cglm\mat2_rmc(input_r input_m input_c)
   ```
 
   <details>
@@ -284,14 +284,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15336)
+- [`math.linear\mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15336)
 
   Умножьте mat2 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15336):**
 
   ```lm2
-  math\linear\cglm\mat2_scale(input_m input_s)
+  math.linear\cglm\mat2_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat2.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-231) · [LMX adapter: math.lm2:15323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15323)
@@ -304,14 +304,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15356)
+- [`math.linear\mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15356)
 
   Поменяйте местами два столбца в mat2 (mat) и сохраните в той же матрице.
 
   **Форма вызова [`glm_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15356):**
 
   ```lm2
-  math\linear\cglm\mat2_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация в заголовке:** [mat2.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-277) · [LMX adapter: math.lm2:15341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15341)
@@ -324,14 +324,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15375)
+- [`math.linear\mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15375)
 
   Поменяйте местами две строки в mat2 (mat) и сохраните в той же матрице.
 
   **Форма вызова [`glm_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15375):**
 
   ```lm2
-  math\linear\cglm\mat2_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация в заголовке:** [mat2.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-299) · [LMX adapter: math.lm2:15360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15360)
@@ -344,7 +344,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L11649)
+- [`math.linear\mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L11649)
 
   Возвращает трассировку матрицы. Что такое:
 
@@ -353,7 +353,7 @@
   **Форма вызова [`glm_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L11649):**
 
   ```lm2
-  math\linear\cglm\mat2_trace(input_m)
+  math.linear\cglm\mat2_trace(input_m)
   ```
 
   <details>
@@ -373,14 +373,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11679)
+- [`math.linear\mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11679)
 
   Транспонируйте mat2 (m) и сохраните результат в той же матрице.
 
   **Форма вызова [`glm_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11679):**
 
   ```lm2
-  math\linear\cglm\mat2_transpose(input_m)
+  math.linear\cglm\mat2_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat2.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-216) · [LMX adapter: math.lm2:11653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11653)
@@ -393,14 +393,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11727)
+- [`math.linear\mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11727)
 
   Транспонируйте mat2 (mat) и сохраните в mat2 (dest).
 
   **Форма вызова [`glm_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11727):**
 
   ```lm2
-  math\linear\cglm\mat2_transpose_to(input_mat input_dest)
+  math.linear\cglm\mat2_transpose_to(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat2.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-196) · [LMX adapter: math.lm2:11689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11689)
@@ -413,14 +413,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L11685)
+- [`math.linear\mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L11685)
 
   Обнулите mat2 (м).
 
   **Форма вызова [`glm_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L11685):**
 
   ```lm2
-  math\linear\cglm\mat2_zero(input_m)
+  math.linear\cglm\mat2_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat2.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2.h&lang=ru#line-133) · [LMX adapter: math.lm2:11653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11653)
@@ -433,12 +433,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L11694)
+- [`math.linear\glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L11694)
 
   **Форма вызова [`glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L11694):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_copy(input_mat input_dest)
+  math.linear\cglm\glmc_mat2_copy(input_mat input_dest)
   ```
 
   **Реализация C:** [mat2.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-19)
@@ -451,12 +451,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L11630)
+- [`math.linear\glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L11630)
 
   **Форма вызова [`glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L11630):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_det(input_m)
+  math.linear\cglm\glmc_mat2_det(input_m)
   ```
 
   **Реализация C:** [mat2.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-91)
@@ -469,12 +469,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L11657)
+- [`math.linear\glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L11657)
 
   **Форма вызова [`glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L11657):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_identity(input_m)
+  math.linear\cglm\glmc_mat2_identity(input_m)
   ```
 
   **Реализация C:** [mat2.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-25)
@@ -487,12 +487,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15386)
+- [`math.linear\glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15386)
 
   **Форма вызова [`glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15386):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_identity_array(input_mats input_count)
+  math.linear\cglm\glmc_mat2_identity_array(input_mats input_count)
   ```
 
   **Реализация C:** [mat2.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-31)
@@ -505,12 +505,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L11700)
+- [`math.linear\glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L11700)
 
   **Форма вызова [`glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L11700):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_inv(input_mat input_dest)
+  math.linear\cglm\glmc_mat2_inv(input_mat input_dest)
   ```
 
   **Реализация C:** [mat2.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-73)
@@ -523,12 +523,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L12811)
+- [`math.linear\glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L12811)
 
   **Форма вызова [`glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L12811):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_make(input_src input_dest)
+  math.linear\cglm\glmc_mat2_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat2.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-13)
@@ -541,12 +541,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11613)
+- [`math.linear\glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11613)
 
   **Форма вызова [`glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11613):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat2_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat2.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-43)
@@ -559,12 +559,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15405)
+- [`math.linear\glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15405)
 
   **Форма вызова [`glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15405):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat2_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat2.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-49)
@@ -577,12 +577,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L19704)
+- [`math.linear\glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L19704)
 
   **Форма вызова [`glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L19704):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_rmc(input_r input_m input_c)
+  math.linear\cglm\glmc_mat2_rmc(input_r input_m input_c)
   ```
 
   **Реализация C:** [mat2.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-103)
@@ -595,12 +595,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15329)
+- [`math.linear\glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15329)
 
   **Форма вызова [`glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15329):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_scale(input_m input_s)
+  math.linear\cglm\glmc_mat2_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat2.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-67)
@@ -613,12 +613,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15348)
+- [`math.linear\glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15348)
 
   **Форма вызова [`glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15348):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glmc_mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация C:** [mat2.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-79)
@@ -631,12 +631,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15367)
+- [`math.linear\glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15367)
 
   **Форма вызова [`glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15367):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glmc_mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация C:** [mat2.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-85)
@@ -649,12 +649,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L11635)
+- [`math.linear\glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L11635)
 
   **Форма вызова [`glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L11635):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_trace(input_m)
+  math.linear\cglm\glmc_mat2_trace(input_m)
   ```
 
   **Реализация C:** [mat2.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-97)
@@ -667,12 +667,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11662)
+- [`math.linear\glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11662)
 
   **Форма вызова [`glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11662):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_transpose(input_m)
+  math.linear\cglm\glmc_mat2_transpose(input_m)
   ```
 
   **Реализация C:** [mat2.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-61)
@@ -685,12 +685,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11706)
+- [`math.linear\glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11706)
 
   **Форма вызова [`glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11706):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_transpose_to(input_mat input_dest)
+  math.linear\cglm\glmc_mat2_transpose_to(input_mat input_dest)
   ```
 
   **Реализация C:** [mat2.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-55)
@@ -703,12 +703,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L11667)
+- [`math.linear\glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L11667)
 
   **Форма вызова [`glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L11667):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2_zero(input_m)
+  math.linear\cglm\glmc_mat2_zero(input_m)
   ```
 
   **Реализация C:** [mat2.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2.c&lang=ru#line-37)
@@ -721,7 +721,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L11602)
+- [`math.linear\glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L11602)
 
   Возвращает mat2s(r) из pointer (src).
 
@@ -730,7 +730,7 @@
   **Форма вызова [`glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L11602):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_(input_arg1)
+  math.linear\cglm\glms_mat2_(input_arg1)
   ```
 
   <details>
@@ -761,12 +761,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L11761)
+- [`math.linear\glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L11761)
 
   **Форма вызова [`glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L11761):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_det(input_m)
+  math.linear\cglm\glms_mat2_det(input_m)
   ```
 
   **Реализация в заголовке:** [mat2.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-234) · [LMX adapter: math.lm2:11756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11756)
@@ -779,12 +779,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L23829)
+- [`math.linear\glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L23829)
 
   **Форма вызова [`glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L23829):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_identity()
+  math.linear\cglm\glms_mat2_identity()
   ```
 
   **Реализация в заголовке:** [mat2.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-81) · [LMX adapter: math.lm2:23824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23824)
@@ -797,12 +797,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15463)
+- [`math.linear\glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15463)
 
   **Форма вызова [`glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15463):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_identity_array(input_mats input_count)
+  math.linear\cglm\glms_mat2_identity_array(input_mats input_count)
   ```
 
   **Реализация в заголовке:** [mat2.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-95) · [LMX adapter: math.lm2:15455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15455)
@@ -815,12 +815,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L11737)
+- [`math.linear\glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L11737)
 
   **Форма вызова [`glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L11737):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_inv(input_m)
+  math.linear\cglm\glms_mat2_inv(input_m)
   ```
 
   **Реализация в заголовке:** [mat2.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-189) · [LMX adapter: math.lm2:11732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11732)
@@ -833,12 +833,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L8668)
+- [`math.linear\glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L8668)
 
   **Форма вызова [`glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L8668):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_make(input_src)
+  math.linear\cglm\glms_mat2_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat2.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-57) · [LMX adapter: math.lm2:8662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8662)
@@ -851,12 +851,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11752)
+- [`math.linear\glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11752)
 
   **Форма вызова [`glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11752):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat2_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat2.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-133) · [LMX adapter: math.lm2:11746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11746)
@@ -869,12 +869,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15476)
+- [`math.linear\glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15476)
 
   **Форма вызова [`glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15476):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_mulv(input_m input_v)
+  math.linear\cglm\glms_mat2_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat2.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-148) · [LMX adapter: math.lm2:15468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15468)
@@ -887,12 +887,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L19972)
+- [`math.linear\glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L19972)
 
   **Форма вызова [`glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L19972):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_rmc(input_r input_m input_c)
+  math.linear\cglm\glms_mat2_rmc(input_r input_m input_c)
   ```
 
   **Реализация в заголовке:** [mat2.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-270) · [LMX adapter: math.lm2:19961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19961)
@@ -905,12 +905,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15425)
+- [`math.linear\glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15425)
 
   **Форма вызова [`glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15425):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_scale(input_m input_s)
+  math.linear\cglm\glms_mat2_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat2.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-176) · [LMX adapter: math.lm2:15418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15418)
@@ -923,12 +923,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15438)
+- [`math.linear\glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15438)
 
   **Форма вызова [`glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15438):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glms_mat2_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация в заголовке:** [mat2.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-205) · [LMX adapter: math.lm2:15430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15430)
@@ -941,12 +941,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15450)
+- [`math.linear\glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15450)
 
   **Форма вызова [`glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15450):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glms_mat2_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация в заголовке:** [mat2.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-220) · [LMX adapter: math.lm2:15442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15442)
@@ -959,12 +959,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L11766)
+- [`math.linear\glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L11766)
 
   **Форма вызова [`glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L11766):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_trace(input_m)
+  math.linear\cglm\glms_mat2_trace(input_m)
   ```
 
   **Реализация в заголовке:** [mat2.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-250) · [LMX adapter: math.lm2:11756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11756)
@@ -977,12 +977,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11742)
+- [`math.linear\glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11742)
 
   **Форма вызова [`glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11742):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_transpose(input_m)
+  math.linear\cglm\glms_mat2_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat2.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-162) · [LMX adapter: math.lm2:11732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11732)
@@ -995,12 +995,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L23834)
+- [`math.linear\glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L23834)
 
   **Форма вызова [`glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L23834):**
 
   ```lm2
-  math\linear\cglm\glms_mat2_zero()
+  math.linear\cglm\glms_mat2_zero()
   ```
 
   **Реализация в заголовке:** [mat2.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2.h&lang=ru#line-111) · [LMX adapter: math.lm2:23824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23824)
@@ -1022,14 +1022,14 @@
 | `dest` | Место для результата соответствующего размера. `glms_*` возвращает матрицу-структуру значением; транспонирование без отдельного назначения меняет исходную квадратную матрицу. |
 | `v`, `s` | `v` — входной вектор, `s` — скаляр масштаба; `last` дополняет vec3 четвёртым компонентом при умножении на mat4. |
 
-- [`math\linear\mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11797)
+- [`math.linear\mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11797)
 
   Скопируйте mat2x3 (src) в mat2x3 (dest).
 
   **Форма вызова [`glm_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11797):**
 
   ```lm2
-  math\linear\cglm\mat2x3_copy(input_src input_dest)
+  math.linear\cglm\mat2x3_copy(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-41) · [LMX adapter: math.lm2:11785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11785)
@@ -1042,14 +1042,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L12836)
+- [`math.linear\mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L12836)
 
   Создайте mat2x3 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L12836):**
 
   ```lm2
-  math\linear\cglm\mat2x3_make(input_src input_dest)
+  math.linear\cglm\mat2x3_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-66) · [LMX adapter: math.lm2:12823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12823)
@@ -1062,7 +1062,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L15533)
+- [`math.linear\mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L15533)
 
   Умножьте mat2x3 (m1) на mat3x2 (m2) и сохраните в mat3 (dest).
 
@@ -1075,7 +1075,7 @@
   **Форма вызова [`glm_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L15533):**
 
   ```lm2
-  math\linear\cglm\mat2x3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat2x3_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-89) · [LMX adapter: math.lm2:15517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15517)
@@ -1088,14 +1088,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L15554)
+- [`math.linear\mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L15554)
 
   Умножьте mat2x3 (m) на vec2 (v) и сохраните в vec3 (dest).
 
   **Форма вызова [`glm_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L15554):**
 
   ```lm2
-  math\linear\cglm\mat2x3_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat2x3_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-119) · [LMX adapter: math.lm2:15538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15538)
@@ -1108,14 +1108,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L15494)
+- [`math.linear\mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L15494)
 
   Умножьте mat2x3 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L15494):**
 
   ```lm2
-  math\linear\cglm\mat2x3_scale(input_m input_s)
+  math.linear\cglm\mat2x3_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-149) · [LMX adapter: math.lm2:15481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15481)
@@ -1128,14 +1128,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L15512)
+- [`math.linear\mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L15512)
 
   Транспонируйте mat2x3 (src) и сохраните в mat3x2 (dest).
 
   **Форма вызова [`glm_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L15512):**
 
   ```lm2
-  math\linear\cglm\mat2x3_transpose(input_src input_dest)
+  math.linear\cglm\mat2x3_transpose(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-135) · [LMX adapter: math.lm2:15499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15499)
@@ -1148,14 +1148,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11781)
+- [`math.linear\mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11781)
 
   Обнулить mat2x3 (m).
 
   **Форма вызова [`glm_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11781):**
 
   ```lm2
-  math\linear\cglm\mat2x3_zero(input_m)
+  math.linear\cglm\mat2x3_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x3.h&lang=ru#line-53) · [LMX adapter: math.lm2:11771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11771)
@@ -1168,14 +1168,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L11838)
+- [`math.linear\mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L11838)
 
   Скопируйте mat2x4 (src) в mat2x4 (dest).
 
   **Форма вызова [`glm_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L11838):**
 
   ```lm2
-  math\linear\cglm\mat2x4_copy(input_src input_dest)
+  math.linear\cglm\mat2x4_copy(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-42) · [LMX adapter: math.lm2:11826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11826)
@@ -1188,14 +1188,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L12854)
+- [`math.linear\mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L12854)
 
   Создайте mat2x4 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L12854):**
 
   ```lm2
-  math\linear\cglm\mat2x4_make(input_src input_dest)
+  math.linear\cglm\mat2x4_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-67) · [LMX adapter: math.lm2:12841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12841)
@@ -1208,7 +1208,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L15651)
+- [`math.linear\mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L15651)
 
   Умножьте mat2x4 (m1) на mat4x2 (m2) и сохраните в mat4 (dest).
 
@@ -1221,7 +1221,7 @@
   **Форма вызова [`glm_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L15651):**
 
   ```lm2
-  math\linear\cglm\mat2x4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat2x4_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-92) · [LMX adapter: math.lm2:15635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15635)
@@ -1234,14 +1234,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L15672)
+- [`math.linear\mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L15672)
 
   Умножьте mat2x4 (m) на vec2 (v) и сохраните в vec4 (dest).
 
   **Форма вызова [`glm_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L15672):**
 
   ```lm2
-  math\linear\cglm\mat2x4_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat2x4_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-131) · [LMX adapter: math.lm2:15656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15656)
@@ -1254,14 +1254,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L15612)
+- [`math.linear\mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L15612)
 
   Умножьте mat2x4 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L15612):**
 
   ```lm2
-  math\linear\cglm\mat2x4_scale(input_m input_s)
+  math.linear\cglm\mat2x4_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-163) · [LMX adapter: math.lm2:15599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15599)
@@ -1274,14 +1274,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L15630)
+- [`math.linear\mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L15630)
 
   Транспонируйте mat2x4 (src) и сохраните в mat4x2 (dest).
 
   **Форма вызова [`glm_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L15630):**
 
   ```lm2
-  math\linear\cglm\mat2x4_transpose(input_src input_dest)
+  math.linear\cglm\mat2x4_transpose(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-148) · [LMX adapter: math.lm2:15617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15617)
@@ -1294,14 +1294,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L11822)
+- [`math.linear\mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L11822)
 
   Обнулить mat2x4 (m).
 
   **Форма вызова [`glm_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L11822):**
 
   ```lm2
-  math\linear\cglm\mat2x4_zero(input_m)
+  math.linear\cglm\mat2x4_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat2x4.h&lang=ru#line-54) · [LMX adapter: math.lm2:11812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11812)
@@ -1314,14 +1314,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12087)
+- [`math.linear\mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12087)
 
   Скопируйте mat3x2 (src) в mat3x2 (dest).
 
   **Форма вызова [`glm_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12087):**
 
   ```lm2
-  math\linear\cglm\mat3x2_copy(input_src input_dest)
+  math.linear\cglm\mat3x2_copy(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-41) · [LMX adapter: math.lm2:12075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12075)
@@ -1334,14 +1334,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L12890)
+- [`math.linear\mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L12890)
 
   Создайте mat3x2 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L12890):**
 
   ```lm2
-  math\linear\cglm\mat3x2_make(input_src input_dest)
+  math.linear\cglm\mat3x2_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-67) · [LMX adapter: math.lm2:12877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12877)
@@ -1354,7 +1354,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16343)
+- [`math.linear\mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16343)
 
   Умножьте mat3x2 (m1) на mat2x3 (m2) и сохраните в mat2 (dest).
 
@@ -1367,7 +1367,7 @@
   **Форма вызова [`glm_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16343):**
 
   ```lm2
-  math\linear\cglm\mat3x2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat3x2_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-91) · [LMX adapter: math.lm2:16327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16327)
@@ -1380,14 +1380,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16364)
+- [`math.linear\mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16364)
 
   Умножьте mat3x2 (m) на vec3 (v) и сохраните в vec2 (dest).
 
   **Форма вызова [`glm_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16364):**
 
   ```lm2
-  math\linear\cglm\mat3x2_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat3x2_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-115) · [LMX adapter: math.lm2:16348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16348)
@@ -1400,14 +1400,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16304)
+- [`math.linear\mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16304)
 
   Умножьте mat3x2 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16304):**
 
   ```lm2
-  math\linear\cglm\mat3x2_scale(input_m input_s)
+  math.linear\cglm\mat3x2_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-143) · [LMX adapter: math.lm2:16291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16291)
@@ -1420,14 +1420,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16322)
+- [`math.linear\mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16322)
 
   Транспонируйте mat3x2 (src) и сохраните в mat2x3 (dest).
 
   **Форма вызова [`glm_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16322):**
 
   ```lm2
-  math\linear\cglm\mat3x2_transpose(input_src input_dest)
+  math.linear\cglm\mat3x2_transpose(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-130) · [LMX adapter: math.lm2:16309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16309)
@@ -1440,14 +1440,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12071)
+- [`math.linear\mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12071)
 
   Обнулите mat3x2 (м).
 
   **Форма вызова [`glm_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12071):**
 
   ```lm2
-  math\linear\cglm\mat3x2_zero(input_m)
+  math.linear\cglm\mat3x2_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x2.h&lang=ru#line-54) · [LMX adapter: math.lm2:12061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12061)
@@ -1460,14 +1460,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12128)
+- [`math.linear\mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12128)
 
   Скопируйте mat3x4 (src) в mat3x4 (dest).
 
   **Форма вызова [`glm_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12128):**
 
   ```lm2
-  math\linear\cglm\mat3x4_copy(input_src input_dest)
+  math.linear\cglm\mat3x4_copy(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-43) · [LMX adapter: math.lm2:12116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12116)
@@ -1480,14 +1480,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L12908)
+- [`math.linear\mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L12908)
 
   Создайте mat3x4 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L12908):**
 
   ```lm2
-  math\linear\cglm\mat3x4_make(input_src input_dest)
+  math.linear\cglm\mat3x4_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-69) · [LMX adapter: math.lm2:12895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12895)
@@ -1500,7 +1500,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16461)
+- [`math.linear\mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16461)
 
   Умножьте mat3x4 (m1) на mat4x3 (m2) и сохраните в mat4 (dest).
 
@@ -1513,7 +1513,7 @@
   **Форма вызова [`glm_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16461):**
 
   ```lm2
-  math\linear\cglm\mat3x4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat3x4_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-99) · [LMX adapter: math.lm2:16445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16445)
@@ -1526,14 +1526,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16482)
+- [`math.linear\mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16482)
 
   Умножьте mat3x4 (m) на vec3 (v) и сохраните в vec4 (dest).
 
   **Форма вызова [`glm_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16482):**
 
   ```lm2
-  math\linear\cglm\mat3x4_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat3x4_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-139) · [LMX adapter: math.lm2:16466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16466)
@@ -1546,14 +1546,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16422)
+- [`math.linear\mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16422)
 
   Умножьте mat3x4 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16422):**
 
   ```lm2
-  math\linear\cglm\mat3x4_scale(input_m input_s)
+  math.linear\cglm\mat3x4_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-171) · [LMX adapter: math.lm2:16409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16409)
@@ -1566,14 +1566,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16440)
+- [`math.linear\mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16440)
 
   Транспонируйте mat3x4 (src) и сохраните в mat4x3 (dest).
 
   **Форма вызова [`glm_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16440):**
 
   ```lm2
-  math\linear\cglm\mat3x4_transpose(input_src input_dest)
+  math.linear\cglm\mat3x4_transpose(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-156) · [LMX adapter: math.lm2:16427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16427)
@@ -1586,14 +1586,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12112)
+- [`math.linear\mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12112)
 
   Обнулите mat3x4 (m).
 
   **Форма вызова [`glm_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12112):**
 
   ```lm2
-  math\linear\cglm\mat3x4_zero(input_m)
+  math.linear\cglm\mat3x4_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3x4.h&lang=ru#line-56) · [LMX adapter: math.lm2:12102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12102)
@@ -1606,14 +1606,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12749)
+- [`math.linear\mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12749)
 
   Скопируйте mat4x2 (src) в mat4x2 (dest).
 
   **Форма вызова [`glm_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12749):**
 
   ```lm2
-  math\linear\cglm\mat4x2_copy(input_src input_dest)
+  math.linear\cglm\mat4x2_copy(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-41) · [LMX adapter: math.lm2:12737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12737)
@@ -1626,14 +1626,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L12944)
+- [`math.linear\mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L12944)
 
   Создайте mat4x2 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L12944):**
 
   ```lm2
-  math\linear\cglm\mat4x2_make(input_src input_dest)
+  math.linear\cglm\mat4x2_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-68) · [LMX adapter: math.lm2:12931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12931)
@@ -1646,7 +1646,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19125)
+- [`math.linear\mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19125)
 
   Умножьте mat4x2 (m1) на mat2x4 (m2) и сохраните в mat2 (dest).
 
@@ -1659,7 +1659,7 @@
   **Форма вызова [`glm_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19125):**
 
   ```lm2
-  math\linear\cglm\mat4x2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat4x2_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-95) · [LMX adapter: math.lm2:19109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19109)
@@ -1672,14 +1672,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19146)
+- [`math.linear\mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19146)
 
   Умножьте mat4x2 (m) на vec4 (v) и сохраните в vec2 (dest).
 
   **Форма вызова [`glm_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19146):**
 
   ```lm2
-  math\linear\cglm\mat4x2_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat4x2_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-120) · [LMX adapter: math.lm2:19130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19130)
@@ -1692,14 +1692,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19082)
+- [`math.linear\mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19082)
 
   Умножьте mat4x2 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19082):**
 
   ```lm2
-  math\linear\cglm\mat4x2_scale(input_m input_s)
+  math.linear\cglm\mat4x2_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-148) · [LMX adapter: math.lm2:19069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19069)
@@ -1712,14 +1712,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19094)
+- [`math.linear\mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19094)
 
   Транспонируйте mat4x2 (src) и сохраните в mat2x4 (dest).
 
   **Форма вызова [`glm_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19094):**
 
   ```lm2
-  math\linear\cglm\mat4x2_transpose(input_m input_dest)
+  math.linear\cglm\mat4x2_transpose(input_m input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-135) · [LMX adapter: math.lm2:19087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19087)
@@ -1732,14 +1732,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12733)
+- [`math.linear\mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12733)
 
   Обнулите mat4x2 (м).
 
   **Форма вызова [`glm_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12733):**
 
   ```lm2
-  math\linear\cglm\mat4x2_zero(input_m)
+  math.linear\cglm\mat4x2_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat4x2.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x2.h&lang=ru#line-55) · [LMX adapter: math.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12723)
@@ -1752,14 +1752,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12790)
+- [`math.linear\mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12790)
 
   Скопируйте mat4x3 (src) в mat4x3 (dest).
 
   **Форма вызова [`glm_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12790):**
 
   ```lm2
-  math\linear\cglm\mat4x3_copy(input_src input_dest)
+  math.linear\cglm\mat4x3_copy(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-42) · [LMX adapter: math.lm2:12778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12778)
@@ -1772,14 +1772,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L12962)
+- [`math.linear\mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L12962)
 
   Создайте mat4x3 (dest) из pointer (src).
 
   **Форма вызова [`glm_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L12962):**
 
   ```lm2
-  math\linear\cglm\mat4x3_make(input_src input_dest)
+  math.linear\cglm\mat4x3_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-69) · [LMX adapter: math.lm2:12949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12949)
@@ -1792,7 +1792,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19243)
+- [`math.linear\mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19243)
 
   Умножьте mat4x3 (m1) на mat3x4 (m2) и сохраните в mat3 (dest).
 
@@ -1805,7 +1805,7 @@
   **Форма вызова [`glm_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19243):**
 
   ```lm2
-  math\linear\cglm\mat4x3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat4x3_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-100) · [LMX adapter: math.lm2:19227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19227)
@@ -1818,14 +1818,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19264)
+- [`math.linear\mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19264)
 
   Умножьте mat4x3 (m) на vec4 (v) и сохраните в vec3 (dest).
 
   **Форма вызова [`glm_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19264):**
 
   ```lm2
-  math\linear\cglm\mat4x3_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat4x3_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-132) · [LMX adapter: math.lm2:19248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19248)
@@ -1838,14 +1838,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19204)
+- [`math.linear\mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19204)
 
   Умножьте mat4x3 (m) на скалярную константу (s).
 
   **Форма вызова [`glm_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19204):**
 
   ```lm2
-  math\linear\cglm\mat4x3_scale(input_m input_s)
+  math.linear\cglm\mat4x3_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-162) · [LMX adapter: math.lm2:19191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19191)
@@ -1858,14 +1858,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19222)
+- [`math.linear\mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19222)
 
   Транспонируйте mat4x3 (src) и сохраните в mat3x4 (dest).
 
   **Форма вызова [`glm_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19222):**
 
   ```lm2
-  math\linear\cglm\mat4x3_transpose(input_src input_dest)
+  math.linear\cglm\mat4x3_transpose(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-148) · [LMX adapter: math.lm2:19209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19209)
@@ -1878,14 +1878,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12774)
+- [`math.linear\mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12774)
 
   Обнулите mat4x3 (м).
 
   **Форма вызова [`glm_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12774):**
 
   ```lm2
-  math\linear\cglm\mat4x3_zero(input_m)
+  math.linear\cglm\mat4x3_zero(input_m)
   ```
 
   **Реализация в заголовке:** [mat4x3.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4x3.h&lang=ru#line-56) · [LMX adapter: math.lm2:12764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12764)
@@ -1898,12 +1898,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11790)
+- [`math.linear\glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11790)
 
   **Форма вызова [`glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11790):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat2x3_copy(input_src input_dest)
   ```
 
   **Реализация C:** [mat2x3.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-13)
@@ -1916,12 +1916,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L12829)
+- [`math.linear\glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L12829)
 
   **Форма вызова [`glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L12829):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_make(input_src input_dest)
+  math.linear\cglm\glmc_mat2x3_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat2x3.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-25)
@@ -1934,12 +1934,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L15525)
+- [`math.linear\glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L15525)
 
   **Форма вызова [`glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L15525):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat2x3_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat2x3.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-31)
@@ -1952,12 +1952,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L15546)
+- [`math.linear\glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L15546)
 
   **Форма вызова [`glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L15546):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat2x3_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat2x3.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-37)
@@ -1970,12 +1970,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L15487)
+- [`math.linear\glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L15487)
 
   **Форма вызова [`glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L15487):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_scale(input_m input_s)
+  math.linear\cglm\glmc_mat2x3_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat2x3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-49)
@@ -1988,12 +1988,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L15505)
+- [`math.linear\glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L15505)
 
   **Форма вызова [`glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L15505):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat2x3_transpose(input_src input_dest)
   ```
 
   **Реализация C:** [mat2x3.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-43)
@@ -2006,12 +2006,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11775)
+- [`math.linear\glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11775)
 
   **Форма вызова [`glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11775):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x3_zero(input_m)
+  math.linear\cglm\glmc_mat2x3_zero(input_m)
   ```
 
   **Реализация C:** [mat2x3.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x3.c&lang=ru#line-19)
@@ -2024,12 +2024,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L11831)
+- [`math.linear\glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L11831)
 
   **Форма вызова [`glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L11831):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat2x4_copy(input_src input_dest)
   ```
 
   **Реализация C:** [mat2x4.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-13)
@@ -2042,12 +2042,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L12847)
+- [`math.linear\glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L12847)
 
   **Форма вызова [`glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L12847):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_make(input_src input_dest)
+  math.linear\cglm\glmc_mat2x4_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat2x4.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-25)
@@ -2060,12 +2060,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L15643)
+- [`math.linear\glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L15643)
 
   **Форма вызова [`glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L15643):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat2x4_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat2x4.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-31)
@@ -2078,12 +2078,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L15664)
+- [`math.linear\glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L15664)
 
   **Форма вызова [`glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L15664):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat2x4_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat2x4.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-37)
@@ -2096,12 +2096,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L15605)
+- [`math.linear\glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L15605)
 
   **Форма вызова [`glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L15605):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_scale(input_m input_s)
+  math.linear\cglm\glmc_mat2x4_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat2x4.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-49)
@@ -2114,12 +2114,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L15623)
+- [`math.linear\glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L15623)
 
   **Форма вызова [`glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L15623):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat2x4_transpose(input_src input_dest)
   ```
 
   **Реализация C:** [mat2x4.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-43)
@@ -2132,12 +2132,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L11816)
+- [`math.linear\glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L11816)
 
   **Форма вызова [`glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L11816):**
 
   ```lm2
-  math\linear\cglm\glmc_mat2x4_zero(input_m)
+  math.linear\cglm\glmc_mat2x4_zero(input_m)
   ```
 
   **Реализация C:** [mat2x4.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat2x4.c&lang=ru#line-19)
@@ -2150,12 +2150,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12080)
+- [`math.linear\glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12080)
 
   **Форма вызова [`glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12080):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat3x2_copy(input_src input_dest)
   ```
 
   **Реализация C:** [mat3x2.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-13)
@@ -2168,12 +2168,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L12883)
+- [`math.linear\glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L12883)
 
   **Форма вызова [`glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L12883):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_make(input_src input_dest)
+  math.linear\cglm\glmc_mat3x2_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat3x2.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-25)
@@ -2186,12 +2186,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16335)
+- [`math.linear\glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16335)
 
   **Форма вызова [`glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16335):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat3x2_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat3x2.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-31)
@@ -2204,12 +2204,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16356)
+- [`math.linear\glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16356)
 
   **Форма вызова [`glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16356):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat3x2_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat3x2.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-37)
@@ -2222,12 +2222,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16297)
+- [`math.linear\glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16297)
 
   **Форма вызова [`glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16297):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_scale(input_m input_s)
+  math.linear\cglm\glmc_mat3x2_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat3x2.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-49)
@@ -2240,12 +2240,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16315)
+- [`math.linear\glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16315)
 
   **Форма вызова [`glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16315):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat3x2_transpose(input_src input_dest)
   ```
 
   **Реализация C:** [mat3x2.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-43)
@@ -2258,12 +2258,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12065)
+- [`math.linear\glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12065)
 
   **Форма вызова [`glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12065):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x2_zero(input_m)
+  math.linear\cglm\glmc_mat3x2_zero(input_m)
   ```
 
   **Реализация C:** [mat3x2.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x2.c&lang=ru#line-19)
@@ -2276,12 +2276,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12121)
+- [`math.linear\glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12121)
 
   **Форма вызова [`glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12121):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat3x4_copy(input_src input_dest)
   ```
 
   **Реализация C:** [mat3x4.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-13)
@@ -2294,12 +2294,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L12901)
+- [`math.linear\glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L12901)
 
   **Форма вызова [`glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L12901):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_make(input_src input_dest)
+  math.linear\cglm\glmc_mat3x4_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat3x4.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-25)
@@ -2312,12 +2312,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16453)
+- [`math.linear\glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16453)
 
   **Форма вызова [`glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16453):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat3x4_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat3x4.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-31)
@@ -2330,12 +2330,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16474)
+- [`math.linear\glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16474)
 
   **Форма вызова [`glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16474):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat3x4_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat3x4.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-37)
@@ -2348,12 +2348,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16415)
+- [`math.linear\glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16415)
 
   **Форма вызова [`glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16415):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_scale(input_m input_s)
+  math.linear\cglm\glmc_mat3x4_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat3x4.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-49)
@@ -2366,12 +2366,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16433)
+- [`math.linear\glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16433)
 
   **Форма вызова [`glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16433):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat3x4_transpose(input_src input_dest)
   ```
 
   **Реализация C:** [mat3x4.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-43)
@@ -2384,12 +2384,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12106)
+- [`math.linear\glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12106)
 
   **Форма вызова [`glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12106):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3x4_zero(input_m)
+  math.linear\cglm\glmc_mat3x4_zero(input_m)
   ```
 
   **Реализация C:** [mat3x4.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3x4.c&lang=ru#line-19)
@@ -2402,12 +2402,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12742)
+- [`math.linear\glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12742)
 
   **Форма вызова [`glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12742):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat4x2_copy(input_src input_dest)
   ```
 
   **Реализация C:** [mat4x2.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-13)
@@ -2420,12 +2420,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L12937)
+- [`math.linear\glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L12937)
 
   **Форма вызова [`glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L12937):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_make(input_src input_dest)
+  math.linear\cglm\glmc_mat4x2_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat4x2.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-25)
@@ -2438,12 +2438,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19117)
+- [`math.linear\glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19117)
 
   **Форма вызова [`glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19117):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat4x2_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat4x2.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-31)
@@ -2456,12 +2456,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19138)
+- [`math.linear\glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19138)
 
   **Форма вызова [`glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19138):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat4x2_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat4x2.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-37)
@@ -2474,12 +2474,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19075)
+- [`math.linear\glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19075)
 
   **Форма вызова [`glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19075):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_scale(input_m input_s)
+  math.linear\cglm\glmc_mat4x2_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat4x2.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-49)
@@ -2492,12 +2492,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19104)
+- [`math.linear\glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19104)
 
   **Форма вызова [`glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19104):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat4x2_transpose(input_src input_dest)
   ```
 
   **Реализация C:** [mat4x2.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-43)
@@ -2510,12 +2510,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12727)
+- [`math.linear\glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12727)
 
   **Форма вызова [`glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12727):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x2_zero(input_m)
+  math.linear\cglm\glmc_mat4x2_zero(input_m)
   ```
 
   **Реализация C:** [mat4x2.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x2.c&lang=ru#line-19)
@@ -2528,12 +2528,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12783)
+- [`math.linear\glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12783)
 
   **Форма вызова [`glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12783):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_copy(input_src input_dest)
+  math.linear\cglm\glmc_mat4x3_copy(input_src input_dest)
   ```
 
   **Реализация C:** [mat4x3.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-13)
@@ -2546,12 +2546,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L12955)
+- [`math.linear\glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L12955)
 
   **Форма вызова [`glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L12955):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_make(input_src input_dest)
+  math.linear\cglm\glmc_mat4x3_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat4x3.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-25)
@@ -2564,12 +2564,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19235)
+- [`math.linear\glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19235)
 
   **Форма вызова [`glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19235):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat4x3_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat4x3.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-31)
@@ -2582,12 +2582,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19256)
+- [`math.linear\glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19256)
 
   **Форма вызова [`glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19256):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat4x3_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat4x3.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-37)
@@ -2600,12 +2600,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19197)
+- [`math.linear\glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19197)
 
   **Форма вызова [`glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19197):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_scale(input_m input_s)
+  math.linear\cglm\glmc_mat4x3_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat4x3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-49)
@@ -2618,12 +2618,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19215)
+- [`math.linear\glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19215)
 
   **Форма вызова [`glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19215):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_transpose(input_src input_dest)
+  math.linear\cglm\glmc_mat4x3_transpose(input_src input_dest)
   ```
 
   **Реализация C:** [mat4x3.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-43)
@@ -2636,12 +2636,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12768)
+- [`math.linear\glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12768)
 
   **Форма вызова [`glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12768):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4x3_zero(input_m)
+  math.linear\cglm\glmc_mat4x3_zero(input_m)
   ```
 
   **Реализация C:** [mat4x3.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4x3.c&lang=ru#line-19)
@@ -2654,7 +2654,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L28753)
+- [`math.linear\glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L28753)
 
   Обнулите mat2x3s (dest).
 
@@ -2663,7 +2663,7 @@
   **Форма вызова [`glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L28753):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_(input_arg1)
+  math.linear\cglm\glms_mat2x3_(input_arg1)
   ```
 
   <a id="worked-capi_2fba5cb08feb3572"></a>
@@ -2673,10 +2673,10 @@
 
   ```lm2
   ReadGlmsMat2x3:
-      inputZero1 :math\linear\cglm\zero
-      return: math\linear\cglm\mat2x3s
+      inputZero1 :math.linear\cglm\zero
+      return: math.linear\cglm\mat2x3s
       run:
-          return: math\linear\cglm\glms_mat2x3_(inputZero1)
+          return: math.linear\cglm\glms_mat2x3_(inputZero1)
   ```
 
   При вызове `run` получим значение типа `mat2x3s`. Его можно передать следующему методу с таким же типом входа.
@@ -2701,12 +2701,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L8678)
+- [`math.linear\glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L8678)
 
   **Форма вызова [`glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L8678):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_make(input_src)
+  math.linear\cglm\glms_mat2x3_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=ru#line-58) · [LMX adapter: math.lm2:8672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8672)
@@ -2719,12 +2719,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L15580)
+- [`math.linear\glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L15580)
 
   **Форма вызова [`glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L15580):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat2x3_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=ru#line-77) · [LMX adapter: math.lm2:15572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15572)
@@ -2737,12 +2737,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L15594)
+- [`math.linear\glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L15594)
 
   **Форма вызова [`glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L15594):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_mulv(input_m input_v)
+  math.linear\cglm\glms_mat2x3_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=ru#line-92) · [LMX adapter: math.lm2:15585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15585)
@@ -2755,12 +2755,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L15567)
+- [`math.linear\glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L15567)
 
   **Форма вызова [`glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L15567):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_scale(input_m input_s)
+  math.linear\cglm\glms_mat2x3_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=ru#line-120) · [LMX adapter: math.lm2:15559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15559)
@@ -2773,12 +2773,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11807)
+- [`math.linear\glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11807)
 
   **Форма вызова [`glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11807):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_transpose(input_m)
+  math.linear\cglm\glms_mat2x3_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat2x3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=ru#line-106) · [LMX adapter: math.lm2:11802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11802)
@@ -2791,12 +2791,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L23842)
+- [`math.linear\glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L23842)
 
   **Форма вызова [`glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L23842):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x3_zero()
+  math.linear\cglm\glms_mat2x3_zero()
   ```
 
   **Реализация в заголовке:** [mat2x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x3.h&lang=ru#line-44) · [LMX adapter: math.lm2:23837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23837)
@@ -2809,7 +2809,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L28765)
+- [`math.linear\glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L28765)
 
   Обнулите mat2x4s (dest).
 
@@ -2818,7 +2818,7 @@
   **Форма вызова [`glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L28765):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_(input_arg1)
+  math.linear\cglm\glms_mat2x4_(input_arg1)
   ```
 
   <details>
@@ -2841,12 +2841,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L8688)
+- [`math.linear\glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L8688)
 
   **Форма вызова [`glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L8688):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_make(input_src)
+  math.linear\cglm\glms_mat2x4_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=ru#line-58) · [LMX adapter: math.lm2:8682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8682)
@@ -2859,12 +2859,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L15698)
+- [`math.linear\glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L15698)
 
   **Форма вызова [`glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L15698):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat2x4_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=ru#line-77) · [LMX adapter: math.lm2:15690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15690)
@@ -2877,12 +2877,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L15712)
+- [`math.linear\glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L15712)
 
   **Форма вызова [`glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L15712):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_mulv(input_m input_v)
+  math.linear\cglm\glms_mat2x4_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=ru#line-92) · [LMX adapter: math.lm2:15703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15703)
@@ -2895,12 +2895,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L15685)
+- [`math.linear\glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L15685)
 
   **Форма вызова [`glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L15685):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_scale(input_m input_s)
+  math.linear\cglm\glms_mat2x4_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=ru#line-120) · [LMX adapter: math.lm2:15677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15677)
@@ -2913,12 +2913,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L11848)
+- [`math.linear\glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L11848)
 
   **Форма вызова [`glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L11848):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_transpose(input_m)
+  math.linear\cglm\glms_mat2x4_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat2x4.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=ru#line-106) · [LMX adapter: math.lm2:11843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11843)
@@ -2931,12 +2931,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L23850)
+- [`math.linear\glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L23850)
 
   **Форма вызова [`glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L23850):**
 
   ```lm2
-  math\linear\cglm\glms_mat2x4_zero()
+  math.linear\cglm\glms_mat2x4_zero()
   ```
 
   **Реализация в заголовке:** [mat2x4.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat2x4.h&lang=ru#line-44) · [LMX adapter: math.lm2:23845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23845)
@@ -2949,7 +2949,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L28777)
+- [`math.linear\glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L28777)
 
   Обнулите mat3x2s (dest).
 
@@ -2958,7 +2958,7 @@
   **Форма вызова [`glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L28777):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_(input_arg1)
+  math.linear\cglm\glms_mat3x2_(input_arg1)
   ```
 
   <details>
@@ -2981,12 +2981,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L8708)
+- [`math.linear\glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L8708)
 
   **Форма вызова [`glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L8708):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_make(input_src)
+  math.linear\cglm\glms_mat3x2_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=ru#line-58) · [LMX adapter: math.lm2:8702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8702)
@@ -2999,12 +2999,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16390)
+- [`math.linear\glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16390)
 
   **Форма вызова [`glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16390):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat3x2_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=ru#line-77) · [LMX adapter: math.lm2:16382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16382)
@@ -3017,12 +3017,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16404)
+- [`math.linear\glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16404)
 
   **Форма вызова [`glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16404):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_mulv(input_m input_v)
+  math.linear\cglm\glms_mat3x2_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=ru#line-92) · [LMX adapter: math.lm2:16395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16395)
@@ -3035,12 +3035,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16377)
+- [`math.linear\glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16377)
 
   **Форма вызова [`glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16377):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_scale(input_m input_s)
+  math.linear\cglm\glms_mat3x2_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=ru#line-120) · [LMX adapter: math.lm2:16369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16369)
@@ -3053,12 +3053,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12097)
+- [`math.linear\glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12097)
 
   **Форма вызова [`glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12097):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_transpose(input_m)
+  math.linear\cglm\glms_mat3x2_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat3x2.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=ru#line-106) · [LMX adapter: math.lm2:12092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12092)
@@ -3071,12 +3071,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L23871)
+- [`math.linear\glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L23871)
 
   **Форма вызова [`glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L23871):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x2_zero()
+  math.linear\cglm\glms_mat3x2_zero()
   ```
 
   **Реализация в заголовке:** [mat3x2.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x2.h&lang=ru#line-44) · [LMX adapter: math.lm2:23866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23866)
@@ -3089,7 +3089,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L28789)
+- [`math.linear\glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L28789)
 
   Обнулите mat3x4s (dest).
 
@@ -3098,7 +3098,7 @@
   **Форма вызова [`glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L28789):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_(input_arg1)
+  math.linear\cglm\glms_mat3x4_(input_arg1)
   ```
 
   <details>
@@ -3121,12 +3121,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L8718)
+- [`math.linear\glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L8718)
 
   **Форма вызова [`glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L8718):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_make(input_src)
+  math.linear\cglm\glms_mat3x4_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=ru#line-58) · [LMX adapter: math.lm2:8712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8712)
@@ -3139,12 +3139,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16508)
+- [`math.linear\glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16508)
 
   **Форма вызова [`glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16508):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat3x4_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=ru#line-77) · [LMX adapter: math.lm2:16500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16500)
@@ -3157,12 +3157,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16522)
+- [`math.linear\glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16522)
 
   **Форма вызова [`glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16522):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_mulv(input_m input_v)
+  math.linear\cglm\glms_mat3x4_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=ru#line-92) · [LMX adapter: math.lm2:16513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16513)
@@ -3175,12 +3175,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16495)
+- [`math.linear\glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16495)
 
   **Форма вызова [`glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16495):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_scale(input_m input_s)
+  math.linear\cglm\glms_mat3x4_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=ru#line-120) · [LMX adapter: math.lm2:16487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16487)
@@ -3193,12 +3193,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12138)
+- [`math.linear\glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12138)
 
   **Форма вызова [`glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12138):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_transpose(input_m)
+  math.linear\cglm\glms_mat3x4_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat3x4.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=ru#line-106) · [LMX adapter: math.lm2:12133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12133)
@@ -3211,12 +3211,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L23879)
+- [`math.linear\glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L23879)
 
   **Форма вызова [`glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L23879):**
 
   ```lm2
-  math\linear\cglm\glms_mat3x4_zero()
+  math.linear\cglm\glms_mat3x4_zero()
   ```
 
   **Реализация в заголовке:** [mat3x4.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3x4.h&lang=ru#line-44) · [LMX adapter: math.lm2:23874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23874)
@@ -3241,7 +3241,7 @@
 | `col1`, `col2`, `row1`, `row2` | Индексы переставляемых столбцов или строк, начиная с нуля. |
 | `r`, `c` | В `rmc` — входные векторы строки и столбца: возвращается скаляр `r × m × c`. |
 
-- [`math\linear\mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L11909)
+- [`math.linear\mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L11909)
 
   конвертирует mat3 в SIMD type Apple simd_float3x3
 
@@ -3250,7 +3250,7 @@
   **Форма вызова [`glm_mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L11909):**
 
   ```lm2
-  math\linear\cglm\mat3_applesimd(input_m)
+  math.linear\cglm\mat3_applesimd(input_m)
   ```
 
   **Реализация в заголовке:** [applesimd.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fapplesimd.h&lang=ru#line-57) · [LMX adapter: math.lm2:11902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11902)
@@ -3263,14 +3263,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L11946)
+- [`math.linear\mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L11946)
 
   скопировать все member [mat] в [dest]
 
   **Форма вызова [`glm_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L11946):**
 
   ```lm2
-  math\linear\cglm\mat3_copy(input_mat input_dest)
+  math.linear\cglm\mat3_copy(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat3.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-74) · [LMX adapter: math.lm2:11927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11927)
@@ -3283,7 +3283,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_det`](../../docs/core_catalog/bindings/math.lm2#L11969)
+- [`math.linear\mat3_det`](../../docs/core_catalog/bindings/math.lm2#L11969)
 
   определитель mat3
 
@@ -3292,7 +3292,7 @@
   **Форма вызова [`glm_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L11969):**
 
   ```lm2
-  math\linear\cglm\mat3_det(input_mat)
+  math.linear\cglm\mat3_det(input_mat)
   ```
 
   <a id="worked-capi_d3d43c982222d916"></a>
@@ -3301,7 +3301,7 @@
   Измерим отклонение результата `mat3_det` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\mat3_det(mat), difference := observed - reference
+  float: observed := math.linear\cglm\mat3_det(mat), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -3316,7 +3316,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L11989)
+- [`math.linear\mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L11989)
 
   сделать данную матрицу тождественной. Это идентично приведенному ниже, но с помощью этой функции это проще сделать, особенно для участников, например. glm_mat3_identity(aStruct->aMatrix);
 
@@ -3332,7 +3332,7 @@
   **Форма вызова [`glm_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L11989):**
 
   ```lm2
-  math\linear\cglm\mat3_identity(input_mat)
+  math.linear\cglm\mat3_identity(input_mat)
   ```
 
   **Реализация в заголовке:** [mat3.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-104) · [LMX adapter: math.lm2:11973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11973)
@@ -3345,14 +3345,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15952)
+- [`math.linear\mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15952)
 
   создать единичную матрицу каждого элемента данного матричного array
 
   **Форма вызова [`glm_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15952):**
 
   ```lm2
-  math\linear\cglm\mat3_identity_array(input_mat input_count)
+  math.linear\cglm\mat3_identity_array(input_mat input_count)
   ```
 
   **Реализация в заголовке:** [mat3.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-119) · [LMX adapter: math.lm2:15939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15939)
@@ -3365,14 +3365,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L11953)
+- [`math.linear\mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L11953)
 
   инвертировать mat3 и сохранить в dest
 
   **Форма вызова [`glm_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L11953):**
 
   ```lm2
-  math\linear\cglm\mat3_inv(input_mat input_dest)
+  math.linear\cglm\mat3_inv(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat3.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-349) · [LMX adapter: math.lm2:11927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11927)
@@ -3385,14 +3385,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_make`](../../docs/core_catalog/bindings/math.lm2#L12872)
+- [`math.linear\mat3_make`](../../docs/core_catalog/bindings/math.lm2#L12872)
 
   Создать матрицу mat3 из pointer
 
   **Форма вызова [`glm_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L12872):**
 
   ```lm2
-  math\linear\cglm\mat3_make(input_src input_dest)
+  math.linear\cglm\mat3_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat3.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-438) · [LMX adapter: math.lm2:12859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12859)
@@ -3405,7 +3405,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L11867)
+- [`math.linear\mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L11867)
 
   умножьте m1 и m2 на dest
 
@@ -3419,7 +3419,7 @@
   **Форма вызова [`glm_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L11867):**
 
   ```lm2
-  math\linear\cglm\mat3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat3_mul(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -3439,14 +3439,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16086)
+- [`math.linear\mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16086)
 
   умножьте mat3 на vec3 (вектор-столбец) и сохраните в векторе назначения
 
   **Форма вызова [`glm_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16086):**
 
   ```lm2
-  math\linear\cglm\mat3_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat3_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat3.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-238) · [LMX adapter: math.lm2:16064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16064)
@@ -3459,12 +3459,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_print`](../../docs/core_catalog/bindings/math.lm2#L15729)
+- [`math.linear\mat3_print`](../../docs/core_catalog/bindings/math.lm2#L15729)
 
   **Форма вызова [`glm_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L15729):**
 
   ```lm2
-  math\linear\cglm\mat3_print(input_matrix input_ostream)
+  math.linear\cglm\mat3_print(input_matrix input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-163) · [LMX adapter: math.lm2:15717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15717)
@@ -3477,7 +3477,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L20750)
+- [`math.linear\mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L20750)
 
   помощник для R (вектор-строка) * M (матрица) * C (вектор-столбец)
 
@@ -3486,7 +3486,7 @@
   **Форма вызова [`glm_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L20750):**
 
   ```lm2
-  math\linear\cglm\mat3_rmc(input_r input_m input_c)
+  math.linear\cglm\mat3_rmc(input_r input_m input_c)
   ```
 
   <details>
@@ -3508,14 +3508,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L15806)
+- [`math.linear\mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L15806)
 
   масштабная (умножить на скалярную) матрицу
 
   **Форма вызова [`glm_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L15806):**
 
   ```lm2
-  math\linear\cglm\mat3_scale(input_m input_s)
+  math.linear\cglm\mat3_scale(input_m input_s)
   ```
 
   <details>
@@ -3535,14 +3535,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15897)
+- [`math.linear\mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15897)
 
   поменять местами два столбца матрицы
 
   **Форма вызова [`glm_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15897):**
 
   ```lm2
-  math\linear\cglm\mat3_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация в заголовке:** [mat3.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-377) · [LMX adapter: math.lm2:15882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15882)
@@ -3555,14 +3555,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15916)
+- [`math.linear\mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15916)
 
   поменять местами две строки матрицы
 
   **Форма вызова [`glm_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15916):**
 
   ```lm2
-  math\linear\cglm\mat3_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация в заголовке:** [mat3.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-393) · [LMX adapter: math.lm2:15901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15901)
@@ -3575,14 +3575,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13295)
+- [`math.linear\mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13295)
 
   Создайте матрицу mat3 из parameter преобразования texture.
 
   **Форма вызова [`glm_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13295):**
 
   ```lm2
-  math\linear\cglm\mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
+  math.linear\cglm\mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   **Реализация в заголовке:** [mat3.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-464) · [LMX adapter: math.lm2:13274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13274)
@@ -3595,14 +3595,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L11898)
+- [`math.linear\mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L11898)
 
   след матрицы
 
   **Форма вызова [`glm_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L11898):**
 
   ```lm2
-  math\linear\cglm\mat3_trace(input_m)
+  math.linear\cglm\mat3_trace(input_m)
   ```
 
   <details>
@@ -3622,14 +3622,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11923)
+- [`math.linear\mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11923)
 
   транспонировать mat3 и сохранить результат в той же матрице
 
   **Форма вызова [`glm_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11923):**
 
   ```lm2
-  math\linear\cglm\mat3_transpose(input_m)
+  math.linear\cglm\mat3_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat3.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-211) · [LMX adapter: math.lm2:11913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11913)
@@ -3642,14 +3642,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11883)
+- [`math.linear\mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11883)
 
   транспонировать mat3 и сохранить в dest
 
   **Форма вызова [`glm_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11883):**
 
   ```lm2
-  math\linear\cglm\mat3_transpose_to(input_m input_dest)
+  math.linear\cglm\mat3_transpose_to(input_m input_dest)
   ```
 
   <details>
@@ -3669,14 +3669,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L11995)
+- [`math.linear\mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L11995)
 
   сделать данную матрицу нулевой.
 
   **Форма вызова [`glm_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L11995):**
 
   ```lm2
-  math\linear\cglm\mat3_zero(input_mat)
+  math.linear\cglm\mat3_zero(input_mat)
   ```
 
   **Реализация в заголовке:** [mat3.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat3.h&lang=ru#line-135) · [LMX adapter: math.lm2:11973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-11973)
@@ -3689,14 +3689,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L11933)
+- [`math.linear\glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L11933)
 
   устарел! используйте версии _copy, _ucopy
 
   **Форма вызова [`glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L11933):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_copy(input_mat input_dest)
+  math.linear\cglm\glmc_mat3_copy(input_mat input_dest)
   ```
 
   **Реализация C:** [mat3.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-13)
@@ -3709,12 +3709,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L11962)
+- [`math.linear\glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L11962)
 
   **Форма вызова [`glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L11962):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_det(input_mat)
+  math.linear\cglm\glmc_mat3_det(input_mat)
   ```
 
   **Реализация C:** [mat3.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-79)
@@ -3727,12 +3727,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L11977)
+- [`math.linear\glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L11977)
 
   **Форма вызова [`glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L11977):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_identity(input_mat)
+  math.linear\cglm\glmc_mat3_identity(input_mat)
   ```
 
   **Реализация C:** [mat3.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-19)
@@ -3745,12 +3745,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15945)
+- [`math.linear\glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15945)
 
   **Форма вызова [`glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15945):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_identity_array(input_mat input_count)
+  math.linear\cglm\glmc_mat3_identity_array(input_mat input_count)
   ```
 
   **Реализация C:** [mat3.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-31)
@@ -3763,12 +3763,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L11939)
+- [`math.linear\glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L11939)
 
   **Форма вызова [`glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L11939):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_inv(input_mat input_dest)
+  math.linear\cglm\glmc_mat3_inv(input_mat input_dest)
   ```
 
   **Реализация C:** [mat3.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-85)
@@ -3781,12 +3781,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L12865)
+- [`math.linear\glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L12865)
 
   **Форма вызова [`glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L12865):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_make(input_src input_dest)
+  math.linear\cglm\glmc_mat3_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat3.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-109)
@@ -3799,12 +3799,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L11859)
+- [`math.linear\glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L11859)
 
   **Форма вызова [`glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L11859):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat3_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat3.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-37)
@@ -3817,12 +3817,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16071)
+- [`math.linear\glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16071)
 
   **Форма вызова [`glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16071):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat3_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat3.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-55)
@@ -3835,12 +3835,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L15723)
+- [`math.linear\glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L15723)
 
   **Форма вызова [`glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L15723):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_print(input_matrix input_ostream)
+  math.linear\cglm\glmc_mat3_print(input_matrix input_ostream)
   ```
 
   **Реализация C:** [io.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fio.c&lang=ru#line-22)
@@ -3853,12 +3853,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L20741)
+- [`math.linear\glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L20741)
 
   **Форма вызова [`glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L20741):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_rmc(input_r input_m input_c)
+  math.linear\cglm\glmc_mat3_rmc(input_r input_m input_c)
   ```
 
   **Реализация C:** [mat3.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-103)
@@ -3871,12 +3871,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L15793)
+- [`math.linear\glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L15793)
 
   **Форма вызова [`glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L15793):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_scale(input_m input_s)
+  math.linear\cglm\glmc_mat3_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat3.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-73)
@@ -3889,12 +3889,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15889)
+- [`math.linear\glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15889)
 
   **Форма вызова [`glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15889):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glmc_mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация C:** [mat3.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-91)
@@ -3907,12 +3907,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15908)
+- [`math.linear\glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15908)
 
   **Форма вызова [`glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15908):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glmc_mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация C:** [mat3.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-97)
@@ -3925,12 +3925,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13284)
+- [`math.linear\glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13284)
 
   **Форма вызова [`glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13284):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
+  math.linear\cglm\glmc_mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   **Реализация C:** [mat3.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-115)
@@ -3943,12 +3943,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L11892)
+- [`math.linear\glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L11892)
 
   **Форма вызова [`glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L11892):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_trace(input_m)
+  math.linear\cglm\glmc_mat3_trace(input_m)
   ```
 
   **Реализация C:** [mat3.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-61)
@@ -3961,12 +3961,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11917)
+- [`math.linear\glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11917)
 
   **Форма вызова [`glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11917):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_transpose(input_m)
+  math.linear\cglm\glmc_mat3_transpose(input_m)
   ```
 
   **Реализация C:** [mat3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-49)
@@ -3979,12 +3979,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11876)
+- [`math.linear\glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11876)
 
   **Форма вызова [`glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11876):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_transpose_to(input_m input_dest)
+  math.linear\cglm\glmc_mat3_transpose_to(input_m input_dest)
   ```
 
   **Реализация C:** [mat3.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-43)
@@ -3997,12 +3997,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L11982)
+- [`math.linear\glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L11982)
 
   **Форма вызова [`glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L11982):**
 
   ```lm2
-  math\linear\cglm\glmc_mat3_zero(input_mat)
+  math.linear\cglm\glmc_mat3_zero(input_mat)
   ```
 
   **Реализация C:** [mat3.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat3.c&lang=ru#line-25)
@@ -4015,12 +4015,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L8635)
+- [`math.linear\glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L8635)
 
   **Форма вызова [`glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L8635):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_(input_arg1)
+  math.linear\cglm\glms_mat3_(input_arg1)
   ```
 
   <details>
@@ -4055,12 +4055,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12042)
+- [`math.linear\glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12042)
 
   **Форма вызова [`glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12042):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_copy(input_mat)
+  math.linear\cglm\glms_mat3_copy(input_mat)
   ```
 
   **Реализация в заголовке:** [mat3.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-61) · [LMX adapter: math.lm2:12037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12037)
@@ -4073,12 +4073,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12056)
+- [`math.linear\glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12056)
 
   **Форма вызова [`glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12056):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_det(input_mat)
+  math.linear\cglm\glms_mat3_det(input_mat)
   ```
 
   **Реализация в заголовке:** [mat3.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-222) · [LMX adapter: math.lm2:12051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12051)
@@ -4091,12 +4091,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L23858)
+- [`math.linear\glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L23858)
 
   **Форма вызова [`glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L23858):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_identity()
+  math.linear\cglm\glms_mat3_identity()
   ```
 
   **Реализация в заголовке:** [mat3.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-83) · [LMX adapter: math.lm2:23853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23853)
@@ -4109,12 +4109,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16245)
+- [`math.linear\glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16245)
 
   **Форма вызова [`glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16245):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_identity_array(input_mat input_count)
+  math.linear\cglm\glms_mat3_identity_array(input_mat input_count)
   ```
 
   **Реализация в заголовке:** [mat3.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-99) · [LMX adapter: math.lm2:16238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16238)
@@ -4127,12 +4127,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12047)
+- [`math.linear\glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12047)
 
   **Форма вызова [`glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12047):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_inv(input_mat)
+  math.linear\cglm\glms_mat3_inv(input_mat)
   ```
 
   **Реализация в заголовке:** [mat3.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-234) · [LMX adapter: math.lm2:12037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12037)
@@ -4145,12 +4145,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L8698)
+- [`math.linear\glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L8698)
 
   **Форма вызова [`glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L8698):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_make(input_src)
+  math.linear\cglm\glms_mat3_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat3.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-298) · [LMX adapter: math.lm2:8692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8692)
@@ -4163,12 +4163,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12015)
+- [`math.linear\glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12015)
 
   **Форма вызова [`glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12015):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat3_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat3.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-137) · [LMX adapter: math.lm2:12009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12009)
@@ -4181,12 +4181,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16280)
+- [`math.linear\glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16280)
 
   **Форма вызова [`glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16280):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_mulv(input_m input_v)
+  math.linear\cglm\glms_mat3_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat3.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-164) · [LMX adapter: math.lm2:16272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16272)
@@ -4199,12 +4199,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16123)
+- [`math.linear\glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16123)
 
   **Форма вызова [`glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16123):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_print(input_matrix input_ostream)
+  math.linear\cglm\glms_mat3_print(input_matrix input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=ru#line-42) · [LMX adapter: math.lm2:16117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16117)
@@ -4217,12 +4217,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L22214)
+- [`math.linear\glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L22214)
 
   **Форма вызова [`glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L22214):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_rmc(input_r input_m input_c)
+  math.linear\cglm\glms_mat3_rmc(input_r input_m input_c)
   ```
 
   **Реализация в заголовке:** [mat3.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-286) · [LMX adapter: math.lm2:22205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22205)
@@ -4235,12 +4235,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16156)
+- [`math.linear\glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16156)
 
   **Форма вызова [`glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16156):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_scale(input_m input_s)
+  math.linear\cglm\glms_mat3_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat3.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-208) · [LMX adapter: math.lm2:16149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16149)
@@ -4253,12 +4253,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16205)
+- [`math.linear\glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16205)
 
   **Форма вызова [`glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16205):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glms_mat3_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация в заголовке:** [mat3.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-250) · [LMX adapter: math.lm2:16195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16195)
@@ -4271,12 +4271,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16219)
+- [`math.linear\glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16219)
 
   **Форма вызова [`glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16219):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glms_mat3_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация в заголовке:** [mat3.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-265) · [LMX adapter: math.lm2:16209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16209)
@@ -4289,12 +4289,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L9360)
+- [`math.linear\glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L9360)
 
   **Форма вызова [`glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L9360):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_textrans(input_sx input_sy input_rot input_tx input_ty)
+  math.linear\cglm\glms_mat3_textrans(input_sx input_sy input_rot input_tx input_ty)
   ```
 
   **Реализация в заголовке:** [mat3.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-316) · [LMX adapter: math.lm2:9346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9346)
@@ -4307,12 +4307,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12024)
+- [`math.linear\glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12024)
 
   **Форма вызова [`glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12024):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_trace(input_m)
+  math.linear\cglm\glms_mat3_trace(input_m)
   ```
 
   **Реализация в заголовке:** [mat3.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-179) · [LMX adapter: math.lm2:12019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12019)
@@ -4325,12 +4325,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12005)
+- [`math.linear\glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12005)
 
   **Форма вызова [`glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12005):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_transpose(input_m)
+  math.linear\cglm\glms_mat3_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat3.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-150) · [LMX adapter: math.lm2:12000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12000)
@@ -4343,12 +4343,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L23863)
+- [`math.linear\glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L23863)
 
   **Форма вызова [`glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L23863):**
 
   ```lm2
-  math\linear\cglm\glms_mat3_zero()
+  math.linear\cglm\glms_mat3_zero()
   ```
 
   **Реализация в заголовке:** [mat3.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat3.h&lang=ru#line-115) · [LMX adapter: math.lm2:23853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23853)
@@ -4373,7 +4373,7 @@
 | `col1`, `col2`, `row1`, `row2` | Индексы переставляемых столбцов или строк, начиная с нуля. |
 | `r`, `c` | В `rmc` — входные векторы строки и столбца: возвращается скаляр `r × m × c`. |
 
-- [`math\linear\mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12261)
+- [`math.linear\mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12261)
 
   конвертирует mat4 в SIMD type Apple simd_float4x4
 
@@ -4382,7 +4382,7 @@
   **Форма вызова [`glm_mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12261):**
 
   ```lm2
-  math\linear\cglm\mat4_applesimd(input_m)
+  math.linear\cglm\mat4_applesimd(input_m)
   ```
 
   **Реализация в заголовке:** [applesimd.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fapplesimd.h&lang=ru#line-25) · [LMX adapter: math.lm2:12254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12254)
@@ -4395,14 +4395,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12316)
+- [`math.linear\mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12316)
 
   скопировать все member [mat] в [dest]
 
   **Форма вызова [`glm_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12316):**
 
   ```lm2
-  math\linear\cglm\mat4_copy(input_mat input_dest)
+  math.linear\cglm\mat4_copy(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-129) · [LMX adapter: math.lm2:12279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12279)
@@ -4415,7 +4415,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12353)
+- [`math.linear\mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12353)
 
   определитель mat4
 
@@ -4424,7 +4424,7 @@
   **Форма вызова [`glm_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12353):**
 
   ```lm2
-  math\linear\cglm\mat4_det(input_mat)
+  math.linear\cglm\mat4_det(input_mat)
   ```
 
   <a id="worked-capi_a2860b7bf5633658"></a>
@@ -4433,7 +4433,7 @@
   Проверим, обратимо ли преобразование transform, которое сжимает все точки в одну плоскость.
 
   ```lm2
-  determinant :float math\linear\cglm\mat4_det(transform)
+  determinant :float math.linear\cglm\mat4_det(transform)
   singular :int (determinant = 0.0)
   ```
 
@@ -4449,7 +4449,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12384)
+- [`math.linear\mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12384)
 
   сделать данную матрицу тождественной. Это идентично приведенному ниже, но с помощью этой функции это проще сделать, особенно для участников, например. glm_mat4_identity(aStruct->aMatrix);
 
@@ -4465,7 +4465,7 @@
   **Форма вызова [`glm_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12384):**
 
   ```lm2
-  math\linear\cglm\mat4_identity(input_mat)
+  math.linear\cglm\mat4_identity(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-169) · [LMX adapter: math.lm2:12357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12357)
@@ -4478,14 +4478,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17735)
+- [`math.linear\mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17735)
 
   создать единичную матрицу каждого элемента данного матричного array
 
   **Форма вызова [`glm_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17735):**
 
   ```lm2
-  math\linear\cglm\mat4_identity_array(input_mat input_count)
+  math.linear\cglm\mat4_identity_array(input_mat input_count)
   ```
 
   **Реализация в заголовке:** [mat4.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-184) · [LMX adapter: math.lm2:17722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17722)
@@ -4498,14 +4498,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L15934)
+- [`math.linear\mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L15934)
 
   скопируйте mat3 в верхний левый угол mat4
 
   **Форма вызова [`glm_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L15934):**
 
   ```lm2
-  math\linear\cglm\mat4_ins3(input_mat input_dest)
+  math.linear\cglm\mat4_ins3(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-287) · [LMX adapter: math.lm2:15921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-15921)
@@ -4518,14 +4518,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12323)
+- [`math.linear\mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12323)
 
   инвертировать mat4 и сохранить в dest
 
   **Форма вызова [`glm_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12323):**
 
   ```lm2
-  math\linear\cglm\mat4_inv(input_mat input_dest)
+  math.linear\cglm\mat4_inv(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-652) · [LMX adapter: math.lm2:12279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12279)
@@ -4538,14 +4538,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12330)
+- [`math.linear\mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12330)
 
   инвертировать mat4 и сохранить в dest
 
   **Форма вызова [`glm_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12330):**
 
   ```lm2
-  math\linear\cglm\mat4_inv_fast(input_mat input_dest)
+  math.linear\cglm\mat4_inv_fast(input_mat input_dest)
   ```
 
   <details>
@@ -4567,14 +4567,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_make`](../../docs/core_catalog/bindings/math.lm2#L12926)
+- [`math.linear\mat4_make`](../../docs/core_catalog/bindings/math.lm2#L12926)
 
   Создать матрицу mat4 из pointer
 
   **Форма вызова [`glm_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L12926):**
 
   ```lm2
-  math\linear\cglm\mat4_make(input_src input_dest)
+  math.linear\cglm\mat4_make(input_src input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-791) · [LMX adapter: math.lm2:12913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12913)
@@ -4587,7 +4587,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12172)
+- [`math.linear\mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12172)
 
   умножьте m1 и m2 на dest
 
@@ -4601,7 +4601,7 @@
   **Форма вызова [`glm_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12172):**
 
   ```lm2
-  math\linear\cglm\mat4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\mat4_mul(input_m1 input_m2 input_dest)
   ```
 
   <details>
@@ -4621,7 +4621,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L17717)
+- [`math.linear\mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L17717)
 
   mupliply N mat4 матрицы и сохранить результат в dest
 
@@ -4636,7 +4636,7 @@
   **Форма вызова [`glm_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L17717):**
 
   ```lm2
-  math\linear\cglm\mat4_mulN(input_matrices input_len input_dest)
+  math.linear\cglm\mat4_mulN(input_matrices input_len input_dest)
   ```
 
   <details>
@@ -4659,14 +4659,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18072)
+- [`math.linear\mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18072)
 
   умножьте mat4 на vec4 (вектор-столбец) и сохраните в векторе назначения
 
   **Форма вызова [`glm_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18072):**
 
   ```lm2
-  math\linear\cglm\mat4_mulv(input_m input_v input_dest)
+  math.linear\cglm\mat4_mulv(input_m input_v input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-399) · [LMX adapter: math.lm2:18057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18057)
@@ -4679,14 +4679,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L17921)
+- [`math.linear\mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L17921)
 
   умножить вектор с помощью mat4
 
   **Форма вызова [`glm_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L17921):**
 
   ```lm2
-  math\linear\cglm\mat4_mulv3(input_m input_v input_last input_dest)
+  math.linear\cglm\mat4_mulv3(input_m input_v input_last input_dest)
   ```
 
   <details>
@@ -4706,14 +4706,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L17669)
+- [`math.linear\mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L17669)
 
   скопировать верхний левый угол mat4 в mat3
 
   **Форма вызова [`glm_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L17669):**
 
   ```lm2
-  math\linear\cglm\mat4_pick3(input_mat input_dest)
+  math.linear\cglm\mat4_pick3(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-241) · [LMX adapter: math.lm2:17650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17650)
@@ -4726,14 +4726,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L17676)
+- [`math.linear\mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L17676)
 
   скопировать верхний левый угол mat4 в mat3 (транспонированный)
 
   **Форма вызова [`glm_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L17676):**
 
   ```lm2
-  math\linear\cglm\mat4_pick3t(input_mat input_dest)
+  math.linear\cglm\mat4_pick3t(input_mat input_dest)
   ```
 
   <details>
@@ -4753,12 +4753,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_print`](../../docs/core_catalog/bindings/math.lm2#L16539)
+- [`math.linear\mat4_print`](../../docs/core_catalog/bindings/math.lm2#L16539)
 
   **Форма вызова [`glm_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L16539):**
 
   ```lm2
-  math\linear\cglm\mat4_print(input_matrix input_ostream)
+  math.linear\cglm\mat4_print(input_matrix input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-120) · [LMX adapter: math.lm2:16527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16527)
@@ -4771,7 +4771,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L22828)
+- [`math.linear\mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L22828)
 
   помощник для R (вектор-строка) * M (матрица) * C (вектор-столбец)
 
@@ -4780,7 +4780,7 @@
   **Форма вызова [`glm_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L22828):**
 
   ```lm2
-  math\linear\cglm\mat4_rmc(input_r input_m input_c)
+  math.linear\cglm\mat4_rmc(input_r input_m input_c)
   ```
 
   <details>
@@ -4802,14 +4802,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L16591)
+- [`math.linear\mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L16591)
 
   масштабная (умножить на скалярную) матрицу
 
   **Форма вызова [`glm_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L16591):**
 
   ```lm2
-  math\linear\cglm\mat4_scale(input_m input_s)
+  math.linear\cglm\mat4_scale(input_m input_s)
   ```
 
   <details>
@@ -4829,14 +4829,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L16598)
+- [`math.linear\mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L16598)
 
   масштабировать (умножать на скалярную) матрицу без оптимизации SIMD
 
   **Форма вызова [`glm_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L16598):**
 
   ```lm2
-  math\linear\cglm\mat4_scale_p(input_m input_s)
+  math.linear\cglm\mat4_scale_p(input_m input_s)
   ```
 
   <details>
@@ -4856,14 +4856,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L17626)
+- [`math.linear\mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L17626)
 
   поменять местами два столбца матрицы
 
   **Форма вызова [`glm_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L17626):**
 
   ```lm2
-  math\linear\cglm\mat4_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация в заголовке:** [mat4.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-727) · [LMX adapter: math.lm2:17611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17611)
@@ -4876,14 +4876,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L17645)
+- [`math.linear\mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L17645)
 
   поменять местами две строки матрицы
 
   **Форма вызова [`glm_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L17645):**
 
   ```lm2
-  math\linear\cglm\mat4_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация в заголовке:** [mat4.h:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-743) · [LMX adapter: math.lm2:17630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-17630)
@@ -4896,14 +4896,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13321)
+- [`math.linear\mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13321)
 
   Создайте матрицу mat4 из parameter преобразования texture.
 
   **Форма вызова [`glm_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13321):**
 
   ```lm2
-  math\linear\cglm\mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
+  math.linear\cglm\mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-815) · [LMX adapter: math.lm2:13300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-13300)
@@ -4916,14 +4916,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12235)
+- [`math.linear\mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12235)
 
   след матрицы
 
   **Форма вызова [`glm_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12235):**
 
   ```lm2
-  math\linear\cglm\mat4_trace(input_m)
+  math.linear\cglm\mat4_trace(input_m)
   ```
 
   <details>
@@ -4943,14 +4943,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12241)
+- [`math.linear\mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12241)
 
   след матрицы (часть вращения)
 
   **Форма вызова [`glm_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12241):**
 
   ```lm2
-  math\linear\cglm\mat4_trace3(input_m)
+  math.linear\cglm\mat4_trace3(input_m)
   ```
 
   <details>
@@ -4970,14 +4970,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12275)
+- [`math.linear\mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12275)
 
   транспонировать mat4 и сохранить результат в той же матрице
 
   **Форма вызова [`glm_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12275):**
 
   ```lm2
-  math\linear\cglm\mat4_transpose(input_m)
+  math.linear\cglm\mat4_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat4.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-549) · [LMX adapter: math.lm2:12265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12265)
@@ -4990,14 +4990,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12204)
+- [`math.linear\mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12204)
 
   транспонировать mat4 и сохранить в dest
 
   **Форма вызова [`glm_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12204):**
 
   ```lm2
-  math\linear\cglm\mat4_transpose_to(input_m input_dest)
+  math.linear\cglm\mat4_transpose_to(input_m input_dest)
   ```
 
   <details>
@@ -5017,14 +5017,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12337)
+- [`math.linear\mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12337)
 
   скопировать все member [mat] в [dest]
 
   **Форма вызова [`glm_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12337):**
 
   ```lm2
-  math\linear\cglm\mat4_ucopy(input_mat input_dest)
+  math.linear\cglm\mat4_ucopy(input_mat input_dest)
   ```
 
   <details>
@@ -5044,14 +5044,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12390)
+- [`math.linear\mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12390)
 
   сделать данную матрицу нулевой.
 
   **Форма вызова [`glm_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12390):**
 
   ```lm2
-  math\linear\cglm\mat4_zero(input_mat)
+  math.linear\cglm\mat4_zero(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fmat4.h&lang=ru#line-200) · [LMX adapter: math.lm2:12357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12357)
@@ -5064,14 +5064,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L19789)
+- [`math.linear\pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L19789)
 
   определить регион комплектования
 
   **Форма вызова [`glm_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L19789):**
 
   ```lm2
-  math\linear\cglm\pickmatrix(input_center input_size input_vp input_dest)
+  math.linear\cglm\pickmatrix(input_center input_size input_vp input_dest)
   ```
 
   **Реализация в заголовке:** [project.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fproject.h&lang=ru#line-149) · [LMX adapter: math.lm2:19771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19771)
@@ -5084,12 +5084,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12284)
+- [`math.linear\glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12284)
 
   **Форма вызова [`glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12284):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_copy(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_copy(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-19)
@@ -5102,12 +5102,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12346)
+- [`math.linear\glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12346)
 
   **Форма вызова [`glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12346):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_det(input_mat)
+  math.linear\cglm\glmc_mat4_det(input_mat)
   ```
 
   **Реализация C:** [mat4.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-127)
@@ -5120,12 +5120,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12366)
+- [`math.linear\glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12366)
 
   **Форма вызова [`glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12366):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_identity(input_mat)
+  math.linear\cglm\glmc_mat4_identity(input_mat)
   ```
 
   **Реализация C:** [mat4.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-25)
@@ -5138,12 +5138,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17728)
+- [`math.linear\glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17728)
 
   **Форма вызова [`glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17728):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_identity_array(input_mat input_count)
+  math.linear\cglm\glmc_mat4_identity_array(input_mat input_count)
   ```
 
   **Реализация C:** [mat4.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-31)
@@ -5156,12 +5156,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L15927)
+- [`math.linear\glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L15927)
 
   **Форма вызова [`glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L15927):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_ins3(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_ins3(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-55)
@@ -5174,12 +5174,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12290)
+- [`math.linear\glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12290)
 
   **Форма вызова [`glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12290):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_inv(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-133)
@@ -5192,12 +5192,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12296)
+- [`math.linear\glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12296)
 
   **Форма вызова [`glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12296):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv_fast(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_inv_fast(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-145)
@@ -5210,12 +5210,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L12302)
+- [`math.linear\glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L12302)
 
   **Форма вызова [`glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L12302):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_inv_precise(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_inv_precise(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-139)
@@ -5228,12 +5228,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L12919)
+- [`math.linear\glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L12919)
 
   **Форма вызова [`glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L12919):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_make(input_src input_dest)
+  math.linear\cglm\glmc_mat4_make(input_src input_dest)
   ```
 
   **Реализация C:** [mat4.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-169)
@@ -5246,12 +5246,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12149)
+- [`math.linear\glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12149)
 
   **Форма вызова [`glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12149):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mul(input_m1 input_m2 input_dest)
+  math.linear\cglm\glmc_mat4_mul(input_m1 input_m2 input_dest)
   ```
 
   **Реализация C:** [mat4.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-61)
@@ -5264,12 +5264,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L17709)
+- [`math.linear\glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L17709)
 
   **Форма вызова [`glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L17709):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulN(input_matrices input_len input_dest)
+  math.linear\cglm\glmc_mat4_mulN(input_matrices input_len input_dest)
   ```
 
   **Реализация C:** [mat4.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-67)
@@ -5282,12 +5282,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18064)
+- [`math.linear\glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18064)
 
   **Форма вызова [`glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18064):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulv(input_m input_v input_dest)
+  math.linear\cglm\glmc_mat4_mulv(input_m input_v input_dest)
   ```
 
   **Реализация C:** [mat4.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-73)
@@ -5300,12 +5300,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L17912)
+- [`math.linear\glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L17912)
 
   **Форма вызова [`glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L17912):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_mulv3(input_m input_v input_last input_dest)
+  math.linear\cglm\glmc_mat4_mulv3(input_m input_v input_last input_dest)
   ```
 
   **Реализация C:** [mat4.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-79)
@@ -5318,12 +5318,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L17656)
+- [`math.linear\glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L17656)
 
   **Форма вызова [`glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L17656):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_pick3(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_pick3(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-43)
@@ -5336,12 +5336,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L17662)
+- [`math.linear\glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L17662)
 
   **Форма вызова [`glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L17662):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_pick3t(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_pick3t(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-49)
@@ -5354,12 +5354,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L16533)
+- [`math.linear\glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L16533)
 
   **Форма вызова [`glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L16533):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_print(input_matrix input_ostream)
+  math.linear\cglm\glmc_mat4_print(input_matrix input_ostream)
   ```
 
   **Реализация C:** [io.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fio.c&lang=ru#line-15)
@@ -5372,12 +5372,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L22819)
+- [`math.linear\glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L22819)
 
   **Форма вызова [`glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L22819):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_rmc(input_r input_m input_c)
+  math.linear\cglm\glmc_mat4_rmc(input_r input_m input_c)
   ```
 
   **Реализация C:** [mat4.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-163)
@@ -5390,12 +5390,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L16572)
+- [`math.linear\glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L16572)
 
   **Форма вызова [`glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L16572):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_scale(input_m input_s)
+  math.linear\cglm\glmc_mat4_scale(input_m input_s)
   ```
 
   **Реализация C:** [mat4.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-121)
@@ -5408,12 +5408,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L16578)
+- [`math.linear\glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L16578)
 
   **Форма вызова [`glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L16578):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_scale_p(input_m input_s)
+  math.linear\cglm\glmc_mat4_scale_p(input_m input_s)
   ```
 
   **Реализация C:** [mat4.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-115)
@@ -5426,12 +5426,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L17618)
+- [`math.linear\glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L17618)
 
   **Форма вызова [`glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L17618):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glmc_mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация C:** [mat4.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-151)
@@ -5444,12 +5444,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L17637)
+- [`math.linear\glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L17637)
 
   **Форма вызова [`glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L17637):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glmc_mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация C:** [mat4.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-157)
@@ -5462,12 +5462,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13310)
+- [`math.linear\glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13310)
 
   **Форма вызова [`glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13310):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
+  math.linear\cglm\glmc_mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
   ```
 
   **Реализация C:** [mat4.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-175)
@@ -5480,12 +5480,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12224)
+- [`math.linear\glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12224)
 
   **Форма вызова [`glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12224):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_trace(input_m)
+  math.linear\cglm\glmc_mat4_trace(input_m)
   ```
 
   **Реализация C:** [mat4.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-85)
@@ -5498,12 +5498,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12229)
+- [`math.linear\glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12229)
 
   **Форма вызова [`glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12229):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_trace3(input_m)
+  math.linear\cglm\glmc_mat4_trace3(input_m)
   ```
 
   **Реализация C:** [mat4.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-91)
@@ -5516,12 +5516,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12269)
+- [`math.linear\glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12269)
 
   **Форма вызова [`glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12269):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_transpose(input_m)
+  math.linear\cglm\glmc_mat4_transpose(input_m)
   ```
 
   **Реализация C:** [mat4.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-109)
@@ -5534,12 +5534,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12197)
+- [`math.linear\glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12197)
 
   **Форма вызова [`glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12197):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_transpose_to(input_m input_dest)
+  math.linear\cglm\glmc_mat4_transpose_to(input_m input_dest)
   ```
 
   **Реализация C:** [mat4.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-103)
@@ -5552,14 +5552,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12309)
+- [`math.linear\glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12309)
 
   устарел! используйте версии _copy, _ucopy
 
   **Форма вызова [`glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12309):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_ucopy(input_mat input_dest)
+  math.linear\cglm\glmc_mat4_ucopy(input_mat input_dest)
   ```
 
   **Реализация C:** [mat4.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-13)
@@ -5572,12 +5572,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12371)
+- [`math.linear\glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12371)
 
   **Форма вызова [`glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12371):**
 
   ```lm2
-  math\linear\cglm\glmc_mat4_zero(input_mat)
+  math.linear\cglm\glmc_mat4_zero(input_mat)
   ```
 
   **Реализация C:** [mat4.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fmat4.c&lang=ru#line-37)
@@ -5590,12 +5590,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L19780)
+- [`math.linear\glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L19780)
 
   **Форма вызова [`glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L19780):**
 
   ```lm2
-  math\linear\cglm\glmc_pickmatrix(input_center input_size input_vp input_dest)
+  math.linear\cglm\glmc_pickmatrix(input_center input_size input_vp input_dest)
   ```
 
   **Реализация C:** [project.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fproject.c&lang=ru#line-37)
@@ -5608,12 +5608,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L8657)
+- [`math.linear\glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L8657)
 
   **Форма вызова [`glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L8657):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_(input_arg1)
+  math.linear\cglm\glms_mat4_(input_arg1)
   ```
 
   <details>
@@ -5657,12 +5657,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12612)
+- [`math.linear\glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12612)
 
   **Форма вызова [`glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12612):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_copy(input_mat)
+  math.linear\cglm\glms_mat4_copy(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-93) · [LMX adapter: math.lm2:12607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12607)
@@ -5675,12 +5675,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12636)
+- [`math.linear\glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12636)
 
   **Форма вызова [`glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12636):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_det(input_mat)
+  math.linear\cglm\glms_mat4_det(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-376) · [LMX adapter: math.lm2:12631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12631)
@@ -5693,12 +5693,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L23887)
+- [`math.linear\glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L23887)
 
   **Форма вызова [`glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L23887):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_identity()
+  math.linear\cglm\glms_mat4_identity()
   ```
 
   **Реализация в заголовке:** [mat4.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-115) · [LMX adapter: math.lm2:23882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23882)
@@ -5711,12 +5711,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18895)
+- [`math.linear\glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18895)
 
   **Форма вызова [`glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18895):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_identity_array(input_mat input_count)
+  math.linear\cglm\glms_mat4_identity_array(input_mat input_count)
   ```
 
   **Реализация в заголовке:** [mat4.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-131) · [LMX adapter: math.lm2:18888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18888)
@@ -5729,12 +5729,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16233)
+- [`math.linear\glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16233)
 
   **Форма вызова [`glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16233):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_ins3(input_mat input_dest)
+  math.linear\cglm\glms_mat4_ins3(input_mat input_dest)
   ```
 
   **Реализация в заголовке:** [mat4.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-192) · [LMX adapter: math.lm2:16224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-16224)
@@ -5747,12 +5747,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12617)
+- [`math.linear\glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12617)
 
   **Форма вызова [`glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12617):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_inv(input_mat)
+  math.linear\cglm\glms_mat4_inv(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-388) · [LMX adapter: math.lm2:12607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12607)
@@ -5765,12 +5765,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12622)
+- [`math.linear\glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12622)
 
   **Форма вызова [`glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12622):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_inv_fast(input_mat)
+  math.linear\cglm\glms_mat4_inv_fast(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-408) · [LMX adapter: math.lm2:12607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12607)
@@ -5783,12 +5783,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L8728)
+- [`math.linear\glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L8728)
 
   **Форма вызова [`glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L8728):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_make(input_src)
+  math.linear\cglm\glms_mat4_make(input_src)
   ```
 
   **Реализация в заголовке:** [mat4.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-472) · [LMX adapter: math.lm2:8722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8722)
@@ -5801,12 +5801,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12535)
+- [`math.linear\glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12535)
 
   **Форма вызова [`glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12535):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mul(input_m1 input_m2)
+  math.linear\cglm\glms_mat4_mul(input_m1 input_m2)
   ```
 
   **Реализация в заголовке:** [mat4.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-213) · [LMX adapter: math.lm2:12529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12529)
@@ -5819,12 +5819,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18883)
+- [`math.linear\glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18883)
 
   **Форма вызова [`glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18883):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulN(input_matrices input_len)
+  math.linear\cglm\glms_mat4_mulN(input_matrices input_len)
   ```
 
   **Реализация в заголовке:** [mat4.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-240) · [LMX adapter: math.lm2:18875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18875)
@@ -5837,12 +5837,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18994)
+- [`math.linear\glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18994)
 
   **Форма вызова [`glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18994):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulv(input_m input_v)
+  math.linear\cglm\glms_mat4_mulv(input_m input_v)
   ```
 
   **Реализация в заголовке:** [mat4.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-260) · [LMX adapter: math.lm2:18986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18986)
@@ -5855,12 +5855,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18953)
+- [`math.linear\glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18953)
 
   **Форма вызова [`glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18953):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_mulv3(input_m input_v input_last)
+  math.linear\cglm\glms_mat4_mulv3(input_m input_v input_last)
   ```
 
   **Реализация в заголовке:** [mat4.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-316) · [LMX adapter: math.lm2:18941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18941)
@@ -5873,12 +5873,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L12645)
+- [`math.linear\glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L12645)
 
   **Форма вызова [`glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L12645):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_pick3(input_mat)
+  math.linear\cglm\glms_mat4_pick3(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-161) · [LMX adapter: math.lm2:12640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12640)
@@ -5891,12 +5891,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L12650)
+- [`math.linear\glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L12650)
 
   **Форма вызова [`glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L12650):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_pick3t(input_mat)
+  math.linear\cglm\glms_mat4_pick3t(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-177) · [LMX adapter: math.lm2:12640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12640)
@@ -5909,14 +5909,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L18167)
+- [`math.linear\glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L18167)
 
   function: матрица CGLM_INLINE void glms_mat4_print(mat4s, FILE *ostream); Матрица CGLM_INLINE void glms_mat3_print(mat3s, FILE *ostream); CGLM_INLINE void glms_vec4_print(vec4s vec, FILE *ostream); CGLM_INLINE void glms_ivec4_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_vec3_print(vec3s vec, FILE *ostream); CGLM_INLINE void glms_ivec3_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_vec2_print(vec2s vec, FILE *ostream); CGLM_INLINE void glms_ivec2_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_versor_print(версия vec, FILE *ostream); CGLM_INLINE void glms_aabb_print(vec3s bbox[2], const char *tag, FILE *ostream);
 
   **Форма вызова [`glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L18167):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_print(input_matrix input_ostream)
+  math.linear\cglm\glms_mat4_print(input_matrix input_ostream)
   ```
 
   <details>
@@ -5936,12 +5936,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23268)
+- [`math.linear\glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23268)
 
   **Форма вызова [`glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23268):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_rmc(input_r input_m input_c)
+  math.linear\cglm\glms_mat4_rmc(input_r input_m input_c)
   ```
 
   **Реализация в заголовке:** [mat4.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-460) · [LMX adapter: math.lm2:23259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23259)
@@ -5954,12 +5954,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L18232)
+- [`math.linear\glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L18232)
 
   **Форма вызова [`glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L18232):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_scale(input_m input_s)
+  math.linear\cglm\glms_mat4_scale(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat4.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-362) · [LMX adapter: math.lm2:18225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18225)
@@ -5972,12 +5972,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L18238)
+- [`math.linear\glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L18238)
 
   **Форма вызова [`glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L18238):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_scale_p(input_m input_s)
+  math.linear\cglm\glms_mat4_scale_p(input_m input_s)
   ```
 
   **Реализация в заголовке:** [mat4.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-346) · [LMX adapter: math.lm2:18225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18225)
@@ -5990,12 +5990,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18842)
+- [`math.linear\glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18842)
 
   **Форма вызова [`glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18842):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_swap_col(input_mat input_col1 input_col2)
+  math.linear\cglm\glms_mat4_swap_col(input_mat input_col1 input_col2)
   ```
 
   **Реализация в заголовке:** [mat4.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-424) · [LMX adapter: math.lm2:18832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18832)
@@ -6008,12 +6008,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18856)
+- [`math.linear\glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18856)
 
   **Форма вызова [`glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18856):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_swap_row(input_mat input_row1 input_row2)
+  math.linear\cglm\glms_mat4_swap_row(input_mat input_row1 input_row2)
   ```
 
   **Реализация в заголовке:** [mat4.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-439) · [LMX adapter: math.lm2:18846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18846)
@@ -6026,12 +6026,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L9378)
+- [`math.linear\glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L9378)
 
   **Форма вызова [`glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L9378):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_textrans(input_sx input_sy input_rot input_tx input_ty)
+  math.linear\cglm\glms_mat4_textrans(input_sx input_sy input_rot input_tx input_ty)
   ```
 
   **Реализация в заголовке:** [mat4.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-490) · [LMX adapter: math.lm2:9364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9364)
@@ -6044,12 +6044,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12571)
+- [`math.linear\glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12571)
 
   **Форма вызова [`glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12571):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_trace(input_m)
+  math.linear\cglm\glms_mat4_trace(input_m)
   ```
 
   **Реализация в заголовке:** [mat4.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-275) · [LMX adapter: math.lm2:12566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12566)
@@ -6062,12 +6062,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12576)
+- [`math.linear\glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12576)
 
   **Форма вызова [`glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12576):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_trace3(input_m)
+  math.linear\cglm\glms_mat4_trace3(input_m)
   ```
 
   **Реализация в заголовке:** [mat4.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-288) · [LMX adapter: math.lm2:12566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12566)
@@ -6080,12 +6080,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12525)
+- [`math.linear\glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12525)
 
   **Форма вызова [`glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12525):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_transpose(input_m)
+  math.linear\cglm\glms_mat4_transpose(input_m)
   ```
 
   **Реализация в заголовке:** [mat4.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-330) · [LMX adapter: math.lm2:12513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12513)
@@ -6098,12 +6098,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12627)
+- [`math.linear\glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12627)
 
   **Форма вызова [`glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12627):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_ucopy(input_mat)
+  math.linear\cglm\glms_mat4_ucopy(input_mat)
   ```
 
   **Реализация в заголовке:** [mat4.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-79) · [LMX adapter: math.lm2:12607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-12607)
@@ -6116,12 +6116,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L23892)
+- [`math.linear\glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L23892)
 
   **Форма вызова [`glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L23892):**
 
   ```lm2
-  math\linear\cglm\glms_mat4_zero()
+  math.linear\cglm\glms_mat4_zero()
   ```
 
   **Реализация в заголовке:** [mat4.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4.h&lang=ru#line-147) · [LMX adapter: math.lm2:23882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23882)

@@ -9,11 +9,11 @@ Two discs of radius 1 have centres at (0, 0) and (1, 0). Test for overlap.
 
 ```lm2
 OverlappingDiscs:
-    first :geo\collision\cute_c2\c2Circle
-    second :geo\collision\cute_c2\c2Circle
+    first :geo.collision\cute_c2\c2Circle
+    second :geo.collision\cute_c2\c2Circle
     return: int
     run:
-        return: geo\collision\cute_c2\c2CircletoCircle(first second)
+        return: geo.collision\cute_c2\c2CircletoCircle(first second)
 ```
 
 The centres are one unit apart and the radii sum to two. The result 1 confirms overlap.
@@ -57,7 +57,7 @@ CUTE_C2_API int c2AABBtoAABB ( c2AABB A , c2AABB B )
 **Call shape [`c2AABBtoAABB`](../geo.lm2#L173):**
 
 ```lm2
-geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
+geo.collision\cute_c2\c2AABBtoAABB(input_A input_B)
 ```
 
 **Implementation in header:** [cute_c2.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1376) · [LMX adapter: geo.lm2:166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-166)
@@ -87,7 +87,7 @@ CUTE_C2_API void c2AABBtoAABBManifold ( c2AABB A , c2AABB B , c2Manifold * m )
 **Call shape [`c2AABBtoAABBManifold`](../geo.lm2#L430):**
 
 ```lm2
-geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
+geo.collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
 ```
 
 **Implementation in header:** [cute_c2.h:1784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1784) · [LMX adapter: geo.lm2:422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-422)
@@ -118,7 +118,7 @@ CUTE_C2_API int c2AABBtoCapsule ( c2AABB A , c2Capsule B )
 **Call shape [`c2AABBtoCapsule`](../geo.lm2#L443):**
 
 ```lm2
-geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
+geo.collision\cute_c2\c2AABBtoCapsule(input_A input_B)
 ```
 
 **Implementation in header:** [cute_c2.h:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1429) · [LMX adapter: geo.lm2:435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-435)
@@ -148,7 +148,7 @@ CUTE_C2_API void c2AABBtoCapsuleManifold ( c2AABB A , c2Capsule B , c2Manifold *
 **Call shape [`c2AABBtoCapsuleManifold`](../geo.lm2#L457):**
 
 ```lm2
-geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
+geo.collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
 ```
 
 **Implementation in header:** [cute_c2.h:1841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1841) · [LMX adapter: geo.lm2:448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-448)
@@ -180,7 +180,7 @@ CUTE_C2_API int c2AABBtoPoly ( c2AABB A , const c2Poly * B , const c2x * bx )
 **Call shape [`c2AABBtoPoly`](../geo.lm2#L474):**
 
 ```lm2
-geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
+geo.collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
 ```
 
 **Implementation in header:** [cute_c2.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1447) · [LMX adapter: geo.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-462)
@@ -213,7 +213,7 @@ CUTE_C2_API void c2AABBtoPolyManifold ( c2AABB A , const c2Poly * B , const c2x 
 **Call shape [`c2AABBtoPolyManifold`](../geo.lm2#L493):**
 
 ```lm2
-geo\collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
+geo.collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
 ```
 
 **Implementation in header:** [cute_c2.h:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1932) · [LMX adapter: geo.lm2:479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-479)
@@ -243,7 +243,7 @@ C2_INLINE c2v c2Absv ( c2v a )
 **Call shape [`c2Absv`](../geo.lm2#L269):**
 
 ```lm2
-geo\collision\cute_c2\c2Absv(input_a)
+geo.collision\cute_c2\c2Absv(input_a)
 ```
 
 **Implementation in header:** [cute_c2.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-474) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
@@ -274,7 +274,7 @@ C2_INLINE c2v c2Add ( c2v a , c2v b )
 **Call shape [`c2Add`](../geo.lm2#L334):**
 
 ```lm2
-geo\collision\cute_c2\c2Add(input_a input_b)
+geo.collision\cute_c2\c2Add(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-462) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
@@ -303,7 +303,7 @@ C2_INLINE void c2BBVerts ( c2v * out , c2AABB * bb )
 **Call shape [`c2BBVerts`](../geo.lm2#L1065):**
 
 ```lm2
-geo\collision\cute_c2\c2BBVerts(input_out input_bb)
+geo.collision\cute_c2\c2BBVerts(input_out input_bb)
 ```
 
 **Implementation in header:** [cute_c2.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-521) · [LMX adapter: geo.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1059)
@@ -333,7 +333,7 @@ C2_INLINE c2v c2CCW90 ( c2v a )
 **Call shape [`c2CCW90`](../geo.lm2#L274):**
 
 ```lm2
-geo\collision\cute_c2\c2CCW90(input_a)
+geo.collision\cute_c2\c2CCW90(input_a)
 ```
 
 **Implementation in header:** [cute_c2.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-469) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
@@ -364,7 +364,7 @@ CUTE_C2_API int c2CapsuletoCapsule ( c2Capsule A , c2Capsule B )
 **Call shape [`c2CapsuletoCapsule`](../geo.lm2#L185):**
 
 ```lm2
-geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
+geo.collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
 ```
 
 **Implementation in header:** [cute_c2.h:1435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1435) · [LMX adapter: geo.lm2:178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-178)
@@ -394,7 +394,7 @@ CUTE_C2_API void c2CapsuletoCapsuleManifold ( c2Capsule A , c2Capsule B , c2Mani
 **Call shape [`c2CapsuletoCapsuleManifold`](../geo.lm2#L506):**
 
 ```lm2
-geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
+geo.collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
 ```
 
 **Implementation in header:** [cute_c2.h:1852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1852) · [LMX adapter: geo.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-498)
@@ -426,7 +426,7 @@ CUTE_C2_API int c2CapsuletoPoly ( c2Capsule A , const c2Poly * B , const c2x * b
 **Call shape [`c2CapsuletoPoly`](../geo.lm2#L523):**
 
 ```lm2
-geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
+geo.collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
 ```
 
 **Implementation in header:** [cute_c2.h:1453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1453) · [LMX adapter: geo.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-511)
@@ -457,7 +457,7 @@ CUTE_C2_API void c2CapsuletoPolyManifold ( c2Capsule A , const c2Poly * B , cons
 **Call shape [`c2CapsuletoPolyManifold`](../geo.lm2#L541):**
 
 ```lm2
-geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
+geo.collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
 ```
 
 **Implementation in header:** [cute_c2.h:2052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2052) · [LMX adapter: geo.lm2:528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-528)
@@ -491,7 +491,7 @@ CUTE_C2_API int c2CastRay ( c2Ray A , const void * B , const c2x * bx , C2_TYPE 
 **Call shape [`c2CastRay`](../geo.lm2#L710):**
 
 ```lm2
-geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
+geo.collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
 ```
 
 **Implementation in header:** [cute_c2.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-637) · [LMX adapter: geo.lm2:696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-696)
@@ -522,7 +522,7 @@ CUTE_C2_API int c2CircletoAABB ( c2Circle A , c2AABB B )
 **Call shape [`c2CircletoAABB`](../geo.lm2#L554):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
+geo.collision\cute_c2\c2CircletoAABB(input_A input_B)
 ```
 
 **Implementation in header:** [cute_c2.h:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1367) · [LMX adapter: geo.lm2:546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-546)
@@ -552,7 +552,7 @@ CUTE_C2_API void c2CircletoAABBManifold ( c2Circle A , c2AABB B , c2Manifold * m
 **Call shape [`c2CircletoAABBManifold`](../geo.lm2#L568):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
+geo.collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
 ```
 
 **Implementation in header:** [cute_c2.h:1708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1708) · [LMX adapter: geo.lm2:559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-559)
@@ -585,7 +585,7 @@ CUTE_C2_API int c2CircletoCapsule ( c2Circle A , c2Capsule B )
 **Call shape [`c2CircletoCapsule`](../geo.lm2#L582):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
+geo.collision\cute_c2\c2CircletoCapsule(input_A input_B)
 ```
 
 <a id="worked-capi_c819d89ca70b8a41"></a>
@@ -595,7 +595,7 @@ Compare the result of `c2CircletoCapsule` with a reference value `expected` of t
 
 ```lm2
 int:
-    observed := geo\collision\cute_c2\c2CircletoCapsule(A B)
+    observed := geo.collision\cute_c2\c2CircletoCapsule(A B)
     matches := observed = expected
 ```
 
@@ -628,7 +628,7 @@ CUTE_C2_API void c2CircletoCapsuleManifold ( c2Circle A , c2Capsule B , c2Manifo
 **Call shape [`c2CircletoCapsuleManifold`](../geo.lm2#L596):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
+geo.collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
 ```
 
 **Implementation in header:** [cute_c2.h:1765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1765) · [LMX adapter: geo.lm2:587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-587)
@@ -661,7 +661,7 @@ CUTE_C2_API int c2CircletoCircle ( c2Circle A , c2Circle B )
 **Call shape [`c2CircletoCircle`](../geo.lm2#L198):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
+geo.collision\cute_c2\c2CircletoCircle(input_A input_B)
 ```
 
 **Implementation in header:** [cute_c2.h:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1358) · [LMX adapter: geo.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-190)
@@ -682,20 +682,20 @@ include: "../bindings/standard.lm2"
 MoreSystemsCircleContact:
     return: int
     run:
-        geo\collision\cute_c2\c2Circle: a b
-        contact :geo\collision\cute_c2\c2Manifold
+        geo.collision\cute_c2\c2Circle: a b
+        contact :geo.collision\cute_c2\c2Manifold
         a\p\x := 0
         a\p\y := 0
         a\r := 1
         b\p\x := 1.5
         b\p\y := 0
         b\r := 1
-        Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b))
-        geo\collision\cute_c2\c2CircletoCircleManifold(a b @contact)
+        Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b))
+        geo.collision\cute_c2\c2CircletoCircleManifold(a b @contact)
         Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
         Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
         b\p\x := 3
-        Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b) = 0)
+        Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b) = 0)
         Standard\puts("circle penetration = 0.5; moved circles are disjoint")
         return: 0
 ```
@@ -727,7 +727,7 @@ CUTE_C2_API void c2CircletoCircleManifold ( c2Circle A , c2Circle B , c2Manifold
 **Call shape [`c2CircletoCircleManifold`](../geo.lm2#L612):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
+geo.collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
 ```
 
 **Implementation in header:** [cute_c2.h:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1691) · [LMX adapter: geo.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-601)
@@ -759,7 +759,7 @@ CUTE_C2_API int c2CircletoPoly ( c2Circle A , const c2Poly * B , const c2x * bx 
 **Call shape [`c2CircletoPoly`](../geo.lm2#L629):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
+geo.collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
 ```
 
 **Implementation in header:** [cute_c2.h:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1441) · [LMX adapter: geo.lm2:617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-617)
@@ -790,7 +790,7 @@ CUTE_C2_API void c2CircletoPolyManifold ( c2Circle A , const c2Poly * B , const 
 **Call shape [`c2CircletoPolyManifold`](../geo.lm2#L647):**
 
 ```lm2
-geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
+geo.collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
 ```
 
 **Implementation in header:** [cute_c2.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1879) · [LMX adapter: geo.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-634)
@@ -822,7 +822,7 @@ C2_INLINE c2v c2Clampv ( c2v a , c2v lo , c2v hi )
 **Call shape [`c2Clampv`](../geo.lm2#L305):**
 
 ```lm2
-geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
+geo.collision\cute_c2\c2Clampv(input_a input_lo input_hi)
 ```
 
 **Implementation in header:** [cute_c2.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-473) · [LMX adapter: geo.lm2:298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-298)
@@ -856,7 +856,7 @@ CUTE_C2_API void c2Collide ( const void * A , const c2x * ax , C2_TYPE typeA , c
 **Call shape [`c2Collide`](../geo.lm2#L987):**
 
 ```lm2
-geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx input_typeB input_m)
+geo.collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx input_typeB input_m)
 ```
 
 **Implementation in header:** [cute_c2.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-589) · [LMX adapter: geo.lm2:968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-968)
@@ -893,7 +893,7 @@ CUTE_C2_API int c2Collided ( const void * A , const c2x * ax , C2_TYPE typeA , c
 **Call shape [`c2Collided`](../geo.lm2#L1014):**
 
 ```lm2
-geo\collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx input_typeB)
+geo.collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx input_typeB)
 ```
 
 **Implementation in header:** [cute_c2.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-536) · [LMX adapter: geo.lm2:992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-992)
@@ -924,7 +924,7 @@ C2_INLINE float c2Det2 ( c2v a , c2v b )
 **Call shape [`c2Det2`](../geo.lm2#L368):**
 
 ```lm2
-geo\collision\cute_c2\c2Det2(input_a input_b)
+geo.collision\cute_c2\c2Det2(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-470) · [LMX adapter: geo.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-362)
@@ -955,7 +955,7 @@ C2_INLINE float c2Dist ( c2h h , c2v p )
 **Call shape [`c2Dist`](../geo.lm2#L751):**
 
 ```lm2
-geo\collision\cute_c2\c2Dist(input_h input_p)
+geo.collision\cute_c2\c2Dist(input_h input_p)
 ```
 
 **Implementation in header:** [cute_c2.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-515) · [LMX adapter: geo.lm2:744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-744)
@@ -986,7 +986,7 @@ C2_INLINE c2v c2Div ( c2v a , float b )
 **Call shape [`c2Div`](../geo.lm2#L840):**
 
 ```lm2
-geo\collision\cute_c2\c2Div(input_a input_b)
+geo.collision\cute_c2\c2Div(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-467) · [LMX adapter: geo.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-833)
@@ -1017,7 +1017,7 @@ C2_INLINE float c2Dot ( c2v a , c2v b )
 **Call shape [`c2Dot`](../geo.lm2#L374):**
 
 ```lm2
-geo\collision\cute_c2\c2Dot(input_a input_b)
+geo.collision\cute_c2\c2Dot(input_a input_b)
 ```
 
 <a id="worked-capi_88ea02d6ebf2df28"></a>
@@ -1026,7 +1026,7 @@ geo\collision\cute_c2\c2Dot(input_a input_b)
 Measure how far the result of `c2Dot` lies from `reference`.
 
 ```lm2
-float: observed := geo\collision\cute_c2\c2Dot(a b), difference := observed - reference
+float: observed := geo.collision\cute_c2\c2Dot(a b), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1070,7 +1070,7 @@ CUTE_C2_API float c2GJK ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , 
 **Call shape [`c2GJK`](../geo.lm2#L963):**
 
 ```lm2
-geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
+geo.collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
 ```
 
 <details>
@@ -1120,7 +1120,7 @@ C2_INLINE float c2Hmax ( c2v a )
 **Call shape [`c2Hmax`](../geo.lm2#L314):**
 
 ```lm2
-geo\collision\cute_c2\c2Hmax(input_a)
+geo.collision\cute_c2\c2Hmax(input_a)
 ```
 
 **Implementation in header:** [cute_c2.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-476) · [LMX adapter: geo.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
@@ -1150,7 +1150,7 @@ C2_INLINE float c2Hmin ( c2v a )
 **Call shape [`c2Hmin`](../geo.lm2#L319):**
 
 ```lm2
-geo\collision\cute_c2\c2Hmin(input_a)
+geo.collision\cute_c2\c2Hmin(input_a)
 ```
 
 **Implementation in header:** [cute_c2.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-475) · [LMX adapter: geo.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
@@ -1183,7 +1183,7 @@ CUTE_C2_API int c2Hull ( c2v * verts , int count )
 **Call shape [`c2Hull`](../geo.lm2#L1054):**
 
 ```lm2
-geo\collision\cute_c2\c2Hull(input_verts input_count)
+geo.collision\cute_c2\c2Hull(input_verts input_count)
 ```
 
 **Implementation in header:** [cute_c2.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1195) · [LMX adapter: geo.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1045)
@@ -1215,7 +1215,7 @@ CUTE_C2_API void c2Inflate ( void * shape , C2_TYPE type , float skin_factor )
 **Call shape [`c2Inflate`](../geo.lm2#L1040):**
 
 ```lm2
-geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
+geo.collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
 ```
 
 <details>
@@ -1264,7 +1264,7 @@ C2_INLINE c2v c2Intersect ( c2v a , c2v b , float da , float db )
 **Call shape [`c2Intersect`](../geo.lm2#L828):**
 
 ```lm2
-geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
+geo.collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
 ```
 
 **Implementation in header:** [cute_c2.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-519) · [LMX adapter: geo.lm2:819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-819)
@@ -1294,7 +1294,7 @@ C2_INLINE float c2Len ( c2v a )
 **Call shape [`c2Len`](../geo.lm2#L324):**
 
 ```lm2
-geo\collision\cute_c2\c2Len(input_a)
+geo.collision\cute_c2\c2Len(input_a)
 ```
 
 **Implementation in header:** [cute_c2.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-477) · [LMX adapter: geo.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
@@ -1326,7 +1326,7 @@ C2_INLINE c2v c2Lerp ( c2v a , c2v b , float t )
 **Call shape [`c2Lerp`](../geo.lm2#L814):**
 
 ```lm2
-geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
+geo.collision\cute_c2\c2Lerp(input_a input_b input_t)
 ```
 
 **Implementation in header:** [cute_c2.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-481) · [LMX adapter: geo.lm2:806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-806)
@@ -1356,7 +1356,7 @@ CUTE_C2_API void c2MakePoly ( c2Poly * p )
 **Call shape [`c2MakePoly`](../geo.lm2#L1150):**
 
 ```lm2
-geo\collision\cute_c2\c2MakePoly(input_p)
+geo.collision\cute_c2\c2MakePoly(input_p)
 ```
 
 **Implementation in header:** [cute_c2.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1261) · [LMX adapter: geo.lm2:1145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1145)
@@ -1387,7 +1387,7 @@ C2_INLINE c2v c2Maxv ( c2v a , c2v b )
 **Call shape [`c2Maxv`](../geo.lm2#L340):**
 
 ```lm2
-geo\collision\cute_c2\c2Maxv(input_a input_b)
+geo.collision\cute_c2\c2Maxv(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-472) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
@@ -1418,7 +1418,7 @@ C2_INLINE c2v c2Minv ( c2v a , c2v b )
 **Call shape [`c2Minv`](../geo.lm2#L346):**
 
 ```lm2
-geo\collision\cute_c2\c2Minv(input_a input_b)
+geo.collision\cute_c2\c2Minv(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-471) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
@@ -1449,7 +1449,7 @@ C2_INLINE c2m c2Mulmm ( c2m a , c2m b )
 **Call shape [`c2Mulmm`](../geo.lm2#L220):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulmm(input_a input_b)
+geo.collision\cute_c2\c2Mulmm(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-502) · [LMX adapter: geo.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
@@ -1480,7 +1480,7 @@ C2_INLINE c2m c2MulmmT ( c2m a , c2m b )
 **Call shape [`c2MulmmT`](../geo.lm2#L226):**
 
 ```lm2
-geo\collision\cute_c2\c2MulmmT(input_a input_b)
+geo.collision\cute_c2\c2MulmmT(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-503) · [LMX adapter: geo.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
@@ -1511,7 +1511,7 @@ C2_INLINE c2v c2Mulmv ( c2m a , c2v b )
 **Call shape [`c2Mulmv`](../geo.lm2#L763):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulmv(input_a input_b)
+geo.collision\cute_c2\c2Mulmv(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-500) · [LMX adapter: geo.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-756)
@@ -1542,7 +1542,7 @@ C2_INLINE c2v c2MulmvT ( c2m a , c2v b )
 **Call shape [`c2MulmvT`](../geo.lm2#L769):**
 
 ```lm2
-geo\collision\cute_c2\c2MulmvT(input_a input_b)
+geo.collision\cute_c2\c2MulmvT(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-501) · [LMX adapter: geo.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-756)
@@ -1573,7 +1573,7 @@ C2_INLINE c2r c2Mulrr ( c2r a , c2r b )
 **Call shape [`c2Mulrr`](../geo.lm2#L238):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulrr(input_a input_b)
+geo.collision\cute_c2\c2Mulrr(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-497) · [LMX adapter: geo.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-231)
@@ -1604,7 +1604,7 @@ C2_INLINE c2r c2MulrrT ( c2r a , c2r b )
 **Call shape [`c2MulrrT`](../geo.lm2#L245):**
 
 ```lm2
-geo\collision\cute_c2\c2MulrrT(input_a input_b)
+geo.collision\cute_c2\c2MulrrT(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-498) · [LMX adapter: geo.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-231)
@@ -1635,7 +1635,7 @@ C2_INLINE c2v c2Mulrv ( c2r a , c2v b )
 **Call shape [`c2Mulrv`](../geo.lm2#L782):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulrv(input_a input_b)
+geo.collision\cute_c2\c2Mulrv(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-495) · [LMX adapter: geo.lm2:774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-774)
@@ -1666,7 +1666,7 @@ C2_INLINE c2v c2MulrvT ( c2r a , c2v b )
 **Call shape [`c2MulrvT`](../geo.lm2#L789):**
 
 ```lm2
-geo\collision\cute_c2\c2MulrvT(input_a input_b)
+geo.collision\cute_c2\c2MulrvT(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-496) · [LMX adapter: geo.lm2:774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-774)
@@ -1697,7 +1697,7 @@ C2_INLINE c2v c2Mulvs ( c2v a , float b )
 **Call shape [`c2Mulvs`](../geo.lm2#L846):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulvs(input_a input_b)
+geo.collision\cute_c2\c2Mulvs(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-465) · [LMX adapter: geo.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-833)
@@ -1728,7 +1728,7 @@ C2_INLINE c2v c2Mulvv ( c2v a , c2v b )
 **Call shape [`c2Mulvv`](../geo.lm2#L352):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulvv(input_a input_b)
+geo.collision\cute_c2\c2Mulvv(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-466) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
@@ -1759,7 +1759,7 @@ C2_INLINE c2h c2Mulxh ( c2x a , c2h b )
 **Call shape [`c2Mulxh`](../geo.lm2#L870):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulxh(input_a input_b)
+geo.collision\cute_c2\c2Mulxh(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-517) · [LMX adapter: geo.lm2:862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
@@ -1790,7 +1790,7 @@ C2_INLINE c2h c2MulxhT ( c2x a , c2h b )
 **Call shape [`c2MulxhT`](../geo.lm2#L877):**
 
 ```lm2
-geo\collision\cute_c2\c2MulxhT(input_a input_b)
+geo.collision\cute_c2\c2MulxhT(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-518) · [LMX adapter: geo.lm2:862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
@@ -1821,7 +1821,7 @@ C2_INLINE c2v c2Mulxv ( c2x a , c2v b )
 **Call shape [`c2Mulxv`](../geo.lm2#L890):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulxv(input_a input_b)
+geo.collision\cute_c2\c2Mulxv(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-507) · [LMX adapter: geo.lm2:882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-882)
@@ -1852,7 +1852,7 @@ C2_INLINE c2v c2MulxvT ( c2x a , c2v b )
 **Call shape [`c2MulxvT`](../geo.lm2#L897):**
 
 ```lm2
-geo\collision\cute_c2\c2MulxvT(input_a input_b)
+geo.collision\cute_c2\c2MulxvT(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-508) · [LMX adapter: geo.lm2:882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-882)
@@ -1883,7 +1883,7 @@ C2_INLINE c2x c2Mulxx ( c2x a , c2x b )
 **Call shape [`c2Mulxx`](../geo.lm2#L386):**
 
 ```lm2
-geo\collision\cute_c2\c2Mulxx(input_a input_b)
+geo.collision\cute_c2\c2Mulxx(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-509) · [LMX adapter: geo.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
@@ -1914,7 +1914,7 @@ C2_INLINE c2x c2MulxxT ( c2x a , c2x b )
 **Call shape [`c2MulxxT`](../geo.lm2#L393):**
 
 ```lm2
-geo\collision\cute_c2\c2MulxxT(input_a input_b)
+geo.collision\cute_c2\c2MulxxT(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-510) · [LMX adapter: geo.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
@@ -1944,7 +1944,7 @@ C2_INLINE c2v c2Neg ( c2v a )
 **Call shape [`c2Neg`](../geo.lm2#L279):**
 
 ```lm2
-geo\collision\cute_c2\c2Neg(input_a)
+geo.collision\cute_c2\c2Neg(input_a)
 ```
 
 **Implementation in header:** [cute_c2.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-480) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
@@ -1974,7 +1974,7 @@ C2_INLINE c2v c2Norm ( c2v a )
 **Call shape [`c2Norm`](../geo.lm2#L284):**
 
 ```lm2
-geo\collision\cute_c2\c2Norm(input_a)
+geo.collision\cute_c2\c2Norm(input_a)
 ```
 
 **Implementation in header:** [cute_c2.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-478) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
@@ -2004,7 +2004,7 @@ CUTE_C2_API void c2Norms ( c2v * verts , c2v * norms , int count )
 **Call shape [`c2Norms`](../geo.lm2#L1077):**
 
 ```lm2
-geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
+geo.collision\cute_c2\c2Norms(input_verts input_norms input_count)
 ```
 
 **Implementation in header:** [cute_c2.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1250) · [LMX adapter: geo.lm2:1070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1070)
@@ -2036,7 +2036,7 @@ C2_INLINE c2v c2Origin ( c2h h )
 **Call shape [`c2Origin`](../geo.lm2#L209):**
 
 ```lm2
-geo\collision\cute_c2\c2Origin(input_h)
+geo.collision\cute_c2\c2Origin(input_h)
 ```
 
 **Implementation in header:** [cute_c2.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-514) · [LMX adapter: geo.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-203)
@@ -2068,7 +2068,7 @@ C2_INLINE int c2Parallel ( c2v a , c2v b , float kTol )
 **Call shape [`c2Parallel`](../geo.lm2#L802):**
 
 ```lm2
-geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
+geo.collision\cute_c2\c2Parallel(input_a input_b input_kTol)
 ```
 
 **Implementation in header:** [cute_c2.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-482) · [LMX adapter: geo.lm2:794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-794)
@@ -2101,7 +2101,7 @@ CUTE_C2_API int c2PolytoPoly ( const c2Poly * A , const c2x * ax , const c2Poly 
 **Call shape [`c2PolytoPoly`](../geo.lm2#L1097):**
 
 ```lm2
-geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
+geo.collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
 ```
 
 **Implementation in header:** [cute_c2.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1459) · [LMX adapter: geo.lm2:1082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1082)
@@ -2135,7 +2135,7 @@ CUTE_C2_API void c2PolytoPolyManifold ( const c2Poly * A , const c2x * ax , cons
 **Call shape [`c2PolytoPolyManifold`](../geo.lm2#L1122):**
 
 ```lm2
-geo\collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx input_m)
+geo.collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx input_m)
 ```
 
 **Implementation in header:** [cute_c2.h:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2195) · [LMX adapter: geo.lm2:1102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1102)
@@ -2166,7 +2166,7 @@ C2_INLINE c2v c2Project ( c2h h , c2v p )
 **Call shape [`c2Project`](../geo.lm2#L740):**
 
 ```lm2
-geo\collision\cute_c2\c2Project(input_h input_p)
+geo.collision\cute_c2\c2Project(input_h input_p)
 ```
 
 <a id="worked-capi_6ae29fa33ad71b6d"></a>
@@ -2176,11 +2176,11 @@ Collect the inputs of `c2Project` in one method description.
 
 ```lm2
 ReadC2Project:
-    h :geo\collision\cute_c2\c2h
-    p :geo\collision\cute_c2\c2v
-    return: geo\collision\cute_c2\c2v
+    h :geo.collision\cute_c2\c2h
+    p :geo.collision\cute_c2\c2v
+    return: geo.collision\cute_c2\c2v
     run:
-        return: geo\collision\cute_c2\c2Project(h p)
+        return: geo.collision\cute_c2\c2Project(h p)
 ```
 
 Calling `run` yields a `c2v` value that another method of the same input type can receive.
@@ -2214,7 +2214,7 @@ CUTE_C2_API int c2RaytoAABB ( c2Ray A , c2AABB B , c2Raycast * out )
 **Call shape [`c2RaytoAABB`](../geo.lm2#L661):**
 
 ```lm2
-geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
+geo.collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
 ```
 
 **Implementation in header:** [cute_c2.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1502) · [LMX adapter: geo.lm2:652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-652)
@@ -2246,7 +2246,7 @@ CUTE_C2_API int c2RaytoCapsule ( c2Ray A , c2Capsule B , c2Raycast * out )
 **Call shape [`c2RaytoCapsule`](../geo.lm2#L675):**
 
 ```lm2
-geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
+geo.collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
 ```
 
 **Implementation in header:** [cute_c2.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1581) · [LMX adapter: geo.lm2:666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-666)
@@ -2280,7 +2280,7 @@ CUTE_C2_API int c2RaytoCircle ( c2Ray A , c2Circle B , c2Raycast * out )
 **Call shape [`c2RaytoCircle`](../geo.lm2#L691):**
 
 ```lm2
-geo\collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
+geo.collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
 ```
 
 **Implementation in header:** [cute_c2.h:1465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1465) · [LMX adapter: geo.lm2:680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-680)
@@ -2313,7 +2313,7 @@ CUTE_C2_API int c2RaytoPoly ( c2Ray A , const c2Poly * B , const c2x * bx_ptr , 
 **Call shape [`c2RaytoPoly`](../geo.lm2#L728):**
 
 ```lm2
-geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
+geo.collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
 ```
 
 **Implementation in header:** [cute_c2.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1654) · [LMX adapter: geo.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-715)
@@ -2345,7 +2345,7 @@ C2_INLINE c2r c2Rot ( float radians )
 **Call shape [`c2Rot`](../geo.lm2#L404):**
 
 ```lm2
-geo\collision\cute_c2\c2Rot(input_radians)
+geo.collision\cute_c2\c2Rot(input_radians)
 ```
 
 **Implementation in header:** [cute_c2.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-491) · [LMX adapter: geo.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-398)
@@ -2373,7 +2373,7 @@ C2_INLINE c2r c2RotIdentity ( void )
 **Call shape [`c2RotIdentity`](../geo.lm2#L1131):**
 
 ```lm2
-geo\collision\cute_c2\c2RotIdentity()
+geo.collision\cute_c2\c2RotIdentity()
 ```
 
 **Implementation in header:** [cute_c2.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-492) · [LMX adapter: geo.lm2:1126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1126)
@@ -2403,7 +2403,7 @@ C2_INLINE c2v c2RotX ( c2r r )
 **Call shape [`c2RotX`](../geo.lm2#L254):**
 
 ```lm2
-geo\collision\cute_c2\c2RotX(input_r)
+geo.collision\cute_c2\c2RotX(input_r)
 ```
 
 **Implementation in header:** [cute_c2.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-493) · [LMX adapter: geo.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-249)
@@ -2433,7 +2433,7 @@ C2_INLINE c2v c2RotY ( c2r r )
 **Call shape [`c2RotY`](../geo.lm2#L259):**
 
 ```lm2
-geo\collision\cute_c2\c2RotY(input_r)
+geo.collision\cute_c2\c2RotY(input_r)
 ```
 
 **Implementation in header:** [cute_c2.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-494) · [LMX adapter: geo.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-249)
@@ -2463,7 +2463,7 @@ C2_INLINE c2v c2SafeNorm ( c2v a )
 **Call shape [`c2SafeNorm`](../geo.lm2#L289):**
 
 ```lm2
-geo\collision\cute_c2\c2SafeNorm(input_a)
+geo.collision\cute_c2\c2SafeNorm(input_a)
 ```
 
 **Implementation in header:** [cute_c2.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-479) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
@@ -2493,7 +2493,7 @@ C2_INLINE void c2SinCos ( float radians , float * s , float * c )
 **Call shape [`c2SinCos`](../geo.lm2#L1026):**
 
 ```lm2
-geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
+geo.collision\cute_c2\c2SinCos(input_radians input_s input_c)
 ```
 
 **Implementation in header:** [cute_c2.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-447) · [LMX adapter: geo.lm2:1019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1019)
@@ -2523,7 +2523,7 @@ C2_INLINE c2v c2Skew ( c2v a )
 **Call shape [`c2Skew`](../geo.lm2#L294):**
 
 ```lm2
-geo\collision\cute_c2\c2Skew(input_a)
+geo.collision\cute_c2\c2Skew(input_a)
 ```
 
 **Implementation in header:** [cute_c2.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-468) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
@@ -2554,7 +2554,7 @@ C2_INLINE c2v c2Sub ( c2v a , c2v b )
 **Call shape [`c2Sub`](../geo.lm2#L358):**
 
 ```lm2
-geo\collision\cute_c2\c2Sub(input_a input_b)
+geo.collision\cute_c2\c2Sub(input_a input_b)
 ```
 
 **Implementation in header:** [cute_c2.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-463) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
@@ -2594,7 +2594,7 @@ CUTE_C2_API c2TOIResult c2TOI ( const void * A , C2_TYPE typeA , const c2x * ax_
 **Call shape [`c2TOI`](../geo.lm2#L928):**
 
 ```lm2
-geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
+geo.collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
 ```
 
 <details>
@@ -2662,7 +2662,7 @@ C2_INLINE c2x c2Transform ( c2v p , float radians )
 **Call shape [`c2Transform`](../geo.lm2#L857):**
 
 ```lm2
-geo\collision\cute_c2\c2Transform(input_p input_radians)
+geo.collision\cute_c2\c2Transform(input_p input_radians)
 ```
 
 **Implementation in header:** [cute_c2.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-511) · [LMX adapter: geo.lm2:850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-850)
@@ -2695,7 +2695,7 @@ C2_INLINE c2v c2V ( float x , float y )
 **Call shape [`c2V`](../geo.lm2#L417):**
 
 ```lm2
-geo\collision\cute_c2\c2V(input_x input_y)
+geo.collision\cute_c2\c2V(input_x input_y)
 ```
 
 <details>
@@ -2737,7 +2737,7 @@ C2_INLINE c2x c2xIdentity ( void )
 **Call shape [`c2xIdentity`](../geo.lm2#L1140):**
 
 ```lm2
-geo\collision\cute_c2\c2xIdentity()
+geo.collision\cute_c2\c2xIdentity()
 ```
 
 **Implementation in header:** [cute_c2.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-506) · [LMX adapter: geo.lm2:1134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1134)

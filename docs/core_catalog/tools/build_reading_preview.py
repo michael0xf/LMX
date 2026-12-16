@@ -58,8 +58,8 @@ h2{font-size:28px;line-height:1.3}h3{font-size:22px}
 a{color:#80d9e1;text-decoration-thickness:1.5px;text-underline-offset:3px}
 article{padding:28px 0 55px;border-top:3px solid #3b6587;margin-top:45px}
 article nav{font-weight:650}
-img{display:block;width:auto;max-width:none;height:auto;margin:18px auto}
-p:has(>img){max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+img{display:block;width:auto;max-width:100%;height:auto;margin:18px auto}
+p:has(>img){max-width:100%}
 blockquote{background:#0c1d33;border-left:6px solid #75b7c9;margin:24px 0;padding:8px 24px;
   border-radius:0 12px 12px 0}blockquote p{margin:12px 0}
 details{background:#10243b;border:1px solid #40627d;border-radius:8px;padding:10px 16px;

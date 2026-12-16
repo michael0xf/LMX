@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/postgresql_postgresql_libpq.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\sql](../bindings/db.lm2#L21515).
+Адаптеры: [db.sql](../bindings/db.lm2#L21515).
 
 Версия: `18.7`.
 Записей: **203**; кандидатов вызова: **193**; scalar prototypes: **6**.
 
-Пакеты: `db\sql`.
+Пакеты: `db.sql`.
 CMake: `LMX::pq`, `LMX::libpq`.
 
 | Категория | Записи |

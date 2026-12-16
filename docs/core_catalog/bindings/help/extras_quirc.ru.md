@@ -9,10 +9,10 @@
 
 ```lm2
 FoundQr:
-    const: decoder :@image\code\quirc\struct_quirc
+    const: decoder :@image.code\quirc\struct_quirc
     return: int
     run:
-        count :int image\code\quirc\quirc_count(decoder)
+        count :int image.code\quirc\quirc_count(decoder)
         return: count > 0
 ```
 
@@ -60,7 +60,7 @@ uint8_t * quirc_begin ( struct quirc * q , int * w , int * h )
 **Форма вызова [`quirc_begin`](../image.lm2#L2082):**
 
 ```lm2
-image\code\quirc\quirc_begin(input_q input_w input_h)
+image.code\quirc\quirc_begin(input_q input_w input_h)
 ```
 
 <details>
@@ -99,7 +99,7 @@ int quirc_count ( const struct quirc * q )
 **Форма вызова [`quirc_count`](../image.lm2#L2123):**
 
 ```lm2
-image\code\quirc\quirc_count(input_q)
+image.code\quirc\quirc_count(input_q)
 ```
 
 **Реализация C:** [quirc.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-143)
@@ -132,7 +132,7 @@ quirc_decode_error_t quirc_decode ( const struct quirc_code * code , struct quir
 **Форма вызова [`quirc_decode`](../image.lm2#L2038):**
 
 ```lm2
-image\code\quirc\quirc_decode(input_code input_data)
+image.code\quirc\quirc_decode(input_code input_data)
 ```
 
 **Реализация C:** [decode.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=ru#line-883)
@@ -162,7 +162,7 @@ void quirc_destroy ( struct quirc * q )
 **Форма вызова [`quirc_destroy`](../image.lm2#L2133):**
 
 ```lm2
-image\code\quirc\quirc_destroy(input_q)
+image.code\quirc\quirc_destroy(input_q)
 ```
 
 **Реализация C:** [quirc.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-37)
@@ -190,7 +190,7 @@ void quirc_end ( struct quirc * q )
 **Форма вызова [`quirc_end`](../image.lm2#L2138):**
 
 ```lm2
-image\code\quirc\quirc_end(input_q)
+image.code\quirc\quirc_end(input_q)
 ```
 
 **Реализация C:** [identify.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1104)
@@ -222,7 +222,7 @@ void quirc_extract ( const struct quirc * q , int index , struct quirc_code * co
 **Форма вызова [`quirc_extract`](../image.lm2#L2052):**
 
 ```lm2
-image\code\quirc\quirc_extract(input_q input_index input_code)
+image.code\quirc\quirc_extract(input_q input_index input_code)
 ```
 
 **Реализация C:** [identify.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1118)
@@ -252,7 +252,7 @@ void quirc_flip ( struct quirc_code * code )
 **Форма вызова [`quirc_flip`](../image.lm2#L2148):**
 
 ```lm2
-image\code\quirc\quirc_flip(input_code)
+image.code\quirc\quirc_flip(input_code)
 ```
 
 **Реализация C:** [decode.c:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=ru#line-935)
@@ -282,7 +282,7 @@ struct quirc * quirc_new ( void )
 **Форма вызова [`quirc_new`](../image.lm2#L2101):**
 
 ```lm2
-image\code\quirc\quirc_new()
+image.code\quirc\quirc_new()
 ```
 
 **Реализация C:** [quirc.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-26)
@@ -305,26 +305,26 @@ include: "../bindings/extensions/qrcodegen.lm2"
 MoreSystemsQuircReadCode:
     return: int
     run:
-        reader :@image\code\quirc\struct_quirc image\code\quirc\quirc_new()
+        reader :@image.code\quirc\struct_quirc image.code\quirc\quirc_new()
         Standard\assert(reader != 0)
         temporary :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar
         qr :[QrcodeNative\qrcodegen_BUFFER_LEN_MAX()]uchar
-        Standard\assert(image\code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
+        Standard\assert(image.code\qrcodegen\qrcodegen_encodeText("LMX" @temporary[0] @qr[0] QrcodeNative\qrcodegen_Ecc_LOW() 1 1 QrcodeNative\qrcodegen_Mask_0() 0))
         int:
-            modules := image\code\qrcodegen\qrcodegen_getSize(@qr[0])
+            modules := image.code\qrcodegen\qrcodegen_getSize(@qr[0])
             side := (modules + 8) * 4
-        Standard\assert(image\code\quirc\quirc_resize(reader side side) = 0)
+        Standard\assert(image.code\quirc\quirc_resize(reader side side) = 0)
         int:
             width := 0
             height := 0
-        pixels :@uchar image\code\quirc\quirc_begin(reader @width @height)
+        pixels :@uchar image.code\quirc\quirc_begin(reader @width @height)
         Standard\assert(pixels != 0 && width = side && height = side)
         Standard\memset(pixels 255 side * side)
         y :int 0
         while: y < modules
             x :int 0
             while: x < modules
-                if: image\code\qrcodegen\qrcodegen_getModule(@qr[0] x y)
+                if: image.code\qrcodegen\qrcodegen_getModule(@qr[0] x y)
                     dy :int 0
                     while: dy < 4
                         dx :int 0
@@ -334,14 +334,14 @@ MoreSystemsQuircReadCode:
                         dy += 1
                 x += 1
             y += 1
-        image\code\quirc\quirc_end(reader)
-        Standard\assert(image\code\quirc\quirc_count(reader) = 1)
-        code :image\code\quirc\struct_quirc_code
-        data :image\code\quirc\struct_quirc_data
-        image\code\quirc\quirc_extract(reader 0 @code)
-        Standard\assert(image\code\quirc\quirc_decode(@code @data) = QuircNative\QUIRC_SUCCESS())
+        image.code\quirc\quirc_end(reader)
+        Standard\assert(image.code\quirc\quirc_count(reader) = 1)
+        code :image.code\quirc\struct_quirc_code
+        data :image.code\quirc\struct_quirc_data
+        image.code\quirc\quirc_extract(reader 0 @code)
+        Standard\assert(image.code\quirc\quirc_decode(@code @data) = QuircNative\QUIRC_SUCCESS())
         Standard\assert(data\payload_len = 3 && Standard\memcmp(data\payload "LMX" 3) = 0)
-        image\code\quirc\quirc_destroy(reader)
+        image.code\quirc\quirc_destroy(reader)
         Standard\puts("QR decoded text = LMX")
         return: 0
 ```
@@ -375,7 +375,7 @@ int quirc_resize ( struct quirc * q , int w , int h )
 **Форма вызова [`quirc_resize`](../image.lm2#L2066):**
 
 ```lm2
-image\code\quirc\quirc_resize(input_q input_w input_h)
+image.code\quirc\quirc_resize(input_q input_w input_h)
 ```
 
 <details>
@@ -414,7 +414,7 @@ const char * quirc_strerror ( quirc_decode_error_t err )
 **Форма вызова [`quirc_strerror`](../image.lm2#L2112):**
 
 ```lm2
-image\code\quirc\quirc_strerror(input_err)
+image.code\quirc\quirc_strerror(input_err)
 ```
 
 **Реализация C:** [quirc.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-159)
@@ -444,7 +444,7 @@ const char * quirc_version ( void )
 **Форма вызова [`quirc_version`](../image.lm2#L2092):**
 
 ```lm2
-image\code\quirc\quirc_version()
+image.code\quirc\quirc_version()
 ```
 
 <a id="worked-capi_8f7438bdf0f21bf5"></a>
@@ -453,7 +453,7 @@ image\code\quirc\quirc_version()
 Сохраним адрес, возвращённый `quirc_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char image\code\quirc\quirc_version()
+const: address :@char image.code\quirc\quirc_version()
 hasAddress :int (address != 0)
 ```
 

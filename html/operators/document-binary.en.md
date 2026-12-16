@@ -6,7 +6,7 @@ Binary data formats — the Apache APR, Apache APR-util, CMP, MPack, Nanopb, QCB
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\binary`.
+Group: `document.binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -44,12 +44,12 @@ A context connects a format to byte input, output storage and error handling. CM
 | `error`, `read`, `write`, `skip`, `context` | I/O, error and teardown callbacks with user context; close_when_done controls closure of the supplied file stream. |
 | `str`, `bytes`, `message`, `format`, `varargs`, `print`, `istream`, `ostream` | Message text/bytes, a diagnostic-output format or a Nanopb stream/field description. Flags selects operation mode; uErr is a QCBOR error code to store. |
 
-- [`document\binary\cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L15376)
+- [`document.binary\cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L15376)
 
   **Call shape [`cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L15376):**
 
   ```lm2
-  document\binary\tinycbor\cbor_error_string(input_error)
+  document.binary\tinycbor\cbor_error_string(input_error)
   ```
 
   **C implementation:** [cborerrorstrings.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborerrorstrings.c&lang=en#line-80)
@@ -62,14 +62,14 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15416)
+- [`document.binary\cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15416)
 
   Initializes the CBOR parser for parsing `size` bytes beginning at \a buffer. Parsing will use flags set in `flags.` The iterator to the first element is returned in `it.`
 
   **Call shape [`cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15416):**
 
   ```lm2
-  document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
+  document.binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
   ```
 
   <details>
@@ -92,14 +92,14 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1140)
+- [`document.binary\cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1140)
 
   Initializes a CMP context
 
   **Call shape [`cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1140):**
 
   ```lm2
-  document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
+  document.binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
   ```
 
   <details>
@@ -125,14 +125,14 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2291)
+- [`document.binary\cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2291)
 
   Returns the MessagePack version employed by CMP
 
   **Call shape [`cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2291):**
 
   ```lm2
-  document\binary\cmp\cmp_mp_version()
+  document.binary\cmp\cmp_mp_version()
   ```
 
   **C implementation:** [cmp.c:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-803)
@@ -145,14 +145,14 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2309)
+- [`document.binary\cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2309)
 
   Returns a string description of a CMP context's error
 
   **Call shape [`cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2309):**
 
   ```lm2
-  document\binary\cmp\cmp_strerror(input_ctx)
+  document.binary\cmp\cmp_strerror(input_ctx)
   ```
 
   **C implementation:** [cmp.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-807)
@@ -165,14 +165,14 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2297)
+- [`document.binary\cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2297)
 
   Returns CMP's version
 
   **Call shape [`cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2297):**
 
   ```lm2
-  document\binary\cmp\cmp_version()
+  document.binary\cmp\cmp_version()
   ```
 
   **C implementation:** [cmp.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-799)
@@ -185,14 +185,14 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2775)
+- [`document.binary\mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2775)
 
   Implement this and define `MPACK_CUSTOM_ASSERT` to use a custom assertion function.
 
   **Call shape [`mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2775):**
 
   ```lm2
-  document\binary\mpack\mpack_assert_fail(input_message)
+  document.binary\mpack\mpack_assert_fail(input_message)
   ```
 
   <details>
@@ -218,14 +218,14 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2782)
+- [`document.binary\mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2782)
 
   If we have a custom assert handler, break wraps it by default. This allows users of MPack to only implement mpack_assert_fail() without having to worry about the difference between assert and break.
 
   **Call shape [`mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2782):**
 
   ```lm2
-  document\binary\mpack\mpack_break_hit(input_message)
+  document.binary\mpack\mpack_break_hit(input_message)
   ```
 
   <details>
@@ -247,7 +247,7 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_break_hit_format`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_dd858b6825ec94b2)
+- [`document.binary\mpack_break_hit_format`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_dd858b6825ec94b2)
 
   **Call form `mpack_break_hit_format`:** variadic arguments require a finite typed specialization
 
@@ -261,14 +261,14 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L5718)
+- [`document.binary\mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L5718)
 
   Converts an MPack error to a string. This function returns an empty string when MPACK_DEBUG is not set.
 
   **Call shape [`mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L5718):**
 
   ```lm2
-  document\binary\mpack\mpack_error_to_string(input_error)
+  document.binary\mpack\mpack_error_to_string(input_error)
   ```
 
   **C implementation:** [mpack-common.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-28)
@@ -281,12 +281,12 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3487)
+- [`document.binary\mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3487)
 
   **Call shape [`mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3487):**
 
   ```lm2
-  document\binary\mpack\mpack_print_file_callback(input_context input_data input_count)
+  document.binary\mpack\mpack_print_file_callback(input_context input_data input_count)
   ```
 
   **C implementation:** [mpack-common.c:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-745)
@@ -299,12 +299,12 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L6166)
+- [`document.binary\mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L6166)
 
   **Call shape [`mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L6166):**
 
   ```lm2
-  document\binary\mpack\mpack_print_flush(input_print)
+  document.binary\mpack\mpack_print_flush(input_print)
   ```
 
   **C implementation:** [mpack-common.c:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-738)
@@ -317,14 +317,14 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2979)
+- [`document.binary\mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2979)
 
   Returns true if the given string has no null bytes.
 
   **Call shape [`mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2979):**
 
   ```lm2
-  document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
+  document.binary\mpack\mpack_str_check_no_null(input_str input_bytes)
   ```
 
   **C implementation:** [mpack-common.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-699)
@@ -337,14 +337,14 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L2986)
+- [`document.binary\mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L2986)
 
   Returns true if the given UTF-8 string is valid.
 
   **Call shape [`mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L2986):**
 
   ```lm2
-  document\binary\mpack\mpack_utf8_check(input_str input_bytes)
+  document.binary\mpack\mpack_utf8_check(input_str input_bytes)
   ```
 
   **C implementation:** [mpack-common.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-691)
@@ -357,14 +357,14 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2993)
+- [`document.binary\mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2993)
 
   Returns true if the given UTF-8 string is valid and contains no null characters.
 
   **Call shape [`mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2993):**
 
   ```lm2
-  document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
+  document.binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
   ```
 
   **C implementation:** [mpack-common.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-695)
@@ -377,12 +377,12 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L8066)
+- [`document.binary\pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L8066)
 
   **Call shape [`pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L8066):**
 
   ```lm2
-  document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
+  document.binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
   ```
 
   **C implementation:** [pb_common.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-300)
@@ -395,14 +395,14 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7798)
+- [`document.binary\pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7798)
 
   Validate UTF-8 text string
 
   **Call shape [`pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7798):**
 
   ```lm2
-  document\binary\nanopb\pb_validate_utf8(input_s)
+  document.binary\nanopb\pb_validate_utf8(input_s)
   ```
 
   <a id="worked-capi_a91b7bd7b30e865e"></a>
@@ -412,7 +412,7 @@ A context connects a format to byte input, output storage and error handling. CM
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\nanopb\pb_validate_utf8(s)
+  flag :native_bool document.binary\nanopb\pb_validate_utf8(s)
   if: flag
       matches += 1
   ```
@@ -429,7 +429,7 @@ A context connects a format to byte input, output storage and error handling. CM
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L8661)
+- [`document.binary\qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L8661)
 
   Get string describing an error code.
 
@@ -443,7 +443,7 @@ A context connects a format to byte input, output storage and error handling. CM
   **Call shape [`qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L8661):**
 
   ```lm2
-  document\binary\qcbor\qcbor_err_to_str(input_uErr)
+  document.binary\qcbor\qcbor_err_to_str(input_uErr)
   ```
 
   **C implementation:** [qcbor_err_to_str.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_err_to_str.c&lang=en#line-22)
@@ -465,7 +465,7 @@ A peer uses revision 5 of the MessagePack format. Check which revision CMP suppo
 MessagePackRevision:
     return: uint32_t
     run:
-        return: document\binary\cmp\cmp_mp_version()
+        return: document.binary\cmp\cmp_mp_version()
 ```
 
 The function returns 5. This is the format revision. CMP releases have their own numbering.
@@ -487,14 +487,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 | `data`, `length`, `max_bytes`, `max_message_size`, `max_message_nodes`, `node_pool`, `node_pool_count` | Input/output storage with its length; MPack limits bound message size and node count, while node_pool supplies preallocated nodes. |
 | `context`, `error`, `filename`, `read`, `read_fn`, `error_fn`, `teardown`, `stdfile` | I/O, error and teardown callbacks with user context; close_when_done controls closure of the supplied file stream. |
 
-- [`document\binary\UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13722)
+- [`document.binary\UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13722)
 
   Advance the amount output assuming it was written by the caller.
 
   **Call shape [`UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13722):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
+  document.binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
   ```
 
   <details>
@@ -514,12 +514,12 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4890)
+- [`document.binary\mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4890)
 
   **Call shape [`mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4890):**
 
   ```lm2
-  document\binary\mpack\mpack_track_peek_element(input_track input_read)
+  document.binary\mpack\mpack_track_peek_element(input_track input_read)
   ```
 
   **C implementation:** [mpack-common.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-483)
@@ -532,14 +532,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6646)
+- [`document.binary\mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6646)
 
   Returns the custom context for tree callbacks.
 
   **Call shape [`mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6646):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_context(input_tree)
+  document.binary\mpack\mpack_tree_context(input_tree)
   ```
 
   <details>
@@ -560,14 +560,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6600)
+- [`document.binary\mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6600)
 
   Destroys the tree.
 
   **Call shape [`mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6600):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_destroy(input_tree)
+  document.binary\mpack\mpack_tree_destroy(input_tree)
   ```
 
   **C implementation:** [mpack-node.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1218)
@@ -580,14 +580,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6606)
+- [`document.binary\mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6606)
 
   Returns the error state of the tree.
 
   **Call shape [`mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6606):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_error(input_tree)
+  document.binary\mpack\mpack_tree_error(input_tree)
   ```
 
   **Implementation in header:** [mpack-node.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-508) · [LMX adapter: document.lm2:6594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6594)
@@ -600,14 +600,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4985)
+- [`document.binary\mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4985)
 
   Places the tree in the given error state, calling the error callback if one is set.
 
   **Call shape [`mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4985):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
+  document.binary\mpack\mpack_tree_flag_error(input_tree input_error)
   ```
 
   <details>
@@ -631,14 +631,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L4925)
+- [`document.binary\mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L4925)
 
   Deprecated.
 
   **Call shape [`mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L4925):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
+  document.binary\mpack\mpack_tree_init(input_tree input_data input_length)
   ```
 
   <details>
@@ -658,14 +658,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L4933)
+- [`document.binary\mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L4933)
 
   Initializes a tree parser with the given data.
 
   **Call shape [`mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L4933):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
+  document.binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
   ```
 
   <details>
@@ -692,14 +692,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L4993)
+- [`document.binary\mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L4993)
 
   Initializes an MPack tree directly into an error state. Use this if you are writing a wrapper to another <tt>mpack_tree_init*()</tt> function which can fail its setup.
 
   **Call shape [`mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L4993):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_error(input_tree input_error)
+  document.binary\mpack\mpack_tree_init_error(input_tree input_error)
   ```
 
   **C implementation:** [mpack-node.c:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1063)
@@ -712,14 +712,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L4946)
+- [`document.binary\mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L4946)
 
   Deprecated.
 
   **Call shape [`mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L4946):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
+  document.binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
   ```
 
   <details>
@@ -739,14 +739,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4955)
+- [`document.binary\mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4955)
 
   Initializes a tree to parse the given file. The tree must be destroyed with mpack_tree_destroy(), even if parsing fails.
 
   **Call shape [`mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4955):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
+  document.binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
   ```
 
   <details>
@@ -767,14 +767,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L4973)
+- [`document.binary\mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L4973)
 
   Initializes a tree parser with the given data, using the given node data pool to store the results.
 
   **Call shape [`mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L4973):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
+  document.binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
   ```
 
   <details>
@@ -799,14 +799,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5064)
+- [`document.binary\mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5064)
 
   Initializes a tree to parse the given libc FILE. This can be used to read from stdin, or from a file opened separately.
 
   **Call shape [`mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5064):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
+  document.binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
   ```
 
   <details>
@@ -833,14 +833,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L5022)
+- [`document.binary\mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L5022)
 
   Initializes a tree parser from an unbounded stream, or a stream of unknown length.
 
   **Call shape [`mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L5022):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
+  document.binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
   ```
 
   <details>
@@ -876,14 +876,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6665)
+- [`document.binary\mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6665)
 
   Parses a MessagePack message into a tree of immutable nodes.
 
   **Call shape [`mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6665):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_parse(input_tree)
+  document.binary\mpack\mpack_tree_parse(input_tree)
   ```
 
   <details>
@@ -915,14 +915,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6626)
+- [`document.binary\mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6626)
 
   Returns the root node of the tree, if the tree is not in an error state. Returns a nil node otherwise.
 
   **Call shape [`mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6626):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_root(input_tree)
+  document.binary\mpack\mpack_tree_root(input_tree)
   ```
 
   <details>
@@ -946,14 +946,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L5046)
+- [`document.binary\mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L5046)
 
   Sets the custom pointer to pass to the tree callbacks, such as teardown.
 
   **Call shape [`mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L5046):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_context(input_tree input_context)
+  document.binary\mpack\mpack_tree_set_context(input_tree input_context)
   ```
 
   <details>
@@ -973,14 +973,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5005)
+- [`document.binary\mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5005)
 
   Sets the error function to call when an error is flagged on the tree.
 
   **Call shape [`mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5005):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
+  document.binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
   ```
 
   <details>
@@ -1006,14 +1006,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L5091)
+- [`document.binary\mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L5091)
 
   Sets the maximum byte size and maximum number of nodes allowed per message.
 
   **Call shape [`mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L5091):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
+  document.binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
   ```
 
   <details>
@@ -1039,14 +1039,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5034)
+- [`document.binary\mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5034)
 
   Sets the teardown function to call when the tree is destroyed.
 
   **Call shape [`mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5034):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
+  document.binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
   ```
 
   <details>
@@ -1067,14 +1067,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6656)
+- [`document.binary\mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6656)
 
   Returns the size in bytes of the current parsed message.
 
   **Call shape [`mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6656):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_size(input_tree)
+  document.binary\mpack\mpack_tree_size(input_tree)
   ```
 
   <a id="worked-capi_a5ac14d4475c244a"></a>
@@ -1083,7 +1083,7 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   Compare the result of `mpack_tree_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t document\binary\mpack\mpack_tree_size(tree)
+  measured :size_t document.binary\mpack\mpack_tree_size(tree)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1111,14 +1111,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6636)
+- [`document.binary\mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6636)
 
   Attempts to parse a MessagePack message from a non-blocking stream into a tree of immutable nodes.
 
   **Call shape [`mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6636):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_try_parse(input_tree)
+  document.binary\mpack\mpack_tree_try_parse(input_tree)
   ```
 
   <details>
@@ -1154,14 +1154,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7887)
+- [`document.binary\pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7887)
 
   Initialize the field iterator structure to beginning. Returns false if the message type is empty.
 
   **Call shape [`pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7887):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
+  document.binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
   ```
 
   **C implementation:** [pb_common.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-156)
@@ -1174,14 +1174,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7871)
+- [`document.binary\pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7871)
 
   Same as pb_field_iter_begin(), but for const message pointer. Note that the pointers in pb_field_iter_t will be non-const but shouldn't be written to when using these functions.
 
   **Call shape [`pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7871):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
+  document.binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
   ```
 
   **C implementation:** [pb_common.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-290)
@@ -1194,14 +1194,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7902)
+- [`document.binary\pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7902)
 
   Get a field iterator for extension field.
 
   **Call shape [`pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7902):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
+  document.binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
   ```
 
   **C implementation:** [pb_common.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-166)
@@ -1214,12 +1214,12 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7854)
+- [`document.binary\pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7854)
 
   **Call shape [`pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7854):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
+  document.binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
   ```
 
   **C implementation:** [pb_common.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-295)
@@ -1232,14 +1232,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7916)
+- [`document.binary\pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7916)
 
   Advance the iterator until it points at a field with the given tag. Returns false if no such field exists.
 
   **Call shape [`pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7916):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
+  document.binary\nanopb\pb_field_iter_find(input_iter input_tag)
   ```
 
   **C implementation:** [pb_common.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-195)
@@ -1252,14 +1252,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L8324)
+- [`document.binary\pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L8324)
 
   Find a field with type PB_LTYPE_EXTENSION, or return false if not found. There can be only one extension range field per message.
 
   **Call shape [`pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L8324):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_find_extension(input_iter)
+  document.binary\nanopb\pb_field_iter_find_extension(input_iter)
   ```
 
   **C implementation:** [pb_common.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-246)
@@ -1272,14 +1272,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L8331)
+- [`document.binary\pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L8331)
 
   Advance the iterator to the next field. Returns false when the iterator wraps back to the first field.
 
   **Call shape [`pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L8331):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_next(input_iter)
+  document.binary\nanopb\pb_field_iter_next(input_iter)
   ```
 
   **C implementation:** [pb_common.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-188)

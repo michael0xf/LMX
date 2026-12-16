@@ -13,7 +13,7 @@ ScientificText:
     return: int
     run:
         value :double 1.0
-        return: text\ryu\d2s_buffered_n(value buffer)
+        return: text.ryu\d2s_buffered_n(value buffer)
 ```
 
 The first three bytes contain `1E0`. The function returns length 3 and omits the terminating zero.
@@ -57,7 +57,7 @@ char * d2exp ( double d , uint32_t precision )
 **Call shape [`d2exp`](../text.lm2#L7969):**
 
 ```lm2
-text\ryu\d2exp(input_d input_precision)
+text.ryu\d2exp(input_d input_precision)
 ```
 
 **C implementation:** [d2fixed.c:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-814)
@@ -87,7 +87,7 @@ void d2exp_buffered ( double d , uint32_t precision , char * result )
 **Call shape [`d2exp_buffered`](../text.lm2#L8010):**
 
 ```lm2
-text\ryu\d2exp_buffered(input_d input_precision input_result)
+text.ryu\d2exp_buffered(input_d input_precision input_result)
 ```
 
 **C implementation:** [d2fixed.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-809)
@@ -119,7 +119,7 @@ int d2exp_buffered_n ( double d , uint32_t precision , char * result )
 **Call shape [`d2exp_buffered_n`](../text.lm2#L7990):**
 
 ```lm2
-text\ryu\d2exp_buffered_n(input_d input_precision input_result)
+text.ryu\d2exp_buffered_n(input_d input_precision input_result)
 ```
 
 **C implementation:** [d2fixed.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-566)
@@ -150,7 +150,7 @@ char * d2fixed ( double d , uint32_t precision )
 **Call shape [`d2fixed`](../text.lm2#L7975):**
 
 ```lm2
-text\ryu\d2fixed(input_d input_precision)
+text.ryu\d2fixed(input_d input_precision)
 ```
 
 **C implementation:** [d2fixed.c:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-557)
@@ -180,7 +180,7 @@ void d2fixed_buffered ( double d , uint32_t precision , char * result )
 **Call shape [`d2fixed_buffered`](../text.lm2#L8017):**
 
 ```lm2
-text\ryu\d2fixed_buffered(input_d input_precision input_result)
+text.ryu\d2fixed_buffered(input_d input_precision input_result)
 ```
 
 **C implementation:** [d2fixed.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-552)
@@ -212,7 +212,7 @@ int d2fixed_buffered_n ( double d , uint32_t precision , char * result )
 **Call shape [`d2fixed_buffered_n`](../text.lm2#L7998):**
 
 ```lm2
-text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
+text.ryu\d2fixed_buffered_n(input_d input_precision input_result)
 ```
 
 **C implementation:** [d2fixed.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=en#line-358)
@@ -235,8 +235,8 @@ RyuDecimal:
     run:
         [32]char: price small
         int:
-            priceLength := text\d2fixed_buffered_n(12.5, 2, @price[0])
-            smallLength := text\d2s_buffered_n(0.000000125, @small[0])
+            priceLength := text.d2fixed_buffered_n(12.5, 2, @price[0])
+            smallLength := text.d2s_buffered_n(0.000000125, @small[0])
         Standard\assert(priceLength > 0 && priceLength < 32)
         Standard\assert(smallLength > 0 && smallLength < 32)
         price[priceLength] := 0
@@ -272,7 +272,7 @@ char * d2s ( double f )
 **Call shape [`d2s`](../text.lm2#L7924):**
 
 ```lm2
-text\ryu\d2s(input_f)
+text.ryu\d2s(input_f)
 ```
 
 <a id="worked-capi_fd0a3185c5797f11"></a>
@@ -281,7 +281,7 @@ text\ryu\d2s(input_f)
 Save the address returned by `d2s` and check it before accessing the data.
 
 ```lm2
-address :@char text\ryu\d2s(f)
+address :@char text.ryu\d2s(f)
 hasAddress :int (address != 0)
 ```
 
@@ -313,7 +313,7 @@ void d2s_buffered ( double f , char * result )
 **Call shape [`d2s_buffered`](../text.lm2#L7957):**
 
 ```lm2
-text\ryu\d2s_buffered(input_f input_result)
+text.ryu\d2s_buffered(input_f input_result)
 ```
 
 **C implementation:** [d2s.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-498)
@@ -344,7 +344,7 @@ int d2s_buffered_n ( double f , char * result )
 **Call shape [`d2s_buffered_n`](../text.lm2#L7947):**
 
 ```lm2
-text\ryu\d2s_buffered_n(input_f input_result)
+text.ryu\d2s_buffered_n(input_f input_result)
 ```
 
 **C implementation:** [d2s.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-454)
@@ -374,7 +374,7 @@ char * f2s ( float f )
 **Call shape [`f2s`](../text.lm2#L7934):**
 
 ```lm2
-text\ryu\f2s(input_f)
+text.ryu\f2s(input_f)
 ```
 
 **C implementation:** [f2s.c:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=en#line-341)
@@ -403,7 +403,7 @@ void f2s_buffered ( float f , char * result )
 **Call shape [`f2s_buffered`](../text.lm2#L8040):**
 
 ```lm2
-text\ryu\f2s_buffered(input_f input_result)
+text.ryu\f2s_buffered(input_f input_result)
 ```
 
 **C implementation:** [f2s.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=en#line-334)
@@ -434,7 +434,7 @@ int f2s_buffered_n ( float f , char * result )
 **Call shape [`f2s_buffered_n`](../text.lm2#L8030):**
 
 ```lm2
-text\ryu\f2s_buffered_n(input_f input_result)
+text.ryu\f2s_buffered_n(input_f input_result)
 ```
 
 **C implementation:** [f2s.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=en#line-308)

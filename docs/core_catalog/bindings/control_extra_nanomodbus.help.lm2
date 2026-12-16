@@ -32,8 +32,8 @@ C99Help_control_extra_nanomodbus:
     ---
     Fixture:
         entry :[]char "capi_bce7824b23c58671"
-        adapter :[]char "net\\modbus\\nmbs_crc_calc"
-        call :[]char "net\\modbus\\nmbs_crc_calc"
+        adapter :[]char "net.modbus\\nmbs_crc_calc"
+        call :[]char "net.modbus\\nmbs_crc_calc"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "data"
@@ -55,7 +55,7 @@ C99Help_control_extra_nanomodbus:
             arg :@
             return: uint16_t
             run:
-                return: net\modbus\nmbs_crc_calc(data length arg)
+                return: net.modbus\nmbs_crc_calc(data length arg)
     ---
     Tests:
         file :[]char "control_extra_nanomodbus.help.lm2"

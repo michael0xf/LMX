@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `audio\dsp`.
+Группа: `audio.dsp`.
 
 IIR-фильтр использует обратную связь и сохраняет внутреннее состояние. Варианты SOS представляют его каскадом секций второго порядка; фильтры порядковых статистик выбирают результат из окна отсчётов. Подготовьте объект один раз для последовательной обработки потока.
 
@@ -32,14 +32,14 @@ IIR-фильтр использует обратную связь и сохра�
 | `_ftype` | Тип прототипа; в импульсных фильтрах `_k` — отсчётов на символ, `_m` — задержка в символах, `_beta` — roll-off, `_dt`/`_mu` — дробное смещение отсчёта. |
 | `_fc`, `_f0`, `_as`, `_ap` | Частота/полоса нормированы к частоте дискретизации; подавление `_as`/`_As` и неравномерность `_ap` задаются в dB. |
 
-- [`audio\dsp\iirdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8998)
+- [`audio.dsp\iirdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8998)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8998):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\iirdecim_cccf_copy(input__q)
   ```
 
   <a id="worked-capi_f951827394502537"></a>
@@ -49,10 +49,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   ```lm2
   ReadIirdecimCccfCopy:
-      _q :audio\dsp\liquid_dsp\iirdecim_cccf
-      return: audio\dsp\liquid_dsp\iirdecim_cccf
+      _q :audio.dsp\liquid_dsp\iirdecim_cccf
+      return: audio.dsp\liquid_dsp\iirdecim_cccf
       run:
-          return: audio\dsp\liquid_dsp\iirdecim_cccf_copy(_q)
+          return: audio.dsp\liquid_dsp\iirdecim_cccf_copy(_q)
   ```
 
   При вызове `run` получим значение типа `iirdecim_cccf`. Его можно передать следующему методу с таким же типом входа.
@@ -67,14 +67,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25509)
+- [`audio.dsp\iirdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25509)
 
   Создайте бесконечный дециматор импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
   **Форма вызова [`iirdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25509):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_create(input__M input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirdecim_cccf_create(input__M input__b input__nb input__a input__na)
   ```
 
   **Реализация C:** [iirdecim.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-47)
@@ -87,14 +87,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30364)
+- [`audio.dsp\iirdecim_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30364)
 
   Создайте object дециматора с прототипом Баттерворта по умолчанию.
 
   **Форма вызова [`iirdecim_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30364):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_create_default(input__M input__order)
+  audio.dsp\liquid_dsp\iirdecim_cccf_create_default(input__M input__order)
   ```
 
   **Реализация C:** [iirdecim.proto.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-71)
@@ -107,14 +107,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24929)
+- [`audio.dsp\iirdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24929)
 
   Создайте дециматор IIR из прототипа.
 
   **Форма вызова [`iirdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24929):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirdecim_cccf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **Реализация C:** [iirdecim.proto.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-87)
@@ -127,14 +127,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9008)
+- [`audio.dsp\iirdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9008)
 
   Уничтожить object дециматора и освободить внутреннюю memory
 
   **Форма вызова [`iirdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9008):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirdecim_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [iirdecim.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-129)
@@ -147,14 +147,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14840)
+- [`audio.dsp\iirdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14840)
 
   Выполнить дециматор на входных выборках _M
 
   **Форма вызова [`iirdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14840):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirdecim_cccf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirdecim.proto.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-154)
@@ -167,14 +167,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14857)
+- [`audio.dsp\iirdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14857)
 
   Выполнить дециматор на блоке входных выборок _n*_M
 
   **Форма вызова [`iirdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirdecim_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirdecim.proto.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-176)
@@ -187,14 +187,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14826)
+- [`audio.dsp\iirdecim_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14826)
 
   Вычислить и вернуть групповую задержку object
 
   **Форма вызова [`iirdecim_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14826):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirdecim_cccf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [iirdecim.proto.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-192)
@@ -207,14 +207,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9014)
+- [`audio.dsp\iirdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9014)
 
   Распечатать внутренние данные object дециматора
 
   **Форма вызова [`iirdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9014):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_print(input__q)
+  audio.dsp\liquid_dsp\iirdecim_cccf_print(input__q)
   ```
 
   **Реализация C:** [iirdecim.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-137)
@@ -227,14 +227,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9020)
+- [`audio.dsp\iirdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9020)
 
   Сбросить object дециматора
 
   **Форма вызова [`iirdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9020):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\iirdecim_cccf_reset(input__q)
   ```
 
   **Реализация C:** [iirdecim.proto.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-144)
@@ -247,14 +247,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9031)
+- [`audio.dsp\iirdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9031)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9031):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\iirdecim_crcf_copy(input__q)
   ```
 
   **Реализация C:** [iirdecim.proto.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-113)
@@ -267,14 +267,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25259)
+- [`audio.dsp\iirdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25259)
 
   Создайте бесконечный дециматор импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
   **Форма вызова [`iirdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25259):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_create(input__M input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirdecim_crcf_create(input__M input__b input__nb input__a input__na)
   ```
 
   **Реализация C:** [iirdecim.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-47)
@@ -287,14 +287,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30375)
+- [`audio.dsp\iirdecim_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30375)
 
   Создайте object дециматора с прототипом Баттерворта по умолчанию.
 
   **Форма вызова [`iirdecim_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30375):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_create_default(input__M input__order)
+  audio.dsp\liquid_dsp\iirdecim_crcf_create_default(input__M input__order)
   ```
 
   **Реализация C:** [iirdecim.proto.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-71)
@@ -307,14 +307,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24952)
+- [`audio.dsp\iirdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24952)
 
   Создайте дециматор IIR из прототипа.
 
   **Форма вызова [`iirdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24952):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirdecim_crcf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **Реализация C:** [iirdecim.proto.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-87)
@@ -327,14 +327,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9041)
+- [`audio.dsp\iirdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9041)
 
   Уничтожить object дециматора и освободить внутреннюю memory
 
   **Форма вызова [`iirdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9041):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirdecim_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [iirdecim.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-129)
@@ -347,14 +347,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14884)
+- [`audio.dsp\iirdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14884)
 
   Выполнить дециматор на входных выборках _M
 
   **Форма вызова [`iirdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14884):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirdecim_crcf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirdecim.proto.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-154)
@@ -367,14 +367,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14901)
+- [`audio.dsp\iirdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14901)
 
   Выполнить дециматор на блоке входных выборок _n*_M
 
   **Форма вызова [`iirdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14901):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirdecim_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirdecim.proto.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-176)
@@ -387,14 +387,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14870)
+- [`audio.dsp\iirdecim_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14870)
 
   Вычислить и вернуть групповую задержку object
 
   **Форма вызова [`iirdecim_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14870):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirdecim_crcf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [iirdecim.proto.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-192)
@@ -407,14 +407,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9047)
+- [`audio.dsp\iirdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9047)
 
   Распечатать внутренние данные object дециматора
 
   **Форма вызова [`iirdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9047):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_print(input__q)
+  audio.dsp\liquid_dsp\iirdecim_crcf_print(input__q)
   ```
 
   **Реализация C:** [iirdecim.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-137)
@@ -427,14 +427,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9053)
+- [`audio.dsp\iirdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9053)
 
   Сбросить object дециматора
 
   **Форма вызова [`iirdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9053):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\iirdecim_crcf_reset(input__q)
   ```
 
   **Реализация C:** [iirdecim.proto.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-144)
@@ -447,14 +447,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9064)
+- [`audio.dsp\iirdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9064)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9064):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_copy(input__q)
   ```
 
   **Реализация C:** [iirdecim.proto.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-113)
@@ -467,14 +467,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25280)
+- [`audio.dsp\iirdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25280)
 
   Создайте бесконечный дециматор импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
   **Форма вызова [`iirdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25280):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_create(input__M input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_create(input__M input__b input__nb input__a input__na)
   ```
 
   **Реализация C:** [iirdecim.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-47)
@@ -487,14 +487,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30386)
+- [`audio.dsp\iirdecim_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30386)
 
   Создайте object дециматора с прототипом Баттерворта по умолчанию.
 
   **Форма вызова [`iirdecim_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30386):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_create_default(input__M input__order)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_create_default(input__M input__order)
   ```
 
   **Реализация C:** [iirdecim.proto.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-71)
@@ -507,14 +507,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24975)
+- [`audio.dsp\iirdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24975)
 
   Создайте дециматор IIR из прототипа.
 
   **Форма вызова [`iirdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **Реализация C:** [iirdecim.proto.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-87)
@@ -527,14 +527,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9074)
+- [`audio.dsp\iirdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9074)
 
   Уничтожить object дециматора и освободить внутреннюю memory
 
   **Форма вызова [`iirdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9074):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [iirdecim.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-129)
@@ -547,14 +547,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14928)
+- [`audio.dsp\iirdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14928)
 
   Выполнить дециматор на входных выборках _M
 
   **Форма вызова [`iirdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L14928):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirdecim.proto.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-154)
@@ -567,14 +567,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14945)
+- [`audio.dsp\iirdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14945)
 
   Выполнить дециматор на блоке входных выборок _n*_M
 
   **Форма вызова [`iirdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14945):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirdecim.proto.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-176)
@@ -587,14 +587,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14914)
+- [`audio.dsp\iirdecim_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14914)
 
   Вычислить и вернуть групповую задержку object
 
   **Форма вызова [`iirdecim_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14914):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [iirdecim.proto.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-192)
@@ -607,14 +607,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9080)
+- [`audio.dsp\iirdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9080)
 
   Распечатать внутренние данные object дециматора
 
   **Форма вызова [`iirdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9080):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_print(input__q)
   ```
 
   **Реализация C:** [iirdecim.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-137)
@@ -627,14 +627,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9086)
+- [`audio.dsp\iirdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9086)
 
   Сбросить object дециматора
 
   **Форма вызова [`iirdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9086):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdecim_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\iirdecim_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [iirdecim.proto.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdecim.proto.c&lang=ru#line-144)
@@ -658,14 +658,14 @@ IIR-фильтр использует обратную связь и сохра�
 | `_fc`, `_f0`, `_as`, `_ap` | Частота/полоса нормированы к частоте дискретизации; подавление `_as`/`_As` и неравномерность `_ap` задаются в dB. |
 | `_w`, `_zeta`, `_K` | Частота, коэффициент демпфирования и усиление при проектировании контура PLL. |
 
-- [`audio\dsp\iirdes_dzpk2sosf`](../../docs/core_catalog/bindings/audio.lm2#L20831)
+- [`audio.dsp\iirdes_dzpk2sosf`](../../docs/core_catalog/bindings/audio.lm2#L20831)
 
   преобразовать дискретную форму z/p/k в секции второго порядка, где r = _n%2, L = (_n-r)/2
 
   **Форма вызова [`iirdes_dzpk2sosf`](../../docs/core_catalog/bindings/audio.lm2#L20831):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_dzpk2sosf(input__zd input__pd input__n input__kd input__b input__a)
+  audio.dsp\liquid_dsp\iirdes_dzpk2sosf(input__zd input__pd input__n input__kd input__b input__a)
   ```
 
   **Реализация C:** [iirdes.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=ru#line-415)
@@ -678,14 +678,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdes_dzpk2tff`](../../docs/core_catalog/bindings/audio.lm2#L20842)
+- [`audio.dsp\iirdes_dzpk2tff`](../../docs/core_catalog/bindings/audio.lm2#L20842)
 
   преобразовать дискретную форму z/p/k в передаточную function
 
   **Форма вызова [`iirdes_dzpk2tff`](../../docs/core_catalog/bindings/audio.lm2#L20842):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_dzpk2tff(input__zd input__pd input__n input__kd input__b input__a)
+  audio.dsp\liquid_dsp\iirdes_dzpk2tff(input__zd input__pd input__n input__kd input__b input__a)
   ```
 
   **Реализация C:** [iirdes.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=ru#line-376)
@@ -698,14 +698,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdes_dzpk_lp2bp`](../../docs/core_catalog/bindings/audio.lm2#L20812)
+- [`audio.dsp\iirdes_dzpk_lp2bp`](../../docs/core_catalog/bindings/audio.lm2#L20812)
 
   цифровой z/p/k от низкочастотного до полосового
 
   **Форма вызова [`iirdes_dzpk_lp2bp`](../../docs/core_catalog/bindings/audio.lm2#L20812):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_dzpk_lp2bp(input__zd input__pd input__n input__f0 input__zdt input__pdt)
+  audio.dsp\liquid_dsp\iirdes_dzpk_lp2bp(input__zd input__pd input__n input__f0 input__zdt input__pdt)
   ```
 
   <details>
@@ -725,14 +725,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdes_dzpk_lp2hp`](../../docs/core_catalog/bindings/audio.lm2#L20875)
+- [`audio.dsp\iirdes_dzpk_lp2hp`](../../docs/core_catalog/bindings/audio.lm2#L20875)
 
   цифровой z/p/k от нижних частот до верхних частот
 
   **Форма вызова [`iirdes_dzpk_lp2hp`](../../docs/core_catalog/bindings/audio.lm2#L20875):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_dzpk_lp2hp(input__zd input__pd input__n input__zdt input__pdt)
+  audio.dsp\liquid_dsp\iirdes_dzpk_lp2hp(input__zd input__pd input__n input__zdt input__pdt)
   ```
 
   <details>
@@ -752,14 +752,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdes_freqprewarp`](../../docs/core_catalog/bindings/audio.lm2#L16398)
+- [`audio.dsp\iirdes_freqprewarp`](../../docs/core_catalog/bindings/audio.lm2#L16398)
 
   вычислить коэффициент предварительной деформации частоты
 
   **Форма вызова [`iirdes_freqprewarp`](../../docs/core_catalog/bindings/audio.lm2#L16398):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_freqprewarp(input__btype input__fc input__f0)
+  audio.dsp\liquid_dsp\iirdes_freqprewarp(input__btype input__fc input__f0)
   ```
 
   <a id="worked-capi_8ebe600ae186a43e"></a>
@@ -769,7 +769,7 @@ IIR-фильтр использует обратную связь и сохра�
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\iirdes_freqprewarp(_btype _fc _f0)
+      observed := audio.dsp\liquid_dsp\iirdes_freqprewarp(_btype _fc _f0)
       difference := observed - reference
   ```
 
@@ -794,14 +794,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdes_isstable`](../../docs/core_catalog/bindings/audio.lm2#L19085)
+- [`audio.dsp\iirdes_isstable`](../../docs/core_catalog/bindings/audio.lm2#L19085)
 
   проверяет стабильность IIR-фильтра
 
   **Форма вызова [`iirdes_isstable`](../../docs/core_catalog/bindings/audio.lm2#L19085):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_isstable(input__b input__a input__n)
+  audio.dsp\liquid_dsp\iirdes_isstable(input__b input__a input__n)
   ```
 
   <details>
@@ -821,14 +821,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdes_pll_active_PI`](../../docs/core_catalog/bindings/audio.lm2#L14043)
+- [`audio.dsp\iirdes_pll_active_PI`](../../docs/core_catalog/bindings/audio.lm2#L14043)
 
   расчет фильтра 2-го порядка IIR (активный PI) 1 + t2 * s F(s) = ------------ t1 * s
 
   **Форма вызова [`iirdes_pll_active_PI`](../../docs/core_catalog/bindings/audio.lm2#L14043):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_pll_active_PI(input__w input__zeta input__K input__b input__a)
+  audio.dsp\liquid_dsp\iirdes_pll_active_PI(input__w input__zeta input__K input__b input__a)
   ```
 
   <details>
@@ -849,14 +849,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirdes_pll_active_lag`](../../docs/core_catalog/bindings/audio.lm2#L14053)
+- [`audio.dsp\iirdes_pll_active_lag`](../../docs/core_catalog/bindings/audio.lm2#L14053)
 
   дополнительные шаблоны дизайна фильтров IIR
 
   **Форма вызова [`iirdes_pll_active_lag`](../../docs/core_catalog/bindings/audio.lm2#L14053):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirdes_pll_active_lag(input__w input__zeta input__K input__b input__a)
+  audio.dsp\liquid_dsp\iirdes_pll_active_lag(input__w input__zeta input__K input__b input__a)
   ```
 
   <details>
@@ -878,14 +878,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_arkaiser`](../../docs/core_catalog/bindings/audio.lm2#L25879)
+- [`audio.dsp\liquid_firdes_arkaiser`](../../docs/core_catalog/bindings/audio.lm2#L25879)
 
   Проектный (приблизительный) фильтр Найквиста-Кайзера
 
   **Форма вызова [`liquid_firdes_arkaiser`](../../docs/core_catalog/bindings/audio.lm2#L25879):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_arkaiser(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_arkaiser(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -905,14 +905,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_doppler`](../../docs/core_catalog/bindings/audio.lm2#L24622)
+- [`audio.dsp\liquid_firdes_doppler`](../../docs/core_catalog/bindings/audio.lm2#L24622)
 
   Конструкция доплеровского фильтра FIR
 
   **Форма вызова [`liquid_firdes_doppler`](../../docs/core_catalog/bindings/audio.lm2#L24622):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_doppler(input__n input__fd input__K input__theta input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_doppler(input__n input__fd input__K input__theta input__h)
   ```
 
   **Реализация C:** [firdes.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-460)
@@ -925,14 +925,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_farcsech`](../../docs/core_catalog/bindings/audio.lm2#L25889)
+- [`audio.dsp\liquid_firdes_farcsech`](../../docs/core_catalog/bindings/audio.lm2#L25889)
 
   Спроектируйте перевернутые дуговые гиперболические секущие фильтры Найквиста/корня Найквиста
 
   **Форма вызова [`liquid_firdes_farcsech`](../../docs/core_catalog/bindings/audio.lm2#L25889):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_farcsech(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_farcsech(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -952,14 +952,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_fexp`](../../docs/core_catalog/bindings/audio.lm2#L25899)
+- [`audio.dsp\liquid_firdes_fexp`](../../docs/core_catalog/bindings/audio.lm2#L25899)
 
   Спроектируйте перевернутые экспоненциальные фильтры Найквиста/корневого фильтра Найквиста
 
   **Форма вызова [`liquid_firdes_fexp`](../../docs/core_catalog/bindings/audio.lm2#L25899):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_fexp(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_fexp(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -979,14 +979,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_fsech`](../../docs/core_catalog/bindings/audio.lm2#L25909)
+- [`audio.dsp\liquid_firdes_fsech`](../../docs/core_catalog/bindings/audio.lm2#L25909)
 
   Спроектируйте фильтры Найквиста с перевернутым гиперболическим секансом/корневым фильтром Найквиста.
 
   **Форма вызова [`liquid_firdes_fsech`](../../docs/core_catalog/bindings/audio.lm2#L25909):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_fsech(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_fsech(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -1006,14 +1006,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_gmskrx`](../../docs/core_catalog/bindings/audio.lm2#L25919)
+- [`audio.dsp\liquid_firdes_gmskrx`](../../docs/core_catalog/bindings/audio.lm2#L25919)
 
   Конструкция приемного фильтра GMSK
 
   **Форма вызова [`liquid_firdes_gmskrx`](../../docs/core_catalog/bindings/audio.lm2#L25919):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_gmskrx(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_gmskrx(input__k input__m input__beta input__dt input__h)
   ```
 
   **Реализация C:** [gmsk.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fgmsk.c&lang=ru#line-86)
@@ -1026,14 +1026,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_gmsktx`](../../docs/core_catalog/bindings/audio.lm2#L25929)
+- [`audio.dsp\liquid_firdes_gmsktx`](../../docs/core_catalog/bindings/audio.lm2#L25929)
 
   Конструкция фильтров передачи и приема GMSK
 
   **Форма вызова [`liquid_firdes_gmsktx`](../../docs/core_catalog/bindings/audio.lm2#L25929):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_gmsktx(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_gmsktx(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -1053,14 +1053,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_hM3`](../../docs/core_catalog/bindings/audio.lm2#L25939)
+- [`audio.dsp\liquid_firdes_hM3`](../../docs/core_catalog/bindings/audio.lm2#L25939)
 
   Спроектировать фильтр Рута-Найквиста-Харриса-Мердера
 
   **Форма вызова [`liquid_firdes_hM3`](../../docs/core_catalog/bindings/audio.lm2#L25939):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_hM3(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_hM3(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -1080,14 +1080,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24606)
+- [`audio.dsp\liquid_firdes_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24606)
 
   Спроектируйте FIR с использованием окна Kaiser.
 
   **Форма вызова [`liquid_firdes_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L24606):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_kaiser(input__n input__fc input__as input__mu input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_kaiser(input__n input__fc input__as input__mu input__h)
   ```
 
   <details>
@@ -1107,14 +1107,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_notch`](../../docs/core_catalog/bindings/audio.lm2#L24638)
+- [`audio.dsp\liquid_firdes_notch`](../../docs/core_catalog/bindings/audio.lm2#L24638)
 
   Спроектируйте режекторный фильтр с конечной импульсной характеристикой
 
   **Форма вызова [`liquid_firdes_notch`](../../docs/core_catalog/bindings/audio.lm2#L24638):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_notch(input__m input__f0 input__as input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_notch(input__m input__f0 input__as input__h)
   ```
 
   **Реализация C:** [firdes.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-353)
@@ -1127,14 +1127,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16357)
+- [`audio.dsp\liquid_firdes_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16357)
 
   Спроектируйте (корневой) фильтр Найквиста на основе прототипа.
 
   **Форма вызова [`liquid_firdes_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16357):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_prototype(input__type input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_prototype(input__type input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -1154,14 +1154,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_rcos`](../../docs/core_catalog/bindings/audio.lm2#L25949)
+- [`audio.dsp\liquid_firdes_rcos`](../../docs/core_catalog/bindings/audio.lm2#L25949)
 
   Спроектируйте фильтр Найквиста с повышенным косинусом
 
   **Форма вызова [`liquid_firdes_rcos`](../../docs/core_catalog/bindings/audio.lm2#L25949):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rcos(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_rcos(input__k input__m input__beta input__dt input__h)
   ```
 
   **Реализация C:** [rcos.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frcos.c&lang=ru#line-39)
@@ -1174,14 +1174,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_rfarcsech`](../../docs/core_catalog/bindings/audio.lm2#L25959)
+- [`audio.dsp\liquid_firdes_rfarcsech`](../../docs/core_catalog/bindings/audio.lm2#L25959)
 
   Спроектируйте фильтр Найквиста с квадратным корнем Farcsech
 
   **Форма вызова [`liquid_firdes_rfarcsech`](../../docs/core_catalog/bindings/audio.lm2#L25959):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rfarcsech(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_rfarcsech(input__k input__m input__beta input__dt input__h)
   ```
 
   **Реализация C:** [fnyquist.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffnyquist.c&lang=ru#line-276)
@@ -1194,14 +1194,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_rfexp`](../../docs/core_catalog/bindings/audio.lm2#L25969)
+- [`audio.dsp\liquid_firdes_rfexp`](../../docs/core_catalog/bindings/audio.lm2#L25969)
 
   Спроектируйте фильтр Найквиста с квадратным корнем fexp
 
   **Форма вызова [`liquid_firdes_rfexp`](../../docs/core_catalog/bindings/audio.lm2#L25969):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rfexp(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_rfexp(input__k input__m input__beta input__dt input__h)
   ```
 
   **Реализация C:** [fnyquist.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffnyquist.c&lang=ru#line-122)
@@ -1214,14 +1214,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_rfsech`](../../docs/core_catalog/bindings/audio.lm2#L25979)
+- [`audio.dsp\liquid_firdes_rfsech`](../../docs/core_catalog/bindings/audio.lm2#L25979)
 
   Спроектируйте фильтр Найквиста с квадратным корнем fsech
 
   **Форма вызова [`liquid_firdes_rfsech`](../../docs/core_catalog/bindings/audio.lm2#L25979):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rfsech(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_rfsech(input__k input__m input__beta input__dt input__h)
   ```
 
   **Реализация C:** [fnyquist.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffnyquist.c&lang=ru#line-199)
@@ -1234,14 +1234,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_rkaiser`](../../docs/core_catalog/bindings/audio.lm2#L25989)
+- [`audio.dsp\liquid_firdes_rkaiser`](../../docs/core_catalog/bindings/audio.lm2#L25989)
 
   Спроектируйте корневой фильтр Найквиста Кайзера
 
   **Форма вызова [`liquid_firdes_rkaiser`](../../docs/core_catalog/bindings/audio.lm2#L25989):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rkaiser(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_rkaiser(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -1261,14 +1261,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_rrcos`](../../docs/core_catalog/bindings/audio.lm2#L25999)
+- [`audio.dsp\liquid_firdes_rrcos`](../../docs/core_catalog/bindings/audio.lm2#L25999)
 
   Спроектируйте фильтр повышенного косинуса корня-Найквиста
 
   **Форма вызова [`liquid_firdes_rrcos`](../../docs/core_catalog/bindings/audio.lm2#L25999):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_rrcos(input__k input__m input__beta input__dt input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_rrcos(input__k input__m input__beta input__dt input__h)
   ```
 
   <details>
@@ -1288,14 +1288,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdes_windowf`](../../docs/core_catalog/bindings/audio.lm2#L15739)
+- [`audio.dsp\liquid_firdes_windowf`](../../docs/core_catalog/bindings/audio.lm2#L15739)
 
   Спроектируйте фильтр FIR, используя общий method окна/конуса.
 
   **Форма вызова [`liquid_firdes_windowf`](../../docs/core_catalog/bindings/audio.lm2#L15739):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdes_windowf(input__wtype input__n input__fc input__arg input__h)
+  audio.dsp\liquid_dsp\liquid_firdes_windowf(input__wtype input__n input__fc input__arg input__h)
   ```
 
   **Реализация C:** [firdes.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-272)
@@ -1308,14 +1308,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdespm_halfband_as`](../../docs/core_catalog/bindings/audio.lm2#L24686)
+- [`audio.dsp\liquid_firdespm_halfband_as`](../../docs/core_catalog/bindings/audio.lm2#L24686)
 
   Спроектируйте полуполосный фильтр с помощью алгоритма Паркса-Макклеллана, учитывая длину фильтра и желаемое подавление полосы задерживания.
 
   **Форма вызова [`liquid_firdespm_halfband_as`](../../docs/core_catalog/bindings/audio.lm2#L24686):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdespm_halfband_as(input__m input__as input__h)
+  audio.dsp\liquid_dsp\liquid_firdespm_halfband_as(input__m input__as input__h)
   ```
 
   <details>
@@ -1337,14 +1337,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_firdespm_halfband_ft`](../../docs/core_catalog/bindings/audio.lm2#L24700)
+- [`audio.dsp\liquid_firdespm_halfband_ft`](../../docs/core_catalog/bindings/audio.lm2#L24700)
 
   Спроектируйте полуполосный фильтр с помощью алгоритма Parks-McClellan, учитывая длину фильтра и желаемую полосу перехода.
 
   **Форма вызова [`liquid_firdespm_halfband_ft`](../../docs/core_catalog/bindings/audio.lm2#L24700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_firdespm_halfband_ft(input__m input__ft input__h)
+  audio.dsp\liquid_dsp\liquid_firdespm_halfband_ft(input__m input__ft input__h)
   ```
 
   **Реализация C — варианты исходников:** [firdespm.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=ru#line-989) · [firdespm_halfband.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm_halfband.c&lang=ru#line-203)
@@ -1357,14 +1357,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_iirdes`](../../docs/core_catalog/bindings/audio.lm2#L16487)
+- [`audio.dsp\liquid_iirdes`](../../docs/core_catalog/bindings/audio.lm2#L16487)
 
   Шаблон дизайна фильтра IIR
 
   **Форма вызова [`liquid_iirdes`](../../docs/core_catalog/bindings/audio.lm2#L16487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_iirdes(input__ftype input__btype input__format input__n input__fc input__f0 input__ap input__as input__b input__a)
+  audio.dsp\liquid_dsp\liquid_iirdes(input__ftype input__btype input__format input__n input__fc input__f0 input__ap input__as input__b input__a)
   ```
 
   **Реализация C:** [iirdes.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=ru#line-581)
@@ -1390,14 +1390,14 @@ IIR-фильтр использует обратную связь и сохра�
 | `_scale` | Множитель выходных отсчётов: значение для `set_scale`, место для результата `get_scale`. |
 | `_w`, `_zeta`, `_K`, `_alpha` | Параметры PLL либо коэффициент DC-blocker согласно конструктору. |
 
-- [`audio\dsp\iirfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9098)
+- [`audio.dsp\iirfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9098)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9098):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\iirfilt_cccf_copy(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-434)
@@ -1410,14 +1410,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21413)
+- [`audio.dsp\iirfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21413)
 
   Создайте бесконечный фильтр импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
   **Форма вызова [`iirfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21413):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create(input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirfilt_cccf_create(input__b input__nb input__a input__na)
   ```
 
   **Реализация C:** [iirfilt.proto.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-95)
@@ -1430,14 +1430,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L7983)
+- [`audio.dsp\iirfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L7983)
 
   Создайте простой DC-блокирующий фильтр первого порядка с передаточной function \( H(z) = \frac{1 - z^{-1}}{1 - (1-\alpha)z^{-1}} \)
 
   **Форма вызова [`iirfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L7983):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_dc_blocker(input__alpha)
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_dc_blocker(input__alpha)
   ```
 
   **Реализация C:** [iirfilt.proto.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-382)
@@ -1450,14 +1450,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27451)
+- [`audio.dsp\iirfilt_cccf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27451)
 
   Создайте фильтр дифференциатора 8-го порядка.
 
   **Форма вызова [`iirfilt_cccf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27451):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_differentiator()
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_differentiator()
   ```
 
   **Реализация C:** [iirfilt.proto.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-329)
@@ -1470,14 +1470,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27457)
+- [`audio.dsp\iirfilt_cccf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27457)
 
   Создайте фильтр интегратора 8-го порядка
 
   **Форма вызова [`iirfilt_cccf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27457):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_integrator()
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_integrator()
   ```
 
   **Реализация C:** [iirfilt.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-280)
@@ -1490,14 +1490,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24352)
+- [`audio.dsp\iirfilt_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24352)
 
   Создайте упрощенный фильтр нижних частот Баттерворта IIR.
 
   **Форма вызова [`iirfilt_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24352):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_lowpass(input__order input__fc)
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_lowpass(input__order input__fc)
   ```
 
   **Реализация C:** [iirfilt.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-267)
@@ -1510,14 +1510,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8177)
+- [`audio.dsp\iirfilt_cccf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8177)
 
   Создайте фильтр для работы в качестве интегрирующей системы фазовой автоподстройки частоты второго порядка (проект с активной задержкой).
 
   **Форма вызова [`iirfilt_cccf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8177):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_pll(input__w input__zeta input__K)
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_pll(input__w input__zeta input__K)
   ```
 
   **Реализация C:** [iirfilt.proto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-406)
@@ -1530,14 +1530,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16420)
+- [`audio.dsp\iirfilt_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16420)
 
   Создайте фильтр IIR из шаблона дизайна.
 
   **Форма вызова [`iirfilt_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16420):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **Реализация C:** [iirfilt.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-213)
@@ -1550,14 +1550,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L20793)
+- [`audio.dsp\iirfilt_cccf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L20793)
 
   Создайте фильтр IIR с помощью разделов 2-го порядка из внешних коэффициентов.
 
   **Форма вызова [`iirfilt_cccf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L20793):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_create_sos(input__b input__a input__nsos)
+  audio.dsp\liquid_dsp\iirfilt_cccf_create_sos(input__b input__a input__nsos)
   ```
 
   **Реализация C:** [iirfilt.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-164)
@@ -1570,14 +1570,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9109)
+- [`audio.dsp\iirfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9109)
 
   Уничтожить object iirfilt, освободив всю внутреннюю memory.
 
   **Форма вызова [`iirfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9109):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirfilt_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-481)
@@ -1590,14 +1590,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15008)
+- [`audio.dsp\iirfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15008)
 
   Вычислите выходные данные фильтра, учитывая одну входную выборку
 
   **Форма вызова [`iirfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15008):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfilt_cccf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirfilt.proto.c:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-636)
@@ -1610,14 +1610,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15039)
+- [`audio.dsp\iirfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15039)
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (входной и output buffer могут быть одинаковыми)
 
   **Форма вызова [`iirfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15039):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirfilt_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirfilt.proto.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-654)
@@ -1630,14 +1630,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L14980)
+- [`audio.dsp\iirfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L14980)
 
   Вычислите комплексную частотную характеристику object фильтра
 
   **Форма вызова [`iirfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L14980):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_freqresponse(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\iirfilt_cccf_freqresponse(input__q input__fc input__H)
   ```
 
   **Реализация C:** [iirfilt.proto.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-678)
@@ -1650,14 +1650,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9135)
+- [`audio.dsp\iirfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9135)
 
   Возвращаемое количество коэффициентов для object iirfilt (максимум между коэффициентами прямой и обратной связи). Обратите внимание, что длина фильтра = порядок фильтра + 1.
 
   **Форма вызова [`iirfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9135):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_get_length(input__q)
+  audio.dsp\liquid_dsp\iirfilt_cccf_get_length(input__q)
   ```
 
   <a id="worked-capi_66ee32d55eb0c8d7"></a>
@@ -1666,7 +1666,7 @@ IIR-фильтр использует обратную связь и сохра�
   Сравним результат `iirfilt_cccf_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\iirfilt_cccf_get_length(_q)
+  measured :uint audio.dsp\liquid_dsp\iirfilt_cccf_get_length(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1682,14 +1682,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L14958)
+- [`audio.dsp\iirfilt_cccf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L14958)
 
   Вычислить реакцию спектральной плотности мощности object фильтра в dB
 
   **Форма вызова [`iirfilt_cccf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L14958):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_get_psd(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfilt_cccf_get_psd(input__q input__fc)
   ```
 
   **Реализация C:** [iirfilt.proto.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-723)
@@ -1702,14 +1702,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15021)
+- [`audio.dsp\iirfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15021)
 
   Получите выходное масштабирование для фильтра
 
   **Форма вызова [`iirfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15021):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\iirfilt_cccf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [iirfilt.proto.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-560)
@@ -1722,14 +1722,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14965)
+- [`audio.dsp\iirfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14965)
 
   Вычислить и вернуть групповую задержку object фильтра
 
   **Форма вызова [`iirfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L14965):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfilt_cccf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [iirfilt.proto.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-733)
@@ -1742,14 +1742,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9116)
+- [`audio.dsp\iirfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9116)
 
   Распечатать свойства object iirfilt на стандартный вывод
 
   **Форма вызова [`iirfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_print(input__q)
+  audio.dsp\liquid_dsp\iirfilt_cccf_print(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-506)
@@ -1762,14 +1762,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9123)
+- [`audio.dsp\iirfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9123)
 
   Сбросить внутренние данные object iirfilt
 
   **Форма вызова [`iirfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9123):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\iirfilt_cccf_reset(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-535)
@@ -1782,14 +1782,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14993)
+- [`audio.dsp\iirfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14993)
 
   Установите выходное масштабирование для фильтра
 
   **Форма вызова [`iirfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L14993):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\iirfilt_cccf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [iirfilt.proto.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-553)
@@ -1802,14 +1802,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9147)
+- [`audio.dsp\iirfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9147)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9147):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\iirfilt_crcf_copy(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-434)
@@ -1822,14 +1822,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19676)
+- [`audio.dsp\iirfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19676)
 
   Создайте бесконечный фильтр импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
   **Форма вызова [`iirfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19676):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create(input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirfilt_crcf_create(input__b input__nb input__a input__na)
   ```
 
   **Реализация C:** [iirfilt.proto.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-95)
@@ -1842,14 +1842,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L7994)
+- [`audio.dsp\iirfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L7994)
 
   Создайте простой DC-блокирующий фильтр первого порядка с передаточной function \( H(z) = \frac{1 - z^{-1}}{1 - (1-\alpha)z^{-1}} \)
 
   **Форма вызова [`iirfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L7994):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_dc_blocker(input__alpha)
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_dc_blocker(input__alpha)
   ```
 
   **Реализация C:** [iirfilt.proto.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-382)
@@ -1862,14 +1862,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27466)
+- [`audio.dsp\iirfilt_crcf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27466)
 
   Создайте фильтр дифференциатора 8-го порядка.
 
   **Форма вызова [`iirfilt_crcf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27466):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_differentiator()
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_differentiator()
   ```
 
   **Реализация C:** [iirfilt.proto.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-329)
@@ -1882,14 +1882,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27472)
+- [`audio.dsp\iirfilt_crcf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27472)
 
   Создайте фильтр интегратора 8-го порядка
 
   **Форма вызова [`iirfilt_crcf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27472):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_integrator()
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_integrator()
   ```
 
   **Реализация C:** [iirfilt.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-280)
@@ -1902,14 +1902,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24364)
+- [`audio.dsp\iirfilt_crcf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24364)
 
   Создайте упрощенный фильтр нижних частот Баттерворта IIR.
 
   **Форма вызова [`iirfilt_crcf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24364):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_lowpass(input__order input__fc)
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_lowpass(input__order input__fc)
   ```
 
   **Реализация C:** [iirfilt.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-267)
@@ -1922,14 +1922,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8189)
+- [`audio.dsp\iirfilt_crcf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8189)
 
   Создайте фильтр для работы в качестве интегрирующей системы фазовой автоподстройки частоты второго порядка (проект с активной задержкой).
 
   **Форма вызова [`iirfilt_crcf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8189):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_pll(input__w input__zeta input__K)
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_pll(input__w input__zeta input__K)
   ```
 
   **Реализация C:** [iirfilt.proto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-406)
@@ -1942,14 +1942,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16441)
+- [`audio.dsp\iirfilt_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16441)
 
   Создайте фильтр IIR из шаблона дизайна.
 
   **Форма вызова [`iirfilt_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16441):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **Реализация C:** [iirfilt.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-213)
@@ -1962,14 +1962,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L19098)
+- [`audio.dsp\iirfilt_crcf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L19098)
 
   Создайте фильтр IIR с помощью разделов 2-го порядка из внешних коэффициентов.
 
   **Форма вызова [`iirfilt_crcf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L19098):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_create_sos(input__b input__a input__nsos)
+  audio.dsp\liquid_dsp\iirfilt_crcf_create_sos(input__b input__a input__nsos)
   ```
 
   **Реализация C:** [iirfilt.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-164)
@@ -1982,14 +1982,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9158)
+- [`audio.dsp\iirfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9158)
 
   Уничтожить object iirfilt, освободив всю внутреннюю memory.
 
   **Форма вызова [`iirfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9158):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirfilt_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-481)
@@ -2002,14 +2002,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15101)
+- [`audio.dsp\iirfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15101)
 
   Вычислите выходные данные фильтра, учитывая одну входную выборку
 
   **Форма вызова [`iirfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15101):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfilt_crcf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirfilt.proto.c:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-636)
@@ -2022,14 +2022,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15132)
+- [`audio.dsp\iirfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15132)
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (входной и output buffer могут быть одинаковыми)
 
   **Форма вызова [`iirfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15132):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirfilt_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirfilt.proto.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-654)
@@ -2042,14 +2042,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15086)
+- [`audio.dsp\iirfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15086)
 
   Вычислите комплексную частотную характеристику object фильтра
 
   **Форма вызова [`iirfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15086):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_freqresponse(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\iirfilt_crcf_freqresponse(input__q input__fc input__H)
   ```
 
   **Реализация C:** [iirfilt.proto.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-678)
@@ -2062,14 +2062,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9184)
+- [`audio.dsp\iirfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9184)
 
   Возвращаемое количество коэффициентов для object iirfilt (максимум между коэффициентами прямой и обратной связи). Обратите внимание, что длина фильтра = порядок фильтра + 1.
 
   **Форма вызова [`iirfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9184):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_get_length(input__q)
+  audio.dsp\liquid_dsp\iirfilt_crcf_get_length(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-669)
@@ -2082,14 +2082,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L15052)
+- [`audio.dsp\iirfilt_crcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L15052)
 
   Вычислить реакцию спектральной плотности мощности object фильтра в dB
 
   **Форма вызова [`iirfilt_crcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L15052):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_get_psd(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfilt_crcf_get_psd(input__q input__fc)
   ```
 
   **Реализация C:** [iirfilt.proto.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-723)
@@ -2102,14 +2102,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15114)
+- [`audio.dsp\iirfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15114)
 
   Получите выходное масштабирование для фильтра
 
   **Форма вызова [`iirfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15114):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\iirfilt_crcf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [iirfilt.proto.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-560)
@@ -2122,14 +2122,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15059)
+- [`audio.dsp\iirfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15059)
 
   Вычислить и вернуть групповую задержку object фильтра
 
   **Форма вызова [`iirfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfilt_crcf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [iirfilt.proto.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-733)
@@ -2142,14 +2142,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9165)
+- [`audio.dsp\iirfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9165)
 
   Распечатать свойства object iirfilt на стандартный вывод
 
   **Форма вызова [`iirfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9165):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_print(input__q)
+  audio.dsp\liquid_dsp\iirfilt_crcf_print(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-506)
@@ -2162,14 +2162,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9172)
+- [`audio.dsp\iirfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9172)
 
   Сбросить внутренние данные object iirfilt
 
   **Форма вызова [`iirfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9172):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\iirfilt_crcf_reset(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-535)
@@ -2182,14 +2182,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15071)
+- [`audio.dsp\iirfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15071)
 
   Установите выходное масштабирование для фильтра
 
   **Форма вызова [`iirfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15071):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_crcf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\iirfilt_crcf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [iirfilt.proto.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-553)
@@ -2202,14 +2202,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9196)
+- [`audio.dsp\iirfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9196)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9196):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_copy(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-434)
@@ -2222,14 +2222,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19695)
+- [`audio.dsp\iirfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19695)
 
   Создайте бесконечный фильтр импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
   **Форма вызова [`iirfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19695):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create(input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create(input__b input__nb input__a input__na)
   ```
 
   **Реализация C:** [iirfilt.proto.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-95)
@@ -2242,14 +2242,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L8005)
+- [`audio.dsp\iirfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L8005)
 
   Создайте простой DC-блокирующий фильтр первого порядка с передаточной function \( H(z) = \frac{1 - z^{-1}}{1 - (1-\alpha)z^{-1}} \)
 
   **Форма вызова [`iirfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L8005):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_dc_blocker(input__alpha)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_dc_blocker(input__alpha)
   ```
 
   **Реализация C:** [iirfilt.proto.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-382)
@@ -2262,14 +2262,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27481)
+- [`audio.dsp\iirfilt_rrrf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27481)
 
   Создайте фильтр дифференциатора 8-го порядка.
 
   **Форма вызова [`iirfilt_rrrf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L27481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_differentiator()
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_differentiator()
   ```
 
   **Реализация C:** [iirfilt.proto.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-329)
@@ -2282,14 +2282,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27487)
+- [`audio.dsp\iirfilt_rrrf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27487)
 
   Создайте фильтр интегратора 8-го порядка
 
   **Форма вызова [`iirfilt_rrrf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L27487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_integrator()
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_integrator()
   ```
 
   **Реализация C:** [iirfilt.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-280)
@@ -2302,14 +2302,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24376)
+- [`audio.dsp\iirfilt_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24376)
 
   Создайте упрощенный фильтр нижних частот Баттерворта IIR.
 
   **Форма вызова [`iirfilt_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L24376):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_lowpass(input__order input__fc)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_lowpass(input__order input__fc)
   ```
 
   **Реализация C:** [iirfilt.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-267)
@@ -2322,14 +2322,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8201)
+- [`audio.dsp\iirfilt_rrrf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8201)
 
   Создайте фильтр для работы в качестве интегрирующей системы фазовой автоподстройки частоты второго порядка (проект с активной задержкой).
 
   **Форма вызова [`iirfilt_rrrf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8201):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_pll(input__w input__zeta input__K)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_pll(input__w input__zeta input__K)
   ```
 
   **Реализация C:** [iirfilt.proto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-406)
@@ -2342,14 +2342,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16462)
+- [`audio.dsp\iirfilt_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16462)
 
   Создайте фильтр IIR из шаблона дизайна.
 
   **Форма вызова [`iirfilt_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16462):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **Реализация C:** [iirfilt.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-213)
@@ -2362,14 +2362,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L19111)
+- [`audio.dsp\iirfilt_rrrf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L19111)
 
   Создайте фильтр IIR с помощью разделов 2-го порядка из внешних коэффициентов.
 
   **Форма вызова [`iirfilt_rrrf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L19111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_create_sos(input__b input__a input__nsos)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_create_sos(input__b input__a input__nsos)
   ```
 
   **Реализация C:** [iirfilt.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-164)
@@ -2382,14 +2382,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9207)
+- [`audio.dsp\iirfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9207)
 
   Уничтожить object iirfilt, освободив всю внутреннюю memory.
 
   **Форма вызова [`iirfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9207):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-481)
@@ -2402,14 +2402,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15179)
+- [`audio.dsp\iirfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15179)
 
   Вычислите выходные данные фильтра, учитывая одну входную выборку
 
   **Форма вызова [`iirfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15179):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirfilt.proto.c:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-636)
@@ -2422,14 +2422,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15225)
+- [`audio.dsp\iirfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15225)
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (входной и output buffer могут быть одинаковыми)
 
   **Форма вызова [`iirfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15225):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirfilt.proto.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-654)
@@ -2442,14 +2442,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15194)
+- [`audio.dsp\iirfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15194)
 
   Вычислите комплексную частотную характеристику object фильтра
 
   **Форма вызова [`iirfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L15194):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_freqresponse(input__q input__fc input__H)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_freqresponse(input__q input__fc input__H)
   ```
 
   **Реализация C:** [iirfilt.proto.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-678)
@@ -2462,14 +2462,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9233)
+- [`audio.dsp\iirfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9233)
 
   Возвращаемое количество коэффициентов для object iirfilt (максимум между коэффициентами прямой и обратной связи). Обратите внимание, что длина фильтра = порядок фильтра + 1.
 
   **Форма вызова [`iirfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_get_length(input__q)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_get_length(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-669)
@@ -2482,14 +2482,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L15145)
+- [`audio.dsp\iirfilt_rrrf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L15145)
 
   Вычислить реакцию спектральной плотности мощности object фильтра в dB
 
   **Форма вызова [`iirfilt_rrrf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L15145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_get_psd(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_get_psd(input__q input__fc)
   ```
 
   **Реализация C:** [iirfilt.proto.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-723)
@@ -2502,14 +2502,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15207)
+- [`audio.dsp\iirfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15207)
 
   Получите выходное масштабирование для фильтра
 
   **Форма вызова [`iirfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L15207):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [iirfilt.proto.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-560)
@@ -2522,14 +2522,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15152)
+- [`audio.dsp\iirfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15152)
 
   Вычислить и вернуть групповую задержку object фильтра
 
   **Форма вызова [`iirfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15152):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [iirfilt.proto.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-733)
@@ -2542,14 +2542,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9214)
+- [`audio.dsp\iirfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9214)
 
   Распечатать свойства object iirfilt на стандартный вывод
 
   **Форма вызова [`iirfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9214):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_print(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-506)
@@ -2562,14 +2562,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9221)
+- [`audio.dsp\iirfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9221)
 
   Сбросить внутренние данные object iirfilt
 
   **Форма вызова [`iirfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9221):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [iirfilt.proto.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-535)
@@ -2582,14 +2582,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15164)
+- [`audio.dsp\iirfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15164)
 
   Установите выходное масштабирование для фильтра
 
   **Форма вызова [`iirfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L15164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfilt_rrrf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\iirfilt_rrrf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [iirfilt.proto.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfilt.proto.c&lang=ru#line-553)
@@ -2612,14 +2612,14 @@ IIR-фильтр использует обратную связь и сохра�
 | `_x`, `_y` | Один входной отсчёт и место для одного выходного. |
 | `_fc` | Нормированная частота для вычисления групповой задержки. |
 
-- [`audio\dsp\iirfiltsos_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9244)
+- [`audio.dsp\iirfiltsos_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9244)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirfiltsos_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9244):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_copy(input__q)
   ```
 
   <a id="worked-capi_bed88f9e91f5635b"></a>
@@ -2629,10 +2629,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   ```lm2
   ReadIirfiltsosCccfCopy:
-      _q :audio\dsp\liquid_dsp\iirfiltsos_cccf
-      return: audio\dsp\liquid_dsp\iirfiltsos_cccf
+      _q :audio.dsp\liquid_dsp\iirfiltsos_cccf
+      return: audio.dsp\liquid_dsp\iirfiltsos_cccf
       run:
-          return: audio\dsp\liquid_dsp\iirfiltsos_cccf_copy(_q)
+          return: audio.dsp\liquid_dsp\iirfiltsos_cccf_copy(_q)
   ```
 
   При вызове `run` получим значение типа `iirfiltsos_cccf`. Его можно передать следующему методу с таким же типом входа.
@@ -2647,14 +2647,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28569)
+- [`audio.dsp\iirfiltsos_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28569)
 
   создать фильтр с бесконечной импульсной характеристикой 2-го порядка
 
   **Форма вызова [`iirfiltsos_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28569):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_create(input__b input__a)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_create(input__b input__a)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-57)
@@ -2667,14 +2667,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9254)
+- [`audio.dsp\iirfiltsos_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9254)
 
   уничтожить object iirfiltsos, освободив всю внутреннюю memory
 
   **Форма вызова [`iirfiltsos_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9254):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-124)
@@ -2687,14 +2687,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15253)
+- [`audio.dsp\iirfiltsos_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15253)
 
   вычислить выходные данные фильтра
 
   **Форма вызова [`iirfiltsos_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15253):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-175)
@@ -2707,14 +2707,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_cccf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15261)
+- [`audio.dsp\iirfiltsos_cccf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15261)
 
   вычисление выходного сигнала фильтра, method прямой формы I
 
   **Форма вызова [`iirfiltsos_cccf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15261):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_execute_df1(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_execute_df1(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-188)
@@ -2727,14 +2727,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_cccf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15269)
+- [`audio.dsp\iirfiltsos_cccf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15269)
 
   вычисление выходного сигнала фильтра, method прямой формы II
 
   **Форма вызова [`iirfiltsos_cccf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_execute_df2(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_execute_df2(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-232)
@@ -2747,14 +2747,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15238)
+- [`audio.dsp\iirfiltsos_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15238)
 
   вычислить и вернуть групповую задержку object фильтра
 
   **Форма вызова [`iirfiltsos_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15238):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-267)
@@ -2767,14 +2767,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9260)
+- [`audio.dsp\iirfiltsos_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9260)
 
   вывести свойства object iirfiltsos на стандартный вывод
 
   **Форма вызова [`iirfiltsos_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9260):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_print(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_print(input__q)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-135)
@@ -2787,14 +2787,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9266)
+- [`audio.dsp\iirfiltsos_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9266)
 
   очистить/сбросить внутренние данные object iirfiltsos
 
   **Форма вызова [`iirfiltsos_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9266):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_reset(input__q)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-154)
@@ -2807,14 +2807,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_cccf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15283)
+- [`audio.dsp\iirfiltsos_cccf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15283)
 
   явно установить коэффициенты фильтра IIR 2-го порядка
 
   **Форма вызова [`iirfiltsos_cccf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15283):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_cccf_set_coefficients(input__q input__b input__a)
+  audio.dsp\liquid_dsp\iirfiltsos_cccf_set_coefficients(input__q input__b input__a)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-78)
@@ -2827,14 +2827,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9277)
+- [`audio.dsp\iirfiltsos_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9277)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirfiltsos_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9277):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_copy(input__q)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-103)
@@ -2847,14 +2847,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28499)
+- [`audio.dsp\iirfiltsos_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28499)
 
   создать фильтр с бесконечной импульсной характеристикой 2-го порядка
 
   **Форма вызова [`iirfiltsos_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28499):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_create(input__b input__a)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_create(input__b input__a)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-57)
@@ -2867,14 +2867,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9287)
+- [`audio.dsp\iirfiltsos_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9287)
 
   уничтожить object iirfiltsos, освободив всю внутреннюю memory
 
   **Форма вызова [`iirfiltsos_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9287):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-124)
@@ -2887,14 +2887,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15311)
+- [`audio.dsp\iirfiltsos_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15311)
 
   вычислить выходные данные фильтра
 
   **Форма вызова [`iirfiltsos_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15311):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-175)
@@ -2907,14 +2907,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_crcf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15319)
+- [`audio.dsp\iirfiltsos_crcf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15319)
 
   вычисление выходного сигнала фильтра, method прямой формы I
 
   **Форма вызова [`iirfiltsos_crcf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15319):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_execute_df1(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_execute_df1(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-188)
@@ -2927,14 +2927,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_crcf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15327)
+- [`audio.dsp\iirfiltsos_crcf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15327)
 
   вычисление выходного сигнала фильтра, method прямой формы II
 
   **Форма вызова [`iirfiltsos_crcf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15327):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_execute_df2(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_execute_df2(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-232)
@@ -2947,14 +2947,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15296)
+- [`audio.dsp\iirfiltsos_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15296)
 
   вычислить и вернуть групповую задержку object фильтра
 
   **Форма вызова [`iirfiltsos_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-267)
@@ -2967,14 +2967,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9293)
+- [`audio.dsp\iirfiltsos_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9293)
 
   вывести свойства object iirfiltsos на стандартный вывод
 
   **Форма вызова [`iirfiltsos_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9293):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_print(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_print(input__q)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-135)
@@ -2987,14 +2987,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9299)
+- [`audio.dsp\iirfiltsos_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9299)
 
   очистить/сбросить внутренние данные object iirfiltsos
 
   **Форма вызова [`iirfiltsos_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9299):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_reset(input__q)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-154)
@@ -3007,14 +3007,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_crcf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15341)
+- [`audio.dsp\iirfiltsos_crcf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15341)
 
   явно установить коэффициенты фильтра IIR 2-го порядка
 
   **Форма вызова [`iirfiltsos_crcf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_crcf_set_coefficients(input__q input__b input__a)
+  audio.dsp\liquid_dsp\iirfiltsos_crcf_set_coefficients(input__q input__b input__a)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-78)
@@ -3027,14 +3027,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9310)
+- [`audio.dsp\iirfiltsos_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9310)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirfiltsos_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9310):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_copy(input__q)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-103)
@@ -3047,14 +3047,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28510)
+- [`audio.dsp\iirfiltsos_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28510)
 
   создать фильтр с бесконечной импульсной характеристикой 2-го порядка
 
   **Форма вызова [`iirfiltsos_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28510):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_create(input__b input__a)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_create(input__b input__a)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-57)
@@ -3067,14 +3067,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9320)
+- [`audio.dsp\iirfiltsos_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9320)
 
   уничтожить object iirfiltsos, освободив всю внутреннюю memory
 
   **Форма вызова [`iirfiltsos_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9320):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-124)
@@ -3087,14 +3087,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15369)
+- [`audio.dsp\iirfiltsos_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15369)
 
   вычислить выходные данные фильтра
 
   **Форма вызова [`iirfiltsos_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15369):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-175)
@@ -3107,14 +3107,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_rrrf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15377)
+- [`audio.dsp\iirfiltsos_rrrf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15377)
 
   вычисление выходного сигнала фильтра, method прямой формы I
 
   **Форма вызова [`iirfiltsos_rrrf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L15377):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute_df1(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_execute_df1(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-188)
@@ -3127,14 +3127,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_rrrf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15385)
+- [`audio.dsp\iirfiltsos_rrrf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15385)
 
   вычисление выходного сигнала фильтра, method прямой формы II
 
   **Форма вызова [`iirfiltsos_rrrf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L15385):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute_df2(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_execute_df2(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-232)
@@ -3147,14 +3147,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15354)
+- [`audio.dsp\iirfiltsos_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15354)
 
   вычислить и вернуть групповую задержку object фильтра
 
   **Форма вызова [`iirfiltsos_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15354):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-267)
@@ -3167,14 +3167,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9326)
+- [`audio.dsp\iirfiltsos_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9326)
 
   вывести свойства object iirfiltsos на стандартный вывод
 
   **Форма вызова [`iirfiltsos_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9326):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_print(input__q)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-135)
@@ -3187,14 +3187,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9332)
+- [`audio.dsp\iirfiltsos_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9332)
 
   очистить/сбросить внутренние данные object iirfiltsos
 
   **Форма вызова [`iirfiltsos_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9332):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-154)
@@ -3207,14 +3207,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirfiltsos_rrrf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15399)
+- [`audio.dsp\iirfiltsos_rrrf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15399)
 
   явно установить коэффициенты фильтра IIR 2-го порядка
 
   **Форма вызова [`iirfiltsos_rrrf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L15399):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirfiltsos_rrrf_set_coefficients(input__q input__b input__a)
+  audio.dsp\liquid_dsp\iirfiltsos_rrrf_set_coefficients(input__q input__b input__a)
   ```
 
   **Реализация C:** [iirfiltsos.proto.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirfiltsos.proto.c&lang=ru#line-78)
@@ -3236,14 +3236,14 @@ IIR-фильтр использует обратную связь и сохра�
 | `_x`, `_y`, `_n` | Hilbert-decimator: `2×_n` вещественных входных отсчётов → `_n` комплексных. Interpolator: `_n` комплексных → `2×_n` вещественных. |
 | `_ftype`, `_as`, `_ap` | Полудлина FIR либо тип IIR-прототипа; подавление/неравномерность задаются в dB. |
 
-- [`audio\dsp\iirhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L15429)
+- [`audio.dsp\iirhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L15429)
 
   Выполнить преобразование Гильберта (от сложного к реальному)
 
   **Форма вызова [`iirhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L15429):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_c2r_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirhilbf_c2r_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirhilb.proto.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-190)
@@ -3256,14 +3256,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_c2r_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15495)
+- [`audio.dsp\iirhilbf_c2r_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15495)
 
   Выполнить преобразование Гильберта (от сложного к действительному) на блоке выборок
 
   **Форма вызова [`iirhilbf_c2r_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15495):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_c2r_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirhilbf_c2r_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirhilb.proto.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-226)
@@ -3276,14 +3276,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9343)
+- [`audio.dsp\iirhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9343)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9343):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_copy(input__q)
+  audio.dsp\liquid_dsp\iirhilbf_copy(input__q)
   ```
 
   <a id="worked-capi_06031fdb66c1548b"></a>
@@ -3293,10 +3293,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   ```lm2
   ReadIirhilbfCopy:
-      _q :audio\dsp\liquid_dsp\iirhilbf
-      return: audio\dsp\liquid_dsp\iirhilbf
+      _q :audio.dsp\liquid_dsp\iirhilbf
+      return: audio.dsp\liquid_dsp\iirhilbf
       run:
-          return: audio\dsp\liquid_dsp\iirhilbf_copy(_q)
+          return: audio.dsp\liquid_dsp\iirhilbf_copy(_q)
   ```
 
   При вызове `run` получим значение типа `iirhilbf`. Его можно передать следующему методу с таким же типом входа.
@@ -3311,14 +3311,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L16503)
+- [`audio.dsp\iirhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L16503)
 
   Создайте object iirhilb с определенным type фильтра, порядком и желаемым затуханием в полосе пропускания и задерживания.
 
   **Форма вызова [`iirhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L16503):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_create(input__ftype input__n input__ap input__as)
+  audio.dsp\liquid_dsp\iirhilbf_create(input__ftype input__n input__ap input__as)
   ```
 
   **Реализация C:** [iirhilb.proto.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-42)
@@ -3331,14 +3331,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30941)
+- [`audio.dsp\iirhilbf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30941)
 
   Создайте object iirhilb по умолчанию с определенным порядком фильтра.
 
   **Форма вызова [`iirhilbf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30941):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_create_default(input__n)
+  audio.dsp\liquid_dsp\iirhilbf_create_default(input__n)
   ```
 
   **Реализация C:** [iirhilb.proto.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-69)
@@ -3351,14 +3351,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L15452)
+- [`audio.dsp\iirhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L15452)
 
   Выполнить дециматор преобразования Гильберта (от вещественного к комплексному)
 
   **Форма вызова [`iirhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L15452):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_decim_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirhilbf_decim_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirhilb.proto.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-241)
@@ -3371,14 +3371,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15469)
+- [`audio.dsp\iirhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15469)
 
   Выполнить дециматор преобразования Гильберта (от вещественного к комплексному) на блоке выборок
 
   **Форма вызова [`iirhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_decim_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirhilbf_decim_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirhilb.proto.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-273)
@@ -3391,14 +3391,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9353)
+- [`audio.dsp\iirhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9353)
 
   Уничтожьте преобразование Гильберта с конечной импульсной характеристикой, освободив всю внутренне выделенную memory и object.
 
   **Форма вызова [`iirhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9353):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirhilbf_destroy(input__q)
   ```
 
   **Реализация C:** [iirhilb.proto.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-99)
@@ -3411,14 +3411,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L15437)
+- [`audio.dsp\iirhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L15437)
 
   Выполнить интерполятор преобразования Гильберта (от вещественного к комплексному)
 
   **Форма вызова [`iirhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L15437):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_interp_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirhilbf_interp_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirhilb.proto.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-289)
@@ -3431,14 +3431,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15504)
+- [`audio.dsp\iirhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15504)
 
   Выполнить интерполятор преобразования Гильберта (от комплексного к действительному) на блоке выборок
 
   **Форма вызова [`iirhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15504):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_interp_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirhilbf_interp_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirhilb.proto.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-321)
@@ -3451,14 +3451,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L9359)
+- [`audio.dsp\iirhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L9359)
 
   Вывести внутренние данные object iirhilb на стандартный вывод
 
   **Форма вызова [`iirhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L9359):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_print(input__q)
+  audio.dsp\liquid_dsp\iirhilbf_print(input__q)
   ```
 
   **Реализация C:** [iirhilb.proto.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-114)
@@ -3471,14 +3471,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L15414)
+- [`audio.dsp\iirhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L15414)
 
   Выполнить преобразование Гильберта (от вещественного к комплексному)
 
   **Форма вызова [`iirhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L15414):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_r2c_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirhilbf_r2c_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirhilb.proto.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-138)
@@ -3491,14 +3491,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_r2c_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15478)
+- [`audio.dsp\iirhilbf_r2c_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15478)
 
   Выполнить преобразование Гильберта (от вещественного к комплексному) на блоке выборок
 
   **Форма вызова [`iirhilbf_r2c_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15478):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_r2c_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirhilbf_r2c_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirhilb.proto.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-175)
@@ -3511,14 +3511,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9365)
+- [`audio.dsp\iirhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9365)
 
   Сбросить внутреннее состояние object iirhilb
 
   **Форма вызова [`iirhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirhilbf_reset(input__q)
+  audio.dsp\liquid_dsp\iirhilbf_reset(input__q)
   ```
 
   **Реализация C:** [iirhilb.proto.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirhilb.proto.c&lang=ru#line-121)
@@ -3543,14 +3543,14 @@ IIR-фильтр использует обратную связь и сохра�
 | `_ftype` | Тип прототипа; в импульсных фильтрах `_k` — отсчётов на символ, `_m` — задержка в символах, `_beta` — roll-off, `_dt`/`_mu` — дробное смещение отсчёта. |
 | `_fc`, `_f0`, `_as`, `_ap` | Частота/полоса нормированы к частоте дискретизации; подавление `_as`/`_As` и неравномерность `_ap` задаются в dB. |
 
-- [`audio\dsp\iirinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9376)
+- [`audio.dsp\iirinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9376)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9376):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\iirinterp_cccf_copy(input__q)
   ```
 
   <a id="worked-capi_b832d9d742c8849e"></a>
@@ -3560,10 +3560,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   ```lm2
   ReadIirinterpCccfCopy:
-      _q :audio\dsp\liquid_dsp\iirinterp_cccf
-      return: audio\dsp\liquid_dsp\iirinterp_cccf
+      _q :audio.dsp\liquid_dsp\iirinterp_cccf
+      return: audio.dsp\liquid_dsp\iirinterp_cccf
       run:
-          return: audio\dsp\liquid_dsp\iirinterp_cccf_copy(_q)
+          return: audio.dsp\liquid_dsp\iirinterp_cccf_copy(_q)
   ```
 
   При вызове `run` получим значение типа `iirinterp_cccf`. Его можно передать следующему методу с таким же типом входа.
@@ -3578,14 +3578,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25530)
+- [`audio.dsp\iirinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25530)
 
   Создайте бесконечный интерполятор импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
   **Форма вызова [`iirinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25530):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_create(input__M input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirinterp_cccf_create(input__M input__b input__nb input__a input__na)
   ```
 
   **Реализация C:** [iirinterp.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-45)
@@ -3598,14 +3598,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30397)
+- [`audio.dsp\iirinterp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30397)
 
   Создайте object интерполятора с прототипом Баттерворта по умолчанию.
 
   **Форма вызова [`iirinterp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30397):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_create_default(input__M input__order)
+  audio.dsp\liquid_dsp\iirinterp_cccf_create_default(input__M input__order)
   ```
 
   **Реализация C:** [iirinterp.proto.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-69)
@@ -3618,14 +3618,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24998)
+- [`audio.dsp\iirinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24998)
 
   Создайте интерполятор IIR из прототипа.
 
   **Форма вызова [`iirinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L24998):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirinterp_cccf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **Реализация C:** [iirinterp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-85)
@@ -3638,14 +3638,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9386)
+- [`audio.dsp\iirinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9386)
 
   Уничтожить object интерполятора и освободить внутреннюю memory
 
   **Форма вызова [`iirinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9386):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirinterp_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [iirinterp.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-131)
@@ -3658,14 +3658,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15532)
+- [`audio.dsp\iirinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15532)
 
   Выполнить интерполяцию на одном входном отсчете и записать \(M\) выходные отсчеты (\(M\) — коэффициент интерполяции)
 
   **Форма вызова [`iirinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15532):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirinterp_cccf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirinterp.proto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-155)
@@ -3678,14 +3678,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15549)
+- [`audio.dsp\iirinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15549)
 
   Выполнить интерполяцию на блоке входных выборок
 
   **Форма вызова [`iirinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15549):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirinterp_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirinterp.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-171)
@@ -3698,14 +3698,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15517)
+- [`audio.dsp\iirinterp_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15517)
 
   Вычислить и вернуть групповую задержку object
 
   **Форма вызова [`iirinterp_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15517):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirinterp_cccf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [iirinterp.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-187)
@@ -3718,14 +3718,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9392)
+- [`audio.dsp\iirinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9392)
 
   Распечатать внутренние данные object интерполятора на стандартный вывод
 
   **Форма вызова [`iirinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9392):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_print(input__q)
+  audio.dsp\liquid_dsp\iirinterp_cccf_print(input__q)
   ```
 
   **Реализация C:** [iirinterp.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-139)
@@ -3738,14 +3738,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9398)
+- [`audio.dsp\iirinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9398)
 
   Сбросить object интерполятора
 
   **Форма вызова [`iirinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9398):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\iirinterp_cccf_reset(input__q)
   ```
 
   **Реализация C:** [iirinterp.proto.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-146)
@@ -3758,14 +3758,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9409)
+- [`audio.dsp\iirinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9409)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9409):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\iirinterp_crcf_copy(input__q)
   ```
 
   **Реализация C:** [iirinterp.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-115)
@@ -3778,14 +3778,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25301)
+- [`audio.dsp\iirinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25301)
 
   Создайте бесконечный интерполятор импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
   **Форма вызова [`iirinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L25301):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_create(input__M input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirinterp_crcf_create(input__M input__b input__nb input__a input__na)
   ```
 
   **Реализация C:** [iirinterp.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-45)
@@ -3798,14 +3798,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30408)
+- [`audio.dsp\iirinterp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30408)
 
   Создайте object интерполятора с прототипом Баттерворта по умолчанию.
 
   **Форма вызова [`iirinterp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30408):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_create_default(input__M input__order)
+  audio.dsp\liquid_dsp\iirinterp_crcf_create_default(input__M input__order)
   ```
 
   **Реализация C:** [iirinterp.proto.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-69)
@@ -3818,14 +3818,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L25021)
+- [`audio.dsp\iirinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L25021)
 
   Создайте интерполятор IIR из прототипа.
 
   **Форма вызова [`iirinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L25021):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirinterp_crcf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **Реализация C:** [iirinterp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-85)
@@ -3838,14 +3838,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9419)
+- [`audio.dsp\iirinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9419)
 
   Уничтожить object интерполятора и освободить внутреннюю memory
 
   **Форма вызова [`iirinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9419):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirinterp_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [iirinterp.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-131)
@@ -3858,14 +3858,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15577)
+- [`audio.dsp\iirinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15577)
 
   Выполнить интерполяцию на одном входном отсчете и записать \(M\) выходные отсчеты (\(M\) — коэффициент интерполяции)
 
   **Форма вызова [`iirinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15577):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirinterp_crcf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirinterp.proto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-155)
@@ -3878,14 +3878,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15594)
+- [`audio.dsp\iirinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15594)
 
   Выполнить интерполяцию на блоке входных выборок
 
   **Форма вызова [`iirinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15594):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirinterp_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirinterp.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-171)
@@ -3898,14 +3898,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15562)
+- [`audio.dsp\iirinterp_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15562)
 
   Вычислить и вернуть групповую задержку object
 
   **Форма вызова [`iirinterp_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirinterp_crcf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [iirinterp.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-187)
@@ -3918,14 +3918,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9425)
+- [`audio.dsp\iirinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9425)
 
   Распечатать внутренние данные object интерполятора на стандартный вывод
 
   **Форма вызова [`iirinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9425):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_print(input__q)
+  audio.dsp\liquid_dsp\iirinterp_crcf_print(input__q)
   ```
 
   **Реализация C:** [iirinterp.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-139)
@@ -3938,14 +3938,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9431)
+- [`audio.dsp\iirinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9431)
 
   Сбросить object интерполятора
 
   **Форма вызова [`iirinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9431):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\iirinterp_crcf_reset(input__q)
   ```
 
   **Реализация C:** [iirinterp.proto.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-146)
@@ -3958,14 +3958,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9442)
+- [`audio.dsp\iirinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9442)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`iirinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_copy(input__q)
   ```
 
   **Реализация C:** [iirinterp.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-115)
@@ -3978,14 +3978,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25322)
+- [`audio.dsp\iirinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25322)
 
   Создайте бесконечный интерполятор импульсной характеристики из внешних коэффициентов. Обратите внимание, что количество коэффициентов прямой и обратной связи не обязательно должно быть равным, но они должны быть ненулевыми. Более того, первый коэффициент обратной связи \(a_0\) не может быть равен нулю, иначе фильтр будет недействителен, поскольку это значение вычитается из всех коэффициентов. По соображениям стабильности количество коэффициентов не должно превышать примерно 8 для чисел с плавающей запятой single precision.
 
   **Форма вызова [`iirinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L25322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_create(input__M input__b input__nb input__a input__na)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_create(input__M input__b input__nb input__a input__na)
   ```
 
   **Реализация C:** [iirinterp.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-45)
@@ -3998,14 +3998,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30419)
+- [`audio.dsp\iirinterp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30419)
 
   Создайте object интерполятора с прототипом Баттерворта по умолчанию.
 
   **Форма вызова [`iirinterp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30419):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_create_default(input__M input__order)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_create_default(input__M input__order)
   ```
 
   **Реализация C:** [iirinterp.proto.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-69)
@@ -4018,14 +4018,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L25044)
+- [`audio.dsp\iirinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L25044)
 
   Создайте интерполятор IIR из прототипа.
 
   **Форма вызова [`iirinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L25044):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
   ```
 
   **Реализация C:** [iirinterp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-85)
@@ -4038,14 +4038,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9452)
+- [`audio.dsp\iirinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9452)
 
   Уничтожить object интерполятора и освободить внутреннюю memory
 
   **Форма вызова [`iirinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9452):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [iirinterp.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-131)
@@ -4058,14 +4058,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15622)
+- [`audio.dsp\iirinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15622)
 
   Выполнить интерполяцию на одном входном отсчете и записать \(M\) выходные отсчеты (\(M\) — коэффициент интерполяции)
 
   **Форма вызова [`iirinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15622):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [iirinterp.proto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-155)
@@ -4078,14 +4078,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15639)
+- [`audio.dsp\iirinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15639)
 
   Выполнить интерполяцию на блоке входных выборок
 
   **Форма вызова [`iirinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15639):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [iirinterp.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-171)
@@ -4098,14 +4098,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15607)
+- [`audio.dsp\iirinterp_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15607)
 
   Вычислить и вернуть групповую задержку object
 
   **Форма вызова [`iirinterp_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15607):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_groupdelay(input__q input__fc)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_groupdelay(input__q input__fc)
   ```
 
   **Реализация C:** [iirinterp.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-187)
@@ -4118,14 +4118,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9458)
+- [`audio.dsp\iirinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9458)
 
   Распечатать внутренние данные object интерполятора на стандартный вывод
 
   **Форма вызова [`iirinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9458):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_print(input__q)
   ```
 
   **Реализация C:** [iirinterp.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-139)
@@ -4138,14 +4138,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\iirinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9464)
+- [`audio.dsp\iirinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9464)
 
   Сбросить object интерполятора
 
   **Форма вызова [`iirinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9464):**
 
   ```lm2
-  audio\dsp\liquid_dsp\iirinterp_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\iirinterp_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [iirinterp.proto.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirinterp.proto.c&lang=ru#line-146)
@@ -4168,14 +4168,14 @@ IIR-фильтр использует обратную связь и сохра�
 | `_fc`, `_H`, `_nfft` | Нормированная частота, место для комплексного отклика и размер FFT при оценке характеристик. |
 | `_rms`, `_max` | Выходные RMS и максимальное значение характеристики, вычисляемой выбранной функцией. |
 
-- [`audio\dsp\liquid_filter_autocorr`](../../docs/core_catalog/bindings/audio.lm2#L19518)
+- [`audio.dsp\liquid_filter_autocorr`](../../docs/core_catalog/bindings/audio.lm2#L19518)
 
   liquid_filter_autocorr()
 
   **Форма вызова [`liquid_filter_autocorr`](../../docs/core_catalog/bindings/audio.lm2#L19518):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_filter_autocorr(input__h input__h_len input__lag)
+  audio.dsp\liquid_dsp\liquid_filter_autocorr(input__h input__h_len input__lag)
   ```
 
   <a id="worked-capi_bb3d0c17aae3734f"></a>
@@ -4185,7 +4185,7 @@ IIR-фильтр использует обратную связь и сохра�
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\liquid_filter_autocorr(_h _h_len _lag)
+      observed := audio.dsp\liquid_dsp\liquid_filter_autocorr(_h _h_len _lag)
       difference := observed - reference
   ```
 
@@ -4214,14 +4214,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_filter_crosscorr`](../../docs/core_catalog/bindings/audio.lm2#L19733)
+- [`audio.dsp\liquid_filter_crosscorr`](../../docs/core_catalog/bindings/audio.lm2#L19733)
 
   liquid_filter_crosscorr()
 
   **Форма вызова [`liquid_filter_crosscorr`](../../docs/core_catalog/bindings/audio.lm2#L19733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_filter_crosscorr(input__h input__h_len input__g input__g_len input__lag)
+  audio.dsp\liquid_dsp\liquid_filter_crosscorr(input__h input__h_len input__g input__g_len input__lag)
   ```
 
   <details>
@@ -4245,14 +4245,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_filter_energy`](../../docs/core_catalog/bindings/audio.lm2#L19503)
+- [`audio.dsp\liquid_filter_energy`](../../docs/core_catalog/bindings/audio.lm2#L19503)
 
   Вычислить относительную внеполосную энергию
 
   **Форма вызова [`liquid_filter_energy`](../../docs/core_catalog/bindings/audio.lm2#L19503):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_filter_energy(input__h input__h_len input__fc input__nfft)
+  audio.dsp\liquid_dsp\liquid_filter_energy(input__h input__h_len input__fc input__nfft)
   ```
 
   <details>
@@ -4272,14 +4272,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_filter_isi`](../../docs/core_catalog/bindings/audio.lm2#L20006)
+- [`audio.dsp\liquid_filter_isi`](../../docs/core_catalog/bindings/audio.lm2#L20006)
 
   liquid_filter_isi()
 
   **Форма вызова [`liquid_filter_isi`](../../docs/core_catalog/bindings/audio.lm2#L20006):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_filter_isi(input__h input__k input__m input__rms input__max)
+  audio.dsp\liquid_dsp\liquid_filter_isi(input__h input__k input__m input__rms input__max)
   ```
 
   <details>
@@ -4305,14 +4305,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_freqrespcf`](../../docs/core_catalog/bindings/audio.lm2#L21146)
+- [`audio.dsp\liquid_freqrespcf`](../../docs/core_catalog/bindings/audio.lm2#L21146)
 
   Получите статическую частотную характеристику из коэффициентов фильтра на определенной частоте с комплексными коэффициентами.
 
   **Форма вызова [`liquid_freqrespcf`](../../docs/core_catalog/bindings/audio.lm2#L21146):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_freqrespcf(input__h input__h_len input__fc input__H)
+  audio.dsp\liquid_dsp\liquid_freqrespcf(input__h input__h_len input__fc input__H)
   ```
 
   **Реализация C:** [firdes.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-702)
@@ -4325,14 +4325,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_freqrespf`](../../docs/core_catalog/bindings/audio.lm2#L19486)
+- [`audio.dsp\liquid_freqrespf`](../../docs/core_catalog/bindings/audio.lm2#L19486)
 
   Получите статическую частотную характеристику из коэффициентов фильтра на определенной частоте с вещественными коэффициентами.
 
   **Форма вызова [`liquid_freqrespf`](../../docs/core_catalog/bindings/audio.lm2#L19486):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_freqrespf(input__h input__h_len input__fc input__H)
+  audio.dsp\liquid_dsp\liquid_freqrespf(input__h input__h_len input__fc input__H)
   ```
 
   **Реализация C:** [firdes.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-680)
@@ -4345,14 +4345,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_levinson`](../../docs/core_catalog/bindings/audio.lm2#L19628)
+- [`audio.dsp\liquid_levinson`](../../docs/core_catalog/bindings/audio.lm2#L19628)
 
   решить уравнения Юла-Уокера, используя рекурсию Левинсона-Дурбина для автокорреляции _symmetric_
 
   **Форма вызова [`liquid_levinson`](../../docs/core_catalog/bindings/audio.lm2#L19628):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_levinson(input__r input__p input__a input__e)
+  audio.dsp\liquid_dsp\liquid_levinson(input__r input__p input__a input__e)
   ```
 
   <details>
@@ -4378,14 +4378,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_lpc`](../../docs/core_catalog/bindings/audio.lm2#L20022)
+- [`audio.dsp\liquid_lpc`](../../docs/core_catalog/bindings/audio.lm2#L20022)
 
   линейное предсказание
 
   **Форма вызова [`liquid_lpc`](../../docs/core_catalog/bindings/audio.lm2#L20022):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lpc(input__x input__n input__p input__a input__g)
+  audio.dsp\liquid_dsp\liquid_lpc(input__x input__n input__p input__a input__g)
   ```
 
   <details>
@@ -4416,14 +4416,14 @@ IIR-фильтр использует обратную связь и сохра�
 | `_n`, `_k`, `_m` | Длина окна и ранг выбираемого элемента; конкретный конструктор задаёт окно `_n` или `2×_m+1`. |
 | `_x`, `_y`, `_n` | Входные `_x` и выходные `_y` отсчёты; блочные формы обрабатывают `_n` элементов. |
 
-- [`audio\dsp\ordfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27750)
+- [`audio.dsp\ordfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27750)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`ordfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27750):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_copy(input__q)
   ```
 
   <a id="worked-capi_b6d2ad944d6ef065"></a>
@@ -4433,10 +4433,10 @@ IIR-фильтр использует обратную связь и сохра�
 
   ```lm2
   ReadOrdfiltRrrfCopy:
-      _q :audio\dsp\liquid_dsp\ordfilt_rrrf
-      return: audio\dsp\liquid_dsp\ordfilt_rrrf
+      _q :audio.dsp\liquid_dsp\ordfilt_rrrf
+      return: audio.dsp\liquid_dsp\ordfilt_rrrf
       run:
-          return: audio\dsp\liquid_dsp\ordfilt_rrrf_copy(_q)
+          return: audio.dsp\liquid_dsp\ordfilt_rrrf_copy(_q)
   ```
 
   При вызове `run` получим значение типа `ordfilt_rrrf`. Его можно передать следующему методу с таким же типом входа.
@@ -4451,14 +4451,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\ordfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30891)
+- [`audio.dsp\ordfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30891)
 
   Создайте object фильтра статистики заказов (ordfilt), указав размер buffer и соответствующий index выборки статистики заказов.
 
   **Форма вызова [`ordfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30891):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_create(input__n input__k)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_create(input__n input__k)
   ```
 
   **Реализация C:** [ordfilt.proto.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=ru#line-66)
@@ -4471,14 +4471,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\ordfilt_rrrf_create_medfilt`](../../docs/core_catalog/bindings/audio.lm2#L30802)
+- [`audio.dsp\ordfilt_rrrf_create_medfilt`](../../docs/core_catalog/bindings/audio.lm2#L30802)
 
   Создайте медианный фильтр путем определения полудлины buffer.
 
   **Форма вызова [`ordfilt_rrrf_create_medfilt`](../../docs/core_catalog/bindings/audio.lm2#L30802):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_create_medfilt(input__m)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_create_medfilt(input__m)
   ```
 
   **Реализация C:** [ordfilt.proto.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=ru#line-94)
@@ -4491,14 +4491,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\ordfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27760)
+- [`audio.dsp\ordfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27760)
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
   **Форма вызова [`ordfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27760):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [ordfilt.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=ru#line-124)
@@ -4511,14 +4511,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\ordfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17735)
+- [`audio.dsp\ordfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17735)
 
   Выполнить во внутреннем buffer фильтра
 
   **Форма вызова [`ordfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17735):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_execute(input__q input__y)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_execute(input__q input__y)
   ```
 
   **Реализация C:** [ordfilt.proto.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=ru#line-183)
@@ -4531,14 +4531,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\ordfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17768)
+- [`audio.dsp\ordfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17768)
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
   **Форма вызова [`ordfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17768):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [ordfilt.proto.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=ru#line-222)
@@ -4551,14 +4551,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\ordfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L17722)
+- [`audio.dsp\ordfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L17722)
 
   Выполнить фильтр по одной выборке, что эквивалентно push() и Execute().
 
   **Форма вызова [`ordfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L17722):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_execute_one(input__q input__x input__y)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_execute_one(input__q input__x input__y)
   ```
 
   **Реализация C:** [ordfilt.proto.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=ru#line-208)
@@ -4571,14 +4571,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\ordfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27766)
+- [`audio.dsp\ordfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27766)
 
   Вывести информацию об object фильтра на стандартный вывод
 
   **Форма вызова [`ordfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27766):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_print(input__q)
   ```
 
   **Реализация C:** [ordfilt.proto.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=ru#line-146)
@@ -4591,14 +4591,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\ordfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L17707)
+- [`audio.dsp\ordfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L17707)
 
   Поместите образец во внутренний buffer object фильтра.
 
   **Форма вызова [`ordfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L17707):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_push(input__q input__x)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_push(input__q input__x)
   ```
 
   **Реализация C:** [ordfilt.proto.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=ru#line-155)
@@ -4611,14 +4611,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\ordfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27772)
+- [`audio.dsp\ordfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27772)
 
   Сбросить внутренний buffer object фильтра
 
   **Форма вызова [`ordfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27772):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [ordfilt.proto.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=ru#line-136)
@@ -4631,14 +4631,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\ordfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L17750)
+- [`audio.dsp\ordfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L17750)
 
   Записать блок сэмплов во внутренний buffer object.
 
   **Форма вызова [`ordfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L17750):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ordfilt_rrrf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\ordfilt_rrrf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [ordfilt.proto.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fordfilt.proto.c&lang=ru#line-169)
@@ -4659,14 +4659,14 @@ IIR-фильтр использует обратную связь и сохра�
 | `_q` | Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние. |
 | `_x`, `_y0`, `_y1` | Два входных отсчёта `_x` и два выхода банка: низкочастотный `_y0` и высокочастотный `_y1`. |
 
-- [`audio\dsp\resamp2_cccf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22156)
+- [`audio.dsp\resamp2_cccf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22156)
 
   Выполните ресэмплер как полуполосный фильтр для одной входной выборки \(x\), где \(y_0\) — выход эффективного фильтра нижних частот, а \(y_1\) — выход эффективного фильтра верхних частот.
 
   **Форма вызова [`resamp2_cccf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22156):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(input__q input__x input__y0 input__y1)
+  audio.dsp\liquid_dsp\resamp2_cccf_filter_execute(input__q input__x input__y0 input__y1)
   ```
 
   <a id="worked-capi_5fa3003f71bfeae4"></a>
@@ -4676,7 +4676,7 @@ IIR-фильтр использует обратную связь и сохра�
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(_q _x _y0 _y1)
+      observed := audio.dsp\liquid_dsp\resamp2_cccf_filter_execute(_q _x _y0 _y1)
       matches := observed = expected
   ```
 
@@ -4692,14 +4692,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\resamp2_crcf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22263)
+- [`audio.dsp\resamp2_crcf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22263)
 
   Выполните ресэмплер как полуполосный фильтр для одной входной выборки \(x\), где \(y_0\) — выход эффективного фильтра нижних частот, а \(y_1\) — выход эффективного фильтра верхних частот.
 
   **Форма вызова [`resamp2_crcf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22263):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_filter_execute(input__q input__x input__y0 input__y1)
+  audio.dsp\liquid_dsp\resamp2_crcf_filter_execute(input__q input__x input__y0 input__y1)
   ```
 
   **Реализация C:** [resamp2.proto.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-250)
@@ -4712,14 +4712,14 @@ IIR-фильтр использует обратную связь и сохра�
 
   [По теме: Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru)
 
-- [`audio\dsp\resamp2_rrrf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22370)
+- [`audio.dsp\resamp2_rrrf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22370)
 
   Выполните ресэмплер как полуполосный фильтр для одной входной выборки \(x\), где \(y_0\) — выход эффективного фильтра нижних частот, а \(y_1\) — выход эффективного фильтра верхних частот.
 
   **Форма вызова [`resamp2_rrrf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L22370):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_filter_execute(input__q input__x input__y0 input__y1)
+  audio.dsp\liquid_dsp\resamp2_rrrf_filter_execute(input__q input__x input__y0 input__y1)
   ```
 
   **Реализация C:** [resamp2.proto.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=ru#line-250)

@@ -14,7 +14,7 @@ CrcState:
     run:
         initial :uint32_t 0xFFFFFFFF
         count :size_t 9
-        return: fs\littlefs\lfs_crc(initial bytes count)
+        return: fs.littlefs\lfs_crc(initial bytes count)
 ```
 
 The accumulator is 873187033. No final inversion is applied, so it can be passed directly to the next update.
@@ -60,7 +60,7 @@ static inline uint32_t lfs_aligndown ( uint32_t a , uint32_t alignment )
 **Call shape [`lfs_aligndown`](../fs.lm2#L3004):**
 
 ```lm2
-fs\littlefs\lfs_aligndown(input_a input_alignment)
+fs.littlefs\lfs_aligndown(input_a input_alignment)
 ```
 
 **Implementation in header:** [lfs_util.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-135) · [LMX adapter: fs.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2997)
@@ -91,7 +91,7 @@ static inline uint32_t lfs_alignup ( uint32_t a , uint32_t alignment )
 **Call shape [`lfs_alignup`](../fs.lm2#L3010):**
 
 ```lm2
-fs\littlefs\lfs_alignup(input_a input_alignment)
+fs.littlefs\lfs_alignup(input_a input_alignment)
 ```
 
 **Implementation in header:** [lfs_util.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-139) · [LMX adapter: fs.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2997)
@@ -125,7 +125,7 @@ uint32_t lfs_crc ( uint32_t crc , const void * buffer , size_t size )
 **Call shape [`lfs_crc`](../fs.lm2#L2894):**
 
 ```lm2
-fs\littlefs\lfs_crc(input_crc input_buffer input_size)
+fs.littlefs\lfs_crc(input_crc input_buffer input_size)
 ```
 
 **C implementation:** [lfs_util.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=en#line-17)
@@ -159,7 +159,7 @@ static inline uint32_t lfs_ctz ( uint32_t a )
 **Call shape [`lfs_ctz`](../fs.lm2#L2959):**
 
 ```lm2
-fs\littlefs\lfs_ctz(input_a)
+fs.littlefs\lfs_ctz(input_a)
 ```
 
 **Implementation in header:** [lfs_util.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-161) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
@@ -192,7 +192,7 @@ int lfs_dir_close ( lfs_t * lfs , lfs_dir_t * dir )
 **Call shape [`lfs_dir_close`](../fs.lm2#L2653):**
 
 ```lm2
-fs\littlefs\lfs_dir_close(input_lfs input_dir)
+fs.littlefs\lfs_dir_close(input_lfs input_dir)
 ```
 
 <details>
@@ -234,7 +234,7 @@ int lfs_dir_open ( lfs_t * lfs , lfs_dir_t * dir , const char * path )
 **Call shape [`lfs_dir_open`](../fs.lm2#L2687):**
 
 ```lm2
-fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
+fs.littlefs\lfs_dir_open(input_lfs input_dir input_path)
 ```
 
 <details>
@@ -276,7 +276,7 @@ int lfs_dir_read ( lfs_t * lfs , lfs_dir_t * dir , struct lfs_info * info )
 **Call shape [`lfs_dir_read`](../fs.lm2#L2717):**
 
 ```lm2
-fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
+fs.littlefs\lfs_dir_read(input_lfs input_dir input_info)
 ```
 
 <details>
@@ -318,7 +318,7 @@ int lfs_dir_rewind ( lfs_t * lfs , lfs_dir_t * dir )
 **Call shape [`lfs_dir_rewind`](../fs.lm2#L2660):**
 
 ```lm2
-fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
+fs.littlefs\lfs_dir_rewind(input_lfs input_dir)
 ```
 
 <details>
@@ -359,7 +359,7 @@ int lfs_dir_seek ( lfs_t * lfs , lfs_dir_t * dir , lfs_off_t off )
 **Call shape [`lfs_dir_seek`](../fs.lm2#L2702):**
 
 ```lm2
-fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
+fs.littlefs\lfs_dir_seek(input_lfs input_dir input_off)
 ```
 
 <details>
@@ -402,7 +402,7 @@ lfs_soff_t lfs_dir_tell ( lfs_t * lfs , lfs_dir_t * dir )
 **Call shape [`lfs_dir_tell`](../fs.lm2#L2672):**
 
 ```lm2
-fs\littlefs\lfs_dir_tell(input_lfs input_dir)
+fs.littlefs\lfs_dir_tell(input_lfs input_dir)
 ```
 
 <details>
@@ -445,7 +445,7 @@ int lfs_file_close ( lfs_t * lfs , lfs_file_t * file )
 **Call shape [`lfs_file_close`](../fs.lm2#L2730):**
 
 ```lm2
-fs\littlefs\lfs_file_close(input_lfs input_file)
+fs.littlefs\lfs_file_close(input_lfs input_file)
 ```
 
 <details>
@@ -490,7 +490,7 @@ int lfs_file_open ( lfs_t * lfs , lfs_file_t * file , const char * path , int fl
 **Call shape [`lfs_file_open`](../fs.lm2#L2780):**
 
 ```lm2
-fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
+fs.littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
 ```
 
 <details>
@@ -536,7 +536,7 @@ int lfs_file_opencfg ( lfs_t * lfs , lfs_file_t * file , const char * path , int
 **Call shape [`lfs_file_opencfg`](../fs.lm2#L2800):**
 
 ```lm2
-fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
+fs.littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
 ```
 
 <details>
@@ -585,7 +585,7 @@ lfs_ssize_t lfs_file_read ( lfs_t * lfs , lfs_file_t * file , void * buffer , lf
 **Call shape [`lfs_file_read`](../fs.lm2#L2866):**
 
 ```lm2
-fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
+fs.littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
 ```
 
 <details>
@@ -626,7 +626,7 @@ int lfs_file_rewind ( lfs_t * lfs , lfs_file_t * file )
 **Call shape [`lfs_file_rewind`](../fs.lm2#L2737):**
 
 ```lm2
-fs\littlefs\lfs_file_rewind(input_lfs input_file)
+fs.littlefs\lfs_file_rewind(input_lfs input_file)
 ```
 
 <details>
@@ -669,7 +669,7 @@ lfs_soff_t lfs_file_seek ( lfs_t * lfs , lfs_file_t * file , lfs_soff_t off , in
 **Call shape [`lfs_file_seek`](../fs.lm2#L2849):**
 
 ```lm2
-fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
+fs.littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
 ```
 
 <details>
@@ -710,7 +710,7 @@ lfs_soff_t lfs_file_size ( lfs_t * lfs , lfs_file_t * file )
 **Call shape [`lfs_file_size`](../fs.lm2#L2756):**
 
 ```lm2
-fs\littlefs\lfs_file_size(input_lfs input_file)
+fs.littlefs\lfs_file_size(input_lfs input_file)
 ```
 
 <details>
@@ -751,7 +751,7 @@ int lfs_file_sync ( lfs_t * lfs , lfs_file_t * file )
 **Call shape [`lfs_file_sync`](../fs.lm2#L2744):**
 
 ```lm2
-fs\littlefs\lfs_file_sync(input_lfs input_file)
+fs.littlefs\lfs_file_sync(input_lfs input_file)
 ```
 
 <details>
@@ -792,7 +792,7 @@ lfs_soff_t lfs_file_tell ( lfs_t * lfs , lfs_file_t * file )
 **Call shape [`lfs_file_tell`](../fs.lm2#L2763):**
 
 ```lm2
-fs\littlefs\lfs_file_tell(input_lfs input_file)
+fs.littlefs\lfs_file_tell(input_lfs input_file)
 ```
 
 <details>
@@ -834,7 +834,7 @@ int lfs_file_truncate ( lfs_t * lfs , lfs_file_t * file , lfs_off_t size )
 **Call shape [`lfs_file_truncate`](../fs.lm2#L2832):**
 
 ```lm2
-fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
+fs.littlefs\lfs_file_truncate(input_lfs input_file input_size)
 ```
 
 <details>
@@ -876,7 +876,7 @@ lfs_ssize_t lfs_file_write ( lfs_t * lfs , lfs_file_t * file , const void * buff
 **Call shape [`lfs_file_write`](../fs.lm2#L2817):**
 
 ```lm2
-fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
+fs.littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
 ```
 
 <details>
@@ -908,20 +908,20 @@ include: "../bindings/extensions/storage_extra_littlefs.lm2"
 LittlefsRemount:
     return: int
     run:
-        filesystem :fs\littlefs\lfs_t
-        file :fs\littlefs\lfs_file_t
+        filesystem :fs.littlefs\lfs_t
+        file :fs.littlefs\lfs_file_t
         output :[7]char
         Standard\memset(@output[0], 0, 7)
         LittlefsNative\resetMemoryDevice()
-        Standard\assert(fs\lfs_format(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
-        Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
-        Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_CREAT() | LittlefsNative\LFS_O_WRONLY()) = 0)
-        Standard\assert(fs\lfs_file_write(@filesystem, @file, "abc123", 6) = 6)
-        Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
-        Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
-        Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_RDONLY()) = 0)
-        Standard\assert(fs\lfs_file_read(@filesystem, @file, @output[0], 6) = 6 && Standard\strcmp(@output[0], "abc123") = 0)
-        Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
+        Standard\assert(fs.lfs_format(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+        Standard\assert(fs.lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+        Standard\assert(fs.lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_CREAT() | LittlefsNative\LFS_O_WRONLY()) = 0)
+        Standard\assert(fs.lfs_file_write(@filesystem, @file, "abc123", 6) = 6)
+        Standard\assert(fs.lfs_file_close(@filesystem, @file) = 0 && fs.lfs_unmount(@filesystem) = 0)
+        Standard\assert(fs.lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+        Standard\assert(fs.lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_RDONLY()) = 0)
+        Standard\assert(fs.lfs_file_read(@filesystem, @file, @output[0], 6) = 6 && Standard\strcmp(@output[0], "abc123") = 0)
+        Standard\assert(fs.lfs_file_close(@filesystem, @file) = 0 && fs.lfs_unmount(@filesystem) = 0)
         Standard\puts("littlefs after remount: abc123")
         return: 0
 ```
@@ -954,7 +954,7 @@ int lfs_format ( lfs_t * lfs , const struct lfs_config * config )
 **Call shape [`lfs_format`](../fs.lm2#L2632):**
 
 ```lm2
-fs\littlefs\lfs_format(input_lfs input_config)
+fs.littlefs\lfs_format(input_lfs input_config)
 ```
 
 <details>
@@ -997,7 +997,7 @@ static inline void lfs_free ( void * p )
 **Call shape [`lfs_free`](../fs.lm2#L2904):**
 
 ```lm2
-fs\littlefs\lfs_free(input_p)
+fs.littlefs\lfs_free(input_p)
 ```
 
 **Implementation in header:** [lfs_util.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-257) · [LMX adapter: fs.lm2:2899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2899)
@@ -1029,7 +1029,7 @@ static inline uint32_t lfs_frombe32 ( uint32_t a )
 **Call shape [`lfs_frombe32`](../fs.lm2#L2965):**
 
 ```lm2
-fs\littlefs\lfs_frombe32(input_a)
+fs.littlefs\lfs_frombe32(input_a)
 ```
 
 **Implementation in header:** [lfs_util.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-210) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
@@ -1061,7 +1061,7 @@ static inline uint32_t lfs_fromle32 ( uint32_t a )
 **Call shape [`lfs_fromle32`](../fs.lm2#L2971):**
 
 ```lm2
-fs\littlefs\lfs_fromle32(input_a)
+fs.littlefs\lfs_fromle32(input_a)
 ```
 
 **Implementation in header:** [lfs_util.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-187) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
@@ -1093,7 +1093,7 @@ int lfs_fs_gc ( lfs_t * lfs )
 **Call shape [`lfs_fs_gc`](../fs.lm2#L2915):**
 
 ```lm2
-fs\littlefs\lfs_fs_gc(input_lfs)
+fs.littlefs\lfs_fs_gc(input_lfs)
 ```
 
 <details>
@@ -1144,7 +1144,7 @@ int lfs_fs_grow ( lfs_t * lfs , lfs_size_t block_count )
 **Call shape [`lfs_fs_grow`](../fs.lm2#L2605):**
 
 ```lm2
-fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
+fs.littlefs\lfs_fs_grow(input_lfs input_block_count)
 ```
 
 <details>
@@ -1189,7 +1189,7 @@ int lfs_fs_mkconsistent ( lfs_t * lfs )
 **Call shape [`lfs_fs_mkconsistent`](../fs.lm2#L2921):**
 
 ```lm2
-fs\littlefs\lfs_fs_mkconsistent(input_lfs)
+fs.littlefs\lfs_fs_mkconsistent(input_lfs)
 ```
 
 <details>
@@ -1233,7 +1233,7 @@ lfs_ssize_t lfs_fs_size ( lfs_t * lfs )
 **Call shape [`lfs_fs_size`](../fs.lm2#L2937):**
 
 ```lm2
-fs\littlefs\lfs_fs_size(input_lfs)
+fs.littlefs\lfs_fs_size(input_lfs)
 ```
 
 <a id="worked-capi_2b2c64b0a60be730"></a>
@@ -1243,10 +1243,10 @@ Collect the inputs of `lfs_fs_size` in one method description.
 
 ```lm2
 ReadLfsFsSize:
-    lfs :@fs\littlefs\lfs_t
-    return: fs\littlefs\lfs_ssize_t
+    lfs :@fs.littlefs\lfs_t
+    return: fs.littlefs\lfs_ssize_t
     run:
-        return: fs\littlefs\lfs_fs_size(lfs)
+        return: fs.littlefs\lfs_fs_size(lfs)
 ```
 
 Calling `run` yields a `lfs_ssize_t` value that another method of the same input type can receive.
@@ -1291,7 +1291,7 @@ int lfs_fs_stat ( lfs_t * lfs , struct lfs_fsinfo * fsinfo )
 **Call shape [`lfs_fs_stat`](../fs.lm2#L2879):**
 
 ```lm2
-fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
+fs.littlefs\lfs_fs_stat(input_lfs input_fsinfo)
 ```
 
 <details>
@@ -1335,7 +1335,7 @@ int lfs_fs_traverse ( lfs_t * lfs , int ( * cb ) ( void * , lfs_block_t ) , void
 **Call shape [`lfs_fs_traverse`](../fs.lm2#L2592):**
 
 ```lm2
-fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
+fs.littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
 ```
 
 <details>
@@ -1382,7 +1382,7 @@ lfs_ssize_t lfs_getattr ( lfs_t * lfs , const char * path , uint8_t type , void 
 **Call shape [`lfs_getattr`](../fs.lm2#L2577):**
 
 ```lm2
-fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
+fs.littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
 ```
 
 <details>
@@ -1430,7 +1430,7 @@ static inline void * lfs_malloc ( size_t size )
 **Call shape [`lfs_malloc`](../fs.lm2#L2948):**
 
 ```lm2
-fs\littlefs\lfs_malloc(input_size)
+fs.littlefs\lfs_malloc(input_size)
 ```
 
 <details>
@@ -1471,7 +1471,7 @@ static inline uint32_t lfs_max ( uint32_t a , uint32_t b )
 **Call shape [`lfs_max`](../fs.lm2#L3022):**
 
 ```lm2
-fs\littlefs\lfs_max(input_a input_b)
+fs.littlefs\lfs_max(input_a input_b)
 ```
 
 <details>
@@ -1511,7 +1511,7 @@ int lfs_migrate ( lfs_t * lfs , const struct lfs_config * cfg )
 **Call shape [`lfs_migrate`](../fs.lm2#L2619):**
 
 ```lm2
-fs\littlefs\lfs_migrate(input_lfs input_cfg)
+fs.littlefs\lfs_migrate(input_lfs input_cfg)
 ```
 
 <details>
@@ -1557,7 +1557,7 @@ static inline uint32_t lfs_min ( uint32_t a , uint32_t b )
 **Call shape [`lfs_min`](../fs.lm2#L3028):**
 
 ```lm2
-fs\littlefs\lfs_min(input_a input_b)
+fs.littlefs\lfs_min(input_a input_b)
 ```
 
 **Implementation in header:** [lfs_util.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-130) · [LMX adapter: fs.lm2:3014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3014)
@@ -1590,7 +1590,7 @@ int lfs_mkdir ( lfs_t * lfs , const char * path )
 **Call shape [`lfs_mkdir`](../fs.lm2#L2488):**
 
 ```lm2
-fs\littlefs\lfs_mkdir(input_lfs input_path)
+fs.littlefs\lfs_mkdir(input_lfs input_path)
 ```
 
 <details>
@@ -1630,7 +1630,7 @@ int lfs_mount ( lfs_t * lfs , const struct lfs_config * config )
 **Call shape [`lfs_mount`](../fs.lm2#L2640):**
 
 ```lm2
-fs\littlefs\lfs_mount(input_lfs input_config)
+fs.littlefs\lfs_mount(input_lfs input_config)
 ```
 
 <details>
@@ -1674,7 +1674,7 @@ static inline uint32_t lfs_npw2 ( uint32_t a )
 **Call shape [`lfs_npw2`](../fs.lm2#L2977):**
 
 ```lm2
-fs\littlefs\lfs_npw2(input_a)
+fs.littlefs\lfs_npw2(input_a)
 ```
 
 **Implementation in header:** [lfs_util.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-144) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
@@ -1706,7 +1706,7 @@ static inline uint32_t lfs_popc ( uint32_t a )
 **Call shape [`lfs_popc`](../fs.lm2#L2983):**
 
 ```lm2
-fs\littlefs\lfs_popc(input_a)
+fs.littlefs\lfs_popc(input_a)
 ```
 
 **Implementation in header:** [lfs_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-170) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
@@ -1739,7 +1739,7 @@ int lfs_remove ( lfs_t * lfs , const char * path )
 **Call shape [`lfs_remove`](../fs.lm2#L2495):**
 
 ```lm2
-fs\littlefs\lfs_remove(input_lfs input_path)
+fs.littlefs\lfs_remove(input_lfs input_path)
 ```
 
 <details>
@@ -1781,7 +1781,7 @@ int lfs_removeattr ( lfs_t * lfs , const char * path , uint8_t type )
 **Call shape [`lfs_removeattr`](../fs.lm2#L2539):**
 
 ```lm2
-fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
+fs.littlefs\lfs_removeattr(input_lfs input_path input_type)
 ```
 
 <details>
@@ -1824,7 +1824,7 @@ int lfs_rename ( lfs_t * lfs , const char * oldpath , const char * newpath )
 **Call shape [`lfs_rename`](../fs.lm2#L2509):**
 
 ```lm2
-fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
+fs.littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
 ```
 
 <details>
@@ -1867,7 +1867,7 @@ static inline int lfs_scmp ( uint32_t a , uint32_t b )
 **Call shape [`lfs_scmp`](../fs.lm2#L3039):**
 
 ```lm2
-fs\littlefs\lfs_scmp(input_a input_b)
+fs.littlefs\lfs_scmp(input_a input_b)
 ```
 
 **Implementation in header:** [lfs_util.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-182) · [LMX adapter: fs.lm2:3032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3032)
@@ -1903,7 +1903,7 @@ int lfs_setattr ( lfs_t * lfs , const char * path , uint8_t type , const void * 
 **Call shape [`lfs_setattr`](../fs.lm2#L2558):**
 
 ```lm2
-fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
+fs.littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
 ```
 
 <details>
@@ -1948,7 +1948,7 @@ int lfs_stat ( lfs_t * lfs , const char * path , struct lfs_info * info )
 **Call shape [`lfs_stat`](../fs.lm2#L2524):**
 
 ```lm2
-fs\littlefs\lfs_stat(input_lfs input_path input_info)
+fs.littlefs\lfs_stat(input_lfs input_path input_info)
 ```
 
 <details>
@@ -1986,7 +1986,7 @@ static inline uint32_t lfs_tobe32 ( uint32_t a )
 **Call shape [`lfs_tobe32`](../fs.lm2#L2988):**
 
 ```lm2
-fs\littlefs\lfs_tobe32(input_a)
+fs.littlefs\lfs_tobe32(input_a)
 ```
 
 **Implementation in header:** [lfs_util.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-228) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
@@ -2016,7 +2016,7 @@ static inline uint32_t lfs_tole32 ( uint32_t a )
 **Call shape [`lfs_tole32`](../fs.lm2#L2993):**
 
 ```lm2
-fs\littlefs\lfs_tole32(input_a)
+fs.littlefs\lfs_tole32(input_a)
 ```
 
 **Implementation in header:** [lfs_util.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-205) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
@@ -2048,7 +2048,7 @@ int lfs_unmount ( lfs_t * lfs )
 **Call shape [`lfs_unmount`](../fs.lm2#L2927):**
 
 ```lm2
-fs\littlefs\lfs_unmount(input_lfs)
+fs.littlefs\lfs_unmount(input_lfs)
 ```
 
 <details>

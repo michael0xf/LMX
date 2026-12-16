@@ -34,8 +34,8 @@ C99Help_text_hash_extra_isocline:
     ---
     Fixture:
         entry :[]char "capi_431c8368cb0a34c1"
-        adapter :[]char "ui\\terminal\\ic_char_is_digit"
-        call :[]char "ui\\terminal\\ic_char_is_digit"
+        adapter :[]char "ui.terminal\\ic_char_is_digit"
+        call :[]char "ui.terminal\\ic_char_is_digit"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "s"
@@ -51,7 +51,7 @@ C99Help_text_hash_extra_isocline:
             len :long
             return: native_bool
             run:
-                return: ui\terminal\ic_char_is_digit(s len)
+                return: ui.terminal\ic_char_is_digit(s len)
     ---
     Tests:
         file :[]char "text_hash_extra_isocline.help.lm2"

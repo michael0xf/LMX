@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `crypto\certificate`.
+Группа: `crypto.certificate`.
 
 Сертификат связывает открытый ключ с описанием владельца и подписью выдавшей стороны. Обычная последовательность: разобрать сертификаты, задать доверенные корни и проверить цепочку; создание сертификата использует отдельный контекст записи.
 
@@ -39,7 +39,7 @@
 | `f_rng`, `p_rng` | Генератор случайных байт и его состояние для подписи записываемого объекта. |
 | `cn`, `dst` | Текст IP-адреса для `parse_cn_inet_pton`; `dst` получает 4 байта IPv4 или 16 байт IPv6 и должен вмещать 16 байт. |
 
-- [`crypto\certificate\mbedtls_x509_crl_parse`](../../docs/core_catalog/bindings/crypto.lm2#L766)
+- [`crypto.certificate\mbedtls_x509_crl_parse`](../../docs/core_catalog/bindings/crypto.lm2#L766)
 
   Проанализируйте один или несколько CRL и добавьте их в связанный список.
 
@@ -48,7 +48,7 @@
   **Форма вызова [`mbedtls_x509_crl_parse`](../../docs/core_catalog/bindings/crypto.lm2#L766):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_parse(input_chain input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_crl_parse(input_chain input_buf input_buflen)
   ```
 
   <details>
@@ -72,7 +72,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L775)
+- [`crypto.certificate\mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L775)
 
   Разберите CRL в кодировке DER и добавьте его в связанный список.
 
@@ -81,7 +81,7 @@
   **Форма вызова [`mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L775):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_parse_der(input_chain input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_crl_parse_der(input_chain input_buf input_buflen)
   ```
 
   <details>
@@ -103,7 +103,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L750)
+- [`crypto.certificate\mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L750)
 
   Загрузите один или несколько CRL и добавьте их в связанный список.
 
@@ -112,7 +112,7 @@
   **Форма вызова [`mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L750):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
+  crypto.certificate\mbedtls\mbedtls_x509_crl_parse_file(input_chain input_path)
   ```
 
   <a id="worked-capi_f0c7221f1541f815"></a>
@@ -122,7 +122,7 @@
 
   ```lm2
   int:
-      status := crypto\certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
+      status := crypto.certificate\mbedtls\mbedtls_x509_crl_parse_file(chain path)
       succeeded := status = 0
   ```
 
@@ -149,7 +149,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L822)
+- [`crypto.certificate\mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L822)
 
   Проанализируйте один сертификат в кодировке DER или один или несколько составных сертификатов в кодировке PEM и добавьте их в связанный список.
 
@@ -160,7 +160,7 @@
   **Форма вызова [`mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L822):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse(input_chain input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse(input_chain input_buf input_buflen)
   ```
 
   <details>
@@ -188,7 +188,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L539)
+- [`crypto.certificate\mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L539)
 
   Эта function анализирует string CN как адрес IP.
 
@@ -198,7 +198,7 @@
   **Форма вызова [`mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L539):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(input_cn input_dst)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(input_cn input_dst)
   ```
 
   <details>
@@ -218,7 +218,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L833)
+- [`crypto.certificate\mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L833)
 
   Проанализируйте один сертификат в формате DER и добавьте его в конец предоставленного связанного списка.
 
@@ -228,7 +228,7 @@
   **Форма вызова [`mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L833):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der(input_chain input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse_der(input_chain input_buf input_buflen)
   ```
 
   <details>
@@ -252,7 +252,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L847)
+- [`crypto.certificate\mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L847)
 
   Проанализируйте один сертификат в формате DER и добавьте его в конец предоставленного связанного списка. Это вариант mbedtls_x509_crt_parse_der(), который временно владеет buffer CRT до тех пор, пока CRT не будет уничтожен.
 
@@ -262,7 +262,7 @@
   **Форма вызова [`mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L847):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(input_chain input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(input_chain input_buf input_buflen)
   ```
 
   <details>
@@ -284,7 +284,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L874)
+- [`crypto.certificate\mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L874)
 
   Проанализируйте один сертификат в формате DER и добавьте его в конец предоставленного связанного списка.
 
@@ -294,7 +294,7 @@
   **Форма вызова [`mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L874):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(input_chain input_buf input_buflen input_make_copy input_cb input_p_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(input_chain input_buf input_buflen input_make_copy input_cb input_p_ctx)
   ```
 
   <details>
@@ -319,7 +319,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L792)
+- [`crypto.certificate\mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L792)
 
   Загрузите один или несколько сертификатов и добавьте их в связанный список. Разбор разрешено. Если некоторые сертификаты могут быть проанализированы, результатом будет количество обнаруженных неудачных сертификатов. Если ни один из них не завершен правильно, возвращается первая ошибка.
 
@@ -328,7 +328,7 @@
   **Форма вызова [`mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L792):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_file(input_chain input_path)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse_file(input_chain input_path)
   ```
 
   <details>
@@ -350,7 +350,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L803)
+- [`crypto.certificate\mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L803)
 
   Загрузите один или несколько файлов сертификатов по указанному пути и добавьте их в связанный список. Разбор разрешено. Если некоторые сертификаты могут быть проанализированы, результатом будет количество обнаруженных неудачных сертификатов. Если ни один из них не завершен правильно, возвращается первая ошибка.
 
@@ -359,7 +359,7 @@
   **Форма вызова [`mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L803):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_parse_path(input_chain input_path)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_parse_path(input_chain input_path)
   ```
 
   **Реализация C:** [x509_crt.c:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1530)
@@ -372,7 +372,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1025)
+- [`crypto.certificate\mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1025)
 
   Загрузите запрос на подпись сертификата (format CSR), DER  или PEM).
 
@@ -381,7 +381,7 @@
   **Форма вызова [`mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1025):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse(input_csr input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_parse(input_csr input_buf input_buflen)
   ```
 
   <details>
@@ -405,7 +405,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1034)
+- [`crypto.certificate\mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1034)
 
   Загрузите запрос на подпись сертификата (CSR) в format DER.
 
@@ -414,7 +414,7 @@
   **Форма вызова [`mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1034):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der(input_csr input_buf input_buflen)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_parse_der(input_csr input_buf input_buflen)
   ```
 
   <details>
@@ -438,7 +438,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1054)
+- [`crypto.certificate\mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1054)
 
   Загрузите запрос на подпись сертификата (CSR) в format DER.
 
@@ -447,7 +447,7 @@
   **Форма вызова [`mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1054):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(input_csr input_buf input_buflen input_cb input_p_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(input_csr input_buf input_buflen input_cb input_p_ctx)
   ```
 
   <details>
@@ -471,7 +471,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1009)
+- [`crypto.certificate\mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1009)
 
   Загрузите запрос на подпись сертификата (CSR)
 
@@ -480,7 +480,7 @@
   **Форма вызова [`mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1009):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_parse_file(input_csr input_path)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_parse_file(input_csr input_path)
   ```
 
   <details>
@@ -502,7 +502,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1262)
+- [`crypto.certificate\mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1262)
 
   Запись встроенного сертификата в structure X509 DER .
 
@@ -511,7 +511,7 @@
   **Форма вызова [`mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1262):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_der(input_ctx input_buf input_size input_f_rng input_p_rng)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_der(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   <details>
@@ -535,7 +535,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1273)
+- [`crypto.certificate\mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1273)
 
   Запишите встроенный сертификат в string X509 PEM .
 
@@ -544,7 +544,7 @@
   **Форма вызова [`mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1273):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   <details>
@@ -564,7 +564,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1397)
+- [`crypto.certificate\mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1397)
 
   Запишите CSR (запрос на подпись сертификата) в structure DER.
 
@@ -573,7 +573,7 @@
   **Форма вызова [`mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1397):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_der(input_ctx input_buf input_size input_f_rng input_p_rng)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_der(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   <details>
@@ -597,7 +597,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1408)
+- [`crypto.certificate\mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1408)
 
   Запишите CSR (запрос на подпись сертификата) в string PEM.
 
@@ -606,7 +606,7 @@
   **Форма вызова [`mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1408):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
   <details>
@@ -632,7 +632,7 @@
 
 `san_buf` содержит одно закодированное Subject Alternative Name; `san` принимает разобранное значение.
 
-- [`crypto\certificate\mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L675)
+- [`crypto.certificate\mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L675)
 
   Эта function анализирует элемент в расширении SubjectAlternativeNames. Обратите внимание, что эта function может выделить дополнительную memory для альтернативного имени субъекта, поэтому необходимо вызвать mbedtls_x509_free_subject_alt_name, чтобы впоследствии избавиться от этой дополнительной memory.
 
@@ -643,7 +643,7 @@
   **Форма вызова [`mbedtls_x509_parse_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L675):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf input_san)
+  crypto.certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(input_san_buf input_san)
   ```
 
   <a id="worked-capi_f6819595785594db"></a>
@@ -653,7 +653,7 @@
 
   ```lm2
   int:
-      status := crypto\certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
+      status := crypto.certificate\mbedtls\mbedtls_x509_parse_subject_alt_name(san_buf san)
       succeeded := status = 0
   ```
 
@@ -696,14 +696,14 @@
 | `f_vrfy`, `p_vrfy`, `f_ca_cb`, `p_ca_cb`, `rs_ctx` | Callback проверки и поиска доверенных CA с их контекстами; `rs_ctx` сохраняет состояние возобновляемой проверки. |
 | `buf`, `size`, `prefix` | Выходное описание `crl`/результата проверки, ёмкость в байтах и префикс каждой строки. |
 
-- [`crypto\certificate\mbedtls_x509_crl_free`](../../docs/core_catalog/bindings/crypto.lm2#L1509)
+- [`crypto.certificate\mbedtls_x509_crl_free`](../../docs/core_catalog/bindings/crypto.lm2#L1509)
 
   Отменить распределение всех данных CRL
 
   **Форма вызова [`mbedtls_x509_crl_free`](../../docs/core_catalog/bindings/crypto.lm2#L1509):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_free(input_crl)
+  crypto.certificate\mbedtls\mbedtls_x509_crl_free(input_crl)
   ```
 
   **Реализация C:** [x509_crl.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-672)
@@ -716,7 +716,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L571)
+- [`crypto.certificate\mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L571)
 
   Возвращает информационную string о CRL.
 
@@ -725,7 +725,7 @@
   **Форма вызова [`mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L571):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_info(input_buf input_size input_prefix input_crl)
+  crypto.certificate\mbedtls\mbedtls_x509_crl_info(input_buf input_size input_prefix input_crl)
   ```
 
   <details>
@@ -745,14 +745,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1515)
+- [`crypto.certificate\mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1515)
 
   Инициализируйте CRL (цепочку)
 
   **Форма вызова [`mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1515):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crl_init(input_crl)
+  crypto.certificate\mbedtls\mbedtls_x509_crl_init(input_crl)
   ```
 
   <details>
@@ -772,7 +772,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L691)
+- [`crypto.certificate\mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L691)
 
   Проверьте использование сертификата по extendedKeyUsage.
 
@@ -781,7 +781,7 @@
   **Форма вызова [`mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L691):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(input_crt input_usage_oid input_usage_len)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(input_crt input_usage_oid input_usage_len)
   ```
 
   <details>
@@ -801,7 +801,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L736)
+- [`crypto.certificate\mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L736)
 
   Проверьте использование сертификата по расширению keyUsage.
 
@@ -810,7 +810,7 @@
   **Форма вызова [`mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L736):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_check_key_usage(input_crt input_usage)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_check_key_usage(input_crt input_usage)
   ```
 
   <details>
@@ -832,7 +832,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L720)
+- [`crypto.certificate\mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L720)
 
   Проверьте статус отзыва сертификата
 
@@ -841,7 +841,7 @@
   **Форма вызова [`mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L720):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
   ```
 
   <a id="worked-capi_5eb58b4ce8e2f6d4"></a>
@@ -850,7 +850,7 @@
   Сохраним ответ `mbedtls_x509_crt_is_revoked` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := crypto\certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+  int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
   if: flag
       matches += 1
   ```
@@ -874,7 +874,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L995)
+- [`crypto.certificate\mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L995)
 
   Проверьте цепочку сертификатов.
 
@@ -884,7 +884,7 @@
   **Форма вызова [`mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L995):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify(input_crt input_trust_ca input_ca_crl input_cn input_flags input_f_vrfy input_p_vrfy)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_verify(input_crt input_trust_ca input_ca_crl input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
 
   <details>
@@ -921,7 +921,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L625)
+- [`crypto.certificate\mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L625)
 
   Возвращает информационную string о статусе проверки сертификата.
 
@@ -930,7 +930,7 @@
   **Форма вызова [`mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L625):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_info(input_buf input_size input_prefix input_flags)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_verify_info(input_buf input_size input_prefix input_flags)
   ```
 
   **Реализация C:** [x509_crt.c:1907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1907)
@@ -943,7 +943,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L964)
+- [`crypto.certificate\mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L964)
 
   Перезапускаемая версия `mbedtls_crt_verify_with_profile`()
 
@@ -953,7 +953,7 @@
   **Форма вызова [`mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L964):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_restartable(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy input_rs_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_verify_restartable(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy input_rs_ctx)
   ```
 
   <details>
@@ -973,7 +973,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L904)
+- [`crypto.certificate\mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L904)
 
   Версия `mbedtls_x509_crt_verify_with_profile`(), которая использует callback для получения списка доверенных сертификатов CA.
 
@@ -982,7 +982,7 @@
   **Форма вызова [`mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L904):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(input_crt input_f_ca_cb input_p_ca_cb input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(input_crt input_f_ca_cb input_p_ca_cb input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
 
   <details>
@@ -1002,7 +1002,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L933)
+- [`crypto.certificate\mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L933)
 
   Проверьте цепочку сертификатов на соответствие настраиваемому профилю безопасности.
 
@@ -1012,7 +1012,7 @@
   **Форма вызова [`mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L933):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
 
   <details>
@@ -1049,14 +1049,14 @@
 
 `csr` — разобранный certificate request; `ctx` — writer сертификата или request. Free освобождает ресурсы объекта своего типа.
 
-- [`crypto\certificate\mbedtls_x509_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1559)
+- [`crypto.certificate\mbedtls_x509_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1559)
 
   Отменить распределение всех данных CSR
 
   **Форма вызова [`mbedtls_x509_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1559):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_free(input_csr)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_free(input_csr)
   ```
 
   <a id="worked-capi_51658d764a5b20e8"></a>
@@ -1066,7 +1066,7 @@
 
   ```lm2
   if: releasePending
-      crypto\certificate\mbedtls\mbedtls_x509_csr_free(csr)
+      crypto.certificate\mbedtls\mbedtls_x509_csr_free(csr)
       releasePending := 0
   ```
 
@@ -1082,14 +1082,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1618)
+- [`crypto.certificate\mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1618)
 
   Освободите содержимое context записи CRT.
 
   **Форма вызова [`mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1618):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_free(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_free(input_ctx)
   ```
 
   **Реализация C:** [x509write_crt.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-47)
@@ -1102,14 +1102,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1634)
+- [`crypto.certificate\mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1634)
 
   Освободите содержимое context CSR.
 
   **Форма вызова [`mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1634):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_free(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_free(input_ctx)
   ```
 
   **Реализация C:** [x509write_csr.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-44)
@@ -1131,7 +1131,7 @@
 | `csr` | Разобранный `csr`, сведения о котором выводятся. |
 | `buf`, `size`, `prefix` | Выходной текст, ёмкость буфера в байтах и префикс каждой строки. |
 
-- [`crypto\certificate\mbedtls_x509_csr_info`](../../docs/core_catalog/bindings/crypto.lm2#L607)
+- [`crypto.certificate\mbedtls_x509_csr_info`](../../docs/core_catalog/bindings/crypto.lm2#L607)
 
   Возвращает информационную string о CSR.
 
@@ -1140,7 +1140,7 @@
   **Форма вызова [`mbedtls_x509_csr_info`](../../docs/core_catalog/bindings/crypto.lm2#L607):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_prefix input_csr)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_info(input_buf input_size input_prefix input_csr)
   ```
 
   <a id="worked-capi_9f6b08930795f386"></a>
@@ -1150,7 +1150,7 @@
 
   ```lm2
   int:
-      observed := crypto\certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
+      observed := crypto.certificate\mbedtls\mbedtls_x509_csr_info(buf size prefix csr)
       matches := observed = expected
   ```
 
@@ -1179,14 +1179,14 @@
 
 `csr` или `ctx` указывает на выделенное место для request/parser/writer; init подготавливает соответствующий объект.
 
-- [`crypto\certificate\mbedtls_x509_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1565)
+- [`crypto.certificate\mbedtls_x509_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1565)
 
   Инициализируйте CSR.
 
   **Форма вызова [`mbedtls_x509_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1565):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_csr_init(input_csr)
+  crypto.certificate\mbedtls\mbedtls_x509_csr_init(input_csr)
   ```
 
   <a id="worked-capi_29b7bbdb871e3583"></a>
@@ -1196,7 +1196,7 @@
 
   ```lm2
   if: settingsChanged
-      crypto\certificate\mbedtls\mbedtls_x509_csr_init(csr)
+      crypto.certificate\mbedtls\mbedtls_x509_csr_init(csr)
       settingsChanged := 0
   ```
 
@@ -1212,14 +1212,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1624)
+- [`crypto.certificate\mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1624)
 
   Инициализируйте context записи CRT.
 
   **Форма вызова [`mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1624):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_init(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_init(input_ctx)
   ```
 
   <details>
@@ -1242,14 +1242,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1640)
+- [`crypto.certificate\mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1640)
 
   Инициализируйте context CSR.
 
   **Форма вызова [`mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1640):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_init(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_init(input_ctx)
   ```
 
   <details>
@@ -1284,7 +1284,7 @@
 | `serial`, `serial_len` | Серийный номер как MPI либо массив big-endian байтов; `serial_len` — длина массива. |
 | `not_before`, `not_after` | Границы срока действия в UTC, строки формата `YYYYMMDDhhmmss`. |
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1601)
+- [`crypto.certificate\mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1601)
 
   Установите расширение authorityKeyIdentifier для CRT. Требуется, чтобы mbedtls_x509write_crt_set_issuer_key() был вызван ранее.
 
@@ -1293,7 +1293,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_authority_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1601):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_authority_key_identifier(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_authority_key_identifier(input_ctx)
   ```
 
   **Реализация C:** [x509write_crt.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-279)
@@ -1306,7 +1306,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1150)
+- [`crypto.certificate\mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1150)
 
   Установите расширение basicConstraints для CRT.
 
@@ -1315,7 +1315,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1150):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_basic_constraints(input_ctx input_is_ca input_max_pathlen)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_basic_constraints(input_ctx input_is_ca input_max_pathlen)
   ```
 
   **Реализация C:** [x509write_crt.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-167)
@@ -1328,7 +1328,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1177)
+- [`crypto.certificate\mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1177)
 
   Установите расширение расширенного использования ключа (например, MBEDTLS_OID_SERVER_AUTH).
 
@@ -1337,7 +1337,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1177):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ext_key_usage(input_ctx input_exts)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_ext_key_usage(input_ctx input_exts)
   ```
 
   **Реализация C:** [x509write_crt.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-328)
@@ -1350,7 +1350,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1121)
+- [`crypto.certificate\mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1121)
 
   Общая function для добавления или замены расширения в CRT.
 
@@ -1359,7 +1359,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1121):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
   ```
 
   **Реализация C:** [x509write_crt.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-158)
@@ -1372,14 +1372,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1217)
+- [`crypto.certificate\mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1217)
 
   Установите ключ эмитента, используемый для подписи сертификата.
 
   **Форма вызова [`mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1217):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_key(input_ctx input_key)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_issuer_key(input_ctx input_key)
   ```
 
   **Реализация C:** [x509write_crt.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-78)
@@ -1392,7 +1392,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1301)
+- [`crypto.certificate\mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1301)
 
   Установите flag расширения использования ключа (например, MBEDTLS_X509_KU_DIGITAL_SIGNATURE | MBEDTLS_X509_KU_KEY_CERT_SIGN)
 
@@ -1401,7 +1401,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1301):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_key_usage(input_ctx input_key_usage)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_key_usage(input_ctx input_key_usage)
   ```
 
   **Реализация C:** [x509write_crt.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-287)
@@ -1414,14 +1414,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1162)
+- [`crypto.certificate\mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1162)
 
   Установите алгоритм MD, который будет использоваться для подписи (например, MBEDTLS_MD_SHA1).
 
   **Форма вызова [`mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1162):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_md_alg(input_ctx input_md_alg)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_md_alg(input_ctx input_md_alg)
   ```
 
   **Реализация C:** [x509write_crt.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-66)
@@ -1434,7 +1434,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1287)
+- [`crypto.certificate\mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1287)
 
   Установите flag type сертификата Netscape (например, MBEDTLS_X509_NS_CERT_TYPE_SSL_CLIENT | MBEDTLS_X509_NS_CERT_TYPE_EMAIL)
 
@@ -1443,7 +1443,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1287):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_ns_cert_type(input_ctx input_ns_cert_type)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_ns_cert_type(input_ctx input_ns_cert_type)
   ```
 
   **Реализация C:** [x509write_crt.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-369)
@@ -1456,7 +1456,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L1191)
+- [`crypto.certificate\mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L1191)
 
   Установите серийный номер сертификата.
 
@@ -1465,7 +1465,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L1191):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial(input_ctx input_serial)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_serial(input_ctx input_serial)
   ```
 
   <details>
@@ -1487,7 +1487,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1241)
+- [`crypto.certificate\mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1241)
 
   Установите серийный номер сертификата.
 
@@ -1496,7 +1496,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1241):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial_raw(input_ctx input_serial input_serial_len)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_serial_raw(input_ctx input_serial input_serial_len)
   ```
 
   **Реализация C:** [x509write_crt.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-122)
@@ -1509,14 +1509,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1224)
+- [`crypto.certificate\mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1224)
 
   Установите public key субъекта для сертификата
 
   **Форма вызова [`mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1224):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key(input_ctx input_key)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_key(input_ctx input_key)
   ```
 
   **Реализация C:** [x509write_crt.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-72)
@@ -1529,7 +1529,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1609)
+- [`crypto.certificate\mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1609)
 
   Установите расширение subjectKeyIdentifier для CRT. Требуется, чтобы mbedtls_x509write_crt_set_subject_key() был вызван ранее.
 
@@ -1538,7 +1538,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1609):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(input_ctx)
   ```
 
   <a id="worked-capi_ddab7ee83b58725f"></a>
@@ -1548,7 +1548,7 @@
 
   ```lm2
   int:
-      status := crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
+      status := crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_key_identifier(ctx)
       succeeded := status = 0
   ```
 
@@ -1564,7 +1564,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L1099)
+- [`crypto.certificate\mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L1099)
 
   Установите период действия сертификата. timestamp должны быть в строковом format для часового пояса UTC, т. е. "YYYYMMDDhhmmss", например. "20131231235959" на 31 декабря 2013 на 23:59:59
 
@@ -1573,7 +1573,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L1099):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_validity(input_ctx input_not_before input_not_after)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_validity(input_ctx input_not_before input_not_after)
   ```
 
   **Реализация C:** [x509write_crt.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-135)
@@ -1586,7 +1586,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1338)
+- [`crypto.certificate\mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1338)
 
   Общая function для добавления или замены расширения в CSR.
 
@@ -1595,7 +1595,7 @@
   **Форма вызова [`mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1338):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_extension(input_ctx input_oid input_oid_len input_critical input_val input_val_len)
   ```
 
   **Реализация C:** [x509write_csr.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-73)
@@ -1608,14 +1608,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1376)
+- [`crypto.certificate\mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1376)
 
   Установите ключ для CSR (public key будет включен, private key используется для подписи CSR при его записи)
 
   **Форма вызова [`mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1376):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key(input_ctx input_key)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_key(input_ctx input_key)
   ```
 
   **Реализация C:** [x509write_csr.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-61)
@@ -1628,7 +1628,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1422)
+- [`crypto.certificate\mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1422)
 
   Установите flag расширения использования ключа (например, MBEDTLS_X509_KU_DIGITAL_SIGNATURE | MBEDTLS_X509_KU_KEY_CERT_SIGN)
 
@@ -1637,7 +1637,7 @@
   **Форма вызова [`mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1422):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(input_ctx input_key_usage)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(input_ctx input_key_usage)
   ```
 
   <details>
@@ -1659,14 +1659,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1350)
+- [`crypto.certificate\mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1350)
 
   Установите алгоритм MD, который будет использоваться для подписи (например, MBEDTLS_MD_SHA1).
 
   **Форма вызова [`mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1350):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_md_alg(input_ctx input_md_alg)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_md_alg(input_ctx input_md_alg)
   ```
 
   **Реализация C:** [x509write_csr.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-56)
@@ -1679,7 +1679,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1435)
+- [`crypto.certificate\mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1435)
 
   Установите flag type сертификата Netscape (например, MBEDTLS_X509_NS_CERT_TYPE_SSL_CLIENT | MBEDTLS_X509_NS_CERT_TYPE_EMAIL)
 
@@ -1688,7 +1688,7 @@
   **Форма вызова [`mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1435):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_ns_cert_type(input_ctx input_ns_cert_type)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_ns_cert_type(input_ctx input_ns_cert_type)
   ```
 
   **Реализация C:** [x509write_csr.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-111)
@@ -1712,7 +1712,7 @@
 | `san_list` | Список альтернативных имён субъекта для расширения SAN. |
 | `version` | Код версии `MBEDTLS_X509_CRT_VERSION_*`. |
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/bindings/crypto.lm2#L1069)
+- [`crypto.certificate\mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/bindings/crypto.lm2#L1069)
 
   Установите имя эмитента для сертификата. Имена эмитентов должны содержать разделенный запятыми список type и значений OID: например. "C=UK,O=ARM,CN=Mbed TLS CA"
 
@@ -1721,7 +1721,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_issuer_name`](../../docs/core_catalog/bindings/crypto.lm2#L1069):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_issuer_name(input_ctx input_issuer_name)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_issuer_name(input_ctx input_issuer_name)
   ```
 
   **Реализация C:** [x509write_crt.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-91)
@@ -1734,7 +1734,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1205)
+- [`crypto.certificate\mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1205)
 
   Установить альтернативное имя субъекта
 
@@ -1743,7 +1743,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1205):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(input_ctx input_san_list)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(input_ctx input_san_list)
   ```
 
   <details>
@@ -1765,7 +1765,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1083)
+- [`crypto.certificate\mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1083)
 
   Установите имя субъекта для сертификата. Имена субъектов должны содержать разделенный запятыми список type и значений OID: например. "C=UK,O=ARM,CN=Mbed TLS Server 1"
 
@@ -1774,7 +1774,7 @@
   **Форма вызова [`mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1083):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_name(input_ctx input_subject_name)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_subject_name(input_ctx input_subject_name)
   ```
 
   **Реализация C:** [x509write_crt.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-84)
@@ -1787,14 +1787,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1134)
+- [`crypto.certificate\mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1134)
 
   Установите версию сертификата по умолчанию: MBEDTLS_X509_CRT_VERSION_3.
 
   **Форма вызова [`mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1134):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(input_ctx input_version)
+  crypto.certificate\mbedtls\mbedtls_x509write_crt_set_version(input_ctx input_version)
   ```
 
   <a id="worked-capi_b62a65e226a8b98a"></a>
@@ -1804,7 +1804,7 @@
 
   ```lm2
   if: settingsChanged
-      crypto\certificate\mbedtls\mbedtls_x509write_crt_set_version(ctx version)
+      crypto.certificate\mbedtls\mbedtls_x509write_crt_set_version(ctx version)
       settingsChanged := 0
   ```
 
@@ -1820,7 +1820,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1364)
+- [`crypto.certificate\mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1364)
 
   Установить альтернативное имя субъекта
 
@@ -1829,7 +1829,7 @@
   **Форма вызова [`mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1364):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(input_ctx input_san_list)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(input_ctx input_san_list)
   ```
 
   <details>
@@ -1849,7 +1849,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1316)
+- [`crypto.certificate\mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1316)
 
   Установите имя субъекта для CSR. Имена субъектов должны содержать разделенный запятыми список type и значений OID: например. "C=UK,O=ARM,CN=Mbed TLS Server 1"
 
@@ -1858,7 +1858,7 @@
   **Форма вызова [`mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1316):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_name(input_ctx input_subject_name)
+  crypto.certificate\mbedtls\mbedtls_x509write_csr_set_subject_name(input_ctx input_subject_name)
   ```
 
   **Реализация C:** [x509write_csr.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-66)
@@ -1885,14 +1885,14 @@
 | `t1`, `t2`, `from`, `to` | Календарные значения для сравнения; `from/to` сравниваются с текущим системным временем в проверках будущего/прошлого. |
 | `tt`, `now` | Входное время `mbedtls_time_t` и выходные календарные поля UTC. |
 
-- [`crypto\certificate\mbedtls_x509_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1525)
+- [`crypto.certificate\mbedtls_x509_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1525)
 
   Отменить распределение всех данных сертификата
 
   **Форма вызова [`mbedtls_x509_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1525):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_free(input_crt)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_free(input_crt)
   ```
 
   **Реализация C:** [x509_crt.c:3237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3237)
@@ -1905,7 +1905,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L1464)
+- [`crypto.certificate\mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L1464)
 
   Доступ к field ca_istrue.
 
@@ -1915,7 +1915,7 @@
   **Форма вызова [`mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L1464):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_get_ca_istrue(input_crt)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_get_ca_istrue(input_crt)
   ```
 
   **Реализация C:** [x509_crt.c:3303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3303)
@@ -1928,7 +1928,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L706)
+- [`crypto.certificate\mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L706)
 
   Сертификат запроса для данного type расширения
 
@@ -1937,7 +1937,7 @@
   **Форма вызова [`mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L706):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_has_ext_type(input_ctx input_ext_type)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_has_ext_type(input_ctx input_ext_type)
   ```
 
   **Реализация в заголовке:** [x509_crt.h:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509_crt.h&lang=ru#line-913) · [LMX adapter: crypto.lm2:696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-696)
@@ -1950,7 +1950,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L589)
+- [`crypto.certificate\mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L589)
 
   Возвращает информационную string о сертификате.
 
@@ -1959,7 +1959,7 @@
   **Форма вызова [`mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L589):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_info(input_buf input_size input_prefix input_crt)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_info(input_buf input_size input_prefix input_crt)
   ```
 
   <details>
@@ -1979,14 +1979,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1531)
+- [`crypto.certificate\mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1531)
 
   Инициализировать сертификат (цепочку)
 
   **Форма вызова [`mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1531):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_init(input_crt)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_init(input_crt)
   ```
 
   <details>
@@ -2006,14 +2006,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1542)
+- [`crypto.certificate\mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1542)
 
   Освободите компоненты context перезапуска.
 
   **Форма вызова [`mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1542):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_restart_free(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_restart_free(input_ctx)
   ```
 
   **Реализация C:** [x509_crt.c:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3292)
@@ -2026,14 +2026,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1549)
+- [`crypto.certificate\mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1549)
 
   Инициализировать context перезапуска
 
   **Форма вызова [`mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1549):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_crt_restart_init(input_ctx)
+  crypto.certificate\mbedtls\mbedtls_x509_crt_restart_init(input_ctx)
   ```
 
   **Реализация C:** [x509_crt.c:3274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3274)
@@ -2046,7 +2046,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1577)
+- [`crypto.certificate\mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1577)
 
   Верните следующий относительный DN в имени X509.
 
@@ -2055,7 +2055,7 @@
   **Форма вызова [`mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1577):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
+  crypto.certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
   ```
 
   <details>
@@ -2075,7 +2075,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L657)
+- [`crypto.certificate\mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L657)
 
   Сохраните сертификат DN в печатной форме в buf; будет записано не более размера символов.
 
@@ -2084,7 +2084,7 @@
   **Форма вызова [`mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L657):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_dn_gets(input_buf input_size input_dn)
+  crypto.certificate\mbedtls\mbedtls_x509_dn_gets(input_buf input_size input_dn)
   ```
 
   <details>
@@ -2104,14 +2104,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1588)
+- [`crypto.certificate\mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1588)
 
   Отменить распределение всех данных, связанных с альтернативным именем субъекта.
 
   **Форма вызова [`mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1588):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_free_subject_alt_name(input_san)
+  crypto.certificate\mbedtls\mbedtls_x509_free_subject_alt_name(input_san)
   ```
 
   **Реализация C:** [x509.c:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1503)
@@ -2124,7 +2124,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L641)
+- [`crypto.certificate\mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L641)
 
   Сохраните серийный номер сертификата в печатной форме в buf; будет записано не более размера символов.
 
@@ -2133,7 +2133,7 @@
   **Форма вызова [`mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L641):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_serial_gets(input_buf input_size input_serial)
+  crypto.certificate\mbedtls\mbedtls_x509_serial_gets(input_buf input_size input_serial)
   ```
 
   <details>
@@ -2153,7 +2153,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1451)
+- [`crypto.certificate\mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1451)
 
   Преобразуйте string сертификата DN `name` в связанный список mbedtls_x509_name (эквивалент mbedtls_asn1_named_data).
 
@@ -2162,7 +2162,7 @@
   **Форма вызова [`mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1451):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_string_to_names(input_head input_name)
+  crypto.certificate\mbedtls\mbedtls_x509_string_to_names(input_head input_name)
   ```
 
   <details>
@@ -2182,7 +2182,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L1488)
+- [`crypto.certificate\mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L1488)
 
   Сравнить пару mbedtls_x509_time.
 
@@ -2192,7 +2192,7 @@
   **Форма вызова [`mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L1488):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_cmp(input_t1 input_t2)
+  crypto.certificate\mbedtls\mbedtls_x509_time_cmp(input_t1 input_t2)
   ```
 
   **Реализация C:** [x509.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1036)
@@ -2205,7 +2205,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L553)
+- [`crypto.certificate\mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L553)
 
   Заполните mbedtls_x509_time предоставленным mbedtls_time_t.
 
@@ -2214,7 +2214,7 @@
   **Форма вызова [`mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L553):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_gmtime(input_tt input_now)
+  crypto.certificate\mbedtls\mbedtls_x509_time_gmtime(input_tt input_now)
   ```
 
   **Реализация C:** [x509.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1053)
@@ -2227,7 +2227,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L1476)
+- [`crypto.certificate\mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L1476)
 
   Сравните данный mbedtls_x509_time с системным временем и определите, произойдет ли это в будущем.
 
@@ -2236,7 +2236,7 @@
   **Форма вызова [`mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L1476):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_is_future(input_from)
+  crypto.certificate\mbedtls\mbedtls_x509_time_is_future(input_from)
   ```
 
   <details>
@@ -2257,7 +2257,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\certificate\mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L1499)
+- [`crypto.certificate\mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L1499)
 
   Сравните данный mbedtls_x509_time с системным временем и определите, осталось ли оно в прошлом.
 
@@ -2266,7 +2266,7 @@
   **Форма вызова [`mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L1499):**
 
   ```lm2
-  crypto\certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
+  crypto.certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
   ```
 
   <a id="worked-capi_101ccdbd31d66311"></a>
@@ -2275,7 +2275,7 @@
   Сохраним ответ `mbedtls_x509_time_is_past` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := crypto\certificate\mbedtls\mbedtls_x509_time_is_past(to)
+  int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)
   if: flag
       matches += 1
   ```

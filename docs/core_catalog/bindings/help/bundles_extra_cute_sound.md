@@ -9,10 +9,10 @@ Inspect a loaded audio source before choosing a processing path.
 
 ```lm2
 MonoSource:
-    const: recording :@audio\cute_sound\cs_audio_source_t
+    const: recording :@audio.cute_sound\cs_audio_source_t
     return: int
     run:
-        channels :int audio\cute_sound\cs_get_channel_count(recording)
+        channels :int audio.cute_sound\cs_get_channel_count(recording)
         return: channels = 1
 ```
 
@@ -58,7 +58,7 @@ const char * cs_error_as_string ( cs_error_t error )
 **Call shape [`cs_error_as_string`](../audio.lm2#L903):**
 
 ```lm2
-audio\cute_sound\cs_error_as_string(input_error)
+audio.cute_sound\cs_error_as_string(input_error)
 ```
 
 **Implementation in header:** [cute_sound.h:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-833) · [LMX adapter: audio.lm2:898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-898)
@@ -86,7 +86,7 @@ void cs_free_audio_source ( cs_audio_source_t * audio )
 **Call shape [`cs_free_audio_source`](../audio.lm2#L1327):**
 
 ```lm2
-audio\cute_sound\cs_free_audio_source(input_audio)
+audio.cute_sound\cs_free_audio_source(input_audio)
 ```
 
 <a id="worked-capi_03bdf989d069450c"></a>
@@ -96,7 +96,7 @@ Release a sound source once when leaving a scene, even if cleanup runs twice.
 
 ```lm2
 if: ownsSource
-    audio\cute_sound\cs_free_audio_source(soundSource)
+    audio.cute_sound\cs_free_audio_source(soundSource)
     ownsSource := 0
 ```
 
@@ -129,7 +129,7 @@ int cs_get_channel_count ( const cs_audio_source_t * audio )
 **Call shape [`cs_get_channel_count`](../audio.lm2#L1306):**
 
 ```lm2
-audio\cute_sound\cs_get_channel_count(input_audio)
+audio.cute_sound\cs_get_channel_count(input_audio)
 ```
 
 **Implementation in header:** [cute_sound.h:1748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1748) · [LMX adapter: audio.lm2:1300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1300)
@@ -233,7 +233,7 @@ int cs_get_sample_count ( const cs_audio_source_t * audio )
 **Call shape [`cs_get_sample_count`](../audio.lm2#L1312):**
 
 ```lm2
-audio\cute_sound\cs_get_sample_count(input_audio)
+audio.cute_sound\cs_get_sample_count(input_audio)
 ```
 
 **Implementation in header:** [cute_sound.h:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1743) · [LMX adapter: audio.lm2:1300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1300)
@@ -263,7 +263,7 @@ int cs_get_sample_rate ( const cs_audio_source_t * audio )
 **Call shape [`cs_get_sample_rate`](../audio.lm2#L1318):**
 
 ```lm2
-audio\cute_sound\cs_get_sample_rate(input_audio)
+audio.cute_sound\cs_get_sample_rate(input_audio)
 ```
 
 **Implementation in header:** [cute_sound.h:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1738) · [LMX adapter: audio.lm2:1300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1300)
@@ -296,7 +296,7 @@ cs_error_t cs_init ( unsigned play_frequency_in_Hz , void * user_allocator_conte
 **Call shape [`cs_init`](../audio.lm2#L1253):**
 
 ```lm2
-audio\cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context)
+audio.cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context)
 ```
 
 <a id="worked-capi_4f9d26ab9acf7975"></a>
@@ -308,9 +308,9 @@ Collect the inputs of `cs_init` in one method description.
 ReadCsInit:
     play_frequency_in_Hz :uint
     user_allocator_context :@
-    return: audio\cute_sound\cs_error_t
+    return: audio.cute_sound\cs_error_t
     run:
-        return: audio\cute_sound\cs_init(play_frequency_in_Hz user_allocator_context)
+        return: audio.cute_sound\cs_init(play_frequency_in_Hz user_allocator_context)
 ```
 
 Calling `run` yields a `cs_error_t` value that another method of the same input type can receive.
@@ -345,7 +345,7 @@ cs_audio_source_t * cs_load_ogg ( const char * path , cs_error_t * err )
 **Call shape [`cs_load_ogg`](../audio.lm2#L1042):**
 
 ```lm2
-audio\cute_sound\cs_load_ogg(input_path input_err)
+audio.cute_sound\cs_load_ogg(input_path input_err)
 ```
 
 <a id="worked-capi_4ad2585d388c7fbc"></a>
@@ -354,7 +354,7 @@ audio\cute_sound\cs_load_ogg(input_path input_err)
 Save the address returned by `cs_load_ogg` and check it before accessing the data.
 
 ```lm2
-address :@audio\cute_sound\cs_audio_source_t audio\cute_sound\cs_load_ogg(path err)
+address :@audio.cute_sound\cs_audio_source_t audio.cute_sound\cs_load_ogg(path err)
 hasAddress :int (address != 0)
 ```
 
@@ -390,7 +390,7 @@ cs_audio_source_t * cs_load_ogg_rw ( SDL_RWops * rw , cs_error_t * err )
 **Call shape [`cs_load_ogg_rw`](../audio.lm2#L1193):**
 
 ```lm2
-audio\cute_sound\cs_load_ogg_rw(input_rw input_err)
+audio.cute_sound\cs_load_ogg_rw(input_rw input_err)
 ```
 
 **Implementation in header:** [cute_sound.h:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1884) · [LMX adapter: audio.lm2:1185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1185)
@@ -423,7 +423,7 @@ cs_audio_source_t * cs_load_wav ( const char * path , cs_error_t * err )
 **Call shape [`cs_load_wav`](../audio.lm2#L1049):**
 
 ```lm2
-audio\cute_sound\cs_load_wav(input_path input_err)
+audio.cute_sound\cs_load_wav(input_path input_err)
 ```
 
 <details>
@@ -471,7 +471,7 @@ cs_audio_source_t * cs_load_wav_rw ( SDL_RWops * context , cs_error_t * err )
 **Call shape [`cs_load_wav_rw`](../audio.lm2#L1181):**
 
 ```lm2
-audio\cute_sound\cs_load_wav_rw(input_context input_err)
+audio.cute_sound\cs_load_wav_rw(input_context input_err)
 ```
 
 **Implementation in header:** [cute_sound.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1783) · [LMX adapter: audio.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1173)
@@ -500,7 +500,7 @@ void cs_music_crossfade ( cs_audio_source_t * audio , float cross_fade_time )
 **Call shape [`cs_music_crossfade`](../audio.lm2#L1218):**
 
 ```lm2
-audio\cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
+audio.cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
 ```
 
 **Implementation in header:** [cute_sound.h:2170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2170) · [LMX adapter: audio.lm2:1211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1211)
@@ -575,7 +575,7 @@ void cs_music_play ( cs_audio_source_t * audio , float fade_in_time )
 **Call shape [`cs_music_play`](../audio.lm2#L1228):**
 
 ```lm2
-audio\cute_sound\cs_music_play(input_audio input_fade_in_time)
+audio.cute_sound\cs_music_play(input_audio input_fade_in_time)
 ```
 
 **Implementation in header:** [cute_sound.h:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1965) · [LMX adapter: audio.lm2:1222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1222)
@@ -625,7 +625,7 @@ void cs_music_set_loop ( bool true_to_loop )
 **Call shape [`cs_music_set_loop`](../audio.lm2#L1270):**
 
 ```lm2
-audio\cute_sound\cs_music_set_loop(input_true_to_loop)
+audio.cute_sound\cs_music_set_loop(input_true_to_loop)
 ```
 
 **Implementation in header:** [cute_sound.h:2068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2068) · [LMX adapter: audio.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1266)
@@ -653,7 +653,7 @@ void cs_music_set_pitch ( float pitch )
 **Call shape [`cs_music_set_pitch`](../audio.lm2#L1011):**
 
 ```lm2
-audio\cute_sound\cs_music_set_pitch(input_pitch)
+audio.cute_sound\cs_music_set_pitch(input_pitch)
 ```
 
 **Implementation in header:** [cute_sound.h:2061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2061) · [LMX adapter: audio.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1007)
@@ -683,7 +683,7 @@ cs_error_t cs_music_set_time ( double time_in_seconds )
 **Call shape [`cs_music_set_time`](../audio.lm2#L977):**
 
 ```lm2
-audio\cute_sound\cs_music_set_time(input_time_in_seconds)
+audio.cute_sound\cs_music_set_time(input_time_in_seconds)
 ```
 
 **Implementation in header:** [cute_sound.h:2247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2247) · [LMX adapter: audio.lm2:972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-972)
@@ -711,7 +711,7 @@ void cs_music_set_volume ( float volume_0_to_1 )
 **Call shape [`cs_music_set_volume`](../audio.lm2#L1019):**
 
 ```lm2
-audio\cute_sound\cs_music_set_volume(input_volume_0_to_1)
+audio.cute_sound\cs_music_set_volume(input_volume_0_to_1)
 ```
 
 **Implementation in header:** [cute_sound.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2053) · [LMX adapter: audio.lm2:1015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1015)
@@ -739,7 +739,7 @@ void cs_music_stop ( float fade_out_time )
 **Call shape [`cs_music_stop`](../audio.lm2#L995):**
 
 ```lm2
-audio\cute_sound\cs_music_stop(input_fade_out_time)
+audio.cute_sound\cs_music_stop(input_fade_out_time)
 ```
 
 **Implementation in header:** [cute_sound.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1985) · [LMX adapter: audio.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-991)
@@ -769,7 +769,7 @@ void cs_music_switch_to ( cs_audio_source_t * audio , float fade_out_time , floa
 **Call shape [`cs_music_switch_to`](../audio.lm2#L1240):**
 
 ```lm2
-audio\cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_in_time)
+audio.cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_in_time)
 ```
 
 **Implementation in header:** [cute_sound.h:2093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2093) · [LMX adapter: audio.lm2:1233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1233)
@@ -800,7 +800,7 @@ void cs_on_music_finished_callback ( void ( * on_finish ) ( void * ) , void * ud
 **Call shape [`cs_on_music_finished_callback`](../audio.lm2#L1084):**
 
 ```lm2
-audio\cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
+audio.cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
 ```
 
 **Implementation in header:** [cute_sound.h:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2289) · [LMX adapter: audio.lm2:1076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1076)
@@ -831,7 +831,7 @@ void cs_on_sound_finished_callback ( void ( * on_finish ) ( cs_playing_sound_t ,
 **Call shape [`cs_on_sound_finished_callback`](../audio.lm2#L1098):**
 
 ```lm2
-audio\cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
+audio.cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
 ```
 
 **Implementation in header:** [cute_sound.h:2283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2283) · [LMX adapter: audio.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1089)
@@ -862,7 +862,7 @@ cs_playing_sound_t cs_play_sound ( cs_audio_source_t * audio , cs_sound_params_t
 **Call shape [`cs_play_sound`](../audio.lm2#L1206):**
 
 ```lm2
-audio\cute_sound\cs_play_sound(input_audio input_params)
+audio.cute_sound\cs_play_sound(input_audio input_params)
 ```
 
 **Implementation in header:** [cute_sound.h:2276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2276) · [LMX adapter: audio.lm2:1198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1198)
@@ -896,7 +896,7 @@ cs_audio_source_t * cs_read_mem_ogg ( const void * memory , size_t size , cs_err
 **Call shape [`cs_read_mem_ogg`](../audio.lm2#L1064):**
 
 ```lm2
-audio\cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
+audio.cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
 ```
 
 **Implementation in header:** [cute_sound.h:1799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1799) · [LMX adapter: audio.lm2:1054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1054)
@@ -928,7 +928,7 @@ cs_audio_source_t * cs_read_mem_wav ( const void * memory , size_t size , cs_err
 **Call shape [`cs_read_mem_wav`](../audio.lm2#L1071):**
 
 ```lm2
-audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
+audio.cute_sound\cs_read_mem_wav(input_memory input_size input_err)
 ```
 
 **Implementation in header:** [cute_sound.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1592) · [LMX adapter: audio.lm2:1054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1054)
@@ -951,13 +951,13 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsCuteSoundWav:
     return: int
     run:
-        error :audio\cute_sound\cs_error_t
-        source :@audio\cute_sound\cs_audio_source_t audio\cute_sound\cs_read_mem_wav(@(SystemsFixtures\wav[0]) length(SystemsFixtures\wav) @error)
+        error :audio.cute_sound\cs_error_t
+        source :@audio.cute_sound\cs_audio_source_t audio.cute_sound\cs_read_mem_wav(@(SystemsFixtures\wav[0]) length(SystemsFixtures\wav) @error)
         Standard\assert(source != 0 && error = CuteSoundNative\CUTE_SOUND_ERROR_NONE())
-        Standard\assert(audio\cute_sound\cs_get_sample_rate(source) = 8000 && audio\cute_sound\cs_get_channel_count(source) = 1)
-        Standard\assert(audio\cute_sound\cs_get_sample_count(source) = 4)
-        audio\cute_sound\cs_free_audio_source(source)
-        Standard\assert(audio\cute_sound\cs_read_mem_wav(@(SystemsFixtures\wav[0]) 8 @error) = 0)
+        Standard\assert(audio.cute_sound\cs_get_sample_rate(source) = 8000 && audio.cute_sound\cs_get_channel_count(source) = 1)
+        Standard\assert(audio.cute_sound\cs_get_sample_count(source) = 4)
+        audio.cute_sound\cs_free_audio_source(source)
+        Standard\assert(audio.cute_sound\cs_read_mem_wav(@(SystemsFixtures\wav[0]) 8 @error) = 0)
         Standard\assert(error = CuteSoundNative\CUTE_SOUND_ERROR_THE_FILE_IS_NOT_A_WAV_FILE())
         Standard\puts("cute_sound source: 8000 Hz, mono, 4 samples")
         return: 0
@@ -986,7 +986,7 @@ void cs_set_context_ptr ( void * ctx )
 **Call shape [`cs_set_context_ptr`](../audio.lm2#L1287):**
 
 ```lm2
-audio\cute_sound\cs_set_context_ptr(input_ctx)
+audio.cute_sound\cs_set_context_ptr(input_ctx)
 ```
 
 **Implementation in header:** [cute_sound.h:1511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1511) · [LMX adapter: audio.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1283)
@@ -1014,7 +1014,7 @@ void cs_set_global_context ( void * context )
 **Call shape [`cs_set_global_context`](../audio.lm2#L1279):**
 
 ```lm2
-audio\cute_sound\cs_set_global_context(input_context)
+audio.cute_sound\cs_set_global_context(input_context)
 ```
 
 **Implementation in header:** [cute_sound.h:2423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2423) · [LMX adapter: audio.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1275)
@@ -1042,7 +1042,7 @@ void cs_set_global_pan ( float pan_0_to_1 )
 **Call shape [`cs_set_global_pan`](../audio.lm2#L1003):**
 
 ```lm2
-audio\cute_sound\cs_set_global_pan(input_pan_0_to_1)
+audio.cute_sound\cs_set_global_pan(input_pan_0_to_1)
 ```
 
 <a id="worked-capi_b76b4c8473298edc"></a>
@@ -1052,7 +1052,7 @@ Place the sound at the centre of the stereo field.
 
 ```lm2
 float: left := 0.0, right := 1.0
-audio\cute_sound\cs_set_global_pan((left + right) / 2.0)
+audio.cute_sound\cs_set_global_pan((left + right) / 2.0)
 ```
 
 Position 0.5 is halfway between the two extremes.
@@ -1082,7 +1082,7 @@ void cs_set_global_pause ( bool true_for_paused )
 **Call shape [`cs_set_global_pause`](../audio.lm2#L1262):**
 
 ```lm2
-audio\cute_sound\cs_set_global_pause(input_true_for_paused)
+audio.cute_sound\cs_set_global_pause(input_true_for_paused)
 ```
 
 **Implementation in header:** [cute_sound.h:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1167) · [LMX adapter: audio.lm2:1258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1258)
@@ -1110,7 +1110,7 @@ void cs_set_global_user_allocator_context ( void * user_allocator_context )
 **Call shape [`cs_set_global_user_allocator_context`](../audio.lm2#L1295):**
 
 ```lm2
-audio\cute_sound\cs_set_global_user_allocator_context(input_user_allocator_context)
+audio.cute_sound\cs_set_global_user_allocator_context(input_user_allocator_context)
 ```
 
 **Implementation in header:** [cute_sound.h:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2433) · [LMX adapter: audio.lm2:1291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1291)
@@ -1138,7 +1138,7 @@ void cs_set_global_volume ( float volume_0_to_1 )
 **Call shape [`cs_set_global_volume`](../audio.lm2#L1024):**
 
 ```lm2
-audio\cute_sound\cs_set_global_volume(input_volume_0_to_1)
+audio.cute_sound\cs_set_global_volume(input_volume_0_to_1)
 ```
 
 **Implementation in header:** [cute_sound.h:1154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1154) · [LMX adapter: audio.lm2:1015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1015)
@@ -1166,7 +1166,7 @@ void cs_set_playing_sounds_volume ( float volume_0_to_1 )
 **Call shape [`cs_set_playing_sounds_volume`](../audio.lm2#L1029):**
 
 ```lm2
-audio\cute_sound\cs_set_playing_sounds_volume(input_volume_0_to_1)
+audio.cute_sound\cs_set_playing_sounds_volume(input_volume_0_to_1)
 ```
 
 **Implementation in header:** [cute_sound.h:2400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2400) · [LMX adapter: audio.lm2:1015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1015)
@@ -1218,7 +1218,7 @@ bool cs_sound_get_is_looped ( cs_playing_sound_t sound )
 **Call shape [`cs_sound_get_is_looped`](../audio.lm2#L946):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_is_looped(input_sound)
+audio.cute_sound\cs_sound_get_is_looped(input_sound)
 ```
 
 **Implementation in header:** [cute_sound.h:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2309) · [LMX adapter: audio.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-940)
@@ -1248,7 +1248,7 @@ bool cs_sound_get_is_paused ( cs_playing_sound_t sound )
 **Call shape [`cs_sound_get_is_paused`](../audio.lm2#L952):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_is_paused(input_sound)
+audio.cute_sound\cs_sound_get_is_paused(input_sound)
 ```
 
 **Implementation in header:** [cute_sound.h:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2302) · [LMX adapter: audio.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-940)
@@ -1278,7 +1278,7 @@ float cs_sound_get_pan ( cs_playing_sound_t sound )
 **Call shape [`cs_sound_get_pan`](../audio.lm2#L924):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_pan(input_sound)
+audio.cute_sound\cs_sound_get_pan(input_sound)
 ```
 
 <a id="worked-capi_2f4fc24a5d806b69"></a>
@@ -1288,7 +1288,7 @@ Measure how far the result of `cs_sound_get_pan` lies from `reference`.
 
 ```lm2
 float:
-    observed := audio\cute_sound\cs_sound_get_pan(sound)
+    observed := audio.cute_sound\cs_sound_get_pan(sound)
     difference := observed - reference
 ```
 
@@ -1321,7 +1321,7 @@ float cs_sound_get_pitch ( cs_playing_sound_t sound )
 **Call shape [`cs_sound_get_pitch`](../audio.lm2#L930):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_pitch(input_sound)
+audio.cute_sound\cs_sound_get_pitch(input_sound)
 ```
 
 <a id="worked-capi_36985fb4bc066506"></a>
@@ -1331,7 +1331,7 @@ Measure how far the result of `cs_sound_get_pitch` lies from `reference`.
 
 ```lm2
 float:
-    observed := audio\cute_sound\cs_sound_get_pitch(sound)
+    observed := audio.cute_sound\cs_sound_get_pitch(sound)
     difference := observed - reference
 ```
 
@@ -1364,7 +1364,7 @@ double cs_sound_get_time ( cs_playing_sound_t sound )
 **Call shape [`cs_sound_get_time`](../audio.lm2#L914):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_time(input_sound)
+audio.cute_sound\cs_sound_get_time(input_sound)
 ```
 
 **Implementation in header:** [cute_sound.h:2337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2337) · [LMX adapter: audio.lm2:908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-908)
@@ -1394,7 +1394,7 @@ float cs_sound_get_volume ( cs_playing_sound_t sound )
 **Call shape [`cs_sound_get_volume`](../audio.lm2#L936):**
 
 ```lm2
-audio\cute_sound\cs_sound_get_volume(input_sound)
+audio.cute_sound\cs_sound_get_volume(input_sound)
 ```
 
 **Implementation in header:** [cute_sound.h:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2316) · [LMX adapter: audio.lm2:918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-918)
@@ -1424,7 +1424,7 @@ bool cs_sound_is_active ( cs_playing_sound_t sound )
 **Call shape [`cs_sound_is_active`](../audio.lm2#L958):**
 
 ```lm2
-audio\cute_sound\cs_sound_is_active(input_sound)
+audio.cute_sound\cs_sound_is_active(input_sound)
 ```
 
 **Implementation in header:** [cute_sound.h:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2295) · [LMX adapter: audio.lm2:940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-940)
@@ -1477,7 +1477,7 @@ void cs_sound_set_is_looped ( cs_playing_sound_t sound , bool true_for_looped )
 **Call shape [`cs_sound_set_is_looped`](../audio.lm2#L1157):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
+audio.cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
 ```
 
 **Implementation in header:** [cute_sound.h:2351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2351) · [LMX adapter: audio.lm2:1150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1150)
@@ -1506,7 +1506,7 @@ void cs_sound_set_is_paused ( cs_playing_sound_t sound , bool true_for_paused )
 **Call shape [`cs_sound_set_is_paused`](../audio.lm2#L1168):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
+audio.cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
 ```
 
 **Implementation in header:** [cute_sound.h:2344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2344) · [LMX adapter: audio.lm2:1161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1161)
@@ -1535,7 +1535,7 @@ void cs_sound_set_pan ( cs_playing_sound_t sound , float pan_0_to_1 )
 **Call shape [`cs_sound_set_pan`](../audio.lm2#L1123):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_pan(input_sound input_pan_0_to_1)
+audio.cute_sound\cs_sound_set_pan(input_sound input_pan_0_to_1)
 ```
 
 **Implementation in header:** [cute_sound.h:2373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2373) · [LMX adapter: audio.lm2:1116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1116)
@@ -1564,7 +1564,7 @@ void cs_sound_set_pitch ( cs_playing_sound_t sound , float pitch )
 **Call shape [`cs_sound_set_pitch`](../audio.lm2#L1134):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_pitch(input_sound input_pitch)
+audio.cute_sound\cs_sound_set_pitch(input_sound input_pitch)
 ```
 
 **Implementation in header:** [cute_sound.h:2366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2366) · [LMX adapter: audio.lm2:1127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1127)
@@ -1595,7 +1595,7 @@ cs_error_t cs_sound_set_time ( cs_playing_sound_t sound , double time_in_seconds
 **Call shape [`cs_sound_set_time`](../audio.lm2#L1111):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
+audio.cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
 ```
 
 **Implementation in header:** [cute_sound.h:2383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2383) · [LMX adapter: audio.lm2:1103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1103)
@@ -1624,7 +1624,7 @@ void cs_sound_set_volume ( cs_playing_sound_t sound , float volume_0_to_1 )
 **Call shape [`cs_sound_set_volume`](../audio.lm2#L1145):**
 
 ```lm2
-audio\cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
+audio.cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
 ```
 
 **Implementation in header:** [cute_sound.h:2358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2358) · [LMX adapter: audio.lm2:1138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1138)
@@ -1652,7 +1652,7 @@ void cs_sound_stop ( cs_playing_sound_t sound )
 **Call shape [`cs_sound_stop`](../audio.lm2#L967):**
 
 ```lm2
-audio\cute_sound\cs_sound_stop(input_sound)
+audio.cute_sound\cs_sound_stop(input_sound)
 ```
 
 **Implementation in header:** [cute_sound.h:2393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2393) · [LMX adapter: audio.lm2:962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-962)
@@ -1704,7 +1704,7 @@ void cs_update ( float dt )
 **Call shape [`cs_update`](../audio.lm2#L987):**
 
 ```lm2
-audio\cute_sound\cs_update(input_dt)
+audio.cute_sound\cs_update(input_dt)
 ```
 
 **Implementation in header:** [cute_sound.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1070) · [LMX adapter: audio.lm2:982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-982)

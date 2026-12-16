@@ -28,12 +28,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 | `level`, `logLevel`, `pFormat`, `pMessage`, `args`, `varargs` | Message level, text/format and formatting arguments. |
 | `error`, `result`, `pMajor`, `pMinor`, `pRevision` | Code to describe, or destinations for version components. |
 
-- [`audio\cs_error_as_string`](../../docs/core_catalog/bindings/audio.lm2#L903)
+- [`audio.cs_error_as_string`](../../docs/core_catalog/bindings/audio.lm2#L903)
 
   **Call shape [`cs_error_as_string`](../../docs/core_catalog/bindings/audio.lm2#L903):**
 
   ```lm2
-  audio\cute_sound\cs_error_as_string(input_error)
+  audio.cute_sound\cs_error_as_string(input_error)
   ```
 
   **Implementation in header:** [cute_sound.h:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-833) · [LMX adapter: audio.lm2:898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-898)
@@ -46,12 +46,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_log_callback_init`](../../docs/core_catalog/bindings/audio.lm2#L40623)
+- [`audio.ma_log_callback_init`](../../docs/core_catalog/bindings/audio.lm2#L40623)
 
   **Call shape [`ma_log_callback_init`](../../docs/core_catalog/bindings/audio.lm2#L40623):**
 
   ```lm2
-  audio\miniaudio\ma_log_callback_init(input_onLog input_pUserData)
+  audio.miniaudio\ma_log_callback_init(input_onLog input_pUserData)
   ```
 
   **Implementation in header:** [miniaudio.h:13656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13656) · [LMX adapter: audio.lm2:40616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40616)
@@ -64,12 +64,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_log_init`](../../docs/core_catalog/bindings/audio.lm2#L41360)
+- [`audio.ma_log_init`](../../docs/core_catalog/bindings/audio.lm2#L41360)
 
   **Call shape [`ma_log_init`](../../docs/core_catalog/bindings/audio.lm2#L41360):**
 
   ```lm2
-  audio\miniaudio\ma_log_init(input_pAllocationCallbacks input_pLog)
+  audio.miniaudio\ma_log_init(input_pAllocationCallbacks input_pLog)
   ```
 
   **Implementation in header:** [miniaudio.h:13668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13668) · [LMX adapter: audio.lm2:41351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41351)
@@ -82,14 +82,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_log_level_to_string`](../../docs/core_catalog/bindings/audio.lm2#L39786)
+- [`audio.ma_log_level_to_string`](../../docs/core_catalog/bindings/audio.lm2#L39786)
 
   Converts a log level to a string.
 
   **Call shape [`ma_log_level_to_string`](../../docs/core_catalog/bindings/audio.lm2#L39786):**
 
   ```lm2
-  audio\miniaudio\ma_log_level_to_string(input_logLevel)
+  audio.miniaudio\ma_log_level_to_string(input_logLevel)
   ```
 
   **Implementation in header:** [miniaudio.h:13615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13615) · [LMX adapter: audio.lm2:39780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39780)
@@ -102,12 +102,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_log_post`](../../docs/core_catalog/bindings/audio.lm2#L45961)
+- [`audio.ma_log_post`](../../docs/core_catalog/bindings/audio.lm2#L45961)
 
   **Call shape [`ma_log_post`](../../docs/core_catalog/bindings/audio.lm2#L45961):**
 
   ```lm2
-  audio\miniaudio\ma_log_post(input_pLog input_level input_pMessage)
+  audio.miniaudio\ma_log_post(input_pLog input_level input_pMessage)
   ```
 
   **Implementation in header:** [miniaudio.h:13777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13777) · [LMX adapter: audio.lm2:45950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45950)
@@ -120,7 +120,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_log_postf`](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_eacdc321e51c8240)
+- [`audio.ma_log_postf`](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_eacdc321e51c8240)
 
   **Call form `ma_log_postf`:** variadic arguments require a finite typed specialization
 
@@ -134,12 +134,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_log_postv`](../../docs/core_catalog/bindings/audio.lm2#L45979)
+- [`audio.ma_log_postv`](../../docs/core_catalog/bindings/audio.lm2#L45979)
 
   **Call shape [`ma_log_postv`](../../docs/core_catalog/bindings/audio.lm2#L45979):**
 
   ```lm2
-  audio\miniaudio\ma_log_postv(input_pLog input_level input_pFormat input_args)
+  audio.miniaudio\ma_log_postv(input_pLog input_level input_pFormat input_args)
   ```
 
   **Implementation in header:** [miniaudio.h:13843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13843) · [LMX adapter: audio.lm2:45966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45966)
@@ -152,12 +152,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_log_register_callback`](../../docs/core_catalog/bindings/audio.lm2#L45937)
+- [`audio.ma_log_register_callback`](../../docs/core_catalog/bindings/audio.lm2#L45937)
 
   **Call shape [`ma_log_register_callback`](../../docs/core_catalog/bindings/audio.lm2#L45937):**
 
   ```lm2
-  audio\miniaudio\ma_log_register_callback(input_pLog input_callback)
+  audio.miniaudio\ma_log_register_callback(input_pLog input_callback)
   ```
 
   **Implementation in header:** [miniaudio.h:13726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13726) · [LMX adapter: audio.lm2:45928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45928)
@@ -170,12 +170,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_log_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51351)
+- [`audio.ma_log_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51351)
 
   **Call shape [`ma_log_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51351):**
 
   ```lm2
-  audio\miniaudio\ma_log_uninit(input_pLog)
+  audio.miniaudio\ma_log_uninit(input_pLog)
   ```
 
   **Implementation in header:** [miniaudio.h:13697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13697) · [LMX adapter: audio.lm2:51346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51346)
@@ -188,12 +188,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_log_unregister_callback`](../../docs/core_catalog/bindings/audio.lm2#L45945)
+- [`audio.ma_log_unregister_callback`](../../docs/core_catalog/bindings/audio.lm2#L45945)
 
   **Call shape [`ma_log_unregister_callback`](../../docs/core_catalog/bindings/audio.lm2#L45945):**
 
   ```lm2
-  audio\miniaudio\ma_log_unregister_callback(input_pLog input_callback)
+  audio.miniaudio\ma_log_unregister_callback(input_pLog input_callback)
   ```
 
   **Implementation in header:** [miniaudio.h:13748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-13748) · [LMX adapter: audio.lm2:45928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45928)
@@ -206,14 +206,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_result_description`](../../docs/core_catalog/bindings/audio.lm2#L39675)
+- [`audio.ma_result_description`](../../docs/core_catalog/bindings/audio.lm2#L39675)
 
   Retrieves a human readable description of the given result code.
 
   **Call shape [`ma_result_description`](../../docs/core_catalog/bindings/audio.lm2#L39675):**
 
   ```lm2
-  audio\miniaudio\ma_result_description(input_result)
+  audio.miniaudio\ma_result_description(input_result)
   ```
 
   **Implementation in header:** [miniaudio.h:59125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59125) · [LMX adapter: audio.lm2:39669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39669)
@@ -226,14 +226,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_version`](../../docs/core_catalog/bindings/audio.lm2#L51821)
+- [`audio.ma_version`](../../docs/core_catalog/bindings/audio.lm2#L51821)
 
   Retrieves the version of miniaudio as separated integers. Each component can be NULL if it's not required.
 
   **Call shape [`ma_version`](../../docs/core_catalog/bindings/audio.lm2#L51821):**
 
   ```lm2
-  audio\miniaudio\ma_version(input_pMajor input_pMinor input_pRevision)
+  audio.miniaudio\ma_version(input_pMajor input_pMinor input_pRevision)
   ```
 
   **Implementation in header:** [miniaudio.h:12326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-12326) · [LMX adapter: audio.lm2:51814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51814)
@@ -246,14 +246,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_version_string`](../../docs/core_catalog/bindings/audio.lm2#L49632)
+- [`audio.ma_version_string`](../../docs/core_catalog/bindings/audio.lm2#L49632)
 
   Retrieves the version of miniaudio as a string which can be useful for logging purposes.
 
   **Call shape [`ma_version_string`](../../docs/core_catalog/bindings/audio.lm2#L49632):**
 
   ```lm2
-  audio\miniaudio\ma_version_string()
+  audio.miniaudio\ma_version_string()
   ```
 
   <a id="worked-capi_a73a7c7974198302"></a>
@@ -265,7 +265,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
   VersionLabel:
       return: const: @char
       run:
-          return: audio\miniaudio\ma_version_string()
+          return: audio.miniaudio\ma_version_string()
   ```
 
   With miniaudio 0.11.26 the result is the string 0.11.26. Display it directly.
@@ -288,14 +288,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 | `play_frequency_in_Hz` | Playback sample rate in Hz when initializing cute_sound. |
 | `user_allocator_context` | User data passed to cute_sound allocation functions. |
 
-- [`audio\cs_init`](../../docs/core_catalog/bindings/audio.lm2#L1253)
+- [`audio.cs_init`](../../docs/core_catalog/bindings/audio.lm2#L1253)
 
   play_frequency_in_Hz depends on your audio files, 44100 is typical.
 
   **Call shape [`cs_init`](../../docs/core_catalog/bindings/audio.lm2#L1253):**
 
   ```lm2
-  audio\cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context)
+  audio.cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context)
   ```
 
   <a id="worked-capi_4f9d26ab9acf7975"></a>
@@ -307,9 +307,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
   ReadCsInit:
       play_frequency_in_Hz :uint
       user_allocator_context :@
-      return: audio\cute_sound\cs_error_t
+      return: audio.cute_sound\cs_error_t
       run:
-          return: audio\cute_sound\cs_init(play_frequency_in_Hz user_allocator_context)
+          return: audio.cute_sound\cs_init(play_frequency_in_Hz user_allocator_context)
   ```
 
   Calling `run` yields a `cs_error_t` value that another method of the same input type can receive.
@@ -324,7 +324,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_shutdown`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_fb6989d73ee1817e)
+- [`audio.cs_shutdown`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_fb6989d73ee1817e)
 
   **Call form `cs_shutdown`:** C99 f() does not establish the argument contract
 
@@ -347,14 +347,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 | `initialValue` | Initial semaphore count. |
 | `on_finish`, `udata` | Sound-completion callback and its user data. |
 
-- [`audio\cs_on_music_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1084)
+- [`audio.cs_on_music_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1084)
 
   Setup a callback for whenever the current song finishes playing. This will get called from the mixer thread, which means you'll need to deal with a multithreaded callback if you've spawned a separate mixing thread.
 
   **Call shape [`cs_on_music_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1084):**
 
   ```lm2
-  audio\cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
+  audio.cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
   ```
 
   **Implementation in header:** [cute_sound.h:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2289) · [LMX adapter: audio.lm2:1076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1076)
@@ -367,14 +367,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_on_sound_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1098)
+- [`audio.cs_on_sound_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1098)
 
   Setup a callback for whenever a sound finishes playing. This will get called from the mixer thread, which means you'll need to deal with a multithreaded callback if you've spawned a separate mixing thread.
 
   **Call shape [`cs_on_sound_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1098):**
 
   ```lm2
-  audio\cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
+  audio.cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
   ```
 
   **Implementation in header:** [cute_sound.h:2283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2283) · [LMX adapter: audio.lm2:1089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1089)
@@ -387,7 +387,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_event_init`](../../docs/core_catalog/bindings/audio.lm2#L51261)
+- [`audio.ma_event_init`](../../docs/core_catalog/bindings/audio.lm2#L51261)
 
   Initializes an auto-reset event.
 
@@ -414,7 +414,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
   **Call shape [`ma_event_init`](../../docs/core_catalog/bindings/audio.lm2#L51261):**
 
   ```lm2
-  audio\miniaudio\ma_event_init(input_pEvent)
+  audio.miniaudio\ma_event_init(input_pEvent)
   ```
 
   <a id="worked-capi_e02146d541f2a062"></a>
@@ -424,10 +424,10 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   ```lm2
   PrepareWakeup:
-      event :@audio\miniaudio\ma_event
-      return: audio\miniaudio\ma_result
+      event :@audio.miniaudio\ma_event
+      return: audio.miniaudio\ma_result
       run:
-          return: audio\miniaudio\ma_event_init(event)
+          return: audio.miniaudio\ma_event_init(event)
   ```
 
   On status 0 the event is ready. Once all threads are finished, release it with ma_event_uninit.
@@ -442,7 +442,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L51267)
+- [`audio.ma_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L51267)
 
   Signals the specified auto-reset event.
 
@@ -469,7 +469,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
   **Call shape [`ma_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L51267):**
 
   ```lm2
-  audio\miniaudio\ma_event_signal(input_pEvent)
+  audio.miniaudio\ma_event_signal(input_pEvent)
   ```
 
   **Implementation in header:** [miniaudio.h:18304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18304) · [LMX adapter: audio.lm2:51254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51254)
@@ -482,14 +482,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51282)
+- [`audio.ma_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51282)
 
   Uninitializes an auto-reset event.
 
   **Call shape [`ma_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51282):**
 
   ```lm2
-  audio\miniaudio\ma_event_uninit(input_pEvent)
+  audio.miniaudio\ma_event_uninit(input_pEvent)
   ```
 
   **Implementation in header:** [miniaudio.h:18265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18265) · [LMX adapter: audio.lm2:51277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51277)
@@ -502,7 +502,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L51273)
+- [`audio.ma_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L51273)
 
   Waits for the specified auto-reset event to become signalled.
 
@@ -529,7 +529,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
   **Call shape [`ma_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L51273):**
 
   ```lm2
-  audio\miniaudio\ma_event_wait(input_pEvent)
+  audio.miniaudio\ma_event_wait(input_pEvent)
   ```
 
   **Implementation in header:** [miniaudio.h:18290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18290) · [LMX adapter: audio.lm2:51254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51254)
@@ -542,14 +542,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_fence_acquire`](../../docs/core_catalog/bindings/audio.lm2#L51293)
+- [`audio.ma_fence_acquire`](../../docs/core_catalog/bindings/audio.lm2#L51293)
 
   Increment counter.
 
   **Call shape [`ma_fence_acquire`](../../docs/core_catalog/bindings/audio.lm2#L51293):**
 
   ```lm2
-  audio\miniaudio\ma_fence_acquire(input_pFence)
+  audio.miniaudio\ma_fence_acquire(input_pFence)
   ```
 
   **Implementation in header:** [miniaudio.h:18423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18423) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51287)
@@ -562,12 +562,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_fence_init`](../../docs/core_catalog/bindings/audio.lm2#L51299)
+- [`audio.ma_fence_init`](../../docs/core_catalog/bindings/audio.lm2#L51299)
 
   **Call shape [`ma_fence_init`](../../docs/core_catalog/bindings/audio.lm2#L51299):**
 
   ```lm2
-  audio\miniaudio\ma_fence_init(input_pFence)
+  audio.miniaudio\ma_fence_init(input_pFence)
   ```
 
   **Implementation in header:** [miniaudio.h:18385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18385) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51287)
@@ -580,14 +580,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_fence_release`](../../docs/core_catalog/bindings/audio.lm2#L51305)
+- [`audio.ma_fence_release`](../../docs/core_catalog/bindings/audio.lm2#L51305)
 
   Decrement counter.
 
   **Call shape [`ma_fence_release`](../../docs/core_catalog/bindings/audio.lm2#L51305):**
 
   ```lm2
-  audio\miniaudio\ma_fence_release(input_pFence)
+  audio.miniaudio\ma_fence_release(input_pFence)
   ```
 
   **Implementation in header:** [miniaudio.h:18453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18453) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51287)
@@ -600,12 +600,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_fence_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51319)
+- [`audio.ma_fence_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51319)
 
   **Call shape [`ma_fence_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51319):**
 
   ```lm2
-  audio\miniaudio\ma_fence_uninit(input_pFence)
+  audio.miniaudio\ma_fence_uninit(input_pFence)
   ```
 
   **Implementation in header:** [miniaudio.h:18408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18408) · [LMX adapter: audio.lm2:51315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51315)
@@ -618,14 +618,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_fence_wait`](../../docs/core_catalog/bindings/audio.lm2#L51311)
+- [`audio.ma_fence_wait`](../../docs/core_catalog/bindings/audio.lm2#L51311)
 
   Wait for counter to reach 0.
 
   **Call shape [`ma_fence_wait`](../../docs/core_catalog/bindings/audio.lm2#L51311):**
 
   ```lm2
-  audio\miniaudio\ma_fence_wait(input_pFence)
+  audio.miniaudio\ma_fence_wait(input_pFence)
   ```
 
   **Implementation in header:** [miniaudio.h:18490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18490) · [LMX adapter: audio.lm2:51287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51287)
@@ -638,14 +638,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_mutex_init`](../../docs/core_catalog/bindings/audio.lm2#L51395)
+- [`audio.ma_mutex_init`](../../docs/core_catalog/bindings/audio.lm2#L51395)
 
   Creates a mutex.
 
   **Call shape [`ma_mutex_init`](../../docs/core_catalog/bindings/audio.lm2#L51395):**
 
   ```lm2
-  audio\miniaudio\ma_mutex_init(input_pMutex)
+  audio.miniaudio\ma_mutex_init(input_pMutex)
   ```
 
   <details>
@@ -665,14 +665,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_mutex_lock`](../../docs/core_catalog/bindings/audio.lm2#L51404)
+- [`audio.ma_mutex_lock`](../../docs/core_catalog/bindings/audio.lm2#L51404)
 
   Locks a mutex with an infinite timeout.
 
   **Call shape [`ma_mutex_lock`](../../docs/core_catalog/bindings/audio.lm2#L51404):**
 
   ```lm2
-  audio\miniaudio\ma_mutex_lock(input_pMutex)
+  audio.miniaudio\ma_mutex_lock(input_pMutex)
   ```
 
   **Implementation in header:** [miniaudio.h:18194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18194) · [LMX adapter: audio.lm2:51399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51399)
@@ -685,14 +685,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_mutex_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51410)
+- [`audio.ma_mutex_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51410)
 
   Deletes a mutex.
 
   **Call shape [`ma_mutex_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51410):**
 
   ```lm2
-  audio\miniaudio\ma_mutex_uninit(input_pMutex)
+  audio.miniaudio\ma_mutex_uninit(input_pMutex)
   ```
 
   **Implementation in header:** [miniaudio.h:18181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18181) · [LMX adapter: audio.lm2:51399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51399)
@@ -705,14 +705,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_mutex_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51416)
+- [`audio.ma_mutex_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51416)
 
   Unlocks a mutex.
 
   **Call shape [`ma_mutex_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51416):**
 
   ```lm2
-  audio\miniaudio\ma_mutex_unlock(input_pMutex)
+  audio.miniaudio\ma_mutex_unlock(input_pMutex)
   ```
 
   **Implementation in header:** [miniaudio.h:18208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18208) · [LMX adapter: audio.lm2:51399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51399)
@@ -725,12 +725,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_semaphore_init`](../../docs/core_catalog/bindings/audio.lm2#L40005)
+- [`audio.ma_semaphore_init`](../../docs/core_catalog/bindings/audio.lm2#L40005)
 
   **Call shape [`ma_semaphore_init`](../../docs/core_catalog/bindings/audio.lm2#L40005):**
 
   ```lm2
-  audio\miniaudio\ma_semaphore_init(input_initialValue input_pSemaphore)
+  audio.miniaudio\ma_semaphore_init(input_initialValue input_pSemaphore)
   ```
 
   **Implementation in header:** [miniaudio.h:18319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18319) · [LMX adapter: audio.lm2:39997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39997)
@@ -743,12 +743,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_semaphore_release`](../../docs/core_catalog/bindings/audio.lm2#L51698)
+- [`audio.ma_semaphore_release`](../../docs/core_catalog/bindings/audio.lm2#L51698)
 
   **Call shape [`ma_semaphore_release`](../../docs/core_catalog/bindings/audio.lm2#L51698):**
 
   ```lm2
-  audio\miniaudio\ma_semaphore_release(input_pSemaphore)
+  audio.miniaudio\ma_semaphore_release(input_pSemaphore)
   ```
 
   **Implementation in header:** [miniaudio.h:18361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18361) · [LMX adapter: audio.lm2:51693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51693)
@@ -761,12 +761,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_semaphore_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51711)
+- [`audio.ma_semaphore_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51711)
 
   **Call shape [`ma_semaphore_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51711):**
 
   ```lm2
-  audio\miniaudio\ma_semaphore_uninit(input_pSemaphore)
+  audio.miniaudio\ma_semaphore_uninit(input_pSemaphore)
   ```
 
   **Implementation in header:** [miniaudio.h:18333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18333) · [LMX adapter: audio.lm2:51707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51707)
@@ -779,12 +779,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_semaphore_wait`](../../docs/core_catalog/bindings/audio.lm2#L51703)
+- [`audio.ma_semaphore_wait`](../../docs/core_catalog/bindings/audio.lm2#L51703)
 
   **Call shape [`ma_semaphore_wait`](../../docs/core_catalog/bindings/audio.lm2#L51703):**
 
   ```lm2
-  audio\miniaudio\ma_semaphore_wait(input_pSemaphore)
+  audio.miniaudio\ma_semaphore_wait(input_pSemaphore)
   ```
 
   **Implementation in header:** [miniaudio.h:18347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18347) · [LMX adapter: audio.lm2:51693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51693)
@@ -797,14 +797,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_spinlock_lock`](../../docs/core_catalog/bindings/audio.lm2#L51842)
+- [`audio.ma_spinlock_lock`](../../docs/core_catalog/bindings/audio.lm2#L51842)
 
   Locks a spinlock.
 
   **Call shape [`ma_spinlock_lock`](../../docs/core_catalog/bindings/audio.lm2#L51842):**
 
   ```lm2
-  audio\miniaudio\ma_spinlock_lock(input_pSpinlock)
+  audio.miniaudio\ma_spinlock_lock(input_pSpinlock)
   ```
 
   **Implementation in header:** [miniaudio.h:17620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-17620) · [LMX adapter: audio.lm2:51836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51836)
@@ -817,14 +817,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_spinlock_lock_noyield`](../../docs/core_catalog/bindings/audio.lm2#L51848)
+- [`audio.ma_spinlock_lock_noyield`](../../docs/core_catalog/bindings/audio.lm2#L51848)
 
   Locks a spinlock, but does not yield() when looping.
 
   **Call shape [`ma_spinlock_lock_noyield`](../../docs/core_catalog/bindings/audio.lm2#L51848):**
 
   ```lm2
-  audio\miniaudio\ma_spinlock_lock_noyield(input_pSpinlock)
+  audio.miniaudio\ma_spinlock_lock_noyield(input_pSpinlock)
   ```
 
   **Implementation in header:** [miniaudio.h:17625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-17625) · [LMX adapter: audio.lm2:51836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51836)
@@ -837,14 +837,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_spinlock_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51854)
+- [`audio.ma_spinlock_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51854)
 
   Unlocks a spinlock.
 
   **Call shape [`ma_spinlock_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51854):**
 
   ```lm2
-  audio\miniaudio\ma_spinlock_unlock(input_pSpinlock)
+  audio.miniaudio\ma_spinlock_unlock(input_pSpinlock)
   ```
 
   **Implementation in header:** [miniaudio.h:17630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-17630) · [LMX adapter: audio.lm2:51836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51836)
@@ -866,14 +866,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 | `pAllocator`, `pConfig`, `capacity`, `pSlot`, `slot` | Fixed-slot allocator, its configuration/capacity and the slot being allocated or returned. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L41320)
+- [`audio.ma_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L41320)
 
   Free's an aligned malloc'd buffer.
 
   **Call shape [`ma_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L41320):**
 
   ```lm2
-  audio\miniaudio\ma_aligned_free(input_p input_pAllocationCallbacks)
+  audio.miniaudio\ma_aligned_free(input_p input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:59279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59279) · [LMX adapter: audio.lm2:41311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41311)
@@ -886,14 +886,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_aligned_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49601)
+- [`audio.ma_aligned_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49601)
 
   Performs an aligned malloc, with the assumption that the alignment is a power of 2.
 
   **Call shape [`ma_aligned_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49601):**
 
   ```lm2
-  audio\miniaudio\ma_aligned_malloc(input_sz input_alignment input_pAllocationCallbacks)
+  audio.miniaudio\ma_aligned_malloc(input_sz input_alignment input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:59256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59256) · [LMX adapter: audio.lm2:49591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49591)
@@ -906,14 +906,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_calloc`](../../docs/core_catalog/bindings/audio.lm2#L49578)
+- [`audio.ma_calloc`](../../docs/core_catalog/bindings/audio.lm2#L49578)
 
   calloc()
 
   **Call shape [`ma_calloc`](../../docs/core_catalog/bindings/audio.lm2#L49578):**
 
   ```lm2
-  audio\miniaudio\ma_calloc(input_sz input_pAllocationCallbacks)
+  audio.miniaudio\ma_calloc(input_sz input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:59216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59216) · [LMX adapter: audio.lm2:49569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49569)
@@ -926,14 +926,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_free`](../../docs/core_catalog/bindings/audio.lm2#L41329)
+- [`audio.ma_free`](../../docs/core_catalog/bindings/audio.lm2#L41329)
 
   free()
 
   **Call shape [`ma_free`](../../docs/core_catalog/bindings/audio.lm2#L41329):**
 
   ```lm2
-  audio\miniaudio\ma_free(input_p input_pAllocationCallbacks)
+  audio.miniaudio\ma_free(input_p input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:59239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59239) · [LMX adapter: audio.lm2:41311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41311)
@@ -946,7 +946,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49586)
+- [`audio.ma_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49586)
 
   malloc()
 
@@ -973,7 +973,7 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
   **Call shape [`ma_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49586):**
 
   ```lm2
-  audio\miniaudio\ma_malloc(input_sz input_pAllocationCallbacks)
+  audio.miniaudio\ma_malloc(input_sz input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:59203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59203) · [LMX adapter: audio.lm2:49569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49569)
@@ -986,14 +986,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_realloc`](../../docs/core_catalog/bindings/audio.lm2#L41346)
+- [`audio.ma_realloc`](../../docs/core_catalog/bindings/audio.lm2#L41346)
 
   realloc()
 
   **Call shape [`ma_realloc`](../../docs/core_catalog/bindings/audio.lm2#L41346):**
 
   ```lm2
-  audio\miniaudio\ma_realloc(input_p input_sz input_pAllocationCallbacks)
+  audio.miniaudio\ma_realloc(input_p input_sz input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:59226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59226) · [LMX adapter: audio.lm2:41334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41334)
@@ -1006,12 +1006,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_slot_allocator_alloc`](../../docs/core_catalog/bindings/audio.lm2#L48051)
+- [`audio.ma_slot_allocator_alloc`](../../docs/core_catalog/bindings/audio.lm2#L48051)
 
   **Call shape [`ma_slot_allocator_alloc`](../../docs/core_catalog/bindings/audio.lm2#L48051):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_alloc(input_pAllocator input_pSlot)
+  audio.miniaudio\ma_slot_allocator_alloc(input_pAllocator input_pSlot)
   ```
 
   **Implementation in header:** [miniaudio.h:18813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18813) · [LMX adapter: audio.lm2:48043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48043)
@@ -1024,12 +1024,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_slot_allocator_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39718)
+- [`audio.ma_slot_allocator_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39718)
 
   **Call shape [`ma_slot_allocator_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39718):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_config_init(input_capacity)
+  audio.miniaudio\ma_slot_allocator_config_init(input_capacity)
   ```
 
   **Implementation in header:** [miniaudio.h:18660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18660) · [LMX adapter: audio.lm2:39713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39713)
@@ -1042,12 +1042,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_slot_allocator_free`](../../docs/core_catalog/bindings/audio.lm2#L48025)
+- [`audio.ma_slot_allocator_free`](../../docs/core_catalog/bindings/audio.lm2#L48025)
 
   **Call shape [`ma_slot_allocator_free`](../../docs/core_catalog/bindings/audio.lm2#L48025):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_free(input_pAllocator input_slot)
+  audio.miniaudio\ma_slot_allocator_free(input_pAllocator input_slot)
   ```
 
   **Implementation in header:** [miniaudio.h:18879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18879) · [LMX adapter: audio.lm2:48017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48017)
@@ -1060,12 +1060,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_slot_allocator_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43421)
+- [`audio.ma_slot_allocator_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43421)
 
   **Call shape [`ma_slot_allocator_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43421):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_slot_allocator_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_001e15fcf997029e"></a>
@@ -1075,11 +1075,11 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   ```lm2
   VoiceSlots:
-      const: slots :@audio\miniaudio\ma_slot_allocator_config
+      const: slots :@audio.miniaudio\ma_slot_allocator_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_slot_allocator_get_heap_size(slots, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_slot_allocator_get_heap_size(slots, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 1024
@@ -1097,12 +1097,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_slot_allocator_init`](../../docs/core_catalog/bindings/audio.lm2#L43407)
+- [`audio.ma_slot_allocator_init`](../../docs/core_catalog/bindings/audio.lm2#L43407)
 
   **Call shape [`ma_slot_allocator_init`](../../docs/core_catalog/bindings/audio.lm2#L43407):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_init(input_pConfig input_pAllocationCallbacks input_pAllocator)
+  audio.miniaudio\ma_slot_allocator_init(input_pConfig input_pAllocationCallbacks input_pAllocator)
   ```
 
   **Implementation in header:** [miniaudio.h:18772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18772) · [LMX adapter: audio.lm2:43395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43395)
@@ -1115,12 +1115,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_slot_allocator_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43390)
+- [`audio.ma_slot_allocator_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43390)
 
   **Call shape [`ma_slot_allocator_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43390):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_init_preallocated(input_pConfig input_pHeap input_pAllocator)
+  audio.miniaudio\ma_slot_allocator_init_preallocated(input_pConfig input_pHeap input_pAllocator)
   ```
 
   **Implementation in header:** [miniaudio.h:18742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18742) · [LMX adapter: audio.lm2:43378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43378)
@@ -1133,12 +1133,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_slot_allocator_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48038)
+- [`audio.ma_slot_allocator_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48038)
 
   **Call shape [`ma_slot_allocator_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48038):**
 
   ```lm2
-  audio\miniaudio\ma_slot_allocator_uninit(input_pAllocator input_pAllocationCallbacks)
+  audio.miniaudio\ma_slot_allocator_uninit(input_pAllocator input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:18802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18802) · [LMX adapter: audio.lm2:48030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48030)
@@ -1161,12 +1161,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 | `pNotification`, `pNotificationEvent`, `pNotificationPoll` | Completion notification represented by an event or a polled state. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_async_notification_event_init`](../../docs/core_catalog/bindings/audio.lm2#L50890)
+- [`audio.ma_async_notification_event_init`](../../docs/core_catalog/bindings/audio.lm2#L50890)
 
   **Call shape [`ma_async_notification_event_init`](../../docs/core_catalog/bindings/audio.lm2#L50890):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_event_init(input_pNotificationEvent)
+  audio.miniaudio\ma_async_notification_event_init(input_pNotificationEvent)
   ```
 
   **Implementation in header:** [miniaudio.h:18575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18575) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50884)
@@ -1179,12 +1179,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_async_notification_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L50896)
+- [`audio.ma_async_notification_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L50896)
 
   **Call shape [`ma_async_notification_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L50896):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_event_signal(input_pNotificationEvent)
+  audio.miniaudio\ma_async_notification_event_signal(input_pNotificationEvent)
   ```
 
   **Implementation in header:** [miniaudio.h:18636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18636) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50884)
@@ -1197,12 +1197,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_async_notification_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50902)
+- [`audio.ma_async_notification_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50902)
 
   **Call shape [`ma_async_notification_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50902):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_event_uninit(input_pNotificationEvent)
+  audio.miniaudio\ma_async_notification_event_uninit(input_pNotificationEvent)
   ```
 
   **Implementation in header:** [miniaudio.h:18601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18601) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50884)
@@ -1215,12 +1215,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_async_notification_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L50908)
+- [`audio.ma_async_notification_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L50908)
 
   **Call shape [`ma_async_notification_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L50908):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_event_wait(input_pNotificationEvent)
+  audio.miniaudio\ma_async_notification_event_wait(input_pNotificationEvent)
   ```
 
   **Implementation in header:** [miniaudio.h:18619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18619) · [LMX adapter: audio.lm2:50884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50884)
@@ -1233,12 +1233,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_async_notification_poll_init`](../../docs/core_catalog/bindings/audio.lm2#L50919)
+- [`audio.ma_async_notification_poll_init`](../../docs/core_catalog/bindings/audio.lm2#L50919)
 
   **Call shape [`ma_async_notification_poll_init`](../../docs/core_catalog/bindings/audio.lm2#L50919):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_poll_init(input_pNotificationPoll)
+  audio.miniaudio\ma_async_notification_poll_init(input_pNotificationPoll)
   ```
 
   **Implementation in header:** [miniaudio.h:18548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18548) · [LMX adapter: audio.lm2:50913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50913)
@@ -1251,12 +1251,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_async_notification_poll_is_signalled`](../../docs/core_catalog/bindings/audio.lm2#L49751)
+- [`audio.ma_async_notification_poll_is_signalled`](../../docs/core_catalog/bindings/audio.lm2#L49751)
 
   **Call shape [`ma_async_notification_poll_is_signalled`](../../docs/core_catalog/bindings/audio.lm2#L49751):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_poll_is_signalled(input_pNotificationPoll)
+  audio.miniaudio\ma_async_notification_poll_is_signalled(input_pNotificationPoll)
   ```
 
   **Implementation in header:** [miniaudio.h:18560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18560) · [LMX adapter: audio.lm2:49745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49745)
@@ -1269,12 +1269,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_async_notification_signal`](../../docs/core_catalog/bindings/audio.lm2#L50879)
+- [`audio.ma_async_notification_signal`](../../docs/core_catalog/bindings/audio.lm2#L50879)
 
   **Call shape [`ma_async_notification_signal`](../../docs/core_catalog/bindings/audio.lm2#L50879):**
 
   ```lm2
-  audio\miniaudio\ma_async_notification_signal(input_pNotification)
+  audio.miniaudio\ma_async_notification_signal(input_pNotification)
   ```
 
   **Implementation in header:** [miniaudio.h:18526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18526) · [LMX adapter: audio.lm2:50873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50873)
@@ -1287,12 +1287,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_job_init`](../../docs/core_catalog/bindings/audio.lm2#L39685)
+- [`audio.ma_job_init`](../../docs/core_catalog/bindings/audio.lm2#L39685)
 
   **Call shape [`ma_job_init`](../../docs/core_catalog/bindings/audio.lm2#L39685):**
 
   ```lm2
-  audio\miniaudio\ma_job_init(input_code)
+  audio.miniaudio\ma_job_init(input_code)
   ```
 
   **Implementation in header:** [miniaudio.h:18960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18960) · [LMX adapter: audio.lm2:39680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39680)
@@ -1305,12 +1305,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_job_process`](../../docs/core_catalog/bindings/audio.lm2#L51330)
+- [`audio.ma_job_process`](../../docs/core_catalog/bindings/audio.lm2#L51330)
 
   **Call shape [`ma_job_process`](../../docs/core_catalog/bindings/audio.lm2#L51330):**
 
   ```lm2
-  audio\miniaudio\ma_job_process(input_pJob)
+  audio.miniaudio\ma_job_process(input_pJob)
   ```
 
   **Implementation in header:** [miniaudio.h:19013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19013) · [LMX adapter: audio.lm2:51324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51324)
@@ -1323,12 +1323,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_job_queue_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39776)
+- [`audio.ma_job_queue_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39776)
 
   **Call shape [`ma_job_queue_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39776):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_config_init(input_flags input_capacity)
+  audio.miniaudio\ma_job_queue_config_init(input_flags input_capacity)
   ```
 
   **Implementation in header:** [miniaudio.h:19055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19055) · [LMX adapter: audio.lm2:39769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39769)
@@ -1341,12 +1341,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_job_queue_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42581)
+- [`audio.ma_job_queue_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42581)
 
   **Call shape [`ma_job_queue_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42581):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_job_queue_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_4387484e06f4eae6"></a>
@@ -1356,11 +1356,11 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   ```lm2
   PendingJobs:
-      const: queue :@audio\miniaudio\ma_job_queue_config
+      const: queue :@audio.miniaudio\ma_job_queue_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_job_queue_get_heap_size(queue, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_job_queue_get_heap_size(queue, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 8192
@@ -1378,12 +1378,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_job_queue_init`](../../docs/core_catalog/bindings/audio.lm2#L42568)
+- [`audio.ma_job_queue_init`](../../docs/core_catalog/bindings/audio.lm2#L42568)
 
   **Call shape [`ma_job_queue_init`](../../docs/core_catalog/bindings/audio.lm2#L42568):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_init(input_pConfig input_pAllocationCallbacks input_pQueue)
+  audio.miniaudio\ma_job_queue_init(input_pConfig input_pAllocationCallbacks input_pQueue)
   ```
 
   **Implementation in header:** [miniaudio.h:19189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19189) · [LMX adapter: audio.lm2:42557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42557)
@@ -1396,12 +1396,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_job_queue_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42552)
+- [`audio.ma_job_queue_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42552)
 
   **Call shape [`ma_job_queue_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42552):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_init_preallocated(input_pConfig input_pHeap input_pQueue)
+  audio.miniaudio\ma_job_queue_init_preallocated(input_pConfig input_pHeap input_pQueue)
   ```
 
   **Implementation in header:** [miniaudio.h:19134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19134) · [LMX adapter: audio.lm2:42541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42541)
@@ -1414,14 +1414,14 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_job_queue_next`](../../docs/core_catalog/bindings/audio.lm2#L45861)
+- [`audio.ma_job_queue_next`](../../docs/core_catalog/bindings/audio.lm2#L45861)
 
   Returns MA_CANCELLED if the next job is a quit job.
 
   **Call shape [`ma_job_queue_next`](../../docs/core_catalog/bindings/audio.lm2#L45861):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_next(input_pQueue input_pJob)
+  audio.miniaudio\ma_job_queue_next(input_pQueue input_pJob)
   ```
 
   **Implementation in header:** [miniaudio.h:19322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19322) · [LMX adapter: audio.lm2:45851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45851)
@@ -1434,12 +1434,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_job_queue_post`](../../docs/core_catalog/bindings/audio.lm2#L45846)
+- [`audio.ma_job_queue_post`](../../docs/core_catalog/bindings/audio.lm2#L45846)
 
   **Call shape [`ma_job_queue_post`](../../docs/core_catalog/bindings/audio.lm2#L45846):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_post(input_pQueue input_pJob)
+  audio.miniaudio\ma_job_queue_post(input_pQueue input_pJob)
   ```
 
   **Implementation in header:** [miniaudio.h:19251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19251) · [LMX adapter: audio.lm2:45837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45837)
@@ -1452,12 +1452,12 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_job_queue_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45832)
+- [`audio.ma_job_queue_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45832)
 
   **Call shape [`ma_job_queue_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45832):**
 
   ```lm2
-  audio\miniaudio\ma_job_queue_uninit(input_pQueue input_pAllocationCallbacks)
+  audio.miniaudio\ma_job_queue_uninit(input_pQueue input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:19219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19219) · [LMX adapter: audio.lm2:45824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45824)

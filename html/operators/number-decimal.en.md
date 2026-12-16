@@ -6,7 +6,7 @@ Decimal arithmetic — the decNumber and mpdecimal libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `number\decimal`.
+Group: `number.decimal`.
 
 A decimal value stores a coefficient and a power of ten. Its context specifies precision, rounding and error status. Fixed decimal32/64/128 formats and values with configurable precision use distinct operation families.
 
@@ -43,12 +43,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 | `arg1` | In computational `decDouble*`, `decQuad*`, `decNumber*`, destination storage for the result. |
 | `arg2`, `arg3`, `arg4` | Operands follow the destination, then the context: `arg3` for unary operations, `arg4` for binary operations, `arg5` for `FMA`. |
 
-- [`number\decimal\decDoubleAnd`](../../docs/core_catalog/bindings/number.lm2#L4451)
+- [`number.decimal\decDoubleAnd`](../../docs/core_catalog/bindings/number.lm2#L4451)
 
   **Call shape [`decDoubleAnd`](../../docs/core_catalog/bindings/number.lm2#L4451):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:1582 (decFloatAnd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1582)
@@ -61,12 +61,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleOr`](../../docs/core_catalog/bindings/number.lm2#L4540)
+- [`number.decimal\decDoubleOr`](../../docs/core_catalog/bindings/number.lm2#L4540)
 
   **Call shape [`decDoubleOr`](../../docs/core_catalog/bindings/number.lm2#L4540):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   <a id="worked-capi_be3fc3537f6277f1"></a>
@@ -75,7 +75,7 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decDoubleOr` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decDouble number\decimal\decnumber\decDoubleOr(inputDecDouble1 inputDecDouble2 inputDecDouble3 inputDecContext4)
+  address :@number.decimal\decnumber\decDouble number.decimal\decnumber\decDoubleOr(inputDecDouble1 inputDecDouble2 inputDecDouble3 inputDecContext4)
   hasAddress :int (address != 0)
   ```
 
@@ -91,12 +91,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleRotate`](../../docs/core_catalog/bindings/number.lm2#L4574)
+- [`number.decimal\decDoubleRotate`](../../docs/core_catalog/bindings/number.lm2#L4574)
 
   **Call shape [`decDoubleRotate`](../../docs/core_catalog/bindings/number.lm2#L4574):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3268 (decFloatRotate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3268)
@@ -109,12 +109,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleShift`](../../docs/core_catalog/bindings/number.lm2#L4591)
+- [`number.decimal\decDoubleShift`](../../docs/core_catalog/bindings/number.lm2#L4591)
 
   **Call shape [`decDoubleShift`](../../docs/core_catalog/bindings/number.lm2#L4591):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3398 (decFloatShift)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3398)
@@ -127,12 +127,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleXor`](../../docs/core_catalog/bindings/number.lm2#L4607)
+- [`number.decimal\decDoubleXor`](../../docs/core_catalog/bindings/number.lm2#L4607)
 
   **Call shape [`decDoubleXor`](../../docs/core_catalog/bindings/number.lm2#L4607):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleXor(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleXor(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3528 (decFloatXor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3528)
@@ -157,12 +157,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 | `ctx` | Context defining decimal precision, rounding and exponent range. |
 | `status` | Result-status flags for quiet `mpd_q*` forms; ordinary forms update the context status. |
 
-- [`number\decimal\decNumberAnd`](../../docs/core_catalog/bindings/number.lm2#L4865)
+- [`number.decimal\decNumberAnd`](../../docs/core_catalog/bindings/number.lm2#L4865)
 
   **Call shape [`decNumberAnd`](../../docs/core_catalog/bindings/number.lm2#L4865):**
 
   ```lm2
-  number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-785)
@@ -175,12 +175,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberOr`](../../docs/core_catalog/bindings/number.lm2#L4980)
+- [`number.decimal\decNumberOr`](../../docs/core_catalog/bindings/number.lm2#L4980)
 
   **Call shape [`decNumberOr`](../../docs/core_catalog/bindings/number.lm2#L4980):**
 
   ```lm2
-  number\decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:1800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1800)
@@ -193,12 +193,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberRotate`](../../docs/core_catalog/bindings/number.lm2#L5043)
+- [`number.decimal\decNumberRotate`](../../docs/core_catalog/bindings/number.lm2#L5043)
 
   **Call shape [`decNumberRotate`](../../docs/core_catalog/bindings/number.lm2#L5043):**
 
   ```lm2
-  number\decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:2450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2450)
@@ -211,12 +211,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberShift`](../../docs/core_catalog/bindings/number.lm2#L5064)
+- [`number.decimal\decNumberShift`](../../docs/core_catalog/bindings/number.lm2#L5064)
 
   **Call shape [`decNumberShift`](../../docs/core_catalog/bindings/number.lm2#L5064):**
 
   ```lm2
-  number\decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:2672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2672)
@@ -229,12 +229,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberXor`](../../docs/core_catalog/bindings/number.lm2#L5080)
+- [`number.decimal\decNumberXor`](../../docs/core_catalog/bindings/number.lm2#L5080)
 
   **Call shape [`decNumberXor`](../../docs/core_catalog/bindings/number.lm2#L5080):**
 
   ```lm2
-  number\decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:3232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3232)
@@ -247,12 +247,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\and`](../../docs/core_catalog/bindings/number.lm2#L9423)
+- [`number.decimal\and`](../../docs/core_catalog/bindings/number.lm2#L9423)
 
   **Call shape [`mpd_and`](../../docs/core_catalog/bindings/number.lm2#L9423):**
 
   ```lm2
-  number\decimal\mpdecimal\and(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\and(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-324)
@@ -265,12 +265,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\or`](../../docs/core_catalog/bindings/number.lm2#L9507)
+- [`number.decimal\or`](../../docs/core_catalog/bindings/number.lm2#L9507)
 
   **Call shape [`mpd_or`](../../docs/core_catalog/bindings/number.lm2#L9507):**
 
   ```lm2
-  number\decimal\mpdecimal\or(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\or(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-390)
@@ -283,14 +283,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qand`](../../docs/core_catalog/bindings/number.lm2#L9019)
+- [`number.decimal\qand`](../../docs/core_catalog/bindings/number.lm2#L9019)
 
   Logical And
 
   **Call shape [`mpd_qand`](../../docs/core_catalog/bindings/number.lm2#L9019):**
 
   ```lm2
-  number\decimal\mpdecimal\qand(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qand(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:2679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2679)
@@ -303,14 +303,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qinvert`](../../docs/core_catalog/bindings/number.lm2#L8675)
+- [`number.decimal\qinvert`](../../docs/core_catalog/bindings/number.lm2#L8675)
 
   Logical Xor
 
   **Call shape [`mpd_qinvert`](../../docs/core_catalog/bindings/number.lm2#L8675):**
 
   ```lm2
-  number\decimal\mpdecimal\qinvert(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qinvert(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:2802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2802)
@@ -323,14 +323,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qor`](../../docs/core_catalog/bindings/number.lm2#L9116)
+- [`number.decimal\qor`](../../docs/core_catalog/bindings/number.lm2#L9116)
 
   Logical Or
 
   **Call shape [`mpd_qor`](../../docs/core_catalog/bindings/number.lm2#L9116):**
 
   ```lm2
-  number\decimal\mpdecimal\qor(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qor(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:2870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2870)
@@ -343,14 +343,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qrotate`](../../docs/core_catalog/bindings/number.lm2#L9143)
+- [`number.decimal\qrotate`](../../docs/core_catalog/bindings/number.lm2#L9143)
 
   Rotate the coefficient of 'a' by 'b' digits. 'b' must be an integer with exponent 0.
 
   **Call shape [`mpd_qrotate`](../../docs/core_catalog/bindings/number.lm2#L9143):**
 
   ```lm2
-  number\decimal\mpdecimal\qrotate(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qrotate(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:2966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2966)
@@ -363,14 +363,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qshift`](../../docs/core_catalog/bindings/number.lm2#L9173)
+- [`number.decimal\qshift`](../../docs/core_catalog/bindings/number.lm2#L9173)
 
   Same as mpd_shiftn(), but the shift is specified by the decimal b, which must be an integer with a zero exponent. Infinities remain infinities.
 
   **Call shape [`mpd_qshift`](../../docs/core_catalog/bindings/number.lm2#L9173):**
 
   ```lm2
-  number\decimal\mpdecimal\qshift(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qshift(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3144)
@@ -383,14 +383,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qshiftl`](../../docs/core_catalog/bindings/number.lm2#L8452)
+- [`number.decimal\qshiftl`](../../docs/core_catalog/bindings/number.lm2#L8452)
 
   Shift the coefficient of the operand to the left, no check for specials. Both operands may be the same pointer. If the result length has to be increased, mpd_qresize() might fail with MPD_Malloc_error.
 
   **Call shape [`mpd_qshiftl`](../../docs/core_catalog/bindings/number.lm2#L8452):**
 
   ```lm2
-  number\decimal\mpdecimal\qshiftl(input_result input_a input_n input_status)
+  number.decimal\mpdecimal\qshiftl(input_result input_a input_n input_status)
   ```
 
   **C implementation:** [mpdecimal.c:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2503)
@@ -403,14 +403,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qshiftn`](../../docs/core_catalog/bindings/number.lm2#L8317)
+- [`number.decimal\qshiftn`](../../docs/core_catalog/bindings/number.lm2#L8317)
 
   Shift the coefficient by n digits, positive n is a left shift. In the case of a left shift, the result is decapitated to fit the context precision. If you don't want that, use mpd_shiftl().
 
   **Call shape [`mpd_qshiftn`](../../docs/core_catalog/bindings/number.lm2#L8317):**
 
   ```lm2
-  number\decimal\mpdecimal\qshiftn(input_result input_a input_n input_ctx input_status)
+  number.decimal\mpdecimal\qshiftn(input_result input_a input_n input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3112)
@@ -423,14 +423,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qshiftr`](../../docs/core_catalog/bindings/number.lm2#L8473)
+- [`number.decimal\qshiftr`](../../docs/core_catalog/bindings/number.lm2#L8473)
 
   Shift the coefficient of the operand to the right, no check for specials. Both operands may be the same pointer. Returns the rounding indicator to be used by mpd_rnd_incr(). If the result length has to be increased, mpd_qcopy() or mpd_qresize() might fail with MPD_Malloc_error. In those cases, MPD_UINT_MAX is returned.
 
   **Call shape [`mpd_qshiftr`](../../docs/core_catalog/bindings/number.lm2#L8473):**
 
   ```lm2
-  number\decimal\mpdecimal\qshiftr(input_result input_a input_n input_status)
+  number.decimal\mpdecimal\qshiftr(input_result input_a input_n input_status)
   ```
 
   **C implementation:** [mpdecimal.c:2630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2630)
@@ -443,14 +443,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qshiftr_inplace`](../../docs/core_catalog/bindings/number.lm2#L7715)
+- [`number.decimal\qshiftr_inplace`](../../docs/core_catalog/bindings/number.lm2#L7715)
 
   Inplace shift of the coefficient to the right, no check for specials. Returns the rounding indicator for mpd_rnd_incr(). The function cannot fail.
 
   **Call shape [`mpd_qshiftr_inplace`](../../docs/core_catalog/bindings/number.lm2#L7715):**
 
   ```lm2
-  number\decimal\mpdecimal\qshiftr_inplace(input_result input_n)
+  number.decimal\mpdecimal\qshiftr_inplace(input_result input_n)
   ```
 
   <a id="worked-capi_749f22bbac3b28ab"></a>
@@ -460,11 +460,11 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   ```lm2
   ReadQshiftrInplace:
-      givenResult :@number\decimal\mpdecimal\mpd_t
-      n :number\decimal\mpdecimal\mpd_ssize_t
-      return: number\decimal\mpdecimal\mpd_uint_t
+      givenResult :@number.decimal\mpdecimal\mpd_t
+      n :number.decimal\mpdecimal\mpd_ssize_t
+      return: number.decimal\mpdecimal\mpd_uint_t
       run:
-          return: number\decimal\mpdecimal\qshiftr_inplace(givenResult n)
+          return: number.decimal\mpdecimal\qshiftr_inplace(givenResult n)
   ```
 
   Calling `run` yields a `mpd_uint_t` value that another method of the same input type can receive.
@@ -479,14 +479,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qxor`](../../docs/core_catalog/bindings/number.lm2#L9203)
+- [`number.decimal\qxor`](../../docs/core_catalog/bindings/number.lm2#L9203)
 
   Logical Xor
 
   **Call shape [`mpd_qxor`](../../docs/core_catalog/bindings/number.lm2#L9203):**
 
   ```lm2
-  number\decimal\mpdecimal\qxor(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qxor(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3189)
@@ -499,12 +499,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\rotate`](../../docs/core_catalog/bindings/number.lm2#L9530)
+- [`number.decimal\rotate`](../../docs/core_catalog/bindings/number.lm2#L9530)
 
   **Call shape [`mpd_rotate`](../../docs/core_catalog/bindings/number.lm2#L9530):**
 
   ```lm2
-  number\decimal\mpdecimal\rotate(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\rotate(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-398)
@@ -517,12 +517,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\shift`](../../docs/core_catalog/bindings/number.lm2#L9552)
+- [`number.decimal\shift`](../../docs/core_catalog/bindings/number.lm2#L9552)
 
   **Call shape [`mpd_shift`](../../docs/core_catalog/bindings/number.lm2#L9552):**
 
   ```lm2
-  number\decimal\mpdecimal\shift(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\shift(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-441)
@@ -535,12 +535,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\shiftl`](../../docs/core_catalog/bindings/number.lm2#L8420)
+- [`number.decimal\shiftl`](../../docs/core_catalog/bindings/number.lm2#L8420)
 
   **Call shape [`mpd_shiftl`](../../docs/core_catalog/bindings/number.lm2#L8420):**
 
   ```lm2
-  number\decimal\mpdecimal\shiftl(input_result input_a input_n input_ctx)
+  number.decimal\mpdecimal\shiftl(input_result input_a input_n input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-414)
@@ -553,12 +553,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\shiftn`](../../docs/core_catalog/bindings/number.lm2#L8431)
+- [`number.decimal\shiftn`](../../docs/core_catalog/bindings/number.lm2#L8431)
 
   **Call shape [`mpd_shiftn`](../../docs/core_catalog/bindings/number.lm2#L8431):**
 
   ```lm2
-  number\decimal\mpdecimal\shiftn(input_result input_a input_n input_ctx)
+  number.decimal\mpdecimal\shiftn(input_result input_a input_n input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-433)
@@ -571,12 +571,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\shiftr`](../../docs/core_catalog/bindings/number.lm2#L8403)
+- [`number.decimal\shiftr`](../../docs/core_catalog/bindings/number.lm2#L8403)
 
   **Call shape [`mpd_shiftr`](../../docs/core_catalog/bindings/number.lm2#L8403):**
 
   ```lm2
-  number\decimal\mpdecimal\shiftr(input_result input_a input_n input_ctx)
+  number.decimal\mpdecimal\shiftr(input_result input_a input_n input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-422)
@@ -589,12 +589,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\xor`](../../docs/core_catalog/bindings/number.lm2#L9576)
+- [`number.decimal\xor`](../../docs/core_catalog/bindings/number.lm2#L9576)
 
   **Call shape [`mpd_xor`](../../docs/core_catalog/bindings/number.lm2#L9576):**
 
   ```lm2
-  number\decimal\mpdecimal\xor(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\xor(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-449)
@@ -615,12 +615,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 | `arg1` | In computational `decDouble*`, `decQuad*`, `decNumber*`, destination storage for the result. |
 | `arg2`, `arg3`, `arg4` | Operands follow the destination, then the context: `arg3` for unary operations, `arg4` for binary operations, `arg5` for `FMA`. |
 
-- [`number\decimal\decQuadAnd`](../../docs/core_catalog/bindings/number.lm2#L5402)
+- [`number.decimal\decQuadAnd`](../../docs/core_catalog/bindings/number.lm2#L5402)
 
   **Call shape [`decQuadAnd`](../../docs/core_catalog/bindings/number.lm2#L5402):**
 
   ```lm2
-  number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:1582 (decFloatAnd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1582)
@@ -633,12 +633,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadOr`](../../docs/core_catalog/bindings/number.lm2#L5491)
+- [`number.decimal\decQuadOr`](../../docs/core_catalog/bindings/number.lm2#L5491)
 
   **Call shape [`decQuadOr`](../../docs/core_catalog/bindings/number.lm2#L5491):**
 
   ```lm2
-  number\decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   <a id="worked-capi_6c0bc4e5740f232e"></a>
@@ -647,7 +647,7 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decQuadOr` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decQuad number\decimal\decnumber\decQuadOr(inputDecQuad1 inputDecQuad2 inputDecQuad3 inputDecContext4)
+  address :@number.decimal\decnumber\decQuad number.decimal\decnumber\decQuadOr(inputDecQuad1 inputDecQuad2 inputDecQuad3 inputDecContext4)
   hasAddress :int (address != 0)
   ```
 
@@ -663,12 +663,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadRotate`](../../docs/core_catalog/bindings/number.lm2#L5525)
+- [`number.decimal\decQuadRotate`](../../docs/core_catalog/bindings/number.lm2#L5525)
 
   **Call shape [`decQuadRotate`](../../docs/core_catalog/bindings/number.lm2#L5525):**
 
   ```lm2
-  number\decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3268 (decFloatRotate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3268)
@@ -681,12 +681,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadShift`](../../docs/core_catalog/bindings/number.lm2#L5542)
+- [`number.decimal\decQuadShift`](../../docs/core_catalog/bindings/number.lm2#L5542)
 
   **Call shape [`decQuadShift`](../../docs/core_catalog/bindings/number.lm2#L5542):**
 
   ```lm2
-  number\decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3398 (decFloatShift)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3398)
@@ -699,12 +699,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadXor`](../../docs/core_catalog/bindings/number.lm2#L5558)
+- [`number.decimal\decQuadXor`](../../docs/core_catalog/bindings/number.lm2#L5558)
 
   **Call shape [`decQuadXor`](../../docs/core_catalog/bindings/number.lm2#L5558):**
 
   ```lm2
-  number\decimal\decnumber\decQuadXor(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadXor(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3528 (decFloatXor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3528)
@@ -729,14 +729,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 | `arg1` | In computational `decDouble*`, `decQuad*`, `decNumber*`, destination storage for the result. |
 | `arg2`, `arg3`, `arg4` | Operands follow the destination, then the context: `arg3` for unary operations, `arg4` for binary operations, `arg5` for `FMA`. |
 
-- [`number\decimal\decDoubleCanonical`](../../docs/core_catalog/bindings/number.lm2#L4366)
+- [`number.decimal\decDoubleCanonical`](../../docs/core_catalog/bindings/number.lm2#L4366)
 
   Copies
 
   **Call shape [`decDoubleCanonical`](../../docs/core_catalog/bindings/number.lm2#L4366):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_2eca16938b6c5ecc"></a>
@@ -745,7 +745,7 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decDoubleCanonical` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decDouble number\decimal\decnumber\decDoubleCanonical(inputDecDouble1 inputDecDouble2)
+  address :@number.decimal\decnumber\decDouble number.decimal\decnumber\decDoubleCanonical(inputDecDouble1 inputDecDouble2)
   hasAddress :int (address != 0)
   ```
 
@@ -761,12 +761,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleNextMinus`](../../docs/core_catalog/bindings/number.lm2#L4650)
+- [`number.decimal\decDoubleNextMinus`](../../docs/core_catalog/bindings/number.lm2#L4650)
 
   **Call shape [`decDoubleNextMinus`](../../docs/core_catalog/bindings/number.lm2#L4650):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:2692 (decFloatNextMinus)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2692)
@@ -779,12 +779,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleNextPlus`](../../docs/core_catalog/bindings/number.lm2#L4657)
+- [`number.decimal\decDoubleNextPlus`](../../docs/core_catalog/bindings/number.lm2#L4657)
 
   **Call shape [`decDoubleNextPlus`](../../docs/core_catalog/bindings/number.lm2#L4657):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:2735 (decFloatNextPlus)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2735)
@@ -797,12 +797,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleNextToward`](../../docs/core_catalog/bindings/number.lm2#L4532)
+- [`number.decimal\decDoubleNextToward`](../../docs/core_catalog/bindings/number.lm2#L4532)
 
   **Call shape [`decDoubleNextToward`](../../docs/core_catalog/bindings/number.lm2#L4532):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2781 (decFloatNextToward)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2781)
@@ -815,12 +815,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleQuantize`](../../docs/core_catalog/bindings/number.lm2#L4548)
+- [`number.decimal\decDoubleQuantize`](../../docs/core_catalog/bindings/number.lm2#L4548)
 
   **Call shape [`decDoubleQuantize`](../../docs/core_catalog/bindings/number.lm2#L4548):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2899 (decFloatQuantize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2899)
@@ -833,12 +833,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleScaleB`](../../docs/core_catalog/bindings/number.lm2#L4583)
+- [`number.decimal\decDoubleScaleB`](../../docs/core_catalog/bindings/number.lm2#L4583)
 
   **Call shape [`decDoubleScaleB`](../../docs/core_catalog/bindings/number.lm2#L4583):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3353 (decFloatScaleB)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3353)
@@ -851,12 +851,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal64Canonical`](../../docs/core_catalog/bindings/number.lm2#L5915)
+- [`number.decimal\decimal64Canonical`](../../docs/core_catalog/bindings/number.lm2#L5915)
 
   **Call shape [`decimal64Canonical`](../../docs/core_catalog/bindings/number.lm2#L5915):**
 
   ```lm2
-  number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decimal64.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-479)
@@ -881,12 +881,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 | `ctx` | Context defining decimal precision, rounding and exponent range. |
 | `status` | Result-status flags for quiet `mpd_q*` forms; ordinary forms update the context status. |
 
-- [`number\decimal\decNumberNextMinus`](../../docs/core_catalog/bindings/number.lm2#L5146)
+- [`number.decimal\decNumberNextMinus`](../../docs/core_catalog/bindings/number.lm2#L5146)
 
   **Call shape [`decNumberNextMinus`](../../docs/core_catalog/bindings/number.lm2#L5146):**
 
   ```lm2
-  number\decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1656)
@@ -899,12 +899,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberNextPlus`](../../docs/core_catalog/bindings/number.lm2#L5154)
+- [`number.decimal\decNumberNextPlus`](../../docs/core_catalog/bindings/number.lm2#L5154)
 
   **Call shape [`decNumberNextPlus`](../../docs/core_catalog/bindings/number.lm2#L5154):**
 
   ```lm2
-  number\decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1692)
@@ -917,12 +917,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberNextToward`](../../docs/core_catalog/bindings/number.lm2#L4972)
+- [`number.decimal\decNumberNextToward`](../../docs/core_catalog/bindings/number.lm2#L4972)
 
   **Call shape [`decNumberNextToward`](../../docs/core_catalog/bindings/number.lm2#L4972):**
 
   ```lm2
-  number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1732)
@@ -935,14 +935,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberNormalize`](../../docs/core_catalog/bindings/number.lm2#L5164)
+- [`number.decimal\decNumberNormalize`](../../docs/core_catalog/bindings/number.lm2#L5164)
 
   Previously known as Normalize
 
   **Call shape [`decNumberNormalize`](../../docs/core_catalog/bindings/number.lm2#L5164):**
 
   ```lm2
-  number\decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:2302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2302)
@@ -955,12 +955,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberQuantize`](../../docs/core_catalog/bindings/number.lm2#L5002)
+- [`number.decimal\decNumberQuantize`](../../docs/core_catalog/bindings/number.lm2#L5002)
 
   **Call shape [`decNumberQuantize`](../../docs/core_catalog/bindings/number.lm2#L5002):**
 
   ```lm2
-  number\decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:2282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2282)
@@ -973,12 +973,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberRescale`](../../docs/core_catalog/bindings/number.lm2#L5033)
+- [`number.decimal\decNumberRescale`](../../docs/core_catalog/bindings/number.lm2#L5033)
 
   **Call shape [`decNumberRescale`](../../docs/core_catalog/bindings/number.lm2#L5033):**
 
   ```lm2
-  number\decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:2371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2371)
@@ -991,12 +991,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberScaleB`](../../docs/core_catalog/bindings/number.lm2#L5054)
+- [`number.decimal\decNumberScaleB`](../../docs/core_catalog/bindings/number.lm2#L5054)
 
   **Call shape [`decNumberScaleB`](../../docs/core_catalog/bindings/number.lm2#L5054):**
 
   ```lm2
-  number\decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2606)
@@ -1009,12 +1009,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberTrim`](../../docs/core_catalog/bindings/number.lm2#L6315)
+- [`number.decimal\decNumberTrim`](../../docs/core_catalog/bindings/number.lm2#L6315)
 
   **Call shape [`decNumberTrim`](../../docs/core_catalog/bindings/number.lm2#L6315):**
 
   ```lm2
-  number\decimal\decnumber\decNumberTrim(input_arg1)
+  number.decimal\decnumber\decNumberTrim(input_arg1)
   ```
 
   <a id="worked-capi_b489eb12714725c3"></a>
@@ -1023,7 +1023,7 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decNumberTrim` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decNumberTrim(inputDecNumber1)
+  address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decNumberTrim(inputDecNumber1)
   hasAddress :int (address != 0)
   ```
 
@@ -1039,12 +1039,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\canonical`](../../docs/core_catalog/bindings/number.lm2#L9651)
+- [`number.decimal\canonical`](../../docs/core_catalog/bindings/number.lm2#L9651)
 
   **Call shape [`mpd_canonical`](../../docs/core_catalog/bindings/number.lm2#L9651):**
 
   ```lm2
-  number\decimal\mpdecimal\canonical(input_result input_a input_ctx)
+  number.decimal\mpdecimal\canonical(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-341)
@@ -1057,12 +1057,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\ceil`](../../docs/core_catalog/bindings/number.lm2#L9660)
+- [`number.decimal\ceil`](../../docs/core_catalog/bindings/number.lm2#L9660)
 
   **Call shape [`mpd_ceil`](../../docs/core_catalog/bindings/number.lm2#L9660):**
 
   ```lm2
-  number\decimal\mpdecimal\ceil(input_result input_a input_ctx)
+  number.decimal\mpdecimal\ceil(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-945)
@@ -1075,12 +1075,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\finalize`](../../docs/core_catalog/bindings/number.lm2#L10130)
+- [`number.decimal\finalize`](../../docs/core_catalog/bindings/number.lm2#L10130)
 
   **Call shape [`mpd_finalize`](../../docs/core_catalog/bindings/number.lm2#L10130):**
 
   ```lm2
-  number\decimal\mpdecimal\finalize(input_result input_ctx)
+  number.decimal\mpdecimal\finalize(input_result input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-88)
@@ -1093,12 +1093,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\floor`](../../docs/core_catalog/bindings/number.lm2#L9705)
+- [`number.decimal\floor`](../../docs/core_catalog/bindings/number.lm2#L9705)
 
   **Call shape [`mpd_floor`](../../docs/core_catalog/bindings/number.lm2#L9705):**
 
   ```lm2
-  number\decimal\mpdecimal\floor(input_result input_a input_ctx)
+  number.decimal\mpdecimal\floor(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-937)
@@ -1111,12 +1111,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\next_minus`](../../docs/core_catalog/bindings/number.lm2#L9769)
+- [`number.decimal\next_minus`](../../docs/core_catalog/bindings/number.lm2#L9769)
 
   **Call shape [`mpd_next_minus`](../../docs/core_catalog/bindings/number.lm2#L9769):**
 
   ```lm2
-  number\decimal\mpdecimal\next_minus(input_result input_a input_ctx)
+  number.decimal\mpdecimal\next_minus(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-824)
@@ -1129,12 +1129,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\next_plus`](../../docs/core_catalog/bindings/number.lm2#L9778)
+- [`number.decimal\next_plus`](../../docs/core_catalog/bindings/number.lm2#L9778)
 
   **Call shape [`mpd_next_plus`](../../docs/core_catalog/bindings/number.lm2#L9778):**
 
   ```lm2
-  number\decimal\mpdecimal\next_plus(input_result input_a input_ctx)
+  number.decimal\mpdecimal\next_plus(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-832)
@@ -1147,12 +1147,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\next_toward`](../../docs/core_catalog/bindings/number.lm2#L9495)
+- [`number.decimal\next_toward`](../../docs/core_catalog/bindings/number.lm2#L9495)
 
   **Call shape [`mpd_next_toward`](../../docs/core_catalog/bindings/number.lm2#L9495):**
 
   ```lm2
-  number\decimal\mpdecimal\next_toward(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\next_toward(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-840)
@@ -1165,12 +1165,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qceil`](../../docs/core_catalog/bindings/number.lm2#L8639)
+- [`number.decimal\qceil`](../../docs/core_catalog/bindings/number.lm2#L8639)
 
   **Call shape [`mpd_qceil`](../../docs/core_catalog/bindings/number.lm2#L8639):**
 
   ```lm2
-  number\decimal\mpdecimal\qceil(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qceil(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:7519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7519)
@@ -1183,14 +1183,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qfinalize`](../../docs/core_catalog/bindings/number.lm2#L7917)
+- [`number.decimal\qfinalize`](../../docs/core_catalog/bindings/number.lm2#L7917)
 
   Finalize all operations.
 
   **Call shape [`mpd_qfinalize`](../../docs/core_catalog/bindings/number.lm2#L7917):**
 
   ```lm2
-  number\decimal\mpdecimal\qfinalize(input_result input_ctx input_status)
+  number.decimal\mpdecimal\qfinalize(input_result input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1965)
@@ -1203,12 +1203,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qfloor`](../../docs/core_catalog/bindings/number.lm2#L8662)
+- [`number.decimal\qfloor`](../../docs/core_catalog/bindings/number.lm2#L8662)
 
   **Call shape [`mpd_qfloor`](../../docs/core_catalog/bindings/number.lm2#L8662):**
 
   ```lm2
-  number\decimal\mpdecimal\qfloor(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qfloor(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:7502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7502)
@@ -1221,14 +1221,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qnext_minus`](../../docs/core_catalog/bindings/number.lm2#L8746)
+- [`number.decimal\qnext_minus`](../../docs/core_catalog/bindings/number.lm2#L8746)
 
   The largest representable number that is smaller than the operand.
 
   **Call shape [`mpd_qnext_minus`](../../docs/core_catalog/bindings/number.lm2#L8746):**
 
   ```lm2
-  number\decimal\mpdecimal\qnext_minus(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qnext_minus(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:6286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6286)
@@ -1241,14 +1241,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qnext_plus`](../../docs/core_catalog/bindings/number.lm2#L8758)
+- [`number.decimal\qnext_plus`](../../docs/core_catalog/bindings/number.lm2#L8758)
 
   The smallest representable number that is larger than the operand.
 
   **Call shape [`mpd_qnext_plus`](../../docs/core_catalog/bindings/number.lm2#L8758):**
 
   ```lm2
-  number\decimal\mpdecimal\qnext_plus(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qnext_plus(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:6333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6333)
@@ -1261,14 +1261,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qnext_toward`](../../docs/core_catalog/bindings/number.lm2#L9101)
+- [`number.decimal\qnext_toward`](../../docs/core_catalog/bindings/number.lm2#L9101)
 
   The number closest to the first operand that is in the direction towards the second operand.
 
   **Call shape [`mpd_qnext_toward`](../../docs/core_catalog/bindings/number.lm2#L9101):**
 
   ```lm2
-  number\decimal\mpdecimal\qnext_toward(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qnext_toward(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:6383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6383)
@@ -1281,12 +1281,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qquantize`](../../docs/core_catalog/bindings/number.lm2#L9129)
+- [`number.decimal\qquantize`](../../docs/core_catalog/bindings/number.lm2#L9129)
 
   **Call shape [`mpd_qquantize`](../../docs/core_catalog/bindings/number.lm2#L9129):**
 
   ```lm2
-  number\decimal\mpdecimal\qquantize(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qquantize(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:7104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7104)
@@ -1311,29 +1311,29 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   RoundMoneyToCents:
       return: int
       run:
-          context :number\decimal\mpdecimal\mpd_context_t
+          context :number.decimal\mpdecimal\mpd_context_t
           status :uint32_t 0
-          number\decimal\defaultcontext(@context)
+          number.decimal\defaultcontext(@context)
           context\prec := 28
           context\round := MpDecimalNative\roundHalfEven()
           context\traps := 0
-          @number\decimal\mpdecimal\mpd_t:
-              amount := number\decimal\qnew()
-              quantum := number\decimal\qnew()
-              rounded := number\decimal\qnew()
+          @number.decimal\mpdecimal\mpd_t:
+              amount := number.decimal\qnew()
+              quantum := number.decimal\qnew()
+              rounded := number.decimal\qnew()
           Standard\assert(amount != 0 && quantum != 0 && rounded != 0)
-          number\decimal\qset_string(amount "1.005" @context @status)
-          number\decimal\qset_string(quantum "0.01" @context @status)
+          number.decimal\qset_string(amount "1.005" @context @status)
+          number.decimal\qset_string(quantum "0.01" @context @status)
           Standard\assert(status = 0)
-          number\decimal\qquantize(rounded amount quantum @context @status)
+          number.decimal\qquantize(rounded amount quantum @context @status)
           Standard\assert(status = (MpDecimalNative\roundedFlag() | MpDecimalNative\inexactFlag()))
-          text :@char number\decimal\to_sci(rounded 1)
+          text :@char number.decimal\to_sci(rounded 1)
           Standard\assert(text != 0)
           Standard\assert(Standard\strcmp(text "1.00") = 0)
           MpDecimalNative\freeText(text)
-          number\decimal\del(rounded)
-          number\decimal\del(quantum)
-          number\decimal\del(amount)
+          number.decimal\del(rounded)
+          number.decimal\del(quantum)
+          number.decimal\del(amount)
           Standard\puts("HALF_EVEN: 1.005 -> 1.00; Rounded + Inexact")
           return: 0
   ```
@@ -1342,12 +1342,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_round_money_to_cents.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_round_money_to_cents.lm3&lang=en&ref=main#line-1)
 
-- [`number\decimal\qreduce`](../../docs/core_catalog/bindings/number.lm2#L8781)
+- [`number.decimal\qreduce`](../../docs/core_catalog/bindings/number.lm2#L8781)
 
   **Call shape [`mpd_qreduce`](../../docs/core_catalog/bindings/number.lm2#L8781):**
 
   ```lm2
-  number\decimal\mpdecimal\qreduce(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qreduce(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:7178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7178)
@@ -1360,14 +1360,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qrescale`](../../docs/core_catalog/bindings/number.lm2#L8280)
+- [`number.decimal\qrescale`](../../docs/core_catalog/bindings/number.lm2#L8280)
 
   Rescale a number so that it has exponent 'exp'. Does not regard context precision, emax, emin, but uses the rounding mode. Special numbers are quietly copied. Restrictions:
 
   **Call shape [`mpd_qrescale`](../../docs/core_catalog/bindings/number.lm2#L8280):**
 
   ```lm2
-  number\decimal\mpdecimal\qrescale(input_result input_a input_exp input_ctx input_status)
+  number.decimal\mpdecimal\qrescale(input_result input_a input_exp input_ctx input_status)
   ```
 
   <details>
@@ -1388,14 +1388,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qrescale_fmt`](../../docs/core_catalog/bindings/number.lm2#L8295)
+- [`number.decimal\qrescale_fmt`](../../docs/core_catalog/bindings/number.lm2#L8295)
 
   Same as mpd_qrescale, but with relaxed restrictions. The result of this function should only be used for formatting a number and never as input for other operations.
 
   **Call shape [`mpd_qrescale_fmt`](../../docs/core_catalog/bindings/number.lm2#L8295):**
 
   ```lm2
-  number\decimal\mpdecimal\qrescale_fmt(input_result input_a input_exp input_ctx input_status)
+  number.decimal\mpdecimal\qrescale_fmt(input_result input_a input_exp input_ctx input_status)
   ```
 
   <details>
@@ -1416,14 +1416,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qscaleb`](../../docs/core_catalog/bindings/number.lm2#L9158)
+- [`number.decimal\qscaleb`](../../docs/core_catalog/bindings/number.lm2#L9158)
 
   b must be an integer with exponent 0 and in the range +-2*(emax + prec). XXX: In my opinion +-(2*emax + prec) would be more sensible. The result is a with the value of b added to its exponent.
 
   **Call shape [`mpd_qscaleb`](../../docs/core_catalog/bindings/number.lm2#L9158):**
 
   ```lm2
-  number\decimal\mpdecimal\qscaleb(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qscaleb(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:3042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-3042)
@@ -1436,12 +1436,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qtrunc`](../../docs/core_catalog/bindings/number.lm2#L8827)
+- [`number.decimal\qtrunc`](../../docs/core_catalog/bindings/number.lm2#L8827)
 
   **Call shape [`mpd_qtrunc`](../../docs/core_catalog/bindings/number.lm2#L8827):**
 
   ```lm2
-  number\decimal\mpdecimal\qtrunc(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qtrunc(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:7490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7490)
@@ -1454,12 +1454,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\quantize`](../../docs/core_catalog/bindings/number.lm2#L9519)
+- [`number.decimal\quantize`](../../docs/core_catalog/bindings/number.lm2#L9519)
 
   **Call shape [`mpd_quantize`](../../docs/core_catalog/bindings/number.lm2#L9519):**
 
   ```lm2
-  number\decimal\mpdecimal\quantize(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\quantize(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-873)
@@ -1472,12 +1472,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\rescale`](../../docs/core_catalog/bindings/number.lm2#L8385)
+- [`number.decimal\rescale`](../../docs/core_catalog/bindings/number.lm2#L8385)
 
   **Call shape [`mpd_rescale`](../../docs/core_catalog/bindings/number.lm2#L8385):**
 
   ```lm2
-  number\decimal\mpdecimal\rescale(input_result input_a input_exp input_ctx)
+  number.decimal\mpdecimal\rescale(input_result input_a input_exp input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-881)
@@ -1490,12 +1490,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\scaleb`](../../docs/core_catalog/bindings/number.lm2#L9541)
+- [`number.decimal\scaleb`](../../docs/core_catalog/bindings/number.lm2#L9541)
 
   **Call shape [`mpd_scaleb`](../../docs/core_catalog/bindings/number.lm2#L9541):**
 
   ```lm2
-  number\decimal\mpdecimal\scaleb(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\scaleb(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-406)
@@ -1508,12 +1508,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\trunc`](../../docs/core_catalog/bindings/number.lm2#L9834)
+- [`number.decimal\trunc`](../../docs/core_catalog/bindings/number.lm2#L9834)
 
   **Call shape [`mpd_trunc`](../../docs/core_catalog/bindings/number.lm2#L9834):**
 
   ```lm2
-  number\decimal\mpdecimal\trunc(input_result input_a input_ctx)
+  number.decimal\mpdecimal\trunc(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-929)
@@ -1534,14 +1534,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 | `arg1` | In computational `decDouble*`, `decQuad*`, `decNumber*`, destination storage for the result. |
 | `arg2`, `arg3`, `arg4` | Operands follow the destination, then the context: `arg3` for unary operations, `arg4` for binary operations, `arg5` for `FMA`. |
 
-- [`number\decimal\decQuadCanonical`](../../docs/core_catalog/bindings/number.lm2#L5317)
+- [`number.decimal\decQuadCanonical`](../../docs/core_catalog/bindings/number.lm2#L5317)
 
   Copies
 
   **Call shape [`decQuadCanonical`](../../docs/core_catalog/bindings/number.lm2#L5317):**
 
   ```lm2
-  number\decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_15e59e89f85bcd92"></a>
@@ -1550,7 +1550,7 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decQuadCanonical` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decQuad number\decimal\decnumber\decQuadCanonical(inputDecQuad1 inputDecQuad2)
+  address :@number.decimal\decnumber\decQuad number.decimal\decnumber\decQuadCanonical(inputDecQuad1 inputDecQuad2)
   hasAddress :int (address != 0)
   ```
 
@@ -1566,12 +1566,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadNextMinus`](../../docs/core_catalog/bindings/number.lm2#L5601)
+- [`number.decimal\decQuadNextMinus`](../../docs/core_catalog/bindings/number.lm2#L5601)
 
   **Call shape [`decQuadNextMinus`](../../docs/core_catalog/bindings/number.lm2#L5601):**
 
   ```lm2
-  number\decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:2692 (decFloatNextMinus)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2692)
@@ -1584,12 +1584,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadNextPlus`](../../docs/core_catalog/bindings/number.lm2#L5608)
+- [`number.decimal\decQuadNextPlus`](../../docs/core_catalog/bindings/number.lm2#L5608)
 
   **Call shape [`decQuadNextPlus`](../../docs/core_catalog/bindings/number.lm2#L5608):**
 
   ```lm2
-  number\decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:2735 (decFloatNextPlus)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2735)
@@ -1602,12 +1602,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadNextToward`](../../docs/core_catalog/bindings/number.lm2#L5483)
+- [`number.decimal\decQuadNextToward`](../../docs/core_catalog/bindings/number.lm2#L5483)
 
   **Call shape [`decQuadNextToward`](../../docs/core_catalog/bindings/number.lm2#L5483):**
 
   ```lm2
-  number\decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2781 (decFloatNextToward)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2781)
@@ -1620,12 +1620,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadQuantize`](../../docs/core_catalog/bindings/number.lm2#L5499)
+- [`number.decimal\decQuadQuantize`](../../docs/core_catalog/bindings/number.lm2#L5499)
 
   **Call shape [`decQuadQuantize`](../../docs/core_catalog/bindings/number.lm2#L5499):**
 
   ```lm2
-  number\decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2899 (decFloatQuantize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2899)
@@ -1638,12 +1638,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadScaleB`](../../docs/core_catalog/bindings/number.lm2#L5534)
+- [`number.decimal\decQuadScaleB`](../../docs/core_catalog/bindings/number.lm2#L5534)
 
   **Call shape [`decQuadScaleB`](../../docs/core_catalog/bindings/number.lm2#L5534):**
 
   ```lm2
-  number\decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3353 (decFloatScaleB)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3353)
@@ -1656,12 +1656,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal128Canonical`](../../docs/core_catalog/bindings/number.lm2#L5825)
+- [`number.decimal\decimal128Canonical`](../../docs/core_catalog/bindings/number.lm2#L5825)
 
   **Call shape [`decimal128Canonical`](../../docs/core_catalog/bindings/number.lm2#L5825):**
 
   ```lm2
-  number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decimal128.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-490)
@@ -1679,12 +1679,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
 **Arguments:** `arg1`, `arg2` — In `decimal32Canonical`, `arg1` is the destination number and `arg2` the source number.
 
-- [`number\decimal\decimal32Canonical`](../../docs/core_catalog/bindings/number.lm2#L5870)
+- [`number.decimal\decimal32Canonical`](../../docs/core_catalog/bindings/number.lm2#L5870)
 
   **Call shape [`decimal32Canonical`](../../docs/core_catalog/bindings/number.lm2#L5870):**
 
   ```lm2
-  number\decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_541414a139afa667"></a>
@@ -1693,7 +1693,7 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decimal32Canonical` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decimal32 number\decimal\decnumber\decimal32Canonical(inputDecimal321 inputDecimal322)
+  address :@number.decimal\decnumber\decimal32 number.decimal\decnumber\decimal32Canonical(inputDecimal321 inputDecimal322)
   hasAddress :int (address != 0)
   ```
 
@@ -1721,12 +1721,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 | `ctx` | Context sets precision, rounding and exponent range. |
 | `status` | Destination for completion flags of quiet `mpd_q*` forms. |
 
-- [`number\decimal\decDoubleLogB`](../../docs/core_catalog/bindings/number.lm2#L4636)
+- [`number.decimal\decDoubleLogB`](../../docs/core_catalog/bindings/number.lm2#L4636)
 
   **Call shape [`decDoubleLogB`](../../docs/core_catalog/bindings/number.lm2#L4636):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:2475 (decFloatLogB)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2475)
@@ -1739,12 +1739,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberExp`](../../docs/core_catalog/bindings/number.lm2#L5102)
+- [`number.decimal\decNumberExp`](../../docs/core_catalog/bindings/number.lm2#L5102)
 
   **Call shape [`decNumberExp`](../../docs/core_catalog/bindings/number.lm2#L5102):**
 
   ```lm2
-  number\decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1036)
@@ -1757,12 +1757,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\decNumberLn`](../../docs/core_catalog/bindings/number.lm2#L5116)
+- [`number.decimal\decNumberLn`](../../docs/core_catalog/bindings/number.lm2#L5116)
 
   **Call shape [`decNumberLn`](../../docs/core_catalog/bindings/number.lm2#L5116):**
 
   ```lm2
-  number\decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1256)
@@ -1775,12 +1775,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\decNumberLog10`](../../docs/core_catalog/bindings/number.lm2#L5123)
+- [`number.decimal\decNumberLog10`](../../docs/core_catalog/bindings/number.lm2#L5123)
 
   **Call shape [`decNumberLog10`](../../docs/core_catalog/bindings/number.lm2#L5123):**
 
   ```lm2
-  number\decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1384)
@@ -1793,12 +1793,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\decNumberLogB`](../../docs/core_catalog/bindings/number.lm2#L5131)
+- [`number.decimal\decNumberLogB`](../../docs/core_catalog/bindings/number.lm2#L5131)
 
   **Call shape [`decNumberLogB`](../../docs/core_catalog/bindings/number.lm2#L5131):**
 
   ```lm2
-  number\decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1322)
@@ -1811,12 +1811,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberPower`](../../docs/core_catalog/bindings/number.lm2#L4988)
+- [`number.decimal\decNumberPower`](../../docs/core_catalog/bindings/number.lm2#L4988)
 
   **Call shape [`decNumberPower`](../../docs/core_catalog/bindings/number.lm2#L4988):**
 
   ```lm2
-  number\decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:1937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1937)
@@ -1829,12 +1829,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\decNumberSquareRoot`](../../docs/core_catalog/bindings/number.lm2#L5187)
+- [`number.decimal\decNumberSquareRoot`](../../docs/core_catalog/bindings/number.lm2#L5187)
 
   **Call shape [`decNumberSquareRoot`](../../docs/core_catalog/bindings/number.lm2#L5187):**
 
   ```lm2
-  number\decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:2801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2801)
@@ -1847,12 +1847,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadLogB`](../../docs/core_catalog/bindings/number.lm2#L5587)
+- [`number.decimal\decQuadLogB`](../../docs/core_catalog/bindings/number.lm2#L5587)
 
   **Call shape [`decQuadLogB`](../../docs/core_catalog/bindings/number.lm2#L5587):**
 
   ```lm2
-  number\decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:2475 (decFloatLogB)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2475)
@@ -1865,14 +1865,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\adjexp`](../../docs/core_catalog/bindings/number.lm2#L10926)
+- [`number.decimal\adjexp`](../../docs/core_catalog/bindings/number.lm2#L10926)
 
   Adjusted exponent
 
   **Call shape [`mpd_adjexp`](../../docs/core_catalog/bindings/number.lm2#L10926):**
 
   ```lm2
-  number\decimal\mpdecimal\adjexp(input_dec)
+  number.decimal\mpdecimal\adjexp(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-201)
@@ -1885,12 +1885,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\exp`](../../docs/core_catalog/bindings/number.lm2#L9696)
+- [`number.decimal\exp`](../../docs/core_catalog/bindings/number.lm2#L9696)
 
   **Call shape [`mpd_exp`](../../docs/core_catalog/bindings/number.lm2#L9696):**
 
   ```lm2
-  number\decimal\mpdecimal\exp(input_result input_a input_ctx)
+  number.decimal\mpdecimal\exp(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-691)
@@ -1903,14 +1903,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\exp_digits`](../../docs/core_catalog/bindings/number.lm2#L10537)
+- [`number.decimal\exp_digits`](../../docs/core_catalog/bindings/number.lm2#L10537)
 
   number of digits in the exponent, undefined for MPD_SSIZE_MIN
 
   **Call shape [`mpd_exp_digits`](../../docs/core_catalog/bindings/number.lm2#L10537):**
 
   ```lm2
-  number\decimal\mpdecimal\exp_digits(input_exp)
+  number.decimal\mpdecimal\exp_digits(input_exp)
   ```
 
   <a id="worked-capi_fae44d789ee3a2fa"></a>
@@ -1919,7 +1919,7 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Compare the result of `exp_digits` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := number\decimal\mpdecimal\exp_digits(exp), matches := observed = expected
+  int: observed := number.decimal\mpdecimal\exp_digits(exp), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1941,12 +1941,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\ieee_context`](../../docs/core_catalog/bindings/number.lm2#L7297)
+- [`number.decimal\ieee_context`](../../docs/core_catalog/bindings/number.lm2#L7297)
 
   **Call shape [`mpd_ieee_context`](../../docs/core_catalog/bindings/number.lm2#L7297):**
 
   ```lm2
-  number\decimal\mpdecimal\ieee_context(input_ctx input_bits)
+  number.decimal\mpdecimal\ieee_context(input_ctx input_bits)
   ```
 
   **C implementation:** [context.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-128)
@@ -1959,12 +1959,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\invroot`](../../docs/core_catalog/bindings/number.lm2#L9724)
+- [`number.decimal\invroot`](../../docs/core_catalog/bindings/number.lm2#L9724)
 
   **Call shape [`mpd_invroot`](../../docs/core_catalog/bindings/number.lm2#L9724):**
 
   ```lm2
-  number\decimal\mpdecimal\invroot(input_result input_a input_ctx)
+  number.decimal\mpdecimal\invroot(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-961)
@@ -1977,12 +1977,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\ln`](../../docs/core_catalog/bindings/number.lm2#L9733)
+- [`number.decimal\ln`](../../docs/core_catalog/bindings/number.lm2#L9733)
 
   **Call shape [`mpd_ln`](../../docs/core_catalog/bindings/number.lm2#L9733):**
 
   ```lm2
-  number\decimal\mpdecimal\ln(input_result input_a input_ctx)
+  number.decimal\mpdecimal\ln(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-708)
@@ -1995,12 +1995,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\log10`](../../docs/core_catalog/bindings/number.lm2#L9742)
+- [`number.decimal\log10`](../../docs/core_catalog/bindings/number.lm2#L9742)
 
   **Call shape [`mpd_log10`](../../docs/core_catalog/bindings/number.lm2#L9742):**
 
   ```lm2
-  number\decimal\mpdecimal\log10(input_result input_a input_ctx)
+  number.decimal\mpdecimal\log10(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-716)
@@ -2013,12 +2013,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\logb`](../../docs/core_catalog/bindings/number.lm2#L9751)
+- [`number.decimal\logb`](../../docs/core_catalog/bindings/number.lm2#L9751)
 
   **Call shape [`mpd_logb`](../../docs/core_catalog/bindings/number.lm2#L9751):**
 
   ```lm2
-  number\decimal\mpdecimal\logb(input_result input_a input_ctx)
+  number.decimal\mpdecimal\logb(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-382)
@@ -2031,12 +2031,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\pow`](../../docs/core_catalog/bindings/number.lm2#L9591)
+- [`number.decimal\pow`](../../docs/core_catalog/bindings/number.lm2#L9591)
 
   **Call shape [`mpd_pow`](../../docs/core_catalog/bindings/number.lm2#L9591):**
 
   ```lm2
-  number\decimal\mpdecimal\pow(input_result input_base input_exp input_ctx)
+  number.decimal\mpdecimal\pow(input_result input_base input_exp input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-856)
@@ -2049,14 +2049,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\qexp`](../../docs/core_catalog/bindings/number.lm2#L8651)
+- [`number.decimal\qexp`](../../docs/core_catalog/bindings/number.lm2#L8651)
 
   exp(a)
 
   **Call shape [`mpd_qexp`](../../docs/core_catalog/bindings/number.lm2#L8651):**
 
   ```lm2
-  number\decimal\mpdecimal\qexp(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qexp(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:4494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4494)
@@ -2069,12 +2069,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\qinvroot`](../../docs/core_catalog/bindings/number.lm2#L8686)
+- [`number.decimal\qinvroot`](../../docs/core_catalog/bindings/number.lm2#L8686)
 
   **Call shape [`mpd_qinvroot`](../../docs/core_catalog/bindings/number.lm2#L8686):**
 
   ```lm2
-  number\decimal\mpdecimal\qinvroot(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qinvroot(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:7996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7996)
@@ -2087,14 +2087,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qln`](../../docs/core_catalog/bindings/number.lm2#L8698)
+- [`number.decimal\qln`](../../docs/core_catalog/bindings/number.lm2#L8698)
 
   ln(a)
 
   **Call shape [`mpd_qln`](../../docs/core_catalog/bindings/number.lm2#L8698):**
 
   ```lm2
-  number\decimal\mpdecimal\qln(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qln(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:5059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-5059)
@@ -2107,14 +2107,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\qln10`](../../docs/core_catalog/bindings/number.lm2#L7841)
+- [`number.decimal\qln10`](../../docs/core_catalog/bindings/number.lm2#L7841)
 
   Set 'result' to log(10). Ulp error: abs(result - log(10)) < ulp(log(10)) Relative error: abs(result - log(10)) < 5 * 10**-prec * log(10)
 
   **Call shape [`mpd_qln10`](../../docs/core_catalog/bindings/number.lm2#L7841):**
 
   ```lm2
-  number\decimal\mpdecimal\qln10(input_result input_prec input_status)
+  number.decimal\mpdecimal\qln10(input_result input_prec input_status)
   ```
 
   <details>
@@ -2135,14 +2135,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qlog10`](../../docs/core_catalog/bindings/number.lm2#L8710)
+- [`number.decimal\qlog10`](../../docs/core_catalog/bindings/number.lm2#L8710)
 
   log10(a)
 
   **Call shape [`mpd_qlog10`](../../docs/core_catalog/bindings/number.lm2#L8710):**
 
   ```lm2
-  number\decimal\mpdecimal\qlog10(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qlog10(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:5251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-5251)
@@ -2155,14 +2155,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\qlogb`](../../docs/core_catalog/bindings/number.lm2#L8722)
+- [`number.decimal\qlogb`](../../docs/core_catalog/bindings/number.lm2#L8722)
 
   Exponent of the magnitude of the most significant digit of the operand.
 
   **Call shape [`mpd_qlogb`](../../docs/core_catalog/bindings/number.lm2#L8722):**
 
   ```lm2
-  number\decimal\mpdecimal\qlogb(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qlogb(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2850)
@@ -2175,14 +2175,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qpow`](../../docs/core_catalog/bindings/number.lm2#L9222)
+- [`number.decimal\qpow`](../../docs/core_catalog/bindings/number.lm2#L9222)
 
   The power function: base**exp
 
   **Call shape [`mpd_qpow`](../../docs/core_catalog/bindings/number.lm2#L9222):**
 
   ```lm2
-  number\decimal\mpdecimal\qpow(input_result input_base input_exp input_ctx input_status)
+  number.decimal\mpdecimal\qpow(input_result input_base input_exp input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:6851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6851)
@@ -2195,12 +2195,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\qsqrt`](../../docs/core_catalog/bindings/number.lm2#L8816)
+- [`number.decimal\qsqrt`](../../docs/core_catalog/bindings/number.lm2#L8816)
 
   **Call shape [`mpd_qsqrt`](../../docs/core_catalog/bindings/number.lm2#L8816):**
 
   ```lm2
-  number\decimal\mpdecimal\qsqrt(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsqrt(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:8168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-8168)
@@ -2213,12 +2213,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\sqrt`](../../docs/core_catalog/bindings/number.lm2#L9825)
+- [`number.decimal\sqrt`](../../docs/core_catalog/bindings/number.lm2#L9825)
 
   **Call shape [`mpd_sqrt`](../../docs/core_catalog/bindings/number.lm2#L9825):**
 
   ```lm2
-  number\decimal\mpdecimal\sqrt(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sqrt(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-953)
@@ -2243,12 +2243,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 | `ctx` | Context sets precision, rounding and exponent range. |
 | `status` | Destination for completion flags of quiet `mpd_q*` forms. |
 
-- [`number\decimal\decDoubleReduce`](../../docs/core_catalog/bindings/number.lm2#L4671)
+- [`number.decimal\decDoubleReduce`](../../docs/core_catalog/bindings/number.lm2#L4671)
 
   **Call shape [`decDoubleReduce`](../../docs/core_catalog/bindings/number.lm2#L4671):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:3189 (decFloatReduce)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3189)
@@ -2261,12 +2261,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberReduce`](../../docs/core_catalog/bindings/number.lm2#L5180)
+- [`number.decimal\decNumberReduce`](../../docs/core_catalog/bindings/number.lm2#L5180)
 
   **Call shape [`decNumberReduce`](../../docs/core_catalog/bindings/number.lm2#L5180):**
 
   ```lm2
-  number\decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
   ```
 
   <a id="worked-capi_15cb34d884e11f88"></a>
@@ -2275,7 +2275,7 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Save the address returned by `decNumberReduce` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
+  address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
   hasAddress :int (address != 0)
   ```
 
@@ -2291,12 +2291,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadReduce`](../../docs/core_catalog/bindings/number.lm2#L5622)
+- [`number.decimal\decQuadReduce`](../../docs/core_catalog/bindings/number.lm2#L5622)
 
   **Call shape [`decQuadReduce`](../../docs/core_catalog/bindings/number.lm2#L5622):**
 
   ```lm2
-  number\decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:3189 (decFloatReduce)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3189)
@@ -2309,12 +2309,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\powmod`](../../docs/core_catalog/bindings/number.lm2#L9298)
+- [`number.decimal\powmod`](../../docs/core_catalog/bindings/number.lm2#L9298)
 
   **Call shape [`mpd_powmod`](../../docs/core_catalog/bindings/number.lm2#L9298):**
 
   ```lm2
-  number\decimal\mpdecimal\powmod(input_result input_base input_exp input_mod input_ctx)
+  number.decimal\mpdecimal\powmod(input_result input_base input_exp input_mod input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-864)
@@ -2327,14 +2327,14 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\qpowmod`](../../docs/core_catalog/bindings/number.lm2#L9264)
+- [`number.decimal\qpowmod`](../../docs/core_catalog/bindings/number.lm2#L9264)
 
   The powmod function: (base**exp) % mod
 
   **Call shape [`mpd_qpowmod`](../../docs/core_catalog/bindings/number.lm2#L9264):**
 
   ```lm2
-  number\decimal\mpdecimal\qpowmod(input_result input_base input_exp input_mod input_ctx input_status)
+  number.decimal\mpdecimal\qpowmod(input_result input_base input_exp input_mod input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:6972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6972)
@@ -2347,12 +2347,12 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\decimal\reduce`](../../docs/core_catalog/bindings/number.lm2#L9796)
+- [`number.decimal\reduce`](../../docs/core_catalog/bindings/number.lm2#L9796)
 
   **Call shape [`mpd_reduce`](../../docs/core_catalog/bindings/number.lm2#L9796):**
 
   ```lm2
-  number\decimal\mpdecimal\reduce(input_result input_a input_ctx)
+  number.decimal\mpdecimal\reduce(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-889)

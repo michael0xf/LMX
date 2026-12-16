@@ -34,8 +34,8 @@ C99Help_extras_whereami:
     ---
     Fixture:
         entry :[]char "capi_5f8b741ff264264e"
-        adapter :[]char "os\\path\\wai_getExecutablePath"
-        call :[]char "os\\path\\wai_getExecutablePath"
+        adapter :[]char "os.path\\wai_getExecutablePath"
+        call :[]char "os.path\\wai_getExecutablePath"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "out"
@@ -55,7 +55,7 @@ C99Help_extras_whereami:
             dirname_length :@int
             return: int
             run:
-                return: os\path\wai_getExecutablePath(out capacity dirname_length)
+                return: os.path\wai_getExecutablePath(out capacity dirname_length)
     ---
     Tests:
         file :[]char "extras_whereami.help.lm2"

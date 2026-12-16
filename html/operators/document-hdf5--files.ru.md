@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\hdf5`.
+Группа: `document.hdf5`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@
 | `es_id` | Event set или запрос асинхронной операции; wait/cancel возвращают состояние и число ещё выполняемых/неотменённых операций. Timeout задаёт предел ожидания по API HDF5. |
 | `flags`, `scope`, `file_info`, `config_ptr`, `intent`, `buf_ptr`, `buf_len` | Режим открытия/flush, сведения о файле и настройки cache. Буфер образа файла передают вместе с длиной. |
 
-- [`document\hdf5\H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L41865)
+- [`document.hdf5\H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L41865)
 
   ------------------------------------------------------------------------- function: H5Fclear_elink_file_cache
 
@@ -38,7 +38,7 @@
   **Форма вызова [`H5Fclear_elink_file_cache`](../../docs/core_catalog/bindings/document.lm2#L41865):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fclear_elink_file_cache(input_file_id)
+  document.hdf5\hdf5\H5Fclear_elink_file_cache(input_file_id)
   ```
 
   <details>
@@ -58,7 +58,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L41873)
+- [`document.hdf5\H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L41873)
 
   file_id), сбросив все данные в storage.
 
@@ -69,7 +69,7 @@
   **Форма вызова [`H5Fclose`](../../docs/core_catalog/bindings/document.lm2#L41873):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fclose(input_file_id)
+  document.hdf5\hdf5\H5Fclose(input_file_id)
   ```
 
   <details>
@@ -107,7 +107,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L44545)
+- [`document.hdf5\H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L44545)
 
   ------------------------------------------------------------------------- function: H5Fclose_async
 
@@ -118,7 +118,7 @@
   **Форма вызова [`H5Fclose_async`](../../docs/core_catalog/bindings/document.lm2#L44545):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fclose_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
+  document.hdf5\hdf5\H5Fclose_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
   ```
 
   <details>
@@ -138,7 +138,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L45330)
+- [`document.hdf5\H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L45330)
 
   H5Fcreate() — основная function для создания файлов HDF5; он создает новый файл HDF5 с указанным именем и списками свойств.
 
@@ -153,7 +153,7 @@
   **Форма вызова [`H5Fcreate`](../../docs/core_catalog/bindings/document.lm2#L45330):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fcreate(input_filename input_flags input_fcpl_id input_fapl_id)
+  document.hdf5\hdf5\H5Fcreate(input_filename input_flags input_fcpl_id input_fapl_id)
   ```
 
   <details>
@@ -208,7 +208,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43577)
+- [`document.hdf5\H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43577)
 
   ------------------------------------------------------------------------- function: H5Fcreate_async
 
@@ -219,7 +219,7 @@
   **Форма вызова [`H5Fcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43577):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fcreate_async(input_app_file input_app_func input_app_line input_filename input_flags input_fcpl_id input_fapl_id input_es_id)
+  document.hdf5\hdf5\H5Fcreate_async(input_app_file input_app_func input_app_line input_filename input_flags input_fcpl_id input_fapl_id input_es_id)
   ```
 
   <details>
@@ -241,7 +241,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L45862)
+- [`document.hdf5\H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L45862)
 
   H5Fflush() заставляет все buffer, связанные с файлом, немедленно сбрасываться в storage без удаления данных из cache.
 
@@ -254,7 +254,7 @@
   **Форма вызова [`H5Fflush`](../../docs/core_catalog/bindings/document.lm2#L45862):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fflush(input_object_id input_scope)
+  document.hdf5\hdf5\H5Fflush(input_object_id input_scope)
   ```
 
   <details>
@@ -287,7 +287,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L43602)
+- [`document.hdf5\H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L43602)
 
   ------------------------------------------------------------------------- function: H5Fflush_async
 
@@ -299,7 +299,7 @@
   **Форма вызова [`H5Fflush_async`](../../docs/core_catalog/bindings/document.lm2#L43602):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fflush_async(input_app_file input_app_func input_app_line input_object_id input_scope input_es_id)
+  document.hdf5\hdf5\H5Fflush_async(input_app_file input_app_func input_app_line input_object_id input_scope input_es_id)
   ```
 
   <details>
@@ -319,7 +319,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41823)
+- [`document.hdf5\H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41823)
 
   Внутренние процедуры API
 
@@ -330,7 +330,7 @@
   **Форма вызова [`H5Fformat_convert`](../../docs/core_catalog/bindings/document.lm2#L41823):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fformat_convert(input_fid)
+  document.hdf5\hdf5\H5Fformat_convert(input_fid)
   ```
 
   <details>
@@ -353,7 +353,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41835)
+- [`document.hdf5\H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41835)
 
   ------------------------------------------------------------------------- function: H5Fget_access_plist
 
@@ -366,7 +366,7 @@
   **Форма вызова [`H5Fget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L41835):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_access_plist(input_file_id)
+  document.hdf5\hdf5\H5Fget_access_plist(input_file_id)
   ```
 
   <details>
@@ -388,7 +388,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41843)
+- [`document.hdf5\H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41843)
 
   ------------------------------------------------------------------------- function: H5Fget_create_plist
 
@@ -401,7 +401,7 @@
   **Форма вызова [`H5Fget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41843):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_create_plist(input_file_id)
+  document.hdf5\hdf5\H5Fget_create_plist(input_file_id)
   ```
 
   <details>
@@ -421,7 +421,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L53735)
+- [`document.hdf5\H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L53735)
 
   H5Fget_dset_no_attrs_hint() извлекает настройку подсказки об отсутствии атрибутов dataset для файла, указанного идентификатором файла \p file_id. Этот параметр используется для информирования библиотеки о необходимости создания минимизированных заголовков object dataset, когда `true.`
 
@@ -430,7 +430,7 @@
   **Форма вызова [`H5Fget_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L53735):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_dset_no_attrs_hint(input_file_id input_minimize)
+  document.hdf5\hdf5\H5Fget_dset_no_attrs_hint(input_file_id input_minimize)
   ```
 
   <details>
@@ -452,7 +452,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L53342)
+- [`document.hdf5\H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L53342)
 
   H5Fget_eoa() извлекает EOA файла и возвращает его в parameter eoa.
 
@@ -461,7 +461,7 @@
   **Форма вызова [`H5Fget_eoa`](../../docs/core_catalog/bindings/document.lm2#L53342):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_eoa(input_file_id input_eoa)
+  document.hdf5\hdf5\H5Fget_eoa(input_file_id input_eoa)
   ```
 
   <details>
@@ -481,7 +481,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L52858)
+- [`document.hdf5\H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L52858)
 
   H5Fget_file_image() извлекает копию изображения существующего открытого файла. Эту процедуру можно использовать с файлами, открытыми с помощью драйверов виртуальных файлов (VFD) SEC2 (или POSIX), STDIO, and Core (или Memory)).
 
@@ -490,7 +490,7 @@
   **Форма вызова [`H5Fget_file_image`](../../docs/core_catalog/bindings/document.lm2#L52858):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_file_image(input_file_id input_buf_ptr input_buf_len)
+  document.hdf5\hdf5\H5Fget_file_image(input_file_id input_buf_ptr input_buf_len)
   ```
 
   <details>
@@ -522,7 +522,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L54768)
+- [`document.hdf5\H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L54768)
 
   H5Fget_fileno() извлекает номер файла для файла, указанного идентификатором файла `file_id` и pointer `fnumber` на номер файла.
 
@@ -531,7 +531,7 @@
   **Форма вызова [`H5Fget_fileno`](../../docs/core_catalog/bindings/document.lm2#L54768):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_fileno(input_file_id input_fileno)
+  document.hdf5\hdf5\H5Fget_fileno(input_file_id input_fileno)
   ```
 
   <details>
@@ -553,7 +553,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L53456)
+- [`document.hdf5\H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L53456)
 
   H5Fget_filesize() возвращает размер файла HDF5, указанный в file_id.
 
@@ -562,7 +562,7 @@
   **Форма вызова [`H5Fget_filesize`](../../docs/core_catalog/bindings/document.lm2#L53456):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_filesize(input_file_id input_size)
+  document.hdf5\hdf5\H5Fget_filesize(input_file_id input_size)
   ```
 
   <details>
@@ -584,7 +584,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L45846)
+- [`document.hdf5\H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L45846)
 
   H5Fget_free_sections() извлекает информацию о разделе свободного пространства для менеджера свободного пространства с type, связанным с файлом file_id. Если type — #H5FD_MEM_DEFAULT, эта процедура извлекает информацию о разделах свободного пространства для всех менеджеров свободного пространства в файле.
 
@@ -593,7 +593,7 @@
   **Форма вызова [`H5Fget_free_sections`](../../docs/core_catalog/bindings/document.lm2#L45846):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_free_sections(input_file_id input_type input_nsects input_sect_info)
+  document.hdf5\hdf5\H5Fget_free_sections(input_file_id input_type input_nsects input_sect_info)
   ```
 
   <details>
@@ -625,7 +625,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L41929)
+- [`document.hdf5\H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L41929)
 
   ------------------------------------------------------------------------- function: H5Fget_freespace
 
@@ -636,7 +636,7 @@
   **Форма вызова [`H5Fget_freespace`](../../docs/core_catalog/bindings/document.lm2#L41929):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_freespace(input_file_id)
+  document.hdf5\hdf5\H5Fget_freespace(input_file_id)
   ```
 
   <details>
@@ -656,7 +656,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L52455)
+- [`document.hdf5\H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L52455)
 
   H5Fget_info1() возвращает глобальную информацию для файла, связанного с идентификатором object `obj_id` в H5F_info1_t `struct`  с именем `file_info.`.
 
@@ -665,7 +665,7 @@
   **Форма вызова [`H5Fget_info1`](../../docs/core_catalog/bindings/document.lm2#L52455):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_info1(input_obj_id input_file_info)
+  document.hdf5\hdf5\H5Fget_info1(input_obj_id input_file_info)
   ```
 
   <details>
@@ -703,7 +703,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L52471)
+- [`document.hdf5\H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L52471)
 
   H5Fget_info2() возвращает глобальную информацию для файла, связанного с идентификатором object `obj_id` в H5F_info2_t `struct`  с именем `file_info.`.
 
@@ -712,7 +712,7 @@
   **Форма вызова [`H5Fget_info2`](../../docs/core_catalog/bindings/document.lm2#L52471):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_info2(input_obj_id input_file_info)
+  document.hdf5\hdf5\H5Fget_info2(input_obj_id input_file_info)
   ```
 
   <details>
@@ -755,7 +755,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L54374)
+- [`document.hdf5\H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L54374)
 
   Учитывая идентификатор открытого файла, `file_id`, H5Fget_intent()  извлекает flag предполагаемого режима доступа, передаваемый с помощью H5Fopen() при открытии файла.
 
@@ -764,7 +764,7 @@
   **Форма вызова [`H5Fget_intent`](../../docs/core_catalog/bindings/document.lm2#L54374):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_intent(input_file_id input_intent)
+  document.hdf5\hdf5\H5Fget_intent(input_file_id input_intent)
   ```
 
   <details>
@@ -792,7 +792,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L51889)
+- [`document.hdf5\H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L51889)
 
   H5AC-cache-config-t "here". H5Fget_mdc_config()  загружает текущую конфигурацию cache метаданных в instance H5AC_cache_config_t, на который указывает parameter `config_ptr`.\n field structure H5AC_cache_config_t показаны ниже: H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
@@ -801,7 +801,7 @@
   **Форма вызова [`H5Fget_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L51889):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_config(input_file_id input_config_ptr)
+  document.hdf5\hdf5\H5Fget_mdc_config(input_file_id input_config_ptr)
   ```
 
   <details>
@@ -823,7 +823,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L53312)
+- [`document.hdf5\H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L53312)
 
   hit_rate_ptr не определен, если вызов API завершается неудачно. H5Fget_mdc_hit_rate() запрашивает cache метаданных целевого файла, чтобы получить его частоту попаданий {(попадания в cache / (попадания в cache + промахи в cache))} с момента последнего сброса статистики частоты попаданий. Если к cache не обращались с момента последнего сброса статистики попадания, то частота попаданий определяется как 0.0.
 
@@ -832,7 +832,7 @@
   **Форма вызова [`H5Fget_mdc_hit_rate`](../../docs/core_catalog/bindings/document.lm2#L53312):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_hit_rate(input_file_id input_hit_rate_ptr)
+  document.hdf5\hdf5\H5Fget_mdc_hit_rate(input_file_id input_hit_rate_ptr)
   ```
 
   <details>
@@ -856,7 +856,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L53358)
+- [`document.hdf5\H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L53358)
 
   H5Fget_mdc_image_info() возвращает информацию об образе cache, если он существует.
 
@@ -865,7 +865,7 @@
   **Форма вызова [`H5Fget_mdc_image_info`](../../docs/core_catalog/bindings/document.lm2#L53358):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_image_info(input_file_id input_image_addr input_image_size)
+  document.hdf5\hdf5\H5Fget_mdc_image_info(input_file_id input_image_addr input_image_size)
   ```
 
   <details>
@@ -889,7 +889,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L53924)
+- [`document.hdf5\H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L53924)
 
   cache метаданных — это центральная часть библиотеки HDF5, с помощью которой выполняются все операции чтения и записи \Emph{метаданных файла}. Метаданные файла обычно невидимы для пользователя и используются библиотекой для таких целей, как поиск и индексирование данных. Метаданные файла не следует путать с метаданными пользователя, которые состоят из атрибутов, созданных пользователями и прикрепленных к object HDF5, таким как dataset, с помощью вызовов H5A API .
 
@@ -898,7 +898,7 @@
   **Форма вызова [`H5Fget_mdc_logging_status`](../../docs/core_catalog/bindings/document.lm2#L53924):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_logging_status(input_file_id input_is_enabled input_is_currently_logging)
+  document.hdf5\hdf5\H5Fget_mdc_logging_status(input_file_id input_is_enabled input_is_currently_logging)
   ```
 
   <details>
@@ -928,7 +928,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L54286)
+- [`document.hdf5\H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L54286)
 
   H5Fget_mdc_size() запрашивает в cache метаданных целевого файла информацию о желаемом размере и возвращает эту информацию в местах, указанных parameter pointer. Если какой-либо parameter pointer равен NULL, связанные данные не возвращаются.
 
@@ -937,7 +937,7 @@
   **Форма вызова [`H5Fget_mdc_size`](../../docs/core_catalog/bindings/document.lm2#L54286):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mdc_size(input_file_id input_max_size_ptr input_min_clean_size_ptr input_cur_size_ptr input_cur_num_entries_ptr)
+  document.hdf5\hdf5\H5Fget_mdc_size(input_file_id input_max_size_ptr input_min_clean_size_ptr input_cur_size_ptr input_cur_num_entries_ptr)
   ```
 
   <details>
@@ -963,7 +963,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L52503)
+- [`document.hdf5\H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L52503)
 
   \Bold{Режимы сбоя:} Когда входной идентификатор не является идентификатором файла. Когда pointer на выходную structure равен NULL. Когда не удалось выделить memory для `retries`.
 
@@ -972,7 +972,7 @@
   **Форма вызова [`H5Fget_metadata_read_retry_info`](../../docs/core_catalog/bindings/document.lm2#L52503):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_metadata_read_retry_info(input_file_id input_info)
+  document.hdf5\hdf5\H5Fget_metadata_read_retry_info(input_file_id input_info)
   ```
 
   <details>
@@ -1038,7 +1038,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L53719)
+- [`document.hdf5\H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L53719)
 
   1 -- MPI доступ к файлу установлен в atomic режиме. 0 -- MPI доступ к файлу установлен в неатомарном режиме. H5Fget_mpi_atomicity() извлекает текущий режим семантики согласованности для доступа к данным для файла `file_id.`.
 
@@ -1047,7 +1047,7 @@
   **Форма вызова [`H5Fget_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L53719):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_mpi_atomicity(input_file_id input_flag)
+  document.hdf5\hdf5\H5Fget_mpi_atomicity(input_file_id input_flag)
   ```
 
   <details>
@@ -1071,7 +1071,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L53028)
+- [`document.hdf5\H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L53028)
 
   H5Fget_name() извлекает имя файла, которому принадлежит object \p obj_id. object может быть файл, группа, dataset, атрибут или именованный datatype.
 
@@ -1080,7 +1080,7 @@
   **Форма вызова [`H5Fget_name`](../../docs/core_catalog/bindings/document.lm2#L53028):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_name(input_obj_id input_name input_size)
+  document.hdf5\hdf5\H5Fget_name(input_obj_id input_name input_size)
   ```
 
   <details>
@@ -1106,7 +1106,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L55410)
+- [`document.hdf5\H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L55410)
 
   Учитывая идентификатор открытого файла file_id и желаемые type и type object, H5Fget_obj_count() возвращает количество идентификаторов открытых object для файла.
 
@@ -1121,7 +1121,7 @@
   **Форма вызова [`H5Fget_obj_count`](../../docs/core_catalog/bindings/document.lm2#L55410):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_obj_count(input_file_id input_types)
+  document.hdf5\hdf5\H5Fget_obj_count(input_file_id input_types)
   ```
 
   <details>
@@ -1158,7 +1158,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L55999)
+- [`document.hdf5\H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L55999)
 
   ------------------------------------------------------------------------ obj_id_list Учитывая идентификатор файла `file_id` и type идентифицируемых object, type, H5Fget_obj_ids() возвращает список идентификаторов для всех открытых object HDF5, соответствующих указанным критериям.
 
@@ -1167,7 +1167,7 @@
   **Форма вызова [`H5Fget_obj_ids`](../../docs/core_catalog/bindings/document.lm2#L55999):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_obj_ids(input_file_id input_types input_max_objs input_obj_id_list)
+  document.hdf5\hdf5\H5Fget_obj_ids(input_file_id input_types input_max_objs input_obj_id_list)
   ```
 
   <details>
@@ -1196,7 +1196,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L55741)
+- [`document.hdf5\H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L55741)
 
   H5Fget_page_buffering_stats() извлекает статистику буферизации страниц, такую как количество обращений к метаданным и необработанным данным (`accesses`), попаданий (`hits`), промахов (`misses`), вытеснений (`evictions`) и обращений в обход страничного buffer (`bypasses`).
 
@@ -1205,7 +1205,7 @@
   **Форма вызова [`H5Fget_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L55741):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_page_buffering_stats(input_file_id input_accesses input_hits input_misses input_evictions input_bypasses)
+  document.hdf5\hdf5\H5Fget_page_buffering_stats(input_file_id input_accesses input_hits input_misses input_evictions input_bypasses)
   ```
 
   <details>
@@ -1225,7 +1225,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L50993)
+- [`document.hdf5\H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L50993)
 
   Учитывая идентификатор файла `file_id` и список свойств доступа к файлу, `fapl_id`, H5Fget_vfd_handle()  возвращает pointer на file handle из низкоуровневого драйвера файла, который в настоящее время используется библиотекой HDF5 для файлового ввода-вывода.
 
@@ -1234,7 +1234,7 @@
   **Форма вызова [`H5Fget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L50993):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fget_vfd_handle(input_file_id input_fapl input_file_handle)
+  document.hdf5\hdf5\H5Fget_vfd_handle(input_file_id input_fapl input_file_handle)
   ```
 
   <details>
@@ -1257,7 +1257,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L51230)
+- [`document.hdf5\H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L51230)
 
   H5Fincrement_filesize() устанавливает для EOA файла максимальное значение (EOA, EOF) + `increment.` . EOA — это адрес конца файла, хранящийся в суперблоке файла, а EOF — это фактический конец файла.
 
@@ -1270,7 +1270,7 @@
   **Форма вызова [`H5Fincrement_filesize`](../../docs/core_catalog/bindings/document.lm2#L51230):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fincrement_filesize(input_file_id input_increment)
+  document.hdf5\hdf5\H5Fincrement_filesize(input_file_id input_increment)
   ```
 
   <details>
@@ -1295,7 +1295,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L45160)
+- [`document.hdf5\H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L45160)
 
   H5Fis_accessible() проверяет, можно ли открыть файл, указанный \p container_name, с помощью списка свойств доступа к файлу fapl_id.
 
@@ -1309,7 +1309,7 @@
   **Форма вызова [`H5Fis_accessible`](../../docs/core_catalog/bindings/document.lm2#L45160):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fis_accessible(input_container_name input_fapl_id)
+  document.hdf5\hdf5\H5Fis_accessible(input_container_name input_fapl_id)
   ```
 
   <details>
@@ -1337,7 +1337,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L41311)
+- [`document.hdf5\H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L41311)
 
   H5Fis_hdf5() определяет, находится ли файл в format HDF5.
 
@@ -1350,7 +1350,7 @@
   **Форма вызова [`H5Fis_hdf5`](../../docs/core_catalog/bindings/document.lm2#L41311):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fis_hdf5(input_file_name)
+  document.hdf5\hdf5\H5Fis_hdf5(input_file_name)
   ```
 
   <details>
@@ -1380,7 +1380,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L49132)
+- [`document.hdf5\H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L49132)
 
   H5Fmount() монтирует файл, указанный `child`, к object, указанному `loc` и `name`, используя свойства монтирования `plist`. Если object, указанный `loc`, является dataset, именованным datatype или атрибутом, то файл будет смонтирован в том месте, где прикреплен атрибут, dataset или именованный datatype.
 
@@ -1393,7 +1393,7 @@
   **Форма вызова [`H5Fmount`](../../docs/core_catalog/bindings/document.lm2#L49132):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fmount(input_loc_id input_name input_child input_plist)
+  document.hdf5\hdf5\H5Fmount(input_loc_id input_name input_child input_plist)
   ```
 
   <details>
@@ -1422,7 +1422,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L45290)
+- [`document.hdf5\H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L45290)
 
   {он не тестировался и не поддерживается} для использования в приложениях. \fapl_id H5Fopen() — это основная function для доступа к существующим файлам HDF5. Эта function открывает указанный файл в указанном режиме доступа и с указанным списком свойств доступа.
 
@@ -1437,7 +1437,7 @@
   **Форма вызова [`H5Fopen`](../../docs/core_catalog/bindings/document.lm2#L45290):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fopen(input_filename input_flags input_fapl_id)
+  document.hdf5\hdf5\H5Fopen(input_filename input_flags input_fapl_id)
   ```
 
   <details>
@@ -1493,7 +1493,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L43550)
+- [`document.hdf5\H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L43550)
 
   ------------------------------------------------------------------------- function: H5Fopen_async
 
@@ -1505,7 +1505,7 @@
   **Форма вызова [`H5Fopen_async`](../../docs/core_catalog/bindings/document.lm2#L43550):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fopen_async(input_app_file input_app_func input_app_line input_filename input_flags input_access_plist input_es_id)
+  document.hdf5\hdf5\H5Fopen_async(input_app_file input_app_func input_app_line input_filename input_flags input_access_plist input_es_id)
   ```
 
   <details>
@@ -1527,7 +1527,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L41853)
+- [`document.hdf5\H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L41853)
 
   H5Freopen() возвращает новый идентификатор файла для уже открытого файла HDF5, как указано в `file_id.`. Оба идентификатора совместно используют cache и другую информацию. Единственное отличие идентификаторов в том, что новый идентификатор никуда не монтируется и к нему не монтируются никакие файлы.
 
@@ -1542,7 +1542,7 @@
   **Форма вызова [`H5Freopen`](../../docs/core_catalog/bindings/document.lm2#L41853):**
 
   ```lm2
-  document\hdf5\hdf5\H5Freopen(input_file_id)
+  document.hdf5\hdf5\H5Freopen(input_file_id)
   ```
 
   <details>
@@ -1572,7 +1572,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L44566)
+- [`document.hdf5\H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L44566)
 
   ------------------------------------------------------------------------- function: H5Freopen_async
 
@@ -1584,7 +1584,7 @@
   **Форма вызова [`H5Freopen_async`](../../docs/core_catalog/bindings/document.lm2#L44566):**
 
   ```lm2
-  document\hdf5\hdf5\H5Freopen_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
+  document.hdf5\hdf5\H5Freopen_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
   ```
 
   <details>
@@ -1606,7 +1606,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L41882)
+- [`document.hdf5\H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L41882)
 
   H5Freset_mdc_hit_rate_stats() сбрасывает счетчики статистики частоты попаданий в cache метаданных, связанном с указанным файлом.
 
@@ -1617,7 +1617,7 @@
   **Форма вызова [`H5Freset_mdc_hit_rate_stats`](../../docs/core_catalog/bindings/document.lm2#L41882):**
 
   ```lm2
-  document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
+  document.hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
   ```
 
   <a id="worked-capi_32ea39a0d9208496"></a>
@@ -1626,7 +1626,7 @@
   Проверим ответ HDF5 после `H5Freset_mdc_hit_rate_stats`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
   failed :int (status < 0)
   ```
 
@@ -1662,7 +1662,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L41891)
+- [`document.hdf5\H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L41891)
 
   ------------------------------------------------------------------------- function: H5Freset_page_buffering_stats
 
@@ -1673,7 +1673,7 @@
   **Форма вызова [`H5Freset_page_buffering_stats`](../../docs/core_catalog/bindings/document.lm2#L41891):**
 
   ```lm2
-  document\hdf5\hdf5\H5Freset_page_buffering_stats(input_file_id)
+  document.hdf5\hdf5\H5Freset_page_buffering_stats(input_file_id)
   ```
 
   <details>
@@ -1693,7 +1693,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L51693)
+- [`document.hdf5\H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L51693)
 
   H5Fset_dset_no_attrs_hint() устанавливает настройку подсказки об отсутствии атрибутов dataset для файла, указанного идентификатором файла `file_id.`.
 
@@ -1706,7 +1706,7 @@
   **Форма вызова [`H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L51693):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_dset_no_attrs_hint(input_file_id input_minimize)
+  document.hdf5\hdf5\H5Fset_dset_no_attrs_hint(input_file_id input_minimize)
   ```
 
   <details>
@@ -1735,7 +1735,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L51675)
+- [`document.hdf5\H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L51675)
 
   ------------------------------------------------------------------------- function: H5Fset_latest_format
 
@@ -1748,7 +1748,7 @@
   **Форма вызова [`H5Fset_latest_format`](../../docs/core_catalog/bindings/document.lm2#L51675):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_latest_format(input_file_id input_latest_format)
+  document.hdf5\hdf5\H5Fset_latest_format(input_file_id input_latest_format)
   ```
 
   <details>
@@ -1779,7 +1779,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L45807)
+- [`document.hdf5\H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L45807)
 
   H5Fset_libver_bounds() позволяет переключить настройку границ версии для открытого файла, связанного с `file_id.`.
 
@@ -1792,7 +1792,7 @@
   **Форма вызова [`H5Fset_libver_bounds`](../../docs/core_catalog/bindings/document.lm2#L45807):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_libver_bounds(input_file_id input_low input_high)
+  document.hdf5\hdf5\H5Fset_libver_bounds(input_file_id input_low input_high)
   ```
 
   <details>
@@ -1823,7 +1823,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53077)
+- [`document.hdf5\H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53077)
 
   H5AC-cache-config-t "here". H5Fset_mdc_config()  пытается настроить cache метаданных файла в соответствии с конфигурацией, указанной в `config_ptr.` H5ACpublic.h H5AC_cache_config_t_snip \click4more
 
@@ -1836,7 +1836,7 @@
   **Форма вызова [`H5Fset_mdc_config`](../../docs/core_catalog/bindings/document.lm2#L53077):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_mdc_config(input_file_id input_config_ptr)
+  document.hdf5\hdf5\H5Fset_mdc_config(input_file_id input_config_ptr)
   ```
 
   <details>
@@ -1861,7 +1861,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L51661)
+- [`document.hdf5\H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L51661)
 
   `1` — устанавливает доступ к файлу MPI в atomic режиме. `0` — устанавливает доступ к файлу MPI в неатомарном режиме. Мотивация H5Fset_mpi_atomicity() применима только в параллельных средах, использующих ввод-вывод MPI. function является одним из инструментов, используемых для обеспечения последовательной согласованности. Это означает, что набор операций будет вести себя так, как если бы они выполнялись в последовательном порядке, соответствующем порядку программы.
 
@@ -1875,7 +1875,7 @@
   **Форма вызова [`H5Fset_mpi_atomicity`](../../docs/core_catalog/bindings/document.lm2#L51661):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fset_mpi_atomicity(input_file_id input_flag)
+  document.hdf5\hdf5\H5Fset_mpi_atomicity(input_file_id input_flag)
   ```
 
   <details>
@@ -1922,7 +1922,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L41899)
+- [`document.hdf5\H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L41899)
 
   ------------------------------------------------------------------------- function: H5Fstart_mdc_logging
 
@@ -1933,7 +1933,7 @@
   **Форма вызова [`H5Fstart_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L41899):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fstart_mdc_logging(input_file_id)
+  document.hdf5\hdf5\H5Fstart_mdc_logging(input_file_id)
   ```
 
   <details>
@@ -1954,7 +1954,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L41909)
+- [`document.hdf5\H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L41909)
 
   Убедитесь, что файл открыт с доступом на запись (#H5F_ACC_RDWR).
 
@@ -1965,7 +1965,7 @@
   **Форма вызова [`H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L41909):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fstart_swmr_write(input_file_id)
+  document.hdf5\hdf5\H5Fstart_swmr_write(input_file_id)
   ```
 
   <details>
@@ -2011,7 +2011,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L41917)
+- [`document.hdf5\H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L41917)
 
   ------------------------------------------------------------------------- function: H5Fstop_mdc_logging
 
@@ -2022,7 +2022,7 @@
   **Форма вызова [`H5Fstop_mdc_logging`](../../docs/core_catalog/bindings/document.lm2#L41917):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fstop_mdc_logging(input_file_id)
+  document.hdf5\hdf5\H5Fstop_mdc_logging(input_file_id)
   ```
 
   <details>
@@ -2044,7 +2044,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L47024)
+- [`document.hdf5\H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L47024)
 
   Учитывая точку монтирования, H5Funmount() отделяет файл точки монтирования от файла, смонтированного там. Эта function не закрывает ни один файл.
 
@@ -2057,7 +2057,7 @@
   **Форма вызова [`H5Funmount`](../../docs/core_catalog/bindings/document.lm2#L47024):**
 
   ```lm2
-  document\hdf5\hdf5\H5Funmount(input_loc_id input_name)
+  document.hdf5\hdf5\H5Funmount(input_loc_id input_name)
   ```
 
   <details>
@@ -2086,7 +2086,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L58318)
+- [`document.hdf5\H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L58318)
 
   H5free_memory() освобождает memory, выделенную вызывающей стороной с помощью H5allocate_memory() или библиотекой HDF5 от имени вызывающей стороны.
 
@@ -2099,7 +2099,7 @@
   **Форма вызова [`H5free_memory`](../../docs/core_catalog/bindings/document.lm2#L58318):**
 
   ```lm2
-  document\hdf5\hdf5\H5free_memory(input_mem)
+  document.hdf5\hdf5\H5free_memory(input_mem)
   ```
 
   <details>
@@ -2145,7 +2145,7 @@
 | `dxpl_id`, `fapl_id` | Property lists для создания, доступа и передачи данных. Передают список класса, который указан данным аргументом: например fapl — доступ к файлу, dxpl — передача dataset. |
 | `file`, `bufs`, `count`, `offsets`, `element_sizes`, `size`, `addr`, `buf` | Объект файлового драйвера и диапазоны физического I/O. Vector-варианты получают параллельные массивы адресов, размеров и буферов с общим count. |
 
-- [`document\hdf5\H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L56279)
+- [`document.hdf5\H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L56279)
 
   ------------------------------------------------------------------------- function: H5FDalloc
 
@@ -2158,7 +2158,7 @@
   **Форма вызова [`H5FDalloc`](../../docs/core_catalog/bindings/document.lm2#L56279):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDalloc(input_file input_type input_dxpl_id input_size)
+  document.hdf5\hdf5\H5FDalloc(input_file input_type input_dxpl_id input_size)
   ```
 
   <details>
@@ -2188,7 +2188,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L58359)
+- [`document.hdf5\H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L58359)
 
   ------------------------------------------------------------------------- function: H5FDclose
 
@@ -2199,7 +2199,7 @@
   **Форма вызова [`H5FDclose`](../../docs/core_catalog/bindings/document.lm2#L58359):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDclose(input_file)
+  document.hdf5\hdf5\H5FDclose(input_file)
   ```
 
   <details>
@@ -2220,7 +2220,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L58412)
+- [`document.hdf5\H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L58412)
 
   ------------------------------------------------------------------------- function: H5FDcmp
 
@@ -2233,7 +2233,7 @@
   **Форма вызова [`H5FDcmp`](../../docs/core_catalog/bindings/document.lm2#L58412):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDcmp(input_f1 input_f2)
+  document.hdf5\hdf5\H5FDcmp(input_f1 input_f2)
   ```
 
   <details>
@@ -2253,7 +2253,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L56573)
+- [`document.hdf5\H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L56573)
 
   ------------------------------------------------------------------------- function: H5FDctl
 
@@ -2264,7 +2264,7 @@
   **Форма вызова [`H5FDctl`](../../docs/core_catalog/bindings/document.lm2#L56573):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDctl(input_file input_op_code input_flags input_input input_output)
+  document.hdf5\hdf5\H5FDctl(input_file input_op_code input_flags input_input input_output)
   ```
 
   <details>
@@ -2290,7 +2290,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L45188)
+- [`document.hdf5\H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L45188)
 
   ------------------------------------------------------------------------- function: H5FDdelete
 
@@ -2301,7 +2301,7 @@
   **Форма вызова [`H5FDdelete`](../../docs/core_catalog/bindings/document.lm2#L45188):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDdelete(input_name input_fapl_id)
+  document.hdf5\hdf5\H5FDdelete(input_name input_fapl_id)
   ```
 
   <details>
@@ -2321,7 +2321,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L54754)
+- [`document.hdf5\H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L54754)
 
   Запрашивает драйвер виртуального файла (VFD) для получения flag функций. Требуется VFD hid_t , чтобы его можно было использовать до открытия файла. Например, это можно использовать для проверки того, поддерживает ли VFD SWMR.
 
@@ -2330,7 +2330,7 @@
   **Форма вызова [`H5FDdriver_query`](../../docs/core_catalog/bindings/document.lm2#L54754):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDdriver_query(input_driver_id input_flags)
+  document.hdf5\hdf5\H5FDdriver_query(input_driver_id input_flags)
   ```
 
   <details>
@@ -2352,7 +2352,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L56466)
+- [`document.hdf5\H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L56466)
 
   ------------------------------------------------------------------------- function: H5FDflush
 
@@ -2363,7 +2363,7 @@
   **Форма вызова [`H5FDflush`](../../docs/core_catalog/bindings/document.lm2#L56466):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDflush(input_file input_dxpl_id input_closing)
+  document.hdf5\hdf5\H5FDflush(input_file input_dxpl_id input_closing)
   ```
 
   <details>
@@ -2383,7 +2383,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L56212)
+- [`document.hdf5\H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L56212)
 
   ------------------------------------------------------------------------- function: H5FDfree
 
@@ -2394,7 +2394,7 @@
   **Форма вызова [`H5FDfree`](../../docs/core_catalog/bindings/document.lm2#L56212):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDfree(input_file input_type input_dxpl_id input_addr input_size)
+  document.hdf5\hdf5\H5FDfree(input_file input_type input_dxpl_id input_addr input_size)
   ```
 
   <details>
@@ -2414,7 +2414,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L56162)
+- [`document.hdf5\H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L56162)
 
   ------------------------------------------------------------------------- function: H5FDget_eoa
 
@@ -2426,7 +2426,7 @@
   **Форма вызова [`H5FDget_eoa`](../../docs/core_catalog/bindings/document.lm2#L56162):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDget_eoa(input_file input_type)
+  document.hdf5\hdf5\H5FDget_eoa(input_file input_type)
   ```
 
   <details>
@@ -2446,7 +2446,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L56172)
+- [`document.hdf5\H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L56172)
 
   ------------------------------------------------------------------------- function: H5FDget_eof
 
@@ -2459,7 +2459,7 @@
   **Форма вызова [`H5FDget_eof`](../../docs/core_catalog/bindings/document.lm2#L56172):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDget_eof(input_file input_type)
+  document.hdf5\hdf5\H5FDget_eof(input_file input_type)
   ```
 
   <details>
@@ -2483,12 +2483,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L56490)
+- [`document.hdf5\H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L56490)
 
   **Форма вызова [`H5FDget_vfd_handle`](../../docs/core_catalog/bindings/document.lm2#L56490):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDget_vfd_handle(input_file input_fapl input_file_handle)
+  document.hdf5\hdf5\H5FDget_vfd_handle(input_file input_fapl input_file_handle)
   ```
 
   **Реализация C:** [H5FD.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=ru#line-2842)
@@ -2501,7 +2501,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41300)
+- [`document.hdf5\H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41300)
 
   ------------------------------------------------------------------------- function: H5FDis_driver_registered_by_name
 
@@ -2512,7 +2512,7 @@
   **Форма вызова [`H5FDis_driver_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41300):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDis_driver_registered_by_name(input_driver_name)
+  document.hdf5\hdf5\H5FDis_driver_registered_by_name(input_driver_name)
   ```
 
   <details>
@@ -2532,7 +2532,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L41119)
+- [`document.hdf5\H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L41119)
 
   ------------------------------------------------------------------------- function: H5FDis_driver_registered_by_value
 
@@ -2543,7 +2543,7 @@
   **Форма вызова [`H5FDis_driver_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L41119):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDis_driver_registered_by_value(input_driver_value)
+  document.hdf5\hdf5\H5FDis_driver_registered_by_value(input_driver_value)
   ```
 
   <details>
@@ -2563,7 +2563,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L56553)
+- [`document.hdf5\H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L56553)
 
   ------------------------------------------------------------------------- function: H5FDlock
 
@@ -2574,7 +2574,7 @@
   **Форма вызова [`H5FDlock`](../../docs/core_catalog/bindings/document.lm2#L56553):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDlock(input_file input_rw)
+  document.hdf5\hdf5\H5FDlock(input_file input_rw)
   ```
 
   <details>
@@ -2594,7 +2594,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L45241)
+- [`document.hdf5\H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L45241)
 
   -------------------------------------------------------------------------- H5FDonion_get_revision_count() возвращает количество ревизий лукового файла. Он принимает имя файла и список свойств доступа к файлу, установленный для драйвера onion VFD.
 
@@ -2603,7 +2603,7 @@
   **Форма вызова [`H5FDonion_get_revision_count`](../../docs/core_catalog/bindings/document.lm2#L45241):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id input_revision_count)
+  document.hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id input_revision_count)
   ```
 
   <a id="worked-capi_9c739aa2e1a64c96"></a>
@@ -2612,7 +2612,7 @@
   Проверим ответ HDF5 после `H5FDonion_get_revision_count`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
   failed :int (status < 0)
   ```
 
@@ -2635,7 +2635,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L45309)
+- [`document.hdf5\H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L45309)
 
   ------------------------------------------------------------------------- function: H5FDopen
 
@@ -2648,7 +2648,7 @@
   **Форма вызова [`H5FDopen`](../../docs/core_catalog/bindings/document.lm2#L45309):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDopen(input_name input_flags input_fapl_id input_maxaddr)
+  document.hdf5\hdf5\H5FDopen(input_name input_flags input_fapl_id input_maxaddr)
   ```
 
   <details>
@@ -2685,12 +2685,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L57907)
+- [`document.hdf5\H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L57907)
 
   **Форма вызова [`H5FDquery`](../../docs/core_catalog/bindings/document.lm2#L57907):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDquery(input_f input_flags)
+  document.hdf5\hdf5\H5FDquery(input_f input_flags)
   ```
 
   **Реализация C:** [H5FD.c:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=ru#line-1179)
@@ -2703,12 +2703,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDread`](../../docs/core_catalog/bindings/document.lm2#L56259)
+- [`document.hdf5\H5FDread`](../../docs/core_catalog/bindings/document.lm2#L56259)
 
   **Форма вызова [`H5FDread`](../../docs/core_catalog/bindings/document.lm2#L56259):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread(input_file input_type input_dxpl_id input_addr input_size input_buf)
+  document.hdf5\hdf5\H5FDread(input_file input_type input_dxpl_id input_addr input_size input_buf)
   ```
 
   **Реализация C:** [H5FD.c:1618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=ru#line-1618)
@@ -2721,7 +2721,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56402)
+- [`document.hdf5\H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56402)
 
   ------------------------------------------------------------------------- Цель: Это похоже на H5FDread_selection(), за исключением, указанным ниже.
 
@@ -2734,7 +2734,7 @@
   **Форма вызова [`H5FDread_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56402):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
+  document.hdf5\hdf5\H5FDread_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
   ```
 
   <details>
@@ -2763,12 +2763,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L56431)
+- [`document.hdf5\H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L56431)
 
   **Форма вызова [`H5FDread_selection`](../../docs/core_catalog/bindings/document.lm2#L56431):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
+  document.hdf5\hdf5\H5FDread_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
   **Реализация C:** [H5FD.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=ru#line-1884)
@@ -2781,12 +2781,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L56514)
+- [`document.hdf5\H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L56514)
 
   **Форма вызова [`H5FDread_vector`](../../docs/core_catalog/bindings/document.lm2#L56514):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
+  document.hdf5\hdf5\H5FDread_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
   ```
 
   **Реализация C:** [H5FD.c:1717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=ru#line-1717)
@@ -2799,12 +2799,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56449)
+- [`document.hdf5\H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56449)
 
   **Форма вызова [`H5FDread_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56449):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDread_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
+  document.hdf5\hdf5\H5FDread_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
   **Реализация C:** [H5FD.c:2080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=ru#line-2080)
@@ -2817,7 +2817,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L58396)
+- [`document.hdf5\H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L58396)
 
   ------------------------------------------------------------------------- function: H5FDregister
 
@@ -2830,7 +2830,7 @@
   **Форма вызова [`H5FDregister`](../../docs/core_catalog/bindings/document.lm2#L58396):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDregister(input_cls)
+  document.hdf5\hdf5\H5FDregister(input_cls)
   ```
 
   <details>
@@ -2850,7 +2850,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L56190)
+- [`document.hdf5\H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L56190)
 
   ------------------------------------------------------------------------- function: H5FDset_eoa
 
@@ -2862,7 +2862,7 @@
   **Форма вызова [`H5FDset_eoa`](../../docs/core_catalog/bindings/document.lm2#L56190):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDset_eoa(input_file input_type input_eoa)
+  document.hdf5\hdf5\H5FDset_eoa(input_file input_type input_eoa)
   ```
 
   <details>
@@ -2886,7 +2886,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L54031)
+- [`document.hdf5\H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L54031)
 
   H5FDsubfiling_get_file_mapping() извлекает имена всех физических подфайлов, которые вместе составляют логический файл HDF5, используя драйвер виртуального файла подфайла (VFD). Подфайл VFD распределяет данные файла по нескольким подфайлам для повышения производительности параллельного ввода-вывода, особенно в системах, где операции с метаданными могут стать узким местом.
 
@@ -2904,7 +2904,7 @@
   **Форма вызова [`H5FDsubfiling_get_file_mapping`](../../docs/core_catalog/bindings/document.lm2#L54031):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDsubfiling_get_file_mapping(input_file_id input_filenames input_len)
+  document.hdf5\hdf5\H5FDsubfiling_get_file_mapping(input_file_id input_filenames input_len)
   ```
 
   <details>
@@ -2952,7 +2952,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L56476)
+- [`document.hdf5\H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L56476)
 
   ------------------------------------------------------------------------- function: H5FDtruncate
 
@@ -2963,7 +2963,7 @@
   **Форма вызова [`H5FDtruncate`](../../docs/core_catalog/bindings/document.lm2#L56476):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDtruncate(input_file input_dxpl_id input_closing)
+  document.hdf5\hdf5\H5FDtruncate(input_file input_dxpl_id input_closing)
   ```
 
   <details>
@@ -2983,7 +2983,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L58367)
+- [`document.hdf5\H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L58367)
 
   ------------------------------------------------------------------------- function: H5FDunlock
 
@@ -2994,7 +2994,7 @@
   **Форма вызова [`H5FDunlock`](../../docs/core_catalog/bindings/document.lm2#L58367):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDunlock(input_file)
+  document.hdf5\hdf5\H5FDunlock(input_file)
   ```
 
   <details>
@@ -3014,7 +3014,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L41596)
+- [`document.hdf5\H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L41596)
 
   ------------------------------------------------------------------------- function: H5FDunregister
 
@@ -3025,7 +3025,7 @@
   **Форма вызова [`H5FDunregister`](../../docs/core_catalog/bindings/document.lm2#L41596):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDunregister(input_driver_id)
+  document.hdf5\hdf5\H5FDunregister(input_driver_id)
   ```
 
   <details>
@@ -3045,7 +3045,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L56237)
+- [`document.hdf5\H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L56237)
 
   ------------------------------------------------------------------------- function: H5FDwrite
 
@@ -3056,7 +3056,7 @@
   **Форма вызова [`H5FDwrite`](../../docs/core_catalog/bindings/document.lm2#L56237):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite(input_file input_type input_dxpl_id input_addr input_size input_buf)
+  document.hdf5\hdf5\H5FDwrite(input_file input_type input_dxpl_id input_addr input_size input_buf)
   ```
 
   <details>
@@ -3076,7 +3076,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56313)
+- [`document.hdf5\H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56313)
 
   ------------------------------------------------------------------------- Цель: Это похоже на H5FDwrite_selection(), за исключением, указанным ниже.
 
@@ -3089,7 +3089,7 @@
   **Форма вызова [`H5FDwrite_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56313):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
+  document.hdf5\hdf5\H5FDwrite_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
   ```
 
   <details>
@@ -3118,7 +3118,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L56345)
+- [`document.hdf5\H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L56345)
 
   ------------------------------------------------------------------------- function: H5FDwrite_selection
 
@@ -3131,7 +3131,7 @@
   **Форма вызова [`H5FDwrite_selection`](../../docs/core_catalog/bindings/document.lm2#L56345):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
+  document.hdf5\hdf5\H5FDwrite_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
   <details>
@@ -3159,12 +3159,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L56538)
+- [`document.hdf5\H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L56538)
 
   **Форма вызова [`H5FDwrite_vector`](../../docs/core_catalog/bindings/document.lm2#L56538):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
+  document.hdf5\hdf5\H5FDwrite_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
   ```
 
   **Реализация C:** [H5FD.c:1792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=ru#line-1792)
@@ -3177,7 +3177,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56367)
+- [`document.hdf5\H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56367)
 
   ------------------------------------------------------------------------- Цель: Это похоже на H5FDwrite_selection(), за исключением, указанным ниже.
 
@@ -3190,7 +3190,7 @@
   **Форма вызова [`H5FDwrite_vector_from_selection`](../../docs/core_catalog/bindings/document.lm2#L56367):**
 
   ```lm2
-  document\hdf5\hdf5\H5FDwrite_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
+  document.hdf5\hdf5\H5FDwrite_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
   <details>
@@ -3219,7 +3219,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L45174)
+- [`document.hdf5\H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L45174)
 
   H5Fdelete() удаляет файл HDF5 `filename` со списком свойств доступа к файлу `fapl_id.`. `fapl_id` должен быть настроен с тем же соединителем VOL или VFD, который использовался для открытия файла.
 
@@ -3232,7 +3232,7 @@
   **Форма вызова [`H5Fdelete`](../../docs/core_catalog/bindings/document.lm2#L45174):**
 
   ```lm2
-  document\hdf5\hdf5\H5Fdelete(input_filename input_fapl_id)
+  document.hdf5\hdf5\H5Fdelete(input_filename input_fapl_id)
   ```
 
   <details>
@@ -3281,12 +3281,12 @@
 | `req`, `es_id` | Event set или запрос асинхронной операции; wait/cancel возвращают состояние и число ещё выполняемых/неотменённых операций. Timeout задаёт предел ожидания по API HDF5. |
 | `connector_id`, `req`, `obj`, `args`, `loc_params`, `dset`, `attr`, `dt` | VOL-коннектор, его объект и параметры операции. Loc_params выбирает объект по принятому коннектором способу адресации; req получает асинхронный запрос там, где он создаётся. |
 
-- [`document\hdf5\H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L57025)
+- [`document.hdf5\H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L57025)
 
   **Форма вызова [`H5VLattr_close`](../../docs/core_catalog/bindings/document.lm2#L57025):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_close(input_attr input_connector_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_close(input_attr input_connector_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-1894)
@@ -3299,14 +3299,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L57564)
+- [`document.hdf5\H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L57564)
 
   Публичные оболочки для callback атрибутов
 
   **Форма вызова [`H5VLattr_create`](../../docs/core_catalog/bindings/document.lm2#L57564):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_create(input_obj input_loc_params input_connector_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_create(input_obj input_loc_params input_connector_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-1113)
@@ -3319,12 +3319,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L57099)
+- [`document.hdf5\H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L57099)
 
   **Форма вызова [`H5VLattr_get`](../../docs/core_catalog/bindings/document.lm2#L57099):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_get(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_get(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-1530)
@@ -3337,12 +3337,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L57609)
+- [`document.hdf5\H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L57609)
 
   **Форма вызова [`H5VLattr_open`](../../docs/core_catalog/bindings/document.lm2#L57609):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_open(input_obj input_loc_params input_connector_id input_name input_aapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_open(input_obj input_loc_params input_connector_id input_name input_aapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-1221)
@@ -3355,12 +3355,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L57291)
+- [`document.hdf5\H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L57291)
 
   **Форма вызова [`H5VLattr_optional`](../../docs/core_catalog/bindings/document.lm2#L57291):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:1745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-1745)
@@ -3373,7 +3373,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44902)
+- [`document.hdf5\H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44902)
 
   ------------------------------------------------------------------------- function: H5VLattr_optional_op
 
@@ -3385,7 +3385,7 @@
   **Форма вызова [`H5VLattr_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44902):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_optional_op(input_app_file input_app_func input_app_line input_attr_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLattr_optional_op(input_app_file input_app_func input_app_line input_attr_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -3405,12 +3405,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L57010)
+- [`document.hdf5\H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L57010)
 
   **Форма вызова [`H5VLattr_read`](../../docs/core_catalog/bindings/document.lm2#L57010):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_read(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_read(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-1324)
@@ -3423,12 +3423,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L57710)
+- [`document.hdf5\H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L57710)
 
   **Форма вызова [`H5VLattr_specific`](../../docs/core_catalog/bindings/document.lm2#L57710):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-1639)
@@ -3441,12 +3441,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L56990)
+- [`document.hdf5\H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L56990)
 
   **Форма вызова [`H5VLattr_write`](../../docs/core_catalog/bindings/document.lm2#L56990):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLattr_write(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLattr_write(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:1427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-1427)
@@ -3459,12 +3459,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L56908)
+- [`document.hdf5\H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L56908)
 
   **Форма вызова [`H5VLblob_get`](../../docs/core_catalog/bindings/document.lm2#L56908):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLblob_get(input_obj input_connector_id input_blob_id input_buf input_size input_ctx)
+  document.hdf5\hdf5\H5VLblob_get(input_obj input_connector_id input_blob_id input_buf input_size input_ctx)
   ```
 
   **Реализация C:** [H5VLcallback.c:7570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-7570)
@@ -3477,7 +3477,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L57410)
+- [`document.hdf5\H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L57410)
 
   ------------------------------------------------------------------------- function: H5VLblob_optional
 
@@ -3488,7 +3488,7 @@
   **Форма вызова [`H5VLblob_optional`](../../docs/core_catalog/bindings/document.lm2#L57410):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id input_args)
+  document.hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id input_args)
   ```
 
   <a id="worked-capi_dda2e41447b4a1c3"></a>
@@ -3497,7 +3497,7 @@
   Проверим ответ HDF5 после `H5VLblob_optional`.
 
   ```lm2
-  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
+  status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
   failed :int (status < 0)
   ```
 
@@ -3520,7 +3520,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L56930)
+- [`document.hdf5\H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L56930)
 
   Открытые оболочки для callback больших двоичных объектов
 
@@ -3531,7 +3531,7 @@
   **Форма вызова [`H5VLblob_put`](../../docs/core_catalog/bindings/document.lm2#L56930):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLblob_put(input_obj input_connector_id input_buf input_size input_blob_id input_ctx)
+  document.hdf5\hdf5\H5VLblob_put(input_obj input_connector_id input_buf input_size input_blob_id input_ctx)
   ```
 
   <details>
@@ -3554,7 +3554,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L57391)
+- [`document.hdf5\H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L57391)
 
   ------------------------------------------------------------------------- function: H5VLblob_specific
 
@@ -3565,7 +3565,7 @@
   **Форма вызова [`H5VLblob_specific`](../../docs/core_catalog/bindings/document.lm2#L57391):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLblob_specific(input_obj input_connector_id input_blob_id input_args)
+  document.hdf5\hdf5\H5VLblob_specific(input_obj input_connector_id input_blob_id input_args)
   ```
 
   <details>
@@ -3585,12 +3585,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L57039)
+- [`document.hdf5\H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L57039)
 
   **Форма вызова [`H5VLdataset_close`](../../docs/core_catalog/bindings/document.lm2#L57039):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_close(input_dset input_connector_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdataset_close(input_dset input_connector_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-2842)
@@ -3603,14 +3603,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L57515)
+- [`document.hdf5\H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L57515)
 
   Публичные оболочки для callback dataset
 
   **Форма вызова [`H5VLdataset_create`](../../docs/core_catalog/bindings/document.lm2#L57515):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_type_id input_space_id input_dcpl_id input_dapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdataset_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_type_id input_space_id input_dcpl_id input_dapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:2003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-2003)
@@ -3623,12 +3623,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L57117)
+- [`document.hdf5\H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L57117)
 
   **Форма вызова [`H5VLdataset_get`](../../docs/core_catalog/bindings/document.lm2#L57117):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_get(input_dset input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdataset_get(input_dset input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-2478)
@@ -3641,12 +3641,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L57629)
+- [`document.hdf5\H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L57629)
 
   **Форма вызова [`H5VLdataset_open`](../../docs/core_catalog/bindings/document.lm2#L57629):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_open(input_obj input_loc_params input_connector_id input_name input_dapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdataset_open(input_obj input_loc_params input_connector_id input_name input_dapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-2111)
@@ -3659,12 +3659,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L57301)
+- [`document.hdf5\H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L57301)
 
   **Форма вызова [`H5VLdataset_optional`](../../docs/core_catalog/bindings/document.lm2#L57301):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdataset_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:2687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-2687)
@@ -3677,7 +3677,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44925)
+- [`document.hdf5\H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44925)
 
   ------------------------------------------------------------------------- function: H5VLdataset_optional_op
 
@@ -3689,7 +3689,7 @@
   **Форма вызова [`H5VLdataset_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44925):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_optional_op(input_app_file input_app_func input_app_line input_dset_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLdataset_optional_op(input_app_file input_app_func input_app_line input_dset_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -3709,12 +3709,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L58155)
+- [`document.hdf5\H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L58155)
 
   **Форма вызова [`H5VLdataset_read`](../../docs/core_catalog/bindings/document.lm2#L58155):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_read(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
+  document.hdf5\hdf5\H5VLdataset_read(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-2230)
@@ -3727,12 +3727,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L57135)
+- [`document.hdf5\H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L57135)
 
   **Форма вызова [`H5VLdataset_specific`](../../docs/core_catalog/bindings/document.lm2#L57135):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdataset_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-2583)
@@ -3745,12 +3745,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L58128)
+- [`document.hdf5\H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L58128)
 
   **Форма вызова [`H5VLdataset_write`](../../docs/core_catalog/bindings/document.lm2#L58128):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdataset_write(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
+  document.hdf5\hdf5\H5VLdataset_write(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-2361)
@@ -3763,12 +3763,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L57053)
+- [`document.hdf5\H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L57053)
 
   **Форма вызова [`H5VLdatatype_close`](../../docs/core_catalog/bindings/document.lm2#L57053):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_close(input_dt input_connector_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdatatype_close(input_dt input_connector_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:3564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-3564)
@@ -3781,14 +3781,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L57588)
+- [`document.hdf5\H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L57588)
 
   Публичные оболочки для callback именованных datatype
 
   **Форма вызова [`H5VLdatatype_commit`](../../docs/core_catalog/bindings/document.lm2#L57588):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_commit(input_obj input_loc_params input_connector_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdatatype_commit(input_obj input_loc_params input_connector_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:2949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-2949)
@@ -3801,12 +3801,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L57153)
+- [`document.hdf5\H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L57153)
 
   **Форма вызова [`H5VLdatatype_get`](../../docs/core_catalog/bindings/document.lm2#L57153):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_get(input_dt input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdatatype_get(input_dt input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:3162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-3162)
@@ -3819,12 +3819,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L57669)
+- [`document.hdf5\H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L57669)
 
   **Форма вызова [`H5VLdatatype_open`](../../docs/core_catalog/bindings/document.lm2#L57669):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_open(input_obj input_loc_params input_connector_id input_name input_tapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdatatype_open(input_obj input_loc_params input_connector_id input_name input_tapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-3057)
@@ -3837,12 +3837,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L57311)
+- [`document.hdf5\H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L57311)
 
   **Форма вызова [`H5VLdatatype_optional`](../../docs/core_catalog/bindings/document.lm2#L57311):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdatatype_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:3415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-3415)
@@ -3855,7 +3855,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44994)
+- [`document.hdf5\H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44994)
 
   ------------------------------------------------------------------------- function: H5VLdatatype_optional_op
 
@@ -3867,7 +3867,7 @@
   **Форма вызова [`H5VLdatatype_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44994):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_optional_op(input_app_file input_app_func input_app_line input_type_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLdatatype_optional_op(input_app_file input_app_func input_app_line input_type_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -3887,12 +3887,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L57171)
+- [`document.hdf5\H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L57171)
 
   **Форма вызова [`H5VLdatatype_specific`](../../docs/core_catalog/bindings/document.lm2#L57171):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLdatatype_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLdatatype_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:3267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-3267)
@@ -3915,12 +3915,12 @@
 | `req`, `es_id` | Event set или запрос асинхронной операции; wait/cancel возвращают состояние и число ещё выполняемых/неотменённых операций. Timeout задаёт предел ожидания по API HDF5. |
 | `req`, `connector_id`, `args`, `obj`, `loc_params`, `file`, `grp` | VOL-коннектор, его объект и параметры операции. Loc_params выбирает объект по принятому коннектором способу адресации; req получает асинхронный запрос там, где он создаётся. |
 
-- [`document\hdf5\H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L57067)
+- [`document.hdf5\H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L57067)
 
   **Форма вызова [`H5VLfile_close`](../../docs/core_catalog/bindings/document.lm2#L57067):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_close(input_file input_connector_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLfile_close(input_file input_connector_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:4382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-4382)
@@ -3933,14 +3933,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L45349)
+- [`document.hdf5\H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L45349)
 
   Публичные оболочки для callback файлов
 
   **Форма вызова [`H5VLfile_create`](../../docs/core_catalog/bindings/document.lm2#L45349):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_create(input_name input_flags input_fcpl_id input_fapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLfile_create(input_name input_flags input_fcpl_id input_fapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:3664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-3664)
@@ -3953,12 +3953,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L57189)
+- [`document.hdf5\H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L57189)
 
   **Форма вызова [`H5VLfile_get`](../../docs/core_catalog/bindings/document.lm2#L57189):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_get(input_file input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLfile_get(input_file input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:3994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-3994)
@@ -3971,12 +3971,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L45366)
+- [`document.hdf5\H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L45366)
 
   **Форма вызова [`H5VLfile_open`](../../docs/core_catalog/bindings/document.lm2#L45366):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_open(input_name input_flags input_fapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLfile_open(input_name input_flags input_fapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:3890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-3890)
@@ -3989,12 +3989,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L57321)
+- [`document.hdf5\H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L57321)
 
   **Форма вызова [`H5VLfile_optional`](../../docs/core_catalog/bindings/document.lm2#L57321):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLfile_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:4233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-4233)
@@ -4007,7 +4007,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44948)
+- [`document.hdf5\H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44948)
 
   ------------------------------------------------------------------------- function: H5VLfile_optional_op
 
@@ -4019,7 +4019,7 @@
   **Форма вызова [`H5VLfile_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44948):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_optional_op(input_app_file input_app_func input_app_line input_file_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLfile_optional_op(input_app_file input_app_func input_app_line input_file_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -4039,12 +4039,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L57207)
+- [`document.hdf5\H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L57207)
 
   **Форма вызова [`H5VLfile_specific`](../../docs/core_catalog/bindings/document.lm2#L57207):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfile_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLfile_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-4132)
@@ -4057,12 +4057,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L57081)
+- [`document.hdf5\H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L57081)
 
   **Форма вызова [`H5VLgroup_close`](../../docs/core_catalog/bindings/document.lm2#L57081):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_close(input_grp input_connector_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLgroup_close(input_grp input_connector_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:5057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-5057)
@@ -4075,14 +4075,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L57539)
+- [`document.hdf5\H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L57539)
 
   Публичные оболочки для групповых callback
 
   **Форма вызова [`H5VLgroup_create`](../../docs/core_catalog/bindings/document.lm2#L57539):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLgroup_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:4488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-4488)
@@ -4095,12 +4095,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L57225)
+- [`document.hdf5\H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L57225)
 
   **Форма вызова [`H5VLgroup_get`](../../docs/core_catalog/bindings/document.lm2#L57225):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_get(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLgroup_get(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:4698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-4698)
@@ -4113,12 +4113,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L57649)
+- [`document.hdf5\H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L57649)
 
   **Форма вызова [`H5VLgroup_open`](../../docs/core_catalog/bindings/document.lm2#L57649):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_open(input_obj input_loc_params input_connector_id input_name input_gapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLgroup_open(input_obj input_loc_params input_connector_id input_name input_gapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:4595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-4595)
@@ -4131,12 +4131,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L57331)
+- [`document.hdf5\H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L57331)
 
   **Форма вызова [`H5VLgroup_optional`](../../docs/core_catalog/bindings/document.lm2#L57331):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLgroup_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-4907)
@@ -4149,7 +4149,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44971)
+- [`document.hdf5\H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44971)
 
   ------------------------------------------------------------------------- function: H5VLgroup_optional_op
 
@@ -4161,7 +4161,7 @@
   **Форма вызова [`H5VLgroup_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44971):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_optional_op(input_app_file input_app_func input_app_line input_group_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLgroup_optional_op(input_app_file input_app_func input_app_line input_group_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -4181,12 +4181,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L57243)
+- [`document.hdf5\H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L57243)
 
   **Форма вызова [`H5VLgroup_specific`](../../docs/core_catalog/bindings/document.lm2#L57243):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLgroup_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLgroup_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:4801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-4801)
@@ -4199,12 +4199,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L57845)
+- [`document.hdf5\H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L57845)
 
   **Форма вызова [`H5VLlink_copy`](../../docs/core_catalog/bindings/document.lm2#L57845):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_copy(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLlink_copy(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:5287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-5287)
@@ -4217,14 +4217,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L56680)
+- [`document.hdf5\H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L56680)
 
   Публичные оболочки для callback ссылок
 
   **Форма вызова [`H5VLlink_create`](../../docs/core_catalog/bindings/document.lm2#L56680):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_create(input_args input_obj input_loc_params input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLlink_create(input_args input_obj input_loc_params input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:5176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-5176)
@@ -4237,12 +4237,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L57730)
+- [`document.hdf5\H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L57730)
 
   **Форма вызова [`H5VLlink_get`](../../docs/core_catalog/bindings/document.lm2#L57730):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLlink_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:5509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-5509)
@@ -4255,12 +4255,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L57858)
+- [`document.hdf5\H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L57858)
 
   **Форма вызова [`H5VLlink_move`](../../docs/core_catalog/bindings/document.lm2#L57858):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_move(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLlink_move(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:5404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-5404)
@@ -4273,12 +4273,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L57811)
+- [`document.hdf5\H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L57811)
 
   **Форма вызова [`H5VLlink_optional`](../../docs/core_catalog/bindings/document.lm2#L57811):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLlink_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:5723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-5723)
@@ -4291,7 +4291,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L43997)
+- [`document.hdf5\H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L43997)
 
   ------------------------------------------------------------------------- function: H5VLlink_optional_op
 
@@ -4303,7 +4303,7 @@
   **Форма вызова [`H5VLlink_optional_op`](../../docs/core_catalog/bindings/document.lm2#L43997):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLlink_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -4323,12 +4323,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L57750)
+- [`document.hdf5\H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L57750)
 
   **Форма вызова [`H5VLlink_specific`](../../docs/core_catalog/bindings/document.lm2#L57750):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLlink_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLlink_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:5617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-5617)
@@ -4341,7 +4341,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L42243)
+- [`document.hdf5\H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L42243)
 
   --------------------------------------------------------------------------- function: H5VLobject
 
@@ -4353,7 +4353,7 @@
   **Форма вызова [`H5VLobject`](../../docs/core_catalog/bindings/document.lm2#L42243):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject(input_obj_id)
+  document.hdf5\hdf5\H5VLobject(input_obj_id)
   ```
 
   <a id="worked-capi_d60bf58590b56047"></a>
@@ -4362,7 +4362,7 @@
   Сохраним адрес, возвращённый `H5VLobject`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ document\hdf5\hdf5\H5VLobject(obj_id)
+  address :@ document.hdf5\hdf5\H5VLobject(obj_id)
   hasAddress :int (address != 0)
   ```
 
@@ -4387,12 +4387,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L57489)
+- [`document.hdf5\H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L57489)
 
   **Форма вызова [`H5VLobject_copy`](../../docs/core_catalog/bindings/document.lm2#L57489):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_copy(input_src_obj input_loc_params1 input_src_name input_dst_obj input_loc_params2 input_dst_name input_connector_id input_ocpypl_id input_lcpl_id input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLobject_copy(input_src_obj input_loc_params1 input_src_name input_dst_obj input_loc_params2 input_dst_name input_connector_id input_ocpypl_id input_lcpl_id input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:6002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-6002)
@@ -4405,12 +4405,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L57770)
+- [`document.hdf5\H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L57770)
 
   **Форма вызова [`H5VLobject_get`](../../docs/core_catalog/bindings/document.lm2#L57770):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLobject_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:6109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-6109)
@@ -4423,7 +4423,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L53749)
+- [`document.hdf5\H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L53749)
 
   -------------------------------------------------------------------------- function: H5VLobject_is_native
 
@@ -4436,7 +4436,7 @@
   **Форма вызова [`H5VLobject_is_native`](../../docs/core_catalog/bindings/document.lm2#L53749):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_is_native(input_obj_id input_is_native)
+  document.hdf5\hdf5\H5VLobject_is_native(input_obj_id input_is_native)
   ```
 
   <details>
@@ -4458,14 +4458,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L57690)
+- [`document.hdf5\H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L57690)
 
   Публичные оболочки для callback object
 
   **Форма вызова [`H5VLobject_open`](../../docs/core_catalog/bindings/document.lm2#L57690):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_open(input_obj input_loc_params input_connector_id input_opened_type input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLobject_open(input_obj input_loc_params input_connector_id input_opened_type input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:5888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-5888)
@@ -4478,12 +4478,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L57822)
+- [`document.hdf5\H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L57822)
 
   **Форма вызова [`H5VLobject_optional`](../../docs/core_catalog/bindings/document.lm2#L57822):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLobject_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:6323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-6323)
@@ -4496,7 +4496,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44014)
+- [`document.hdf5\H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44014)
 
   ------------------------------------------------------------------------- function: H5VLobject_optional_op
 
@@ -4508,7 +4508,7 @@
   **Форма вызова [`H5VLobject_optional_op`](../../docs/core_catalog/bindings/document.lm2#L44014):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
+  document.hdf5\hdf5\H5VLobject_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
   ```
 
   <details>
@@ -4528,12 +4528,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L57790)
+- [`document.hdf5\H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L57790)
 
   **Форма вызова [`H5VLobject_specific`](../../docs/core_catalog/bindings/document.lm2#L57790):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLobject_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLobject_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:6217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-6217)
@@ -4559,7 +4559,7 @@
 | `connector_id`, `obj`, `req`, `args` | VOL-коннектор, его объект и параметры операции. Loc_params выбирает объект по принятому коннектором способу адресации; req получает асинхронный запрос там, где он создаётся. |
 | `subcls`, `token`, `info`, `state`, `wrap_ctx`, `op_name`, `context`, `token_str` | Сведения/состояние коннектора, контекст обёртки и токен объекта. Cap_flags описывает возможности; op_name/op_val регистрируют или находят дополнительную операцию. |
 
-- [`document\hdf5\H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L41541)
+- [`document.hdf5\H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L41541)
 
   H5VLclose() закрывает идентификатор соединителя VOL. Это не влияет на списки свойств доступа к файлам, которые были определены для использования этого соединителя VOL, или файлы, которые уже открыты под этим соединителем.
 
@@ -4573,7 +4573,7 @@
   **Форма вызова [`H5VLclose`](../../docs/core_catalog/bindings/document.lm2#L41541):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLclose(input_connector_id)
+  document.hdf5\hdf5\H5VLclose(input_connector_id)
   ```
 
   <details>
@@ -4598,7 +4598,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58306)
+- [`document.hdf5\H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58306)
 
   Закрывает внутреннее состояние библиотеки HDF5, отменяя эффекты H5VLopen_lib_context(). Эту function необходимо вызывать как пару \em с H5VLopen_lib_context(). Его можно вызвать до, после или независимо от H5VLfree_lib_state().
 
@@ -4607,7 +4607,7 @@
   **Форма вызова [`H5VLclose_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58306):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLclose_lib_context(input_context)
+  document.hdf5\hdf5\H5VLclose_lib_context(input_context)
   ```
 
   <details>
@@ -4629,7 +4629,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L58004)
+- [`document.hdf5\H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L58004)
 
   Вспомогательные процедуры для авторов соединителей VOL
 
@@ -4642,7 +4642,7 @@
   **Форма вызова [`H5VLcmp_connector_cls`](../../docs/core_catalog/bindings/document.lm2#L58004):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLcmp_connector_cls(input_cmp input_connector_id1 input_connector_id2)
+  document.hdf5\hdf5\H5VLcmp_connector_cls(input_cmp input_connector_id1 input_connector_id2)
   ```
 
   <details>
@@ -4667,7 +4667,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L57988)
+- [`document.hdf5\H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L57988)
 
   -------------------------------------------------------------------------- function: H5VLcmp_connector_info
 
@@ -4679,7 +4679,7 @@
   **Форма вызова [`H5VLcmp_connector_info`](../../docs/core_catalog/bindings/document.lm2#L57988):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLcmp_connector_info(input_cmp input_connector_id input_info1 input_info2)
+  document.hdf5\hdf5\H5VLcmp_connector_info(input_cmp input_connector_id input_info1 input_info2)
   ```
 
   <details>
@@ -4701,7 +4701,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L45404)
+- [`document.hdf5\H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L45404)
 
   -------------------------------------------------------------------------- function: H5VLconnector_info_to_str
 
@@ -4713,7 +4713,7 @@
   **Форма вызова [`H5VLconnector_info_to_str`](../../docs/core_catalog/bindings/document.lm2#L45404):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLconnector_info_to_str(input_info input_connector_id input_str)
+  document.hdf5\hdf5\H5VLconnector_info_to_str(input_info input_connector_id input_str)
   ```
 
   <details>
@@ -4733,12 +4733,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L45223)
+- [`document.hdf5\H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L45223)
 
   **Форма вызова [`H5VLconnector_str_to_info`](../../docs/core_catalog/bindings/document.lm2#L45223):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLconnector_str_to_info(input_str input_connector_id input_info)
+  document.hdf5\hdf5\H5VLconnector_str_to_info(input_str input_connector_id input_info)
   ```
 
   **Реализация C:** [H5VLcallback.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-739)
@@ -4751,7 +4751,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53972)
+- [`document.hdf5\H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53972)
 
   Публичные оболочки для информационных field и callback
 
@@ -4763,7 +4763,7 @@
   **Форма вызова [`H5VLcopy_connector_info`](../../docs/core_catalog/bindings/document.lm2#L53972):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLcopy_connector_info(input_connector_id input_dst_vol_info input_src_vol_info)
+  document.hdf5\hdf5\H5VLcopy_connector_info(input_connector_id input_dst_vol_info input_src_vol_info)
   ```
 
   <details>
@@ -4786,12 +4786,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43389)
+- [`document.hdf5\H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43389)
 
   **Форма вызова [`H5VLfind_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43389):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfind_opt_operation(input_subcls input_op_name input_op_val)
+  document.hdf5\hdf5\H5VLfind_opt_operation(input_subcls input_op_name input_op_val)
   ```
 
   **Реализация C:** [H5VL.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=ru#line-981)
@@ -4804,7 +4804,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L51855)
+- [`document.hdf5\H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L51855)
 
   --------------------------------------------------------------------------- function: H5VLfree_connector_info
 
@@ -4816,7 +4816,7 @@
   **Форма вызова [`H5VLfree_connector_info`](../../docs/core_catalog/bindings/document.lm2#L51855):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfree_connector_info(input_connector_id input_vol_info)
+  document.hdf5\hdf5\H5VLfree_connector_info(input_connector_id input_vol_info)
   ```
 
   <details>
@@ -4836,7 +4836,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58330)
+- [`document.hdf5\H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58330)
 
   --------------------------------------------------------------------------- function: H5VLfree_lib_state
 
@@ -4848,7 +4848,7 @@
   **Форма вызова [`H5VLfree_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58330):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfree_lib_state(input_state)
+  document.hdf5\hdf5\H5VLfree_lib_state(input_state)
   ```
 
   <details>
@@ -4872,7 +4872,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L56809)
+- [`document.hdf5\H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L56809)
 
   --------------------------------------------------------------------------- function: H5VLfree_wrap_ctx
 
@@ -4884,7 +4884,7 @@
   **Форма вызова [`H5VLfree_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L56809):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLfree_wrap_ctx(input_wrap_ctx input_connector_id)
+  document.hdf5\hdf5\H5VLfree_wrap_ctx(input_wrap_ctx input_connector_id)
   ```
 
   <details>
@@ -4904,12 +4904,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L54580)
+- [`document.hdf5\H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L54580)
 
   **Форма вызова [`H5VLget_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L54580):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_cap_flags(input_connector_id input_cap_flags)
+  document.hdf5\hdf5\H5VLget_cap_flags(input_connector_id input_cap_flags)
   ```
 
   **Реализация C:** [H5VLcallback.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-300)
@@ -4922,7 +4922,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L42218)
+- [`document.hdf5\H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L42218)
 
   ------------------------------------------------------------------------- function: H5VLget_connector_id
 
@@ -4935,7 +4935,7 @@
   **Форма вызова [`H5VLget_connector_id`](../../docs/core_catalog/bindings/document.lm2#L42218):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_connector_id(input_obj_id)
+  document.hdf5\hdf5\H5VLget_connector_id(input_obj_id)
   ```
 
   <a id="worked-capi_b8519af9c2a2e174"></a>
@@ -4945,10 +4945,10 @@
 
   ```lm2
   ReadH5VLgetConnectorId:
-      obj_id :document\hdf5\hdf5\hid_t
-      return: document\hdf5\hdf5\hid_t
+      obj_id :document.hdf5\hdf5\hid_t
+      return: document.hdf5\hdf5\hid_t
       run:
-          return: document\hdf5\hdf5\H5VLget_connector_id(obj_id)
+          return: document.hdf5\hdf5\H5VLget_connector_id(obj_id)
   ```
 
   При вызове `run` получим значение типа `hid_t`. Его можно передать следующему методу с таким же типом входа.
@@ -4970,7 +4970,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L41325)
+- [`document.hdf5\H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L41325)
 
   H5VLget_connector_id_by_name() извлекает идентификатор зарегистрированного соединителя VOL с именем `name.`. Идентификатор должен быть закрыт с помощью H5VLclose(), когда он больше не используется.
 
@@ -4985,7 +4985,7 @@
   **Форма вызова [`H5VLget_connector_id_by_name`](../../docs/core_catalog/bindings/document.lm2#L41325):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_connector_id_by_name(input_name)
+  document.hdf5\hdf5\H5VLget_connector_id_by_name(input_name)
   ```
 
   <details>
@@ -5010,7 +5010,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L41230)
+- [`document.hdf5\H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L41230)
 
   H5VLget_connector_id_by_value() извлекает идентификатор зарегистрированного соединителя VOL со значением `connector_value.`. Идентификатор необходимо будет закрыть с помощью H5VLclose().
 
@@ -5025,7 +5025,7 @@
   **Форма вызова [`H5VLget_connector_id_by_value`](../../docs/core_catalog/bindings/document.lm2#L41230):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_connector_id_by_value(input_connector_value)
+  document.hdf5\hdf5\H5VLget_connector_id_by_value(input_connector_value)
   ```
 
   <details>
@@ -5055,7 +5055,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L52992)
+- [`document.hdf5\H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L52992)
 
   H5VLget_connector_name() извлекает до `size` элементов имени VOL `name`, связанных с идентификатором object или файла \p id.
 
@@ -5064,7 +5064,7 @@
   **Форма вызова [`H5VLget_connector_name`](../../docs/core_catalog/bindings/document.lm2#L52992):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_connector_name(input_id input_name input_size)
+  document.hdf5\hdf5\H5VLget_connector_name(input_id input_name input_size)
   ```
 
   <details>
@@ -5086,7 +5086,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L56946)
+- [`document.hdf5\H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L56946)
 
   ------------------------------------------------------------------------- function: H5VLget_file_type
 
@@ -5097,7 +5097,7 @@
   **Форма вызова [`H5VLget_file_type`](../../docs/core_catalog/bindings/document.lm2#L56946):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_file_type(input_file_obj input_connector_id input_dtype_id)
+  document.hdf5\hdf5\H5VLget_file_type(input_file_obj input_connector_id input_dtype_id)
   ```
 
   <details>
@@ -5117,7 +5117,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L56772)
+- [`document.hdf5\H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L56772)
 
   Сквозные callback
 
@@ -5129,7 +5129,7 @@
   **Форма вызова [`H5VLget_object`](../../docs/core_catalog/bindings/document.lm2#L56772):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_object(input_obj input_connector_id)
+  document.hdf5\hdf5\H5VLget_object(input_obj input_connector_id)
   ```
 
   <details>
@@ -5152,12 +5152,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L52707)
+- [`document.hdf5\H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L52707)
 
   **Форма вызова [`H5VLget_value`](../../docs/core_catalog/bindings/document.lm2#L52707):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_value(input_connector_id input_conn_value)
+  document.hdf5\hdf5\H5VLget_value(input_connector_id input_conn_value)
   ```
 
   **Реализация C:** [H5VLcallback.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-330)
@@ -5170,12 +5170,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57445)
+- [`document.hdf5\H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57445)
 
   **Форма вызова [`H5VLget_wrap_ctx`](../../docs/core_catalog/bindings/document.lm2#L57445):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLget_wrap_ctx(input_obj input_connector_id input_wrap_ctx)
+  document.hdf5\hdf5\H5VLget_wrap_ctx(input_obj input_connector_id input_wrap_ctx)
   ```
 
   **Реализация C:** [H5VLcallback.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-812)
@@ -5188,7 +5188,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L41572)
+- [`document.hdf5\H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L41572)
 
   Публичные оболочки для общих callback
 
@@ -5200,7 +5200,7 @@
   **Форма вызова [`H5VLinitialize`](../../docs/core_catalog/bindings/document.lm2#L41572):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLinitialize(input_connector_id input_vipl_id)
+  document.hdf5\hdf5\H5VLinitialize(input_connector_id input_vipl_id)
   ```
 
   <details>
@@ -5223,12 +5223,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L45418)
+- [`document.hdf5\H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L45418)
 
   **Форма вызова [`H5VLintrospect_get_cap_flags`](../../docs/core_catalog/bindings/document.lm2#L45418):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLintrospect_get_cap_flags(input_info input_connector_id input_cap_flags)
+  document.hdf5\hdf5\H5VLintrospect_get_cap_flags(input_info input_connector_id input_cap_flags)
   ```
 
   **Реализация C:** [H5VLcallback.c:6575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-6575)
@@ -5241,14 +5241,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L56827)
+- [`document.hdf5\H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L56827)
 
   Публичные оболочки для callback самоанализа соединителя/контейнера
 
   **Форма вызова [`H5VLintrospect_get_conn_cls`](../../docs/core_catalog/bindings/document.lm2#L56827):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLintrospect_get_conn_cls(input_obj input_connector_id input_lvl input_conn_cls)
+  document.hdf5\hdf5\H5VLintrospect_get_conn_cls(input_obj input_connector_id input_lvl input_conn_cls)
   ```
 
   **Реализация C:** [H5VLcallback.c:6497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-6497)
@@ -5261,12 +5261,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L56864)
+- [`document.hdf5\H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L56864)
 
   **Форма вызова [`H5VLintrospect_opt_query`](../../docs/core_catalog/bindings/document.lm2#L56864):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLintrospect_opt_query(input_obj input_connector_id input_subcls input_opt_type input_flags)
+  document.hdf5\hdf5\H5VLintrospect_opt_query(input_obj input_connector_id input_subcls input_opt_type input_flags)
   ```
 
   **Реализация C:** [H5VLcallback.c:6683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-6683)
@@ -5279,7 +5279,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41338)
+- [`document.hdf5\H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41338)
 
   H5VLis_connector_registered_by_name() проверяет, зарегистрирован ли class VOL или нет, в соответствии с указанным именем соединителя.
 
@@ -5292,7 +5292,7 @@
   **Форма вызова [`H5VLis_connector_registered_by_name`](../../docs/core_catalog/bindings/document.lm2#L41338):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLis_connector_registered_by_name(input_name)
+  document.hdf5\hdf5\H5VLis_connector_registered_by_name(input_name)
   ```
 
   <details>
@@ -5317,7 +5317,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L41243)
+- [`document.hdf5\H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L41243)
 
   H5VLis_connector_registered_by_value() проверяет, зарегистрирован ли class VOL, в соответствии с указанным значением соединителя \p connector_value.
 
@@ -5330,7 +5330,7 @@
   **Форма вызова [`H5VLis_connector_registered_by_value`](../../docs/core_catalog/bindings/document.lm2#L41243):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLis_connector_registered_by_value(input_connector_value)
+  document.hdf5\hdf5\H5VLis_connector_registered_by_value(input_connector_value)
   ```
 
   <details>
@@ -5360,7 +5360,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L50451)
+- [`document.hdf5\H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L50451)
 
   Этот вызов API сопоставляет address файлового format до VOL haddr_t  с более общими token H5O_token_t, используемыми VOL.
 
@@ -5373,7 +5373,7 @@
   **Форма вызова [`H5VLnative_addr_to_token`](../../docs/core_catalog/bindings/document.lm2#L50451):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLnative_addr_to_token(input_loc_id input_addr input_token)
+  document.hdf5\hdf5\H5VLnative_addr_to_token(input_loc_id input_addr input_token)
   ```
 
   <details>
@@ -5398,7 +5398,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L46003)
+- [`document.hdf5\H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L46003)
 
   Этот вызов API сопоставляет общие token H5O_token_t, используемые VOL, с address собственного format файлов до VOL haddr_t .
 
@@ -5411,7 +5411,7 @@
   **Форма вызова [`H5VLnative_token_to_addr`](../../docs/core_catalog/bindings/document.lm2#L46003):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLnative_token_to_addr(input_loc_id input_token input_addr)
+  document.hdf5\hdf5\H5VLnative_token_to_addr(input_loc_id input_token input_addr)
   ```
 
   <details>
@@ -5436,7 +5436,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58497)
+- [`document.hdf5\H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58497)
 
   Открывает новый внутренний context для библиотеки HDF5. Возвращенный context (через parameter OUT) должен быть передан в H5VLclose_lib_context(), чтобы завершить context библиотеки и освободить ресурсы.
 
@@ -5445,7 +5445,7 @@
   **Форма вызова [`H5VLopen_lib_context`](../../docs/core_catalog/bindings/document.lm2#L58497):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLopen_lib_context(input_context)
+  document.hdf5\hdf5\H5VLopen_lib_context(input_context)
   ```
 
   <details>
@@ -5467,14 +5467,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L57342)
+- [`document.hdf5\H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L57342)
 
   Публичные оболочки для общего callback 'optional'
 
   **Форма вызова [`H5VLoptional`](../../docs/core_catalog/bindings/document.lm2#L57342):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLoptional(input_obj input_connector_id input_args input_dxpl_id input_req)
+  document.hdf5\hdf5\H5VLoptional(input_obj input_connector_id input_args input_dxpl_id input_req)
   ```
 
   **Реализация C:** [H5VLcallback.c:8223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-8223)
@@ -5487,14 +5487,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L46391)
+- [`document.hdf5\H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L46391)
 
   **Результат:** \herr_t
 
   **Форма вызова [`H5VLquery_optional`](../../docs/core_catalog/bindings/document.lm2#L46391):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLquery_optional(input_obj_id input_subcls input_opt_type input_flags)
+  document.hdf5\hdf5\H5VLquery_optional(input_obj_id input_subcls input_opt_type input_flags)
   ```
 
   <details>
@@ -5514,7 +5514,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L57969)
+- [`document.hdf5\H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L57969)
 
   H5VLregister_connector() регистрирует новый соединитель VOL как member class уровня виртуальных object. Этот идентификатор соединителя VOL действителен до тех пор, пока библиотека не будет закрыта или регистрация соединителя не будет отменена.
 
@@ -5529,7 +5529,7 @@
   **Форма вызова [`H5VLregister_connector`](../../docs/core_catalog/bindings/document.lm2#L57969):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLregister_connector(input_cls input_vipl_id)
+  document.hdf5\hdf5\H5VLregister_connector(input_cls input_vipl_id)
   ```
 
   <details>
@@ -5563,7 +5563,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L45145)
+- [`document.hdf5\H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L45145)
 
   H5VLregister_connector_by_name() регистрирует новый соединитель VOL с именем `connector_name` как member class слоя виртуальных object. Этот идентификатор соединителя VOL действителен до тех пор, пока библиотека не будет закрыта или регистрация соединителя не будет отменена.
 
@@ -5578,7 +5578,7 @@
   **Форма вызова [`H5VLregister_connector_by_name`](../../docs/core_catalog/bindings/document.lm2#L45145):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLregister_connector_by_name(input_connector_name input_vipl_id)
+  document.hdf5\hdf5\H5VLregister_connector_by_name(input_connector_name input_vipl_id)
   ```
 
   <details>
@@ -5609,7 +5609,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L43359)
+- [`document.hdf5\H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L43359)
 
   H5VLregister_connector_by_value() регистрирует новый соединитель VOL со значением connector_value как member class слоя виртуальных object. Этот идентификатор соединителя VOL действителен до тех пор, пока библиотека не будет закрыта или регистрация соединителя не будет отменена.
 
@@ -5624,7 +5624,7 @@
   **Форма вызова [`H5VLregister_connector_by_value`](../../docs/core_catalog/bindings/document.lm2#L43359):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLregister_connector_by_value(input_connector_value input_vipl_id)
+  document.hdf5\hdf5\H5VLregister_connector_by_value(input_connector_value input_vipl_id)
   ```
 
   <details>
@@ -5660,14 +5660,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43397)
+- [`document.hdf5\H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43397)
 
   Дополнительные операции, определяемые пользователем
 
   **Форма вызова [`H5VLregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43397):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLregister_opt_operation(input_subcls input_op_name input_op_val)
+  document.hdf5\hdf5\H5VLregister_opt_operation(input_subcls input_op_name input_op_val)
   ```
 
   **Реализация C:** [H5VL.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=ru#line-943)
@@ -5680,12 +5680,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L57373)
+- [`document.hdf5\H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L57373)
 
   **Форма вызова [`H5VLrequest_cancel`](../../docs/core_catalog/bindings/document.lm2#L57373):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_cancel(input_req input_connector_id input_status)
+  document.hdf5\hdf5\H5VLrequest_cancel(input_req input_connector_id input_status)
   ```
 
   **Реализация C:** [H5VLcallback.c:7009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-7009)
@@ -5698,7 +5698,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L56795)
+- [`document.hdf5\H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L56795)
 
   ------------------------------------------------------------------------- function: H5VLrequest_free
 
@@ -5710,7 +5710,7 @@
   **Форма вызова [`H5VLrequest_free`](../../docs/core_catalog/bindings/document.lm2#L56795):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_free(input_req input_connector_id)
+  document.hdf5\hdf5\H5VLrequest_free(input_req input_connector_id)
   ```
 
   <details>
@@ -5730,7 +5730,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L56846)
+- [`document.hdf5\H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L56846)
 
   ------------------------------------------------------------------------- function: H5VLrequest_notify
 
@@ -5742,7 +5742,7 @@
   **Форма вызова [`H5VLrequest_notify`](../../docs/core_catalog/bindings/document.lm2#L56846):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_notify(input_req input_connector_id input_cb input_ctx)
+  document.hdf5\hdf5\H5VLrequest_notify(input_req input_connector_id input_cb input_ctx)
   ```
 
   <details>
@@ -5762,7 +5762,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L57261)
+- [`document.hdf5\H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L57261)
 
   ------------------------------------------------------------------------- function: H5VLrequest_optional
 
@@ -5774,7 +5774,7 @@
   **Форма вызова [`H5VLrequest_optional`](../../docs/core_catalog/bindings/document.lm2#L57261):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_optional(input_req input_connector_id input_args)
+  document.hdf5\hdf5\H5VLrequest_optional(input_req input_connector_id input_args)
   ```
 
   <details>
@@ -5794,7 +5794,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L57272)
+- [`document.hdf5\H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L57272)
 
   ------------------------------------------------------------------------- function: H5VLrequest_optional_op
 
@@ -5806,7 +5806,7 @@
   **Форма вызова [`H5VLrequest_optional_op`](../../docs/core_catalog/bindings/document.lm2#L57272):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_optional_op(input_req input_connector_id input_args)
+  document.hdf5\hdf5\H5VLrequest_optional_op(input_req input_connector_id input_args)
   ```
 
   <details>
@@ -5826,7 +5826,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L57359)
+- [`document.hdf5\H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L57359)
 
   ------------------------------------------------------------------------- function: H5VLrequest_specific
 
@@ -5838,7 +5838,7 @@
   **Форма вызова [`H5VLrequest_specific`](../../docs/core_catalog/bindings/document.lm2#L57359):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_specific(input_req input_connector_id input_args)
+  document.hdf5\hdf5\H5VLrequest_specific(input_req input_connector_id input_args)
   ```
 
   <details>
@@ -5858,14 +5858,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L57462)
+- [`document.hdf5\H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L57462)
 
   Открытые оболочки для callback асинхронных запросов
 
   **Форма вызова [`H5VLrequest_wait`](../../docs/core_catalog/bindings/document.lm2#L57462):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrequest_wait(input_req input_connector_id input_timeout input_status)
+  document.hdf5\hdf5\H5VLrequest_wait(input_req input_connector_id input_timeout input_status)
   ```
 
   **Реализация C:** [H5VLcallback.c:6792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=ru#line-6792)
@@ -5878,7 +5878,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L41417)
+- [`document.hdf5\H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L41417)
 
   -------------------------------------------------------------------------- function: H5VLrestore_lib_state
 
@@ -5890,7 +5890,7 @@
   **Форма вызова [`H5VLrestore_lib_state`](../../docs/core_catalog/bindings/document.lm2#L41417):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLrestore_lib_state(input_state)
+  document.hdf5\hdf5\H5VLrestore_lib_state(input_state)
   ```
 
   <details>
@@ -5912,14 +5912,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58507)
+- [`document.hdf5\H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58507)
 
   context библиотеки и процедуры состояния
 
   **Форма вызова [`H5VLretrieve_lib_state`](../../docs/core_catalog/bindings/document.lm2#L58507):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLretrieve_lib_state(input_state)
+  document.hdf5\hdf5\H5VLretrieve_lib_state(input_state)
   ```
 
   **Реализация C:** [H5VL.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=ru#line-752)
@@ -5932,7 +5932,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L41549)
+- [`document.hdf5\H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L41549)
 
   ------------------------------------------------------------------------- function: H5VLterminate
 
@@ -5944,7 +5944,7 @@
   **Форма вызова [`H5VLterminate`](../../docs/core_catalog/bindings/document.lm2#L41549):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLterminate(input_connector_id)
+  document.hdf5\hdf5\H5VLterminate(input_connector_id)
   ```
 
   <details>
@@ -5964,7 +5964,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L57431)
+- [`document.hdf5\H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L57431)
 
   Публичные оболочки для callback token
 
@@ -5976,7 +5976,7 @@
   **Форма вызова [`H5VLtoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L57431):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLtoken_cmp(input_obj input_connector_id input_token1 input_token2 input_cmp_value)
+  document.hdf5\hdf5\H5VLtoken_cmp(input_obj input_connector_id input_token1 input_token2 input_cmp_value)
   ```
 
   <details>
@@ -6001,7 +6001,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L56717)
+- [`document.hdf5\H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L56717)
 
   --------------------------------------------------------------------------- function: H5VLtoken_from_str
 
@@ -6013,7 +6013,7 @@
   **Форма вызова [`H5VLtoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L56717):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLtoken_from_str(input_obj input_obj_type input_connector_id input_token_str input_token)
+  document.hdf5\hdf5\H5VLtoken_from_str(input_obj input_obj_type input_connector_id input_token_str input_token)
   ```
 
   <details>
@@ -6033,7 +6033,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L56757)
+- [`document.hdf5\H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L56757)
 
   -------------------------------------------------------------------------- function: H5VLtoken_to_str
 
@@ -6045,7 +6045,7 @@
   **Форма вызова [`H5VLtoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L56757):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLtoken_to_str(input_obj input_obj_type input_connector_id input_token input_token_str)
+  document.hdf5\hdf5\H5VLtoken_to_str(input_obj input_obj_type input_connector_id input_token input_token_str)
   ```
 
   <details>
@@ -6065,7 +6065,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L41559)
+- [`document.hdf5\H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L41559)
 
   H5VLunregister_connector() удаляет идентификатор соединителя VOL из библиотеки. Это не влияет на списки свойств доступа к файлам, которые были определены для использования соединителя VOL, или на любые файлы, которые уже открыты с помощью этого соединителя.
 
@@ -6079,7 +6079,7 @@
   **Форма вызова [`H5VLunregister_connector`](../../docs/core_catalog/bindings/document.lm2#L41559):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLunregister_connector(input_connector_id)
+  document.hdf5\hdf5\H5VLunregister_connector(input_connector_id)
   ```
 
   <details>
@@ -6108,7 +6108,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43375)
+- [`document.hdf5\H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43375)
 
   --------------------------------------------------------------------------- function: H5VLunregister_opt_operation
 
@@ -6120,7 +6120,7 @@
   **Форма вызова [`H5VLunregister_opt_operation`](../../docs/core_catalog/bindings/document.lm2#L43375):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLunregister_opt_operation(input_subcls input_op_name)
+  document.hdf5\hdf5\H5VLunregister_opt_operation(input_subcls input_op_name)
   ```
 
   <details>
@@ -6140,7 +6140,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L56781)
+- [`document.hdf5\H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L56781)
 
   --------------------------------------------------------------------------- function: H5VLunwrap_object
 
@@ -6152,7 +6152,7 @@
   **Форма вызова [`H5VLunwrap_object`](../../docs/core_catalog/bindings/document.lm2#L56781):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLunwrap_object(input_obj input_connector_id)
+  document.hdf5\hdf5\H5VLunwrap_object(input_obj input_connector_id)
   ```
 
   <details>
@@ -6172,7 +6172,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L56736)
+- [`document.hdf5\H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L56736)
 
   -------------------------------------------------------------------------- function: H5VLwrap_object
 
@@ -6184,7 +6184,7 @@
   **Форма вызова [`H5VLwrap_object`](../../docs/core_catalog/bindings/document.lm2#L56736):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLwrap_object(input_obj input_obj_type input_connector_id input_wrap_ctx)
+  document.hdf5\hdf5\H5VLwrap_object(input_obj input_obj_type input_connector_id input_wrap_ctx)
   ```
 
   <details>
@@ -6204,7 +6204,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\hdf5\H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L56696)
+- [`document.hdf5\H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L56696)
 
   --------------------------------------------------------------------------- function: H5VLwrap_register
 
@@ -6218,7 +6218,7 @@
   **Форма вызова [`H5VLwrap_register`](../../docs/core_catalog/bindings/document.lm2#L56696):**
 
   ```lm2
-  document\hdf5\hdf5\H5VLwrap_register(input_obj input_type)
+  document.hdf5\hdf5\H5VLwrap_register(input_obj input_type)
   ```
 
   <details>

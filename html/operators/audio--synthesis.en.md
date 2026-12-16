@@ -29,12 +29,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 | `type`, `frequency`, `amplitude`, `dutyCycle`, `seed` | Waveform/noise type, frequency in Hz, amplitude, pulse duty cycle and noise seed. |
 | `pFramesOut`, `frameCount`, `pFramesRead`, `frameIndex` | Output PCM buffer, requested/returned frame counts and frame position. |
 
-- [`audio\ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40174)
+- [`audio.ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40174)
 
   **Call shape [`ma_noise_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40174):**
 
   ```lm2
-  audio\miniaudio\ma_noise_config_init(input_format input_channels input_type input_seed input_amplitude)
+  audio.miniaudio\ma_noise_config_init(input_format input_channels input_type input_seed input_amplitude)
   ```
 
   **Implementation in header:** [miniaudio.h:68939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68939) · [LMX adapter: audio.lm2:40161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40161)
@@ -47,12 +47,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43078)
+- [`audio.ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43078)
 
   **Call shape [`ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43078):**
 
   ```lm2
-  audio\miniaudio\ma_noise_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_noise_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_4d1b4a52fac46de4"></a>
@@ -62,11 +62,11 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   ```lm2
   WhiteNoise:
-      const: white :@audio\miniaudio\ma_noise_config
+      const: white :@audio.miniaudio\ma_noise_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_noise_get_heap_size(white, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_noise_get_heap_size(white, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 0
@@ -84,12 +84,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L43064)
+- [`audio.ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L43064)
 
   **Call shape [`ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L43064):**
 
   ```lm2
-  audio\miniaudio\ma_noise_init(input_pConfig input_pAllocationCallbacks input_pNoise)
+  audio.miniaudio\ma_noise_init(input_pConfig input_pAllocationCallbacks input_pNoise)
   ```
 
   **Implementation in header:** [miniaudio.h:69135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69135) · [LMX adapter: audio.lm2:43052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43052)
@@ -102,12 +102,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43047)
+- [`audio.ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43047)
 
   **Call shape [`ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43047):**
 
   ```lm2
-  audio\miniaudio\ma_noise_init_preallocated(input_pConfig input_pHeap input_pNoise)
+  audio.miniaudio\ma_noise_init_preallocated(input_pConfig input_pHeap input_pNoise)
   ```
 
   **Implementation in header:** [miniaudio.h:69080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69080) · [LMX adapter: audio.lm2:43035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43035)
@@ -120,12 +120,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46614)
+- [`audio.ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46614)
 
   **Call shape [`ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46614):**
 
   ```lm2
-  audio\miniaudio\ma_noise_read_pcm_frames(input_pNoise input_pFramesOut input_frameCount input_pFramesRead)
+  audio.miniaudio\ma_noise_read_pcm_frames(input_pNoise input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   **Implementation in header:** [miniaudio.h:69490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69490) · [LMX adapter: audio.lm2:46600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46600)
@@ -138,12 +138,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L46569)
+- [`audio.ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L46569)
 
   **Call shape [`ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L46569):**
 
   ```lm2
-  audio\miniaudio\ma_noise_set_amplitude(input_pNoise input_amplitude)
+  audio.miniaudio\ma_noise_set_amplitude(input_pNoise input_amplitude)
   ```
 
   **Implementation in header:** [miniaudio.h:69178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69178) · [LMX adapter: audio.lm2:46561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46561)
@@ -156,12 +156,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L46582)
+- [`audio.ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L46582)
 
   **Call shape [`ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L46582):**
 
   ```lm2
-  audio\miniaudio\ma_noise_set_seed(input_pNoise input_seed)
+  audio.miniaudio\ma_noise_set_seed(input_pNoise input_seed)
   ```
 
   **Implementation in header:** [miniaudio.h:69188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69188) · [LMX adapter: audio.lm2:46574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46574)
@@ -174,12 +174,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L46595)
+- [`audio.ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L46595)
 
   **Call shape [`ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L46595):**
 
   ```lm2
-  audio\miniaudio\ma_noise_set_type(input_pNoise input_type)
+  audio.miniaudio\ma_noise_set_type(input_pNoise input_type)
   ```
 
   **Implementation in header:** [miniaudio.h:69199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69199) · [LMX adapter: audio.lm2:46587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46587)
@@ -192,12 +192,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46627)
+- [`audio.ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46627)
 
   **Call shape [`ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46627):**
 
   ```lm2
-  audio\miniaudio\ma_noise_uninit(input_pNoise input_pAllocationCallbacks)
+  audio.miniaudio\ma_noise_uninit(input_pNoise input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:69165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69165) · [LMX adapter: audio.lm2:46619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46619)
@@ -210,12 +210,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40306)
+- [`audio.ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40306)
 
   **Call shape [`ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40306):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_config_init(input_format input_channels input_sampleRate input_dutyCycle input_amplitude input_frequency)
+  audio.miniaudio\ma_pulsewave_config_init(input_format input_channels input_sampleRate input_dutyCycle input_amplitude input_frequency)
   ```
 
   **Implementation in header:** [miniaudio.h:68802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68802) · [LMX adapter: audio.lm2:40294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40294)
@@ -228,12 +228,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L43271)
+- [`audio.ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L43271)
 
   **Call shape [`ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L43271):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_init(input_pConfig input_pWaveform)
+  audio.miniaudio\ma_pulsewave_init(input_pConfig input_pWaveform)
   ```
 
   **Implementation in header:** [miniaudio.h:68817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68817) · [LMX adapter: audio.lm2:43262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43262)
@@ -246,12 +246,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47099)
+- [`audio.ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47099)
 
   **Call shape [`ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47099):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
+  audio.miniaudio\ma_pulsewave_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   **Implementation in header:** [miniaudio.h:68852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68852) · [LMX adapter: audio.lm2:47085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47085)
@@ -264,12 +264,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47080)
+- [`audio.ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47080)
 
   **Call shape [`ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47080):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_seek_to_pcm_frame(input_pWaveform input_frameIndex)
+  audio.miniaudio\ma_pulsewave_seek_to_pcm_frame(input_pWaveform input_frameIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:68879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68879) · [LMX adapter: audio.lm2:47072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47072)
@@ -282,12 +282,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L47030)
+- [`audio.ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L47030)
 
   **Call shape [`ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L47030):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_set_amplitude(input_pWaveform input_amplitude)
+  audio.miniaudio\ma_pulsewave_set_amplitude(input_pWaveform input_amplitude)
   ```
 
   **Implementation in header:** [miniaudio.h:68890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68890) · [LMX adapter: audio.lm2:47022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47022)
@@ -300,12 +300,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L47042)
+- [`audio.ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L47042)
 
   **Call shape [`ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L47042):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_set_duty_cycle(input_pWaveform input_dutyCycle)
+  audio.miniaudio\ma_pulsewave_set_duty_cycle(input_pWaveform input_dutyCycle)
   ```
 
   **Implementation in header:** [miniaudio.h:68926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68926) · [LMX adapter: audio.lm2:47034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47034)
@@ -318,12 +318,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L47054)
+- [`audio.ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L47054)
 
   **Call shape [`ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L47054):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_set_frequency(input_pWaveform input_frequency)
+  audio.miniaudio\ma_pulsewave_set_frequency(input_pWaveform input_frequency)
   ```
 
   **Implementation in header:** [miniaudio.h:68902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68902) · [LMX adapter: audio.lm2:47046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47046)
@@ -336,12 +336,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L47067)
+- [`audio.ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L47067)
 
   **Call shape [`ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L47067):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_set_sample_rate(input_pWaveform input_sampleRate)
+  audio.miniaudio\ma_pulsewave_set_sample_rate(input_pWaveform input_sampleRate)
   ```
 
   **Implementation in header:** [miniaudio.h:68914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68914) · [LMX adapter: audio.lm2:47059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47059)
@@ -354,12 +354,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51540)
+- [`audio.ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51540)
 
   **Call shape [`ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51540):**
 
   ```lm2
-  audio\miniaudio\ma_pulsewave_uninit(input_pWaveform)
+  audio.miniaudio\ma_pulsewave_uninit(input_pWaveform)
   ```
 
   **Implementation in header:** [miniaudio.h:68843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68843) · [LMX adapter: audio.lm2:51535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51535)
@@ -372,7 +372,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40496)
+- [`audio.ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40496)
 
   **Upstream usage excerpt:**
 
@@ -397,7 +397,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
   **Call shape [`ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40496):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_config_init(input_format input_channels input_sampleRate input_type input_amplitude input_frequency)
+  audio.miniaudio\ma_waveform_config_init(input_format input_channels input_sampleRate input_type input_amplitude input_frequency)
   ```
 
   **Implementation in header:** [miniaudio.h:68368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68368) · [LMX adapter: audio.lm2:40483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40483)
@@ -410,7 +410,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L43686)
+- [`audio.ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L43686)
 
   **Upstream usage excerpt:**
 
@@ -435,7 +435,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
   **Call shape [`ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L43686):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_init(input_pConfig input_pWaveform)
+  audio.miniaudio\ma_waveform_init(input_pConfig input_pWaveform)
   ```
 
   **Implementation in header:** [miniaudio.h:68435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68435) · [LMX adapter: audio.lm2:43677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43677)
@@ -448,7 +448,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49545)
+- [`audio.ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49545)
 
   **Upstream usage excerpt:**
 
@@ -473,7 +473,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
   **Call shape [`ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49545):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
+  audio.miniaudio\ma_waveform_read_pcm_frames(input_pWaveform input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   **Implementation in header:** [miniaudio.h:68741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68741) · [LMX adapter: audio.lm2:49531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49531)
@@ -486,12 +486,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L49513)
+- [`audio.ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L49513)
 
   **Call shape [`ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L49513):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_seek_to_pcm_frame(input_pWaveform input_frameIndex)
+  audio.miniaudio\ma_waveform_seek_to_pcm_frame(input_pWaveform input_frameIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:68791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68791) · [LMX adapter: audio.lm2:49505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49505)
@@ -504,12 +504,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L49475)
+- [`audio.ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L49475)
 
   **Call shape [`ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L49475):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_set_amplitude(input_pWaveform input_amplitude)
+  audio.miniaudio\ma_waveform_set_amplitude(input_pWaveform input_amplitude)
   ```
 
   **Implementation in header:** [miniaudio.h:68470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68470) · [LMX adapter: audio.lm2:49467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49467)
@@ -522,12 +522,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L49487)
+- [`audio.ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L49487)
 
   **Call shape [`ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L49487):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_set_frequency(input_pWaveform input_frequency)
+  audio.miniaudio\ma_waveform_set_frequency(input_pWaveform input_frequency)
   ```
 
   **Implementation in header:** [miniaudio.h:68480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68480) · [LMX adapter: audio.lm2:49479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49479)
@@ -540,12 +540,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L49500)
+- [`audio.ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L49500)
 
   **Call shape [`ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L49500):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_set_sample_rate(input_pWaveform input_sampleRate)
+  audio.miniaudio\ma_waveform_set_sample_rate(input_pWaveform input_sampleRate)
   ```
 
   **Implementation in header:** [miniaudio.h:68502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68502) · [LMX adapter: audio.lm2:49492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49492)
@@ -558,12 +558,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L49526)
+- [`audio.ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L49526)
 
   **Call shape [`ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L49526):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_set_type(input_pWaveform input_type)
+  audio.miniaudio\ma_waveform_set_type(input_pWaveform input_type)
   ```
 
   **Implementation in header:** [miniaudio.h:68492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68492) · [LMX adapter: audio.lm2:49518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49518)
@@ -576,7 +576,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51831)
+- [`audio.ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51831)
 
   **Upstream usage excerpt:**
 
@@ -599,7 +599,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
   **Call shape [`ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51831):**
 
   ```lm2
-  audio\miniaudio\ma_waveform_uninit(input_pWaveform)
+  audio.miniaudio\ma_waveform_uninit(input_pWaveform)
   ```
 
   **Implementation in header:** [miniaudio.h:68461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-68461) · [LMX adapter: audio.lm2:51826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51826)
@@ -622,14 +622,14 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 | `used_channels`, `used_programs`, `total_notes`, `time_first_note`, `time_length` | Output statistics: channels, programs and notes; times are in milliseconds. |
 | `set_tempo_message` | MIDI tempo message; the result is microseconds per quarter note. |
 
-- [`audio\tml_free`](../../docs/core_catalog/bindings/audio.lm2#L652)
+- [`audio.tml_free`](../../docs/core_catalog/bindings/audio.lm2#L652)
 
   Free all the memory of the linked message list (can also call free() manually)
 
   **Call shape [`tml_free`](../../docs/core_catalog/bindings/audio.lm2#L652):**
 
   ```lm2
-  audio\TinySoundFont\tml_free(input_f)
+  audio.TinySoundFont\tml_free(input_f)
   ```
 
   **Implementation in header:** [tml.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-522) · [LMX adapter: audio.lm2:646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-646)
@@ -642,14 +642,14 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L199)
+- [`audio.tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L199)
 
   Get infos about this loaded MIDI file, returns the note count NULL can be passed for any output value pointer if not needed. (i.e. 1 if channel 15 is used but no other)
 
   **Call shape [`tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L199):**
 
   ```lm2
-  audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
+  audio.TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
   ```
 
   **Implementation in header:** [tml.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-491) · [LMX adapter: audio.lm2:184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-184)
@@ -662,14 +662,14 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L663)
+- [`audio.tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L663)
 
   Read the tempo (microseconds per quarter note) value from a message with the type TML_SET_TEMPO
 
   **Call shape [`tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L663):**
 
   ```lm2
-  audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
+  audio.TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
   ```
 
   **Implementation in header:** [tml.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-514) · [LMX adapter: audio.lm2:656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-656)
@@ -682,14 +682,14 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tml_load`](../../docs/core_catalog/bindings/audio.lm2#L619)
+- [`audio.tml_load`](../../docs/core_catalog/bindings/audio.lm2#L619)
 
   Generic Midi loading method using the stream structure above
 
   **Call shape [`tml_load`](../../docs/core_catalog/bindings/audio.lm2#L619):**
 
   ```lm2
-  audio\TinySoundFont\tml_load(input_stream)
+  audio.TinySoundFont\tml_load(input_stream)
   ```
 
   **Implementation in header:** [tml.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-384) · [LMX adapter: audio.lm2:613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-613)
@@ -702,14 +702,14 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L104)
+- [`audio.tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L104)
 
   Directly load a MIDI file from a .mid file path
 
   **Call shape [`tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L104):**
 
   ```lm2
-  audio\TinySoundFont\tml_load_filename(input_filename)
+  audio.TinySoundFont\tml_load_filename(input_filename)
   ```
 
   <a id="worked-capi_c493c7a42dd2b68f"></a>
@@ -718,7 +718,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
   Save the address returned by `tml_load_filename` and check it before accessing the data.
 
   ```lm2
-  address :@audio\TinySoundFont\TMLDEF_tml_message audio\TinySoundFont\tml_load_filename(filename)
+  address :@audio.TinySoundFont\TMLDEF_tml_message audio.TinySoundFont\tml_load_filename(filename)
   hasAddress :int (address != 0)
   ```
 
@@ -734,14 +734,14 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L127)
+- [`audio.tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L127)
 
   Load a MIDI file from a block of memory
 
   **Call shape [`tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L127):**
 
   ```lm2
-  audio\TinySoundFont\tml_load_memory(input_buffer input_size)
+  audio.TinySoundFont\tml_load_memory(input_buffer input_size)
   ```
 
   **Implementation in header:** [tml.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-229) · [LMX adapter: audio.lm2:119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-119)
@@ -768,7 +768,7 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
   MoreSystemsMidiNoteDuration:
       return: int
       run:
-          first :@audio\TinySoundFont\tml_message audio\TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
+          first :@audio.TinySoundFont\tml_message audio.TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
           Standard\assert(first != 0 && first\type = TinySoundFontNative\TML_NOTE_ON() && first\time = 0)
           Standard\assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
           Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative\TML_NOTE_OFF() && first\next\time = 500)
@@ -780,9 +780,9 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
           uint:
               start := 99
               duration := 0
-          Standard\assert(audio\TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
+          Standard\assert(audio.TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
           Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
-          audio\TinySoundFont\tml_free(first)
+          audio.TinySoundFont\tml_free(first)
           Standard\puts("MIDI: note 60 lasts 500 ms")
           return: 0
   ```
@@ -791,12 +791,12 @@ Waveform and noise generators produce PCM from signal parameters. A SoundFont sy
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=en&ref=main#line-1)
 
-- [`audio\tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L630)
+- [`audio.tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L630)
 
   **Call shape [`tml_load_tsf_stream`](../../docs/core_catalog/bindings/audio.lm2#L630):**
 
   ```lm2
-  audio\TinySoundFont\tml_load_tsf_stream(input_stream)
+  audio.TinySoundFont\tml_load_tsf_stream(input_stream)
   ```
 
   **Implementation in header:** [tml.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-486) · [LMX adapter: audio.lm2:624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-624)
@@ -817,10 +817,10 @@ Playback needs a list of MIDI events. Ask TinyMidiLoader to read one from a buff
 ```lm2
 ReadMidiHeader:
     const: data :@
-    return: @audio\TinySoundFont\TMLDEF_tml_message
+    return: @audio.TinySoundFont\TMLDEF_tml_message
     run:
         length :int 14
-        return: audio\TinySoundFont\tml_load_memory(data length)
+        return: audio.TinySoundFont\tml_load_memory(data length)
 ```
 
 The initial `MThd` marker is missing, so the loader returns a null pointer. There are no events to play.
@@ -842,14 +842,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 | `buffer`, `samples` | Output PCM buffer and frame count; buffer size must account for mono/stereo mode. |
 | `pan`, `pitch_range`, `pitch_wheel`, `tuning`, `volume` | Pan (0–1), pitch-bend range in semitones, pitch-wheel value, tuning and linear channel volume. |
 
-- [`audio\tsf_active_voice_count`](../../docs/core_catalog/bindings/audio.lm2#L674)
+- [`audio.tsf_active_voice_count`](../../docs/core_catalog/bindings/audio.lm2#L674)
 
   Returns the number of active voices
 
   **Call shape [`tsf_active_voice_count`](../../docs/core_catalog/bindings/audio.lm2#L674):**
 
   ```lm2
-  audio\TinySoundFont\tsf_active_voice_count(input_f)
+  audio.TinySoundFont\tsf_active_voice_count(input_f)
   ```
 
   **Implementation in header:** [tsf.h:1702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1702) · [LMX adapter: audio.lm2:668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-668)
@@ -862,14 +862,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L179)
+- [`audio.tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L179)
 
   Returns the name of a preset by bank and preset number
 
   **Call shape [`tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L179):**
 
   ```lm2
-  audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
+  audio.TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
   ```
 
   **Implementation in header:** [tsf.h:1523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1523) · [LMX adapter: audio.lm2:170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-170)
@@ -882,12 +882,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L500)
+- [`audio.tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L500)
 
   **Call shape [`tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L500):**
 
   ```lm2
-  audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
+  audio.TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
   ```
 
   **Implementation in header:** [tsf.h:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1687) · [LMX adapter: audio.lm2:491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-491)
@@ -900,12 +900,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L558)
+- [`audio.tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L558)
 
   **Call shape [`tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L558):**
 
   ```lm2
-  audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
+  audio.TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
   ```
 
   **Implementation in header:** [tsf.h:1660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1660) · [LMX adapter: audio.lm2:547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-547)
@@ -918,12 +918,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L242)
+- [`audio.tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L242)
 
   **Call shape [`tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L242):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
+  audio.TinySoundFont\tsf_channel_get_pan(input_f input_channel)
   ```
 
   **Implementation in header:** [tsf.h:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2050) · [LMX adapter: audio.lm2:235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
@@ -936,12 +936,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L248)
+- [`audio.tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L248)
 
   **Call shape [`tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L248):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
+  audio.TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
   ```
 
   **Implementation in header:** [tsf.h:2065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2065) · [LMX adapter: audio.lm2:235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
@@ -954,12 +954,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L271)
+- [`audio.tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L271)
 
   **Call shape [`tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L271):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
+  audio.TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
   ```
 
   **Implementation in header:** [tsf.h:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2060) · [LMX adapter: audio.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
@@ -972,12 +972,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L277)
+- [`audio.tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L277)
 
   **Call shape [`tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L277):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
+  audio.TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
   ```
 
   **Implementation in header:** [tsf.h:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2040) · [LMX adapter: audio.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
@@ -990,14 +990,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L284)
+- [`audio.tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L284)
 
   Get current values set on the channels
 
   **Call shape [`tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L284):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
+  audio.TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
   ```
 
   **Implementation in header:** [tsf.h:2035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2035) · [LMX adapter: audio.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
@@ -1010,12 +1010,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L290)
+- [`audio.tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L290)
 
   **Call shape [`tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L290):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
+  audio.TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
   ```
 
   **Implementation in header:** [tsf.h:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2045) · [LMX adapter: audio.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
@@ -1028,12 +1028,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L254)
+- [`audio.tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L254)
 
   **Call shape [`tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L254):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
+  audio.TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
   ```
 
   **Implementation in header:** [tsf.h:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2070) · [LMX adapter: audio.lm2:235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
@@ -1046,12 +1046,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L260)
+- [`audio.tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L260)
 
   **Call shape [`tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L260):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
+  audio.TinySoundFont\tsf_channel_get_volume(input_f input_channel)
   ```
 
   **Implementation in header:** [tsf.h:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-2055) · [LMX adapter: audio.lm2:235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
@@ -1064,12 +1064,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L526)
+- [`audio.tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L526)
 
   **Call shape [`tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L526):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
+  audio.TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
   ```
 
   **Implementation in header:** [tsf.h:1985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1985) · [LMX adapter: audio.lm2:517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-517)
@@ -1082,12 +1082,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L411)
+- [`audio.tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L411)
 
   **Call shape [`tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L411):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
+  audio.TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
   ```
 
   **Implementation in header:** [tsf.h:1943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1943) · [LMX adapter: audio.lm2:403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-403)
@@ -1100,12 +1100,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L301)
+- [`audio.tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L301)
 
   **Call shape [`tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L301):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
+  audio.TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
   ```
 
   **Implementation in header:** [tsf.h:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1968) · [LMX adapter: audio.lm2:294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-294)
@@ -1118,14 +1118,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L469)
+- [`audio.tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L469)
 
   Start or stop playing notes on a channel (needs channel preset to be set) (tsf_channel_note_on returns 0 on allocation failure of new voice, otherwise 1)
 
   **Call shape [`tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L469):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
+  audio.TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
   ```
 
   **Implementation in header:** [tsf.h:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1931) · [LMX adapter: audio.lm2:457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-457)
@@ -1138,12 +1138,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L387)
+- [`audio.tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L387)
 
   **Call shape [`tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L387):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
+  audio.TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
   ```
 
   **Implementation in header:** [tsf.h:1834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1834) · [LMX adapter: audio.lm2:379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-379)
@@ -1156,12 +1156,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L513)
+- [`audio.tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L513)
 
   **Call shape [`tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L513):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
+  audio.TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
   ```
 
   **Implementation in header:** [tsf.h:1842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1842) · [LMX adapter: audio.lm2:504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-504)
@@ -1174,12 +1174,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L335)
+- [`audio.tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L335)
 
   **Call shape [`tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L335):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
+  audio.TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
   ```
 
   **Implementation in header:** [tsf.h:1854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1854) · [LMX adapter: audio.lm2:326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-326)
@@ -1192,12 +1192,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L348)
+- [`audio.tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L348)
 
   **Call shape [`tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L348):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
+  audio.TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
   ```
 
   **Implementation in header:** [tsf.h:1895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1895) · [LMX adapter: audio.lm2:339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-339)
@@ -1210,12 +1210,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L423)
+- [`audio.tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L423)
 
   **Call shape [`tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L423):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
+  audio.TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
   ```
 
   **Implementation in header:** [tsf.h:1885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1885) · [LMX adapter: audio.lm2:415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-415)
@@ -1228,14 +1228,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L439)
+- [`audio.tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L439)
 
   Higher level channel based functions, set up channel parameters preset_number: preset number (alternative to preset_index) flag_mididrums: 0 for normal channels, otherwise apply MIDI drum channel rules bank: instrument bank number (alternative to preset_index) pan: stereo panning value from 0.0 (left) to 1.0 (right) (default 0.5 center) volume: linear volume scale factor (default 1.0 full) pitch_wheel: pitch wheel position 0 to 16383 (default 8192 unpitched) pitch_range: range of the pitch wheel in semitones (default 2.0, total +/- 2 semitones) tuning: tuning of all playing voices in semitones (default 0.0, standard (A440) tuning) flag_sustain: 0 to end notes that were held sustained and disable holding sustain otherwise enable it (tsf_set_preset_number and set_bank_preset return 0 if preset does not exist, otherwise 1) (tsf_channel_set_... return 0 if a new channel needed allocation and that failed, otherwise 1)
 
   **Call shape [`tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L439):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
+  audio.TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
   ```
 
   <details>
@@ -1255,12 +1255,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L542)
+- [`audio.tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L542)
 
   **Call shape [`tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L542):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
+  audio.TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
   ```
 
   **Implementation in header:** [tsf.h:1812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1812) · [LMX adapter: audio.lm2:531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-531)
@@ -1273,12 +1273,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L399)
+- [`audio.tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L399)
 
   **Call shape [`tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L399):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
+  audio.TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
   ```
 
   **Implementation in header:** [tsf.h:1915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1915) · [LMX adapter: audio.lm2:391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-391)
@@ -1291,12 +1291,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L361)
+- [`audio.tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L361)
 
   **Call shape [`tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L361):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
+  audio.TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
   ```
 
   **Implementation in header:** [tsf.h:1905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1905) · [LMX adapter: audio.lm2:352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-352)
@@ -1309,12 +1309,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L374)
+- [`audio.tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L374)
 
   **Call shape [`tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L374):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
+  audio.TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
   ```
 
   **Implementation in header:** [tsf.h:1871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1871) · [LMX adapter: audio.lm2:365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-365)
@@ -1327,12 +1327,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L307)
+- [`audio.tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L307)
 
   **Call shape [`tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L307):**
 
   ```lm2
-  audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
+  audio.TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
   ```
 
   **Implementation in header:** [tsf.h:1977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1977) · [LMX adapter: audio.lm2:294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-294)
@@ -1345,14 +1345,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L684)
+- [`audio.tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L684)
 
   Free the memory related to this tsf instance
 
   **Call shape [`tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L684):**
 
   ```lm2
-  audio\TinySoundFont\tsf_close(input_f)
+  audio.TinySoundFont\tsf_close(input_f)
   ```
 
   **Implementation in header:** [tsf.h:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1478) · [LMX adapter: audio.lm2:678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
@@ -1365,14 +1365,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L708)
+- [`audio.tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L708)
 
   Copy a tsf instance from an existing one, use tsf_close to close it as well. All copied tsf instances and their original instance are linked, and share the underlying soundfont. This allows loading a soundfont only once, but using it for multiple independent playbacks. (This function isn't thread-safe without locking.)
 
   **Call shape [`tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L708):**
 
   ```lm2
-  audio\TinySoundFont\tsf_copy(input_f)
+  audio.TinySoundFont\tsf_copy(input_f)
   ```
 
   **Implementation in header:** [tsf.h:1458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1458) · [LMX adapter: audio.lm2:700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-700)
@@ -1385,14 +1385,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L608)
+- [`audio.tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L608)
 
   Returns the number of presets in the loaded SoundFont
 
   **Call shape [`tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L608):**
 
   ```lm2
-  audio\TinySoundFont\tsf_get_presetcount(input_f)
+  audio.TinySoundFont\tsf_get_presetcount(input_f)
   ```
 
   <a id="worked-capi_1c8aa7870cef8a56"></a>
@@ -1402,10 +1402,10 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   ```lm2
   ReadTsfGetPresetcount:
-      const: f :@audio\TinySoundFont\tsf
-      return: audio\TinySoundFont\TSFDEF_int
+      const: f :@audio.TinySoundFont\tsf
+      return: audio.TinySoundFont\TSFDEF_int
       run:
-          return: audio\TinySoundFont\tsf_get_presetcount(f)
+          return: audio.TinySoundFont\tsf_get_presetcount(f)
   ```
 
   Calling `run` yields a `TSFDEF_int` value that another method of the same input type can receive.
@@ -1420,14 +1420,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L166)
+- [`audio.tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L166)
 
   Returns the preset index from a bank and preset number, or -1 if it does not exist in the loaded SoundFont
 
   **Call shape [`tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L166):**
 
   ```lm2
-  audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
+  audio.TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
   ```
 
   **Implementation in header:** [tsf.h:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1503) · [LMX adapter: audio.lm2:157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-157)
@@ -1440,14 +1440,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L152)
+- [`audio.tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L152)
 
   Returns the name of a preset index >= 0 and < tsf_get_presetcount()
 
   **Call shape [`tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L152):**
 
   ```lm2
-  audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
+  audio.TinySoundFont\tsf_get_presetname(input_f input_preset_index)
   ```
 
   **Implementation in header:** [tsf.h:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1518) · [LMX adapter: audio.lm2:144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-144)
@@ -1460,14 +1460,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L641)
+- [`audio.tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L641)
 
   Generic SoundFont loading method using the stream structure above
 
   **Call shape [`tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L641):**
 
   ```lm2
-  audio\TinySoundFont\tsf_load(input_stream)
+  audio.TinySoundFont\tsf_load(input_stream)
   ```
 
   **Implementation in header:** [tsf.h:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1361) · [LMX adapter: audio.lm2:634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-634)
@@ -1480,14 +1480,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L114)
+- [`audio.tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L114)
 
   Directly load a SoundFont from a .sf2 file path
 
   **Call shape [`tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L114):**
 
   ```lm2
-  audio\TinySoundFont\tsf_load_filename(input_filename)
+  audio.TinySoundFont\tsf_load_filename(input_filename)
   ```
 
   **Implementation in header:** [tsf.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-351) · [LMX adapter: audio.lm2:108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-108)
@@ -1500,14 +1500,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L139)
+- [`audio.tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L139)
 
   Load a SoundFont from a block of memory
 
   **Call shape [`tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L139):**
 
   ```lm2
-  audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
+  audio.TinySoundFont\tsf_load_memory(input_buffer input_size)
   ```
 
   **Implementation in header:** [tsf.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-375) · [LMX adapter: audio.lm2:131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-131)
@@ -1520,14 +1520,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L452)
+- [`audio.tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L452)
 
   Stop playing a note (bank_note_off returns 0 if preset does not exist, otherwise 1)
 
   **Call shape [`tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L452):**
 
   ```lm2
-  audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
+  audio.TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
   ```
 
   **Implementation in header:** [tsf.h:1667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1667) · [LMX adapter: audio.lm2:443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-443)
@@ -1540,14 +1540,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L690)
+- [`audio.tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L690)
 
   Stop playing all notes (end with sustain and release)
 
   **Call shape [`tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L690):**
 
   ```lm2
-  audio\TinySoundFont\tsf_note_off_all(input_f)
+  audio.TinySoundFont\tsf_note_off_all(input_f)
   ```
 
   **Implementation in header:** [tsf.h:1695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1695) · [LMX adapter: audio.lm2:678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
@@ -1560,14 +1560,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L486)
+- [`audio.tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L486)
 
   Start playing a note bank: instrument bank number (alternative to preset_index) preset_number: preset number (alternative to preset_index) (tsf_note_on returns 0 if the allocation of a new voice failed, otherwise 1) (tsf_bank_note_on returns 0 if preset does not exist or allocation failed, otherwise 1)
 
   **Call shape [`tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L486):**
 
   ```lm2
-  audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
+  audio.TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
   ```
 
   **Implementation in header:** [tsf.h:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1553) · [LMX adapter: audio.lm2:473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-473)
@@ -1580,12 +1580,12 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L577)
+- [`audio.tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L577)
 
   **Call shape [`tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L577):**
 
   ```lm2
-  audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
+  audio.TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
   ```
 
   **Implementation in header:** [tsf.h:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1738) · [LMX adapter: audio.lm2:563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-563)
@@ -1598,14 +1598,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L597)
+- [`audio.tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L597)
 
   Render output samples into a buffer You can either render as signed 16-bit values (tsf_render_short) or as 32-bit float values (tsf_render_float) flag_mixing: if 0 clear the buffer first, otherwise mix into existing data
 
   **Call shape [`tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L597):**
 
   ```lm2
-  audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
+  audio.TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
   ```
 
   **Implementation in header:** [tsf.h:1710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1710) · [LMX adapter: audio.lm2:582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-582)
@@ -1618,14 +1618,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L696)
+- [`audio.tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L696)
 
   Stop all playing notes immediately and reset all channel parameters
 
   **Call shape [`tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L696):**
 
   ```lm2
-  audio\TinySoundFont\tsf_reset(input_f)
+  audio.TinySoundFont\tsf_reset(input_f)
   ```
 
   **Implementation in header:** [tsf.h:1494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1494) · [LMX adapter: audio.lm2:678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
@@ -1638,14 +1638,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L321)
+- [`audio.tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L321)
 
   Set the maximum number of voices to play simultaneously Depending on the soundfond, one note can cause many new voices to be started, so don't keep this number too low or otherwise sounds may not play. (tsf_set_max_voices returns 0 if allocation failed, otherwise 1)
 
   **Call shape [`tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L321):**
 
   ```lm2
-  audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
+  audio.TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
   ```
 
   **Implementation in header:** [tsf.h:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1540) · [LMX adapter: audio.lm2:311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-311)
@@ -1658,14 +1658,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L217)
+- [`audio.tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L217)
 
   Thread safety:
 
   **Call shape [`tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L217):**
 
   ```lm2
-  audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
+  audio.TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
   ```
 
   <details>
@@ -1707,14 +1707,14 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
 
   [Explore: How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
-- [`audio\tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L230)
+- [`audio.tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L230)
 
   Set the global gain as a volume factor
 
   **Call shape [`tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L230):**
 
   ```lm2
-  audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)
+  audio.TinySoundFont\tsf_set_volume(input_f input_global_gain)
   ```
 
   **Implementation in header:** [tsf.h:1535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1535) · [LMX adapter: audio.lm2:222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-222)

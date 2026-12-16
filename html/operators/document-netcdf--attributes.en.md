@@ -6,7 +6,7 @@ Attributes — the netCDF and PnetCDF libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\netcdf`.
+Group: `document.netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 | `name` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `ip`, `value` | The buffer in which get_att reads attribute values; the function suffix selects the in-memory element type. |
 
-- [`document\netcdf\nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L71510)
+- [`document.netcdf\nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L71510)
 
   Read an attribute of any type.
 
@@ -67,7 +67,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L71510):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
   ```
 
   <a id="worked-capi_ec90447970c63479"></a>
@@ -77,7 +77,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_get_att(ncid varid name ip)
+      status := document.netcdf\netcdf\nc_get_att(ncid varid name ip)
       succeeded := status = 0
   ```
 
@@ -106,7 +106,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L71555)
+- [`document.netcdf\nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L71555)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -121,7 +121,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L71555):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-453)
@@ -134,7 +134,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L71573)
+- [`document.netcdf\nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L71573)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -149,7 +149,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L71573):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-420)
@@ -162,7 +162,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L71611)
+- [`document.netcdf\nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L71611)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -177,7 +177,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L71611):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-354)
@@ -190,7 +190,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L71629)
+- [`document.netcdf\nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L71629)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -205,7 +205,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L71629):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-387)
@@ -218,7 +218,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71647)
+- [`document.netcdf\nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71647)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -233,7 +233,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71647):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-585)
@@ -246,7 +246,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L71750)
+- [`document.netcdf\nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L71750)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -261,7 +261,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L71750):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-255)
@@ -274,7 +274,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L71768)
+- [`document.netcdf\nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L71768)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -289,7 +289,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L71768):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-321)
@@ -302,7 +302,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L71732)
+- [`document.netcdf\nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L71732)
 
   nc_get_att_string_example Example
 
@@ -366,7 +366,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L71732):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-711)
@@ -379,7 +379,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L71537)
+- [`document.netcdf\nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L71537)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -422,7 +422,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L71537):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
   ```
 
   <details>
@@ -459,7 +459,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L71807)
+- [`document.netcdf\nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L71807)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -474,7 +474,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L71807):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-486)
@@ -487,7 +487,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L71818)
+- [`document.netcdf\nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L71818)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -502,7 +502,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L71818):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-288)
@@ -515,7 +515,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L71836)
+- [`document.netcdf\nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L71836)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -530,7 +530,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L71836):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-552)
@@ -543,7 +543,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L71855)
+- [`document.netcdf\nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L71855)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -558,7 +558,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L71855):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-618)
@@ -571,7 +571,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L71873)
+- [`document.netcdf\nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L71873)
 
   **Result:** ::NC_NOERR for success.
   ::NC_EBADID Bad ncid.
@@ -586,7 +586,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L71873):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dattget.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-519)
@@ -599,12 +599,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L79440)
+- [`document.netcdf\ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L79440)
 
   **Call shape [`ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L79440):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att(input_ncid input_varid input_name input_value)
+  document.netcdf\pnetcdf\ncmpi_get_att(input_ncid input_varid input_name input_value)
   ```
 
   Source: [pnetcdf.h.in:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-995) · [LMX adapter: document.lm2:79430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79430) · [pnetcdf.m4:1103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1103)
@@ -615,12 +615,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L79485)
+- [`document.netcdf\ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L79485)
 
   **Call shape [`ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L79485):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_double(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_double(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1013) · [LMX adapter: document.lm2:79475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79475) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -631,12 +631,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L79500)
+- [`document.netcdf\ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L79500)
 
   **Call shape [`ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L79500):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_float(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_float(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1010) · [LMX adapter: document.lm2:79490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79490) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -647,12 +647,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L79530)
+- [`document.netcdf\ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L79530)
 
   **Call shape [`ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L79530):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_int(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_int(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1007) · [LMX adapter: document.lm2:79520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79520) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -663,12 +663,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L79569)
+- [`document.netcdf\ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L79569)
 
   **Call shape [`ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L79569):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_long(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_long(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1058) · [LMX adapter: document.lm2:79559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79559) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -679,12 +679,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79584)
+- [`document.netcdf\ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79584)
 
   **Call shape [`ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79584):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_longlong(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_longlong(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1016) · [LMX adapter: document.lm2:79574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79574) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -695,12 +695,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79632)
+- [`document.netcdf\ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79632)
 
   **Call shape [`ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79632):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_schar(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_schar(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1001) · [LMX adapter: document.lm2:79622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79622) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -711,12 +711,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L79647)
+- [`document.netcdf\ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L79647)
 
   **Call shape [`ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L79647):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_short(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_short(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1004) · [LMX adapter: document.lm2:79637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79637) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -727,12 +727,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L79470)
+- [`document.netcdf\ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L79470)
 
   **Call shape [`ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L79470):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_text(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_text(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-998) · [LMX adapter: document.lm2:79460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79460) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -743,12 +743,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L79662)
+- [`document.netcdf\ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L79662)
 
   **Call shape [`ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L79662):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_ubyte(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_ubyte(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1049) · [LMX adapter: document.lm2:79652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79652) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -759,12 +759,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L79670)
+- [`document.netcdf\ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L79670)
 
   **Call shape [`ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L79670):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_uchar(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_uchar(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1046) · [LMX adapter: document.lm2:79652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79652) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -775,12 +775,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79685)
+- [`document.netcdf\ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79685)
 
   **Call shape [`ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79685):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_uint(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_uint(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1055) · [LMX adapter: document.lm2:79675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79675) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -791,12 +791,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79700)
+- [`document.netcdf\ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79700)
 
   **Call shape [`ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79700):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_ulonglong(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_ulonglong(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1061) · [LMX adapter: document.lm2:79690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79690) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -807,12 +807,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L79715)
+- [`document.netcdf\ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L79715)
 
   **Call shape [`ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L79715):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_ushort(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_ushort(input_ncid input_varid input_name input_ip)
   ```
 
   Source: [pnetcdf.h.in:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1052) · [LMX adapter: document.lm2:79705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79705) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -832,7 +832,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 | `xtype`, `datatype` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `len`, `op`, `value`, `nelems` | Source attribute values and their count. Text attributes use a char-element length; numeric attributes count elements of the selected type. |
 
-- [`document\netcdf\NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L71478)
+- [`document.netcdf\NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L71478)
 
   Not allowed for read-only access.
 
@@ -841,7 +841,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L71478):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_datatype input_len input_value input_arg7)
+  document.netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_datatype input_len input_value input_arg7)
   ```
 
   **C implementation:** [dreadonly.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-61)
@@ -854,7 +854,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L71454)
+- [`document.netcdf\nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L71454)
 
   Write an attribute of any type.
 
@@ -898,7 +898,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L71454):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   <details>
@@ -923,7 +923,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L71197)
+- [`document.netcdf\nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L71197)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -935,7 +935,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L71197):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dattput.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-460)
@@ -948,7 +948,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L71219)
+- [`document.netcdf\nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L71219)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -960,7 +960,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L71219):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dattput.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-426)
@@ -973,7 +973,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L71241)
+- [`document.netcdf\nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L71241)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -985,7 +985,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L71241):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dattput.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-358)
@@ -998,7 +998,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L71263)
+- [`document.netcdf\nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L71263)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1010,7 +1010,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L71263):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dattput.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-392)
@@ -1023,7 +1023,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71285)
+- [`document.netcdf\nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71285)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1035,7 +1035,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71285):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dattput.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-596)
@@ -1048,7 +1048,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L71307)
+- [`document.netcdf\nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L71307)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1060,7 +1060,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L71307):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dattput.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-256)
@@ -1073,7 +1073,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L71329)
+- [`document.netcdf\nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L71329)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1085,7 +1085,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L71329):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dattput.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-324)
@@ -1098,7 +1098,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L71914)
+- [`document.netcdf\nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L71914)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1110,7 +1110,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L71914):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input_len input_op)
+  document.netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input_len input_op)
   ```
 
   **C implementation:** [dattput.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-75)
@@ -1123,7 +1123,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L71894)
+- [`document.netcdf\nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L71894)
 
   Begin {put,get}_att
 
@@ -1167,7 +1167,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L71894):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_len input_op)
+  document.netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_len input_op)
   ```
 
   <a id="worked-capi_090a6d7088166c4a"></a>
@@ -1177,7 +1177,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_put_att_text(ncid varid name len op)
+      status := document.netcdf\netcdf\nc_put_att_text(ncid varid name len op)
       succeeded := status = 0
   ```
 
@@ -1205,7 +1205,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L71352)
+- [`document.netcdf\nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L71352)
 
   Begin Deprecated, same as functions with "_ubyte" replaced by "_uchar"
 
@@ -1219,7 +1219,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L71352):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dattput.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-494)
@@ -1232,7 +1232,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L71365)
+- [`document.netcdf\nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L71365)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1244,7 +1244,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L71365):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dattput.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-290)
@@ -1257,7 +1257,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L71387)
+- [`document.netcdf\nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L71387)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1269,7 +1269,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L71387):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dattput.c:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-562)
@@ -1282,7 +1282,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L71409)
+- [`document.netcdf\nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L71409)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1294,7 +1294,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L71409):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dattput.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-631)
@@ -1307,7 +1307,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L71431)
+- [`document.netcdf\nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L71431)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid or global _FillValue.
@@ -1319,7 +1319,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L71431):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dattput.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-528)
@@ -1332,12 +1332,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L79425)
+- [`document.netcdf\ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L79425)
 
   **Call shape [`ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L79425):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att(input_ncid input_varid input_name input_xtype input_nelems input_value)
+  document.netcdf\pnetcdf\ncmpi_put_att(input_ncid input_varid input_name input_xtype input_nelems input_value)
   ```
 
   Source: [pnetcdf.h.in:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-963) · [LMX adapter: document.lm2:79411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79411) · [pnetcdf.m4:1103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1103)
@@ -1348,12 +1348,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L79205)
+- [`document.netcdf\ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L79205)
 
   **Call shape [`ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L79205):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-987) · [LMX adapter: document.lm2:79191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79191) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1364,12 +1364,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L79224)
+- [`document.netcdf\ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L79224)
 
   **Call shape [`ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L79224):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-983) · [LMX adapter: document.lm2:79210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79210) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1380,12 +1380,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L79243)
+- [`document.netcdf\ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L79243)
 
   **Call shape [`ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L79243):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-979) · [LMX adapter: document.lm2:79229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79229) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1396,12 +1396,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L79262)
+- [`document.netcdf\ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L79262)
 
   **Call shape [`ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L79262):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1038) · [LMX adapter: document.lm2:79248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79248) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1412,12 +1412,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79281)
+- [`document.netcdf\ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79281)
 
   **Call shape [`ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79281):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-991) · [LMX adapter: document.lm2:79267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79267) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1428,12 +1428,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79300)
+- [`document.netcdf\ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79300)
 
   **Call shape [`ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79300):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-971) · [LMX adapter: document.lm2:79286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79286) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1444,12 +1444,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L79319)
+- [`document.netcdf\ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L79319)
 
   **Call shape [`ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L79319):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-975) · [LMX adapter: document.lm2:79305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79305) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1460,12 +1460,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L79151)
+- [`document.netcdf\ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L79151)
 
   **Call shape [`ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L79151):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_text(input_ncid input_varid input_name input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_text(input_ncid input_varid input_name input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-967) · [LMX adapter: document.lm2:79139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79139) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1476,12 +1476,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L79338)
+- [`document.netcdf\ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L79338)
 
   **Call shape [`ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L79338):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1026) · [LMX adapter: document.lm2:79324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79324) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1492,14 +1492,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L79349)
+- [`document.netcdf\ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L79349)
 
   skip types: uchar, ubyte, ushort, uint, long, ulonglong string
 
   **Call shape [`ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L79349):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1019) · [LMX adapter: document.lm2:79324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79324) · [pnetcdf.h.in:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1022) · [LMX adapter: document.lm2:79324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79324)
@@ -1510,12 +1510,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79368)
+- [`document.netcdf\ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79368)
 
   **Call shape [`ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79368):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1034) · [LMX adapter: document.lm2:79354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79354) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1526,12 +1526,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79387)
+- [`document.netcdf\ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79387)
 
   **Call shape [`ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79387):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1042) · [LMX adapter: document.lm2:79373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79373) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1542,12 +1542,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L79406)
+- [`document.netcdf\ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L79406)
 
   **Call shape [`ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L79406):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Source: [pnetcdf.h.in:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-1030) · [LMX adapter: document.lm2:79392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79392) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1567,7 +1567,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 | `xtypep`, `xtype` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `xtypep`, `lenp`, `newname`, `attnum`, `idp`, `attrid`, `bufsize` | An attribute index/ID, type and length or a new name for renaming; bufsize bounds the buffer in generic interfaces that take it. |
 
-- [`document\netcdf\NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L71019)
+- [`document.netcdf\NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L71019)
 
   Not allowed for read-only access.
 
@@ -1576,7 +1576,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L71019):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
+  document.netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
   ```
 
   **C implementation:** [dreadonly.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-41)
@@ -1589,7 +1589,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71102)
+- [`document.netcdf\NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71102)
 
   Not allowed for read-only access.
 
@@ -1598,7 +1598,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71102):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_newname)
+  document.netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_newname)
   ```
 
   **C implementation:** [dreadonly.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-25)
@@ -1611,14 +1611,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L81966)
+- [`document.netcdf\cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L81966)
 
   Returns the metadata of an attribute of a given attribute ID, specified by it ID 'attrid' of a given variable, specified by its ID, 'varid'. The returned metadata includes the attribute's name, external netCDF data type, number of elements, and a pointer to its contents in the external format, i.e. in Big-Endian. Note users should not alter the contents pointed by arguments 'name' and 'value'.
 
   **Call shape [`cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L81966):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_attr(input_hid input_varid input_attrid input_name input_xtype input_nelems input_value)
+  document.netcdf\pnetcdf\cdl_hdr_inq_attr(input_hid input_varid input_attrid input_name input_xtype input_nelems input_value)
   ```
 
   **C implementation:** [cdl_header_parser.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-892)
@@ -1631,7 +1631,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L71145)
+- [`document.netcdf\nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L71145)
 
   Copy an attribute from one open file to another.
 
@@ -1640,7 +1640,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L71145):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
+  document.netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
   ```
 
   <details>
@@ -1667,7 +1667,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L71046)
+- [`document.netcdf\nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L71046)
 
   Delete an attribute.
 
@@ -1707,7 +1707,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L71046):**
 
   ```lm2
-  document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
+  document.netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
   ```
 
   <details>
@@ -1730,7 +1730,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L71713)
+- [`document.netcdf\nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L71713)
 
   Begin _att
 
@@ -1771,7 +1771,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L71713):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
+  document.netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
   ```
 
   <details>
@@ -1796,7 +1796,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L71594)
+- [`document.netcdf\nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L71594)
 
   nc_inq_attid_example Example
 
@@ -1845,7 +1845,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L71594):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
+  document.netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
   ```
 
   <details>
@@ -1869,7 +1869,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L71789)
+- [`document.netcdf\nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L71789)
 
   nc_inq_attlen_example Example
 
@@ -1911,7 +1911,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L71789):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_lenp)
+  document.netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_lenp)
   ```
 
   <a id="worked-capi_063563c6093871fa"></a>
@@ -1921,7 +1921,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
+      status := document.netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
       succeeded := status = 0
   ```
 
@@ -1946,7 +1946,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L74804)
+- [`document.netcdf\nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L74804)
 
   nc_inq_attname_example Example
 
@@ -2010,7 +2010,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L74804):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
+  document.netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
   ```
 
   <details>
@@ -2033,7 +2033,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L71668)
+- [`document.netcdf\nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L71668)
 
   nc_inq_atttype_example Example
 
@@ -2067,7 +2067,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L71668):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
+  document.netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
   ```
 
   <details>
@@ -2089,7 +2089,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71118)
+- [`document.netcdf\nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71118)
 
   Rename an attribute.
 
@@ -2128,7 +2128,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71118):**
 
   ```lm2
-  document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
+  document.netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
   ```
 
   <details>
@@ -2153,14 +2153,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L71155)
+- [`document.netcdf\ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L71155)
 
   **Result:** 0 for success or -1 for failure.
 
   **Call shape [`ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L71155):**
 
   ```lm2
-  document\netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
+  document.netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
   ```
 
   **C implementation:** [dv2i.c:1511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1511)
@@ -2173,14 +2173,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncattdel`](../../docs/core_catalog/bindings/document.lm2#L71065)
+- [`document.netcdf\ncattdel`](../../docs/core_catalog/bindings/document.lm2#L71065)
 
   **Result:** 1 for success or -1 for failure.
 
   **Call shape [`ncattdel`](../../docs/core_catalog/bindings/document.lm2#L71065):**
 
   ```lm2
-  document\netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
+  document.netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
   ```
 
   **C implementation:** [dv2i.c:1604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1604)
@@ -2193,14 +2193,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncattget`](../../docs/core_catalog/bindings/document.lm2#L71519)
+- [`document.netcdf\ncattget`](../../docs/core_catalog/bindings/document.lm2#L71519)
 
   **Result:** 1 for success or -1 for failure.
 
   **Call shape [`ncattget`](../../docs/core_catalog/bindings/document.lm2#L71519):**
 
   ```lm2
-  document\netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
   ```
 
   **C implementation:** [dv2i.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1479)
@@ -2213,7 +2213,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncattinq`](../../docs/core_catalog/bindings/document.lm2#L71687)
+- [`document.netcdf\ncattinq`](../../docs/core_catalog/bindings/document.lm2#L71687)
 
   **Result:** 1 for success or -1 for failure. (That's a delightful
   artifact of a by-gone era of C programming, isn't it?)
@@ -2221,7 +2221,7 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   **Call shape [`ncattinq`](../../docs/core_catalog/bindings/document.lm2#L71687):**
 
   ```lm2
-  document\netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep input_lenp)
+  document.netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep input_lenp)
   ```
 
   **C implementation:** [dv2i.c:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1440)
@@ -2234,14 +2234,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncattname`](../../docs/core_catalog/bindings/document.lm2#L74813)
+- [`document.netcdf\ncattname`](../../docs/core_catalog/bindings/document.lm2#L74813)
 
   **Result:** attnum for success or -1 for failure.
 
   **Call shape [`ncattname`](../../docs/core_catalog/bindings/document.lm2#L74813):**
 
   ```lm2
-  document\netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
+  document.netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
   ```
 
   **C implementation:** [dv2i.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1543)
@@ -2254,14 +2254,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncattput`](../../docs/core_catalog/bindings/document.lm2#L71175)
+- [`document.netcdf\ncattput`](../../docs/core_catalog/bindings/document.lm2#L71175)
 
   **Result:** dimid or -1 for failure.
 
   **Call shape [`ncattput`](../../docs/core_catalog/bindings/document.lm2#L71175):**
 
   ```lm2
-  document\netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **C implementation:** [dv2i.c:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1405)
@@ -2274,14 +2274,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncattrename`](../../docs/core_catalog/bindings/document.lm2#L71127)
+- [`document.netcdf\ncattrename`](../../docs/core_catalog/bindings/document.lm2#L71127)
 
   **Result:** 1 for success or -1 for failure.
 
   **Call shape [`ncattrename`](../../docs/core_catalog/bindings/document.lm2#L71127):**
 
   ```lm2
-  document\netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newname)
+  document.netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newname)
   ```
 
   **C implementation:** [dv2i.c:1574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1574)
@@ -2294,12 +2294,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L78914)
+- [`document.netcdf\ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L78914)
 
   **Call shape [`ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L78914):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_buffer_attach(input_ncid input_bufsize)
+  document.netcdf\pnetcdf\ncmpi_buffer_attach(input_ncid input_bufsize)
   ```
 
   **C implementation:** [file.c:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2756)
@@ -2312,14 +2312,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L79186)
+- [`document.netcdf\ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L79186)
 
   This is a collective subroutine. ncid_out must be in define mode. If varid_in's attribute name has already existed in varid_out, it means to overwrite the attribute in varid_out. In this case, if the space used by varid_in's attribute is larger than varid_out's, then this API must be called when the file is in define mode.
 
   **Call shape [`ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L79186):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
+  document.netcdf\pnetcdf\ncmpi_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
   ```
 
   **C implementation:** [attribute.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=en#line-128)
@@ -2332,14 +2332,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L79108)
+- [`document.netcdf\ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L79108)
 
   This is a collective subroutine. This API must be called in define mode.
 
   **Call shape [`ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L79108):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_del_att(input_ncid input_varid input_name)
+  document.netcdf\pnetcdf\ncmpi_del_att(input_ncid input_varid input_name)
   ```
 
   **C implementation:** [attribute.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=en#line-363)
@@ -2352,14 +2352,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L79617)
+- [`document.netcdf\ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L79617)
 
   Begin _att
 
   **Call shape [`ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L79617):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
+  document.netcdf\pnetcdf\ncmpi_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
   ```
 
   **C implementation:** [attribute.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=en#line-23)
@@ -2372,14 +2372,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L79516)
+- [`document.netcdf\ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L79516)
 
   This is an independent subroutine.
 
   **Call shape [`ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L79516):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_attid(input_ncid input_varid input_name input_idp)
+  document.netcdf\pnetcdf\ncmpi_inq_attid(input_ncid input_varid input_name input_idp)
   ```
 
   **C implementation:** [attribute.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=en#line-73)
@@ -2392,12 +2392,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L79455)
+- [`document.netcdf\ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L79455)
 
   **Call shape [`ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L79455):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_attlen(input_ncid input_varid input_name input_lenp)
+  document.netcdf\pnetcdf\ncmpi_inq_attlen(input_ncid input_varid input_name input_lenp)
   ```
 
   **C implementation:** [attribute.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=en#line-62)
@@ -2410,12 +2410,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L81940)
+- [`document.netcdf\ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L81940)
 
   **Call shape [`ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L81940):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_attname(input_ncid input_varid input_attnum input_name)
+  document.netcdf\pnetcdf\ncmpi_inq_attname(input_ncid input_varid input_attnum input_name)
   ```
 
   **C implementation:** [attribute.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=en#line-100)
@@ -2428,12 +2428,12 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L79599)
+- [`document.netcdf\ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L79599)
 
   **Call shape [`ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L79599):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_atttype(input_ncid input_varid input_name input_xtypep)
+  document.netcdf\pnetcdf\ncmpi_inq_atttype(input_ncid input_varid input_name input_xtypep)
   ```
 
   **C implementation:** [attribute.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=en#line-51)
@@ -2446,14 +2446,14 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L79167)
+- [`document.netcdf\ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L79167)
 
   This is a collective subroutine. If the new name is longer than the old name, this API must be called in define mode.
 
   **Call shape [`ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L79167):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_rename_att(input_ncid input_varid input_name input_newname)
+  document.netcdf\pnetcdf\ncmpi_rename_att(input_ncid input_varid input_name input_newname)
   ```
 
   **C implementation:** [attribute.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=en#line-238)

@@ -6,7 +6,7 @@ SSH connections — the libssh2 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `net\ssh`.
+Group: `net.ssh`.
 
 Establish an SSH session, verify the remote peer’s key and authenticate the user. Then open command or data channels; SFTP provides a separate file-operation interface over the session.
 
@@ -37,14 +37,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `cbtype`, `callback`, `errcode`, `errmsg` | cbtype selects the callback role. Set_last_error stores errcode and errmsg in the session. |
 | `want_reply`, `interval`, `timeout` | want_reply requests a keepalive reply; interval is seconds between checks. Set_timeout takes milliseconds and 0 disables the timeout. Set_read_timeout takes seconds; a value ≤ 0 selects 60 seconds. |
 
-- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L30541)
+- [`net.ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L30541)
 
   libssh2_keepalive_config()
 
   **Call shape [`libssh2_keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L30541):**
 
   ```lm2
-  net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
+  net.ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
   ```
 
   <details>
@@ -74,14 +74,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30175)
+- [`net.ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30175)
 
   libssh2_session_banner_set Set the local banner to use in the server handshake.
 
   **Call shape [`libssh2_session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30175):**
 
   ```lm2
-  net\ssh\libssh2\session_banner_set(input_session input_banner)
+  net.ssh\libssh2\session_banner_set(input_session input_banner)
   ```
 
   <a id="worked-capi_d49326b6895bfa61"></a>
@@ -91,7 +91,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   int:
-      observed := net\ssh\libssh2\session_banner_set(session banner)
+      observed := net.ssh\libssh2\session_banner_set(session banner)
       matches := observed = expected
   ```
 
@@ -107,7 +107,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_callback_set`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d434939f4decbffd)
+- [`net.ssh\session_callback_set`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d434939f4decbffd)
 
   'type cast': from function pointer to data pointer
 
@@ -123,14 +123,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L30527)
+- [`net.ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L30527)
 
   libssh2_session_callback_set2
 
   **Call shape [`libssh2_session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L30527):**
 
   ```lm2
-  net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
+  net.ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
   ```
 
   <details>
@@ -151,7 +151,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30414)
+- [`net.ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30414)
 
   libssh2_session_set_blocking
 
@@ -178,7 +178,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`libssh2_session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30414):**
 
   ```lm2
-  net\ssh\libssh2\session_set_blocking(input_session input_blocking)
+  net.ssh\libssh2\session_set_blocking(input_session input_blocking)
   ```
 
   <details>
@@ -199,14 +199,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L30453)
+- [`net.ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L30453)
 
   libssh2_session_set_last_error
 
   **Call shape [`libssh2_session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L30453):**
 
   ```lm2
-  net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
+  net.ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
   ```
 
   <details>
@@ -230,14 +230,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L30567)
+- [`net.ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L30567)
 
   libssh2_session_set_read_timeout
 
   **Call shape [`libssh2_session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L30567):**
 
   ```lm2
-  net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
+  net.ssh\libssh2\session_set_read_timeout(input_session input_timeout)
   ```
 
   <details>
@@ -258,14 +258,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L30574)
+- [`net.ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L30574)
 
   libssh2_session_set_timeout
 
   **Call shape [`libssh2_session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L30574):**
 
   ```lm2
-  net\ssh\libssh2\session_set_timeout(input_session input_timeout)
+  net.ssh\libssh2\session_set_timeout(input_session input_timeout)
   ```
 
   <details>
@@ -297,14 +297,14 @@ The following methods operate on the selected family’s state and data.
 | `errmsg`, `errmsg_len`, `want_buf` | Last_error returns text and its byte length; want_buf requests an allocated copy instead of the internal pointer. Release the copy with libssh2_free. |
 | `method_type`, `prefs`, `algs` | method_type selects an algorithm category. prefs supplies preferences, methods returns the negotiated algorithm, and supported_algs returns available names through algs. |
 
-- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L30613)
+- [`net.ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L30613)
 
   libssh2_keepalive_send()
 
   **Call shape [`libssh2_keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L30613):**
 
   ```lm2
-  net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
+  net.ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
   ```
 
   <details>
@@ -327,14 +327,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31245)
+- [`net.ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31245)
 
   libssh2_session_abstract Retrieve a pointer to the abstract property
 
   **Call shape [`libssh2_session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31245):**
 
   ```lm2
-  net\ssh\libssh2\session_abstract(input_session)
+  net.ssh\libssh2\session_abstract(input_session)
   ```
 
   **C implementation:** [session.c:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1327)
@@ -347,14 +347,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L30483)
+- [`net.ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L30483)
 
   libssh2_session_disconnect_ex
 
   **Call shape [`libssh2_session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L30483):**
 
   ```lm2
-  net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
+  net.ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
   ```
 
   **C implementation:** [session.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1244)
@@ -367,14 +367,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L30512)
+- [`net.ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L30512)
 
   libssh2_session_flag
 
   **Call shape [`libssh2_session_flag`](../../docs/core_catalog/bindings/net.lm2#L30512):**
 
   ```lm2
-  net\ssh\libssh2\session_flag(input_session input_flag input_value)
+  net.ssh\libssh2\session_flag(input_session input_flag input_value)
   ```
 
   <details>
@@ -396,7 +396,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L30555)
+- [`net.ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L30555)
 
   libssh2_session_handshake
 
@@ -425,7 +425,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_session_handshake`](../../docs/core_catalog/bindings/net.lm2#L30555):**
 
   ```lm2
-  net\ssh\libssh2\session_handshake(input_session input_sock)
+  net.ssh\libssh2\session_handshake(input_session input_sock)
   ```
 
   <a id="worked-capi_0f77e79cdd32c328"></a>
@@ -434,7 +434,7 @@ The following methods operate on the selected family’s state and data.
   Check whether `session_handshake` succeeded.
 
   ```lm2
-  int: status := net\ssh\libssh2\session_handshake(session sock), succeeded := status = 0
+  int: status := net.ssh\libssh2\session_handshake(session sock), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -449,7 +449,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31172)
+- [`net.ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31172)
 
   libssh2_session_last_errno
 
@@ -476,7 +476,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31172):**
 
   ```lm2
-  net\ssh\libssh2\session_last_errno(input_session)
+  net.ssh\libssh2\session_last_errno(input_session)
   ```
 
   <details>
@@ -496,7 +496,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L30643)
+- [`net.ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L30643)
 
   libssh2_session_last_error
 
@@ -523,7 +523,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_session_last_error`](../../docs/core_catalog/bindings/net.lm2#L30643):**
 
   ```lm2
-  net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
+  net.ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
   ```
 
   <details>
@@ -545,14 +545,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L30467)
+- [`net.ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L30467)
 
   libssh2_session_method_pref Set preferred method
 
   **Call shape [`libssh2_session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L30467):**
 
   ```lm2
-  net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
+  net.ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
   ```
 
   **C implementation:** [kex.c:4192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4192)
@@ -565,14 +565,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L30438)
+- [`net.ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L30438)
 
   libssh2_session_methods
 
   **Call shape [`libssh2_session_methods`](../../docs/core_catalog/bindings/net.lm2#L30438):**
 
   ```lm2
-  net\ssh\libssh2\session_methods(input_session input_method_type)
+  net.ssh\libssh2\session_methods(input_session input_method_type)
   ```
 
   <details>
@@ -595,7 +595,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_startup`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2e7e2cc2bee2615a)
+- [`net.ssh\session_startup`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2e7e2cc2bee2615a)
 
   libssh2_session_startup
 
@@ -621,14 +621,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L30498)
+- [`net.ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L30498)
 
   libssh2_session_supported_algs()
 
   **Call shape [`libssh2_session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L30498):**
 
   ```lm2
-  net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
+  net.ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
   ```
 
   <details>
@@ -663,14 +663,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `session` is an existing session; the query returns its banner, blocking mode, or timeout. Get_timeout returns milliseconds; get_read_timeout returns seconds.
 
-- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31144)
+- [`net.ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31144)
 
   libssh2_session_banner_get Get the remote banner (server ID string)
 
   **Call shape [`libssh2_session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31144):**
 
   ```lm2
-  net\ssh\libssh2\session_banner_get(input_session)
+  net.ssh\libssh2\session_banner_get(input_session)
   ```
 
   <a id="worked-capi_6e6338cbe1ee54d4"></a>
@@ -679,7 +679,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `session_banner_get` and check it before accessing the data.
 
   ```lm2
-  const: address :@char net\ssh\libssh2\session_banner_get(session)
+  const: address :@char net.ssh\libssh2\session_banner_get(session)
   hasAddress :int (address != 0)
   ```
 
@@ -695,14 +695,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31166)
+- [`net.ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31166)
 
   libssh2_session_get_blocking
 
   **Call shape [`libssh2_session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31166):**
 
   ```lm2
-  net\ssh\libssh2\session_get_blocking(input_session)
+  net.ssh\libssh2\session_get_blocking(input_session)
   ```
 
   <details>
@@ -722,14 +722,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31189)
+- [`net.ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31189)
 
   libssh2_session_get_read_timeout
 
   **Call shape [`libssh2_session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31189):**
 
   ```lm2
-  net\ssh\libssh2\session_get_read_timeout(input_session)
+  net.ssh\libssh2\session_get_read_timeout(input_session)
   ```
 
   <details>
@@ -749,14 +749,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31195)
+- [`net.ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31195)
 
   libssh2_session_get_timeout
 
   **Call shape [`libssh2_session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31195):**
 
   ```lm2
-  net\ssh\libssh2\session_get_timeout(input_session)
+  net.ssh\libssh2\session_get_timeout(input_session)
   ```
 
   <details>
@@ -783,10 +783,10 @@ Disable blocking on a fresh libssh2 session by calling `libssh2_session_set_bloc
 
 ```lm2
 IsNonblocking:
-    session :@net\ssh\libssh2\LIBSSH2_SESSION
+    session :@net.ssh\libssh2\LIBSSH2_SESSION
     return: int
     run:
-        blocking :int net\ssh\libssh2\session_get_blocking(session)
+        blocking :int net.ssh\libssh2\session_get_blocking(session)
         return: blocking = 0
 ```
 
@@ -804,7 +804,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `session` is the SSH session to free; a successful return ends its lifetime.
 
-- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L31160)
+- [`net.ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L31160)
 
   libssh2_session_free
 
@@ -831,7 +831,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`libssh2_session_free`](../../docs/core_catalog/bindings/net.lm2#L31160):**
 
   ```lm2
-  net\ssh\libssh2\session_free(input_session)
+  net.ssh\libssh2\session_free(input_session)
   ```
 
   <a id="worked-capi_b648ae195fcbd073"></a>
@@ -840,7 +840,7 @@ Completion operations close an exchange or release resources owned by an object.
   Compare the result of `session_free` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net\ssh\libssh2\session_free(session), matches := observed = expected
+  int: observed := net.ssh\libssh2\session_free(session), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -867,14 +867,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 A session holds the state of the exchange with a server. When creating it you can supply functions to allocate memory (`my_alloc`), free it (`my_free`) and resize a block (`my_realloc`). Pass any application data they need in `abstract`. Null function pointers select the default allocator.
 
-- [`net\ssh\libssh2\session_init_ex`](../../docs/core_catalog/bindings/typed/net.lm2#L74)
+- [`net.ssh\libssh2\session_init_ex`](../../docs/core_catalog/bindings/typed/net.lm2#L74)
 
   Allocates an SSH session with optional allocation, release and reallocation callbacks and their shared context.
 
   **Call shape [`session_init_ex`](../../docs/core_catalog/bindings/typed/net.lm2#L74):**
 
   ```lm2
-  net\ssh\libssh2\session_init_ex(input_my_alloc input_my_free input_my_realloc input_abstract)
+  net.ssh\libssh2\session_init_ex(input_my_alloc input_my_free input_my_realloc input_abstract)
   ```
 
   <a id="worked-capi_1db83bfcf9a7d16e"></a>
@@ -883,7 +883,7 @@ A session holds the state of the exchange with a server. When creating it you ca
   After initializing libssh2, create an SSH session using its default allocator. Pass three null function pointers and a null context.
 
   ```lm2
-  session :@net\ssh\libssh2\LIBSSH2_SESSION net\ssh\libssh2\session_init_ex(0 0 0 0)
+  session :@net.ssh\libssh2\LIBSSH2_SESSION net.ssh\libssh2\session_init_ex(0 0 0 0)
   created :int (session != 0)
   ```
 
@@ -917,14 +917,14 @@ The following methods operate on the selected family’s state and data.
 | `filename`, `line`, `len`, `type`, `known`, `buffer`, `buflen`, `outlen`, `comment`, `commentlen` | Readfile/writeline reads or writes records in format type; line/comment have byte lengths. Writeline formats known into buffer of capacity buflen and reports outlen. For session_hostkey, len/type are key-length/type outputs. |
 | `name`, `name_len`, `blob`, `blob_len`, `attrs`, `num_attrs`, `overwrite`, `num_keys`, `pkey_list`, `banner` | Public-key management takes a name, binary data, and num_attrs attributes; overwrite permits replacement. List_fetch returns num_keys records through pkey_list. Userauth_banner returns a greeting through banner. |
 
-- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31016)
+- [`net.ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31016)
 
   libssh2_agent_connect()
 
   **Call shape [`libssh2_agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31016):**
 
   ```lm2
-  net\ssh\libssh2\agent_connect(input_agent)
+  net.ssh\libssh2\agent_connect(input_agent)
   ```
 
   <details>
@@ -952,14 +952,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31022)
+- [`net.ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31022)
 
   libssh2_agent_disconnect()
 
   **Call shape [`libssh2_agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31022):**
 
   ```lm2
-  net\ssh\libssh2\agent_disconnect(input_agent)
+  net.ssh\libssh2\agent_disconnect(input_agent)
   ```
 
   <details>
@@ -987,14 +987,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31028)
+- [`net.ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31028)
 
   libssh2_agent_list_identities()
 
   **Call shape [`libssh2_agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31028):**
 
   ```lm2
-  net\ssh\libssh2\agent_list_identities(input_agent)
+  net.ssh\libssh2\agent_list_identities(input_agent)
   ```
 
   <details>
@@ -1022,14 +1022,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L29621)
+- [`net.ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L29621)
 
   libssh2_agent_sign()
 
   **Call shape [`libssh2_agent_sign`](../../docs/core_catalog/bindings/net.lm2#L29621):**
 
   ```lm2
-  net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
+  net.ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
   ```
 
   <details>
@@ -1057,14 +1057,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L29580)
+- [`net.ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L29580)
 
   libssh2_agent_userauth()
 
   **Call shape [`libssh2_agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L29580):**
 
   ```lm2
-  net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
+  net.ssh\libssh2\agent_userauth(input_agent input_username input_identity)
   ```
 
   <details>
@@ -1092,14 +1092,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31072)
+- [`net.ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31072)
 
   libssh2_channel_request_auth_agent
 
   **Call shape [`libssh2_channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31072):**
 
   ```lm2
-  net\ssh\libssh2\channel_request_auth_agent(input_channel)
+  net.ssh\libssh2\channel_request_auth_agent(input_channel)
   ```
 
   <details>
@@ -1122,7 +1122,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30426)
+- [`net.ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30426)
 
   libssh2_hostkey_hash
 
@@ -1149,7 +1149,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30426):**
 
   ```lm2
-  net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
+  net.ssh\libssh2\hostkey_hash(input_session input_hash_type)
   ```
 
   <details>
@@ -1172,14 +1172,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L29926)
+- [`net.ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L29926)
 
   libssh2_knownhost_add
 
   **Call shape [`libssh2_knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L29926):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
+  net.ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
   ```
 
   <details>
@@ -1215,14 +1215,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L29905)
+- [`net.ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L29905)
 
   libssh2_knownhost_addc()
 
   **Call shape [`libssh2_knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L29905):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
+  net.ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
   ```
 
   <details>
@@ -1288,7 +1288,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L29949)
+- [`net.ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L29949)
 
   libssh2_knownhost_check()
 
@@ -1302,7 +1302,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L29949):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
+  net.ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
   ```
 
   <details>
@@ -1339,7 +1339,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L29999)
+- [`net.ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L29999)
 
   this function is identital to the above one, but also takes a port argument that allows libssh2 to do a better check
 
@@ -1371,7 +1371,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L29999):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
+  net.ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
   ```
 
   <details>
@@ -1404,14 +1404,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30047)
+- [`net.ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30047)
 
   libssh2_knownhost_del()
 
   **Call shape [`libssh2_knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30047):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_del(input_hosts input_entry)
+  net.ssh\libssh2\knownhost_del(input_hosts input_entry)
   ```
 
   <details>
@@ -1436,7 +1436,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L29964)
+- [`net.ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L29964)
 
   libssh2_knownhost_readfile()
 
@@ -1463,7 +1463,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L29964):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
+  net.ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
   ```
 
   <details>
@@ -1494,14 +1494,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30016)
+- [`net.ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30016)
 
   libssh2_knownhost_readline()
 
   **Call shape [`libssh2_knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30016):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
+  net.ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
   ```
 
   <details>
@@ -1549,7 +1549,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L29972)
+- [`net.ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L29972)
 
   libssh2_knownhost_writefile()
 
@@ -1576,7 +1576,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L29972):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
+  net.ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
   ```
 
   <details>
@@ -1603,14 +1603,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30069)
+- [`net.ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30069)
 
   libssh2_knownhost_writeline()
 
   **Call shape [`libssh2_knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30069):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
+  net.ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
   ```
 
   <details>
@@ -1636,14 +1636,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30112)
+- [`net.ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30112)
 
   libssh2_publickey_add_ex
 
   **Call shape [`libssh2_publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30112):**
 
   ```lm2
-  net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
+  net.ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
   ```
 
   <details>
@@ -1663,14 +1663,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30162)
+- [`net.ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30162)
 
   libssh2_publickey_list_fetch Fetch a list of supported public key from a server
 
   **Call shape [`libssh2_publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30162):**
 
   ```lm2
-  net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
+  net.ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
   ```
 
   **C implementation:** [publickey.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-822)
@@ -1683,14 +1683,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30133)
+- [`net.ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30133)
 
   libssh2_publickey_remove_ex Remove an existing publickey so that authentication can no longer be performed using it
 
   **Call shape [`libssh2_publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30133):**
 
   ```lm2
-  net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
+  net.ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
   ```
 
   **C implementation:** [publickey.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-737)
@@ -1703,7 +1703,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L30697)
+- [`net.ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L30697)
 
   libssh2_session_hostkey
 
@@ -1730,7 +1730,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L30697):**
 
   ```lm2
-  net\ssh\libssh2\session_hostkey(input_session input_len input_type)
+  net.ssh\libssh2\session_hostkey(input_session input_len input_type)
   ```
 
   <details>
@@ -1750,7 +1750,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31179)
+- [`net.ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31179)
 
   libssh2_userauth_authenticated
 
@@ -1760,7 +1760,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31179):**
 
   ```lm2
-  net\ssh\libssh2\userauth_authenticated(input_session)
+  net.ssh\libssh2\userauth_authenticated(input_session)
   ```
 
   <a id="worked-capi_dcbe8b7dab6343f5"></a>
@@ -1770,7 +1770,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   int:
-      observed := net\ssh\libssh2\userauth_authenticated(session)
+      observed := net.ssh\libssh2\userauth_authenticated(session)
       matches := observed = expected
   ```
 
@@ -1786,14 +1786,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L30626)
+- [`net.ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L30626)
 
   libssh2_userauth_banner
 
   **Call shape [`libssh2_userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L30626):**
 
   ```lm2
-  net\ssh\libssh2\userauth_banner(input_session input_banner)
+  net.ssh\libssh2\userauth_banner(input_session input_banner)
   ```
 
   <details>
@@ -1815,14 +1815,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30369)
+- [`net.ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30369)
 
   libssh2_userauth_hostbased_fromfile_ex Authenticate using a keypair found in the named files
 
   **Call shape [`libssh2_userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30369):**
 
   ```lm2
-  net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
+  net.ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
   ```
 
   **C implementation:** [userauth.c:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-1239)
@@ -1835,7 +1835,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\userauth_keyboard_interactive_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5c25bd71c5fa0b69)
+- [`net.ssh\userauth_keyboard_interactive_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5c25bd71c5fa0b69)
 
   response_callback is provided with filled by library prompts array, but client must allocate and fill individual responses. Responses array is already allocated. Responses data will be freed by libssh2 after callback return, but before subsequent callback invocation.
 
@@ -1860,7 +1860,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30324)
+- [`net.ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30324)
 
   Userauth API
 
@@ -1887,7 +1887,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30324):**
 
   ```lm2
-  net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
+  net.ssh\libssh2\userauth_list(input_session input_username input_username_len)
   ```
 
   <details>
@@ -1912,7 +1912,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\userauth_password_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6d47999b1b28d253)
+- [`net.ssh\userauth_password_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6d47999b1b28d253)
 
   libssh2_userauth_password_ex
 
@@ -1935,7 +1935,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\userauth_publickey`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_80c74a563918c3b1)
+- [`net.ssh\userauth_publickey`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_80c74a563918c3b1)
 
   libssh2_userauth_publickey_ex Authenticate using an external callback function
 
@@ -1951,14 +1951,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30343)
+- [`net.ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30343)
 
   libssh2_userauth_publickey_fromfile_ex Authenticate using a keypair found in the named files
 
   **Call shape [`libssh2_userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30343):**
 
   ```lm2
-  net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
+  net.ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
   ```
 
   **C implementation:** [userauth.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2047)
@@ -1971,14 +1971,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30309)
+- [`net.ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30309)
 
   libssh2_userauth_publickey_frommemory Authenticate using a keypair from memory
 
   **Call shape [`libssh2_userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30309):**
 
   ```lm2
-  net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
+  net.ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
   ```
 
   **C implementation:** [userauth.c:2017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2017)
@@ -1991,7 +1991,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\userauth_publickey_sk`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_440751f915e4f005)
+- [`net.ssh\userauth_publickey_sk`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_440751f915e4f005)
 
   libssh2_userauth_publickey_sk
 
@@ -2023,14 +2023,14 @@ Completion operations close an exchange or release resources owned by an object.
 | `agent`, `hosts` | Agent object or known-host collection released by the corresponding free function. |
 | `pkey`, `pkey_list` | List_free releases pkey_list obtained from subsystem pkey; shutdown closes the subsystem itself. |
 
-- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L31037)
+- [`net.ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L31037)
 
   libssh2_agent_free()
 
   **Call shape [`libssh2_agent_free`](../../docs/core_catalog/bindings/net.lm2#L31037):**
 
   ```lm2
-  net\ssh\libssh2\agent_free(input_agent)
+  net.ssh\libssh2\agent_free(input_agent)
   ```
 
   <details>
@@ -2056,7 +2056,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31100)
+- [`net.ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31100)
 
   libssh2_knownhost_free()
 
@@ -2083,7 +2083,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`libssh2_knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31100):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_free(input_hosts)
+  net.ssh\libssh2\knownhost_free(input_hosts)
   ```
 
   <details>
@@ -2107,14 +2107,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30146)
+- [`net.ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30146)
 
   libssh2_publickey_list_free Free a previously fetched list of public keys
 
   **Call shape [`libssh2_publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30146):**
 
   ```lm2
-  net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
+  net.ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
   ```
 
   **C implementation:** [publickey.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-1222)
@@ -2127,14 +2127,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31133)
+- [`net.ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31133)
 
   libssh2_publickey_shutdown Shutdown the publickey subsystem
 
   **Call shape [`libssh2_publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31133):**
 
   ```lm2
-  net\ssh\libssh2\publickey_shutdown(input_pkey)
+  net.ssh\libssh2\publickey_shutdown(input_pkey)
   ```
 
   <a id="worked-capi_4a312f4dbe0b3300"></a>
@@ -2143,7 +2143,7 @@ Completion operations close an exchange or release resources owned by an object.
   Compare the result of `publickey_shutdown` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net\ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected
+  int: observed := net.ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2167,7 +2167,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `agent`, `hosts` | Agent object or known-host collection to enumerate; get_identity_path returns the agent socket path. |
 | `prev`, `store` | prev is the previous record, or NULL to start enumeration; store receives the next record. |
 
-- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L29596)
+- [`net.ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L29596)
 
   libssh2_agent_get_identity()
 
@@ -2178,7 +2178,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`libssh2_agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L29596):**
 
   ```lm2
-  net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
+  net.ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
   ```
 
   <details>
@@ -2206,14 +2206,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31006)
+- [`net.ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31006)
 
   libssh2_agent_get_identity_path()
 
   **Call shape [`libssh2_agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31006):**
 
   ```lm2
-  net\ssh\libssh2\agent_get_identity_path(input_agent)
+  net.ssh\libssh2\agent_get_identity_path(input_agent)
   ```
 
   <a id="worked-capi_6278d81e00628fa5"></a>
@@ -2222,7 +2222,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `agent_get_identity_path` and check it before accessing the data.
 
   ```lm2
-  const: address :@char net\ssh\libssh2\agent_get_identity_path(agent)
+  const: address :@char net.ssh\libssh2\agent_get_identity_path(agent)
   hasAddress :int (address != 0)
   ```
 
@@ -2249,7 +2249,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30033)
+- [`net.ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30033)
 
   libssh2_knownhost_get()
 
@@ -2260,7 +2260,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`libssh2_knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30033):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
+  net.ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
   ```
 
   <details>
@@ -2293,14 +2293,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `session` is the session associated with the new agent, known-host collection, or public-key subsystem.
 
-- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L31205)
+- [`net.ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L31205)
 
   libssh2_agent_init()
 
   **Call shape [`libssh2_agent_init`](../../docs/core_catalog/bindings/net.lm2#L31205):**
 
   ```lm2
-  net\ssh\libssh2\agent_init(input_session)
+  net.ssh\libssh2\agent_init(input_session)
   ```
 
   <a id="worked-capi_227f387c01fc0796"></a>
@@ -2309,7 +2309,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `agent_init` and check it before accessing the data.
 
   ```lm2
-  address :@net\ssh\libssh2\LIBSSH2_AGENT net\ssh\libssh2\agent_init(session)
+  address :@net.ssh\libssh2\LIBSSH2_AGENT net.ssh\libssh2\agent_init(session)
   hasAddress :int (address != 0)
   ```
 
@@ -2336,7 +2336,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31215)
+- [`net.ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31215)
 
   libssh2_knownhost_init()
 
@@ -2363,7 +2363,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`libssh2_knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31215):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_init(input_session)
+  net.ssh\libssh2\knownhost_init(input_session)
   ```
 
   <details>
@@ -2387,14 +2387,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31225)
+- [`net.ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31225)
 
   Publickey Subsystem
 
   **Call shape [`libssh2_publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31225):**
 
   ```lm2
-  net\ssh\libssh2\publickey_init(input_session)
+  net.ssh\libssh2\publickey_init(input_session)
   ```
 
   <details>
@@ -2422,14 +2422,14 @@ Settings control subsequent work; a callback connects an event to an application
 
 `agent` is the agent object; `path` supplies its socket path for the subsequent connection.
 
-- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L29565)
+- [`net.ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L29565)
 
   libssh2_agent_set_identity_path()
 
   **Call shape [`libssh2_agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L29565):**
 
   ```lm2
-  net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
+  net.ssh\libssh2\agent_set_identity_path(input_agent input_path)
   ```
 
   <a id="worked-capi_ac1ee00684dbfb77"></a>
@@ -2439,7 +2439,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   if: settingsChanged
-      net\ssh\libssh2\agent_set_identity_path(agent path)
+      net.ssh\libssh2\agent_set_identity_path(agent path)
       settingsChanged := 0
   ```
 
@@ -2477,7 +2477,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `channel` is the channel: close starts closing it, wait_closed waits for completion, and free releases the channel object.
 
-- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L31048)
+- [`net.ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L31048)
 
   libssh2_channel_close
 
@@ -2504,7 +2504,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`libssh2_channel_close`](../../docs/core_catalog/bindings/net.lm2#L31048):**
 
   ```lm2
-  net\ssh\libssh2\channel_close(input_channel)
+  net.ssh\libssh2\channel_close(input_channel)
   ```
 
   <details>
@@ -2524,7 +2524,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L31060)
+- [`net.ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L31060)
 
   libssh2_channel_free
 
@@ -2551,7 +2551,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`libssh2_channel_free`](../../docs/core_catalog/bindings/net.lm2#L31060):**
 
   ```lm2
-  net\ssh\libssh2\channel_free(input_channel)
+  net.ssh\libssh2\channel_free(input_channel)
   ```
 
   <a id="worked-capi_f1699f30b1988a24"></a>
@@ -2560,7 +2560,7 @@ Completion operations close an exchange or release resources owned by an object.
   Compare the result of `channel_free` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net\ssh\libssh2\channel_free(channel), matches := observed = expected
+  int: observed := net.ssh\libssh2\channel_free(channel), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2585,14 +2585,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31084)
+- [`net.ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31084)
 
   libssh2_channel_wait_closed
 
   **Call shape [`libssh2_channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31084):**
 
   ```lm2
-  net\ssh\libssh2\channel_wait_closed(input_channel)
+  net.ssh\libssh2\channel_wait_closed(input_channel)
   ```
 
   <details>
@@ -2626,14 +2626,14 @@ The following methods operate on the selected family’s state and data.
 | `term`, `term_len`, `modes`, `modes_len`, `width`, `height`, `width_px`, `height_px` | PTY takes a terminal name and encoded modes with byte lengths; width/height are columns/rows and width_px/height_px are pixels. |
 | `signame`, `signame_len`, `single_connection`, `auth_proto`, `auth_cookie`, `screen_number` | signame identifies the signal to send. For X11, single_connection limits connections, auth_proto/auth_cookie supplies authentication, and screen_number selects the screen. |
 
-- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30191)
+- [`net.ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30191)
 
   libssh2_channel_direct_streamlocal_ex
 
   **Call shape [`libssh2_channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30191):**
 
   ```lm2
-  net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
+  net.ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
   ```
 
   <details>
@@ -2653,14 +2653,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30210)
+- [`net.ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30210)
 
   libssh2_channel_direct_tcpip_ex
 
   **Call shape [`libssh2_channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30210):**
 
   ```lm2
-  net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
+  net.ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
   ```
 
   <details>
@@ -2680,14 +2680,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31054)
+- [`net.ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31054)
 
   libssh2_channel_eof
 
   **Call shape [`libssh2_channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31054):**
 
   ```lm2
-  net\ssh\libssh2\channel_eof(input_channel)
+  net.ssh\libssh2\channel_eof(input_channel)
   ```
 
   <a id="worked-capi_4bbed693c5d12453"></a>
@@ -2696,7 +2696,7 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `channel_eof` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net\ssh\libssh2\channel_eof(channel), matches := observed = expected
+  int: observed := net.ssh\libssh2\channel_eof(channel), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2718,14 +2718,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L29744)
+- [`net.ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L29744)
 
   libssh2_channel_flush_ex
 
   **Call shape [`libssh2_channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L29744):**
 
   ```lm2
-  net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
+  net.ssh\libssh2\channel_flush_ex(input_channel input_streamid)
   ```
 
   <details>
@@ -2746,14 +2746,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31121)
+- [`net.ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31121)
 
   libssh2_channel_forward_accept
 
   **Call shape [`libssh2_channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31121):**
 
   ```lm2
-  net\ssh\libssh2\channel_forward_accept(input_listener)
+  net.ssh\libssh2\channel_forward_accept(input_listener)
   ```
 
   <details>
@@ -2773,14 +2773,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31111)
+- [`net.ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31111)
 
   libssh2_channel_forward_cancel
 
   **Call shape [`libssh2_channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31111):**
 
   ```lm2
-  net\ssh\libssh2\channel_forward_cancel(input_listener)
+  net.ssh\libssh2\channel_forward_cancel(input_listener)
   ```
 
   <details>
@@ -2803,14 +2803,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30249)
+- [`net.ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30249)
 
   libssh2_channel_forward_listen_ex
 
   **Call shape [`libssh2_channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30249):**
 
   ```lm2
-  net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
+  net.ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
   ```
 
   <details>
@@ -2830,7 +2830,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_handle_extended_data`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a327227147429239)
+- [`net.ssh\channel_handle_extended_data`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a327227147429239)
 
   libssh2_channel_handle_extended_data (DEPRECATED, DO NOT USE!)
 
@@ -2856,14 +2856,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L29732)
+- [`net.ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L29732)
 
   libssh2_channel_handle_extended_data2
 
   **Call shape [`libssh2_channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L29732):**
 
   ```lm2
-  net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
+  net.ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
   ```
 
   **C implementation:** [channel.c:2028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2028)
@@ -2876,14 +2876,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30390)
+- [`net.ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30390)
 
   Returned by any function that would block during a read/write operation
 
   **Call shape [`libssh2_channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30390):**
 
   ```lm2
-  net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
+  net.ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
   ```
 
   <details>
@@ -2905,14 +2905,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L29654)
+- [`net.ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L29654)
 
   libssh2_channel_process_startup
 
   **Call shape [`libssh2_channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L29654):**
 
   ```lm2
-  net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
+  net.ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
   ```
 
   <details>
@@ -2932,14 +2932,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29811)
+- [`net.ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29811)
 
   libssh2_channel_read_ex
 
   **Call shape [`libssh2_channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29811):**
 
   ```lm2
-  net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
+  net.ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
   ```
 
   <details>
@@ -2968,7 +2968,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_receive_window_adjust`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6aca0076577e2710)
+- [`net.ssh\channel_receive_window_adjust`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6aca0076577e2710)
 
   libssh2_channel_receive_window_adjust (DEPRECATED, DO NOT USE!)
 
@@ -2996,14 +2996,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L29880)
+- [`net.ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L29880)
 
   libssh2_channel_receive_window_adjust2
 
   **Call shape [`libssh2_channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L29880):**
 
   ```lm2
-  net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
+  net.ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
   ```
 
   <details>
@@ -3029,14 +3029,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L29696)
+- [`net.ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L29696)
 
   libssh2_channel_request_pty_ex Duh... Request a PTY
 
   **Call shape [`libssh2_channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L29696):**
 
   ```lm2
-  net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
+  net.ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
   ```
 
   **C implementation:** [channel.c:1272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1272)
@@ -3049,14 +3049,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31078)
+- [`net.ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31078)
 
   libssh2_channel_send_eof
 
   **Call shape [`libssh2_channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31078):**
 
   ```lm2
-  net\ssh\libssh2\channel_send_eof(input_channel)
+  net.ssh\libssh2\channel_send_eof(input_channel)
   ```
 
   <details>
@@ -3076,12 +3076,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L29635)
+- [`net.ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L29635)
 
   **Call shape [`libssh2_channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L29635):**
 
   ```lm2
-  net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
+  net.ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
   ```
 
   **C implementation:** [channel.c:3063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-3063)
@@ -3094,14 +3094,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31090)
+- [`net.ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31090)
 
   libssh2_channel_wait_eof
 
   **Call shape [`libssh2_channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31090):**
 
   ```lm2
-  net\ssh\libssh2\channel_wait_eof(input_channel)
+  net.ssh\libssh2\channel_wait_eof(input_channel)
   ```
 
   <details>
@@ -3121,12 +3121,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29862)
+- [`net.ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29862)
 
   **Call shape [`libssh2_channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29862):**
 
   ```lm2
-  net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
+  net.ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
   ```
 
   **C implementation:** [channel.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2922)
@@ -3139,14 +3139,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29848)
+- [`net.ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29848)
 
   libssh2_channel_window_write_ex
 
   **Call shape [`libssh2_channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29848):**
 
   ```lm2
-  net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
+  net.ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
   ```
 
   <details>
@@ -3169,14 +3169,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29779)
+- [`net.ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29779)
 
   libssh2_channel_write_ex
 
   **Call shape [`libssh2_channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29779):**
 
   ```lm2
-  net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
+  net.ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
   ```
 
   <details>
@@ -3196,14 +3196,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L29762)
+- [`net.ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L29762)
 
   libssh2_channel_x11_req_ex Request X11 forwarding
 
   **Call shape [`libssh2_channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L29762):**
 
   ```lm2
-  net\ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
+  net.ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
   ```
 
   **C implementation:** [channel.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1504)
@@ -3216,14 +3216,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L29720)
+- [`net.ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L29720)
 
   libssh2_poll_channel_read
 
   **Call shape [`libssh2_poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L29720):**
 
   ```lm2
-  net\ssh\libssh2\poll_channel_read(input_channel input_extended)
+  net.ssh\libssh2\poll_channel_read(input_channel input_extended)
   ```
 
   <details>
@@ -3254,7 +3254,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `exitsignal`, `exitsignal_len`, `errmsg`, `errmsg_len`, `langtag`, `langtag_len` | Outputs receive the exit signal, error description, and language with separate byte lengths. |
 | `width`, `height`, `width_px`, `height_px` | Request_pty_size changes terminal dimensions: columns/rows and optional pixel dimensions. |
 
-- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L29834)
+- [`net.ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L29834)
 
   libssh2_channel_get_exit_signal
 
@@ -3281,7 +3281,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`libssh2_channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L29834):**
 
   ```lm2
-  net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
+  net.ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
   ```
 
   <details>
@@ -3306,7 +3306,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31066)
+- [`net.ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31066)
 
   libssh2_channel_get_exit_status
 
@@ -3333,7 +3333,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`libssh2_channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31066):**
 
   ```lm2
-  net\ssh\libssh2\channel_get_exit_status(input_channel)
+  net.ssh\libssh2\channel_get_exit_status(input_channel)
   ```
 
   <details>
@@ -3356,12 +3356,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L29794)
+- [`net.ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L29794)
 
   **Call shape [`libssh2_channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L29794):**
 
   ```lm2
-  net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
+  net.ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
   ```
 
   **C implementation:** [channel.c:1348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1348)
@@ -3374,14 +3374,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31266)
+- [`net.ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31266)
 
   libssh2_sftp_get_channel Return the channel of sftp, then caller can control the channel's behavior.
 
   **Call shape [`libssh2_sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31266):**
 
   ```lm2
-  net\ssh\libssh2\sftp_get_channel(input_sftp)
+  net.ssh\libssh2\sftp_get_channel(input_sftp)
   ```
 
   <a id="worked-capi_1f9eb3e647267e4f"></a>
@@ -3390,7 +3390,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `sftp_get_channel` and check it before accessing the data.
 
   ```lm2
-  address :@net\ssh\libssh2\LIBSSH2_CHANNEL net\ssh\libssh2\sftp_get_channel(sftp)
+  address :@net.ssh\libssh2\LIBSSH2_CHANNEL net.ssh\libssh2\sftp_get_channel(sftp)
   hasAddress :int (address != 0)
   ```
 
@@ -3415,14 +3415,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `channel`, `blocking` | Channel and blocking-mode flag; the mode is associated with the session containing the channel. |
 | `varname`, `varname_len`, `value`, `value_len` | Remote-process environment variable name and value, each with its byte length. |
 
-- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L29708)
+- [`net.ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L29708)
 
   libssh2_channel_set_blocking
 
   **Call shape [`libssh2_channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L29708):**
 
   ```lm2
-  net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
+  net.ssh\libssh2\channel_set_blocking(input_channel input_blocking)
   ```
 
   <a id="worked-capi_076f159eff9774af"></a>
@@ -3432,7 +3432,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   if: settingsChanged
-      net\ssh\libssh2\channel_set_blocking(channel blocking)
+      net.ssh\libssh2\channel_set_blocking(channel blocking)
       settingsChanged := 0
   ```
 
@@ -3456,14 +3456,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L29672)
+- [`net.ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L29672)
 
   libssh2_channel_setenv_ex
 
   **Call shape [`libssh2_channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L29672):**
 
   ```lm2
-  net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
+  net.ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
   ```
 
   <details>
@@ -3501,7 +3501,7 @@ The following methods operate on the selected family’s state and data.
 | `buffer`, `buffer_maxlen`, `count`, `longentry`, `longentry_maxlen`, `offset` | Read/readdir fills buffer with buffer_maxlen capacity; write reads count bytes. Readdir can return a long listing entry in longentry. Seek sets absolute byte offset offset. |
 | `target`, `target_len`, `link_type` | link_type selects link creation, reading, or path resolution; target is an input path when creating or an output buffer of target_len capacity when reading. |
 
-- [`net\ssh\scp_recv`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f28f18025ebd8d5b)
+- [`net.ssh\scp_recv`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f28f18025ebd8d5b)
 
   libssh2_scp_recv
 
@@ -3528,14 +3528,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30284)
+- [`net.ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30284)
 
   Use libssh2_scp_recv2() for large (> 2GB) file support on windows
 
   **Call shape [`libssh2_scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30284):**
 
   ```lm2
-  net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
+  net.ssh\libssh2\scp_recv2(input_session input_path input_sb)
   ```
 
   <details>
@@ -3558,14 +3558,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30230)
+- [`net.ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30230)
 
   libssh2_scp_send64
 
   **Call shape [`libssh2_scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30230):**
 
   ```lm2
-  net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
+  net.ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
   ```
 
   <details>
@@ -3585,14 +3585,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30269)
+- [`net.ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30269)
 
   libssh2_scp_send_ex
 
   **Call shape [`libssh2_scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30269):**
 
   ```lm2
-  net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
+  net.ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
   ```
 
   <details>
@@ -3612,7 +3612,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31154)
+- [`net.ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31154)
 
   libssh2_session_block_directions
 
@@ -3639,7 +3639,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31154):**
 
   ```lm2
-  net\ssh\libssh2\session_block_directions(input_session)
+  net.ssh\libssh2\session_block_directions(input_session)
   ```
 
   <details>
@@ -3661,14 +3661,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L30740)
+- [`net.ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L30740)
 
   libssh2_sftp_fstat_ex Get or Set stat on a file
 
   **Call shape [`libssh2_sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L30740):**
 
   ```lm2
-  net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
+  net.ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
   ```
 
   **C implementation:** [sftp.c:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2527)
@@ -3681,14 +3681,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L30755)
+- [`net.ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L30755)
 
   libssh2_sftp_fstatvfs Get filesystem space and inode utilization (requires fstatvfs@openssh.com support on the server)
 
   **Call shape [`libssh2_sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L30755):**
 
   ```lm2
-  net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
+  net.ssh\libssh2\sftp_fstatvfs(input_handle input_st)
   ```
 
   **C implementation:** [sftp.c:3277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3277)
@@ -3701,14 +3701,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31293)
+- [`net.ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31293)
 
   libssh2_sftp_fsync Commit data on the handle to disk.
 
   **Call shape [`libssh2_sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31293):**
 
   ```lm2
-  net\ssh\libssh2\sftp_fsync(input_handle)
+  net.ssh\libssh2\sftp_fsync(input_handle)
   ```
 
   **C implementation:** [sftp.c:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2403)
@@ -3721,7 +3721,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31276)
+- [`net.ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31276)
 
   libssh2_sftp_last_error Returns the last error code reported by SFTP
 
@@ -3748,7 +3748,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31276):**
 
   ```lm2
-  net\ssh\libssh2\sftp_last_error(input_sftp)
+  net.ssh\libssh2\sftp_last_error(input_sftp)
   ```
 
   **C implementation:** [sftp.c:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3956)
@@ -3761,14 +3761,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30934)
+- [`net.ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30934)
 
   libssh2_sftp_mkdir_ex Create an SFTP directory
 
   **Call shape [`libssh2_sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30934):**
 
   ```lm2
-  net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
+  net.ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
   ```
 
   **C implementation:** [sftp.c:3532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3532)
@@ -3781,14 +3781,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30978)
+- [`net.ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30978)
 
   File / Directory Ops
 
   **Call shape [`libssh2_sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30978):**
 
   ```lm2
-  net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
+  net.ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
   ```
 
   <details>
@@ -3808,14 +3808,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L30846)
+- [`net.ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L30846)
 
   libssh2_sftp_open_ex_r
 
   **Call shape [`libssh2_sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L30846):**
 
   ```lm2
-  net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
+  net.ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
   ```
 
   **C implementation:** [sftp.c:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1382)
@@ -3828,14 +3828,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30802)
+- [`net.ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30802)
 
   libssh2_sftp_posix_rename_ex Rename a file on the remote server using the posix-rename@openssh.com extension.
 
   **Call shape [`libssh2_sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30802):**
 
   ```lm2
-  net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
+  net.ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
   ```
 
   **C implementation:** [sftp.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3137)
@@ -3848,7 +3848,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L30770)
+- [`net.ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L30770)
 
   libssh2_sftp_read Read from an SFTP file handle
 
@@ -3875,7 +3875,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`libssh2_sftp_read`](../../docs/core_catalog/bindings/net.lm2#L30770):**
 
   ```lm2
-  net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
+  net.ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
   ```
 
   **C implementation:** [sftp.c:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1797)
@@ -3888,7 +3888,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_57278a8942ada1d9)
+- [`net.ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_57278a8942ada1d9)
 
   **Call form `libssh2_sftp_readdir_ex`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
@@ -3902,14 +3902,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30897)
+- [`net.ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30897)
 
   Miscellaneous Ops
 
   **Call shape [`libssh2_sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30897):**
 
   ```lm2
-  net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
+  net.ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
   ```
 
   <details>
@@ -3930,14 +3930,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30875)
+- [`net.ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30875)
 
   libssh2_sftp_rmdir_ex Remove a directory
 
   **Call shape [`libssh2_sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30875):**
 
   ```lm2
-  net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
+  net.ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
   ```
 
   **C implementation:** [sftp.c:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3636)
@@ -3950,14 +3950,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L30782)
+- [`net.ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L30782)
 
   libssh2_sftp_seek Set the read/write pointer to an arbitrary position within the file
 
   **Call shape [`libssh2_sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L30782):**
 
   ```lm2
-  net\ssh\libssh2\sftp_seek(input_handle input_offset)
+  net.ssh\libssh2\sftp_seek(input_handle input_offset)
   ```
 
   **C implementation:** [sftp.c:2569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2569)
@@ -3970,14 +3970,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L30724)
+- [`net.ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L30724)
 
   libssh2_sftp_seek64 Set the read/write pointer to an arbitrary position within the file
 
   **Call shape [`libssh2_sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L30724):**
 
   ```lm2
-  net\ssh\libssh2\sftp_seek64(input_handle input_offset)
+  net.ssh\libssh2\sftp_seek64(input_handle input_offset)
   ```
 
   **C implementation:** [sftp.c:2543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2543)
@@ -3990,14 +3990,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L30917)
+- [`net.ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L30917)
 
   libssh2_sftp_stat_ex Stat a file or symbolic link
 
   **Call shape [`libssh2_sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L30917):**
 
   ```lm2
-  net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
+  net.ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
   ```
 
   **C implementation:** [sftp.c:3777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3777)
@@ -4010,14 +4010,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L30821)
+- [`net.ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L30821)
 
   libssh2_sftp_statvfs_ex Get filesystem space and inode utilization (requires statvfs@openssh.com support on the server)
 
   **Call shape [`libssh2_sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L30821):**
 
   ```lm2
-  net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
+  net.ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
   ```
 
   **C implementation:** [sftp.c:3412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3412)
@@ -4030,14 +4030,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30956)
+- [`net.ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30956)
 
   libssh2_sftp_symlink_ex Read or set a symlink
 
   **Call shape [`libssh2_sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30956):**
 
   ```lm2
-  net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
+  net.ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
   ```
 
   **C implementation:** [sftp.c:3939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3939)
@@ -4050,14 +4050,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31313)
+- [`net.ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31313)
 
   libssh2_sftp_tell Return the current read/write pointer's offset
 
   **Call shape [`libssh2_sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31313):**
 
   ```lm2
-  net\ssh\libssh2\sftp_tell(input_handle)
+  net.ssh\libssh2\sftp_tell(input_handle)
   ```
 
   <a id="worked-capi_94d3e65703ee3026"></a>
@@ -4066,7 +4066,7 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `sftp_tell` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :size_t net\ssh\libssh2\sftp_tell(handle)
+  observed :size_t net.ssh\libssh2\sftp_tell(handle)
   matches :int (observed = expected)
   ```
 
@@ -4082,14 +4082,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31303)
+- [`net.ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31303)
 
   libssh2_sftp_tell64 Return the current read/write pointer's offset
 
   **Call shape [`libssh2_sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31303):**
 
   ```lm2
-  net\ssh\libssh2\sftp_tell64(input_handle)
+  net.ssh\libssh2\sftp_tell64(input_handle)
   ```
 
   **C implementation:** [sftp.c:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2593)
@@ -4102,14 +4102,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30861)
+- [`net.ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30861)
 
   libssh2_sftp_unlink_ex Delete a file from the remote server
 
   **Call shape [`libssh2_sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30861):**
 
   ```lm2
-  net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
+  net.ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
   ```
 
   **C implementation:** [sftp.c:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2868)
@@ -4122,14 +4122,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L30712)
+- [`net.ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L30712)
 
   libssh2_sftp_write Write data to a file handle
 
   **Call shape [`libssh2_sftp_write`](../../docs/core_catalog/bindings/net.lm2#L30712):**
 
   ```lm2
-  net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
+  net.ssh\libssh2\sftp_write(input_handle input_buffer input_count)
   ```
 
   **C implementation:** [sftp.c:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2298)
@@ -4148,14 +4148,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 `handle` is the file/directory to close; `sftp` is the file-transfer subsystem to shut down.
 
-- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31287)
+- [`net.ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31287)
 
   libssh2_sftp_close_handle
 
   **Call shape [`libssh2_sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31287):**
 
   ```lm2
-  net\ssh\libssh2\sftp_close_handle(input_handle)
+  net.ssh\libssh2\sftp_close_handle(input_handle)
   ```
 
   <details>
@@ -4176,7 +4176,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31256)
+- [`net.ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31256)
 
   libssh2_sftp_shutdown Shutsdown the SFTP subsystem
 
@@ -4203,7 +4203,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`libssh2_sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31256):**
 
   ```lm2
-  net\ssh\libssh2\sftp_shutdown(input_sftp)
+  net.ssh\libssh2\sftp_shutdown(input_sftp)
   ```
 
   <a id="worked-capi_366f8f706ec4ad61"></a>
@@ -4212,7 +4212,7 @@ Completion operations close an exchange or release resources owned by an object.
   Compare the result of `sftp_shutdown` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net\ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected
+  int: observed := net.ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4233,7 +4233,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `session` is the established SSH session in which the SFTP subsystem is created.
 
-- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31235)
+- [`net.ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31235)
 
   SFTP API
 
@@ -4260,7 +4260,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`libssh2_sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31235):**
 
   ```lm2
-  net\ssh\libssh2\sftp_init(input_session)
+  net.ssh\libssh2\sftp_init(input_session)
   ```
 
   <a id="worked-capi_dcb0478dd26d6763"></a>
@@ -4269,7 +4269,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `sftp_init` and check it before accessing the data.
 
   ```lm2
-  address :@net\ssh\libssh2\LIBSSH2_SFTP net\ssh\libssh2\sftp_init(session)
+  address :@net.ssh\libssh2\LIBSSH2_SFTP net.ssh\libssh2\sftp_init(session)
   hasAddress :int (address != 0)
   ```
 
@@ -4306,7 +4306,7 @@ Settings determine operating mode; error codes and text describe session-operati
 | `data`, `data_len`, `sig`, `sig_len`, `abstract` | Security-key signing reads data_len bytes from data, uses abstract state, and returns the signature and length through sig/sig_len. |
 | `bitmask`, `context`, `callback` | bitmask selects trace categories; callback receives messages and user context. |
 
-- [`net\ssh\banner_set`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cdf0133956abeb3e)
+- [`net.ssh\banner_set`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cdf0133956abeb3e)
 
   libssh2_banner_set Set the local banner. DEPRECATED VERSION
 
@@ -4322,14 +4322,14 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L30662)
+- [`net.ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L30662)
 
   DEPRECATED
 
   **Call shape [`libssh2_base64_decode`](../../docs/core_catalog/bindings/net.lm2#L30662):**
 
   ```lm2
-  net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
+  net.ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
   ```
 
   <details>
@@ -4351,12 +4351,12 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
-- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L30987)
+- [`net.ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L30987)
 
   **Call shape [`libssh2_crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L30987):**
 
   ```lm2
-  net\ssh\libssh2\crypto_engine()
+  net.ssh\libssh2\crypto_engine()
   ```
 
   **C implementation:** [version.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fversion.c&lang=en#line-51)
@@ -4369,7 +4369,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L30995)
+- [`net.ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L30995)
 
   libssh2_exit()
 
@@ -4396,7 +4396,7 @@ Settings determine operating mode; error codes and text describe session-operati
   **Call shape [`libssh2_exit`](../../docs/core_catalog/bindings/net.lm2#L30995):**
 
   ```lm2
-  net\ssh\libssh2\exit()
+  net.ssh\libssh2\exit()
   ```
 
   <details>
@@ -4416,14 +4416,14 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L30586)
+- [`net.ssh\free`](../../docs/core_catalog/bindings/net.lm2#L30586)
 
   libssh2_free()
 
   **Call shape [`libssh2_free`](../../docs/core_catalog/bindings/net.lm2#L30586):**
 
   ```lm2
-  net\ssh\libssh2\free(input_session input_ptr)
+  net.ssh\libssh2\free(input_session input_ptr)
   ```
 
   <details>
@@ -4445,7 +4445,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L29544)
+- [`net.ssh\init`](../../docs/core_catalog/bindings/net.lm2#L29544)
 
   libssh2_init()
 
@@ -4472,7 +4472,7 @@ Settings determine operating mode; error codes and text describe session-operati
   **Call shape [`libssh2_init`](../../docs/core_catalog/bindings/net.lm2#L29544):**
 
   ```lm2
-  net\ssh\libssh2\init(input_flags)
+  net.ssh\libssh2\init(input_flags)
   ```
 
   <details>
@@ -4517,18 +4517,18 @@ Settings determine operating mode; error codes and text describe session-operati
           []char:
               key := "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
               line := "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
-          Standard\assert(net\ssh\libssh2\init(0) = 0)
-          session :@net\ssh\libssh2\LIBSSH2_SESSION SshNative\createSession()
+          Standard\assert(net.ssh\libssh2\init(0) = 0)
+          session :@net.ssh\libssh2\LIBSSH2_SESSION SshNative\createSession()
           Standard\assert(session != 0)
-          hosts :@net\ssh\libssh2\LIBSSH2_KNOWNHOSTS net\ssh\libssh2\knownhost_init(session)
+          hosts :@net.ssh\libssh2\LIBSSH2_KNOWNHOSTS net.ssh\libssh2\knownhost_init(session)
           Standard\assert(hosts != 0)
-          Standard\assert(net\ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
+          Standard\assert(net.ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
           flags :int (SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519())
-          Standard\assert(net\ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
-          Standard\assert(net\ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
-          net\ssh\libssh2\knownhost_free(hosts)
-          Standard\assert(net\ssh\libssh2\session_free(session) = 0)
-          net\ssh\libssh2\exit()
+          Standard\assert(net.ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
+          Standard\assert(net.ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
+          net.ssh\libssh2\knownhost_free(hosts)
+          Standard\assert(net.ssh\libssh2\session_free(session) = 0)
+          net.ssh\libssh2\exit()
           Standard\puts("known_hosts: example.test matches; other.test absent")
           return: 0
   ```
@@ -4537,14 +4537,14 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ssh_known_host.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ssh_known_host.lm3&lang=en&ref=main#line-1)
 
-- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L30085)
+- [`net.ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L30085)
 
   libssh2_poll
 
   **Call shape [`libssh2_poll`](../../docs/core_catalog/bindings/net.lm2#L30085):**
 
   ```lm2
-  net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
+  net.ssh\libssh2\poll(input_fds input_nfds input_timeout)
   ```
 
   <details>
@@ -4564,12 +4564,12 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L30682)
+- [`net.ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L30682)
 
   **Call shape [`libssh2_sign_sk`](../../docs/core_catalog/bindings/net.lm2#L30682):**
 
   ```lm2
-  net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
+  net.ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
   ```
 
   **C implementation:** [userauth.c:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-903)
@@ -4582,7 +4582,7 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L30403)
+- [`net.ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L30403)
 
   NOTE NOTE NOTE libssh2_trace() has no function in builds that aren't built with debug enabled
 
@@ -4609,7 +4609,7 @@ Settings determine operating mode; error codes and text describe session-operati
   **Call shape [`libssh2_trace`](../../docs/core_catalog/bindings/net.lm2#L30403):**
 
   ```lm2
-  net\ssh\libssh2\trace(input_session input_bitmask)
+  net.ssh\libssh2\trace(input_session input_bitmask)
   ```
 
   **C implementation — source variants:** [misc.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-521) · [misc.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-603)
@@ -4622,12 +4622,12 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L30600)
+- [`net.ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L30600)
 
   **Call shape [`libssh2_trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L30600):**
 
   ```lm2
-  net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
+  net.ssh\libssh2\trace_sethandler(input_session input_context input_callback)
   ```
 
   **C implementation — source variants:** [misc.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-528) · [misc.c:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-611)
@@ -4640,12 +4640,12 @@ Settings determine operating mode; error codes and text describe session-operati
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L29553)
+- [`net.ssh\version`](../../docs/core_catalog/bindings/net.lm2#L29553)
 
   **Call shape [`libssh2_version`](../../docs/core_catalog/bindings/net.lm2#L29553):**
 
   ```lm2
-  net\ssh\libssh2\version(input_req_version_num)
+  net.ssh\libssh2\version(input_req_version_num)
   ```
 
   <a id="worked-capi_9de08b4af9d25c94"></a>
@@ -4654,7 +4654,7 @@ Settings determine operating mode; error codes and text describe session-operati
   Save the address returned by `version` and check it before accessing the data.
 
   ```lm2
-  const: address :@char net\ssh\libssh2\version(req_version_num)
+  const: address :@char net.ssh\libssh2\version(req_version_num)
   hasAddress :int (address != 0)
   ```
 

@@ -1,53 +1,6 @@
 <details>
-<summary>Related materials (225)</summary>
+<summary>Related materials (178)</summary>
 
-- [LMX description: text\_hash\_extra\_isocline.lmx:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-101)
-- [LMX description: text\_hash\_extra\_isocline.lmx:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-134)
-- [LMX description: text\_hash\_extra\_isocline.lmx:65](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-65)
-- [LMX description: text\_hash\_extra\_isocline.lmx:90](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-90)
-- [LMX adapter: ui.lm2:10944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944)
-- [LMX adapter: ui.lm2:10959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10959)
-- [LMX adapter: ui.lm2:10968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10968)
-- [LMX adapter: ui.lm2:10977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10977)
-- [LMX adapter: ui.lm2:10986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10986)
-- [LMX adapter: ui.lm2:11002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11002)
-- [LMX adapter: ui.lm2:11012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012)
-- [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
-- [LMX adapter: ui.lm2:11056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11056)
-- [LMX adapter: ui.lm2:11067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11067)
-- [LMX adapter: ui.lm2:11077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11077)
-- [LMX adapter: ui.lm2:11087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11087)
-- [LMX adapter: ui.lm2:11100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11100)
-- [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
-- [LMX adapter: ui.lm2:11179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11179)
-- [LMX adapter: ui.lm2:11201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11201)
-- [LMX adapter: ui.lm2:11216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11216)
-- [LMX adapter: ui.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11235)
-- [LMX adapter: ui.lm2:11254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11254)
-- [LMX adapter: ui.lm2:11274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274)
-- [LMX adapter: ui.lm2:11293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11293)
-- [LMX adapter: ui.lm2:11306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11306)
-- [LMX adapter: ui.lm2:11319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11319)
-- [LMX adapter: ui.lm2:11332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11332)
-- [LMX adapter: ui.lm2:11347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11347)
-- [LMX adapter: ui.lm2:11368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11368)
-- [LMX adapter: ui.lm2:11386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11386)
-- [LMX adapter: ui.lm2:11408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11408)
-- [LMX adapter: ui.lm2:11426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11426)
-- [LMX adapter: ui.lm2:11451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451)
-- [LMX adapter: ui.lm2:11485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11485)
-- [LMX adapter: ui.lm2:11501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11501)
-- [LMX adapter: ui.lm2:11516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11516)
-- [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
-- [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
-- [LMX adapter: ui.lm2:11638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638)
-- [LMX adapter: ui.lm2:11653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11653)
-- [LMX adapter: ui.lm2:11663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11663)
-- [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
-- [LMX adapter: ui.lm2:11721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11721)
-- [LMX adapter: ui.lm2:11731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731)
-- [LMX adapter: ui.lm2:11749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11749)
-- [LMX adapter: ui.lm2:11761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11761)
 - [C source: isocline.h:100 (isocline: ic\_printf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-100)
 - [C source: isocline.h:104 (isocline: ic\_vprintf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-104)
 - [C source: isocline.h:111 (isocline: ic\_style\_def)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-111)
@@ -302,16 +255,16 @@ The cursor is already at the first cell of the line. Receiving Z makes the emula
 The terminal has two rows and eight columns.
 
 ```lmx
-terminal :@ui\terminal\libvterm\VTerm ui\terminal\libvterm\vterm_new(2 8)
+terminal :@ui.terminal\libvterm\VTerm ui.terminal\libvterm\vterm_new(2 8)
 Standard\assert(terminal != 0)
-screen :@ui\terminal\libvterm\VTermScreen ui\terminal\libvterm\vterm_obtain_screen(terminal)
-ui\terminal\libvterm\vterm_screen_reset(screen 1)
-Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+screen :@ui.terminal\libvterm\VTermScreen ui.terminal\libvterm\vterm_obtain_screen(terminal)
+ui.terminal\libvterm\vterm_screen_reset(screen 1)
+Standard\assert(ui.terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
 ```
 
 abc, carriage return and X leave Xbc on the first row.
 
-Example and operations: [more\_systems\_terminal\_cursor.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=en#line-7) · [ui\\terminal\\libvterm\\vterm\_new](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12277) · [ui\\terminal\\libvterm\\vterm\_obtain\_screen](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12930) · [ui\\terminal\\libvterm\\vterm\_screen\_reset](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12413) · [ui\\terminal\\libvterm\\vterm\_input\_write](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12611).
+Full example: [more\_systems\_terminal\_cursor.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=en#line-7).
 
 <a id="reading-figure-4"></a>
 
@@ -321,7 +274,7 @@ abc, carriage return and X leave Xbc on the first row.
 
 ## Carriage return changes where text is written
 
-In a 2 × 8 terminal, `abcX` leaves `Xbc`. Carriage return, the control character ``, returns the cursor to the start of the row; it neither clears that row nor moves down. A terminal emulator retains both cells and a cursor. Inspect the resulting screen state: the number of input bytes is not the number of visible characters.
+In a 2 × 8 terminal, `abc\rX` leaves `Xbc`. Carriage return, the control character `\r`, returns the cursor to the start of the row; it neither clears that row nor moves down. A terminal emulator retains both cells and a cursor. Inspect the resulting screen state: the number of input bytes is not the number of visible characters.
 
 <a id="reading-quote-3"></a>
 
@@ -337,15 +290,15 @@ In a 2 × 8 terminal, `abcX` leaves `Xbc`. Carriage return, the control charact
 The terminal state follows the previous abc\rX write.
 
 ```lmx
-cursor :ui\terminal\libvterm\VTermPos
-ui\terminal\libvterm\vterm_state_get_cursorpos(ui\terminal\libvterm\vterm_obtain_state(terminal) @cursor)
+cursor :ui.terminal\libvterm\VTermPos
+ui.terminal\libvterm\vterm_state_get_cursorpos(ui.terminal\libvterm\vterm_obtain_state(terminal) @cursor)
 Standard\assert(cursor\row = 0 && cursor\col = 1)
-ui\terminal\libvterm\vterm_free(terminal)
+ui.terminal\libvterm\vterm_free(terminal)
 ```
 
 The cursor is at row zero, column one, where the next write begins.
 
-Example and operations: [more\_systems\_terminal\_cursor.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=en#line-21) · [ui\\terminal\\libvterm\\vterm\_state\_get\_cursorpos](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12899) · [ui\\terminal\\libvterm\\vterm\_obtain\_state](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12939) · [ui\\terminal\\libvterm\\vterm\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12947).
+Full example: [more\_systems\_terminal\_cursor.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=en#line-21).
 
 <a id="reading-figure-5"></a>
 
@@ -365,15 +318,15 @@ The string contains Latin A, é and 猫.
 
 ```lmx
 text :[]char "Aé猫"
-Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
-Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
-Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
-Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 6) = -1)
+Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 0) = 1)
+Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 1) = 3)
+Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 3) = 6)
+Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 6) = -1)
 ```
 
 Offsets 0 → 1 → 3 → 6 account for different code-point byte lengths.
 
-Example and operations: [more\_systems\_isocline\_utf8\_positions.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.lm3&lang=en#line-7) · [ui\\terminal\\isocline\\ic\_next\_char](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11188).
+Full example: [more\_systems\_isocline\_utf8\_positions.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.lm3&lang=en#line-7).
 
 <a id="reading-figure-6"></a>
 
@@ -728,55 +681,8 @@ Sources, translations and rights
 3. libvterm — [An abstract library implementation of a VT220/xterm/ECMA-48 terminal…](https://www.leonerd.org.uk/code/libvterm/#:~:text=An%20abstract%20library%20implementation%20of%20a%20VT220%2Fxterm%2FECMA-48%20terminal%20emulator.).
 
 <details>
-<summary>Related materials (225)</summary>
+<summary>Related materials (178)</summary>
 
-- [LMX description: text\_hash\_extra\_isocline.lmx:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-101)
-- [LMX description: text\_hash\_extra\_isocline.lmx:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-134)
-- [LMX description: text\_hash\_extra\_isocline.lmx:65](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-65)
-- [LMX description: text\_hash\_extra\_isocline.lmx:90](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-90)
-- [LMX adapter: ui.lm2:10944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944)
-- [LMX adapter: ui.lm2:10959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10959)
-- [LMX adapter: ui.lm2:10968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10968)
-- [LMX adapter: ui.lm2:10977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10977)
-- [LMX adapter: ui.lm2:10986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10986)
-- [LMX adapter: ui.lm2:11002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11002)
-- [LMX adapter: ui.lm2:11012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012)
-- [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
-- [LMX adapter: ui.lm2:11056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11056)
-- [LMX adapter: ui.lm2:11067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11067)
-- [LMX adapter: ui.lm2:11077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11077)
-- [LMX adapter: ui.lm2:11087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11087)
-- [LMX adapter: ui.lm2:11100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11100)
-- [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
-- [LMX adapter: ui.lm2:11179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11179)
-- [LMX adapter: ui.lm2:11201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11201)
-- [LMX adapter: ui.lm2:11216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11216)
-- [LMX adapter: ui.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11235)
-- [LMX adapter: ui.lm2:11254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11254)
-- [LMX adapter: ui.lm2:11274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274)
-- [LMX adapter: ui.lm2:11293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11293)
-- [LMX adapter: ui.lm2:11306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11306)
-- [LMX adapter: ui.lm2:11319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11319)
-- [LMX adapter: ui.lm2:11332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11332)
-- [LMX adapter: ui.lm2:11347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11347)
-- [LMX adapter: ui.lm2:11368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11368)
-- [LMX adapter: ui.lm2:11386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11386)
-- [LMX adapter: ui.lm2:11408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11408)
-- [LMX adapter: ui.lm2:11426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11426)
-- [LMX adapter: ui.lm2:11451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451)
-- [LMX adapter: ui.lm2:11485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11485)
-- [LMX adapter: ui.lm2:11501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11501)
-- [LMX adapter: ui.lm2:11516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11516)
-- [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
-- [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
-- [LMX adapter: ui.lm2:11638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638)
-- [LMX adapter: ui.lm2:11653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11653)
-- [LMX adapter: ui.lm2:11663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11663)
-- [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
-- [LMX adapter: ui.lm2:11721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11721)
-- [LMX adapter: ui.lm2:11731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731)
-- [LMX adapter: ui.lm2:11749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11749)
-- [LMX adapter: ui.lm2:11761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11761)
 - [C source: isocline.h:100 (isocline: ic\_printf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-100)
 - [C source: isocline.h:104 (isocline: ic\_vprintf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-104)
 - [C source: isocline.h:111 (isocline: ic\_style\_def)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-111)

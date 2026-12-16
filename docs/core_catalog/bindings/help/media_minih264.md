@@ -9,11 +9,11 @@ Set the H.264 encoder to width 15 and height 16, enable `const_input_flag` and u
 
 ```lm2
 OddFrameWidth:
-    const: options :@video\minih264\H264E_create_param_t
+    const: options :@video.minih264\H264E_create_param_t
     @int: stateSize scratchSize
     return: int
     run:
-        return: video\minih264\H264E_sizeof(options stateSize scratchSize)
+        return: video.minih264\H264E_sizeof(options stateSize scratchSize)
 ```
 
 Code 5 identifies the odd width. Neither size is available yet. Retry with an even width before allocating storage.
@@ -62,7 +62,7 @@ int H264E_encode ( H264E_persist_t * enc , H264E_scratch_t * scratch , const H26
 **Call shape [`H264E_encode`](../video.lm2#L2312):**
 
 ```lm2
-video\minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
+video.minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
 ```
 
 <a id="worked-capi_dc0749b163baf200"></a>
@@ -72,7 +72,7 @@ Compare the result of `H264E_encode` with a reference value `expected` of the sa
 
 ```lm2
 int:
-    observed := video\minih264\H264E_encode(enc scratch run_param frame coded_data sizeof_coded_data)
+    observed := video.minih264\H264E_encode(enc scratch run_param frame coded_data sizeof_coded_data)
     matches := observed = expected
 ```
 
@@ -116,7 +116,7 @@ int H264E_init ( H264E_persist_t * enc , const H264E_create_param_t * param )
 **Call shape [`H264E_init`](../video.lm2#L2326):**
 
 ```lm2
-video\minih264\H264E_init(input_enc input_param)
+video.minih264\H264E_init(input_enc input_param)
 ```
 
 **Implementation in header:** [minih264e.h:11182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11182) · [LMX adapter: video.lm2:2317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2317)
@@ -148,7 +148,7 @@ void H264E_set_vbv_state ( H264E_persist_t * enc , int vbv_size_bytes , int vbv_
 **Call shape [`H264E_set_vbv_state`](../video.lm2#L2290):**
 
 ```lm2
-video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
+video.minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
 ```
 
 <details>
@@ -204,7 +204,7 @@ error = H264E_init(enc, param);
 **Call shape [`H264E_sizeof`](../video.lm2#L2344):**
 
 ```lm2
-video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
+video.minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
 ```
 
 **Implementation in header:** [minih264e.h:11678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11678) · [LMX adapter: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2331)
@@ -236,14 +236,14 @@ MoreSystemsH264KeyFrame:
         int:
             persistentSize := 0
             scratchSize := 0
-        Standard\assert(video\minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
-        encoder :@video\minih264\H264E_persist_t Standard\malloc(persistentSize)
-        scratch :@video\minih264\H264E_scratch_t Standard\malloc(scratchSize)
+        Standard\assert(video.minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
+        encoder :@video.minih264\H264E_persist_t Standard\malloc(persistentSize)
+        scratch :@video.minih264\H264E_scratch_t Standard\malloc(scratchSize)
         pixels :@uchar Standard\malloc(384)
         Standard\assert(encoder != 0 && scratch != 0 && pixels != 0)
         Standard\memset(pixels 128 384)
-        Standard\assert(video\minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
-        frame :video\minih264\H264E_io_yuv_t
+        Standard\assert(video.minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
+        frame :video.minih264\H264E_io_yuv_t
         frame\yuv[0] := pixels
         frame\yuv[1] := @pixels[256]
         frame\yuv[2] := @pixels[320]
@@ -263,7 +263,7 @@ MoreSystemsH264KeyFrame:
             sps := 0
             pps := 0
             idr := 0
-        Standard\assert(video\minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
+        Standard\assert(video.minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
         Standard\assert(encoded != 0 && size > 8)
         i :int 0
         while: i + 3 < size

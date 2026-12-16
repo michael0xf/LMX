@@ -28,14 +28,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 | `a_stride`, `b_stride` | Distance between elements, measured in `fix16_t` elements. |
 | `dest`, `tmp`, `size` | For `fa16_unalias`: destination, temporary buffer and region size in bytes. |
 
-- [`math\linear\fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L32416)
+- [`math.linear\fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L32416)
 
   Calculates the dotproduct of two vectors of size n. If overflow happens, returns fix16_overflow.
 
   **Call shape [`fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L32416):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
+  math.linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
   ```
 
   **C implementation — source variants:** [fixarray.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=en#line-8) · [fixarray.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=en#line-40)
@@ -48,14 +48,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L32431)
+- [`math.linear\fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L32431)
 
   Calculates the norm of a vector of size n.
 
   **Call shape [`fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L32431):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
+  math.linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
   ```
 
   <a id="worked-capi_c894517d45a4f507"></a>
@@ -65,11 +65,11 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   ```lm2
   ReadFa16Norm:
-      const: a :@math\linear\libfixmatrix\fix16_t
+      const: a :@math.linear\libfixmatrix\fix16_t
       uint_fast8_t: a_stride n
-      return: math\linear\libfixmatrix\fix16_t
+      return: math.linear\libfixmatrix\fix16_t
       run:
-          return: math\linear\libfixmatrix\fa16_norm(a a_stride n)
+          return: math.linear\libfixmatrix\fa16_norm(a a_stride n)
   ```
 
   Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
@@ -91,14 +91,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L32396)
+- [`math.linear\fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L32396)
 
   Unalias function arguments using a temporary storage if necessary (not really related to arrays, but common to fixquat/fixvector/fixmatrix)
 
   **Call shape [`fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L32396):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
+  math.linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
   ```
 
   **C implementation:** [fixarray.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=en#line-199)
@@ -121,14 +121,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 | `point`, `m` | Point to test, or the bounds transformation matrix. |
 | `dest` | Storage for the two resulting corners; `glms_*` returns a structure by value. |
 
-- [`math\linear\aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24117)
+- [`math.linear\aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24117)
 
   check if two AABB intersects
 
   **Call shape [`glm_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24117):**
 
   ```lm2
-  math\linear\cglm\aabb2d_aabb(input_aabb input_other)
+  math.linear\cglm\aabb2d_aabb(input_aabb input_other)
   ```
 
   **Implementation in header:** [aabb2d.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=en#line-216) · [LMX adapter: math.lm2:24110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24110)
@@ -141,14 +141,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19337)
+- [`math.linear\aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19337)
 
   computes center point of AABB
 
   **Call shape [`glm_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19337):**
 
   ```lm2
-  math\linear\cglm\aabb2d_center(input_aabb input_dest)
+  math.linear\cglm\aabb2d_center(input_aabb input_dest)
   ```
 
   **Implementation in header:** [aabb2d.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=en#line-204) · [LMX adapter: math.lm2:19330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19330)
@@ -161,14 +161,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19392)
+- [`math.linear\aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19392)
 
   check if AABB intersects with a circle
 
   **Call shape [`glm_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19392):**
 
   ```lm2
-  math\linear\cglm\aabb2d_circle(input_aabb input_c)
+  math.linear\cglm\aabb2d_circle(input_aabb input_c)
   ```
 
   <details>
@@ -188,14 +188,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24124)
+- [`math.linear\aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24124)
 
   check if AABB contains other AABB
 
   **Call shape [`glm_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24124):**
 
   ```lm2
-  math\linear\cglm\aabb2d_contains(input_aabb input_other)
+  math.linear\cglm\aabb2d_contains(input_aabb input_other)
   ```
 
   **Implementation in header:** [aabb2d.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=en#line-265) · [LMX adapter: math.lm2:24110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24110)
@@ -208,14 +208,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24100)
+- [`math.linear\aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24100)
 
   copy all members of [aabb] to [dest]
 
   **Call shape [`glm_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24100):**
 
   ```lm2
-  math\linear\cglm\aabb2d_copy(input_aabb input_dest)
+  math.linear\cglm\aabb2d_copy(input_aabb input_dest)
   ```
 
   **Implementation in header:** [aabb2d.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=en#line-38) · [LMX adapter: math.lm2:24094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24094)
@@ -228,14 +228,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24083)
+- [`math.linear\aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24083)
 
   crops a bounding aabb with another one.
 
   **Call shape [`glm_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24083):**
 
   ```lm2
-  math\linear\cglm\aabb2d_crop(input_aabb input_cropAabb input_dest)
+  math.linear\cglm\aabb2d_crop(input_aabb input_cropAabb input_dest)
   ```
 
   <details>
@@ -257,14 +257,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24064)
+- [`math.linear\aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24064)
 
   crops a bounding aabb with another one.
 
   **Call shape [`glm_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24064):**
 
   ```lm2
-  math\linear\cglm\aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
+  math.linear\cglm\aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
   ```
 
   <details>
@@ -286,14 +286,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24160)
+- [`math.linear\aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24160)
 
   distance between of min and max
 
   **Call shape [`glm_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24160):**
 
   ```lm2
-  math\linear\cglm\aabb2d_diag(input_aabb)
+  math.linear\cglm\aabb2d_diag(input_aabb)
   ```
 
   **Implementation in header:** [aabb2d.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=en#line-169) · [LMX adapter: math.lm2:24154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24154)
@@ -306,14 +306,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24194)
+- [`math.linear\aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24194)
 
   invalidate AABB min and max values
 
   **Call shape [`glm_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24194):**
 
   ```lm2
-  math\linear\cglm\aabb2d_invalidate(input_aabb)
+  math.linear\cglm\aabb2d_invalidate(input_aabb)
   ```
 
   **Implementation in header:** [aabb2d.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=en#line-145) · [LMX adapter: math.lm2:24189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24189)
@@ -326,14 +326,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24150)
+- [`math.linear\aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24150)
 
   check if AABB is valid or not
 
   **Call shape [`glm_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24150):**
 
   ```lm2
-  math\linear\cglm\aabb2d_isvalid(input_aabb)
+  math.linear\cglm\aabb2d_isvalid(input_aabb)
   ```
 
   **Implementation in header:** [aabb2d.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=en#line-157) · [LMX adapter: math.lm2:24144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24144)
@@ -346,14 +346,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24045)
+- [`math.linear\aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24045)
 
   merges two AABB bounding aabb and creates new one
 
   **Call shape [`glm_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24045):**
 
   ```lm2
-  math\linear\cglm\aabb2d_merge(input_aabb1 input_aabb2 input_dest)
+  math.linear\cglm\aabb2d_merge(input_aabb1 input_aabb2 input_dest)
   ```
 
   <details>
@@ -374,14 +374,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19368)
+- [`math.linear\aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19368)
 
   check if point is inside of AABB
 
   **Call shape [`glm_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19368):**
 
   ```lm2
-  math\linear\cglm\aabb2d_point(input_aabb input_point)
+  math.linear\cglm\aabb2d_point(input_aabb input_point)
   ```
 
   **Implementation in header:** [aabb2d.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=en#line-252) · [LMX adapter: math.lm2:19360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19360)
@@ -394,14 +394,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24166)
+- [`math.linear\aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24166)
 
   radius of sphere which surrounds AABB
 
   **Call shape [`glm_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24166):**
 
   ```lm2
-  math\linear\cglm\aabb2d_radius(input_aabb)
+  math.linear\cglm\aabb2d_radius(input_aabb)
   ```
 
   **Implementation in header:** [aabb2d.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=en#line-192) · [LMX adapter: math.lm2:24154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24154)
@@ -414,14 +414,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19344)
+- [`math.linear\aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19344)
 
   size of aabb
 
   **Call shape [`glm_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19344):**
 
   ```lm2
-  math\linear\cglm\aabb2d_sizev(input_aabb input_dest)
+  math.linear\cglm\aabb2d_sizev(input_aabb input_dest)
   ```
 
   **Implementation in header:** [aabb2d.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=en#line-181) · [LMX adapter: math.lm2:19330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19330)
@@ -434,14 +434,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19318)
+- [`math.linear\aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19318)
 
   apply transform to Axis-Aligned Bounding aabb
 
   **Call shape [`glm_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19318):**
 
   ```lm2
-  math\linear\cglm\aabb2d_transform(input_aabb input_m input_dest)
+  math.linear\cglm\aabb2d_transform(input_aabb input_m input_dest)
   ```
 
   **Implementation in header:** [aabb2d.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=en#line-52) · [LMX adapter: math.lm2:19309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19309)
@@ -454,14 +454,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24200)
+- [`math.linear\aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24200)
 
   make [aabb] zero
 
   **Call shape [`glm_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24200):**
 
   ```lm2
-  math\linear\cglm\aabb2d_zero(input_aabb)
+  math.linear\cglm\aabb2d_zero(input_aabb)
   ```
 
   **Implementation in header:** [aabb2d.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=en#line-25) · [LMX adapter: math.lm2:24189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24189)
@@ -474,14 +474,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25318)
+- [`math.linear\aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25318)
 
   check if two AABB intersects
 
   **Call shape [`glm_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25318):**
 
   ```lm2
-  math\linear\cglm\aabb_aabb(input_box input_other)
+  math.linear\cglm\aabb_aabb(input_box input_other)
   ```
 
   **Implementation in header:** [box.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=en#line-219) · [LMX adapter: math.lm2:25311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25311)
@@ -494,14 +494,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20303)
+- [`math.linear\aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20303)
 
   computes center point of AABB
 
   **Call shape [`glm_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20303):**
 
   ```lm2
-  math\linear\cglm\aabb_center(input_box input_dest)
+  math.linear\cglm\aabb_center(input_box input_dest)
   ```
 
   **Implementation in header:** [box.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=en#line-207) · [LMX adapter: math.lm2:20296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20296)
@@ -514,14 +514,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25325)
+- [`math.linear\aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25325)
 
   check if AABB contains other AABB
 
   **Call shape [`glm_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25325):**
 
   ```lm2
-  math\linear\cglm\aabb_contains(input_box input_other)
+  math.linear\cglm\aabb_contains(input_box input_other)
   ```
 
   **Implementation in header:** [box.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=en#line-275) · [LMX adapter: math.lm2:25311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25311)
@@ -534,14 +534,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25300)
+- [`math.linear\aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25300)
 
   crops a bounding box with another one.
 
   **Call shape [`glm_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25300):**
 
   ```lm2
-  math\linear\cglm\aabb_crop(input_box input_cropBox input_dest)
+  math.linear\cglm\aabb_crop(input_box input_cropBox input_dest)
   ```
 
   <details>
@@ -563,14 +563,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25281)
+- [`math.linear\aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25281)
 
   crops a bounding box with another one.
 
   **Call shape [`glm_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25281):**
 
   ```lm2
-  math\linear\cglm\aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
+  math.linear\cglm\aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   <details>
@@ -592,14 +592,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25395)
+- [`math.linear\aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25395)
 
   invalidate AABB min and max values
 
   **Call shape [`glm_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25395):**
 
   ```lm2
-  math\linear\cglm\aabb_invalidate(input_box)
+  math.linear\cglm\aabb_invalidate(input_box)
   ```
 
   **Implementation in header:** [box.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=en#line-160) · [LMX adapter: math.lm2:25390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25390)
@@ -612,14 +612,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25351)
+- [`math.linear\aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25351)
 
   check if AABB is valid or not
 
   **Call shape [`glm_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25351):**
 
   ```lm2
-  math\linear\cglm\aabb_isvalid(input_box)
+  math.linear\cglm\aabb_isvalid(input_box)
   ```
 
   **Implementation in header:** [box.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=en#line-172) · [LMX adapter: math.lm2:25345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25345)
@@ -632,14 +632,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25262)
+- [`math.linear\aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25262)
 
   merges two AABB bounding box and creates new one
 
   **Call shape [`glm_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25262):**
 
   ```lm2
-  math\linear\cglm\aabb_merge(input_box1 input_box2 input_dest)
+  math.linear\cglm\aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   <details>
@@ -660,14 +660,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20321)
+- [`math.linear\aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20321)
 
   check if point is inside of AABB
 
   **Call shape [`glm_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20321):**
 
   ```lm2
-  math\linear\cglm\aabb_point(input_box input_point)
+  math.linear\cglm\aabb_point(input_box input_point)
   ```
 
   **Implementation in header:** [box.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=en#line-261) · [LMX adapter: math.lm2:20313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20313)
@@ -680,12 +680,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L20032)
+- [`math.linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L20032)
 
   **Call shape [`glm_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L20032):**
 
   ```lm2
-  math\linear\cglm\aabb_print(input_bbox input_tag input_ostream)
+  math.linear\cglm\aabb_print(input_bbox input_tag input_ostream)
   ```
 
   **Implementation in header:** [io.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-390) · [LMX adapter: math.lm2:20024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20024)
@@ -698,14 +698,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25361)
+- [`math.linear\aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25361)
 
   radius of sphere which surrounds AABB
 
   **Call shape [`glm_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25361):**
 
   ```lm2
-  math\linear\cglm\aabb_radius(input_box)
+  math.linear\cglm\aabb_radius(input_box)
   ```
 
   **Implementation in header:** [box.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=en#line-195) · [LMX adapter: math.lm2:25355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25355)
@@ -718,14 +718,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25367)
+- [`math.linear\aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25367)
 
   distance between of min and max
 
   **Call shape [`glm_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25367):**
 
   ```lm2
-  math\linear\cglm\aabb_size(input_box)
+  math.linear\cglm\aabb_size(input_box)
   ```
 
   <a id="worked-capi_2991a9ea85b46c5e"></a>
@@ -734,7 +734,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
   A box measures 3 by 4 by 12. Find the radius of the sphere through its corners.
 
   ```lm2
-  float: diagonal := math\linear\cglm\aabb_size(box), radius := diagonal / 2.0
+  float: diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0
   ```
 
   The diagonal is 13 and the radius is 6.5.
@@ -749,14 +749,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20369)
+- [`math.linear\aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20369)
 
   check if AABB intersects with sphere
 
   **Call shape [`glm_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20369):**
 
   ```lm2
-  math\linear\cglm\aabb_sphere(input_box input_s)
+  math.linear\cglm\aabb_sphere(input_box input_s)
   ```
 
   <details>
@@ -779,14 +779,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20284)
+- [`math.linear\aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20284)
 
   apply transform to Axis-Aligned Bounding Box
 
   **Call shape [`glm_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20284):**
 
   ```lm2
-  math\linear\cglm\aabb_transform(input_box input_m input_dest)
+  math.linear\cglm\aabb_transform(input_box input_m input_dest)
   ```
 
   **Implementation in header:** [box.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=en#line-25) · [LMX adapter: math.lm2:20275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20275)
@@ -799,12 +799,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24134)
+- [`math.linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24134)
 
   **Call shape [`glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24134):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_aabb(input_aabb input_other)
+  math.linear\cglm\glmc_aabb2d_aabb(input_aabb input_other)
   ```
 
   **C implementation:** [aabb2d.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-88)
@@ -817,12 +817,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19350)
+- [`math.linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19350)
 
   **Call shape [`glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19350):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_center(input_aabb input_dest)
+  math.linear\cglm\glmc_aabb2d_center(input_aabb input_dest)
   ```
 
   **C implementation:** [aabb2d.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-82)
@@ -835,12 +835,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19403)
+- [`math.linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19403)
 
   **Call shape [`glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19403):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_circle(input_aabb input_s)
+  math.linear\cglm\glmc_aabb2d_circle(input_aabb input_s)
   ```
 
   **C implementation:** [aabb2d.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-106)
@@ -853,12 +853,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24140)
+- [`math.linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24140)
 
   **Call shape [`glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24140):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_contains(input_aabb input_other)
+  math.linear\cglm\glmc_aabb2d_contains(input_aabb input_other)
   ```
 
   **C implementation:** [aabb2d.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-100)
@@ -871,12 +871,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24106)
+- [`math.linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24106)
 
   **Call shape [`glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24106):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_copy(input_aabb input_dest)
+  math.linear\cglm\glmc_aabb2d_copy(input_aabb input_dest)
   ```
 
   **C implementation:** [aabb2d.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-19)
@@ -889,12 +889,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24090)
+- [`math.linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24090)
 
   **Call shape [`glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24090):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_crop(input_aabb input_cropAabb input_dest)
+  math.linear\cglm\glmc_aabb2d_crop(input_aabb input_cropAabb input_dest)
   ```
 
   **C implementation:** [aabb2d.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-37)
@@ -907,12 +907,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24072)
+- [`math.linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24072)
 
   **Call shape [`glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24072):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
+  math.linear\cglm\glmc_aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
   ```
 
   **C implementation:** [aabb2d.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-43)
@@ -925,12 +925,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24171)
+- [`math.linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24171)
 
   **Call shape [`glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24171):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_diag(input_aabb)
+  math.linear\cglm\glmc_aabb2d_diag(input_aabb)
   ```
 
   **C implementation:** [aabb2d.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-64)
@@ -943,12 +943,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24205)
+- [`math.linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24205)
 
   **Call shape [`glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24205):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_invalidate(input_aabb)
+  math.linear\cglm\glmc_aabb2d_invalidate(input_aabb)
   ```
 
   **C implementation:** [aabb2d.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-52)
@@ -961,12 +961,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24185)
+- [`math.linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24185)
 
   **Call shape [`glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24185):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_isvalid(input_aabb)
+  math.linear\cglm\glmc_aabb2d_isvalid(input_aabb)
   ```
 
   **C implementation:** [aabb2d.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-58)
@@ -979,12 +979,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24052)
+- [`math.linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24052)
 
   **Call shape [`glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24052):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_merge(input_aabb1 input_aabb2 input_dest)
+  math.linear\cglm\glmc_aabb2d_merge(input_aabb1 input_aabb2 input_dest)
   ```
 
   **C implementation:** [aabb2d.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-31)
@@ -997,12 +997,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19379)
+- [`math.linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19379)
 
   **Call shape [`glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19379):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_point(input_aabb input_point)
+  math.linear\cglm\glmc_aabb2d_point(input_aabb input_point)
   ```
 
   **C implementation:** [aabb2d.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-94)
@@ -1015,12 +1015,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24176)
+- [`math.linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24176)
 
   **Call shape [`glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24176):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_radius(input_aabb)
+  math.linear\cglm\glmc_aabb2d_radius(input_aabb)
   ```
 
   **C implementation:** [aabb2d.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-76)
@@ -1033,12 +1033,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19356)
+- [`math.linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19356)
 
   **Call shape [`glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19356):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_sizev(input_aabb input_dest)
+  math.linear\cglm\glmc_aabb2d_sizev(input_aabb input_dest)
   ```
 
   **C implementation:** [aabb2d.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-70)
@@ -1051,12 +1051,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19325)
+- [`math.linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19325)
 
   **Call shape [`glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19325):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_transform(input_aabb input_m input_dest)
+  math.linear\cglm\glmc_aabb2d_transform(input_aabb input_m input_dest)
   ```
 
   **C implementation:** [aabb2d.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-25)
@@ -1069,14 +1069,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24211)
+- [`math.linear\glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24211)
 
   DEPRECATED! use _diag
 
   **Call shape [`glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24211):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_zero(input_aabb)
+  math.linear\cglm\glmc_aabb2d_zero(input_aabb)
   ```
 
   **C implementation:** [aabb2d.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=en#line-13)
@@ -1089,12 +1089,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25335)
+- [`math.linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25335)
 
   **Call shape [`glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25335):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_aabb(input_box input_other)
+  math.linear\cglm\glmc_aabb_aabb(input_box input_other)
   ```
 
   **C implementation:** [box.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-76)
@@ -1107,12 +1107,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20309)
+- [`math.linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20309)
 
   **Call shape [`glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20309):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_center(input_box input_dest)
+  math.linear\cglm\glmc_aabb_center(input_box input_dest)
   ```
 
   **C implementation:** [box.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-70)
@@ -1125,12 +1125,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25341)
+- [`math.linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25341)
 
   **Call shape [`glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25341):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_contains(input_box input_other)
+  math.linear\cglm\glmc_aabb_contains(input_box input_other)
   ```
 
   **C implementation:** [box.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-88)
@@ -1143,12 +1143,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25307)
+- [`math.linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25307)
 
   **Call shape [`glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25307):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_crop(input_box input_cropBox input_dest)
+  math.linear\cglm\glmc_aabb_crop(input_box input_cropBox input_dest)
   ```
 
   **C implementation:** [box.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-25)
@@ -1161,12 +1161,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25289)
+- [`math.linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25289)
 
   **Call shape [`glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25289):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
+  math.linear\cglm\glmc_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   **C implementation:** [box.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-31)
@@ -1179,12 +1179,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25400)
+- [`math.linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25400)
 
   **Call shape [`glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25400):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_invalidate(input_box)
+  math.linear\cglm\glmc_aabb_invalidate(input_box)
   ```
 
   **C implementation:** [box.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-46)
@@ -1197,12 +1197,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25386)
+- [`math.linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25386)
 
   **Call shape [`glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25386):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_isvalid(input_box)
+  math.linear\cglm\glmc_aabb_isvalid(input_box)
   ```
 
   **C implementation:** [box.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-52)
@@ -1215,12 +1215,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25269)
+- [`math.linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25269)
 
   **Call shape [`glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25269):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_merge(input_box1 input_box2 input_dest)
+  math.linear\cglm\glmc_aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   **C implementation:** [box.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-19)
@@ -1233,12 +1233,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20332)
+- [`math.linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20332)
 
   **Call shape [`glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20332):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_point(input_box input_point)
+  math.linear\cglm\glmc_aabb_point(input_box input_point)
   ```
 
   **C implementation:** [box.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-82)
@@ -1251,12 +1251,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25372)
+- [`math.linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25372)
 
   **Call shape [`glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25372):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_radius(input_box)
+  math.linear\cglm\glmc_aabb_radius(input_box)
   ```
 
   **C implementation:** [box.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-64)
@@ -1269,12 +1269,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25377)
+- [`math.linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25377)
 
   **Call shape [`glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25377):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_size(input_box)
+  math.linear\cglm\glmc_aabb_size(input_box)
   ```
 
   **C implementation:** [box.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-58)
@@ -1287,12 +1287,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20380)
+- [`math.linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20380)
 
   **Call shape [`glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20380):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_sphere(input_box input_s)
+  math.linear\cglm\glmc_aabb_sphere(input_box input_s)
   ```
 
   **C implementation:** [box.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-94)
@@ -1305,12 +1305,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20291)
+- [`math.linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20291)
 
   **Call shape [`glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20291):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_transform(input_box input_m input_dest)
+  math.linear\cglm\glmc_aabb_transform(input_box input_m input_dest)
   ```
 
   **C implementation:** [box.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=en#line-13)
@@ -1323,14 +1323,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L24011)
+- [`math.linear\glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L24011)
 
   apply transform to Axis-Aligned Bounding Box
 
   **Call shape [`glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L24011):**
 
   ```lm2
-  math\linear\cglm\glms_aabb2d_(input_arg1)
+  math.linear\cglm\glms_aabb2d_(input_arg1)
   ```
 
   <details>
@@ -1361,14 +1361,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L24019)
+- [`math.linear\glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L24019)
 
   apply transform to Axis-Aligned Bounding Box
 
   **Call shape [`glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L24019):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_(input_arg1)
+  math.linear\cglm\glms_aabb_(input_arg1)
   ```
 
   <details>
@@ -1399,12 +1399,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L27112)
+- [`math.linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L27112)
 
   **Call shape [`glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L27112):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_aabb(input_box input_other)
+  math.linear\cglm\glms_aabb_aabb(input_box input_other)
   ```
 
   **Implementation in header:** [box.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-200) · [LMX adapter: math.lm2:27106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27106)
@@ -1417,12 +1417,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L27197)
+- [`math.linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L27197)
 
   **Call shape [`glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L27197):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_center(input_box)
+  math.linear\cglm\glms_aabb_center(input_box)
   ```
 
   **Implementation in header:** [box.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-188) · [LMX adapter: math.lm2:27191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27191)
@@ -1435,12 +1435,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L27119)
+- [`math.linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L27119)
 
   **Call shape [`glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L27119):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_contains(input_box input_other)
+  math.linear\cglm\glms_aabb_contains(input_box input_other)
   ```
 
   **Implementation in header:** [box.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-250) · [LMX adapter: math.lm2:27106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27106)
@@ -1453,12 +1453,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L27102)
+- [`math.linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L27102)
 
   **Call shape [`glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L27102):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_crop(input_box input_cropBox input_dest)
+  math.linear\cglm\glms_aabb_crop(input_box input_cropBox input_dest)
   ```
 
   **Implementation in header:** [box.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-75) · [LMX adapter: math.lm2:27095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27095)
@@ -1471,12 +1471,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L27091)
+- [`math.linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L27091)
 
   **Call shape [`glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L27091):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
+  math.linear\cglm\glms_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   **Implementation in header:** [box.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-100) · [LMX adapter: math.lm2:27083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27083)
@@ -1489,12 +1489,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L27206)
+- [`math.linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L27206)
 
   **Call shape [`glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L27206):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_invalidate(input_box)
+  math.linear\cglm\glms_aabb_invalidate(input_box)
   ```
 
   **Implementation in header:** [box.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-140) · [LMX adapter: math.lm2:27201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27201)
@@ -1507,12 +1507,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27128)
+- [`math.linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27128)
 
   **Call shape [`glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27128):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_isvalid(input_box)
+  math.linear\cglm\glms_aabb_isvalid(input_box)
   ```
 
   **Implementation in header:** [box.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-152) · [LMX adapter: math.lm2:27123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27123)
@@ -1525,12 +1525,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L27079)
+- [`math.linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L27079)
 
   **Call shape [`glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L27079):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_merge(input_box1 input_box2 input_dest)
+  math.linear\cglm\glms_aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   **Implementation in header:** [box.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-51) · [LMX adapter: math.lm2:27073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27073)
@@ -1543,12 +1543,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L21962)
+- [`math.linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L21962)
 
   **Call shape [`glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L21962):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_point(input_box input_point)
+  math.linear\cglm\glms_aabb_point(input_box input_point)
   ```
 
   **Implementation in header:** [box.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-235) · [LMX adapter: math.lm2:21955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21955)
@@ -1561,12 +1561,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L21840)
+- [`math.linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L21840)
 
   **Call shape [`glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L21840):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_print(input_bbox input_tag input_ostream)
+  math.linear\cglm\glms_aabb_print(input_bbox input_tag input_ostream)
   ```
 
   **Implementation in header:** [io.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=en#line-98) · [LMX adapter: math.lm2:21832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21832)
@@ -1579,12 +1579,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L27138)
+- [`math.linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L27138)
 
   **Call shape [`glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L27138):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_radius(input_box)
+  math.linear\cglm\glms_aabb_radius(input_box)
   ```
 
   **Implementation in header:** [box.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-176) · [LMX adapter: math.lm2:27132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27132)
@@ -1597,12 +1597,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L27144)
+- [`math.linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L27144)
 
   **Call shape [`glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L27144):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_size(input_box)
+  math.linear\cglm\glms_aabb_size(input_box)
   ```
 
   **Implementation in header:** [box.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-165) · [LMX adapter: math.lm2:27132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27132)
@@ -1615,12 +1615,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L21974)
+- [`math.linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L21974)
 
   **Call shape [`glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L21974):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_sphere(input_box input_s)
+  math.linear\cglm\glms_aabb_sphere(input_box input_s)
   ```
 
   **Implementation in header:** [box.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-220) · [LMX adapter: math.lm2:21967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21967)
@@ -1633,12 +1633,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L21950)
+- [`math.linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L21950)
 
   **Call shape [`glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L21950):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_transform(input_box input_m input_dest)
+  math.linear\cglm\glms_aabb_transform(input_box input_m input_dest)
   ```
 
   **Implementation in header:** [box.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=en#line-30) · [LMX adapter: math.lm2:21939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21939)
@@ -1661,14 +1661,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 | `t`, `point` | `ray_at` computes `point = orig + t × dir`; `t` is the ray parameter. |
 | `d` | Output ray–triangle intersection parameter. With a unit direction, it equals distance. |
 
-- [`math\linear\ray_at`](../../docs/core_catalog/bindings/math.lm2#L21160)
+- [`math.linear\ray_at`](../../docs/core_catalog/bindings/math.lm2#L21160)
 
   point using t by 𝐏(𝑡)=𝐀+𝑡𝐛
 
   **Call shape [`glm_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21160):**
 
   ```lm2
-  math\linear\cglm\ray_at(input_orig input_dir input_t input_point)
+  math.linear\cglm\ray_at(input_orig input_dir input_t input_point)
   ```
 
   **Implementation in header:** [ray.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fray.h&lang=en#line-168) · [LMX adapter: math.lm2:21142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21142)
@@ -1681,7 +1681,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21519)
+- [`math.linear\ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21519)
 
   Möller–Trumbore ray-triangle intersection algorithm
 
@@ -1690,7 +1690,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
   **Call shape [`glm_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21519):**
 
   ```lm2
-  math\linear\cglm\ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
+  math.linear\cglm\ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   **Implementation in header:** [ray.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fray.h&lang=en#line-42) · [LMX adapter: math.lm2:21506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-21506)
@@ -1703,12 +1703,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21151)
+- [`math.linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21151)
 
   **Call shape [`glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21151):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_at(input_orig input_dir input_t input_point)
+  math.linear\cglm\glmc_ray_at(input_orig input_dir input_t input_point)
   ```
 
   **C implementation:** [ray.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fray.c&lang=en#line-27)
@@ -1721,12 +1721,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21534)
+- [`math.linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21534)
 
   **Call shape [`glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21534):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
+  math.linear\cglm\glmc_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   **C implementation:** [ray.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fray.c&lang=en#line-6)
@@ -1739,7 +1739,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L24033)
+- [`math.linear\glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L24033)
 
   Möller–Trumbore ray-triangle intersection algorithm
 
@@ -1748,7 +1748,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
   **Call shape [`glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L24033):**
 
   ```lm2
-  math\linear\cglm\glms_ray_(input_arg1)
+  math.linear\cglm\glms_ray_(input_arg1)
   ```
 
   <a id="worked-capi_a7e6b3d48f352a9b"></a>
@@ -1758,7 +1758,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   ```lm2
   matches :int 0
-  flag :native_bool math\linear\cglm\glms_ray_(inputTriangle1)
+  flag :native_bool math.linear\cglm\glms_ray_(inputTriangle1)
   if: flag
       matches += 1
   ```
@@ -1775,12 +1775,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22389)
+- [`math.linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22389)
 
   **Call shape [`glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22389):**
 
   ```lm2
-  math\linear\cglm\glms_ray_at(input_orig input_dir input_t)
+  math.linear\cglm\glms_ray_at(input_orig input_dir input_t)
   ```
 
   **Implementation in header:** [ray.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fray.h&lang=en#line-80) · [LMX adapter: math.lm2:22381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22381)
@@ -1793,12 +1793,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22430)
+- [`math.linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22430)
 
   **Call shape [`glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22430):**
 
   ```lm2
-  math\linear\cglm\glms_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
+  math.linear\cglm\glms_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   **Implementation in header:** [ray.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fray.h&lang=en#line-31) · [LMX adapter: math.lm2:22413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22413)
@@ -1821,7 +1821,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 | `t1`, `t2` | Output parameters for the nearer and farther ray–sphere intersections. |
 | `m`, `dest` | Transformation matrix and destination for the resulting sphere. |
 
-- [`math\linear\ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21574)
+- [`math.linear\ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21574)
 
   ray sphere intersection
 
@@ -1830,7 +1830,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
   **Call shape [`glm_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21574):**
 
   ```lm2
-  math\linear\cglm\ray_sphere(input_origin input_dir input_s input_t1 input_t2)
+  math.linear\cglm\ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   <details>
@@ -1857,14 +1857,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27643)
+- [`math.linear\sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27643)
 
   merges two spheres and creates a new one
 
   **Call shape [`glm_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27643):**
 
   ```lm2
-  math\linear\cglm\sphere_merge(input_s1 input_s2 input_dest)
+  math.linear\cglm\sphere_merge(input_s1 input_s2 input_dest)
   ```
 
   <details>
@@ -1885,14 +1885,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22872)
+- [`math.linear\sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22872)
 
   check if sphere intersects with point
 
   **Call shape [`glm_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22872):**
 
   ```lm2
-  math\linear\cglm\sphere_point(input_s input_point)
+  math.linear\cglm\sphere_point(input_s input_point)
   ```
 
   **Implementation in header:** [sphere.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fsphere.h&lang=en#line-93) · [LMX adapter: math.lm2:22864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22864)
@@ -1905,7 +1905,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27680)
+- [`math.linear\sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27680)
 
   helper for getting sphere radius
 
@@ -1914,7 +1914,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
   **Call shape [`glm_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27680):**
 
   ```lm2
-  math\linear\cglm\sphere_radii(input_s)
+  math.linear\cglm\sphere_radii(input_s)
   ```
 
   **Implementation in header:** [sphere.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fsphere.h&lang=en#line-30) · [LMX adapter: math.lm2:27668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27668)
@@ -1927,14 +1927,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27654)
+- [`math.linear\sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27654)
 
   check if two sphere intersects
 
   **Call shape [`glm_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27654):**
 
   ```lm2
-  math\linear\cglm\sphere_sphere(input_s1 input_s2)
+  math.linear\cglm\sphere_sphere(input_s1 input_s2)
   ```
 
   **Implementation in header:** [sphere.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fsphere.h&lang=en#line-81) · [LMX adapter: math.lm2:27647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27647)
@@ -1947,14 +1947,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22848)
+- [`math.linear\sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22848)
 
   apply transform to sphere, it is just wrapper for glm_mat4_mulv3
 
   **Call shape [`glm_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22848):**
 
   ```lm2
-  math\linear\cglm\sphere_transform(input_s input_m input_dest)
+  math.linear\cglm\sphere_transform(input_s input_m input_dest)
   ```
 
   **Implementation in header:** [sphere.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fsphere.h&lang=en#line-43) · [LMX adapter: math.lm2:22832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22832)
@@ -1967,12 +1967,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21589)
+- [`math.linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21589)
 
   **Call shape [`glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21589):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
+  math.linear\cglm\glmc_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   **C implementation:** [ray.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fray.c&lang=en#line-17)
@@ -1985,12 +1985,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27635)
+- [`math.linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27635)
 
   **Call shape [`glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27635):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_merge(input_s1 input_s2 input_dest)
+  math.linear\cglm\glmc_sphere_merge(input_s1 input_s2 input_dest)
   ```
 
   **C implementation:** [sphere.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fsphere.c&lang=en#line-25)
@@ -2003,12 +2003,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22883)
+- [`math.linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22883)
 
   **Call shape [`glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22883):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_point(input_s input_point)
+  math.linear\cglm\glmc_sphere_point(input_s input_point)
   ```
 
   <a id="worked-capi_5be135cb6187089f"></a>
@@ -2018,7 +2018,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   ```lm2
   matches :int 0
-  flag :native_bool math\linear\cglm\glmc_sphere_point(s point)
+  flag :native_bool math.linear\cglm\glmc_sphere_point(s point)
   if: flag
       matches += 1
   ```
@@ -2035,12 +2035,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27673)
+- [`math.linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27673)
 
   **Call shape [`glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27673):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_radii(input_s)
+  math.linear\cglm\glmc_sphere_radii(input_s)
   ```
 
   **C implementation:** [sphere.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fsphere.c&lang=en#line-13)
@@ -2053,12 +2053,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27664)
+- [`math.linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27664)
 
   **Call shape [`glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27664):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_sphere(input_s1 input_s2)
+  math.linear\cglm\glmc_sphere_sphere(input_s1 input_s2)
   ```
 
   **C implementation:** [sphere.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fsphere.c&lang=en#line-31)
@@ -2071,12 +2071,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22840)
+- [`math.linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22840)
 
   **Call shape [`glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22840):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_transform(input_s input_m input_dest)
+  math.linear\cglm\glmc_sphere_transform(input_s input_m input_dest)
   ```
 
   **C implementation:** [sphere.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fsphere.c&lang=en#line-19)
@@ -2089,12 +2089,12 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22451)
+- [`math.linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22451)
 
   **Call shape [`glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22451):**
 
   ```lm2
-  math\linear\cglm\glms_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
+  math.linear\cglm\glms_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   **Implementation in header:** [ray.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fray.h&lang=en#line-62) · [LMX adapter: math.lm2:22435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22435)
@@ -2107,14 +2107,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28248)
+- [`math.linear\glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28248)
 
   merges two spheres and creates a new one
 
   **Call shape [`glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28248):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_merge(input_s1 input_s2)
+  math.linear\cglm\glms_sphere_merge(input_s1 input_s2)
   ```
 
   <details>
@@ -2135,14 +2135,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23281)
+- [`math.linear\glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23281)
 
   check if sphere intersects with point
 
   **Call shape [`glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23281):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_point(input_s input_point)
+  math.linear\cglm\glms_sphere_point(input_s input_point)
   ```
 
   **Implementation in header:** [sphere.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fsphere.h&lang=en#line-89) · [LMX adapter: math.lm2:23273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23273)
@@ -2155,7 +2155,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28270)
+- [`math.linear\glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28270)
 
   helper for getting sphere radius
 
@@ -2164,7 +2164,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
   **Call shape [`glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28270):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_radii(input_s)
+  math.linear\cglm\glms_sphere_radii(input_s)
   ```
 
   **Implementation in header:** [sphere.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fsphere.h&lang=en#line-32) · [LMX adapter: math.lm2:28263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28263)
@@ -2177,14 +2177,14 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28259)
+- [`math.linear\glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28259)
 
   check if two sphere intersects
 
   **Call shape [`glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28259):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_sphere(input_s1 input_s2)
+  math.linear\cglm\glms_sphere_sphere(input_s1 input_s2)
   ```
 
   **Implementation in header:** [sphere.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fsphere.h&lang=en#line-77) · [LMX adapter: math.lm2:28252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-28252)
@@ -2197,7 +2197,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23254)
+- [`math.linear\glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23254)
 
   apply transform to sphere, it is just wrapper for glm_mat4_mulv3
 
@@ -2206,7 +2206,7 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
   **Call shape [`glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23254):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_transform(input_s input_m)
+  math.linear\cglm\glms_sphere_transform(input_s input_m)
   ```
 
   **Implementation in header:** [sphere.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fsphere.h&lang=en#line-45) · [LMX adapter: math.lm2:23245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-23245)

@@ -33,8 +33,8 @@ C99Help_graphics_lodepng:
     ---
     Fixture:
         entry :[]char "capi_40c443e47b01356f"
-        adapter :[]char "image\\lodepng_get_bpp"
-        call :[]char "image\\lodepng_get_bpp"
+        adapter :[]char "image.lodepng_get_bpp"
+        call :[]char "image.lodepng_get_bpp"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "info"
@@ -42,10 +42,10 @@ C99Help_graphics_lodepng:
     ---
     Examples:
         usage:
-            const: info :@image\lodepng\LodePNGColorMode
+            const: info :@image.lodepng\LodePNGColorMode
             return: uint
             run:
-                return: image\lodepng_get_bpp(info)
+                return: image.lodepng_get_bpp(info)
     ---
     Tests:
         file :[]char "graphics_lodepng.help.lm2"
@@ -55,10 +55,10 @@ C99Help_graphics_lodepng:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Eight-bit RGBA has 32 bits per pixel."
         behavior:
-            const: info :@image\lodepng\LodePNGColorMode
+            const: info :@image.lodepng\LodePNGColorMode
             return: int
             check:
-                const: input00_00 :@image\lodepng\LodePNGColorMode info
+                const: input00_00 :@image.lodepng\LodePNGColorMode info
                 actual00 :uint C99Help_graphics_lodepng\Examples\usage\run(input00_00)
                 if: actual00 != (32)
                     return: 0

@@ -1,0 +1,21 @@
+{
+  "format": "lmx.package-notation-evidence.v1",
+  "base_commit": "886b99ea1338345209dc5ad2df144b2599fab2a7",
+  "scope": "Reviewed GROUPED_ADAPTERS package-boundary spellings and package import example/prose only. Old evidence hash must equal the unchanged HEAD file. No C/native source or execution evidence was renewed.",
+  "sources": {
+    "docs/core_catalog/GROUPED_ADAPTERS.ru.md": {
+      "before_sha256": "3ce377727af41ddbaf22446d28f304b3f7eb8185f2adf3bb082932f7840b3687",
+      "after_sha256": "bcc1407643be2aeb3d87f0f35c1de362d145c165ce170fffcee8535ccba885d3",
+      "updated_references": [
+        "/topics/176/evidence/5"
+      ]
+    },
+    "docs/core_catalog/GROUPED_ADAPTERS.en.md": {
+      "before_sha256": "c985fa9e36da260f3d9d1d88392e387a8850577185f8ccf6d0f72f4feb687f28",
+      "after_sha256": "35be7804a61caa741b7aab70bb152eff2e612b83c2f981c059fe381bb1ffea97",
+      "updated_references": []
+    }
+  },
+  "runtime": "NOT_RUN",
+  "native": "NOT_RUN"
+}

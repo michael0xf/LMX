@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/embeddings_static_embeddings.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ml\embedding](../bindings/ml.lm2#L212).
+Адаптеры: [ml.embedding](../bindings/ml.lm2#L212).
 
 Версия: `1.0.0-lmx`.
 Записей: **2**; кандидатов вызова: **2**; scalar prototypes: **0**.
 
-Пакеты: `ml\embedding`.
+Пакеты: `ml.embedding`.
 CMake: `LMX::static_embeddings`.
 
 | Категория | Записи |

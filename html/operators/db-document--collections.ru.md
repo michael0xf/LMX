@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `db\document`.
+Группа: `db.document`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -28,12 +28,12 @@
 | `opts`, `options`, `read_prefs` | Опции выполнения и правила чтения/подтверждения записи. Передают готовый документ опций или подготовленный объект read/write concern нужной операции. |
 | `index_name`, `new_db`, `new_name`, `drop_target_before_rename`, `models`, `n_models` | Имя индекса, новые база/имя коллекции или массив моделей индексов с их числом. Флаг rename задаёт обработку существующей целевой коллекции. |
 
-- [`db\document\mongoc_collection_copy`](../../docs/core_catalog/bindings/db.lm2#L10998)
+- [`db.document\mongoc_collection_copy`](../../docs/core_catalog/bindings/db.lm2#L10998)
 
   **Форма вызова [`mongoc_collection_copy`](../../docs/core_catalog/bindings/db.lm2#L10998):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_copy(input_collection)
+  db.document\mongo_c_driver\mongoc_collection_copy(input_collection)
   ```
 
   **Реализация C:** [mongoc-collection.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-266)
@@ -46,12 +46,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5983)
+- [`db.document\mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5983)
 
   **Форма вызова [`mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5983):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_create_indexes_with_opts(input_collection input_models input_n_models input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_create_indexes_with_opts(input_collection input_models input_n_models input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:2563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2563)
@@ -64,7 +64,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_destroy`](../../docs/core_catalog/bindings/db.lm2#L11020)
+- [`db.document\mongoc_collection_destroy`](../../docs/core_catalog/bindings/db.lm2#L11020)
 
   **Фрагмент исходного примера:**
 
@@ -88,7 +88,7 @@
   **Форма вызова [`mongoc_collection_destroy`](../../docs/core_catalog/bindings/db.lm2#L11020):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_destroy(input_collection)
+  db.document\mongo_c_driver\mongoc_collection_destroy(input_collection)
   ```
 
   **Реализация C:** [mongoc-collection.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-214)
@@ -101,12 +101,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L5525)
+- [`db.document\mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L5525)
 
   **Форма вызова [`mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L5525):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_drop(input_collection input_error)
+  db.document\mongo_c_driver\mongoc_collection_drop(input_collection input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-688)
@@ -119,12 +119,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L5402)
+- [`db.document\mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L5402)
 
   **Форма вызова [`mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L5402):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_drop_index(input_collection input_index_name input_error)
+  db.document\mongo_c_driver\mongoc_collection_drop_index(input_collection input_index_name input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-858)
@@ -137,12 +137,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5421)
+- [`db.document\mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5421)
 
   **Форма вызова [`mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5421):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_drop_index_with_opts(input_collection input_index_name input_opts input_error)
+  db.document\mongo_c_driver\mongoc_collection_drop_index_with_opts(input_collection input_index_name input_opts input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-867)
@@ -155,12 +155,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5569)
+- [`db.document\mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5569)
 
   **Форма вызова [`mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5569):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_drop_with_opts(input_collection input_opts input_error)
+  db.document\mongo_c_driver\mongoc_collection_drop_with_opts(input_collection input_opts input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-786)
@@ -173,12 +173,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5552)
+- [`db.document\mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5552)
 
   **Форма вызова [`mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5552):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_find_indexes_with_opts(input_collection input_opts)
+  db.document\mongo_c_driver\mongoc_collection_find_indexes_with_opts(input_collection input_opts)
   ```
 
   **Реализация C:** [mongoc-collection.c:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1093)
@@ -191,7 +191,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_get_name`](../../docs/core_catalog/bindings/db.lm2#L11011)
+- [`db.document\mongoc_collection_get_name`](../../docs/core_catalog/bindings/db.lm2#L11011)
 
   --------------------------------------------------------------------------
 
@@ -205,7 +205,7 @@
   **Форма вызова [`mongoc_collection_get_name`](../../docs/core_catalog/bindings/db.lm2#L11011):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_get_name(input_collection)
+  db.document\mongo_c_driver\mongoc_collection_get_name(input_collection)
   ```
 
   <details>
@@ -227,7 +227,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9621)
+- [`db.document\mongoc_collection_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9621)
 
   --------------------------------------------------------------------------
 
@@ -241,7 +241,7 @@
   **Форма вызова [`mongoc_collection_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9621):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
+  db.document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
   ```
 
   <details>
@@ -263,7 +263,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9634)
+- [`db.document\mongoc_collection_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9634)
 
   --------------------------------------------------------------------------
 
@@ -277,7 +277,7 @@
   **Форма вызова [`mongoc_collection_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9634):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
+  db.document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
   ```
 
   <details>
@@ -299,7 +299,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9647)
+- [`db.document\mongoc_collection_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9647)
 
   --------------------------------------------------------------------------
 
@@ -313,7 +313,7 @@
   **Форма вызова [`mongoc_collection_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9647):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
+  db.document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
   ```
 
   <details>
@@ -335,7 +335,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_rename`](../../docs/core_catalog/bindings/db.lm2#L5386)
+- [`db.document\mongoc_collection_rename`](../../docs/core_catalog/bindings/db.lm2#L5386)
 
   --------------------------------------------------------------------------
 
@@ -346,7 +346,7 @@
   **Форма вызова [`mongoc_collection_rename`](../../docs/core_catalog/bindings/db.lm2#L5386):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
+  db.document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
   ```
 
   <details>
@@ -378,12 +378,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5365)
+- [`db.document\mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5365)
 
   **Форма вызова [`mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5365):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_rename_with_opts(input_collection input_new_db input_new_name input_drop_target_before_rename input_opts input_error)
+  db.document\mongo_c_driver\mongoc_collection_rename_with_opts(input_collection input_new_db input_new_name input_drop_target_before_rename input_opts input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2112)
@@ -396,12 +396,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L6312)
+- [`db.document\mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L6312)
 
   **Форма вызова [`mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L6312):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_aggregate(input_db input_pipeline input_opts input_read_prefs)
+  db.document\mongo_c_driver\mongoc_database_aggregate(input_db input_pipeline input_opts input_read_prefs)
   ```
 
   **Реализация C:** [mongoc-database.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-134)
@@ -414,12 +414,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L6200)
+- [`db.document\mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L6200)
 
   **Форма вызова [`mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L6200):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_create_collection(input_database input_name input_options input_error)
+  db.document\mongo_c_driver\mongoc_database_create_collection(input_database input_name input_options input_error)
   ```
 
   **Реализация C:** [mongoc-database.c:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-1173)
@@ -432,12 +432,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6238)
+- [`db.document\mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6238)
 
   **Форма вызова [`mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6238):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_find_collections_with_opts(input_database input_opts)
+  db.document\mongo_c_driver\mongoc_database_find_collections_with_opts(input_database input_opts)
   ```
 
   **Реализация C:** [mongoc-database.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-680)
@@ -450,12 +450,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L6126)
+- [`db.document\mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L6126)
 
   **Форма вызова [`mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L6126):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_collection(input_database input_name)
+  db.document\mongo_c_driver\mongoc_database_get_collection(input_database input_name)
   ```
 
   **Реализация C:** [mongoc-database.c:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-1214)
@@ -468,12 +468,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6271)
+- [`db.document\mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6271)
 
   **Форма вызова [`mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6271):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_collection_names_with_opts(input_database input_opts input_error)
+  db.document\mongo_c_driver\mongoc_database_get_collection_names_with_opts(input_database input_opts input_error)
   ```
 
   **Реализация C:** [mongoc-database.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-703)
@@ -486,7 +486,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_database_has_collection`](../../docs/core_catalog/bindings/db.lm2#L6166)
+- [`db.document\mongoc_database_has_collection`](../../docs/core_catalog/bindings/db.lm2#L6166)
 
   mongoc_database_has_collection:
 
@@ -495,7 +495,7 @@
   **Форма вызова [`mongoc_database_has_collection`](../../docs/core_catalog/bindings/db.lm2#L6166):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_has_collection(input_database input_name input_error)
+  db.document\mongo_c_driver\mongoc_database_has_collection(input_database input_name input_error)
   ```
 
   <a id="worked-capi_1e8a8612928f6ae1"></a>
@@ -505,7 +505,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
+  flag :native_bool db.document\mongo_c_driver\mongoc_database_has_collection(database name givenError)
   if: flag
       matches += 1
   ```
@@ -531,12 +531,12 @@
 | `pipeline`, `filter`, `command` | BSON-описание команды, pipeline, условия выбора или новых данных. Для нескольких документов n_documents задаёт число элементов массива. |
 | `opts`, `read_prefs`, `flags` | Опции выполнения и правила чтения/подтверждения записи. Передают готовый документ опций или подготовленный объект read/write concern нужной операции. |
 
-- [`db\document\mongoc_collection_aggregate`](../../docs/core_catalog/bindings/db.lm2#L5464)
+- [`db.document\mongoc_collection_aggregate`](../../docs/core_catalog/bindings/db.lm2#L5464)
 
   **Форма вызова [`mongoc_collection_aggregate`](../../docs/core_catalog/bindings/db.lm2#L5464):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_aggregate(input_collection input_flags input_pipeline input_opts input_read_prefs)
+  db.document\mongo_c_driver\mongoc_collection_aggregate(input_collection input_flags input_pipeline input_opts input_read_prefs)
   ```
 
   **Реализация C:** [mongoc-collection.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-282)
@@ -549,12 +549,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L5767)
+- [`db.document\mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L5767)
 
   **Форма вызова [`mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L5767):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_count_documents(input_coll input_filter input_opts input_read_prefs input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_count_documents(input_coll input_filter input_opts input_read_prefs input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-600)
@@ -567,7 +567,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5786)
+- [`db.document\mongoc_collection_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5786)
 
   --------------------------------------------------------------------------
 
@@ -603,7 +603,7 @@
   **Форма вызова [`mongoc_collection_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5786):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_find_with_opts(input_collection input_filter input_opts input_read_prefs)
+  db.document\mongo_c_driver\mongoc_collection_find_with_opts(input_collection input_filter input_opts input_read_prefs)
   ```
 
   <a id="worked-capi_bdd1c714b8d57024"></a>
@@ -612,7 +612,7 @@
   Сохраним адрес, возвращённый `mongoc_collection_find_with_opts`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@db\document\mongo_c_driver\mongoc_cursor_t db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
+  address :@db.document\mongo_c_driver\mongoc_cursor_t db.document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter opts read_prefs)
   hasAddress :int (address != 0)
   ```
 
@@ -640,12 +640,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5854)
+- [`db.document\mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5854)
 
   **Форма вызова [`mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5854):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_read_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_read_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-348)
@@ -658,12 +658,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L1844)
+- [`db.document\mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L1844)
 
   **Форма вызова [`mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L1844):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_watch(input_coll input_pipeline input_opts)
+  db.document\mongo_c_driver\mongoc_collection_watch(input_coll input_pipeline input_opts)
   ```
 
   **Реализация C:** [mongoc-collection.c:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2529)
@@ -685,12 +685,12 @@
 | `selector`, `command`, `update`, `document`, `documents`, `n_documents`, `replacement`, `keys` | BSON-описание команды, pipeline, условия выбора или новых данных. Для нескольких документов n_documents задаёт число элементов массива. |
 | `opts`, `read_prefs`, `write_concern`, `flags`, `read_concern` | Опции выполнения и правила чтения/подтверждения записи. Передают готовый документ опций или подготовленный объект read/write concern нужной операции. |
 
-- [`db\document\mongoc_collection_command_simple`](../../docs/core_catalog/bindings/db.lm2#L5914)
+- [`db.document\mongoc_collection_command_simple`](../../docs/core_catalog/bindings/db.lm2#L5914)
 
   **Форма вызова [`mongoc_collection_command_simple`](../../docs/core_catalog/bindings/db.lm2#L5914):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_command_simple(input_collection input_command input_read_prefs input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_command_simple(input_collection input_command input_read_prefs input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-450)
@@ -703,12 +703,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5838)
+- [`db.document\mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5838)
 
   **Форма вызова [`mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5838):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-419)
@@ -721,12 +721,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L5632)
+- [`db.document\mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L5632)
 
   **Форма вызова [`mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L5632):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_delete_many(input_collection input_selector input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_delete_many(input_collection input_selector input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:1857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1857)
@@ -739,12 +739,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L5646)
+- [`db.document\mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L5646)
 
   **Форма вызова [`mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L5646):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_delete_one(input_collection input_selector input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_delete_one(input_collection input_selector input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:1831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1831)
@@ -757,12 +757,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L5892)
+- [`db.document\mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L5892)
 
   **Форма вызова [`mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L5892):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_estimated_document_count(input_coll input_opts input_read_prefs input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_estimated_document_count(input_coll input_opts input_read_prefs input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-484)
@@ -775,12 +775,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L5443)
+- [`db.document\mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L5443)
 
   **Форма вызова [`mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L5443):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_insert(input_collection input_flags input_document input_write_concern input_error)
+  db.document\mongo_c_driver\mongoc_collection_insert(input_collection input_flags input_document input_write_concern input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1129)
@@ -793,7 +793,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_insert_many`](../../docs/core_catalog/bindings/db.lm2#L6007)
+- [`db.document\mongoc_collection_insert_many`](../../docs/core_catalog/bindings/db.lm2#L6007)
 
   --------------------------------------------------------------------------
 
@@ -806,7 +806,7 @@
   **Форма вызова [`mongoc_collection_insert_many`](../../docs/core_catalog/bindings/db.lm2#L6007):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_documents input_n_documents input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_documents input_n_documents input_opts input_reply input_error)
   ```
 
   <details>
@@ -830,7 +830,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_insert_one`](../../docs/core_catalog/bindings/db.lm2#L5611)
+- [`db.document\mongoc_collection_insert_one`](../../docs/core_catalog/bindings/db.lm2#L5611)
 
   --------------------------------------------------------------------------
 
@@ -863,7 +863,7 @@
   **Форма вызова [`mongoc_collection_insert_one`](../../docs/core_catalog/bindings/db.lm2#L5611):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_insert_one(input_collection input_document input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_insert_one(input_collection input_document input_opts input_reply input_error)
   ```
 
   <a id="worked-capi_53b6480514cd2f3c"></a>
@@ -873,7 +873,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
+  flag :native_bool db.document\mongo_c_driver\mongoc_collection_insert_one(collection document opts reply givenError)
   if: flag
       matches += 1
   ```
@@ -901,12 +901,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L8493)
+- [`db.document\mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L8493)
 
   **Форма вызова [`mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L8493):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_keys_to_index_string(input_keys)
+  db.document\mongo_c_driver\mongoc_collection_keys_to_index_string(input_keys)
   ```
 
   **Реализация C:** [mongoc-collection.c:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-901)
@@ -919,12 +919,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5869)
+- [`db.document\mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5869)
 
   **Форма вызова [`mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5869):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_read_write_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_read_write_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-394)
@@ -937,12 +937,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L5487)
+- [`db.document\mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L5487)
 
   **Форма вызова [`mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L5487):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_remove(input_collection input_flags input_selector input_write_concern input_error)
+  db.document\mongo_c_driver\mongoc_collection_remove(input_collection input_flags input_selector input_write_concern input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1700)
@@ -955,12 +955,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L5670)
+- [`db.document\mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L5670)
 
   **Форма вызова [`mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L5670):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_replace_one(input_collection input_selector input_replacement input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_replace_one(input_collection input_selector input_replacement input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1654)
@@ -973,7 +973,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5929)
+- [`db.document\mongoc_collection_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5929)
 
   --------------------------------------------------------------------------
 
@@ -987,7 +987,7 @@
   **Форма вызова [`mongoc_collection_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5929):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection input_read_concern)
+  db.document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection input_read_concern)
   ```
 
   <details>
@@ -1009,7 +1009,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5944)
+- [`db.document\mongoc_collection_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5944)
 
   --------------------------------------------------------------------------
 
@@ -1023,7 +1023,7 @@
   **Форма вызова [`mongoc_collection_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5944):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection input_read_prefs)
+  db.document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection input_read_prefs)
   ```
 
   <details>
@@ -1045,7 +1045,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5959)
+- [`db.document\mongoc_collection_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5959)
 
   --------------------------------------------------------------------------
 
@@ -1059,7 +1059,7 @@
   **Форма вызова [`mongoc_collection_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5959):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection input_write_concern)
+  db.document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection input_write_concern)
   ```
 
   <details>
@@ -1081,12 +1081,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L5511)
+- [`db.document\mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L5511)
 
   **Форма вызова [`mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L5511):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_update(input_collection input_flags input_selector input_update input_write_concern input_error)
+  db.document\mongo_c_driver\mongoc_collection_update(input_collection input_flags input_selector input_update input_write_concern input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1346)
@@ -1099,12 +1099,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L5693)
+- [`db.document\mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L5693)
 
   **Форма вызова [`mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L5693):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_update_many(input_collection input_selector input_update input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_update_many(input_collection input_selector input_update input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:1609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1609)
@@ -1117,12 +1117,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L5709)
+- [`db.document\mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L5709)
 
   **Форма вызова [`mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L5709):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_update_one(input_collection input_selector input_update input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_update_one(input_collection input_selector input_update input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:1564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1564)
@@ -1135,12 +1135,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5591)
+- [`db.document\mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5591)
 
   **Форма вызова [`mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5591):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_write_command_with_opts(input_collection input_command input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_collection_write_command_with_opts(input_collection input_command input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-collection.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-373)
@@ -1163,14 +1163,14 @@
 | `opts`, `flags` | Опции выполнения и правила чтения/подтверждения записи. Передают готовый документ опций или подготовленный объект read/write concern нужной операции. |
 | `full_collection_name`, `ns`, `model`, `number_to_return`, `number_to_skip` | Полное имя коллекции в протоколе и модель команды; number_to_skip/return задают смещение и размер запрошенной порции. |
 
-- [`db\document\mcd_nsinfo_append`](../../docs/core_catalog/bindings/db.lm2#L2346)
+- [`db.document\mcd_nsinfo_append`](../../docs/core_catalog/bindings/db.lm2#L2346)
 
   `mcd_nsinfo_append` добавляет `ns`. Ответственность за предотвращение вставки дубликатов лежит на вызывающем абоненте. namespace присваиваются index в порядке вставки, начиная с 0. Возвращает результирующий неотрицательный index в случае успеха. Возвращает -1 в случае ошибки.
 
   **Форма вызова [`mcd_nsinfo_append`](../../docs/core_catalog/bindings/db.lm2#L2346):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
+  db.document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
   ```
 
   **Реализация C:** [mcd-nsinfo.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=ru#line-67)
@@ -1183,14 +1183,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_nsinfo_as_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L8506)
+- [`db.document\mcd_nsinfo_as_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L8506)
 
   `mcd_nsinfo_as_document_sequence` возвращает последовательность документов. Полезно для создания секции OP_MSG с помощью payloadType=1..
 
   **Форма вызова [`mcd_nsinfo_as_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L8506):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_as_document_sequence(input_self)
+  db.document\mongo_c_driver\mcd_nsinfo_as_document_sequence(input_self)
   ```
 
   **Реализация C:** [mcd-nsinfo.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=ru#line-136)
@@ -1203,12 +1203,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L10632)
+- [`db.document\mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L10632)
 
   **Форма вызова [`mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L10632):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_destroy(input_self)
+  db.document\mongo_c_driver\mcd_nsinfo_destroy(input_self)
   ```
 
   **Реализация C:** [mcd-nsinfo.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=ru#line-47)
@@ -1221,14 +1221,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_nsinfo_find`](../../docs/core_catalog/bindings/db.lm2#L1566)
+- [`db.document\mcd_nsinfo_find`](../../docs/core_catalog/bindings/db.lm2#L1566)
 
   `mcd_nsinfo_find` возвращает неотрицательный index, если он найден. Возвращает -1, если не найден.
 
   **Форма вызова [`mcd_nsinfo_find`](../../docs/core_catalog/bindings/db.lm2#L1566):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
+  db.document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
   ```
 
   **Реализация C:** [mcd-nsinfo.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=ru#line-103)
@@ -1241,14 +1241,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_nsinfo_get_bson_size`](../../docs/core_catalog/bindings/db.lm2#L1198)
+- [`db.document\mcd_nsinfo_get_bson_size`](../../docs/core_catalog/bindings/db.lm2#L1198)
 
   `mcd_nsinfo_get_bson_size` возвращает размер документа BSON { "ns": "<ns>" } Полезно для проверки возможности добавления namespace без превышения ограничения размера.
 
   **Форма вызова [`mcd_nsinfo_get_bson_size`](../../docs/core_catalog/bindings/db.lm2#L1198):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_get_bson_size(input_ns)
+  db.document\mongo_c_driver\mcd_nsinfo_get_bson_size(input_ns)
   ```
 
   **Реализация C:** [mcd-nsinfo.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=ru#line-123)
@@ -1261,12 +1261,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`db\document\mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L8138)
+- [`db.document\mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L8138)
 
   **Форма вызова [`mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L8138):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_new()
+  db.document\mongo_c_driver\mcd_nsinfo_new()
   ```
 
   **Реализация C:** [mcd-nsinfo.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-nsinfo.c&lang=ru#line-39)
@@ -1279,14 +1279,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_delete_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8517)
+- [`db.document\mcd_rpc_op_delete_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8517)
 
   Получите field OP_DELETE fullCollectionName .
 
   **Форма вызова [`mcd_rpc_op_delete_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8517):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
   ```
 
   <details>
@@ -1306,14 +1306,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_delete_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2359)
+- [`db.document\mcd_rpc_op_delete_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2359)
 
   Установите field OP_DELETE fullCollectionName .
 
   **Форма вызова [`mcd_rpc_op_delete_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2359):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc input_full_collection_name)
+  db.document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   <details>
@@ -1333,14 +1333,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_get_more_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8523)
+- [`db.document\mcd_rpc_op_get_more_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8523)
 
   Получите field OP_GET_MORE fullCollectionName .
 
   **Форма вызова [`mcd_rpc_op_get_more_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8523):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rpc)
   ```
 
   <details>
@@ -1360,14 +1360,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_get_more_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2366)
+- [`db.document\mcd_rpc_op_get_more_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2366)
 
   Установите field OP_GET_MORE fullCollectionName .
 
   **Форма вызова [`mcd_rpc_op_get_more_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2366):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rpc input_full_collection_name)
+  db.document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   <details>
@@ -1387,14 +1387,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_insert_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8529)
+- [`db.document\mcd_rpc_op_insert_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8529)
 
   Получите field OP_INSERT fullCollectionName .
 
   **Форма вызова [`mcd_rpc_op_insert_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8529):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
   ```
 
   <details>
@@ -1414,14 +1414,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_insert_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2373)
+- [`db.document\mcd_rpc_op_insert_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2373)
 
   Установите field OP_INSERT fullCollectionName .
 
   **Форма вызова [`mcd_rpc_op_insert_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2373):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc input_full_collection_name)
+  db.document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   <details>
@@ -1441,14 +1441,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_query_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8683)
+- [`db.document\mcd_rpc_op_query_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8683)
 
   Получите field flag OP_QUERY.
 
   **Форма вызова [`mcd_rpc_op_query_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8683):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
   ```
 
   <details>
@@ -1468,14 +1468,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_query_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8535)
+- [`db.document\mcd_rpc_op_query_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8535)
 
   Получите field OP_QUERY fullCollectionName .
 
   **Форма вызова [`mcd_rpc_op_query_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8535):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
   ```
 
   <details>
@@ -1495,14 +1495,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_query_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L8689)
+- [`db.document\mcd_rpc_op_query_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L8689)
 
   Получите field OP_QUERY numberToReturn .
 
   **Форма вызова [`mcd_rpc_op_query_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L8689):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
   ```
 
   <details>
@@ -1522,14 +1522,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_query_get_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L8695)
+- [`db.document\mcd_rpc_op_query_get_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L8695)
 
   Получите field OP_QUERY numberToSkip .
 
   **Форма вызова [`mcd_rpc_op_query_get_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L8695):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(input_rpc)
   ```
 
   <a id="worked-capi_39d3eb84ff82a0b4"></a>
@@ -1538,7 +1538,7 @@
   Сравним результат `mcd_rpc_op_query_get_number_to_skip` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :int32_t db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc)
+  measured :int32_t db.document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1561,14 +1561,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_query_get_query`](../../docs/core_catalog/bindings/db.lm2#L8589)
+- [`db.document\mcd_rpc_op_query_get_query`](../../docs/core_catalog/bindings/db.lm2#L8589)
 
   Получите field запроса OP_QUERY.
 
   **Форма вызова [`mcd_rpc_op_query_get_query`](../../docs/core_catalog/bindings/db.lm2#L8589):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
   ```
 
   <details>
@@ -1588,14 +1588,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_query_get_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L8595)
+- [`db.document\mcd_rpc_op_query_get_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L8595)
 
   Получите field OP_QUERY returnFieldsSelector .
 
   **Форма вызова [`mcd_rpc_op_query_get_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L8595):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc)
   ```
 
   <details>
@@ -1617,14 +1617,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_query_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2540)
+- [`db.document\mcd_rpc_op_query_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2540)
 
   Установите field flag OP_QUERY.
 
   **Форма вызова [`mcd_rpc_op_query_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2540):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
+  db.document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
   ```
 
   <details>
@@ -1644,14 +1644,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_query_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2380)
+- [`db.document\mcd_rpc_op_query_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2380)
 
   Установите field OP_QUERY fullCollectionName .
 
   **Форма вызова [`mcd_rpc_op_query_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2380):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc input_full_collection_name)
+  db.document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   <details>
@@ -1671,14 +1671,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_query_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L2590)
+- [`db.document\mcd_rpc_op_query_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L2590)
 
   Установите field OP_QUERY numberToReturn .
 
   **Форма вызова [`mcd_rpc_op_query_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L2590):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input_number_to_return)
+  db.document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input_number_to_return)
   ```
 
   <details>
@@ -1698,14 +1698,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_query_set_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L2602)
+- [`db.document\mcd_rpc_op_query_set_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L2602)
 
   Установите field OP_QUERY numberToSkip .
 
   **Форма вызова [`mcd_rpc_op_query_set_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L2602):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_number_to_skip)
+  db.document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_number_to_skip)
   ```
 
   <details>
@@ -1725,14 +1725,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_query_set_query`](../../docs/core_catalog/bindings/db.lm2#L2416)
+- [`db.document\mcd_rpc_op_query_set_query`](../../docs/core_catalog/bindings/db.lm2#L2416)
 
   Установите field запроса OP_QUERY.
 
   **Форма вызова [`mcd_rpc_op_query_set_query`](../../docs/core_catalog/bindings/db.lm2#L2416):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
+  db.document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
   ```
 
   <details>
@@ -1752,14 +1752,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_query_set_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L2428)
+- [`db.document\mcd_rpc_op_query_set_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L2428)
 
   Установите field OP_QUERY returnFieldsSelector .
 
   **Форма вызова [`mcd_rpc_op_query_set_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L2428):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc input_return_fields_selector)
+  db.document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc input_return_fields_selector)
   ```
 
   <details>
@@ -1781,14 +1781,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_update_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8541)
+- [`db.document\mcd_rpc_op_update_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8541)
 
   Получите field OP_UPDATE fullCollectionName .
 
   **Форма вызова [`mcd_rpc_op_update_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8541):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
+  db.document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
   ```
 
   <details>
@@ -1808,14 +1808,14 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mcd_rpc_op_update_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2387)
+- [`db.document\mcd_rpc_op_update_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2387)
 
   Установите field OP_UPDATE fullCollectionName .
 
   **Форма вызова [`mcd_rpc_op_update_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2387):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc input_full_collection_name)
+  db.document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   <details>
@@ -1835,7 +1835,7 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_get_collection`](../../docs/core_catalog/bindings/db.lm2#L4868)
+- [`db.document\mongoc_client_get_collection`](../../docs/core_catalog/bindings/db.lm2#L4868)
 
   --------------------------------------------------------------------------
 
@@ -1869,7 +1869,7 @@
   **Форма вызова [`mongoc_client_get_collection`](../../docs/core_catalog/bindings/db.lm2#L4868):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_collection(input_client input_db input_collection)
+  db.document\mongo_c_driver\mongoc_client_get_collection(input_client input_db input_collection)
   ```
 
   <details>
@@ -1899,12 +1899,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L11231)
+- [`db.document\mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L11231)
 
   **Форма вызова [`mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L11231):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_index_model_destroy(input_model)
+  db.document\mongo_c_driver\mongoc_index_model_destroy(input_model)
   ```
 
   **Реализация C:** [mongoc-collection.c:2552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2552)
@@ -1917,12 +1917,12 @@
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L8483)
+- [`db.document\mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L8483)
 
   **Форма вызова [`mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L8483):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_index_model_new(input_keys input_opts)
+  db.document\mongo_c_driver\mongoc_index_model_new(input_keys input_opts)
   ```
 
   **Реализация C:** [mongoc-collection.c:2540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2540)

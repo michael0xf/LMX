@@ -36,8 +36,8 @@ C99Help_kann_kann:
     ---
     Fixture:
         entry :[]char "capi_7ad113e4ebee4519"
-        adapter :[]char "ml\\kad_len"
-        call :[]char "ml\\kad_len"
+        adapter :[]char "ml.kad_len"
+        call :[]char "ml.kad_len"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "p"
@@ -45,10 +45,10 @@ C99Help_kann_kann:
     ---
     Examples:
         usage:
-            const: p :@ml\kann\kad_node_t
+            const: p :@ml.kann\kad_node_t
             return: int
             run:
-                return: ml\kad_len(p)
+                return: ml.kad_len(p)
     ---
     Tests:
         file :[]char "kann_kann.help.lm2"
@@ -58,10 +58,10 @@ C99Help_kann_kann:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Count 6 elements in a node with shape [2,3]."
         behavior:
-            const: p :@ml\kann\kad_node_t
+            const: p :@ml.kann\kad_node_t
             return: int
             check:
-                const: input00_00 :@ml\kann\kad_node_t p
+                const: input00_00 :@ml.kann\kad_node_t p
                 actual00 :int C99Help_kann_kann\Examples\usage\run(input00_00)
                 if: actual00 != (6)
                     return: 0

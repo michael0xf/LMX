@@ -6,7 +6,7 @@ TLS connections — the Mbed TLS library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `net\tls`.
+Group: `net.tls`.
 
 TLS protects an underlying transport connection. Prepare settings and trusted certificates, create a session, perform the handshake and then exchange data. Session reuse allows negotiated parameters to be resumed.
 
@@ -41,12 +41,12 @@ The following methods operate on the selected family’s state and data.
 | `buf`, `buf_len`, `olen` | Context_save writes state into buf of capacity buf_len and reports required/written length through olen; success resets ssl, which no longer represents the saved connection. Context_load reads len bytes from buf. |
 | `prf`, `secret`, `slen`, `label`, `random`, `rlen`, `dstbuf`, `dlen` | PRF reads secret of length slen, label, and random data of length rlen; prf selects the algorithm and dstbuf receives dlen bytes. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L31840)
+- [`net.tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L31840)
 
   **Call shape [`mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L31840):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
+  net.tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
   ```
 
   **C implementation:** [ssl_ciphersuites.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1862)
@@ -59,12 +59,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L31818)
+- [`net.tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L31818)
 
   **Call shape [`mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L31818):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
+  net.tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
   ```
 
   **C implementation:** [ssl_ciphersuites.c:1842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1842)
@@ -77,7 +77,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L32072)
+- [`net.tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L32072)
 
   Set the supported Application Layer Protocols.
 
@@ -86,7 +86,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L32072):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
+  net.tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
   ```
 
   **C implementation:** [ssl_tls.c:2895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2895)
@@ -99,14 +99,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L32653)
+- [`net.tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L32653)
 
   Configure asynchronous private key operation callbacks.
 
   **Call shape [`mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L32653):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
+  net.tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
   ```
 
   <details>
@@ -127,14 +127,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L32512)
+- [`net.tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L32512)
 
   Set the trusted certificate callback.
 
   **Call shape [`mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L32512):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
+  net.tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
   ```
 
   <details>
@@ -194,14 +194,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L32715)
+- [`net.tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L32715)
 
   Set the data required to verify peer certificate
 
   **Call shape [`mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L32715):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
+  net.tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
   ```
 
   <details>
@@ -223,7 +223,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L32736)
+- [`net.tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L32736)
 
   Specify the length of Connection IDs for incoming encrypted DTLS records, as well as the behaviour on unexpected CIDs.
 
@@ -234,7 +234,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L32736):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
+  net.tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
   ```
 
   <details>
@@ -264,14 +264,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L32105)
+- [`net.tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L32105)
 
   Set the list of allowed ciphersuites and the preference order. First in the list has the highest preference.
 
   **Call shape [`mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L32105):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
+  net.tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
   ```
 
   <details>
@@ -320,14 +320,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L32554)
+- [`net.tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L32554)
 
   Set the allowed curves in order of preference.
 
   **Call shape [`mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L32554):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
+  net.tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
   ```
 
   <details>
@@ -385,14 +385,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L32398)
+- [`net.tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L32398)
 
   Set the debug callback
 
   **Call shape [`mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L32398):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
+  net.tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
   ```
 
   <details>
@@ -417,7 +417,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L32150)
+- [`net.tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L32150)
 
   Set the Diffie-Hellman public P and G values from big-endian binary presentations. (Default values: MBEDTLS_DHM_RFC3526_MODP_2048_[PG]_BIN)
 
@@ -426,7 +426,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L32150):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
+  net.tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
   ```
 
   **C implementation:** [ssl_tls.c:2682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2682)
@@ -439,7 +439,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L32611)
+- [`net.tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L32611)
 
   Set the Diffie-Hellman public P and G values, read from existing context (server-side only)
 
@@ -448,7 +448,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L32611):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
+  net.tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
   ```
 
   **C implementation:** [ssl_tls.c:2701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2701)
@@ -461,14 +461,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L32766)
+- [`net.tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L32766)
 
   Set the minimum length for Diffie-Hellman parameters. (Client-side only.) (Default: 1024 bits.)
 
   **Call shape [`mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L32766):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
+  net.tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
   ```
 
   <details>
@@ -488,14 +488,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L32585)
+- [`net.tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L32585)
 
   Set DN hints sent to client in CertificateRequest message
 
   **Call shape [`mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L32585):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
+  net.tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
   ```
 
   <details>
@@ -517,14 +517,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L32056)
+- [`net.tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L32056)
 
   Enable or disable anti-replay protection for DTLS. (DTLS only, no effect on TLS.) Default: enabled.
 
   **Call shape [`mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L32056):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
+  net.tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
   ```
 
   <details>
@@ -549,14 +549,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L32778)
+- [`net.tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L32778)
 
   Set a limit on the number of records with a bad MAC before terminating the connection. (DTLS only, no effect on TLS.) Default: 0 (disabled).
 
   **Call shape [`mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L32778):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
+  net.tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
   ```
 
   <details>
@@ -588,14 +588,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L32669)
+- [`net.tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L32669)
 
   Register callbacks for DTLS cookies (Server only. DTLS only.)
 
   **Call shape [`mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L32669):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
+  net.tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
   ```
 
   <details>
@@ -632,7 +632,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L32572)
+- [`net.tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L32572)
 
   Set the supported DTLS-SRTP protection profiles.
 
@@ -643,7 +643,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L32572):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
+  net.tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
   ```
 
   **C implementation:** [ssl_tls.c:2952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2952)
@@ -656,14 +656,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L32245)
+- [`net.tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L32245)
 
   Set the early data mode Default: disabled on server and client
 
   **Call shape [`mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L32245):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
+  net.tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
   ```
 
   **C implementation:** [ssl_tls.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1814)
@@ -676,14 +676,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L32256)
+- [`net.tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L32256)
 
   Set the current endpoint type
 
   **Call shape [`mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L32256):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
+  net.tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
   ```
 
   <details>
@@ -703,14 +703,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32034)
+- [`net.tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32034)
 
   Enable or disable Extended Master Secret negotiation. (Default: MBEDTLS_SSL_EXTENDED_MS_ENABLED)
 
   **Call shape [`mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32034):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
+  net.tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
   ```
 
   <details>
@@ -732,14 +732,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L32183)
+- [`net.tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L32183)
 
   Set the allowed groups in order of preference.
 
   **Call shape [`mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L32183):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
+  net.tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
   ```
 
   <details>
@@ -788,7 +788,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L32754)
+- [`net.tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L32754)
 
   Set the maximum fragment length to emit and/or negotiate. (Typical: the smaller of #MBEDTLS_SSL_IN_CONTENT_LEN and #MBEDTLS_SSL_OUT_CONTENT_LEN, usually `2^14` bytes) (Server: set maximum fragment length to emit, usually negotiated by the client during handshake) (Client: set maximum fragment length to emit *and* negotiate with the server during handshake) (Default: #MBEDTLS_SSL_MAX_FRAG_LEN_NONE)
 
@@ -797,7 +797,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L32754):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
+  net.tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
   ```
 
   <a id="worked-capi_045f75a2976a6e08"></a>
@@ -807,7 +807,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   int:
-      status := net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
+      status := net.tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
       succeeded := status = 0
   ```
 
@@ -849,14 +849,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L32281)
+- [`net.tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L32281)
 
   Pick the ciphersuites order according to the second parameter in the SSL Server module (MBEDTLS_SSL_SRV_C). (Default, if never called: MBEDTLS_SSL_SRV_CIPHERSUITE_ORDER_SERVER)
 
   **Call shape [`mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L32281):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
+  net.tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
   ```
 
   **C implementation:** [ssl_tls12_server.c:4306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=en#line-4306)
@@ -869,14 +869,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L32625)
+- [`net.tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L32625)
 
   Set the random number generator callback
 
   **Call shape [`mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L32625):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
+  net.tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
   ```
 
   <details>
@@ -898,14 +898,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L32197)
+- [`net.tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L32197)
 
   Configure allowed signature algorithms for use in TLS key exchange.
 
   **Call shape [`mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L32197):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
+  net.tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
   ```
 
   <details>
@@ -929,14 +929,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L32117)
+- [`net.tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L32117)
 
   Set the allowed hashes for signatures during the handshake.
 
   **Call shape [`mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L32117):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
+  net.tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
   ```
 
   <details>
@@ -980,14 +980,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L32332)
+- [`net.tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L32332)
 
   Set the transport type (TLS or DTLS). Default: TLS
 
   **Call shape [`mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L32332):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
+  net.tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
   ```
 
   <details>
@@ -1011,7 +1011,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L32898)
+- [`net.tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L32898)
 
   Load serialized connection data to an SSL context.
 
@@ -1024,7 +1024,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L32898):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
+  net.tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
   ```
 
   <details>
@@ -1119,7 +1119,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L33348)
+- [`net.tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L33348)
 
   Save an active connection as serialized data in a buffer. This allows the freeing or re-using of the SSL context while still picking up the connection later in a way that it entirely transparent to the peer.
 
@@ -1135,7 +1135,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L33348):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
+  net.tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
   ```
 
   <details>
@@ -1237,12 +1237,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33571)
+- [`net.tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33571)
 
   **Call shape [`mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33571):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_list_ciphersuites()
+  net.tls\mbedtls\mbedtls_ssl_list_ciphersuites()
   ```
 
   **C implementation — source variants:** [ssl_ciphersuites.c:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1796) · [ssl_ciphersuites.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1814)
@@ -1255,7 +1255,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L31876)
+- [`net.tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L31876)
 
   TLS-PRF function for key derivation.
 
@@ -1264,7 +1264,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L31876):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
+  net.tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
   ```
 
   **C implementation:** [ssl_tls.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-469)
@@ -1288,12 +1288,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `support_mki_value`, `mki_value`, `mki_len` | support_mki_value enables SRTP MKI; mki_value holds a key identifier of mki_len bytes. |
 | `enabled`, `own_cid`, `own_cid_len` | get_own_cid outputs receive the CID-enabled flag, bytes, and length. own_cid has MBEDTLS_SSL_CID_IN_LEN_MAX capacity. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L33592)
+- [`net.tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L33592)
 
   **Call shape [`mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L33592):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
+  net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
   ```
 
   **Implementation in header:** [ssl_ciphersuites.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-471) · [LMX adapter: net.lm2:33586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33586)
@@ -1306,12 +1306,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L33582)
+- [`net.tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L33582)
 
   **Call shape [`mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L33582):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
+  net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
   ```
 
   **Implementation in header:** [ssl_ciphersuites.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-466) · [LMX adapter: net.lm2:33576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33576)
@@ -1324,7 +1324,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L33625)
+- [`net.tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L33625)
 
   Retrieve the configuration data set by mbedtls_ssl_conf_async_private_cb().
 
@@ -1334,7 +1334,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L33625):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
+  net.tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
   ```
 
   **C implementation:** [ssl_tls.c:3136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3136)
@@ -1347,7 +1347,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33614)
+- [`net.tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33614)
 
   Get the current endpoint type
 
@@ -1357,7 +1357,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33614):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
+  net.tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
   ```
 
   **Implementation in header:** [ssl.h:2124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2124) · [LMX adapter: net.lm2:33607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33607)
@@ -1370,7 +1370,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33837)
+- [`net.tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33837)
 
   Retrieve the user data in an SSL configuration as an integer.
 
@@ -1379,7 +1379,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33837):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
+  net.tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
   ```
 
   <details>
@@ -1402,7 +1402,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33826)
+- [`net.tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33826)
 
   Retrieve the user data in an SSL configuration as a pointer.
 
@@ -1411,7 +1411,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33826):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
+  net.tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
   ```
 
   <details>
@@ -1434,14 +1434,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L32802)
+- [`net.tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L32802)
 
   Set the maximum amount of 0-RTT data in bytes Default: #MBEDTLS_SSL_MAX_EARLY_DATA_SIZE
 
   **Call shape [`mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L32802):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
+  net.tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
   ```
 
   <details>
@@ -1476,14 +1476,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32468)
+- [`net.tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32468)
 
   Set the maximum supported version sent from the client side and/or accepted at the server side.
 
   **Call shape [`mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32468):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
+  net.tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
   ```
 
   <details>
@@ -1505,14 +1505,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L32359)
+- [`net.tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L32359)
 
   Set the maximum supported version sent from the client side and/or accepted at the server side.
 
   **Call shape [`mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L32359):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
+  net.tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
   ```
 
   <details>
@@ -1538,14 +1538,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32476)
+- [`net.tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32476)
 
   Set the minimum supported version sent from the client side and/or accepted at the server side.
 
   **Call shape [`mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32476):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
+  net.tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
   ```
 
   <details>
@@ -1567,14 +1567,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L32368)
+- [`net.tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L32368)
 
   Set the minimum accepted SSL/TLS protocol version
 
   **Call shape [`mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L32368):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
+  net.tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
   ```
 
   <details>
@@ -1618,14 +1618,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L32320)
+- [`net.tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L32320)
 
   Manage support for mki(master key id) value in use_srtp extension. MKI is an optional part of SRTP used for key management and re-keying. See RFC3711 section 3.1 for details. The default value is #MBEDTLS_SSL_DTLS_SRTP_MKI_UNSUPPORTED.
 
   **Call shape [`mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L32320):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
+  net.tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
   ```
 
   **C implementation:** [ssl_tls.c:2929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2929)
@@ -1638,7 +1638,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L33726)
+- [`net.tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L33726)
 
   Return the SSL configuration structure associated with the given SSL context.
 
@@ -1647,7 +1647,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L33726):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
   ```
 
   <details>
@@ -1668,7 +1668,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L33364)
+- [`net.tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L33364)
 
   Set the mki_value for the current DTLS-SRTP session.
 
@@ -1679,7 +1679,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L33364):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
+  net.tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
   ```
 
   <details>
@@ -1702,7 +1702,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L33638)
+- [`net.tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L33638)
 
   Get the name of the negotiated Application Layer Protocol. This function should be called after the handshake is completed.
 
@@ -1711,7 +1711,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L33638):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
   ```
 
   **C implementation:** [ssl_tls.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2922)
@@ -1724,7 +1724,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33715)
+- [`net.tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33715)
 
   Retrieve the asynchronous operation user context.
 
@@ -1736,7 +1736,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33715):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
   ```
 
   <details>
@@ -1759,7 +1759,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L33751)
+- [`net.tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L33751)
 
   Return the number of application data bytes remaining to be read from the current record.
 
@@ -1769,7 +1769,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L33751):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
   ```
 
   <details>
@@ -1794,7 +1794,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L33645)
+- [`net.tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L33645)
 
   Return the name of the current ciphersuite
 
@@ -1803,7 +1803,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L33645):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
   ```
 
   **C implementation:** [ssl_tls.c:3184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3184)
@@ -1816,7 +1816,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L31809)
+- [`net.tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L31809)
 
   Return the ID of the ciphersuite associated with the given name
 
@@ -1825,7 +1825,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L31809):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
+  net.tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
   ```
 
   **C implementation:** [ssl_ciphersuites.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1890)
@@ -1838,7 +1838,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L33670)
+- [`net.tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L33670)
 
   Return the id of the current ciphersuite
 
@@ -1847,7 +1847,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L33670):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
   ```
 
   **C implementation:** [ssl_tls.c:3175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3175)
@@ -1860,7 +1860,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L31830)
+- [`net.tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L31830)
 
   Return the name of the ciphersuite associated with the given ID
 
@@ -1869,7 +1869,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L31830):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
+  net.tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
   ```
 
   **C implementation:** [ssl_ciphersuites.c:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1877)
@@ -1882,7 +1882,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L33891)
+- [`net.tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L33891)
 
   Get the status of the negotiation of the use of early data.
 
@@ -1909,7 +1909,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L33891):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
   ```
 
   **C implementation:** [ssl_tls13_client.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls13_client.c&lang=en#line-2347)
@@ -1922,7 +1922,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L33209)
+- [`net.tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L33209)
 
   Get information about our request for usage of the CID extension in the current connection.
 
@@ -1932,7 +1932,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L33209):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
+  net.tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
   ```
 
   <details>
@@ -1959,12 +1959,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L31850)
+- [`net.tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L31850)
 
   **Call shape [`mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L31850):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
+  net.tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
   ```
 
   **Implementation in header:** [ssl.h:4330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4330) · [LMX adapter: net.lm2:31845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31845)
@@ -1977,7 +1977,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33968)
+- [`net.tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33968)
 
   Retrieve the user data in an SSL context as an integer.
 
@@ -1986,7 +1986,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33968):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
   ```
 
   <details>
@@ -2009,7 +2009,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33957)
+- [`net.tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33957)
 
   Retrieve the user data in an SSL context as a pointer.
 
@@ -2018,7 +2018,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33957):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
   ```
 
   <details>
@@ -2041,7 +2041,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L33652)
+- [`net.tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L33652)
 
   Return the current TLS version
 
@@ -2050,7 +2050,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L33652):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
   ```
 
   <a id="worked-capi_02859286543d80c9"></a>
@@ -2059,7 +2059,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `mbedtls_ssl_get_version` and check it before accessing the data.
 
   ```lm2
-  const: address :@char net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
+  const: address :@char net.tls\mbedtls\mbedtls_ssl_get_version(ssl)
   hasAddress :int (address != 0)
   ```
 
@@ -2075,7 +2075,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L33702)
+- [`net.tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L33702)
 
   Return the (D)TLS protocol version negotiated in the given connection.
 
@@ -2084,7 +2084,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L33702):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
   ```
 
   <details>
@@ -2119,14 +2119,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `enable`, `own_cid`, `own_cid_len`, `info`, `ilen`, `allow_packing`, `mtu` | enable and own_cid configure the local CID. info/ilen supplies the client transport ID for DTLS cookies. allow_packing permits record packing; mtu limits datagram byte size. |
 | `ca_chain`, `ca_crl`, `crt`, `pw`, `pw_len`, `pwd` | The current handshake receives a trust chain/CRL and CA hints. EC-JPAKE takes password pw of pw_len bytes or opaque key ID pwd. |
 
-- [`net\tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L32838)
+- [`net.tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L32838)
 
   Set the user data in an SSL configuration to an integer.
 
   **Call shape [`mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L32838):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
+  net.tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
   ```
 
   <details>
@@ -2146,14 +2146,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L32524)
+- [`net.tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L32524)
 
   Set the user data in an SSL configuration to a pointer.
 
   **Call shape [`mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L32524):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
+  net.tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
   ```
 
   <details>
@@ -2176,7 +2176,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L32384)
+- [`net.tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L32384)
 
   Load reasonable default SSL configuration values. (You need to call mbedtls_ssl_config_init() first.)
 
@@ -2186,7 +2186,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L32384):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
+  net.tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
   ```
 
   <details>
@@ -2208,14 +2208,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33478)
+- [`net.tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33478)
 
   Set expiration delay for cookies (Default MBEDTLS_SSL_COOKIE_TIMEOUT)
 
   **Call shape [`mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33478):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
+  net.tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
   ```
 
   **C implementation:** [ssl_cookie.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-80)
@@ -2228,14 +2228,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L33465)
+- [`net.tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L33465)
 
   Setup cookie context (generate keys)
 
   **Call shape [`mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L33465):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
+  net.tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
   ```
 
   **C implementation:** [ssl_cookie.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-104)
@@ -2248,14 +2248,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33071)
+- [`net.tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33071)
 
   Retrieve the asynchronous operation user context.
 
   **Call shape [`mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33071):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
+  net.tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
   ```
 
   <details>
@@ -2276,14 +2276,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L33100)
+- [`net.tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L33100)
 
   Set the underlying BIO callbacks for write, read and read-with-timeout.
 
   **Call shape [`mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L33100):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
+  net.tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
   ```
 
   <details>
@@ -2322,7 +2322,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33014)
+- [`net.tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33014)
 
   Configure the use of the Connection ID (CID) extension in subsequent handshakes.
 
@@ -2333,7 +2333,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33014):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
+  net.tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
   ```
 
   <details>
@@ -2414,7 +2414,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L32948)
+- [`net.tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L32948)
 
   Set client's transport-level identification info. (Server only. DTLS only.)
 
@@ -2425,7 +2425,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L32948):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
+  net.tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
   ```
 
   <details>
@@ -2450,14 +2450,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L33422)
+- [`net.tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L33422)
 
   Allow or disallow packing of multiple handshake records within a single datagram.
 
   **Call shape [`mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L33422):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
+  net.tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
   ```
 
   <details>
@@ -2490,14 +2490,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33253)
+- [`net.tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33253)
 
   Set the data required to verify peer certificate for the current handshake
 
   **Call shape [`mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33253):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
   ```
 
   <details>
@@ -2518,14 +2518,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33163)
+- [`net.tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33163)
 
   Set DN hints sent to client in CertificateRequest message
 
   **Call shape [`mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33163):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
   ```
 
   <details>
@@ -2546,7 +2546,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L32978)
+- [`net.tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L32978)
 
   Set the EC J-PAKE password for current handshake.
 
@@ -2555,7 +2555,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L32978):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
   ```
 
   <details>
@@ -2583,7 +2583,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L33058)
+- [`net.tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L33058)
 
   Set the EC J-PAKE opaque password for current handshake.
 
@@ -2592,7 +2592,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L33058):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
   ```
 
   <a id="worked-capi_696d0506754a164e"></a>
@@ -2602,7 +2602,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   int:
-      status := net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
+      status := net.tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
       succeeded := status = 0
   ```
 
@@ -2630,14 +2630,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L33437)
+- [`net.tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L33437)
 
   Set the Maximum Transport Unit (MTU). Special value: 0 means unset (no limit). This represents the maximum size of a datagram payload handled by the transport layer (usually UDP) as determined by the network link and stack. In practice, this controls the maximum size datagram the DTLS layer will pass to the f_send() callback set using `mbedtls_ssl_set_bio`().
 
   **Call shape [`mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L33437):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
+  net.tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
   ```
 
   <details>
@@ -2682,14 +2682,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L33116)
+- [`net.tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L33116)
 
   Set the timer callbacks (Mandatory for DTLS.)
 
   **Call shape [`mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L33116):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
+  net.tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
   ```
 
   <details>
@@ -2719,14 +2719,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33449)
+- [`net.tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33449)
 
   Set the user data in an SSL context to an integer.
 
   **Call shape [`mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33449):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
+  net.tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
   ```
 
   <details>
@@ -2746,14 +2746,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33082)
+- [`net.tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33082)
 
   Set the user data in an SSL context to a pointer.
 
   **Call shape [`mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33082):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
+  net.tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
   ```
 
   <details>
@@ -2776,7 +2776,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L33130)
+- [`net.tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L33130)
 
   Set up an SSL context for use
 
@@ -2786,7 +2786,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L33130):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
+  net.tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
   ```
 
   <details>
@@ -2835,14 +2835,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 `conf`, `ctx`, and `ssl` are respectively TLS configuration, cookie context, and connection. The corresponding free function releases their owned resources.
 
-- [`net\tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L33846)
+- [`net.tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L33846)
 
   Free an SSL configuration context
 
   **Call shape [`mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L33846):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_config_free(input_conf)
+  net.tls\mbedtls\mbedtls_ssl_config_free(input_conf)
   ```
 
   <details>
@@ -2862,14 +2862,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L33994)
+- [`net.tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L33994)
 
   Free cookie context
 
   **Call shape [`mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L33994):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
+  net.tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
   ```
 
   **C implementation:** [ssl_cookie.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-85)
@@ -2882,14 +2882,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L33977)
+- [`net.tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L33977)
 
   Free referenced items in an SSL context and clear memory
 
   **Call shape [`mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L33977):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_free(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_free(input_ssl)
   ```
 
   <a id="worked-capi_144d5377e6f3d506"></a>
@@ -2899,7 +2899,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   ```lm2
   if: releasePending
-      net\tls\mbedtls\mbedtls_ssl_free(ssl)
+      net.tls\mbedtls\mbedtls_ssl_free(ssl)
       releasePending := 0
   ```
 
@@ -2928,14 +2928,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `conf`, `ctx`, and `ssl` are caller-allocated configuration, cookie, and connection structures. Init prepares them for subsequent setup and use.
 
-- [`net\tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L33853)
+- [`net.tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L33853)
 
   Initialize an SSL configuration context Just makes the context ready for mbedtls_ssl_config_defaults() or mbedtls_ssl_config_free().
 
   **Call shape [`mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L33853):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_config_init(input_conf)
+  net.tls\mbedtls\mbedtls_ssl_config_init(input_conf)
   ```
 
   <details>
@@ -2958,14 +2958,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34001)
+- [`net.tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34001)
 
   Initialize cookie context
 
   **Call shape [`mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34001):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
+  net.tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
   ```
 
   <details>
@@ -2986,14 +2986,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L33983)
+- [`net.tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L33983)
 
   Initialize an SSL context Just makes the context ready for mbedtls_ssl_setup() or mbedtls_ssl_free()
 
   **Call shape [`mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L33983):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_init(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_init(input_ssl)
   ```
 
   <a id="worked-capi_3b844e25a57e75b7"></a>
@@ -3003,7 +3003,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   ```lm2
   if: settingsChanged
-      net\tls\mbedtls\mbedtls_ssl_init(ssl)
+      net.tls\mbedtls\mbedtls_ssl_init(ssl)
       settingsChanged := 0
   ```
 
@@ -3040,12 +3040,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `ssl`, `info` | ssl is the connection to query; queries return its hostname, peer certificate, or verification flags. info selects a cipher suite whose key length is returned in bits. |
 | `name_len`, `enabled`, `peer_cid`, `peer_cid_len` | Get_hs_sni returns SNI-name bytes and writes their length to name_len. Get_peer_cid fills enabled, peer_cid, and its length; buffer capacity is MBEDTLS_SSL_CID_OUT_LEN_MAX. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33602)
+- [`net.tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33602)
 
   **Call shape [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33602):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
+  net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
   ```
 
   <a id="worked-capi_c2247abdfd7ddbcf"></a>
@@ -3054,7 +3054,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `mbedtls_ssl_ciphersuite_get_cipher_key_bitlen` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :size_t net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
+  observed :size_t net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
   matches :int (observed = expected)
   ```
 
@@ -3070,7 +3070,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L33866)
+- [`net.tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L33866)
 
   Get the hostname that checked against the received server certificate. It is used to set the ServerName TLS extension, too, if that extension is enabled. (client-side only)
 
@@ -3079,7 +3079,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L33866):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
   ```
 
   **Implementation in header:** [ssl.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4142) · [LMX adapter: net.lm2:33858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33858)
@@ -3092,7 +3092,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L33272)
+- [`net.tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L33272)
 
   Retrieve SNI extension value for the current handshake. Available in `f_cert_cb` of `mbedtls_ssl_conf_cert_cb`(), this is the same value passed to `f_sni` callback of mbedtls_ssl_conf_sni() and may be used instead of mbedtls_ssl_conf_sni().
 
@@ -3106,7 +3106,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L33272):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
+  net.tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
   ```
 
   **C implementation:** [ssl_tls.c:1926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1926)
@@ -3119,7 +3119,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L33740)
+- [`net.tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L33740)
 
   Return the peer certificate from the current connection.
 
@@ -3135,7 +3135,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L33740):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
   ```
 
   <details>
@@ -3169,7 +3169,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L33186)
+- [`net.tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L33186)
 
   Get information about the use of the CID extension in the current connection.
 
@@ -3179,7 +3179,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L33186):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
+  net.tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
   ```
 
   <details>
@@ -3211,7 +3211,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L33764)
+- [`net.tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L33764)
 
   Return the result of the certificate verification
 
@@ -3225,7 +3225,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L33764):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
   ```
 
   <details>
@@ -3256,14 +3256,14 @@ The following methods operate on the selected family’s state and data.
 | `f_cert_cb`, `f_psk`, `p_psk`, `f_sni`, `p_sni`, `f_vrfy`, `p_vrfy` | Callbacks select a certificate, PSK by identity, SNI-specific settings, and verification result; p_psk/p_sni/p_vrfy holds user state. |
 | `out`, `key_len`, `label`, `label_len`, `context`, `context_len`, `use_context` | Export_keying_material writes key_len bytes to out. label and its length distinguish the key purpose; use_context enables additional context/context_len. |
 
-- [`net\tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L32225)
+- [`net.tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L32225)
 
   Set the certificate verification mode Default: NONE on server, REQUIRED on client
 
   **Call shape [`mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L32225):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
+  net.tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
   ```
 
   <details>
@@ -3287,14 +3287,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L32455)
+- [`net.tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L32455)
 
   Set the certificate selection callback (server-side only).
 
   **Call shape [`mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L32455):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
+  net.tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
   ```
 
   <details>
@@ -3315,14 +3315,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L32597)
+- [`net.tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L32597)
 
   Set the X.509 security profile used for verification
 
   **Call shape [`mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L32597):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
+  net.tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
   ```
 
   <details>
@@ -3344,14 +3344,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32023)
+- [`net.tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32023)
 
   Whether to send a list of acceptable CAs in CertificateRequest messages. (Default: do send)
 
   **Call shape [`mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32023):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
+  net.tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
   ```
 
   **C implementation:** [ssl_tls.c:3011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3011)
@@ -3364,7 +3364,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L32701)
+- [`net.tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L32701)
 
   Set own certificate chain and private key
 
@@ -3373,7 +3373,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L32701):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
+  net.tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
   ```
 
   <details>
@@ -3418,7 +3418,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L32170)
+- [`net.tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L32170)
 
   Configure pre-shared keys (PSKs) and their identities to be used in PSK-based ciphersuites.
 
@@ -3430,7 +3430,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L32170):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
+  net.tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
   ```
 
   <details>
@@ -3464,14 +3464,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L32413)
+- [`net.tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L32413)
 
   Set the PSK callback (server-side only).
 
   **Call shape [`mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L32413):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
+  net.tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
   ```
 
   <details>
@@ -3519,7 +3519,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L32498)
+- [`net.tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L32498)
 
   Configure one or more opaque pre-shared keys (PSKs) and their identities to be used in PSK-based ciphersuites.
 
@@ -3531,7 +3531,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L32498):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
+  net.tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
   ```
 
   <a id="worked-capi_86cda8e0f50add2e"></a>
@@ -3541,7 +3541,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   int:
-      status := net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
+      status := net.tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
       succeeded := status = 0
   ```
 
@@ -3579,14 +3579,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L32427)
+- [`net.tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L32427)
 
   Set server side ServerName TLS extension callback (optional, server-side only).
 
   **Call shape [`mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L32427):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
+  net.tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
   ```
 
   <details>
@@ -3620,14 +3620,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L32092)
+- [`net.tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L32092)
 
   Set the supported key exchange modes for TLS 1.3 connections.
 
   **Call shape [`mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L32092):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
+  net.tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
   ```
 
   <details>
@@ -3663,14 +3663,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L32442)
+- [`net.tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L32442)
 
   Set the verification callback (Optional).
 
   **Call shape [`mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L32442):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
+  net.tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
   ```
 
   <details>
@@ -3696,7 +3696,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L33392)
+- [`net.tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L33392)
 
   TLS-Exporter to derive shared symmetric keys between server and client.
 
@@ -3707,7 +3707,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L33392):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
+  net.tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
   ```
 
   <details>
@@ -3740,14 +3740,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `psk`, `psk_len` | Set_hs_psk takes psk_len secret bytes; set_hs_psk_opaque takes a PSA key ID as psk. |
 | `f_export_keys`, `p_export_keys`, `f_vrfy`, `p_vrfy` | Key-export and verification callbacks receive their respective user-state pointers. |
 
-- [`net\tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L33223)
+- [`net.tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L33223)
 
   Configure a key export callback. (Default: none.)
 
   **Call shape [`mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L33223):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
+  net.tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
   ```
 
   <details>
@@ -3772,7 +3772,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L32856)
+- [`net.tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L32856)
 
   Set or reset the hostname to check against the received peer certificate. On a client, this also sets the ServerName TLS extension, if that extension is enabled. On a TLS 1.3 client, this also sets the server name in the session resumption ticket, if that feature is enabled.
 
@@ -3787,7 +3787,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L32856):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
+  net.tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
   ```
 
   <details>
@@ -3817,14 +3817,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L32990)
+- [`net.tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L32990)
 
   Set authmode for the current handshake.
 
   **Call shape [`mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L32990):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
   ```
 
   <details>
@@ -3845,7 +3845,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33239)
+- [`net.tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33239)
 
   Set own certificate and key for the current handshake
 
@@ -3854,7 +3854,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33239):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
   ```
 
   <details>
@@ -3878,7 +3878,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L32963)
+- [`net.tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L32963)
 
   Set the pre-shared Key (PSK) for the current handshake.
 
@@ -3888,7 +3888,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L32963):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
   ```
 
   <details>
@@ -3912,7 +3912,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33045)
+- [`net.tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33045)
 
   Set an opaque pre-shared Key (PSK) for the current handshake.
 
@@ -3922,7 +3922,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33045):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
   ```
 
   <a id="worked-capi_fd684eab918b6822"></a>
@@ -3932,7 +3932,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   int:
-      status := net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
+      status := net.tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
       succeeded := status = 0
   ```
 
@@ -3959,14 +3959,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33029)
+- [`net.tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33029)
 
   Set a connection-specific verification callback (optional).
 
   **Call shape [`mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33029):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
+  net.tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
   ```
 
   <details>
@@ -4006,14 +4006,14 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 | `min`, `max`, `allow_legacy`, `renegotiation`, `max_records`, `period` | min/max are DTLS timeout bounds in milliseconds. Flags control renegotiation; max_records limits waiting for the peer response. period is a record-counter threshold encoded as a big-endian 64-bit integer, not a time interval. |
 | `dtls_srtp_info` | Output structure receiving the negotiated DTLS-SRTP profile and related parameters. |
 
-- [`net\tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L32826)
+- [`net.tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L32826)
 
   Set retransmit timeout values for the DTLS handshake. (DTLS only, no effect on TLS.)
 
   **Call shape [`mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L32826):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
+  net.tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
   ```
 
   <details>
@@ -4052,14 +4052,14 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32210)
+- [`net.tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32210)
 
   Prevent or allow legacy renegotiation. (Default: MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION)
 
   **Call shape [`mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32210):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
+  net.tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
   ```
 
   <details>
@@ -4095,14 +4095,14 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32294)
+- [`net.tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32294)
 
   Enable / Disable renegotiation support for connection when initiated by peer (Default: MBEDTLS_SSL_RENEGOTIATION_DISABLED)
 
   **Call shape [`mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32294):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
+  net.tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
   ```
 
   <details>
@@ -4128,14 +4128,14 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L32268)
+- [`net.tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L32268)
 
   Enforce renegotiation requests. (Default: enforced, max_records = 16)
 
   **Call shape [`mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L32268):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
+  net.tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
   ```
 
   <details>
@@ -4181,14 +4181,14 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L32129)
+- [`net.tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L32129)
 
   Set record counter threshold for periodic renegotiation. (Default: 2^48 - 1)
 
   **Call shape [`mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L32129):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
+  net.tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
   ```
 
   <details>
@@ -4224,14 +4224,14 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L31946)
+- [`net.tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L31946)
 
   Get the negotiated DTLS-SRTP information: Protection profile and MKI value.
 
   **Call shape [`mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L31946):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
+  net.tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
   ```
 
   <details>
@@ -4253,7 +4253,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L33913)
+- [`net.tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L33913)
 
   Perform the SSL handshake
 
@@ -4291,7 +4291,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   **Call shape [`mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L33913):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
   ```
 
   <details>
@@ -4357,7 +4357,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L33920)
+- [`net.tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L33920)
 
   Perform a single step of the SSL handshake
 
@@ -4366,7 +4366,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   **Call shape [`mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L33920):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
   ```
 
   <details>
@@ -4412,7 +4412,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L33929)
+- [`net.tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L33929)
 
   After calling mbedtls_ssl_handshake() to start the SSL handshake you can call this function to check whether the handshake is over for a given SSL context. This function should be also used to determine when to stop calling mbedtls_handshake_step() for that context.
 
@@ -4421,7 +4421,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   **Call shape [`mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L33929):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
   ```
 
   <a id="worked-capi_5287956b5db49442"></a>
@@ -4430,7 +4430,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   Record the answer from `mbedtls_ssl_is_handshake_over` and count true results.
 
   ```lm2
-  int: matches := 0, flag := net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+  int: matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
   if: flag
       matches += 1
   ```
@@ -4447,7 +4447,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L33938)
+- [`net.tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L33938)
 
   Initiate an SSL renegotiation on the running connection. Client: perform the renegotiation right now. Server: request renegotiation, which will be performed during the next call to mbedtls_ssl_read() if honored by client.
 
@@ -4458,7 +4458,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   **Call shape [`mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L33938):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
   ```
 
   <details>
@@ -4499,14 +4499,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 `cache`, `ctx`, and `session` are the session cache, ticket context, and saved session to release, respectively.
 
-- [`net\tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L33808)
+- [`net.tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L33808)
 
   Free referenced items in a cache context and clear memory
 
   **Call shape [`mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L33808):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
+  net.tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
   ```
 
   <a id="worked-capi_795ffe3e44f5d086"></a>
@@ -4516,7 +4516,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   ```lm2
   if: releasePending
-      net\tls\mbedtls\mbedtls_ssl_cache_free(cache)
+      net.tls\mbedtls\mbedtls_ssl_cache_free(cache)
       releasePending := 0
   ```
 
@@ -4532,14 +4532,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34011)
+- [`net.tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34011)
 
   Free referenced items in an SSL session including the peer certificate and clear memory
 
   **Call shape [`mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34011):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_free(input_session)
+  net.tls\mbedtls\mbedtls_ssl_session_free(input_session)
   ```
 
   <details>
@@ -4560,14 +4560,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34027)
+- [`net.tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34027)
 
   Free a context's content and zeroize it.
 
   **Call shape [`mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34027):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
+  net.tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
   ```
 
   <details>
@@ -4596,7 +4596,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `cache`, `data`, `session_id`, `session_id_len` | cache/data selects the cache; cache_get looks up session_id of session_id_len bytes. Get_timeout returns cache lifetime in seconds. |
 | `ssl`, `session`, `ticket_creation_time` | Get_session copies connection ssl’s session into session; cache_get also fills session. Other queries read it; ticket_creation_time receives ticket creation time in milliseconds. |
 
-- [`net\tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L31931)
+- [`net.tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L31931)
 
   Cache get callback implementation (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
@@ -4608,7 +4608,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L31931):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
+  net.tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
   ```
 
   **C implementation:** [ssl_cache.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-74)
@@ -4621,7 +4621,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33799)
+- [`net.tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33799)
 
   Get the cache timeout
 
@@ -4630,7 +4630,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33799):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
+  net.tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
   ```
 
   <details>
@@ -4650,7 +4650,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L31964)
+- [`net.tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L31964)
 
   Export a session in order to resume it later.
 
@@ -4662,7 +4662,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L31964):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
+  net.tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
   ```
 
   <details>
@@ -4693,7 +4693,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L33776)
+- [`net.tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L33776)
 
   Get the ciphersuite-id.
 
@@ -4702,7 +4702,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L33776):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
+  net.tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
   ```
 
   **Implementation in header:** [ssl.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2822) · [LMX adapter: net.lm2:33769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33769)
@@ -4715,7 +4715,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L33787)
+- [`net.tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L33787)
 
   Get the size of the session-id.
 
@@ -4724,7 +4724,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L33787):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
+  net.tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
   ```
 
   <a id="worked-capi_ef1f92a96f78ef03"></a>
@@ -4733,7 +4733,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `mbedtls_ssl_session_get_id_len` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :size_t net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+  observed :size_t net.tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
   matches :int (observed = expected)
   ```
 
@@ -4749,7 +4749,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L33515)
+- [`net.tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L33515)
 
   Get the creation time of a session ticket.
 
@@ -4759,7 +4759,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L33515):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
+  net.tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
   ```
 
   <details>
@@ -4789,14 +4789,14 @@ Creation and initialization prepare working state; reset returns it to the start
 | `cache`, `ctx`, `session`, `ssl` | Init prepares cache, ticket, or session structures. Session_reset clears connection ssl for reuse while retaining application-set variables and callbacks. |
 | `conf`, `num_tickets`, `signal_new_session_tickets` | In the configuration, num_tickets sets the number of new TLS 1.3 tickets; signal_new_session_tickets enables notifying the application when they arrive. |
 
-- [`net\tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L33814)
+- [`net.tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L33814)
 
   Initialize an SSL cache context
 
   **Call shape [`mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L33814):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
+  net.tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
   ```
 
   <details>
@@ -4817,14 +4817,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32790)
+- [`net.tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32790)
 
   Number of NewSessionTicket messages for the server to send after handshake completion.
 
   **Call shape [`mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32790):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
+  net.tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
   ```
 
   <details>
@@ -4851,14 +4851,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32306)
+- [`net.tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32306)
 
   Enable / Disable handling of TLS 1.3 NewSessionTicket messages (client only, TLS 1.3 only).
 
   **Call shape [`mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32306):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
+  net.tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
   ```
 
   <details>
@@ -4892,14 +4892,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34017)
+- [`net.tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34017)
 
   Initialize SSL session structure
 
   **Call shape [`mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34017):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_init(input_session)
+  net.tls\mbedtls\mbedtls_ssl_session_init(input_session)
   ```
 
   **C implementation:** [ssl_tls.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1054)
@@ -4912,7 +4912,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L33946)
+- [`net.tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L33946)
 
   Reset an already initialized SSL context for re-use while retaining application-set variables, function pointers and data.
 
@@ -4922,7 +4922,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L33946):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
   ```
 
   <a id="worked-capi_947631777c9cecc2"></a>
@@ -4931,7 +4931,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Check whether `mbedtls_ssl_session_reset` succeeded.
 
   ```lm2
-  int: status := net\tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
+  int: status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -4954,14 +4954,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34033)
+- [`net.tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34033)
 
   Initialize a ticket context. (Just make it ready for mbedtls_ssl_ticket_setup() or mbedtls_ssl_ticket_free().)
 
   **Call shape [`mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34033):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
+  net.tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
   ```
 
   <details>
@@ -4992,7 +4992,7 @@ The following methods operate on the selected family’s state and data.
 | `session`, `buf`, `len`, `buf_len`, `olen` | Session_load reads len bytes from buf into session; save writes it to buf of capacity buf_len and reports required/written length through olen. |
 | `ctx`, `name`, `nlength`, `k`, `klength`, `lifetime` | Ticket_rotate changes context ctx’s key: name/nlength is the key name and k/klength its bytes. lifetime is ticket lifetime in seconds. |
 
-- [`net\tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L31893)
+- [`net.tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L31893)
 
   Remove the cache entry by the session ID (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
@@ -5004,7 +5004,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L31893):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
+  net.tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
   ```
 
   <a id="worked-capi_162ac2f2b9b4b41d"></a>
@@ -5014,7 +5014,7 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   int:
-      status := net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
+      status := net.tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
       succeeded := status = 0
   ```
 
@@ -5030,14 +5030,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L32541)
+- [`net.tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L32541)
 
   Set the session cache callbacks (server-side only) If not set, no session resuming is done (except if session tickets are enabled too).
 
   **Call shape [`mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L32541):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
+  net.tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
   ```
 
   <details>
@@ -5082,14 +5082,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32344)
+- [`net.tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32344)
 
   Enable / Disable TLS 1.2 session tickets (client only, TLS 1.2 only). Enabled by default.
 
   **Call shape [`mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32344):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
+  net.tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
   ```
 
   <details>
@@ -5109,14 +5109,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L32685)
+- [`net.tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L32685)
 
   Configure SSL session ticket callbacks (server only). (Default: none.)
 
   **Call shape [`mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L32685):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
+  net.tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
   ```
 
   <details>
@@ -5139,7 +5139,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L33501)
+- [`net.tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L33501)
 
   Load serialized session data into a session structure. On client, this can be used for loading saved sessions before resuming them with mbedtls_ssl_set_session(). On server, this can be used for alternative implementations of session cache or session tickets.
 
@@ -5155,7 +5155,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L33501):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
+  net.tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
   ```
 
   <details>
@@ -5205,7 +5205,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L31988)
+- [`net.tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L31988)
 
   Save session structure as serialized data in a buffer. On client, this can be used for saving session data, potentially in non-volatile storage, for resuming later. On server, this can be used for alternative implementations of session cache or session tickets.
 
@@ -5218,7 +5218,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L31988):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
+  net.tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
   ```
 
   <details>
@@ -5263,7 +5263,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L33540)
+- [`net.tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L33540)
 
   Rotate session ticket encryption key to new specified key. Provides for external control of session ticket encryption key rotation, e.g. for synchronization between different machines. If this function is not used, or if not called before ticket lifetime expires, then a new session ticket encryption key is generated internally in order to avoid unbounded session ticket encryption key lifetimes.
 
@@ -5273,7 +5273,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L33540):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
+  net.tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
   ```
 
   <details>
@@ -5321,7 +5321,7 @@ Settings control subsequent work; a callback connects an event to an application
 | `cache`, `max`, `timeout` | max limits cache entries; timeout supplies cache lifetime in seconds. |
 | `ctx`, `f_rng`, `p_rng`, `cipher`, `lifetime` | Ticket_setup takes a random-byte generator and its state, ticket-protection cipher, and lifetime in seconds. |
 
-- [`net\tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L31911)
+- [`net.tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L31911)
 
   Cache set callback implementation (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
@@ -5331,7 +5331,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L31911):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
+  net.tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
   ```
 
   **C implementation:** [ssl_cache.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-246)
@@ -5344,14 +5344,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32000)
+- [`net.tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32000)
 
   Set the maximum number of cache entries (Default: MBEDTLS_SSL_CACHE_DEFAULT_MAX_ENTRIES (50))
 
   **Call shape [`mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32000):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
+  net.tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
   ```
 
   **C implementation:** [ssl_cache.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-381)
@@ -5364,14 +5364,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32011)
+- [`net.tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32011)
 
   Set the cache timeout (Default: MBEDTLS_SSL_CACHE_DEFAULT_TIMEOUT (1 day))
 
   **Call shape [`mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32011):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
+  net.tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
   ```
 
   <details>
@@ -5391,7 +5391,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L33150)
+- [`net.tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L33150)
 
   Load a session for session resumption.
 
@@ -5406,7 +5406,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L33150):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
+  net.tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
   ```
 
   <a id="worked-capi_b5c6e7cc0487f26a"></a>
@@ -5416,7 +5416,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   int:
-      status := net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
+      status := net.tls\mbedtls\mbedtls_ssl_set_session(ssl session)
       succeeded := status = 0
   ```
 
@@ -5461,7 +5461,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L33562)
+- [`net.tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L33562)
 
   Prepare context to be actually used
 
@@ -5471,7 +5471,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L33562):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
+  net.tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
   ```
 
   <details>
@@ -5514,7 +5514,7 @@ Read and write process application bytes through an established TLS session.
 | `buf`, `len`, `buflen` | Read fills buf of capacity len; write reads len bytes; a successful result reports the actual byte count. Check_record checks the first DTLS record in a buflen-byte buffer and modifies that buffer. |
 | `level`, `message` | Level and code of the TLS alert to send to the peer; close_notify sends the connection-close notification. |
 
-- [`net\tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L33663)
+- [`net.tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L33663)
 
   Check if there is data already read from the underlying transport but not yet processed.
 
@@ -5523,7 +5523,7 @@ Read and write process application bytes through an established TLS session.
   **Call shape [`mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L33663):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
   ```
 
   <a id="worked-capi_8fa7b1f1b08677fa"></a>
@@ -5533,7 +5533,7 @@ Read and write process application bytes through an established TLS session.
 
   ```lm2
   int:
-      observed := net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
+      observed := net.tls\mbedtls\mbedtls_ssl_check_pending(ssl)
       matches := observed = expected
   ```
 
@@ -5584,7 +5584,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L32878)
+- [`net.tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L32878)
 
   Check whether a buffer contains a valid and authentic record that has not been seen before. (DTLS only).
 
@@ -5605,7 +5605,7 @@ Read and write process application bytes through an established TLS session.
   **Call shape [`mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L32878):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
+  net.tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
   ```
 
   <details>
@@ -5644,7 +5644,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L33877)
+- [`net.tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L33877)
 
   Notify the peer that the connection is being closed
 
@@ -5653,7 +5653,7 @@ Read and write process application bytes through an established TLS session.
   **Call shape [`mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L33877):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
   ```
 
   <details>
@@ -5677,14 +5677,14 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32045)
+- [`net.tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32045)
 
   Enable or disable Encrypt-then-MAC (Default: MBEDTLS_SSL_ETM_ENABLED)
 
   **Call shape [`mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32045):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
+  net.tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
   ```
 
   <details>
@@ -5706,14 +5706,14 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32813)
+- [`net.tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32813)
 
   Set the timeout period for mbedtls_ssl_read() (Default: no timeout.)
 
   **Call shape [`mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32813):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
+  net.tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
   ```
 
   <details>
@@ -5739,7 +5739,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33677)
+- [`net.tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33677)
 
   Return the current maximum incoming record payload in bytes.
 
@@ -5749,7 +5749,7 @@ Read and write process application bytes through an established TLS session.
   **Call shape [`mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33677):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
   ```
 
   <details>
@@ -5777,7 +5777,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33684)
+- [`net.tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33684)
 
   Return the current maximum outgoing record payload in bytes.
 
@@ -5787,7 +5787,7 @@ Read and write process application bytes through an established TLS session.
   **Call shape [`mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33684):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
   ```
 
   <details>
@@ -5822,7 +5822,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L33691)
+- [`net.tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L33691)
 
   Return the (maximum) number of bytes added by the record layer: header + encryption/MAC overhead (inc. padding)
 
@@ -5831,7 +5831,7 @@ Read and write process application bytes through an established TLS session.
   **Call shape [`mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L33691):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
   ```
 
   **C implementation:** [ssl_msg.c:5646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5646)
@@ -5844,7 +5844,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L33310)
+- [`net.tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L33310)
 
   Read at most 'len' application data bytes
 
@@ -5898,7 +5898,7 @@ Read and write process application bytes through an established TLS session.
   **Call shape [`mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L33310):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
+  net.tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
   ```
 
   <details>
@@ -5962,7 +5962,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L33323)
+- [`net.tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L33323)
 
   Read at most 'len' bytes of early data
 
@@ -5979,7 +5979,7 @@ Read and write process application bytes through an established TLS session.
   **Call shape [`mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L33323):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
+  net.tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
   ```
 
   <details>
@@ -6027,7 +6027,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L33408)
+- [`net.tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L33408)
 
   Send an alert message
 
@@ -6036,7 +6036,7 @@ Read and write process application bytes through an established TLS session.
   **Call shape [`mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L33408):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
+  net.tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
   ```
 
   <details>
@@ -6060,7 +6060,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L32920)
+- [`net.tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L32920)
 
   Try to write exactly 'len' application data bytes
 
@@ -6096,7 +6096,7 @@ Read and write process application bytes through an established TLS session.
   **Call shape [`mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L32920):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
+  net.tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
   ```
 
   <details>
@@ -6153,7 +6153,7 @@ Read and write process application bytes through an established TLS session.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L32932)
+- [`net.tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L32932)
 
   Try to write exactly 'len' application data bytes while performing the handshake (early data).
 
@@ -6170,7 +6170,7 @@ Read and write process application bytes through an established TLS session.
   **Call shape [`mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L32932):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
+  net.tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
   ```
 
   <details>

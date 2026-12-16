@@ -14,7 +14,7 @@ the leaves into eight categories and 24 subcategories.
 | `connections.json` | Reciprocal connections, with an explanation and a section position for each direction. |
 | `collection-bookmarks.json` | Additional free illustration collections linked at the end of the reading index. |
 | `art/` | Original CC0 character parts, derived sprites, original licence files and checksummed provenance. |
-| `reference_context.json.gz` | Generated record of every direct reference origin and its original related sources. Retained source URLs and labels remain inputs on later runs. |
+| `reference_context.json.gz` | Generated record of every direct reference origin and its original related sources, including declaration provenance omitted from the reading pages. Retained source URLs and labels remain inputs on later runs. |
 
 Technical terms retain their English spelling in Russian prose. In both Russian
 and English, explain an unfamiliar term at its first substantive use on each
@@ -46,11 +46,21 @@ between related figures. Text must not be clipped or split inside a word.
 
 Examples are contextual fragments: their lead describes supplied handles,
 buffers or other inputs, the short code uses an existing operation, and the
-explanation describes its result or boundary. Each example links to the exact
-repository source lines that establish its syntax and API contract. It has one
-paired figure, selected by `example_id`, in the same explanation section.
+explanation describes its result or boundary. Calls, meaningful result handling
+and short calculations appear directly in the text. The `sources` and `uses`
+fields preserve exact repository lines for editorial syntax and API review;
+declaration sources are internal provenance. An optional **Full example** link
+opens an actual program in `docs/core_catalog/examples/`, with its setup and
+cleanup. Each example has one paired figure, selected by `example_id`, in the same explanation section.
 These fragments do not claim to be complete executable applications. A syntax
 check is recorded separately from runtime validation.
+
+Kernel package access uses a dot at its first boundary, as in
+`crypto.monocypher\crypto_aead_lock` and `math.cephes\sqrt`; descendants retain
+backslashes. Package imports use `import: math.*`. Explicit `local_roots`
+metadata preserves ordinary structural paths when a supplied variable shares
+a package name, such as `net\layers` or `result\bestnorm`. The example validator
+rejects stale package spellings without rewriting these local paths.
 
 New source passages identify `source_kind`, the actual author and the source's
 own terms. Short exact excerpts accompany original explanatory paragraphs;
@@ -71,9 +81,11 @@ The canvas (`#7ca5ca`) and teal, gold, sage and lavender panels are sampled from
 the approved mockup. Text uses a foreground colour chosen for its background; dark numeric cells
 use a light foreground.
 Preserve meaningful distinctions such as signal traces and barcode modules.
-The reader and standalone preview use intrinsic image dimensions. If a diagram
-is wider than the available line, its own row scrolls horizontally; the browser
-does not shrink every label. Printing may scale a diagram to the paper width.
+The reader and standalone preview use intrinsic image dimensions when there is
+enough room. On a narrow screen, a diagram scales down proportionally to the
+available line width, preserving its aspect ratio and keeping the whole
+relationship visible. The authored font sizes and SVG geometry stay unchanged.
+Printing may scale a diagram to the paper width.
 
 Each illustration has two to seven very small decorations, mixed from
 at least two of the four collections, in unused space. At least two are friendly
@@ -90,8 +102,8 @@ and must not obstruct labels, arrows or meaningful shapes.
 the eight index categories, in each language. Only the SVG display dimensions
 change, to exactly half width and height; the complete drawing, its lettering,
 characters and viewBox stay identical to the topic figure. The index adds no
-caption. This deliberate miniature is the sole screen-size exception to the
-fixed-size lettering of the topic diagrams.
+caption. These are the miniature's intrinsic dimensions; it can scale down
+further to fit a narrow screen, just like a topic diagram.
 
 ## Navigation
 
@@ -105,8 +117,11 @@ and DOM.
 
 The same **Related materials (N) / Связанные материалы (N)** dropdown appears
 at the very beginning of each topic and again in its source footer. Both copies
-retain every original URL and descriptive label, with the shared `LMX adapter`
-caption in both languages. The top copy contains links only.
+retain the useful external articles, documentation and actual example sources.
+Direct adapter/declaration URLs are omitted from both displayed lists and their
+counts. The complete URLs and labels remain in `reference_context.json.gz` as
+internal provenance; regeneration cannot lose them. Full method-help backlinks
+remain in the documentation-parent navigation. The top copy contains links only.
 
 The reader's navigation panel already tracks the actual arrival location.
 These permanent links do not depend on history, session storage, a referrer,
@@ -131,8 +146,7 @@ python3 docs/core_catalog/tools/validate_reading_pages.py --root .
 python3 tools/build_site_index.py --refresh-sitemap
 ```
 
-`--write` changes the related-reading blocks in place and uses the shared
-English `LMX adapter` caption in existing source links. It leaves reference
+`--write` changes the related-reading blocks in place. It leaves reference
 explanations, code and examples intact. It writes the leaves, both index
 pages, SVG diagrams, entry links and deterministic receipts. Normal help
 generation and compact-card generation also assign the same reading topics,
@@ -140,7 +154,9 @@ so they do not restore the former external-link lists.
 
 The context collector checks 33,256 methods in two editions and two reference
 presentations: 66,512 full-help blocks plus 66,512 compact-card blocks. It keeps
-all original source links and displayed labels at the ends of the topic pages.
+all original source links and labels in the retained context. The topic pages
+show the useful related materials while keeping direct declaration sources
+internal; each topic still links back to its complete method-help parents.
 `--capture-context` can capture that evidence separately before a migration;
 ordinary regeneration already merges the retained context with current records.
 
@@ -153,8 +169,8 @@ ordinary full-render check remains separate and strict.
 
 The tree validator checks every incoming edge, reading parents at both ends,
 complete documentation parents at the bottom, both related-material lists,
-reciprocal cross-links, hierarchy coverage, source retention, source links after
-each quoted paragraph, local targets and SVG syntax. A visual pass must also
+reciprocal cross-links, hierarchy coverage, retained context, filtered displayed
+sources, source links after each quoted paragraph, local targets and SVG syntax. A visual pass must also
 check actual rendered diagrams after a meaningful drawing change. The validator
 also checks exact half-size index copies, paired examples, all 262 decorations,
 two-to-seven decorations per main figure and identical selection in both

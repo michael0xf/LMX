@@ -6,7 +6,7 @@ Pixel processing and convolution — the SDL 3 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\gpu`.
+Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -31,12 +31,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 | `bufSize`, `rowBufSize`, `columnBufSize` | Output-array capacities in bytes. |
 | `pname`, `param`, `params` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 
-- [`image\gpu\glConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L14985)
+- [`image.gpu\glConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L14985)
 
   **Call shape [`glConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L14985):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionFilter1D(input_target input_internalformat input_width input_format input_type input_image)
+  image.gpu\sdl\glConvolutionFilter1D(input_target input_internalformat input_width input_format input_type input_image)
   ```
 
   Source: [SDL_opengl.h:2439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2439) · [LMX adapter: image.lm2:14959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14959) · [glConvolutionFilter1D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glConvolutionFilter1D.xml)
@@ -47,12 +47,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14923)
+- [`image.gpu\glConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14923)
 
   **Call shape [`glConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14923):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionFilter1DEXT(input_target input_internalformat input_width input_format input_type input_image)
+  image.gpu\sdl\glConvolutionFilter1DEXT(input_target input_internalformat input_width input_format input_type input_image)
   ```
 
   Source: [SDL_opengl_glext.h:6947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6947) · [LMX adapter: image.lm2:14897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14897) · [glConvolutionFilter1D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glConvolutionFilter1D.xml)
@@ -63,12 +63,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L15160)
+- [`image.gpu\glConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L15160)
 
   **Call shape [`glConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L15160):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionFilter2D(input_target input_internalformat input_width input_height input_format input_type input_image)
+  image.gpu\sdl\glConvolutionFilter2D(input_target input_internalformat input_width input_height input_format input_type input_image)
   ```
 
   Source: [SDL_opengl.h:2443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2443) · [LMX adapter: image.lm2:15133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15133) · [glConvolutionFilter2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glConvolutionFilter2D.xml)
@@ -79,12 +79,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15092)
+- [`image.gpu\glConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15092)
 
   **Call shape [`glConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15092):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionFilter2DEXT(input_target input_internalformat input_width input_height input_format input_type input_image)
+  image.gpu\sdl\glConvolutionFilter2DEXT(input_target input_internalformat input_width input_height input_format input_type input_image)
   ```
 
   Source: [SDL_opengl_glext.h:6948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6948) · [LMX adapter: image.lm2:15065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15065) · [glConvolutionFilter2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glConvolutionFilter2D.xml)
@@ -95,12 +95,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionParameterf`](../../docs/core_catalog/bindings/image.lm2#L13982)
+- [`image.gpu\glConvolutionParameterf`](../../docs/core_catalog/bindings/image.lm2#L13982)
 
   **Call shape [`glConvolutionParameterf`](../../docs/core_catalog/bindings/image.lm2#L13982):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionParameterf(input_target input_pname input_params)
+  image.gpu\sdl\glConvolutionParameterf(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:2447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2447) · [LMX adapter: image.lm2:13968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13968) · [glConvolutionParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glConvolutionParameter.xml)
@@ -111,12 +111,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L13964)
+- [`image.gpu\glConvolutionParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L13964)
 
   **Call shape [`glConvolutionParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L13964):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionParameterfEXT(input_target input_pname input_params)
+  image.gpu\sdl\glConvolutionParameterfEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:6949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6949) · [LMX adapter: image.lm2:13950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13950) · [glConvolutionParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glConvolutionParameter.xml)
@@ -127,12 +127,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17065)
+- [`image.gpu\glConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17065)
 
   **Call shape [`glConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17065):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionParameterfv(input_target input_pname input_params)
+  image.gpu\sdl\glConvolutionParameterfv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:2450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2450) · [LMX adapter: image.lm2:17042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17042) · [glConvolutionParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glConvolutionParameter.xml)
@@ -143,12 +143,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17017)
+- [`image.gpu\glConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17017)
 
   **Call shape [`glConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17017):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionParameterfvEXT(input_target input_pname input_params)
+  image.gpu\sdl\glConvolutionParameterfvEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:6950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6950) · [LMX adapter: image.lm2:16994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16994) · [glConvolutionParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glConvolutionParameter.xml)
@@ -159,12 +159,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionParameteri`](../../docs/core_catalog/bindings/image.lm2#L14170)
+- [`image.gpu\glConvolutionParameteri`](../../docs/core_catalog/bindings/image.lm2#L14170)
 
   **Call shape [`glConvolutionParameteri`](../../docs/core_catalog/bindings/image.lm2#L14170):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionParameteri(input_target input_pname input_params)
+  image.gpu\sdl\glConvolutionParameteri(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:2453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2453) · [LMX adapter: image.lm2:14156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14156) · [glConvolutionParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glConvolutionParameter.xml)
@@ -175,12 +175,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L14152)
+- [`image.gpu\glConvolutionParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L14152)
 
   **Call shape [`glConvolutionParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L14152):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionParameteriEXT(input_target input_pname input_params)
+  image.gpu\sdl\glConvolutionParameteriEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:6951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6951) · [LMX adapter: image.lm2:14138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14138) · [glConvolutionParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glConvolutionParameter.xml)
@@ -191,12 +191,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17266)
+- [`image.gpu\glConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17266)
 
   **Call shape [`glConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17266):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionParameteriv(input_target input_pname input_params)
+  image.gpu\sdl\glConvolutionParameteriv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:2456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2456) · [LMX adapter: image.lm2:17243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17243) · [glConvolutionParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glConvolutionParameter.xml)
@@ -207,12 +207,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17188)
+- [`image.gpu\glConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17188)
 
   **Call shape [`glConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17188):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionParameterivEXT(input_target input_pname input_params)
+  image.gpu\sdl\glConvolutionParameterivEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:6952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6952) · [LMX adapter: image.lm2:17165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17165) · [glConvolutionParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glConvolutionParameter.xml)
@@ -223,12 +223,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L13813)
+- [`image.gpu\glConvolutionParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L13813)
 
   **Call shape [`glConvolutionParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L13813):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionParameterxOES(input_target input_pname input_param)
+  image.gpu\sdl\glConvolutionParameterxOES(input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:5567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5567) · [LMX adapter: image.lm2:13805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13805)
@@ -239,12 +239,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L16892)
+- [`image.gpu\glConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L16892)
 
   **Call shape [`glConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L16892):**
 
   ```lm2
-  image\gpu\sdl\glConvolutionParameterxvOES(input_target input_pname input_params)
+  image.gpu\sdl\glConvolutionParameterxvOES(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:5568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5568) · [LMX adapter: image.lm2:16884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16884)
@@ -255,12 +255,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCopyConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L14575)
+- [`image.gpu\glCopyConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L14575)
 
   **Call shape [`glCopyConvolutionFilter1D`](../../docs/core_catalog/bindings/image.lm2#L14575):**
 
   ```lm2
-  image\gpu\sdl\glCopyConvolutionFilter1D(input_target input_internalformat input_x input_y input_width)
+  image.gpu\sdl\glCopyConvolutionFilter1D(input_target input_internalformat input_x input_y input_width)
   ```
 
   Source: [SDL_opengl.h:2459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2459) · [LMX adapter: image.lm2:14540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14540) · [glCopyConvolutionFilter1D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glCopyConvolutionFilter1D.xml)
@@ -271,12 +271,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCopyConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14536)
+- [`image.gpu\glCopyConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14536)
 
   **Call shape [`glCopyConvolutionFilter1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14536):**
 
   ```lm2
-  image\gpu\sdl\glCopyConvolutionFilter1DEXT(input_target input_internalformat input_x input_y input_width)
+  image.gpu\sdl\glCopyConvolutionFilter1DEXT(input_target input_internalformat input_x input_y input_width)
   ```
 
   Source: [SDL_opengl_glext.h:6953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6953) · [LMX adapter: image.lm2:14501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14501) · [glCopyConvolutionFilter1D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glCopyConvolutionFilter1D.xml)
@@ -287,12 +287,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCopyConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L14686)
+- [`image.gpu\glCopyConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L14686)
 
   **Call shape [`glCopyConvolutionFilter2D`](../../docs/core_catalog/bindings/image.lm2#L14686):**
 
   ```lm2
-  image\gpu\sdl\glCopyConvolutionFilter2D(input_target input_internalformat input_x input_y input_width input_height)
+  image.gpu\sdl\glCopyConvolutionFilter2D(input_target input_internalformat input_x input_y input_width input_height)
   ```
 
   Source: [SDL_opengl.h:2462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2462) · [LMX adapter: image.lm2:14668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14668) · [glCopyConvolutionFilter2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glCopyConvolutionFilter2D.xml)
@@ -303,12 +303,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCopyConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14664)
+- [`image.gpu\glCopyConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14664)
 
   **Call shape [`glCopyConvolutionFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14664):**
 
   ```lm2
-  image\gpu\sdl\glCopyConvolutionFilter2DEXT(input_target input_internalformat input_x input_y input_width input_height)
+  image.gpu\sdl\glCopyConvolutionFilter2DEXT(input_target input_internalformat input_x input_y input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:6954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6954) · [LMX adapter: image.lm2:14646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14646) · [glCopyConvolutionFilter2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glCopyConvolutionFilter2D.xml)
@@ -319,12 +319,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L13580)
+- [`image.gpu\glGetConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L13580)
 
   **Call shape [`glGetConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L13580):**
 
   ```lm2
-  image\gpu\sdl\glGetConvolutionFilter(input_target input_format input_type input_image)
+  image.gpu\sdl\glGetConvolutionFilter(input_target input_format input_type input_image)
   ```
 
   Source: [SDL_opengl.h:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2466) · [LMX adapter: image.lm2:13565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13565) · [glGetConvolutionFilter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetConvolutionFilter.xml)
@@ -335,12 +335,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetConvolutionFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L13392)
+- [`image.gpu\glGetConvolutionFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L13392)
 
   **Call shape [`glGetConvolutionFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L13392):**
 
   ```lm2
-  image\gpu\sdl\glGetConvolutionFilterEXT(input_target input_format input_type input_image)
+  image.gpu\sdl\glGetConvolutionFilterEXT(input_target input_format input_type input_image)
   ```
 
   Source: [SDL_opengl_glext.h:6955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6955) · [LMX adapter: image.lm2:13383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13383) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -351,12 +351,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L16218)
+- [`image.gpu\glGetConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L16218)
 
   **Call shape [`glGetConvolutionParameterfv`](../../docs/core_catalog/bindings/image.lm2#L16218):**
 
   ```lm2
-  image\gpu\sdl\glGetConvolutionParameterfv(input_target input_pname input_params)
+  image.gpu\sdl\glGetConvolutionParameterfv(input_target input_pname input_params)
   ```
 
   <a id="worked-capi_bc9cdc7cd83845ed"></a>
@@ -366,7 +366,7 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glGetConvolutionParameterfv(target pname params)
+      image.gpu\sdl\glGetConvolutionParameterfv(target pname params)
       calls += 1
   ```
 
@@ -380,12 +380,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16156)
+- [`image.gpu\glGetConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16156)
 
   **Call shape [`glGetConvolutionParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16156):**
 
   ```lm2
-  image\gpu\sdl\glGetConvolutionParameterfvEXT(input_target input_pname input_params)
+  image.gpu\sdl\glGetConvolutionParameterfvEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:6956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6956) · [LMX adapter: image.lm2:16129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16129)
@@ -396,12 +396,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16600)
+- [`image.gpu\glGetConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16600)
 
   **Call shape [`glGetConvolutionParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16600):**
 
   ```lm2
-  image\gpu\sdl\glGetConvolutionParameteriv(input_target input_pname input_params)
+  image.gpu\sdl\glGetConvolutionParameteriv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:2472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2472) · [LMX adapter: image.lm2:16577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16577) · [glGetConvolutionParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetConvolutionParameter.xml)
@@ -412,12 +412,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16444)
+- [`image.gpu\glGetConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16444)
 
   **Call shape [`glGetConvolutionParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16444):**
 
   ```lm2
-  image\gpu\sdl\glGetConvolutionParameterivEXT(input_target input_pname input_params)
+  image.gpu\sdl\glGetConvolutionParameterivEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:6957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6957) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16401)
@@ -428,12 +428,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L15976)
+- [`image.gpu\glGetConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L15976)
 
   **Call shape [`glGetConvolutionParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L15976):**
 
   ```lm2
-  image\gpu\sdl\glGetConvolutionParameterxvOES(input_target input_pname input_params)
+  image.gpu\sdl\glGetConvolutionParameterxvOES(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:5574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5574) · [LMX adapter: image.lm2:15968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15968)
@@ -444,12 +444,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L13621)
+- [`image.gpu\glGetSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L13621)
 
   **Call shape [`glGetSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L13621):**
 
   ```lm2
-  image\gpu\sdl\glGetSeparableFilter(input_target input_format input_type input_row input_column input_span)
+  image.gpu\sdl\glGetSeparableFilter(input_target input_format input_type input_row input_column input_span)
   ```
 
   Source: [SDL_opengl.h:2479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2479) · [LMX adapter: image.lm2:13604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13604) · [glGetSeparableFilter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetSeparableFilter.xml)
@@ -460,12 +460,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetSeparableFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L13637)
+- [`image.gpu\glGetSeparableFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L13637)
 
   **Call shape [`glGetSeparableFilterEXT`](../../docs/core_catalog/bindings/image.lm2#L13637):**
 
   ```lm2
-  image\gpu\sdl\glGetSeparableFilterEXT(input_target input_format input_type input_row input_column input_span)
+  image.gpu\sdl\glGetSeparableFilterEXT(input_target input_format input_type input_row input_column input_span)
   ```
 
   Source: [SDL_opengl_glext.h:6958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6958) · [LMX adapter: image.lm2:13626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13626) · [gl.xml:15289](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15289)
@@ -476,12 +476,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L13005)
+- [`image.gpu\glGetnConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L13005)
 
   **Call shape [`glGetnConvolutionFilter`](../../docs/core_catalog/bindings/image.lm2#L13005):**
 
   ```lm2
-  image\gpu\sdl\glGetnConvolutionFilter(input_target input_format input_type input_bufSize input_image)
+  image.gpu\sdl\glGetnConvolutionFilter(input_target input_format input_type input_bufSize input_image)
   ```
 
   Source: [SDL_opengl_glext.h:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3134) · [LMX adapter: image.lm2:12994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12994) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -492,12 +492,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnConvolutionFilterARB`](../../docs/core_catalog/bindings/image.lm2#L13014)
+- [`image.gpu\glGetnConvolutionFilterARB`](../../docs/core_catalog/bindings/image.lm2#L13014)
 
   **Call shape [`glGetnConvolutionFilterARB`](../../docs/core_catalog/bindings/image.lm2#L13014):**
 
   ```lm2
-  image\gpu\sdl\glGetnConvolutionFilterARB(input_target input_format input_type input_bufSize input_image)
+  image.gpu\sdl\glGetnConvolutionFilterARB(input_target input_format input_type input_bufSize input_image)
   ```
 
   Source: [SDL_opengl_glext.h:4275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4275) · [LMX adapter: image.lm2:12994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12994) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -508,12 +508,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L13099)
+- [`image.gpu\glGetnSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L13099)
 
   **Call shape [`glGetnSeparableFilter`](../../docs/core_catalog/bindings/image.lm2#L13099):**
 
   ```lm2
-  image\gpu\sdl\glGetnSeparableFilter(input_target input_format input_type input_rowBufSize input_row input_columnBufSize input_column input_span)
+  image.gpu\sdl\glGetnSeparableFilter(input_target input_format input_type input_rowBufSize input_row input_columnBufSize input_column input_span)
   ```
 
   Source: [SDL_opengl_glext.h:3135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3135) · [LMX adapter: image.lm2:13083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13083) · [gl.xml:16388](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16388)
@@ -524,12 +524,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnSeparableFilterARB`](../../docs/core_catalog/bindings/image.lm2#L13111)
+- [`image.gpu\glGetnSeparableFilterARB`](../../docs/core_catalog/bindings/image.lm2#L13111)
 
   **Call shape [`glGetnSeparableFilterARB`](../../docs/core_catalog/bindings/image.lm2#L13111):**
 
   ```lm2
-  image\gpu\sdl\glGetnSeparableFilterARB(input_target input_format input_type input_rowBufSize input_row input_columnBufSize input_column input_span)
+  image.gpu\sdl\glGetnSeparableFilterARB(input_target input_format input_type input_rowBufSize input_row input_columnBufSize input_column input_span)
   ```
 
   Source: [SDL_opengl_glext.h:4276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4276) · [LMX adapter: image.lm2:13083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13083) · [gl.xml:16399](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16399)
@@ -540,12 +540,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSeparableFilter2D`](../../docs/core_catalog/bindings/image.lm2#L15196)
+- [`image.gpu\glSeparableFilter2D`](../../docs/core_catalog/bindings/image.lm2#L15196)
 
   **Call shape [`glSeparableFilter2D`](../../docs/core_catalog/bindings/image.lm2#L15196):**
 
   ```lm2
-  image\gpu\sdl\glSeparableFilter2D(input_target input_internalformat input_width input_height input_format input_type input_row input_column)
+  image.gpu\sdl\glSeparableFilter2D(input_target input_internalformat input_width input_height input_format input_type input_row input_column)
   ```
 
   Source: [SDL_opengl.h:2475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2475) · [LMX adapter: image.lm2:15165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15165) · [glSeparableFilter2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSeparableFilter2D.xml)
@@ -556,12 +556,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSeparableFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15128)
+- [`image.gpu\glSeparableFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15128)
 
   **Call shape [`glSeparableFilter2DEXT`](../../docs/core_catalog/bindings/image.lm2#L15128):**
 
   ```lm2
-  image\gpu\sdl\glSeparableFilter2DEXT(input_target input_internalformat input_width input_height input_format input_type input_row input_column)
+  image.gpu\sdl\glSeparableFilter2DEXT(input_target input_internalformat input_width input_height input_format input_type input_row input_column)
   ```
 
   Source: [SDL_opengl_glext.h:6959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6959) · [LMX adapter: image.lm2:15097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15097) · [glSeparableFilter2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSeparableFilter2D.xml)
@@ -586,12 +586,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 | `values`, `bufSize` | Output counts/minima/maxima and array capacity in bytes. |
 | `pname`, `params` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 
-- [`image\gpu\glGetHistogram`](../../docs/core_catalog/bindings/image.lm2#L12288)
+- [`image.gpu\glGetHistogram`](../../docs/core_catalog/bindings/image.lm2#L12288)
 
   **Call shape [`glGetHistogram`](../../docs/core_catalog/bindings/image.lm2#L12288):**
 
   ```lm2
-  image\gpu\sdl\glGetHistogram(input_target input_reset input_format input_type input_values)
+  image.gpu\sdl\glGetHistogram(input_target input_reset input_format input_type input_values)
   ```
 
   Source: [SDL_opengl.h:2414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2414) · [LMX adapter: image.lm2:12269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12269) · [glGetHistogram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetHistogram.xml)
@@ -602,12 +602,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L12255)
+- [`image.gpu\glGetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L12255)
 
   **Call shape [`glGetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L12255):**
 
   ```lm2
-  image\gpu\sdl\glGetHistogramEXT(input_target input_reset input_format input_type input_values)
+  image.gpu\sdl\glGetHistogramEXT(input_target input_reset input_format input_type input_values)
   ```
 
   Source: [SDL_opengl_glext.h:7969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7969) · [LMX adapter: image.lm2:12243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12243) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -618,12 +618,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetHistogramParameterfv`](../../docs/core_catalog/bindings/image.lm2#L16227)
+- [`image.gpu\glGetHistogramParameterfv`](../../docs/core_catalog/bindings/image.lm2#L16227)
 
   **Call shape [`glGetHistogramParameterfv`](../../docs/core_catalog/bindings/image.lm2#L16227):**
 
   ```lm2
-  image\gpu\sdl\glGetHistogramParameterfv(input_target input_pname input_params)
+  image.gpu\sdl\glGetHistogramParameterfv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:2418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2418) · [LMX adapter: image.lm2:16195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16195) · [glGetHistogramParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetHistogramParameter.xml)
@@ -634,12 +634,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetHistogramParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16163)
+- [`image.gpu\glGetHistogramParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16163)
 
   **Call shape [`glGetHistogramParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16163):**
 
   ```lm2
-  image\gpu\sdl\glGetHistogramParameterfvEXT(input_target input_pname input_params)
+  image.gpu\sdl\glGetHistogramParameterfvEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7970) · [LMX adapter: image.lm2:16129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16129)
@@ -650,12 +650,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetHistogramParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16609)
+- [`image.gpu\glGetHistogramParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16609)
 
   **Call shape [`glGetHistogramParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16609):**
 
   ```lm2
-  image\gpu\sdl\glGetHistogramParameteriv(input_target input_pname input_params)
+  image.gpu\sdl\glGetHistogramParameteriv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:2421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2421) · [LMX adapter: image.lm2:16577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16577) · [glGetHistogramParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetHistogramParameter.xml)
@@ -666,12 +666,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetHistogramParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16466)
+- [`image.gpu\glGetHistogramParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16466)
 
   **Call shape [`glGetHistogramParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16466):**
 
   ```lm2
-  image\gpu\sdl\glGetHistogramParameterivEXT(input_target input_pname input_params)
+  image.gpu\sdl\glGetHistogramParameterivEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7971) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16401)
@@ -682,12 +682,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetHistogramParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L15983)
+- [`image.gpu\glGetHistogramParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L15983)
 
   **Call shape [`glGetHistogramParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L15983):**
 
   ```lm2
-  image\gpu\sdl\glGetHistogramParameterxvOES(input_target input_pname input_params)
+  image.gpu\sdl\glGetHistogramParameterxvOES(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:5575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5575) · [LMX adapter: image.lm2:15968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15968)
@@ -698,12 +698,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnHistogram`](../../docs/core_catalog/bindings/image.lm2#L12208)
+- [`image.gpu\glGetnHistogram`](../../docs/core_catalog/bindings/image.lm2#L12208)
 
   **Call shape [`glGetnHistogram`](../../docs/core_catalog/bindings/image.lm2#L12208):**
 
   ```lm2
-  image\gpu\sdl\glGetnHistogram(input_target input_reset input_format input_type input_bufSize input_values)
+  image.gpu\sdl\glGetnHistogram(input_target input_reset input_format input_type input_bufSize input_values)
   ```
 
   Source: [SDL_opengl_glext.h:3136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3136) · [LMX adapter: image.lm2:12194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12194) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -714,12 +714,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnHistogramARB`](../../docs/core_catalog/bindings/image.lm2#L12218)
+- [`image.gpu\glGetnHistogramARB`](../../docs/core_catalog/bindings/image.lm2#L12218)
 
   **Call shape [`glGetnHistogramARB`](../../docs/core_catalog/bindings/image.lm2#L12218):**
 
   ```lm2
-  image\gpu\sdl\glGetnHistogramARB(input_target input_reset input_format input_type input_bufSize input_values)
+  image.gpu\sdl\glGetnHistogramARB(input_target input_reset input_format input_type input_bufSize input_values)
   ```
 
   Source: [SDL_opengl_glext.h:4277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4277) · [LMX adapter: image.lm2:12194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12194) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -730,12 +730,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glHistogram`](../../docs/core_catalog/bindings/image.lm2#L20753)
+- [`image.gpu\glHistogram`](../../docs/core_catalog/bindings/image.lm2#L20753)
 
   **Call shape [`glHistogram`](../../docs/core_catalog/bindings/image.lm2#L20753):**
 
   ```lm2
-  image\gpu\sdl\glHistogram(input_target input_width input_internalformat input_sink)
+  image.gpu\sdl\glHistogram(input_target input_width input_internalformat input_sink)
   ```
 
   Source: [SDL_opengl.h:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2409) · [LMX adapter: image.lm2:20736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20736) · [glHistogram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glHistogram.xml)
@@ -746,12 +746,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L20732)
+- [`image.gpu\glHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L20732)
 
   **Call shape [`glHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L20732):**
 
   ```lm2
-  image\gpu\sdl\glHistogramEXT(input_target input_width input_internalformat input_sink)
+  image.gpu\sdl\glHistogramEXT(input_target input_width input_internalformat input_sink)
   ```
 
   Source: [SDL_opengl_glext.h:7975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7975) · [LMX adapter: image.lm2:20715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20715) · [glHistogram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glHistogram.xml)
@@ -762,12 +762,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMinmax`](../../docs/core_catalog/bindings/image.lm2#L12822)
+- [`image.gpu\glMinmax`](../../docs/core_catalog/bindings/image.lm2#L12822)
 
   **Call shape [`glMinmax`](../../docs/core_catalog/bindings/image.lm2#L12822):**
 
   ```lm2
-  image\gpu\sdl\glMinmax(input_target input_internalformat input_sink)
+  image.gpu\sdl\glMinmax(input_target input_internalformat input_sink)
   ```
 
   Source: [SDL_opengl.h:2424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2424) · [LMX adapter: image.lm2:12809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12809) · [glMinmax.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMinmax.xml)
@@ -778,12 +778,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L12805)
+- [`image.gpu\glMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L12805)
 
   **Call shape [`glMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L12805):**
 
   ```lm2
-  image\gpu\sdl\glMinmaxEXT(input_target input_internalformat input_sink)
+  image.gpu\sdl\glMinmaxEXT(input_target input_internalformat input_sink)
   ```
 
   Source: [SDL_opengl_glext.h:7976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7976) · [LMX adapter: image.lm2:12792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12792) · [glMinmax.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMinmax.xml)
@@ -794,12 +794,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glResetHistogram`](../../docs/core_catalog/bindings/image.lm2#L6262)
+- [`image.gpu\glResetHistogram`](../../docs/core_catalog/bindings/image.lm2#L6262)
 
   **Call shape [`glResetHistogram`](../../docs/core_catalog/bindings/image.lm2#L6262):**
 
   ```lm2
-  image\gpu\sdl\glResetHistogram(input_target)
+  image.gpu\sdl\glResetHistogram(input_target)
   ```
 
   Source: [SDL_opengl.h:2412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2412) · [LMX adapter: image.lm2:6257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6257) · [glResetHistogram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glResetHistogram.xml)
@@ -810,12 +810,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glResetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L6248)
+- [`image.gpu\glResetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L6248)
 
   **Call shape [`glResetHistogramEXT`](../../docs/core_catalog/bindings/image.lm2#L6248):**
 
   ```lm2
-  image\gpu\sdl\glResetHistogramEXT(input_target)
+  image.gpu\sdl\glResetHistogramEXT(input_target)
   ```
 
   Source: [SDL_opengl_glext.h:7977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7977) · [LMX adapter: image.lm2:6202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6202) · [glResetHistogram.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glResetHistogram.xml)
@@ -826,12 +826,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glResetMinmax`](../../docs/core_catalog/bindings/image.lm2#L6267)
+- [`image.gpu\glResetMinmax`](../../docs/core_catalog/bindings/image.lm2#L6267)
 
   **Call shape [`glResetMinmax`](../../docs/core_catalog/bindings/image.lm2#L6267):**
 
   ```lm2
-  image\gpu\sdl\glResetMinmax(input_target)
+  image.gpu\sdl\glResetMinmax(input_target)
   ```
 
   <a id="worked-capi_bb0959f3bb3cfce5"></a>
@@ -841,7 +841,7 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glResetMinmax(target)
+      image.gpu\sdl\glResetMinmax(target)
       settingsChanged := 0
   ```
 
@@ -855,12 +855,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glResetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L6253)
+- [`image.gpu\glResetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L6253)
 
   **Call shape [`glResetMinmaxEXT`](../../docs/core_catalog/bindings/image.lm2#L6253):**
 
   ```lm2
-  image\gpu\sdl\glResetMinmaxEXT(input_target)
+  image.gpu\sdl\glResetMinmaxEXT(input_target)
   ```
 
   Source: [SDL_opengl_glext.h:7978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7978) · [LMX adapter: image.lm2:6202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6202) · [glResetMinmax.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glResetMinmax.xml)
@@ -882,12 +882,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 | `values`, `mapsize`, `size`, `bufSize` | Value array and element count; bufSize bounds output storage in bytes. |
 | `pname`, `param` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 
-- [`image\gpu\glGetPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L24679)
+- [`image.gpu\glGetPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L24679)
 
   **Call shape [`glGetPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L24679):**
 
   ```lm2
-  image\gpu\sdl\glGetPixelMapfv(input_map input_values)
+  image.gpu\sdl\glGetPixelMapfv(input_map input_values)
   ```
 
   <a id="worked-capi_45c673fec975d461"></a>
@@ -897,7 +897,7 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glGetPixelMapfv(map values)
+      image.gpu\sdl\glGetPixelMapfv(map values)
       calls += 1
   ```
 
@@ -911,12 +911,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L24845)
+- [`image.gpu\glGetPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L24845)
 
   **Call shape [`glGetPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L24845):**
 
   ```lm2
-  image\gpu\sdl\glGetPixelMapuiv(input_map input_values)
+  image.gpu\sdl\glGetPixelMapuiv(input_map input_values)
   ```
 
   Source: [SDL_opengl.h:1246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1246) · [LMX adapter: image.lm2:24836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24836) · [glGetPixelMap.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetPixelMap.xml)
@@ -927,12 +927,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L24871)
+- [`image.gpu\glGetPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L24871)
 
   **Call shape [`glGetPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L24871):**
 
   ```lm2
-  image\gpu\sdl\glGetPixelMapusv(input_map input_values)
+  image.gpu\sdl\glGetPixelMapusv(input_map input_values)
   ```
 
   Source: [SDL_opengl.h:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1247) · [LMX adapter: image.lm2:24862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24862) · [glGetPixelMap.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGetPixelMap.xml)
@@ -943,12 +943,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPixelMapxv`](../../docs/core_catalog/bindings/image.lm2#L20166)
+- [`image.gpu\glGetPixelMapxv`](../../docs/core_catalog/bindings/image.lm2#L20166)
 
   **Call shape [`glGetPixelMapxv`](../../docs/core_catalog/bindings/image.lm2#L20166):**
 
   ```lm2
-  image\gpu\sdl\glGetPixelMapxv(input_map input_size input_values)
+  image.gpu\sdl\glGetPixelMapxv(input_map input_size input_values)
   ```
 
   Source: [SDL_opengl_glext.h:5579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5579) · [LMX adapter: image.lm2:20157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20157) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -959,12 +959,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L21748)
+- [`image.gpu\glGetnPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L21748)
 
   **Call shape [`glGetnPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L21748):**
 
   ```lm2
-  image\gpu\sdl\glGetnPixelMapfv(input_map input_bufSize input_values)
+  image.gpu\sdl\glGetnPixelMapfv(input_map input_bufSize input_values)
   ```
 
   Source: [SDL_opengl_glext.h:3129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3129) · [LMX adapter: image.lm2:21739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21739) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -975,12 +975,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnPixelMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L21755)
+- [`image.gpu\glGetnPixelMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L21755)
 
   **Call shape [`glGetnPixelMapfvARB`](../../docs/core_catalog/bindings/image.lm2#L21755):**
 
   ```lm2
-  image\gpu\sdl\glGetnPixelMapfvARB(input_map input_bufSize input_values)
+  image.gpu\sdl\glGetnPixelMapfvARB(input_map input_bufSize input_values)
   ```
 
   Source: [SDL_opengl_glext.h:4270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4270) · [LMX adapter: image.lm2:21739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21739) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -991,12 +991,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L21769)
+- [`image.gpu\glGetnPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L21769)
 
   **Call shape [`glGetnPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L21769):**
 
   ```lm2
-  image\gpu\sdl\glGetnPixelMapuiv(input_map input_bufSize input_values)
+  image.gpu\sdl\glGetnPixelMapuiv(input_map input_bufSize input_values)
   ```
 
   Source: [SDL_opengl_glext.h:3130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3130) · [LMX adapter: image.lm2:21760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21760) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1007,12 +1007,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnPixelMapuivARB`](../../docs/core_catalog/bindings/image.lm2#L21776)
+- [`image.gpu\glGetnPixelMapuivARB`](../../docs/core_catalog/bindings/image.lm2#L21776)
 
   **Call shape [`glGetnPixelMapuivARB`](../../docs/core_catalog/bindings/image.lm2#L21776):**
 
   ```lm2
-  image\gpu\sdl\glGetnPixelMapuivARB(input_map input_bufSize input_values)
+  image.gpu\sdl\glGetnPixelMapuivARB(input_map input_bufSize input_values)
   ```
 
   Source: [SDL_opengl_glext.h:4271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4271) · [LMX adapter: image.lm2:21760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21760) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1023,12 +1023,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L21816)
+- [`image.gpu\glGetnPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L21816)
 
   **Call shape [`glGetnPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L21816):**
 
   ```lm2
-  image\gpu\sdl\glGetnPixelMapusv(input_map input_bufSize input_values)
+  image.gpu\sdl\glGetnPixelMapusv(input_map input_bufSize input_values)
   ```
 
   Source: [SDL_opengl_glext.h:3131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3131) · [LMX adapter: image.lm2:21807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21807) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1039,12 +1039,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetnPixelMapusvARB`](../../docs/core_catalog/bindings/image.lm2#L21823)
+- [`image.gpu\glGetnPixelMapusvARB`](../../docs/core_catalog/bindings/image.lm2#L21823)
 
   **Call shape [`glGetnPixelMapusvARB`](../../docs/core_catalog/bindings/image.lm2#L21823):**
 
   ```lm2
-  image\gpu\sdl\glGetnPixelMapusvARB(input_map input_bufSize input_values)
+  image.gpu\sdl\glGetnPixelMapusvARB(input_map input_bufSize input_values)
   ```
 
   Source: [SDL_opengl_glext.h:4272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4272) · [LMX adapter: image.lm2:21807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21807) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1055,12 +1055,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L21900)
+- [`image.gpu\glPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L21900)
 
   **Call shape [`glPixelMapfv`](../../docs/core_catalog/bindings/image.lm2#L21900):**
 
   ```lm2
-  image\gpu\sdl\glPixelMapfv(input_map input_mapsize input_values)
+  image.gpu\sdl\glPixelMapfv(input_map input_mapsize input_values)
   ```
 
   Source: [SDL_opengl.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1238) · [LMX adapter: image.lm2:21889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21889) · [glPixelMap.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glPixelMap.xml)
@@ -1071,12 +1071,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L21950)
+- [`image.gpu\glPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L21950)
 
   **Call shape [`glPixelMapuiv`](../../docs/core_catalog/bindings/image.lm2#L21950):**
 
   ```lm2
-  image\gpu\sdl\glPixelMapuiv(input_map input_mapsize input_values)
+  image.gpu\sdl\glPixelMapuiv(input_map input_mapsize input_values)
   ```
 
   Source: [SDL_opengl.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1240) · [LMX adapter: image.lm2:21939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21939) · [glPixelMap.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glPixelMap.xml)
@@ -1087,12 +1087,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L21995)
+- [`image.gpu\glPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L21995)
 
   **Call shape [`glPixelMapusv`](../../docs/core_catalog/bindings/image.lm2#L21995):**
 
   ```lm2
-  image\gpu\sdl\glPixelMapusv(input_map input_mapsize input_values)
+  image.gpu\sdl\glPixelMapusv(input_map input_mapsize input_values)
   ```
 
   Source: [SDL_opengl.h:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1242) · [LMX adapter: image.lm2:21984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21984) · [glPixelMap.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glPixelMap.xml)
@@ -1103,12 +1103,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelMapx`](../../docs/core_catalog/bindings/image.lm2#L20234)
+- [`image.gpu\glPixelMapx`](../../docs/core_catalog/bindings/image.lm2#L20234)
 
   **Call shape [`glPixelMapx`](../../docs/core_catalog/bindings/image.lm2#L20234):**
 
   ```lm2
-  image\gpu\sdl\glPixelMapx(input_map input_size input_values)
+  image.gpu\sdl\glPixelMapx(input_map input_size input_values)
   ```
 
   Source: [SDL_opengl_glext.h:5599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5599) · [LMX adapter: image.lm2:20225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20225) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1119,12 +1119,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelTransferf`](../../docs/core_catalog/bindings/image.lm2#L17711)
+- [`image.gpu\glPixelTransferf`](../../docs/core_catalog/bindings/image.lm2#L17711)
 
   **Call shape [`glPixelTransferf`](../../docs/core_catalog/bindings/image.lm2#L17711):**
 
   ```lm2
-  image\gpu\sdl\glPixelTransferf(input_pname input_param)
+  image.gpu\sdl\glPixelTransferf(input_pname input_param)
   ```
 
   Source: [SDL_opengl.h:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1235) · [LMX adapter: image.lm2:17675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17675) · [glPixelTransfer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glPixelTransfer.xml)
@@ -1135,12 +1135,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelTransferi`](../../docs/core_catalog/bindings/image.lm2#L18210)
+- [`image.gpu\glPixelTransferi`](../../docs/core_catalog/bindings/image.lm2#L18210)
 
   **Call shape [`glPixelTransferi`](../../docs/core_catalog/bindings/image.lm2#L18210):**
 
   ```lm2
-  image\gpu\sdl\glPixelTransferi(input_pname input_param)
+  image.gpu\sdl\glPixelTransferi(input_pname input_param)
   ```
 
   Source: [SDL_opengl.h:1236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1236) · [LMX adapter: image.lm2:18175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18175) · [glPixelTransfer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glPixelTransfer.xml)
@@ -1151,12 +1151,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelTransferxOES`](../../docs/core_catalog/bindings/image.lm2#L17493)
+- [`image.gpu\glPixelTransferxOES`](../../docs/core_catalog/bindings/image.lm2#L17493)
 
   **Call shape [`glPixelTransferxOES`](../../docs/core_catalog/bindings/image.lm2#L17493):**
 
   ```lm2
-  image\gpu\sdl\glPixelTransferxOES(input_pname input_param)
+  image.gpu\sdl\glPixelTransferxOES(input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:5601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5601) · [LMX adapter: image.lm2:17468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17468) · [gl.xml:20293](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20293)
@@ -1181,12 +1181,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 | `first`, `count`, `maxCount`, `index`, `entry`, `viewport`, `samples`, `locations`, `location`, `order` | Rate/sample-position table range, viewport, sample count and processing order. |
 | `pname`, `param`, `params`, `synchronize` | Selected parameter/value or request to synchronize a shading-rate change. |
 
-- [`image\gpu\glBindShadingRateImageNV`](../../docs/core_catalog/bindings/image.lm2#L9746)
+- [`image.gpu\glBindShadingRateImageNV`](../../docs/core_catalog/bindings/image.lm2#L9746)
 
   **Call shape [`glBindShadingRateImageNV`](../../docs/core_catalog/bindings/image.lm2#L9746):**
 
   ```lm2
-  image\gpu\sdl\glBindShadingRateImageNV(input_texture)
+  image.gpu\sdl\glBindShadingRateImageNV(input_texture)
   ```
 
   Source: [SDL_opengl_glext.h:11468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11468) · [LMX adapter: image.lm2:9741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9741) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1197,12 +1197,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L6069)
+- [`image.gpu\glCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L6069)
 
   **Call shape [`glCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L6069):**
 
   ```lm2
-  image\gpu\sdl\glCombinerInputNV(input_stage input_portion input_variable input_input input_mapping input_componentUsage)
+  image.gpu\sdl\glCombinerInputNV(input_stage input_portion input_variable input_input input_mapping input_componentUsage)
   ```
 
   Source: [SDL_opengl_glext.h:11284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11284) · [LMX adapter: image.lm2:6059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6059) · [gl.xml:9327](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L9327)
@@ -1213,12 +1213,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCombinerOutputNV`](../../docs/core_catalog/bindings/image.lm2#L12872)
+- [`image.gpu\glCombinerOutputNV`](../../docs/core_catalog/bindings/image.lm2#L12872)
 
   **Call shape [`glCombinerOutputNV`](../../docs/core_catalog/bindings/image.lm2#L12872):**
 
   ```lm2
-  image\gpu\sdl\glCombinerOutputNV(input_stage input_portion input_abOutput input_cdOutput input_sumOutput input_scale input_bias input_abDotProduct input_cdDotProduct input_muxSum)
+  image.gpu\sdl\glCombinerOutputNV(input_stage input_portion input_abOutput input_cdOutput input_sumOutput input_scale input_bias input_abDotProduct input_cdDotProduct input_muxSum)
   ```
 
   Source: [SDL_opengl_glext.h:11285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11285) · [LMX adapter: image.lm2:12857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12857) · [gl.xml:9337](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L9337)
@@ -1229,12 +1229,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCombinerParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L17613)
+- [`image.gpu\glCombinerParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L17613)
 
   **Call shape [`glCombinerParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L17613):**
 
   ```lm2
-  image\gpu\sdl\glCombinerParameterfNV(input_pname input_param)
+  image.gpu\sdl\glCombinerParameterfNV(input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:11281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11281) · [LMX adapter: image.lm2:17606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17606)
@@ -1245,12 +1245,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCombinerParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L25252)
+- [`image.gpu\glCombinerParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L25252)
 
   **Call shape [`glCombinerParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L25252):**
 
   ```lm2
-  image\gpu\sdl\glCombinerParameterfvNV(input_pname input_params)
+  image.gpu\sdl\glCombinerParameterfvNV(input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11280) · [LMX adapter: image.lm2:25245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25245)
@@ -1261,12 +1261,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCombinerParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L18109)
+- [`image.gpu\glCombinerParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L18109)
 
   **Call shape [`glCombinerParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L18109):**
 
   ```lm2
-  image\gpu\sdl\glCombinerParameteriNV(input_pname input_param)
+  image.gpu\sdl\glCombinerParameteriNV(input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:11283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11283) · [LMX adapter: image.lm2:18102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18102)
@@ -1277,12 +1277,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCombinerParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L25500)
+- [`image.gpu\glCombinerParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L25500)
 
   **Call shape [`glCombinerParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L25500):**
 
   ```lm2
-  image\gpu\sdl\glCombinerParameterivNV(input_pname input_params)
+  image.gpu\sdl\glCombinerParameterivNV(input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11282) · [LMX adapter: image.lm2:25493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25493)
@@ -1293,12 +1293,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L16990)
+- [`image.gpu\glCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L16990)
 
   **Call shape [`glCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L16990):**
 
   ```lm2
-  image\gpu\sdl\glCombinerStageParameterfvNV(input_stage input_pname input_params)
+  image.gpu\sdl\glCombinerStageParameterfvNV(input_stage input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11302) · [LMX adapter: image.lm2:16982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16982) · [gl.xml:9375](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L9375)
@@ -1309,12 +1309,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFinalCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L6382)
+- [`image.gpu\glFinalCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L6382)
 
   **Call shape [`glFinalCombinerInputNV`](../../docs/core_catalog/bindings/image.lm2#L6382):**
 
   ```lm2
-  image\gpu\sdl\glFinalCombinerInputNV(input_variable input_input input_mapping input_componentUsage)
+  image.gpu\sdl\glFinalCombinerInputNV(input_variable input_input input_mapping input_componentUsage)
   ```
 
   Source: [SDL_opengl_glext.h:11286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11286) · [LMX adapter: image.lm2:6374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6374) · [gl.xml:12143](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12143)
@@ -1325,12 +1325,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L15662)
+- [`image.gpu\glFramebufferShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L15662)
 
   **Call shape [`glFramebufferShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L15662):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferShadingRateEXT(input_target input_attachment input_texture input_baseLayer input_numLayers input_texelWidth input_texelHeight)
+  image.gpu\sdl\glFramebufferShadingRateEXT(input_target input_attachment input_texture input_baseLayer input_numLayers input_texelWidth input_texelHeight)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1458) · [LMX adapter: image.lm2:15648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15648) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1341,12 +1341,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L12904)
+- [`image.gpu\glGetCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L12904)
 
   **Call shape [`glGetCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L12904):**
 
   ```lm2
-  image\gpu\sdl\glGetCombinerInputParameterfvNV(input_stage input_portion input_variable input_pname input_params)
+  image.gpu\sdl\glGetCombinerInputParameterfvNV(input_stage input_portion input_variable input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11287) · [LMX adapter: image.lm2:12894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12894) · [gl.xml:13375](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13375)
@@ -1357,12 +1357,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L12919)
+- [`image.gpu\glGetCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L12919)
 
   **Call shape [`glGetCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L12919):**
 
   ```lm2
-  image\gpu\sdl\glGetCombinerInputParameterivNV(input_stage input_portion input_variable input_pname input_params)
+  image.gpu\sdl\glGetCombinerInputParameterivNV(input_stage input_portion input_variable input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11288) · [LMX adapter: image.lm2:12909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12909) · [gl.xml:13384](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13384)
@@ -1373,12 +1373,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetCombinerOutputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L13433)
+- [`image.gpu\glGetCombinerOutputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L13433)
 
   **Call shape [`glGetCombinerOutputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L13433):**
 
   ```lm2
-  image\gpu\sdl\glGetCombinerOutputParameterfvNV(input_stage input_portion input_pname input_params)
+  image.gpu\sdl\glGetCombinerOutputParameterfvNV(input_stage input_portion input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11289) · [LMX adapter: image.lm2:13424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13424) · [gl.xml:13393](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13393)
@@ -1389,12 +1389,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetCombinerOutputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L13481)
+- [`image.gpu\glGetCombinerOutputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L13481)
 
   **Call shape [`glGetCombinerOutputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L13481):**
 
   ```lm2
-  image\gpu\sdl\glGetCombinerOutputParameterivNV(input_stage input_portion input_pname input_params)
+  image.gpu\sdl\glGetCombinerOutputParameterivNV(input_stage input_portion input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11290) · [LMX adapter: image.lm2:13472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13472) · [gl.xml:13401](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13401)
@@ -1405,12 +1405,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L16113)
+- [`image.gpu\glGetCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L16113)
 
   **Call shape [`glGetCombinerStageParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L16113):**
 
   ```lm2
-  image\gpu\sdl\glGetCombinerStageParameterfvNV(input_stage input_pname input_params)
+  image.gpu\sdl\glGetCombinerStageParameterfvNV(input_stage input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11303) · [LMX adapter: image.lm2:16105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16105) · [gl.xml:13409](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13409)
@@ -1421,12 +1421,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFinalCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L16305)
+- [`image.gpu\glGetFinalCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L16305)
 
   **Call shape [`glGetFinalCombinerInputParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L16305):**
 
   ```lm2
-  image\gpu\sdl\glGetFinalCombinerInputParameterfvNV(input_variable input_pname input_params)
+  image.gpu\sdl\glGetFinalCombinerInputParameterfvNV(input_variable input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11291) · [LMX adapter: image.lm2:16297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16297) · [gl.xml:13627](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13627)
@@ -1437,12 +1437,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFinalCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L16717)
+- [`image.gpu\glGetFinalCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L16717)
 
   **Call shape [`glGetFinalCombinerInputParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L16717):**
 
   ```lm2
-  image\gpu\sdl\glGetFinalCombinerInputParameterivNV(input_variable input_pname input_params)
+  image.gpu\sdl\glGetFinalCombinerInputParameterivNV(input_variable input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:11292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11292) · [LMX adapter: image.lm2:16709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16709) · [gl.xml:13634](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13634)
@@ -1453,12 +1453,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFragmentShadingRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L28650)
+- [`image.gpu\glGetFragmentShadingRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L28650)
 
   **Call shape [`glGetFragmentShadingRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L28650):**
 
   ```lm2
-  image\gpu\sdl\glGetFragmentShadingRatesEXT(input_samples input_maxCount input_count input_shadingRates)
+  image.gpu\sdl\glGetFragmentShadingRatesEXT(input_samples input_maxCount input_count input_shadingRates)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1455) · [LMX adapter: image.lm2:28640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28640) · [gl.xml:13745](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13745)
@@ -1469,12 +1469,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L41815)
+- [`image.gpu\glGetShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L41815)
 
   **Call shape [`glGetShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L41815):**
 
   ```lm2
-  image\gpu\sdl\glGetShadingRateImagePaletteNV(input_viewport input_entry input_rate)
+  image.gpu\sdl\glGetShadingRateImagePaletteNV(input_viewport input_entry input_rate)
   ```
 
   Source: [SDL_opengl_glext.h:11469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11469) · [LMX adapter: image.lm2:41807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41807) · [gl.xml:15336](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15336)
@@ -1485,12 +1485,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetShadingRateSampleLocationivNV`](../../docs/core_catalog/bindings/image.lm2#L23823)
+- [`image.gpu\glGetShadingRateSampleLocationivNV`](../../docs/core_catalog/bindings/image.lm2#L23823)
 
   **Call shape [`glGetShadingRateSampleLocationivNV`](../../docs/core_catalog/bindings/image.lm2#L23823):**
 
   ```lm2
-  image\gpu\sdl\glGetShadingRateSampleLocationivNV(input_rate input_samples input_index input_location)
+  image.gpu\sdl\glGetShadingRateSampleLocationivNV(input_rate input_samples input_index input_location)
   ```
 
   Source: [SDL_opengl_glext.h:11470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11470) · [LMX adapter: image.lm2:23813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23813) · [gl.xml:15342](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15342)
@@ -1501,12 +1501,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glShadingRateCombinerOpsEXT`](../../docs/core_catalog/bindings/image.lm2#L5522)
+- [`image.gpu\glShadingRateCombinerOpsEXT`](../../docs/core_catalog/bindings/image.lm2#L5522)
 
   **Call shape [`glShadingRateCombinerOpsEXT`](../../docs/core_catalog/bindings/image.lm2#L5522):**
 
   ```lm2
-  image\gpu\sdl\glShadingRateCombinerOpsEXT(input_combinerOp0 input_combinerOp1)
+  image.gpu\sdl\glShadingRateCombinerOpsEXT(input_combinerOp0 input_combinerOp1)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1457) · [LMX adapter: image.lm2:5516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5516) · [gl.xml:23493](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23493)
@@ -1517,12 +1517,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L5975)
+- [`image.gpu\glShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L5975)
 
   **Call shape [`glShadingRateEXT`](../../docs/core_catalog/bindings/image.lm2#L5975):**
 
   ```lm2
-  image\gpu\sdl\glShadingRateEXT(input_rate)
+  image.gpu\sdl\glShadingRateEXT(input_rate)
   ```
 
   <a id="worked-capi_6bccf0425a7f1d97"></a>
@@ -1532,7 +1532,7 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glShadingRateEXT(rate)
+      image.gpu\sdl\glShadingRateEXT(rate)
       calls += 1
   ```
 
@@ -1546,12 +1546,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glShadingRateImageBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L4833)
+- [`image.gpu\glShadingRateImageBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L4833)
 
   **Call shape [`glShadingRateImageBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L4833):**
 
   ```lm2
-  image\gpu\sdl\glShadingRateImageBarrierNV(input_synchronize)
+  image.gpu\sdl\glShadingRateImageBarrierNV(input_synchronize)
   ```
 
   Source: [SDL_opengl_glext.h:11471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11471) · [LMX adapter: image.lm2:4828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4828) · [gl.xml:23498](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23498)
@@ -1562,12 +1562,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L41398)
+- [`image.gpu\glShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L41398)
 
   **Call shape [`glShadingRateImagePaletteNV`](../../docs/core_catalog/bindings/image.lm2#L41398):**
 
   ```lm2
-  image\gpu\sdl\glShadingRateImagePaletteNV(input_viewport input_first input_count input_rates)
+  image.gpu\sdl\glShadingRateImagePaletteNV(input_viewport input_first input_count input_rates)
   ```
 
   Source: [SDL_opengl_glext.h:11472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11472) · [LMX adapter: image.lm2:41388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41388) · [gl.xml:23506](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23506)
@@ -1578,12 +1578,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glShadingRateQCOM`](../../docs/core_catalog/bindings/image.lm2#L5980)
+- [`image.gpu\glShadingRateQCOM`](../../docs/core_catalog/bindings/image.lm2#L5980)
 
   **Call shape [`glShadingRateQCOM`](../../docs/core_catalog/bindings/image.lm2#L5980):**
 
   ```lm2
-  image\gpu\sdl\glShadingRateQCOM(input_rate)
+  image.gpu\sdl\glShadingRateQCOM(input_rate)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3949) · [LMX adapter: image.lm2:5970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5970) · [gl.xml:23502](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23502)
@@ -1594,12 +1594,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glShadingRateSampleOrderCustomNV`](../../docs/core_catalog/bindings/image.lm2#L24290)
+- [`image.gpu\glShadingRateSampleOrderCustomNV`](../../docs/core_catalog/bindings/image.lm2#L24290)
 
   **Call shape [`glShadingRateSampleOrderCustomNV`](../../docs/core_catalog/bindings/image.lm2#L24290):**
 
   ```lm2
-  image\gpu\sdl\glShadingRateSampleOrderCustomNV(input_rate input_samples input_locations)
+  image.gpu\sdl\glShadingRateSampleOrderCustomNV(input_rate input_samples input_locations)
   ```
 
   Source: [SDL_opengl_glext.h:11474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11474) · [LMX adapter: image.lm2:24281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24281) · [gl.xml:23517](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23517)
@@ -1610,12 +1610,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glShadingRateSampleOrderNV`](../../docs/core_catalog/bindings/image.lm2#L5893)
+- [`image.gpu\glShadingRateSampleOrderNV`](../../docs/core_catalog/bindings/image.lm2#L5893)
 
   **Call shape [`glShadingRateSampleOrderNV`](../../docs/core_catalog/bindings/image.lm2#L5893):**
 
   ```lm2
-  image\gpu\sdl\glShadingRateSampleOrderNV(input_order)
+  image.gpu\sdl\glShadingRateSampleOrderNV(input_order)
   ```
 
   Source: [SDL_opengl_glext.h:11473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11473) · [LMX adapter: image.lm2:5888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5888) · [gl.xml:23513](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23513)
@@ -1639,12 +1639,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 | `x`, `y`, `width`, `height` | Source framebuffer region. |
 | `pixels`, `data`, `pointer`, `bufSize`, `length` | Pixel storage or buffer address and available size in bytes. Read fills the destination; PixelDataRange describes a client-memory range. |
 
-- [`image\gpu\glCopyPixels`](../../docs/core_catalog/bindings/image.lm2#L27002)
+- [`image.gpu\glCopyPixels`](../../docs/core_catalog/bindings/image.lm2#L27002)
 
   **Call shape [`glCopyPixels`](../../docs/core_catalog/bindings/image.lm2#L27002):**
 
   ```lm2
-  image\gpu\sdl\glCopyPixels(input_x input_y input_width input_height input_type)
+  image.gpu\sdl\glCopyPixels(input_x input_y input_width input_height input_type)
   ```
 
   Source: [SDL_opengl.h:1263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1263) · [LMX adapter: image.lm2:26986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26986) · [glCopyPixels.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glCopyPixels.xml)
@@ -1655,12 +1655,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L21679)
+- [`image.gpu\glPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L21679)
 
   **Call shape [`glPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L21679):**
 
   ```lm2
-  image\gpu\sdl\glPixelDataRangeNV(input_target input_length input_pointer)
+  image.gpu\sdl\glPixelDataRangeNV(input_target input_length input_pointer)
   ```
 
   Source: [SDL_opengl_glext.h:11129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11129) · [LMX adapter: image.lm2:21670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21670) · [gl.xml:20203](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20203)
@@ -1671,12 +1671,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelStoref`](../../docs/core_catalog/bindings/image.lm2#L17702)
+- [`image.gpu\glPixelStoref`](../../docs/core_catalog/bindings/image.lm2#L17702)
 
   **Call shape [`glPixelStoref`](../../docs/core_catalog/bindings/image.lm2#L17702):**
 
   ```lm2
-  image\gpu\sdl\glPixelStoref(input_pname input_param)
+  image.gpu\sdl\glPixelStoref(input_pname input_param)
   ```
 
   <a id="worked-capi_9876334cf0c2d219"></a>
@@ -1686,7 +1686,7 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glPixelStoref(pname param)
+      image.gpu\sdl\glPixelStoref(pname param)
       calls += 1
   ```
 
@@ -1700,12 +1700,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelStorei`](../../docs/core_catalog/bindings/image.lm2#L18201)
+- [`image.gpu\glPixelStorei`](../../docs/core_catalog/bindings/image.lm2#L18201)
 
   **Call shape [`glPixelStorei`](../../docs/core_catalog/bindings/image.lm2#L18201):**
 
   ```lm2
-  image\gpu\sdl\glPixelStorei(input_pname input_param)
+  image.gpu\sdl\glPixelStorei(input_pname input_param)
   ```
 
   Source: [SDL_opengl.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1233) · [LMX adapter: image.lm2:18175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18175) · [glPixelStore.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPixelStore.xml)
@@ -1716,12 +1716,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelStorex`](../../docs/core_catalog/bindings/image.lm2#L17487)
+- [`image.gpu\glPixelStorex`](../../docs/core_catalog/bindings/image.lm2#L17487)
 
   **Call shape [`glPixelStorex`](../../docs/core_catalog/bindings/image.lm2#L17487):**
 
   ```lm2
-  image\gpu\sdl\glPixelStorex(input_pname input_param)
+  image.gpu\sdl\glPixelStorex(input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:5600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5600) · [LMX adapter: image.lm2:17468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17468) · [gl.xml:20251](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20251)
@@ -1732,12 +1732,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReadPixels`](../../docs/core_catalog/bindings/image.lm2#L27146)
+- [`image.gpu\glReadPixels`](../../docs/core_catalog/bindings/image.lm2#L27146)
 
   **Call shape [`glReadPixels`](../../docs/core_catalog/bindings/image.lm2#L27146):**
 
   ```lm2
-  image\gpu\sdl\glReadPixels(input_x input_y input_width input_height input_format input_type input_pixels)
+  image.gpu\sdl\glReadPixels(input_x input_y input_width input_height input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl.h:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1254) · [LMX adapter: image.lm2:27120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27120) · [glReadPixels.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glReadPixels.xml)
@@ -1748,12 +1748,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReadnPixels`](../../docs/core_catalog/bindings/image.lm2#L27035)
+- [`image.gpu\glReadnPixels`](../../docs/core_catalog/bindings/image.lm2#L27035)
 
   **Call shape [`glReadnPixels`](../../docs/core_catalog/bindings/image.lm2#L27035):**
 
   ```lm2
-  image\gpu\sdl\glReadnPixels(input_x input_y input_width input_height input_format input_type input_bufSize input_data)
+  image.gpu\sdl\glReadnPixels(input_x input_y input_width input_height input_format input_type input_bufSize input_data)
   ```
 
   Source: [SDL_opengl_glext.h:3125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3125) · [LMX adapter: image.lm2:27007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27007) · [glReadPixels.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glReadPixels.xml)
@@ -1764,12 +1764,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReadnPixelsARB`](../../docs/core_catalog/bindings/image.lm2#L27059)
+- [`image.gpu\glReadnPixelsARB`](../../docs/core_catalog/bindings/image.lm2#L27059)
 
   **Call shape [`glReadnPixelsARB`](../../docs/core_catalog/bindings/image.lm2#L27059):**
 
   ```lm2
-  image\gpu\sdl\glReadnPixelsARB(input_x input_y input_width input_height input_format input_type input_bufSize input_data)
+  image.gpu\sdl\glReadnPixelsARB(input_x input_y input_width input_height input_format input_type input_bufSize input_data)
   ```
 
   Source: [SDL_opengl_glext.h:4261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4261) · [LMX adapter: image.lm2:27007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27007) · [glReadPixels.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glReadPixels.xml)
@@ -1780,12 +1780,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReadnPixelsEXT`](../../docs/core_catalog/bindings/image.lm2#L27091)
+- [`image.gpu\glReadnPixelsEXT`](../../docs/core_catalog/bindings/image.lm2#L27091)
 
   **Call shape [`glReadnPixelsEXT`](../../docs/core_catalog/bindings/image.lm2#L27091):**
 
   ```lm2
-  image\gpu\sdl\glReadnPixelsEXT(input_x input_y input_width input_height input_format input_type input_bufSize input_data)
+  image.gpu\sdl\glReadnPixelsEXT(input_x input_y input_width input_height input_format input_type input_bufSize input_data)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1777) · [LMX adapter: image.lm2:27063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27063) · [glReadPixels.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glReadPixels.xml)
@@ -1796,12 +1796,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReadnPixelsKHR`](../../docs/core_catalog/bindings/image.lm2#L27115)
+- [`image.gpu\glReadnPixelsKHR`](../../docs/core_catalog/bindings/image.lm2#L27115)
 
   **Call shape [`glReadnPixelsKHR`](../../docs/core_catalog/bindings/image.lm2#L27115):**
 
   ```lm2
-  image\gpu\sdl\glReadnPixelsKHR(input_x input_y input_width input_height input_format input_type input_bufSize input_data)
+  image.gpu\sdl\glReadnPixelsKHR(input_x input_y input_width input_height input_format input_type input_bufSize input_data)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-174) · [LMX adapter: image.lm2:27063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-27063) · [glReadPixels.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glReadPixels.xml)
@@ -1823,12 +1823,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 | `pname`, `param`, `params` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 | `factor`, `xfactor`, `yfactor` | Component-transfer factor or independent per-axis pixel zoom. |
 
-- [`image\gpu\glFrameZoomSGIX`](../../docs/core_catalog/bindings/image.lm2#L7706)
+- [`image.gpu\glFrameZoomSGIX`](../../docs/core_catalog/bindings/image.lm2#L7706)
 
   **Call shape [`glFrameZoomSGIX`](../../docs/core_catalog/bindings/image.lm2#L7706):**
 
   ```lm2
-  image\gpu\sdl\glFrameZoomSGIX(input_factor)
+  image.gpu\sdl\glFrameZoomSGIX(input_factor)
   ```
 
   Source: [SDL_opengl_glext.h:12732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12732) · [LMX adapter: image.lm2:7701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7701) · [gl.xml:12441](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12441)
@@ -1839,12 +1839,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16191)
+- [`image.gpu\glGetPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16191)
 
   **Call shape [`glGetPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L16191):**
 
   ```lm2
-  image\gpu\sdl\glGetPixelTransformParameterfvEXT(input_target input_pname input_params)
+  image.gpu\sdl\glGetPixelTransformParameterfvEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:8253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8253) · [LMX adapter: image.lm2:16129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16129)
@@ -1855,12 +1855,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16494)
+- [`image.gpu\glGetPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16494)
 
   **Call shape [`glGetPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16494):**
 
   ```lm2
-  image\gpu\sdl\glGetPixelTransformParameterivEXT(input_target input_pname input_params)
+  image.gpu\sdl\glGetPixelTransformParameterivEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:8252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8252) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16401)
@@ -1871,12 +1871,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelTransformParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L13915)
+- [`image.gpu\glPixelTransformParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L13915)
 
   **Call shape [`glPixelTransformParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L13915):**
 
   ```lm2
-  image\gpu\sdl\glPixelTransformParameterfEXT(input_target input_pname input_param)
+  image.gpu\sdl\glPixelTransformParameterfEXT(input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:8249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8249) · [LMX adapter: image.lm2:13900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13900)
@@ -1887,12 +1887,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17038)
+- [`image.gpu\glPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17038)
 
   **Call shape [`glPixelTransformParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L17038):**
 
   ```lm2
-  image\gpu\sdl\glPixelTransformParameterfvEXT(input_target input_pname input_params)
+  image.gpu\sdl\glPixelTransformParameterfvEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:8251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8251) · [LMX adapter: image.lm2:16994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16994)
@@ -1903,12 +1903,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelTransformParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L14091)
+- [`image.gpu\glPixelTransformParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L14091)
 
   **Call shape [`glPixelTransformParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L14091):**
 
   ```lm2
-  image\gpu\sdl\glPixelTransformParameteriEXT(input_target input_pname input_param)
+  image.gpu\sdl\glPixelTransformParameteriEXT(input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:8248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8248) · [LMX adapter: image.lm2:14055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14055)
@@ -1919,12 +1919,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17209)
+- [`image.gpu\glPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17209)
 
   **Call shape [`glPixelTransformParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L17209):**
 
   ```lm2
-  image\gpu\sdl\glPixelTransformParameterivEXT(input_target input_pname input_params)
+  image.gpu\sdl\glPixelTransformParameterivEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:8250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8250) · [LMX adapter: image.lm2:17165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17165)
@@ -1935,14 +1935,14 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelZoom`](../../docs/core_catalog/bindings/image.lm2#L7338)
+- [`image.gpu\glPixelZoom`](../../docs/core_catalog/bindings/image.lm2#L7338)
 
   Raster functions
 
   **Call shape [`glPixelZoom`](../../docs/core_catalog/bindings/image.lm2#L7338):**
 
   ```lm2
-  image\gpu\sdl\glPixelZoom(input_xfactor input_yfactor)
+  image.gpu\sdl\glPixelZoom(input_xfactor input_yfactor)
   ```
 
   <a id="worked-capi_d7f39706bcc5ff65"></a>
@@ -1952,7 +1952,7 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glPixelZoom(xfactor yfactor)
+      image.gpu\sdl\glPixelZoom(xfactor yfactor)
       calls += 1
   ```
 
@@ -1966,12 +1966,12 @@ Pixel-processing operations configure component transforms, lookup tables and co
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelZoomxOES`](../../docs/core_catalog/bindings/image.lm2#L6646)
+- [`image.gpu\glPixelZoomxOES`](../../docs/core_catalog/bindings/image.lm2#L6646)
 
   **Call shape [`glPixelZoomxOES`](../../docs/core_catalog/bindings/image.lm2#L6646):**
 
   ```lm2
-  image\gpu\sdl\glPixelZoomxOES(input_xfactor input_yfactor)
+  image.gpu\sdl\glPixelZoomxOES(input_xfactor input_yfactor)
   ```
 
   Source: [SDL_opengl_glext.h:5602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5602) · [LMX adapter: image.lm2:6640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6640) · [gl.xml:20330](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20330)

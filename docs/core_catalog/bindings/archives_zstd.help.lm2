@@ -35,15 +35,15 @@ C99Help_archives_zstd:
     ---
     Fixture:
         entry :[]char "capi_4ff949c990ba23b6"
-        adapter :[]char "archive\\zstd\\versionNumber"
-        call :[]char "archive\\zstd\\versionNumber"
+        adapter :[]char "archive.zstd\\versionNumber"
+        call :[]char "archive.zstd\\versionNumber"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: uint
             run:
-                return: archive\zstd\versionNumber()
+                return: archive.zstd\versionNumber()
     ---
     Tests:
         file :[]char "archives_zstd.help.lm2"

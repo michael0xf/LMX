@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `number\float`.
+Группа: `number.float`.
 
 Эти операции используют явно заданные двоичные форматы: binary16, binary32, binary64, расширенный 80-битный и binary128. Аргумент содержит код числа соответствующего формата. Преобразования `fp16_ieee` используют IEEE binary16, а `fp16_alt` — альтернативный 16-битный формат ARM.
 
@@ -36,12 +36,12 @@
 | `arg2`, `arg3` | Для `to_i*`, `to_ui*` и `roundToInt`: `arg2` — режим округления, `arg3` — `exact` (отмечать потерю точности). У `_r_minMag` режим фиксирован, `exact` передаётся как `arg2`. |
 | `arg2`, `arg4` | Для `to_extF80M`/`to_f128M` `arg2` — выходное представление; у `M_roundToInt` результат записывается через `arg4`. |
 
-- [`number\float\extF80M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14633)
+- [`number.float\extF80M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14633)
 
   **Форма вызова [`extF80M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14633):**
 
   ```lm2
-  number\float\softfloat\extF80M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.float\softfloat\extF80M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_roundToInt.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_roundToInt.c&lang=ru#line-47) · [extF80M_roundToInt.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_roundToInt.c&lang=ru#line-62)
@@ -54,12 +54,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14565)
+- [`number.float\extF80M_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14565)
 
   **Форма вызова [`extF80M_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14565):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_f128M(input_arg1 input_arg2)
+  number.float\softfloat\extF80M_to_f128M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_to_f128M.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f128M.c&lang=ru#line-46) · [extF80M_to_f128M.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f128M.c&lang=ru#line-55)
@@ -72,12 +72,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L14915)
+- [`number.float\extF80M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L14915)
 
   **Форма вызова [`extF80M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L14915):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_f16(input_arg1)
+  number.float\softfloat\extF80M_to_f16(input_arg1)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_to_f16.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f16.c&lang=ru#line-46) · [extF80M_to_f16.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f16.c&lang=ru#line-55)
@@ -90,12 +90,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L14924)
+- [`number.float\extF80M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L14924)
 
   **Форма вызова [`extF80M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L14924):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_f32(input_arg1)
+  number.float\softfloat\extF80M_to_f32(input_arg1)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_to_f32.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f32.c&lang=ru#line-46) · [extF80M_to_f32.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f32.c&lang=ru#line-55)
@@ -108,12 +108,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L14933)
+- [`number.float\extF80M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L14933)
 
   **Форма вызова [`extF80M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L14933):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_f64(input_arg1)
+  number.float\softfloat\extF80M_to_f64(input_arg1)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_to_f64.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f64.c&lang=ru#line-46) · [extF80M_to_f64.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_f64.c&lang=ru#line-55)
@@ -126,12 +126,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14579)
+- [`number.float\extF80M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14579)
 
   **Форма вызова [`extF80M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14579):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_i32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80M_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_to_i32.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32.c&lang=ru#line-47) · [extF80M_to_i32.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32.c&lang=ru#line-58)
@@ -144,12 +144,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14470)
+- [`number.float\extF80M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14470)
 
   **Форма вызова [`extF80M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14470):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_i32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\extF80M_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_to_i32_r_minMag.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32_r_minMag.c&lang=ru#line-46) · [extF80M_to_i32_r_minMag.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i32_r_minMag.c&lang=ru#line-55)
@@ -162,12 +162,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14592)
+- [`number.float\extF80M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14592)
 
   **Форма вызова [`extF80M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14592):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_i64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80M_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_to_i64.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64.c&lang=ru#line-47) · [extF80M_to_i64.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64.c&lang=ru#line-58)
@@ -180,12 +180,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14481)
+- [`number.float\extF80M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14481)
 
   **Форма вызова [`extF80M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14481):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_i64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\extF80M_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_to_i64_r_minMag.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64_r_minMag.c&lang=ru#line-46) · [extF80M_to_i64_r_minMag.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_i64_r_minMag.c&lang=ru#line-55)
@@ -198,12 +198,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14605)
+- [`number.float\extF80M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14605)
 
   **Форма вызова [`extF80M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14605):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_ui32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80M_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_to_ui32.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32.c&lang=ru#line-47) · [extF80M_to_ui32.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32.c&lang=ru#line-58)
@@ -216,12 +216,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14492)
+- [`number.float\extF80M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14492)
 
   **Форма вызова [`extF80M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14492):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_ui32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\extF80M_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_to_ui32_r_minMag.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32_r_minMag.c&lang=ru#line-46) · [extF80M_to_ui32_r_minMag.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui32_r_minMag.c&lang=ru#line-55)
@@ -234,12 +234,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14618)
+- [`number.float\extF80M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14618)
 
   **Форма вызова [`extF80M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14618):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_ui64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80M_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_to_ui64.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64.c&lang=ru#line-47) · [extF80M_to_ui64.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64.c&lang=ru#line-58)
@@ -252,12 +252,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14503)
+- [`number.float\extF80M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14503)
 
   **Форма вызова [`extF80M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14503):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_ui64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\extF80M_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_to_ui64_r_minMag.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64_r_minMag.c&lang=ru#line-46) · [extF80M_to_ui64_r_minMag.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_to_ui64_r_minMag.c&lang=ru#line-55)
@@ -270,12 +270,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13852)
+- [`number.float\extF80_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13852)
 
   **Форма вызова [`extF80_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13852):**
 
   ```lm2
-  number\float\softfloat\extF80_roundToInt(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80_roundToInt(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [extF80_roundToInt.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_roundToInt.c&lang=ru#line-45)
@@ -288,12 +288,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13105)
+- [`number.float\extF80_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13105)
 
   **Форма вызова [`extF80_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13105):**
 
   ```lm2
-  number\float\softfloat\extF80_to_f128(input_arg1)
+  number.float\softfloat\extF80_to_f128(input_arg1)
   ```
 
   **Реализация C:** [extF80_to_f128.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f128.c&lang=ru#line-44)
@@ -306,12 +306,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13114)
+- [`number.float\extF80_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13114)
 
   **Форма вызова [`extF80_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13114):**
 
   ```lm2
-  number\float\softfloat\extF80_to_f16(input_arg1)
+  number.float\softfloat\extF80_to_f16(input_arg1)
   ```
 
   <a id="worked-capi_ee6225fb6690d562"></a>
@@ -321,10 +321,10 @@
 
   ```lm2
   ReadExtF80ToF16:
-      inputExtFloat80T1 :number\float\softfloat\extFloat80_t
-      return: number\float\softfloat\float16_t
+      inputExtFloat80T1 :number.float\softfloat\extFloat80_t
+      return: number.float\softfloat\float16_t
       run:
-          return: number\float\softfloat\extF80_to_f16(inputExtFloat80T1)
+          return: number.float\softfloat\extF80_to_f16(inputExtFloat80T1)
   ```
 
   При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -339,12 +339,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13123)
+- [`number.float\extF80_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13123)
 
   **Форма вызова [`extF80_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13123):**
 
   ```lm2
-  number\float\softfloat\extF80_to_f32(input_arg1)
+  number.float\softfloat\extF80_to_f32(input_arg1)
   ```
 
   **Реализация C:** [extF80_to_f32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f32.c&lang=ru#line-44)
@@ -357,12 +357,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13132)
+- [`number.float\extF80_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13132)
 
   **Форма вызова [`extF80_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13132):**
 
   ```lm2
-  number\float\softfloat\extF80_to_f64(input_arg1)
+  number.float\softfloat\extF80_to_f64(input_arg1)
   ```
 
   **Реализация C:** [extF80_to_f64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_f64.c&lang=ru#line-44)
@@ -375,12 +375,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13865)
+- [`number.float\extF80_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13865)
 
   **Форма вызова [`extF80_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13865):**
 
   ```lm2
-  number\float\softfloat\extF80_to_i32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [extF80_to_i32.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i32.c&lang=ru#line-45)
@@ -393,12 +393,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13805)
+- [`number.float\extF80_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13805)
 
   **Форма вызова [`extF80_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13805):**
 
   ```lm2
-  number\float\softfloat\extF80_to_i32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\extF80_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_to_i32_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i32_r_minMag.c&lang=ru#line-44)
@@ -411,12 +411,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13878)
+- [`number.float\extF80_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13878)
 
   **Форма вызова [`extF80_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13878):**
 
   ```lm2
-  number\float\softfloat\extF80_to_i64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [extF80_to_i64.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i64.c&lang=ru#line-45)
@@ -429,12 +429,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13816)
+- [`number.float\extF80_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13816)
 
   **Форма вызова [`extF80_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13816):**
 
   ```lm2
-  number\float\softfloat\extF80_to_i64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\extF80_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_to_i64_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_i64_r_minMag.c&lang=ru#line-44)
@@ -447,12 +447,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13891)
+- [`number.float\extF80_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13891)
 
   **Форма вызова [`extF80_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13891):**
 
   ```lm2
-  number\float\softfloat\extF80_to_ui32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [extF80_to_ui32.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui32.c&lang=ru#line-45)
@@ -465,12 +465,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13827)
+- [`number.float\extF80_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13827)
 
   **Форма вызова [`extF80_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13827):**
 
   ```lm2
-  number\float\softfloat\extF80_to_ui32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\extF80_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_to_ui32_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui32_r_minMag.c&lang=ru#line-44)
@@ -483,12 +483,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13904)
+- [`number.float\extF80_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13904)
 
   **Форма вызова [`extF80_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13904):**
 
   ```lm2
-  number\float\softfloat\extF80_to_ui64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [extF80_to_ui64.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui64.c&lang=ru#line-45)
@@ -501,12 +501,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13838)
+- [`number.float\extF80_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13838)
 
   **Форма вызова [`extF80_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13838):**
 
   ```lm2
-  number\float\softfloat\extF80_to_ui64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\extF80_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_to_ui64_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_to_ui64_r_minMag.c&lang=ru#line-44)
@@ -528,12 +528,12 @@
 | `arg2`, `arg3` | Для `to_i*`, `to_ui*` и `roundToInt`: `arg2` — режим округления, `arg3` — `exact` (отмечать потерю точности). У `_r_minMag` режим фиксирован, `exact` передаётся как `arg2`. |
 | `arg2`, `arg4` | Для `to_extF80M`/`to_f128M` `arg2` — выходное представление; у `M_roundToInt` результат записывается через `arg4`. |
 
-- [`number\float\f128M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14821)
+- [`number.float\f128M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14821)
 
   **Форма вызова [`f128M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14821):**
 
   ```lm2
-  number\float\softfloat\f128M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.float\softfloat\f128M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C — варианты исходников:** [f128M_roundToInt.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_roundToInt.c&lang=ru#line-47) · [f128M_roundToInt.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_roundToInt.c&lang=ru#line-62)
@@ -546,12 +546,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14742)
+- [`number.float\f128M_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14742)
 
   **Форма вызова [`f128M_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14742):**
 
   ```lm2
-  number\float\softfloat\f128M_to_extF80M(input_arg1 input_arg2)
+  number.float\softfloat\f128M_to_extF80M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f128M_to_extF80M.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_extF80M.c&lang=ru#line-46) · [f128M_to_extF80M.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_extF80M.c&lang=ru#line-55)
@@ -564,12 +564,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L14992)
+- [`number.float\f128M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L14992)
 
   **Форма вызова [`f128M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L14992):**
 
   ```lm2
-  number\float\softfloat\f128M_to_f16(input_arg1)
+  number.float\softfloat\f128M_to_f16(input_arg1)
   ```
 
   **Реализация C — варианты исходников:** [f128M_to_f16.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f16.c&lang=ru#line-46) · [f128M_to_f16.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f16.c&lang=ru#line-55)
@@ -582,12 +582,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15001)
+- [`number.float\f128M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15001)
 
   **Форма вызова [`f128M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15001):**
 
   ```lm2
-  number\float\softfloat\f128M_to_f32(input_arg1)
+  number.float\softfloat\f128M_to_f32(input_arg1)
   ```
 
   **Реализация C — варианты исходников:** [f128M_to_f32.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f32.c&lang=ru#line-46) · [f128M_to_f32.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f32.c&lang=ru#line-55)
@@ -600,12 +600,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15010)
+- [`number.float\f128M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15010)
 
   **Форма вызова [`f128M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15010):**
 
   ```lm2
-  number\float\softfloat\f128M_to_f64(input_arg1)
+  number.float\softfloat\f128M_to_f64(input_arg1)
   ```
 
   **Реализация C — варианты исходников:** [f128M_to_f64.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f64.c&lang=ru#line-46) · [f128M_to_f64.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_f64.c&lang=ru#line-55)
@@ -618,12 +618,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14767)
+- [`number.float\f128M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14767)
 
   **Форма вызова [`f128M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14767):**
 
   ```lm2
-  number\float\softfloat\f128M_to_i32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128M_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [f128M_to_i32.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32.c&lang=ru#line-47) · [f128M_to_i32.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32.c&lang=ru#line-57)
@@ -636,12 +636,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14645)
+- [`number.float\f128M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14645)
 
   **Форма вызова [`f128M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14645):**
 
   ```lm2
-  number\float\softfloat\f128M_to_i32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f128M_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f128M_to_i32_r_minMag.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32_r_minMag.c&lang=ru#line-46) · [f128M_to_i32_r_minMag.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i32_r_minMag.c&lang=ru#line-55)
@@ -654,12 +654,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14780)
+- [`number.float\f128M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14780)
 
   **Форма вызова [`f128M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14780):**
 
   ```lm2
-  number\float\softfloat\f128M_to_i64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128M_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [f128M_to_i64.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64.c&lang=ru#line-47) · [f128M_to_i64.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64.c&lang=ru#line-57)
@@ -672,12 +672,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14656)
+- [`number.float\f128M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14656)
 
   **Форма вызова [`f128M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14656):**
 
   ```lm2
-  number\float\softfloat\f128M_to_i64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f128M_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f128M_to_i64_r_minMag.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64_r_minMag.c&lang=ru#line-46) · [f128M_to_i64_r_minMag.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_i64_r_minMag.c&lang=ru#line-55)
@@ -690,12 +690,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14793)
+- [`number.float\f128M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14793)
 
   **Форма вызова [`f128M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14793):**
 
   ```lm2
-  number\float\softfloat\f128M_to_ui32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128M_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [f128M_to_ui32.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32.c&lang=ru#line-47) · [f128M_to_ui32.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32.c&lang=ru#line-57)
@@ -708,12 +708,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14667)
+- [`number.float\f128M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14667)
 
   **Форма вызова [`f128M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14667):**
 
   ```lm2
-  number\float\softfloat\f128M_to_ui32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f128M_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f128M_to_ui32_r_minMag.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32_r_minMag.c&lang=ru#line-46) · [f128M_to_ui32_r_minMag.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui32_r_minMag.c&lang=ru#line-55)
@@ -726,12 +726,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14806)
+- [`number.float\f128M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14806)
 
   **Форма вызова [`f128M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14806):**
 
   ```lm2
-  number\float\softfloat\f128M_to_ui64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128M_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [f128M_to_ui64.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64.c&lang=ru#line-47) · [f128M_to_ui64.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64.c&lang=ru#line-57)
@@ -744,12 +744,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14678)
+- [`number.float\f128M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14678)
 
   **Форма вызова [`f128M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14678):**
 
   ```lm2
-  number\float\softfloat\f128M_to_ui64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f128M_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f128M_to_ui64_r_minMag.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64_r_minMag.c&lang=ru#line-46) · [f128M_to_ui64_r_minMag.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_to_ui64_r_minMag.c&lang=ru#line-55)
@@ -762,12 +762,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13963)
+- [`number.float\f128_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13963)
 
   **Форма вызова [`f128_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13963):**
 
   ```lm2
-  number\float\softfloat\f128_roundToInt(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128_roundToInt(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f128_roundToInt.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_roundToInt.c&lang=ru#line-45)
@@ -780,12 +780,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13245)
+- [`number.float\f128_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13245)
 
   **Форма вызова [`f128_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13245):**
 
   ```lm2
-  number\float\softfloat\f128_to_extF80(input_arg1)
+  number.float\softfloat\f128_to_extF80(input_arg1)
   ```
 
   **Реализация C:** [f128_to_extF80.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_extF80.c&lang=ru#line-44)
@@ -798,12 +798,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13254)
+- [`number.float\f128_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13254)
 
   **Форма вызова [`f128_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13254):**
 
   ```lm2
-  number\float\softfloat\f128_to_f16(input_arg1)
+  number.float\softfloat\f128_to_f16(input_arg1)
   ```
 
   <a id="worked-capi_1cba2a4a0bb6c817"></a>
@@ -813,10 +813,10 @@
 
   ```lm2
   ReadF128ToF16:
-      inputFloat128T1 :number\float\softfloat\float128_t
-      return: number\float\softfloat\float16_t
+      inputFloat128T1 :number.float\softfloat\float128_t
+      return: number.float\softfloat\float16_t
       run:
-          return: number\float\softfloat\f128_to_f16(inputFloat128T1)
+          return: number.float\softfloat\f128_to_f16(inputFloat128T1)
   ```
 
   При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -831,12 +831,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13263)
+- [`number.float\f128_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13263)
 
   **Форма вызова [`f128_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13263):**
 
   ```lm2
-  number\float\softfloat\f128_to_f32(input_arg1)
+  number.float\softfloat\f128_to_f32(input_arg1)
   ```
 
   **Реализация C:** [f128_to_f32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_f32.c&lang=ru#line-44)
@@ -849,12 +849,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13272)
+- [`number.float\f128_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13272)
 
   **Форма вызова [`f128_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13272):**
 
   ```lm2
-  number\float\softfloat\f128_to_f64(input_arg1)
+  number.float\softfloat\f128_to_f64(input_arg1)
   ```
 
   **Реализация C:** [f128_to_f64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_f64.c&lang=ru#line-44)
@@ -867,12 +867,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13976)
+- [`number.float\f128_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13976)
 
   **Форма вызова [`f128_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13976):**
 
   ```lm2
-  number\float\softfloat\f128_to_i32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f128_to_i32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i32.c&lang=ru#line-44)
@@ -885,12 +885,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13916)
+- [`number.float\f128_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13916)
 
   **Форма вызова [`f128_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13916):**
 
   ```lm2
-  number\float\softfloat\f128_to_i32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f128_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_to_i32_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i32_r_minMag.c&lang=ru#line-44)
@@ -903,12 +903,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13989)
+- [`number.float\f128_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13989)
 
   **Форма вызова [`f128_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13989):**
 
   ```lm2
-  number\float\softfloat\f128_to_i64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f128_to_i64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i64.c&lang=ru#line-44)
@@ -921,12 +921,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13927)
+- [`number.float\f128_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13927)
 
   **Форма вызова [`f128_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13927):**
 
   ```lm2
-  number\float\softfloat\f128_to_i64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f128_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_to_i64_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_i64_r_minMag.c&lang=ru#line-44)
@@ -939,12 +939,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14002)
+- [`number.float\f128_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14002)
 
   **Форма вызова [`f128_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14002):**
 
   ```lm2
-  number\float\softfloat\f128_to_ui32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f128_to_ui32.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui32.c&lang=ru#line-45)
@@ -957,12 +957,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13938)
+- [`number.float\f128_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13938)
 
   **Форма вызова [`f128_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13938):**
 
   ```lm2
-  number\float\softfloat\f128_to_ui32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f128_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_to_ui32_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui32_r_minMag.c&lang=ru#line-44)
@@ -975,12 +975,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14015)
+- [`number.float\f128_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14015)
 
   **Форма вызова [`f128_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14015):**
 
   ```lm2
-  number\float\softfloat\f128_to_ui64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f128_to_ui64.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui64.c&lang=ru#line-45)
@@ -993,12 +993,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13949)
+- [`number.float\f128_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13949)
 
   **Форма вызова [`f128_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13949):**
 
   ```lm2
-  number\float\softfloat\f128_to_ui64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f128_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_to_ui64_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_to_ui64_r_minMag.c&lang=ru#line-44)
@@ -1021,12 +1021,12 @@
 | `arg2` | Для `to_extF80M`/`to_f128M` `arg2` — выходное представление; у `M_roundToInt` результат записывается через `arg4`. |
 | `h`, `f`, `encoded`, `value` | У fp16 вход — 16-битный код либо значение float32. Семейства `ieee` и `alt` используют свои 16-битные форматы. |
 
-- [`number\float\f16_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14096)
+- [`number.float\f16_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14096)
 
   **Форма вызова [`f16_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14096):**
 
   ```lm2
-  number\float\softfloat\f16_roundToInt(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f16_roundToInt(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f16_roundToInt.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_roundToInt.c&lang=ru#line-44)
@@ -1039,12 +1039,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13385)
+- [`number.float\f16_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13385)
 
   **Форма вызова [`f16_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13385):**
 
   ```lm2
-  number\float\softfloat\f16_to_extF80(input_arg1)
+  number.float\softfloat\f16_to_extF80(input_arg1)
   ```
 
   **Реализация C:** [f16_to_extF80.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_extF80.c&lang=ru#line-44)
@@ -1057,12 +1057,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14071)
+- [`number.float\f16_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14071)
 
   **Форма вызова [`f16_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14071):**
 
   ```lm2
-  number\float\softfloat\f16_to_extF80M(input_arg1 input_arg2)
+  number.float\softfloat\f16_to_extF80M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f16_to_extF80M.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_extF80M.c&lang=ru#line-46) · [f16_to_extF80M.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_extF80M.c&lang=ru#line-55)
@@ -1075,12 +1075,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13394)
+- [`number.float\f16_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13394)
 
   **Форма вызова [`f16_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13394):**
 
   ```lm2
-  number\float\softfloat\f16_to_f128(input_arg1)
+  number.float\softfloat\f16_to_f128(input_arg1)
   ```
 
   **Реализация C:** [f16_to_f128.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f128.c&lang=ru#line-44)
@@ -1093,12 +1093,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14082)
+- [`number.float\f16_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14082)
 
   **Форма вызова [`f16_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14082):**
 
   ```lm2
-  number\float\softfloat\f16_to_f128M(input_arg1 input_arg2)
+  number.float\softfloat\f16_to_f128M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f16_to_f128M.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f128M.c&lang=ru#line-46) · [f16_to_f128M.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f128M.c&lang=ru#line-55)
@@ -1111,12 +1111,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13403)
+- [`number.float\f16_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13403)
 
   **Форма вызова [`f16_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13403):**
 
   ```lm2
-  number\float\softfloat\f16_to_f32(input_arg1)
+  number.float\softfloat\f16_to_f32(input_arg1)
   ```
 
   **Реализация C:** [f16_to_f32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f32.c&lang=ru#line-44)
@@ -1129,12 +1129,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13412)
+- [`number.float\f16_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13412)
 
   **Форма вызова [`f16_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13412):**
 
   ```lm2
-  number\float\softfloat\f16_to_f64(input_arg1)
+  number.float\softfloat\f16_to_f64(input_arg1)
   ```
 
   **Реализация C:** [f16_to_f64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_f64.c&lang=ru#line-44)
@@ -1147,12 +1147,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14109)
+- [`number.float\f16_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14109)
 
   **Форма вызова [`f16_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14109):**
 
   ```lm2
-  number\float\softfloat\f16_to_i32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f16_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f16_to_i32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i32.c&lang=ru#line-44)
@@ -1165,12 +1165,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14027)
+- [`number.float\f16_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14027)
 
   **Форма вызова [`f16_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14027):**
 
   ```lm2
-  number\float\softfloat\f16_to_i32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f16_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_to_i32_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i32_r_minMag.c&lang=ru#line-44)
@@ -1183,12 +1183,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14122)
+- [`number.float\f16_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14122)
 
   **Форма вызова [`f16_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14122):**
 
   ```lm2
-  number\float\softfloat\f16_to_i64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f16_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f16_to_i64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i64.c&lang=ru#line-44)
@@ -1201,12 +1201,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14038)
+- [`number.float\f16_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14038)
 
   **Форма вызова [`f16_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14038):**
 
   ```lm2
-  number\float\softfloat\f16_to_i64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f16_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_to_i64_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_i64_r_minMag.c&lang=ru#line-44)
@@ -1219,12 +1219,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14135)
+- [`number.float\f16_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14135)
 
   **Форма вызова [`f16_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14135):**
 
   ```lm2
-  number\float\softfloat\f16_to_ui32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f16_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f16_to_ui32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui32.c&lang=ru#line-44)
@@ -1237,12 +1237,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14049)
+- [`number.float\f16_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14049)
 
   **Форма вызова [`f16_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14049):**
 
   ```lm2
-  number\float\softfloat\f16_to_ui32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f16_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_to_ui32_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui32_r_minMag.c&lang=ru#line-44)
@@ -1255,12 +1255,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14148)
+- [`number.float\f16_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14148)
 
   **Форма вызова [`f16_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14148):**
 
   ```lm2
-  number\float\softfloat\f16_to_ui64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f16_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f16_to_ui64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui64.c&lang=ru#line-44)
@@ -1273,12 +1273,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14060)
+- [`number.float\f16_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14060)
 
   **Форма вызова [`f16_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14060):**
 
   ```lm2
-  number\float\softfloat\f16_to_ui64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f16_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_to_ui64_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_to_ui64_r_minMag.c&lang=ru#line-44)
@@ -1291,14 +1291,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\fp16_alt_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12922)
+- [`number.float\fp16_alt_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12922)
 
   Преобразуйте битовое число с плавающей запятой 32 в format single precision IEEE в битовое число с плавающей запятой 16 в альтернативном format половинной точности ARM в битовом представлении.
 
   **Форма вызова [`fp16_alt_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12922):**
 
   ```lm2
-  number\float\fp16\fp16_alt_from_fp32_value(input_f)
+  number.float\fp16\fp16_alt_from_fp32_value(input_f)
   ```
 
   <details>
@@ -1318,14 +1318,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\fp16_alt_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L12988)
+- [`number.float\fp16_alt_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L12988)
 
   Преобразование битового числа с плавающей запятой 16 в альтернативном format половинной точности ARM в битовом представлении в битное число с плавающей запятой 32 в format single precision IEEE в битовом представлении.
 
   **Форма вызова [`fp16_alt_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L12988):**
 
   ```lm2
-  number\float\fp16\fp16_alt_to_fp32_bits(input_h)
+  number.float\fp16\fp16_alt_to_fp32_bits(input_h)
   ```
 
   <details>
@@ -1345,14 +1345,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\fp16_alt_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12970)
+- [`number.float\fp16_alt_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12970)
 
   Преобразуйте битовое число с плавающей запятой 16 в альтернативном format половинной точности ARM в битовом представлении в битовое число с плавающей запятой 32 в format single precision IEEE.
 
   **Форма вызова [`fp16_alt_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12970):**
 
   ```lm2
-  number\float\fp16\fp16_alt_to_fp32_value(input_h)
+  number.float\fp16\fp16_alt_to_fp32_value(input_h)
   ```
 
   <details>
@@ -1372,14 +1372,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\fp16_ieee_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12929)
+- [`number.float\fp16_ieee_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12929)
 
   Преобразование битового числа с плавающей запятой 32 в format single precision IEEE в битовое число с плавающей запятой 16 в format половинной точности IEEE в битовом представлении.
 
   **Форма вызова [`fp16_ieee_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12929):**
 
   ```lm2
-  number\float\fp16\fp16_ieee_from_fp32_value(input_f)
+  number.float\fp16\fp16_ieee_from_fp32_value(input_f)
   ```
 
   <details>
@@ -1411,8 +1411,8 @@
   HalfPrecisionStorage:
       return: int
       run:
-          stored :uint16_t number\float\fp16_ieee_from_fp32_value(1.5)
-          restored :float number\float\fp16_ieee_to_fp32_value(stored)
+          stored :uint16_t number.float\fp16_ieee_from_fp32_value(1.5)
+          restored :float number.float\fp16_ieee_to_fp32_value(stored)
           Standard\assert(stored = 0x3E00)
           Standard\assert(restored = 1.5)
           Standard\puts("binary16 = 0x3E00; restored = 1.5")
@@ -1423,14 +1423,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.lm3&lang=ru&ref=main#line-1)
 
-- [`number\float\fp16_ieee_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L12995)
+- [`number.float\fp16_ieee_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L12995)
 
   Преобразуйте битовое число с плавающей запятой 16 в format половинной точности IEEE в битовом представлении в битовое число с плавающей запятой 32 в format single precision IEEE в битовом представлении.
 
   **Форма вызова [`fp16_ieee_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L12995):**
 
   ```lm2
-  number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
+  number.float\fp16\fp16_ieee_to_fp32_bits(input_h)
   ```
 
   <details>
@@ -1450,14 +1450,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\fp16_ieee_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12977)
+- [`number.float\fp16_ieee_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12977)
 
   Преобразуйте битовое число с плавающей запятой 16 в format половинной точности IEEE в битовом представлении в число с плавающей запятой 32 в format single precision IEEE.
 
   **Форма вызова [`fp16_ieee_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L12977):**
 
   ```lm2
-  number\float\fp16\fp16_ieee_to_fp32_value(input_h)
+  number.float\fp16\fp16_ieee_to_fp32_value(input_h)
   ```
 
   <a id="worked-capi_489e42148ed8b5b6"></a>
@@ -1467,7 +1467,7 @@
 
   ```lm2
   bits :uint16_t 0x3800
-  intensity :float number\float\fp16\fp16_ieee_to_fp32_value(bits)
+  intensity :float number.float\fp16\fp16_ieee_to_fp32_value(bits)
   ```
 
   Код 0x3800 обозначает 0,5. Это половина единичной интенсивности.
@@ -1489,12 +1489,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\lmx_fp16_alt_from_float`](../../docs/core_catalog/bindings/number.lm2#L12938)
+- [`number.float\lmx_fp16_alt_from_float`](../../docs/core_catalog/bindings/number.lm2#L12938)
 
   **Форма вызова [`lmx_fp16_alt_from_float`](../../docs/core_catalog/bindings/number.lm2#L12938):**
 
   ```lm2
-  number\float\fp16\lmx_fp16_alt_from_float(input_value)
+  number.float\fp16\lmx_fp16_alt_from_float(input_value)
   ```
 
   **Реализация C:** [lmx_fp16.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=ru#line-6)
@@ -1507,12 +1507,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\lmx_fp16_alt_to_float`](../../docs/core_catalog/bindings/number.lm2#L12953)
+- [`number.float\lmx_fp16_alt_to_float`](../../docs/core_catalog/bindings/number.lm2#L12953)
 
   **Форма вызова [`lmx_fp16_alt_to_float`](../../docs/core_catalog/bindings/number.lm2#L12953):**
 
   ```lm2
-  number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
+  number.float\fp16\lmx_fp16_alt_to_float(input_encoded)
   ```
 
   **Реализация C:** [lmx_fp16.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=ru#line-5)
@@ -1525,12 +1525,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\lmx_fp16_ieee_from_float`](../../docs/core_catalog/bindings/number.lm2#L12943)
+- [`number.float\lmx_fp16_ieee_from_float`](../../docs/core_catalog/bindings/number.lm2#L12943)
 
   **Форма вызова [`lmx_fp16_ieee_from_float`](../../docs/core_catalog/bindings/number.lm2#L12943):**
 
   ```lm2
-  number\float\fp16\lmx_fp16_ieee_from_float(input_value)
+  number.float\fp16\lmx_fp16_ieee_from_float(input_value)
   ```
 
   **Реализация C:** [lmx_fp16.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=ru#line-4)
@@ -1543,14 +1543,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\lmx_fp16_ieee_to_float`](../../docs/core_catalog/bindings/number.lm2#L12959)
+- [`number.float\lmx_fp16_ieee_to_float`](../../docs/core_catalog/bindings/number.lm2#L12959)
 
   Явные скалярные записи C только для заголовка FP16; родная половина ABI не нужна.
 
   **Форма вызова [`lmx_fp16_ieee_to_float`](../../docs/core_catalog/bindings/number.lm2#L12959):**
 
   ```lm2
-  number\float\fp16\lmx_fp16_ieee_to_float(input_encoded)
+  number.float\fp16\lmx_fp16_ieee_to_float(input_encoded)
   ```
 
   **Реализация C:** [lmx_fp16.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=ru#line-3)
@@ -1573,7 +1573,7 @@ DecodeHalf:
     return: float
     run:
         bits :uint16_t 0x3E00
-        return: number\float\fp16\lmx_fp16_ieee_to_float(bits)
+        return: number.float\fp16\lmx_fp16_ieee_to_float(bits)
 ```
 
 Получим 1,5. Вход хранит двоичную запись числа, поэтому обычное преобразование целого в вещественное дало бы другой результат.
@@ -1593,12 +1593,12 @@ DecodeHalf:
 | `arg2`, `arg3` | Для `to_i*`, `to_ui*` и `roundToInt`: `arg2` — режим округления, `arg3` — `exact` (отмечать потерю точности). У `_r_minMag` режим фиксирован, `exact` передаётся как `arg2`. |
 | `arg2` | Для `to_extF80M`/`to_f128M` `arg2` — выходное представление; у `M_roundToInt` результат записывается через `arg4`. |
 
-- [`number\float\f32_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14229)
+- [`number.float\f32_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14229)
 
   **Форма вызова [`f32_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14229):**
 
   ```lm2
-  number\float\softfloat\f32_roundToInt(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f32_roundToInt(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f32_roundToInt.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_roundToInt.c&lang=ru#line-44)
@@ -1611,12 +1611,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13525)
+- [`number.float\f32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13525)
 
   **Форма вызова [`f32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13525):**
 
   ```lm2
-  number\float\softfloat\f32_to_extF80(input_arg1)
+  number.float\softfloat\f32_to_extF80(input_arg1)
   ```
 
   **Реализация C:** [f32_to_extF80.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_extF80.c&lang=ru#line-44)
@@ -1629,12 +1629,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14204)
+- [`number.float\f32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14204)
 
   **Форма вызова [`f32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14204):**
 
   ```lm2
-  number\float\softfloat\f32_to_extF80M(input_arg1 input_arg2)
+  number.float\softfloat\f32_to_extF80M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f32_to_extF80M.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_extF80M.c&lang=ru#line-46) · [f32_to_extF80M.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_extF80M.c&lang=ru#line-55)
@@ -1647,12 +1647,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13534)
+- [`number.float\f32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13534)
 
   **Форма вызова [`f32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13534):**
 
   ```lm2
-  number\float\softfloat\f32_to_f128(input_arg1)
+  number.float\softfloat\f32_to_f128(input_arg1)
   ```
 
   **Реализация C:** [f32_to_f128.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f128.c&lang=ru#line-44)
@@ -1665,12 +1665,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14215)
+- [`number.float\f32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14215)
 
   **Форма вызова [`f32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14215):**
 
   ```lm2
-  number\float\softfloat\f32_to_f128M(input_arg1 input_arg2)
+  number.float\softfloat\f32_to_f128M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f32_to_f128M.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f128M.c&lang=ru#line-46) · [f32_to_f128M.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f128M.c&lang=ru#line-55)
@@ -1683,12 +1683,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13543)
+- [`number.float\f32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13543)
 
   **Форма вызова [`f32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13543):**
 
   ```lm2
-  number\float\softfloat\f32_to_f16(input_arg1)
+  number.float\softfloat\f32_to_f16(input_arg1)
   ```
 
   <a id="worked-capi_28aad585384401b0"></a>
@@ -1698,10 +1698,10 @@ DecodeHalf:
 
   ```lm2
   ReadF32ToF16:
-      inputFloat32T1 :number\float\softfloat\float32_t
-      return: number\float\softfloat\float16_t
+      inputFloat32T1 :number.float\softfloat\float32_t
+      return: number.float\softfloat\float16_t
       run:
-          return: number\float\softfloat\f32_to_f16(inputFloat32T1)
+          return: number.float\softfloat\f32_to_f16(inputFloat32T1)
   ```
 
   При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1716,12 +1716,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13552)
+- [`number.float\f32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13552)
 
   **Форма вызова [`f32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13552):**
 
   ```lm2
-  number\float\softfloat\f32_to_f64(input_arg1)
+  number.float\softfloat\f32_to_f64(input_arg1)
   ```
 
   **Реализация C:** [f32_to_f64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_f64.c&lang=ru#line-44)
@@ -1734,12 +1734,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14242)
+- [`number.float\f32_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14242)
 
   **Форма вызова [`f32_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14242):**
 
   ```lm2
-  number\float\softfloat\f32_to_i32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f32_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f32_to_i32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i32.c&lang=ru#line-44)
@@ -1752,12 +1752,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14160)
+- [`number.float\f32_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14160)
 
   **Форма вызова [`f32_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14160):**
 
   ```lm2
-  number\float\softfloat\f32_to_i32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f32_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_to_i32_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i32_r_minMag.c&lang=ru#line-44)
@@ -1770,12 +1770,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14255)
+- [`number.float\f32_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14255)
 
   **Форма вызова [`f32_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14255):**
 
   ```lm2
-  number\float\softfloat\f32_to_i64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f32_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f32_to_i64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i64.c&lang=ru#line-44)
@@ -1788,12 +1788,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14171)
+- [`number.float\f32_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14171)
 
   **Форма вызова [`f32_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14171):**
 
   ```lm2
-  number\float\softfloat\f32_to_i64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f32_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_to_i64_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_i64_r_minMag.c&lang=ru#line-44)
@@ -1806,12 +1806,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14268)
+- [`number.float\f32_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14268)
 
   **Форма вызова [`f32_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14268):**
 
   ```lm2
-  number\float\softfloat\f32_to_ui32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f32_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f32_to_ui32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui32.c&lang=ru#line-44)
@@ -1824,12 +1824,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14182)
+- [`number.float\f32_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14182)
 
   **Форма вызова [`f32_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14182):**
 
   ```lm2
-  number\float\softfloat\f32_to_ui32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f32_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_to_ui32_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui32_r_minMag.c&lang=ru#line-44)
@@ -1842,12 +1842,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14281)
+- [`number.float\f32_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14281)
 
   **Форма вызова [`f32_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14281):**
 
   ```lm2
-  number\float\softfloat\f32_to_ui64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f32_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f32_to_ui64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui64.c&lang=ru#line-44)
@@ -1860,12 +1860,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14193)
+- [`number.float\f32_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14193)
 
   **Форма вызова [`f32_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14193):**
 
   ```lm2
-  number\float\softfloat\f32_to_ui64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f32_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_to_ui64_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_to_ui64_r_minMag.c&lang=ru#line-44)
@@ -1887,12 +1887,12 @@ DecodeHalf:
 | `arg2`, `arg3` | Для `to_i*`, `to_ui*` и `roundToInt`: `arg2` — режим округления, `arg3` — `exact` (отмечать потерю точности). У `_r_minMag` режим фиксирован, `exact` передаётся как `arg2`. |
 | `arg2` | Для `to_extF80M`/`to_f128M` `arg2` — выходное представление; у `M_roundToInt` результат записывается через `arg4`. |
 
-- [`number\float\f64_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14362)
+- [`number.float\f64_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14362)
 
   **Форма вызова [`f64_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L14362):**
 
   ```lm2
-  number\float\softfloat\f64_roundToInt(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f64_roundToInt(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f64_roundToInt.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_roundToInt.c&lang=ru#line-44)
@@ -1905,12 +1905,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13665)
+- [`number.float\f64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13665)
 
   **Форма вызова [`f64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13665):**
 
   ```lm2
-  number\float\softfloat\f64_to_extF80(input_arg1)
+  number.float\softfloat\f64_to_extF80(input_arg1)
   ```
 
   **Реализация C:** [f64_to_extF80.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_extF80.c&lang=ru#line-44)
@@ -1923,12 +1923,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14337)
+- [`number.float\f64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14337)
 
   **Форма вызова [`f64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14337):**
 
   ```lm2
-  number\float\softfloat\f64_to_extF80M(input_arg1 input_arg2)
+  number.float\softfloat\f64_to_extF80M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f64_to_extF80M.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_extF80M.c&lang=ru#line-46) · [f64_to_extF80M.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_extF80M.c&lang=ru#line-55)
@@ -1941,12 +1941,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13674)
+- [`number.float\f64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13674)
 
   **Форма вызова [`f64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13674):**
 
   ```lm2
-  number\float\softfloat\f64_to_f128(input_arg1)
+  number.float\softfloat\f64_to_f128(input_arg1)
   ```
 
   **Реализация C:** [f64_to_f128.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f128.c&lang=ru#line-44)
@@ -1959,12 +1959,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14348)
+- [`number.float\f64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14348)
 
   **Форма вызова [`f64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14348):**
 
   ```lm2
-  number\float\softfloat\f64_to_f128M(input_arg1 input_arg2)
+  number.float\softfloat\f64_to_f128M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f64_to_f128M.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f128M.c&lang=ru#line-46) · [f64_to_f128M.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f128M.c&lang=ru#line-55)
@@ -1977,12 +1977,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13683)
+- [`number.float\f64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13683)
 
   **Форма вызова [`f64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13683):**
 
   ```lm2
-  number\float\softfloat\f64_to_f16(input_arg1)
+  number.float\softfloat\f64_to_f16(input_arg1)
   ```
 
   <a id="worked-capi_daba76c8b437021a"></a>
@@ -1992,10 +1992,10 @@ DecodeHalf:
 
   ```lm2
   ReadF64ToF16:
-      inputFloat64T1 :number\float\softfloat\float64_t
-      return: number\float\softfloat\float16_t
+      inputFloat64T1 :number.float\softfloat\float64_t
+      return: number.float\softfloat\float16_t
       run:
-          return: number\float\softfloat\f64_to_f16(inputFloat64T1)
+          return: number.float\softfloat\f64_to_f16(inputFloat64T1)
   ```
 
   При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -2010,12 +2010,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13692)
+- [`number.float\f64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13692)
 
   **Форма вызова [`f64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13692):**
 
   ```lm2
-  number\float\softfloat\f64_to_f32(input_arg1)
+  number.float\softfloat\f64_to_f32(input_arg1)
   ```
 
   **Реализация C:** [f64_to_f32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_f32.c&lang=ru#line-44)
@@ -2028,12 +2028,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14375)
+- [`number.float\f64_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14375)
 
   **Форма вызова [`f64_to_i32`](../../docs/core_catalog/bindings/number.lm2#L14375):**
 
   ```lm2
-  number\float\softfloat\f64_to_i32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f64_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f64_to_i32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i32.c&lang=ru#line-44)
@@ -2046,12 +2046,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14293)
+- [`number.float\f64_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14293)
 
   **Форма вызова [`f64_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14293):**
 
   ```lm2
-  number\float\softfloat\f64_to_i32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f64_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_to_i32_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i32_r_minMag.c&lang=ru#line-44)
@@ -2064,12 +2064,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14388)
+- [`number.float\f64_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14388)
 
   **Форма вызова [`f64_to_i64`](../../docs/core_catalog/bindings/number.lm2#L14388):**
 
   ```lm2
-  number\float\softfloat\f64_to_i64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f64_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f64_to_i64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i64.c&lang=ru#line-44)
@@ -2082,12 +2082,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14304)
+- [`number.float\f64_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14304)
 
   **Форма вызова [`f64_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14304):**
 
   ```lm2
-  number\float\softfloat\f64_to_i64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f64_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_to_i64_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_i64_r_minMag.c&lang=ru#line-44)
@@ -2100,12 +2100,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14401)
+- [`number.float\f64_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14401)
 
   **Форма вызова [`f64_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L14401):**
 
   ```lm2
-  number\float\softfloat\f64_to_ui32(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f64_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f64_to_ui32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui32.c&lang=ru#line-44)
@@ -2118,12 +2118,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14315)
+- [`number.float\f64_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14315)
 
   **Форма вызова [`f64_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14315):**
 
   ```lm2
-  number\float\softfloat\f64_to_ui32_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f64_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_to_ui32_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui32_r_minMag.c&lang=ru#line-44)
@@ -2136,12 +2136,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14414)
+- [`number.float\f64_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14414)
 
   **Форма вызова [`f64_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L14414):**
 
   ```lm2
-  number\float\softfloat\f64_to_ui64(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f64_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f64_to_ui64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui64.c&lang=ru#line-44)
@@ -2154,12 +2154,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14326)
+- [`number.float\f64_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14326)
 
   **Форма вызова [`f64_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L14326):**
 
   ```lm2
-  number\float\softfloat\f64_to_ui64_r_minMag(input_arg1 input_arg2)
+  number.float\softfloat\f64_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_to_ui64_r_minMag.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_to_ui64_r_minMag.c&lang=ru#line-44)
@@ -2180,12 +2180,12 @@ DecodeHalf:
 | `arg1` | Целое входное значение соответствующей знаковости и разрядности. |
 | `arg2` | В `to_extF80M`/`to_f128M` — место для выходного представления; прочие формы возвращают число значением. |
 
-- [`number\float\i32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13711)
+- [`number.float\i32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13711)
 
   **Форма вызова [`i32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13711):**
 
   ```lm2
-  number\float\softfloat\i32_to_extF80(input_arg1)
+  number.float\softfloat\i32_to_extF80(input_arg1)
   ```
 
   **Реализация C:** [i32_to_extF80.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_extF80.c&lang=ru#line-43)
@@ -2198,12 +2198,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14425)
+- [`number.float\i32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14425)
 
   **Форма вызова [`i32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14425):**
 
   ```lm2
-  number\float\softfloat\i32_to_extF80M(input_arg1 input_arg2)
+  number.float\softfloat\i32_to_extF80M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [i32_to_extF80M.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_extF80M.c&lang=ru#line-44) · [i32_to_extF80M.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_extF80M.c&lang=ru#line-53)
@@ -2216,12 +2216,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13720)
+- [`number.float\i32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13720)
 
   **Форма вызова [`i32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13720):**
 
   ```lm2
-  number\float\softfloat\i32_to_f128(input_arg1)
+  number.float\softfloat\i32_to_f128(input_arg1)
   ```
 
   **Реализация C:** [i32_to_f128.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f128.c&lang=ru#line-42)
@@ -2234,12 +2234,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14436)
+- [`number.float\i32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14436)
 
   **Форма вызова [`i32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14436):**
 
   ```lm2
-  number\float\softfloat\i32_to_f128M(input_arg1 input_arg2)
+  number.float\softfloat\i32_to_f128M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [i32_to_f128M.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f128M.c&lang=ru#line-44) · [i32_to_f128M.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f128M.c&lang=ru#line-53)
@@ -2252,12 +2252,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13729)
+- [`number.float\i32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13729)
 
   **Форма вызова [`i32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13729):**
 
   ```lm2
-  number\float\softfloat\i32_to_f16(input_arg1)
+  number.float\softfloat\i32_to_f16(input_arg1)
   ```
 
   <a id="worked-capi_22bda176c9691dbc"></a>
@@ -2268,9 +2268,9 @@ DecodeHalf:
   ```lm2
   ReadI32ToF16:
       inputInt32T1 :int32_t
-      return: number\float\softfloat\float16_t
+      return: number.float\softfloat\float16_t
       run:
-          return: number\float\softfloat\i32_to_f16(inputInt32T1)
+          return: number.float\softfloat\i32_to_f16(inputInt32T1)
   ```
 
   При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -2285,12 +2285,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13738)
+- [`number.float\i32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13738)
 
   **Форма вызова [`i32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13738):**
 
   ```lm2
-  number\float\softfloat\i32_to_f32(input_arg1)
+  number.float\softfloat\i32_to_f32(input_arg1)
   ```
 
   **Реализация C:** [i32_to_f32.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f32.c&lang=ru#line-43)
@@ -2303,12 +2303,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13747)
+- [`number.float\i32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13747)
 
   **Форма вызова [`i32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13747):**
 
   ```lm2
-  number\float\softfloat\i32_to_f64(input_arg1)
+  number.float\softfloat\i32_to_f64(input_arg1)
   ```
 
   **Реализация C:** [i32_to_f64.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi32_to_f64.c&lang=ru#line-43)
@@ -2321,12 +2321,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13757)
+- [`number.float\i64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13757)
 
   **Форма вызова [`i64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L13757):**
 
   ```lm2
-  number\float\softfloat\i64_to_extF80(input_arg1)
+  number.float\softfloat\i64_to_extF80(input_arg1)
   ```
 
   **Реализация C:** [i64_to_extF80.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_extF80.c&lang=ru#line-43)
@@ -2339,12 +2339,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14447)
+- [`number.float\i64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14447)
 
   **Форма вызова [`i64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14447):**
 
   ```lm2
-  number\float\softfloat\i64_to_extF80M(input_arg1 input_arg2)
+  number.float\softfloat\i64_to_extF80M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [i64_to_extF80M.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_extF80M.c&lang=ru#line-44) · [i64_to_extF80M.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_extF80M.c&lang=ru#line-53)
@@ -2357,12 +2357,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13766)
+- [`number.float\i64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13766)
 
   **Форма вызова [`i64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L13766):**
 
   ```lm2
-  number\float\softfloat\i64_to_f128(input_arg1)
+  number.float\softfloat\i64_to_f128(input_arg1)
   ```
 
   **Реализация C:** [i64_to_f128.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f128.c&lang=ru#line-42)
@@ -2375,12 +2375,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14458)
+- [`number.float\i64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14458)
 
   **Форма вызова [`i64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14458):**
 
   ```lm2
-  number\float\softfloat\i64_to_f128M(input_arg1 input_arg2)
+  number.float\softfloat\i64_to_f128M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [i64_to_f128M.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f128M.c&lang=ru#line-44) · [i64_to_f128M.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f128M.c&lang=ru#line-53)
@@ -2393,12 +2393,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13775)
+- [`number.float\i64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13775)
 
   **Форма вызова [`i64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L13775):**
 
   ```lm2
-  number\float\softfloat\i64_to_f16(input_arg1)
+  number.float\softfloat\i64_to_f16(input_arg1)
   ```
 
   **Реализация C:** [i64_to_f16.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f16.c&lang=ru#line-43)
@@ -2411,12 +2411,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13784)
+- [`number.float\i64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13784)
 
   **Форма вызова [`i64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L13784):**
 
   ```lm2
-  number\float\softfloat\i64_to_f32(input_arg1)
+  number.float\softfloat\i64_to_f32(input_arg1)
   ```
 
   **Реализация C:** [i64_to_f32.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f32.c&lang=ru#line-43)
@@ -2429,12 +2429,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\i64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13793)
+- [`number.float\i64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13793)
 
   **Форма вызова [`i64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L13793):**
 
   ```lm2
-  number\float\softfloat\i64_to_f64(input_arg1)
+  number.float\softfloat\i64_to_f64(input_arg1)
   ```
 
   **Реализация C:** [i64_to_f64.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fi64_to_f64.c&lang=ru#line-43)
@@ -2447,12 +2447,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L15029)
+- [`number.float\ui32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L15029)
 
   **Форма вызова [`ui32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L15029):**
 
   ```lm2
-  number\float\softfloat\ui32_to_extF80(input_arg1)
+  number.float\softfloat\ui32_to_extF80(input_arg1)
   ```
 
   **Реализация C:** [ui32_to_extF80.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_extF80.c&lang=ru#line-42)
@@ -2465,12 +2465,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14832)
+- [`number.float\ui32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14832)
 
   **Форма вызова [`ui32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14832):**
 
   ```lm2
-  number\float\softfloat\ui32_to_extF80M(input_arg1 input_arg2)
+  number.float\softfloat\ui32_to_extF80M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [ui32_to_extF80M.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_extF80M.c&lang=ru#line-44) · [ui32_to_extF80M.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_extF80M.c&lang=ru#line-53)
@@ -2483,12 +2483,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L15038)
+- [`number.float\ui32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L15038)
 
   **Форма вызова [`ui32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L15038):**
 
   ```lm2
-  number\float\softfloat\ui32_to_f128(input_arg1)
+  number.float\softfloat\ui32_to_f128(input_arg1)
   ```
 
   **Реализация C:** [ui32_to_f128.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f128.c&lang=ru#line-42)
@@ -2501,12 +2501,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14843)
+- [`number.float\ui32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14843)
 
   **Форма вызова [`ui32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14843):**
 
   ```lm2
-  number\float\softfloat\ui32_to_f128M(input_arg1 input_arg2)
+  number.float\softfloat\ui32_to_f128M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [ui32_to_f128M.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f128M.c&lang=ru#line-44) · [ui32_to_f128M.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f128M.c&lang=ru#line-53)
@@ -2519,12 +2519,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L15047)
+- [`number.float\ui32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L15047)
 
   **Форма вызова [`ui32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L15047):**
 
   ```lm2
-  number\float\softfloat\ui32_to_f16(input_arg1)
+  number.float\softfloat\ui32_to_f16(input_arg1)
   ```
 
   **Реализация C:** [ui32_to_f16.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f16.c&lang=ru#line-42)
@@ -2537,12 +2537,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15056)
+- [`number.float\ui32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15056)
 
   **Форма вызова [`ui32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15056):**
 
   ```lm2
-  number\float\softfloat\ui32_to_f32(input_arg1)
+  number.float\softfloat\ui32_to_f32(input_arg1)
   ```
 
   **Реализация C:** [ui32_to_f32.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f32.c&lang=ru#line-42)
@@ -2555,12 +2555,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15065)
+- [`number.float\ui32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15065)
 
   **Форма вызова [`ui32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15065):**
 
   ```lm2
-  number\float\softfloat\ui32_to_f64(input_arg1)
+  number.float\softfloat\ui32_to_f64(input_arg1)
   ```
 
   **Реализация C:** [ui32_to_f64.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui32_to_f64.c&lang=ru#line-42)
@@ -2573,12 +2573,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L15075)
+- [`number.float\ui64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L15075)
 
   **Форма вызова [`ui64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L15075):**
 
   ```lm2
-  number\float\softfloat\ui64_to_extF80(input_arg1)
+  number.float\softfloat\ui64_to_extF80(input_arg1)
   ```
 
   **Реализация C:** [ui64_to_extF80.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_extF80.c&lang=ru#line-42)
@@ -2591,12 +2591,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14854)
+- [`number.float\ui64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14854)
 
   **Форма вызова [`ui64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L14854):**
 
   ```lm2
-  number\float\softfloat\ui64_to_extF80M(input_arg1 input_arg2)
+  number.float\softfloat\ui64_to_extF80M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [ui64_to_extF80M.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_extF80M.c&lang=ru#line-44) · [ui64_to_extF80M.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_extF80M.c&lang=ru#line-53)
@@ -2609,12 +2609,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L15084)
+- [`number.float\ui64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L15084)
 
   **Форма вызова [`ui64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L15084):**
 
   ```lm2
-  number\float\softfloat\ui64_to_f128(input_arg1)
+  number.float\softfloat\ui64_to_f128(input_arg1)
   ```
 
   **Реализация C:** [ui64_to_f128.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f128.c&lang=ru#line-42)
@@ -2627,12 +2627,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14865)
+- [`number.float\ui64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14865)
 
   **Форма вызова [`ui64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L14865):**
 
   ```lm2
-  number\float\softfloat\ui64_to_f128M(input_arg1 input_arg2)
+  number.float\softfloat\ui64_to_f128M(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [ui64_to_f128M.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f128M.c&lang=ru#line-44) · [ui64_to_f128M.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f128M.c&lang=ru#line-53)
@@ -2645,12 +2645,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L15093)
+- [`number.float\ui64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L15093)
 
   **Форма вызова [`ui64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L15093):**
 
   ```lm2
-  number\float\softfloat\ui64_to_f16(input_arg1)
+  number.float\softfloat\ui64_to_f16(input_arg1)
   ```
 
   **Реализация C:** [ui64_to_f16.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f16.c&lang=ru#line-42)
@@ -2663,12 +2663,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15102)
+- [`number.float\ui64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15102)
 
   **Форма вызова [`ui64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L15102):**
 
   ```lm2
-  number\float\softfloat\ui64_to_f32(input_arg1)
+  number.float\softfloat\ui64_to_f32(input_arg1)
   ```
 
   **Реализация C:** [ui64_to_f32.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f32.c&lang=ru#line-42)
@@ -2681,12 +2681,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\ui64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15111)
+- [`number.float\ui64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15111)
 
   **Форма вызова [`ui64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L15111):**
 
   ```lm2
-  number\float\softfloat\ui64_to_f64(input_arg1)
+  number.float\softfloat\ui64_to_f64(input_arg1)
   ```
 
   **Реализация C:** [ui64_to_f64.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Fui64_to_f64.c&lang=ru#line-42)
@@ -2708,12 +2708,12 @@ DecodeHalf:
 
 **Аргументы:** `arg1`, `arg2` — Сравниваемые числа; `isSignalingNaN` получает только `arg1`. В `M`-формах оба операнда передаются адресами.
 
-- [`number\float\extF80M_eq`](../../docs/core_catalog/bindings/number.lm2#L14876)
+- [`number.float\extF80M_eq`](../../docs/core_catalog/bindings/number.lm2#L14876)
 
   **Форма вызова [`extF80M_eq`](../../docs/core_catalog/bindings/number.lm2#L14876):**
 
   ```lm2
-  number\float\softfloat\extF80M_eq(input_arg1 input_arg2)
+  number.float\softfloat\extF80M_eq(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_eq.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq.c&lang=ru#line-46) · [extF80M_eq.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq.c&lang=ru#line-55)
@@ -2726,12 +2726,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L14882)
+- [`number.float\extF80M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L14882)
 
   **Форма вызова [`extF80M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L14882):**
 
   ```lm2
-  number\float\softfloat\extF80M_eq_signaling(input_arg1 input_arg2)
+  number.float\softfloat\extF80M_eq_signaling(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_eq_signaling.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq_signaling.c&lang=ru#line-45) · [extF80M_eq_signaling.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_eq_signaling.c&lang=ru#line-54)
@@ -2744,12 +2744,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L14942)
+- [`number.float\extF80M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L14942)
 
   **Форма вызова [`extF80M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L14942):**
 
   ```lm2
-  number\float\softfloat\extF80M_isSignalingNaN(input_arg1)
+  number.float\softfloat\extF80M_isSignalingNaN(input_arg1)
   ```
 
   **Реализация C:** [extF80M_isSignalingNaN.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2F8086-SSE%2FextF80M_isSignalingNaN.c&lang=ru#line-44)
@@ -2762,12 +2762,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_le`](../../docs/core_catalog/bindings/number.lm2#L14888)
+- [`number.float\extF80M_le`](../../docs/core_catalog/bindings/number.lm2#L14888)
 
   **Форма вызова [`extF80M_le`](../../docs/core_catalog/bindings/number.lm2#L14888):**
 
   ```lm2
-  number\float\softfloat\extF80M_le(input_arg1 input_arg2)
+  number.float\softfloat\extF80M_le(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_le.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le.c&lang=ru#line-45) · [extF80M_le.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le.c&lang=ru#line-54)
@@ -2780,12 +2780,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L14894)
+- [`number.float\extF80M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L14894)
 
   **Форма вызова [`extF80M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L14894):**
 
   ```lm2
-  number\float\softfloat\extF80M_le_quiet(input_arg1 input_arg2)
+  number.float\softfloat\extF80M_le_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_le_quiet.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le_quiet.c&lang=ru#line-46) · [extF80M_le_quiet.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_le_quiet.c&lang=ru#line-55)
@@ -2798,12 +2798,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_lt`](../../docs/core_catalog/bindings/number.lm2#L14900)
+- [`number.float\extF80M_lt`](../../docs/core_catalog/bindings/number.lm2#L14900)
 
   **Форма вызова [`extF80M_lt`](../../docs/core_catalog/bindings/number.lm2#L14900):**
 
   ```lm2
-  number\float\softfloat\extF80M_lt(input_arg1 input_arg2)
+  number.float\softfloat\extF80M_lt(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_lt.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt.c&lang=ru#line-45) · [extF80M_lt.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt.c&lang=ru#line-54)
@@ -2816,12 +2816,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L14906)
+- [`number.float\extF80M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L14906)
 
   **Форма вызова [`extF80M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L14906):**
 
   ```lm2
-  number\float\softfloat\extF80M_lt_quiet(input_arg1 input_arg2)
+  number.float\softfloat\extF80M_lt_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_lt_quiet.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt_quiet.c&lang=ru#line-46) · [extF80M_lt_quiet.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_lt_quiet.c&lang=ru#line-55)
@@ -2834,12 +2834,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_eq`](../../docs/core_catalog/bindings/number.lm2#L13066)
+- [`number.float\extF80_eq`](../../docs/core_catalog/bindings/number.lm2#L13066)
 
   **Форма вызова [`extF80_eq`](../../docs/core_catalog/bindings/number.lm2#L13066):**
 
   ```lm2
-  number\float\softfloat\extF80_eq(input_arg1 input_arg2)
+  number.float\softfloat\extF80_eq(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_eq.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_eq.c&lang=ru#line-44)
@@ -2852,12 +2852,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13072)
+- [`number.float\extF80_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13072)
 
   **Форма вызова [`extF80_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13072):**
 
   ```lm2
-  number\float\softfloat\extF80_eq_signaling(input_arg1 input_arg2)
+  number.float\softfloat\extF80_eq_signaling(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_eq_signaling.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_eq_signaling.c&lang=ru#line-43)
@@ -2870,12 +2870,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13141)
+- [`number.float\extF80_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13141)
 
   **Форма вызова [`extF80_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13141):**
 
   ```lm2
-  number\float\softfloat\extF80_isSignalingNaN(input_arg1)
+  number.float\softfloat\extF80_isSignalingNaN(input_arg1)
   ```
 
   <a id="worked-capi_e7f3d13c0dab62a7"></a>
@@ -2885,7 +2885,7 @@ DecodeHalf:
 
   ```lm2
   matches :int 0
-  flag :native_bool number\float\softfloat\extF80_isSignalingNaN(inputExtFloat80T1)
+  flag :native_bool number.float\softfloat\extF80_isSignalingNaN(inputExtFloat80T1)
   if: flag
       matches += 1
   ```
@@ -2902,12 +2902,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_le`](../../docs/core_catalog/bindings/number.lm2#L13078)
+- [`number.float\extF80_le`](../../docs/core_catalog/bindings/number.lm2#L13078)
 
   **Форма вызова [`extF80_le`](../../docs/core_catalog/bindings/number.lm2#L13078):**
 
   ```lm2
-  number\float\softfloat\extF80_le(input_arg1 input_arg2)
+  number.float\softfloat\extF80_le(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_le.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_le.c&lang=ru#line-44)
@@ -2920,12 +2920,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13084)
+- [`number.float\extF80_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13084)
 
   **Форма вызова [`extF80_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13084):**
 
   ```lm2
-  number\float\softfloat\extF80_le_quiet(input_arg1 input_arg2)
+  number.float\softfloat\extF80_le_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_le_quiet.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_le_quiet.c&lang=ru#line-44)
@@ -2938,12 +2938,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_lt`](../../docs/core_catalog/bindings/number.lm2#L13090)
+- [`number.float\extF80_lt`](../../docs/core_catalog/bindings/number.lm2#L13090)
 
   **Форма вызова [`extF80_lt`](../../docs/core_catalog/bindings/number.lm2#L13090):**
 
   ```lm2
-  number\float\softfloat\extF80_lt(input_arg1 input_arg2)
+  number.float\softfloat\extF80_lt(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_lt.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_lt.c&lang=ru#line-44)
@@ -2956,12 +2956,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13096)
+- [`number.float\extF80_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13096)
 
   **Форма вызова [`extF80_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13096):**
 
   ```lm2
-  number\float\softfloat\extF80_lt_quiet(input_arg1 input_arg2)
+  number.float\softfloat\extF80_lt_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_lt_quiet.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_lt_quiet.c&lang=ru#line-44)
@@ -2979,12 +2979,12 @@ DecodeHalf:
 
 **Аргументы:** `arg1`, `arg2` — Сравниваемые числа; `isSignalingNaN` получает только `arg1`. В `M`-формах оба операнда передаются адресами.
 
-- [`number\float\f128M_eq`](../../docs/core_catalog/bindings/number.lm2#L14953)
+- [`number.float\f128M_eq`](../../docs/core_catalog/bindings/number.lm2#L14953)
 
   **Форма вызова [`f128M_eq`](../../docs/core_catalog/bindings/number.lm2#L14953):**
 
   ```lm2
-  number\float\softfloat\f128M_eq(input_arg1 input_arg2)
+  number.float\softfloat\f128M_eq(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f128M_eq.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq.c&lang=ru#line-46) · [f128M_eq.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq.c&lang=ru#line-55)
@@ -2997,12 +2997,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L14959)
+- [`number.float\f128M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L14959)
 
   **Форма вызова [`f128M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L14959):**
 
   ```lm2
-  number\float\softfloat\f128M_eq_signaling(input_arg1 input_arg2)
+  number.float\softfloat\f128M_eq_signaling(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f128M_eq_signaling.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq_signaling.c&lang=ru#line-46) · [f128M_eq_signaling.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_eq_signaling.c&lang=ru#line-55)
@@ -3015,12 +3015,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L15019)
+- [`number.float\f128M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L15019)
 
   **Форма вызова [`f128M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L15019):**
 
   ```lm2
-  number\float\softfloat\f128M_isSignalingNaN(input_arg1)
+  number.float\softfloat\f128M_isSignalingNaN(input_arg1)
   ```
 
   **Реализация C:** [f128M_isSignalingNaN.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2F8086-SSE%2Ff128M_isSignalingNaN.c&lang=ru#line-45)
@@ -3033,12 +3033,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_le`](../../docs/core_catalog/bindings/number.lm2#L14965)
+- [`number.float\f128M_le`](../../docs/core_catalog/bindings/number.lm2#L14965)
 
   **Форма вызова [`f128M_le`](../../docs/core_catalog/bindings/number.lm2#L14965):**
 
   ```lm2
-  number\float\softfloat\f128M_le(input_arg1 input_arg2)
+  number.float\softfloat\f128M_le(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f128M_le.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le.c&lang=ru#line-45) · [f128M_le.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le.c&lang=ru#line-54)
@@ -3051,12 +3051,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L14971)
+- [`number.float\f128M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L14971)
 
   **Форма вызова [`f128M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L14971):**
 
   ```lm2
-  number\float\softfloat\f128M_le_quiet(input_arg1 input_arg2)
+  number.float\softfloat\f128M_le_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f128M_le_quiet.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le_quiet.c&lang=ru#line-46) · [f128M_le_quiet.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_le_quiet.c&lang=ru#line-55)
@@ -3069,12 +3069,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_lt`](../../docs/core_catalog/bindings/number.lm2#L14977)
+- [`number.float\f128M_lt`](../../docs/core_catalog/bindings/number.lm2#L14977)
 
   **Форма вызова [`f128M_lt`](../../docs/core_catalog/bindings/number.lm2#L14977):**
 
   ```lm2
-  number\float\softfloat\f128M_lt(input_arg1 input_arg2)
+  number.float\softfloat\f128M_lt(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f128M_lt.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt.c&lang=ru#line-45) · [f128M_lt.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt.c&lang=ru#line-54)
@@ -3087,12 +3087,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L14983)
+- [`number.float\f128M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L14983)
 
   **Форма вызова [`f128M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L14983):**
 
   ```lm2
-  number\float\softfloat\f128M_lt_quiet(input_arg1 input_arg2)
+  number.float\softfloat\f128M_lt_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f128M_lt_quiet.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt_quiet.c&lang=ru#line-46) · [f128M_lt_quiet.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_lt_quiet.c&lang=ru#line-55)
@@ -3105,12 +3105,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_eq`](../../docs/core_catalog/bindings/number.lm2#L13206)
+- [`number.float\f128_eq`](../../docs/core_catalog/bindings/number.lm2#L13206)
 
   **Форма вызова [`f128_eq`](../../docs/core_catalog/bindings/number.lm2#L13206):**
 
   ```lm2
-  number\float\softfloat\f128_eq(input_arg1 input_arg2)
+  number.float\softfloat\f128_eq(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_eq.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_eq.c&lang=ru#line-44)
@@ -3123,12 +3123,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13212)
+- [`number.float\f128_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13212)
 
   **Форма вызова [`f128_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13212):**
 
   ```lm2
-  number\float\softfloat\f128_eq_signaling(input_arg1 input_arg2)
+  number.float\softfloat\f128_eq_signaling(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_eq_signaling.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_eq_signaling.c&lang=ru#line-43)
@@ -3141,12 +3141,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13281)
+- [`number.float\f128_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13281)
 
   **Форма вызова [`f128_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13281):**
 
   ```lm2
-  number\float\softfloat\f128_isSignalingNaN(input_arg1)
+  number.float\softfloat\f128_isSignalingNaN(input_arg1)
   ```
 
   <a id="worked-capi_28cd63699e3b2710"></a>
@@ -3156,7 +3156,7 @@ DecodeHalf:
 
   ```lm2
   matches :int 0
-  flag :native_bool number\float\softfloat\f128_isSignalingNaN(inputFloat128T1)
+  flag :native_bool number.float\softfloat\f128_isSignalingNaN(inputFloat128T1)
   if: flag
       matches += 1
   ```
@@ -3173,12 +3173,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_le`](../../docs/core_catalog/bindings/number.lm2#L13218)
+- [`number.float\f128_le`](../../docs/core_catalog/bindings/number.lm2#L13218)
 
   **Форма вызова [`f128_le`](../../docs/core_catalog/bindings/number.lm2#L13218):**
 
   ```lm2
-  number\float\softfloat\f128_le(input_arg1 input_arg2)
+  number.float\softfloat\f128_le(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_le.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_le.c&lang=ru#line-43)
@@ -3191,12 +3191,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13224)
+- [`number.float\f128_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13224)
 
   **Форма вызова [`f128_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13224):**
 
   ```lm2
-  number\float\softfloat\f128_le_quiet(input_arg1 input_arg2)
+  number.float\softfloat\f128_le_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_le_quiet.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_le_quiet.c&lang=ru#line-44)
@@ -3209,12 +3209,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_lt`](../../docs/core_catalog/bindings/number.lm2#L13230)
+- [`number.float\f128_lt`](../../docs/core_catalog/bindings/number.lm2#L13230)
 
   **Форма вызова [`f128_lt`](../../docs/core_catalog/bindings/number.lm2#L13230):**
 
   ```lm2
-  number\float\softfloat\f128_lt(input_arg1 input_arg2)
+  number.float\softfloat\f128_lt(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_lt.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_lt.c&lang=ru#line-43)
@@ -3227,12 +3227,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13236)
+- [`number.float\f128_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13236)
 
   **Форма вызова [`f128_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13236):**
 
   ```lm2
-  number\float\softfloat\f128_lt_quiet(input_arg1 input_arg2)
+  number.float\softfloat\f128_lt_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_lt_quiet.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_lt_quiet.c&lang=ru#line-44)
@@ -3250,12 +3250,12 @@ DecodeHalf:
 
 **Аргументы:** `arg1`, `arg2` — Сравниваемые числа; `isSignalingNaN` получает только `arg1`. В `M`-формах оба операнда передаются адресами.
 
-- [`number\float\f16_eq`](../../docs/core_catalog/bindings/number.lm2#L13346)
+- [`number.float\f16_eq`](../../docs/core_catalog/bindings/number.lm2#L13346)
 
   **Форма вызова [`f16_eq`](../../docs/core_catalog/bindings/number.lm2#L13346):**
 
   ```lm2
-  number\float\softfloat\f16_eq(input_arg1 input_arg2)
+  number.float\softfloat\f16_eq(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_eq.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_eq.c&lang=ru#line-44)
@@ -3268,12 +3268,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13352)
+- [`number.float\f16_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13352)
 
   **Форма вызова [`f16_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13352):**
 
   ```lm2
-  number\float\softfloat\f16_eq_signaling(input_arg1 input_arg2)
+  number.float\softfloat\f16_eq_signaling(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_eq_signaling.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_eq_signaling.c&lang=ru#line-43)
@@ -3286,12 +3286,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13421)
+- [`number.float\f16_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13421)
 
   **Форма вызова [`f16_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13421):**
 
   ```lm2
-  number\float\softfloat\f16_isSignalingNaN(input_arg1)
+  number.float\softfloat\f16_isSignalingNaN(input_arg1)
   ```
 
   <a id="worked-capi_eeb4e8e65c25d83e"></a>
@@ -3301,7 +3301,7 @@ DecodeHalf:
 
   ```lm2
   matches :int 0
-  flag :native_bool number\float\softfloat\f16_isSignalingNaN(inputFloat16T1)
+  flag :native_bool number.float\softfloat\f16_isSignalingNaN(inputFloat16T1)
   if: flag
       matches += 1
   ```
@@ -3318,12 +3318,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_le`](../../docs/core_catalog/bindings/number.lm2#L13358)
+- [`number.float\f16_le`](../../docs/core_catalog/bindings/number.lm2#L13358)
 
   **Форма вызова [`f16_le`](../../docs/core_catalog/bindings/number.lm2#L13358):**
 
   ```lm2
-  number\float\softfloat\f16_le(input_arg1 input_arg2)
+  number.float\softfloat\f16_le(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_le.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_le.c&lang=ru#line-43)
@@ -3336,12 +3336,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13364)
+- [`number.float\f16_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13364)
 
   **Форма вызова [`f16_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13364):**
 
   ```lm2
-  number\float\softfloat\f16_le_quiet(input_arg1 input_arg2)
+  number.float\softfloat\f16_le_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_le_quiet.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_le_quiet.c&lang=ru#line-44)
@@ -3354,12 +3354,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_lt`](../../docs/core_catalog/bindings/number.lm2#L13370)
+- [`number.float\f16_lt`](../../docs/core_catalog/bindings/number.lm2#L13370)
 
   **Форма вызова [`f16_lt`](../../docs/core_catalog/bindings/number.lm2#L13370):**
 
   ```lm2
-  number\float\softfloat\f16_lt(input_arg1 input_arg2)
+  number.float\softfloat\f16_lt(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_lt.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_lt.c&lang=ru#line-43)
@@ -3372,12 +3372,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13376)
+- [`number.float\f16_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13376)
 
   **Форма вызова [`f16_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13376):**
 
   ```lm2
-  number\float\softfloat\f16_lt_quiet(input_arg1 input_arg2)
+  number.float\softfloat\f16_lt_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_lt_quiet.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_lt_quiet.c&lang=ru#line-44)
@@ -3395,12 +3395,12 @@ DecodeHalf:
 
 **Аргументы:** `arg1`, `arg2` — Сравниваемые числа; `isSignalingNaN` получает только `arg1`. В `M`-формах оба операнда передаются адресами.
 
-- [`number\float\f32_eq`](../../docs/core_catalog/bindings/number.lm2#L13486)
+- [`number.float\f32_eq`](../../docs/core_catalog/bindings/number.lm2#L13486)
 
   **Форма вызова [`f32_eq`](../../docs/core_catalog/bindings/number.lm2#L13486):**
 
   ```lm2
-  number\float\softfloat\f32_eq(input_arg1 input_arg2)
+  number.float\softfloat\f32_eq(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_eq.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_eq.c&lang=ru#line-44)
@@ -3413,12 +3413,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13492)
+- [`number.float\f32_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13492)
 
   **Форма вызова [`f32_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13492):**
 
   ```lm2
-  number\float\softfloat\f32_eq_signaling(input_arg1 input_arg2)
+  number.float\softfloat\f32_eq_signaling(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_eq_signaling.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_eq_signaling.c&lang=ru#line-43)
@@ -3431,12 +3431,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13561)
+- [`number.float\f32_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13561)
 
   **Форма вызова [`f32_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13561):**
 
   ```lm2
-  number\float\softfloat\f32_isSignalingNaN(input_arg1)
+  number.float\softfloat\f32_isSignalingNaN(input_arg1)
   ```
 
   <a id="worked-capi_85f75ff6579b686d"></a>
@@ -3446,7 +3446,7 @@ DecodeHalf:
 
   ```lm2
   matches :int 0
-  flag :native_bool number\float\softfloat\f32_isSignalingNaN(inputFloat32T1)
+  flag :native_bool number.float\softfloat\f32_isSignalingNaN(inputFloat32T1)
   if: flag
       matches += 1
   ```
@@ -3463,12 +3463,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_le`](../../docs/core_catalog/bindings/number.lm2#L13498)
+- [`number.float\f32_le`](../../docs/core_catalog/bindings/number.lm2#L13498)
 
   **Форма вызова [`f32_le`](../../docs/core_catalog/bindings/number.lm2#L13498):**
 
   ```lm2
-  number\float\softfloat\f32_le(input_arg1 input_arg2)
+  number.float\softfloat\f32_le(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_le.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_le.c&lang=ru#line-43)
@@ -3481,12 +3481,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13504)
+- [`number.float\f32_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13504)
 
   **Форма вызова [`f32_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13504):**
 
   ```lm2
-  number\float\softfloat\f32_le_quiet(input_arg1 input_arg2)
+  number.float\softfloat\f32_le_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_le_quiet.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_le_quiet.c&lang=ru#line-44)
@@ -3499,12 +3499,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_lt`](../../docs/core_catalog/bindings/number.lm2#L13510)
+- [`number.float\f32_lt`](../../docs/core_catalog/bindings/number.lm2#L13510)
 
   **Форма вызова [`f32_lt`](../../docs/core_catalog/bindings/number.lm2#L13510):**
 
   ```lm2
-  number\float\softfloat\f32_lt(input_arg1 input_arg2)
+  number.float\softfloat\f32_lt(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_lt.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_lt.c&lang=ru#line-43)
@@ -3517,12 +3517,12 @@ DecodeHalf:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13516)
+- [`number.float\f32_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13516)
 
   **Форма вызова [`f32_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13516):**
 
   ```lm2
-  number\float\softfloat\f32_lt_quiet(input_arg1 input_arg2)
+  number.float\softfloat\f32_lt_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_lt_quiet.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_lt_quiet.c&lang=ru#line-44)
@@ -3542,11 +3542,11 @@ DecodeHalf:
 
 ```lm2
 SignedZeros:
-    positive :number\float\softfloat\float32_t
-    negative :number\float\softfloat\float32_t
+    positive :number.float\softfloat\float32_t
+    negative :number.float\softfloat\float32_t
     return: native_bool
     run:
-        return: number\float\softfloat\f32_eq(positive negative)
+        return: number.float\softfloat\f32_eq(positive negative)
 ```
 
 Результат истинен. Знаковый бит различается, но оба значения равны нулю.
@@ -3562,12 +3562,12 @@ SignedZeros:
 
 **Аргументы:** `arg1`, `arg2` — Сравниваемые числа; `isSignalingNaN` получает только `arg1`. В `M`-формах оба операнда передаются адресами.
 
-- [`number\float\f64_eq`](../../docs/core_catalog/bindings/number.lm2#L13626)
+- [`number.float\f64_eq`](../../docs/core_catalog/bindings/number.lm2#L13626)
 
   **Форма вызова [`f64_eq`](../../docs/core_catalog/bindings/number.lm2#L13626):**
 
   ```lm2
-  number\float\softfloat\f64_eq(input_arg1 input_arg2)
+  number.float\softfloat\f64_eq(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_eq.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_eq.c&lang=ru#line-44)
@@ -3580,12 +3580,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13632)
+- [`number.float\f64_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13632)
 
   **Форма вызова [`f64_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L13632):**
 
   ```lm2
-  number\float\softfloat\f64_eq_signaling(input_arg1 input_arg2)
+  number.float\softfloat\f64_eq_signaling(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_eq_signaling.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_eq_signaling.c&lang=ru#line-43)
@@ -3598,12 +3598,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13701)
+- [`number.float\f64_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13701)
 
   **Форма вызова [`f64_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L13701):**
 
   ```lm2
-  number\float\softfloat\f64_isSignalingNaN(input_arg1)
+  number.float\softfloat\f64_isSignalingNaN(input_arg1)
   ```
 
   <a id="worked-capi_4e35b65da2f7a2ec"></a>
@@ -3613,7 +3613,7 @@ SignedZeros:
 
   ```lm2
   matches :int 0
-  flag :native_bool number\float\softfloat\f64_isSignalingNaN(inputFloat64T1)
+  flag :native_bool number.float\softfloat\f64_isSignalingNaN(inputFloat64T1)
   if: flag
       matches += 1
   ```
@@ -3630,12 +3630,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_le`](../../docs/core_catalog/bindings/number.lm2#L13638)
+- [`number.float\f64_le`](../../docs/core_catalog/bindings/number.lm2#L13638)
 
   **Форма вызова [`f64_le`](../../docs/core_catalog/bindings/number.lm2#L13638):**
 
   ```lm2
-  number\float\softfloat\f64_le(input_arg1 input_arg2)
+  number.float\softfloat\f64_le(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_le.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_le.c&lang=ru#line-43)
@@ -3648,12 +3648,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13644)
+- [`number.float\f64_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13644)
 
   **Форма вызова [`f64_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L13644):**
 
   ```lm2
-  number\float\softfloat\f64_le_quiet(input_arg1 input_arg2)
+  number.float\softfloat\f64_le_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_le_quiet.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_le_quiet.c&lang=ru#line-44)
@@ -3666,12 +3666,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_lt`](../../docs/core_catalog/bindings/number.lm2#L13650)
+- [`number.float\f64_lt`](../../docs/core_catalog/bindings/number.lm2#L13650)
 
   **Форма вызова [`f64_lt`](../../docs/core_catalog/bindings/number.lm2#L13650):**
 
   ```lm2
-  number\float\softfloat\f64_lt(input_arg1 input_arg2)
+  number.float\softfloat\f64_lt(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_lt.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_lt.c&lang=ru#line-43)
@@ -3684,12 +3684,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13656)
+- [`number.float\f64_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13656)
 
   **Форма вызова [`f64_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L13656):**
 
   ```lm2
-  number\float\softfloat\f64_lt_quiet(input_arg1 input_arg2)
+  number.float\softfloat\f64_lt_quiet(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_lt_quiet.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_lt_quiet.c&lang=ru#line-44)
@@ -3716,12 +3716,12 @@ SignedZeros:
 | `arg1`, `arg2` | Первый и второй операнды. В `M`-формах передаются адреса их представлений. |
 | `arg3` | В обычном `mulAdd` `arg3` — третье слагаемое. В `M_add/sub/mul/div/rem` `arg3` — результат; в `M_mulAdd` третье значение — `arg3`, результат — `arg4`. |
 
-- [`number\float\extF80M_add`](../../docs/core_catalog/bindings/number.lm2#L14515)
+- [`number.float\extF80M_add`](../../docs/core_catalog/bindings/number.lm2#L14515)
 
   **Форма вызова [`extF80M_add`](../../docs/core_catalog/bindings/number.lm2#L14515):**
 
   ```lm2
-  number\float\softfloat\extF80M_add(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80M_add(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_add.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_add.c&lang=ru#line-45) · [extF80M_add.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_add.c&lang=ru#line-86)
@@ -3734,12 +3734,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_div`](../../docs/core_catalog/bindings/number.lm2#L14522)
+- [`number.float\extF80M_div`](../../docs/core_catalog/bindings/number.lm2#L14522)
 
   **Форма вызова [`extF80M_div`](../../docs/core_catalog/bindings/number.lm2#L14522):**
 
   ```lm2
-  number\float\softfloat\extF80M_div(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80M_div(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_div.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_div.c&lang=ru#line-47) · [extF80M_div.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_div.c&lang=ru#line-58)
@@ -3752,12 +3752,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_mul`](../../docs/core_catalog/bindings/number.lm2#L14529)
+- [`number.float\extF80M_mul`](../../docs/core_catalog/bindings/number.lm2#L14529)
 
   **Форма вызова [`extF80M_mul`](../../docs/core_catalog/bindings/number.lm2#L14529):**
 
   ```lm2
-  number\float\softfloat\extF80M_mul(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80M_mul(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_mul.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_mul.c&lang=ru#line-47) · [extF80M_mul.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_mul.c&lang=ru#line-58)
@@ -3770,12 +3770,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_rem`](../../docs/core_catalog/bindings/number.lm2#L14536)
+- [`number.float\extF80M_rem`](../../docs/core_catalog/bindings/number.lm2#L14536)
 
   **Форма вызова [`extF80M_rem`](../../docs/core_catalog/bindings/number.lm2#L14536):**
 
   ```lm2
-  number\float\softfloat\extF80M_rem(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80M_rem(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_rem.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_rem.c&lang=ru#line-47) · [extF80M_rem.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_rem.c&lang=ru#line-58)
@@ -3788,12 +3788,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80M_sub`](../../docs/core_catalog/bindings/number.lm2#L14543)
+- [`number.float\extF80M_sub`](../../docs/core_catalog/bindings/number.lm2#L14543)
 
   **Форма вызова [`extF80M_sub`](../../docs/core_catalog/bindings/number.lm2#L14543):**
 
   ```lm2
-  number\float\softfloat\extF80M_sub(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\extF80M_sub(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_sub.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sub.c&lang=ru#line-45) · [extF80M_sub.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sub.c&lang=ru#line-86)
@@ -3806,12 +3806,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_add`](../../docs/core_catalog/bindings/number.lm2#L13032)
+- [`number.float\extF80_add`](../../docs/core_catalog/bindings/number.lm2#L13032)
 
   **Форма вызова [`extF80_add`](../../docs/core_catalog/bindings/number.lm2#L13032):**
 
   ```lm2
-  number\float\softfloat\extF80_add(input_arg1 input_arg2)
+  number.float\softfloat\extF80_add(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_2c57de8a60a96b38"></a>
@@ -3821,11 +3821,11 @@ SignedZeros:
 
   ```lm2
   ReadExtF80Add:
-      inputExtFloat80T1 :number\float\softfloat\extFloat80_t
-      inputExtFloat80T2 :number\float\softfloat\extFloat80_t
-      return: number\float\softfloat\extFloat80_t
+      inputExtFloat80T1 :number.float\softfloat\extFloat80_t
+      inputExtFloat80T2 :number.float\softfloat\extFloat80_t
+      return: number.float\softfloat\extFloat80_t
       run:
-          return: number\float\softfloat\extF80_add(inputExtFloat80T1 inputExtFloat80T2)
+          return: number.float\softfloat\extF80_add(inputExtFloat80T1 inputExtFloat80T2)
   ```
 
   При вызове `run` получим значение типа `extFloat80_t`. Его можно передать следующему методу с таким же типом входа.
@@ -3840,12 +3840,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_div`](../../docs/core_catalog/bindings/number.lm2#L13038)
+- [`number.float\extF80_div`](../../docs/core_catalog/bindings/number.lm2#L13038)
 
   **Форма вызова [`extF80_div`](../../docs/core_catalog/bindings/number.lm2#L13038):**
 
   ```lm2
-  number\float\softfloat\extF80_div(input_arg1 input_arg2)
+  number.float\softfloat\extF80_div(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_div.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_div.c&lang=ru#line-44)
@@ -3858,12 +3858,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_mul`](../../docs/core_catalog/bindings/number.lm2#L13044)
+- [`number.float\extF80_mul`](../../docs/core_catalog/bindings/number.lm2#L13044)
 
   **Форма вызова [`extF80_mul`](../../docs/core_catalog/bindings/number.lm2#L13044):**
 
   ```lm2
-  number\float\softfloat\extF80_mul(input_arg1 input_arg2)
+  number.float\softfloat\extF80_mul(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_mul.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_mul.c&lang=ru#line-44)
@@ -3876,12 +3876,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_rem`](../../docs/core_catalog/bindings/number.lm2#L13050)
+- [`number.float\extF80_rem`](../../docs/core_catalog/bindings/number.lm2#L13050)
 
   **Форма вызова [`extF80_rem`](../../docs/core_catalog/bindings/number.lm2#L13050):**
 
   ```lm2
-  number\float\softfloat\extF80_rem(input_arg1 input_arg2)
+  number.float\softfloat\extF80_rem(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_rem.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_rem.c&lang=ru#line-44)
@@ -3894,12 +3894,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\extF80_sub`](../../docs/core_catalog/bindings/number.lm2#L13056)
+- [`number.float\extF80_sub`](../../docs/core_catalog/bindings/number.lm2#L13056)
 
   **Форма вызова [`extF80_sub`](../../docs/core_catalog/bindings/number.lm2#L13056):**
 
   ```lm2
-  number\float\softfloat\extF80_sub(input_arg1 input_arg2)
+  number.float\softfloat\extF80_sub(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [extF80_sub.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_sub.c&lang=ru#line-43)
@@ -3920,12 +3920,12 @@ SignedZeros:
 | `arg1`, `arg2` | Первый и второй операнды. В `M`-формах передаются адреса их представлений. |
 | `arg3`, `arg4` | В обычном `mulAdd` `arg3` — третье слагаемое. В `M_add/sub/mul/div/rem` `arg3` — результат; в `M_mulAdd` третье значение — `arg3`, результат — `arg4`. |
 
-- [`number\float\f128M_add`](../../docs/core_catalog/bindings/number.lm2#L14703)
+- [`number.float\f128M_add`](../../docs/core_catalog/bindings/number.lm2#L14703)
 
   **Форма вызова [`f128M_add`](../../docs/core_catalog/bindings/number.lm2#L14703):**
 
   ```lm2
-  number\float\softfloat\f128M_add(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128M_add(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [f128M_add.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_add.c&lang=ru#line-46) · [f128M_add.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_add.c&lang=ru#line-84)
@@ -3938,12 +3938,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_div`](../../docs/core_catalog/bindings/number.lm2#L14710)
+- [`number.float\f128M_div`](../../docs/core_catalog/bindings/number.lm2#L14710)
 
   **Форма вызова [`f128M_div`](../../docs/core_catalog/bindings/number.lm2#L14710):**
 
   ```lm2
-  number\float\softfloat\f128M_div(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128M_div(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [f128M_div.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_div.c&lang=ru#line-47) · [f128M_div.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_div.c&lang=ru#line-57)
@@ -3956,12 +3956,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_mul`](../../docs/core_catalog/bindings/number.lm2#L14717)
+- [`number.float\f128M_mul`](../../docs/core_catalog/bindings/number.lm2#L14717)
 
   **Форма вызова [`f128M_mul`](../../docs/core_catalog/bindings/number.lm2#L14717):**
 
   ```lm2
-  number\float\softfloat\f128M_mul(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128M_mul(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [f128M_mul.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mul.c&lang=ru#line-47) · [f128M_mul.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mul.c&lang=ru#line-57)
@@ -3974,12 +3974,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L14691)
+- [`number.float\f128M_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L14691)
 
   **Форма вызова [`f128M_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L14691):**
 
   ```lm2
-  number\float\softfloat\f128M_mulAdd(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.float\softfloat\f128M_mulAdd(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C — варианты исходников:** [f128M_mulAdd.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mulAdd.c&lang=ru#line-45) · [f128M_mulAdd.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_mulAdd.c&lang=ru#line-73)
@@ -3992,12 +3992,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_rem`](../../docs/core_catalog/bindings/number.lm2#L14724)
+- [`number.float\f128M_rem`](../../docs/core_catalog/bindings/number.lm2#L14724)
 
   **Форма вызова [`f128M_rem`](../../docs/core_catalog/bindings/number.lm2#L14724):**
 
   ```lm2
-  number\float\softfloat\f128M_rem(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128M_rem(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [f128M_rem.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_rem.c&lang=ru#line-47) · [f128M_rem.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_rem.c&lang=ru#line-57)
@@ -4010,12 +4010,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128M_sub`](../../docs/core_catalog/bindings/number.lm2#L14731)
+- [`number.float\f128M_sub`](../../docs/core_catalog/bindings/number.lm2#L14731)
 
   **Форма вызова [`f128M_sub`](../../docs/core_catalog/bindings/number.lm2#L14731):**
 
   ```lm2
-  number\float\softfloat\f128M_sub(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128M_sub(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [f128M_sub.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sub.c&lang=ru#line-46) · [f128M_sub.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sub.c&lang=ru#line-84)
@@ -4028,12 +4028,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_add`](../../docs/core_catalog/bindings/number.lm2#L13161)
+- [`number.float\f128_add`](../../docs/core_catalog/bindings/number.lm2#L13161)
 
   **Форма вызова [`f128_add`](../../docs/core_catalog/bindings/number.lm2#L13161):**
 
   ```lm2
-  number\float\softfloat\f128_add(input_arg1 input_arg2)
+  number.float\softfloat\f128_add(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_e70e656bfc1fd2cc"></a>
@@ -4043,11 +4043,11 @@ SignedZeros:
 
   ```lm2
   ReadF128Add:
-      inputFloat128T1 :number\float\softfloat\float128_t
-      inputFloat128T2 :number\float\softfloat\float128_t
-      return: number\float\softfloat\float128_t
+      inputFloat128T1 :number.float\softfloat\float128_t
+      inputFloat128T2 :number.float\softfloat\float128_t
+      return: number.float\softfloat\float128_t
       run:
-          return: number\float\softfloat\f128_add(inputFloat128T1 inputFloat128T2)
+          return: number.float\softfloat\f128_add(inputFloat128T1 inputFloat128T2)
   ```
 
   При вызове `run` получим значение типа `float128_t`. Его можно передать следующему методу с таким же типом входа.
@@ -4062,12 +4062,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_div`](../../docs/core_catalog/bindings/number.lm2#L13167)
+- [`number.float\f128_div`](../../docs/core_catalog/bindings/number.lm2#L13167)
 
   **Форма вызова [`f128_div`](../../docs/core_catalog/bindings/number.lm2#L13167):**
 
   ```lm2
-  number\float\softfloat\f128_div(input_arg1 input_arg2)
+  number.float\softfloat\f128_div(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_div.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_div.c&lang=ru#line-44)
@@ -4080,12 +4080,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_mul`](../../docs/core_catalog/bindings/number.lm2#L13173)
+- [`number.float\f128_mul`](../../docs/core_catalog/bindings/number.lm2#L13173)
 
   **Форма вызова [`f128_mul`](../../docs/core_catalog/bindings/number.lm2#L13173):**
 
   ```lm2
-  number\float\softfloat\f128_mul(input_arg1 input_arg2)
+  number.float\softfloat\f128_mul(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_mul.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_mul.c&lang=ru#line-44)
@@ -4098,12 +4098,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13196)
+- [`number.float\f128_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13196)
 
   **Форма вызова [`f128_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13196):**
 
   ```lm2
-  number\float\softfloat\f128_mulAdd(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f128_mulAdd(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f128_mulAdd.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_mulAdd.c&lang=ru#line-42)
@@ -4116,12 +4116,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_rem`](../../docs/core_catalog/bindings/number.lm2#L13179)
+- [`number.float\f128_rem`](../../docs/core_catalog/bindings/number.lm2#L13179)
 
   **Форма вызова [`f128_rem`](../../docs/core_catalog/bindings/number.lm2#L13179):**
 
   ```lm2
-  number\float\softfloat\f128_rem(input_arg1 input_arg2)
+  number.float\softfloat\f128_rem(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_rem.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_rem.c&lang=ru#line-44)
@@ -4134,12 +4134,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f128_sub`](../../docs/core_catalog/bindings/number.lm2#L13185)
+- [`number.float\f128_sub`](../../docs/core_catalog/bindings/number.lm2#L13185)
 
   **Форма вызова [`f128_sub`](../../docs/core_catalog/bindings/number.lm2#L13185):**
 
   ```lm2
-  number\float\softfloat\f128_sub(input_arg1 input_arg2)
+  number.float\softfloat\f128_sub(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f128_sub.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_sub.c&lang=ru#line-43)
@@ -4160,12 +4160,12 @@ SignedZeros:
 | `arg1`, `arg2` | Первый и второй операнды. В `M`-формах передаются адреса их представлений. |
 | `arg3` | В обычном `mulAdd` `arg3` — третье слагаемое. В `M_add/sub/mul/div/rem` `arg3` — результат; в `M_mulAdd` третье значение — `arg3`, результат — `arg4`. |
 
-- [`number\float\f16_add`](../../docs/core_catalog/bindings/number.lm2#L13301)
+- [`number.float\f16_add`](../../docs/core_catalog/bindings/number.lm2#L13301)
 
   **Форма вызова [`f16_add`](../../docs/core_catalog/bindings/number.lm2#L13301):**
 
   ```lm2
-  number\float\softfloat\f16_add(input_arg1 input_arg2)
+  number.float\softfloat\f16_add(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_5480714c999883ca"></a>
@@ -4175,11 +4175,11 @@ SignedZeros:
 
   ```lm2
   ReadF16Add:
-      inputFloat16T1 :number\float\softfloat\float16_t
-      inputFloat16T2 :number\float\softfloat\float16_t
-      return: number\float\softfloat\float16_t
+      inputFloat16T1 :number.float\softfloat\float16_t
+      inputFloat16T2 :number.float\softfloat\float16_t
+      return: number.float\softfloat\float16_t
       run:
-          return: number\float\softfloat\f16_add(inputFloat16T1 inputFloat16T2)
+          return: number.float\softfloat\f16_add(inputFloat16T1 inputFloat16T2)
   ```
 
   При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -4194,12 +4194,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_div`](../../docs/core_catalog/bindings/number.lm2#L13307)
+- [`number.float\f16_div`](../../docs/core_catalog/bindings/number.lm2#L13307)
 
   **Форма вызова [`f16_div`](../../docs/core_catalog/bindings/number.lm2#L13307):**
 
   ```lm2
-  number\float\softfloat\f16_div(input_arg1 input_arg2)
+  number.float\softfloat\f16_div(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_div.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_div.c&lang=ru#line-47)
@@ -4212,12 +4212,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_mul`](../../docs/core_catalog/bindings/number.lm2#L13313)
+- [`number.float\f16_mul`](../../docs/core_catalog/bindings/number.lm2#L13313)
 
   **Форма вызова [`f16_mul`](../../docs/core_catalog/bindings/number.lm2#L13313):**
 
   ```lm2
-  number\float\softfloat\f16_mul(input_arg1 input_arg2)
+  number.float\softfloat\f16_mul(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_mul.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_mul.c&lang=ru#line-44)
@@ -4230,12 +4230,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13336)
+- [`number.float\f16_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13336)
 
   **Форма вызова [`f16_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13336):**
 
   ```lm2
-  number\float\softfloat\f16_mulAdd(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f16_mulAdd(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f16_mulAdd.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_mulAdd.c&lang=ru#line-42)
@@ -4248,12 +4248,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_rem`](../../docs/core_catalog/bindings/number.lm2#L13319)
+- [`number.float\f16_rem`](../../docs/core_catalog/bindings/number.lm2#L13319)
 
   **Форма вызова [`f16_rem`](../../docs/core_catalog/bindings/number.lm2#L13319):**
 
   ```lm2
-  number\float\softfloat\f16_rem(input_arg1 input_arg2)
+  number.float\softfloat\f16_rem(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_rem.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_rem.c&lang=ru#line-44)
@@ -4266,12 +4266,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f16_sub`](../../docs/core_catalog/bindings/number.lm2#L13325)
+- [`number.float\f16_sub`](../../docs/core_catalog/bindings/number.lm2#L13325)
 
   **Форма вызова [`f16_sub`](../../docs/core_catalog/bindings/number.lm2#L13325):**
 
   ```lm2
-  number\float\softfloat\f16_sub(input_arg1 input_arg2)
+  number.float\softfloat\f16_sub(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f16_sub.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff16_sub.c&lang=ru#line-43)
@@ -4292,12 +4292,12 @@ SignedZeros:
 | `arg1`, `arg2` | Первый и второй операнды. В `M`-формах передаются адреса их представлений. |
 | `arg3` | В обычном `mulAdd` `arg3` — третье слагаемое. В `M_add/sub/mul/div/rem` `arg3` — результат; в `M_mulAdd` третье значение — `arg3`, результат — `arg4`. |
 
-- [`number\float\f32_add`](../../docs/core_catalog/bindings/number.lm2#L13441)
+- [`number.float\f32_add`](../../docs/core_catalog/bindings/number.lm2#L13441)
 
   **Форма вызова [`f32_add`](../../docs/core_catalog/bindings/number.lm2#L13441):**
 
   ```lm2
-  number\float\softfloat\f32_add(input_arg1 input_arg2)
+  number.float\softfloat\f32_add(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_1c243ee297004c7e"></a>
@@ -4307,11 +4307,11 @@ SignedZeros:
 
   ```lm2
   ReadF32Add:
-      inputFloat32T1 :number\float\softfloat\float32_t
-      inputFloat32T2 :number\float\softfloat\float32_t
-      return: number\float\softfloat\float32_t
+      inputFloat32T1 :number.float\softfloat\float32_t
+      inputFloat32T2 :number.float\softfloat\float32_t
+      return: number.float\softfloat\float32_t
       run:
-          return: number\float\softfloat\f32_add(inputFloat32T1 inputFloat32T2)
+          return: number.float\softfloat\f32_add(inputFloat32T1 inputFloat32T2)
   ```
 
   При вызове `run` получим значение типа `float32_t`. Его можно передать следующему методу с таким же типом входа.
@@ -4326,12 +4326,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_div`](../../docs/core_catalog/bindings/number.lm2#L13447)
+- [`number.float\f32_div`](../../docs/core_catalog/bindings/number.lm2#L13447)
 
   **Форма вызова [`f32_div`](../../docs/core_catalog/bindings/number.lm2#L13447):**
 
   ```lm2
-  number\float\softfloat\f32_div(input_arg1 input_arg2)
+  number.float\softfloat\f32_div(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_div.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_div.c&lang=ru#line-44)
@@ -4344,12 +4344,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_mul`](../../docs/core_catalog/bindings/number.lm2#L13453)
+- [`number.float\f32_mul`](../../docs/core_catalog/bindings/number.lm2#L13453)
 
   **Форма вызова [`f32_mul`](../../docs/core_catalog/bindings/number.lm2#L13453):**
 
   ```lm2
-  number\float\softfloat\f32_mul(input_arg1 input_arg2)
+  number.float\softfloat\f32_mul(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_mul.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_mul.c&lang=ru#line-44)
@@ -4362,12 +4362,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13476)
+- [`number.float\f32_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13476)
 
   **Форма вызова [`f32_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13476):**
 
   ```lm2
-  number\float\softfloat\f32_mulAdd(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f32_mulAdd(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f32_mulAdd.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_mulAdd.c&lang=ru#line-42)
@@ -4380,12 +4380,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_rem`](../../docs/core_catalog/bindings/number.lm2#L13459)
+- [`number.float\f32_rem`](../../docs/core_catalog/bindings/number.lm2#L13459)
 
   **Форма вызова [`f32_rem`](../../docs/core_catalog/bindings/number.lm2#L13459):**
 
   ```lm2
-  number\float\softfloat\f32_rem(input_arg1 input_arg2)
+  number.float\softfloat\f32_rem(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_rem.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_rem.c&lang=ru#line-44)
@@ -4398,12 +4398,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f32_sub`](../../docs/core_catalog/bindings/number.lm2#L13465)
+- [`number.float\f32_sub`](../../docs/core_catalog/bindings/number.lm2#L13465)
 
   **Форма вызова [`f32_sub`](../../docs/core_catalog/bindings/number.lm2#L13465):**
 
   ```lm2
-  number\float\softfloat\f32_sub(input_arg1 input_arg2)
+  number.float\softfloat\f32_sub(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f32_sub.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_sub.c&lang=ru#line-43)
@@ -4424,12 +4424,12 @@ SignedZeros:
 | `arg1`, `arg2` | Первый и второй операнды. В `M`-формах передаются адреса их представлений. |
 | `arg3` | В обычном `mulAdd` `arg3` — третье слагаемое. В `M_add/sub/mul/div/rem` `arg3` — результат; в `M_mulAdd` третье значение — `arg3`, результат — `arg4`. |
 
-- [`number\float\f64_add`](../../docs/core_catalog/bindings/number.lm2#L13581)
+- [`number.float\f64_add`](../../docs/core_catalog/bindings/number.lm2#L13581)
 
   **Форма вызова [`f64_add`](../../docs/core_catalog/bindings/number.lm2#L13581):**
 
   ```lm2
-  number\float\softfloat\f64_add(input_arg1 input_arg2)
+  number.float\softfloat\f64_add(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_6be15be8fda95332"></a>
@@ -4439,11 +4439,11 @@ SignedZeros:
 
   ```lm2
   ReadF64Add:
-      inputFloat64T1 :number\float\softfloat\float64_t
-      inputFloat64T2 :number\float\softfloat\float64_t
-      return: number\float\softfloat\float64_t
+      inputFloat64T1 :number.float\softfloat\float64_t
+      inputFloat64T2 :number.float\softfloat\float64_t
+      return: number.float\softfloat\float64_t
       run:
-          return: number\float\softfloat\f64_add(inputFloat64T1 inputFloat64T2)
+          return: number.float\softfloat\f64_add(inputFloat64T1 inputFloat64T2)
   ```
 
   При вызове `run` получим значение типа `float64_t`. Его можно передать следующему методу с таким же типом входа.
@@ -4475,14 +4475,14 @@ SignedZeros:
               old_flags := SoftFloatNative\exceptionFlags()
           SoftFloatNative\setRoundingMode(SoftFloatNative\roundToNearestEven())
           SoftFloatNative\setExceptionFlags(0)
-          number\float\softfloat\float64_t: a b
+          number.float\softfloat\float64_t: a b
           a\v := 0x3ff8000000000000
           b\v := 0x4002000000000000
-          sum :number\float\softfloat\float64_t number\float\f64_add(a b)
+          sum :number.float\softfloat\float64_t number.float\f64_add(a b)
           Standard\assert(sum\v = 0x400e000000000000 && SoftFloatNative\exceptionFlags() = 0)
           a\v := 0x3ff0000000000000
           b\v := 0x3ca0000000000000
-          sum := number\float\f64_add(a b)
+          sum := number.float\f64_add(a b)
           Standard\assert(sum\v = a\v && SoftFloatNative\exceptionFlags() = SoftFloatNative\inexactFlag())
           SoftFloatNative\setRoundingMode(old_mode)
           SoftFloatNative\setExceptionFlags(old_flags)
@@ -4494,12 +4494,12 @@ SignedZeros:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.lm3&lang=ru&ref=main#line-1)
 
-- [`number\float\f64_div`](../../docs/core_catalog/bindings/number.lm2#L13587)
+- [`number.float\f64_div`](../../docs/core_catalog/bindings/number.lm2#L13587)
 
   **Форма вызова [`f64_div`](../../docs/core_catalog/bindings/number.lm2#L13587):**
 
   ```lm2
-  number\float\softfloat\f64_div(input_arg1 input_arg2)
+  number.float\softfloat\f64_div(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_div.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_div.c&lang=ru#line-44)
@@ -4512,12 +4512,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_mul`](../../docs/core_catalog/bindings/number.lm2#L13593)
+- [`number.float\f64_mul`](../../docs/core_catalog/bindings/number.lm2#L13593)
 
   **Форма вызова [`f64_mul`](../../docs/core_catalog/bindings/number.lm2#L13593):**
 
   ```lm2
-  number\float\softfloat\f64_mul(input_arg1 input_arg2)
+  number.float\softfloat\f64_mul(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_mul.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_mul.c&lang=ru#line-44)
@@ -4530,12 +4530,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13616)
+- [`number.float\f64_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13616)
 
   **Форма вызова [`f64_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13616):**
 
   ```lm2
-  number\float\softfloat\f64_mulAdd(input_arg1 input_arg2 input_arg3)
+  number.float\softfloat\f64_mulAdd(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [f64_mulAdd.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_mulAdd.c&lang=ru#line-42)
@@ -4548,12 +4548,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_rem`](../../docs/core_catalog/bindings/number.lm2#L13599)
+- [`number.float\f64_rem`](../../docs/core_catalog/bindings/number.lm2#L13599)
 
   **Форма вызова [`f64_rem`](../../docs/core_catalog/bindings/number.lm2#L13599):**
 
   ```lm2
-  number\float\softfloat\f64_rem(input_arg1 input_arg2)
+  number.float\softfloat\f64_rem(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_rem.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_rem.c&lang=ru#line-44)
@@ -4566,12 +4566,12 @@ SignedZeros:
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`number\float\f64_sub`](../../docs/core_catalog/bindings/number.lm2#L13605)
+- [`number.float\f64_sub`](../../docs/core_catalog/bindings/number.lm2#L13605)
 
   **Форма вызова [`f64_sub`](../../docs/core_catalog/bindings/number.lm2#L13605):**
 
   ```lm2
-  number\float\softfloat\f64_sub(input_arg1 input_arg2)
+  number.float\softfloat\f64_sub(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [f64_sub.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_sub.c&lang=ru#line-43)
@@ -4592,12 +4592,12 @@ SignedZeros:
 | `arg1` | Число, из которого вычисляется квадратный корень. |
 | `arg2` | Выходное представление в `extF80M_sqrt` и `f128M_sqrt`; остальные формы возвращают число значением. |
 
-- [`number\float\extF80M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L14554)
+- [`number.float\extF80M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L14554)
 
   **Форма вызова [`extF80M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L14554):**
 
   ```lm2
-  number\float\softfloat\extF80M_sqrt(input_arg1 input_arg2)
+  number.float\softfloat\extF80M_sqrt(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [extF80M_sqrt.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sqrt.c&lang=ru#line-46) · [extF80M_sqrt.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80M_sqrt.c&lang=ru#line-55)
@@ -4610,12 +4610,12 @@ SignedZeros:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\float\extF80_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13022)
+- [`number.float\extF80_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13022)
 
   **Форма вызова [`extF80_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13022):**
 
   ```lm2
-  number\float\softfloat\extF80_sqrt(input_arg1)
+  number.float\softfloat\extF80_sqrt(input_arg1)
   ```
 
   **Реализация C:** [extF80_sqrt.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2FextF80_sqrt.c&lang=ru#line-44)
@@ -4628,12 +4628,12 @@ SignedZeros:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\float\f128M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L14753)
+- [`number.float\f128M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L14753)
 
   **Форма вызова [`f128M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L14753):**
 
   ```lm2
-  number\float\softfloat\f128M_sqrt(input_arg1 input_arg2)
+  number.float\softfloat\f128M_sqrt(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [f128M_sqrt.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sqrt.c&lang=ru#line-46) · [f128M_sqrt.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128M_sqrt.c&lang=ru#line-55)
@@ -4646,12 +4646,12 @@ SignedZeros:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\float\f128_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13151)
+- [`number.float\f128_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13151)
 
   **Форма вызова [`f128_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13151):**
 
   ```lm2
-  number\float\softfloat\f128_sqrt(input_arg1)
+  number.float\softfloat\f128_sqrt(input_arg1)
   ```
 
   **Реализация C:** [f128_sqrt.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff128_sqrt.c&lang=ru#line-44)
@@ -4664,12 +4664,12 @@ SignedZeros:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\float\f16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13291)
+- [`number.float\f16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13291)
 
   **Форма вызова [`f16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13291):**
 
   ```lm2
-  number\float\softfloat\f16_sqrt(input_arg1)
+  number.float\softfloat\f16_sqrt(input_arg1)
   ```
 
   <a id="worked-capi_6c9d879d129b7849"></a>
@@ -4679,10 +4679,10 @@ SignedZeros:
 
   ```lm2
   ReadF16Sqrt:
-      inputFloat16T1 :number\float\softfloat\float16_t
-      return: number\float\softfloat\float16_t
+      inputFloat16T1 :number.float\softfloat\float16_t
+      return: number.float\softfloat\float16_t
       run:
-          return: number\float\softfloat\f16_sqrt(inputFloat16T1)
+          return: number.float\softfloat\f16_sqrt(inputFloat16T1)
   ```
 
   При вызове `run` получим значение типа `float16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -4697,12 +4697,12 @@ SignedZeros:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\float\f32_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13431)
+- [`number.float\f32_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13431)
 
   **Форма вызова [`f32_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13431):**
 
   ```lm2
-  number\float\softfloat\f32_sqrt(input_arg1)
+  number.float\softfloat\f32_sqrt(input_arg1)
   ```
 
   **Реализация C:** [f32_sqrt.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_sqrt.c&lang=ru#line-44)
@@ -4715,12 +4715,12 @@ SignedZeros:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`number\float\f64_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13571)
+- [`number.float\f64_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13571)
 
   **Форма вызова [`f64_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13571):**
 
   ```lm2
-  number\float\softfloat\f64_sqrt(input_arg1)
+  number.float\softfloat\f64_sqrt(input_arg1)
   ```
 
   **Реализация C:** [f64_sqrt.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff64_sqrt.c&lang=ru#line-44)
@@ -4738,14 +4738,14 @@ SignedZeros:
 
 **Аргументы:** `arg1` — Битовая маска флагов IEEE 754, добавляемая к текущему состоянию SoftFloat.
 
-- [`number\float\softfloat_raiseFlags`](../../docs/core_catalog/bindings/number.lm2#L15123)
+- [`number.float\softfloat_raiseFlags`](../../docs/core_catalog/bindings/number.lm2#L15123)
 
   ---------------------------------------------------------------------------- | Вызывает исключения, указанные `flags'. Floating-point traps can be | defined here if desired. It is currently not possible for such a trap | to substitute a result value. If traps are not implemented, this routine | should be simply `softfloat_exceptionFlags |= flags;'. ----------------------------------------------------------------------------
 
   **Форма вызова [`softfloat_raiseFlags`](../../docs/core_catalog/bindings/number.lm2#L15123):**
 
   ```lm2
-  number\float\softfloat\softfloat_raiseFlags(input_arg1)
+  number.float\softfloat\softfloat_raiseFlags(input_arg1)
   ```
 
   <a id="worked-capi_6c03e5dc42ae5b4e"></a>
@@ -4755,7 +4755,7 @@ SignedZeros:
 
   ```lm2
   if: hasItem
-      number\float\softfloat\softfloat_raiseFlags(inputUintFast8T1)
+      number.float\softfloat\softfloat_raiseFlags(inputUintFast8T1)
       calls += 1
   ```
 

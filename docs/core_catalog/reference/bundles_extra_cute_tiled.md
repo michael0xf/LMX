@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/bundles_extra_cute_tiled.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\map](../bindings/document.lm2#L66018).
+Адаптеры: [document.map](../bindings/document.lm2#L66018).
 
 Версия: `1.06`.
 Записей: **97**; кандидатов вызова: **9**; scalar prototypes: **1**.
 
-Пакеты: `document\map`.
+Пакеты: `document.map`.
 CMake: `LMX::cute_tiled`.
 
 | Категория | Записи |

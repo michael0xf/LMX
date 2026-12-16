@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `code\test`.
+Группа: `code.test`.
 
 Проверка сравнивает полученное значение с ожидаемым и сохраняет сведения о несовпадении. Выбирайте форму сравнения по данным: числа, строки, память и массивы требуют разных проверок; runner объединяет отдельные проверки в запуск.
 
@@ -29,7 +29,7 @@
 | `assertCondition` | Ноль означает неуспешную проверку, ненулевое значение — успешную. |
 | `assertDescription`, `varargs` | Текст или строка формата сообщения и дополнительные значения. `AssertPass` записывает успешную проверку без условия. |
 
-- [`code\test\SDLTest_Assert`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8a163052d2ec9dc)
+- [`code.test\SDLTest_Assert`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8a163052d2ec9dc)
 
   Проверка, которая записывает результат в журнал и прерывает исполнение при неуспехе.
 
@@ -45,7 +45,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_AssertCheck`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d3c360ed11dedcd)
+- [`code.test\SDLTest_AssertCheck`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d3c360ed11dedcd)
 
   Проверка для тестов, которая записывает результат в журнал, но не прерывает исполнение при неуспехе. Обновляет счётчики проверок.
 
@@ -63,7 +63,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_AssertPass`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_878c41950e712463)
+- [`code.test\SDLTest_AssertPass`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_878c41950e712463)
 
   Явно отметить проверку как пройденную без проверки условия. Обновляет счётчик проверок.
 
@@ -79,7 +79,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3487)
+- [`code.test\SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3487)
 
   Преобразовать текущие сводные результаты проверок в результат теста.
 
@@ -88,7 +88,7 @@
   **Форма вызова [`SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3487):**
 
   ```lm2
-  code\test\sdl\SDLTest_AssertSummaryToTestResult()
+  code.test\sdl\SDLTest_AssertSummaryToTestResult()
   ```
 
   <a id="worked-capi_032d2e792e125afa"></a>
@@ -98,7 +98,7 @@
 
   ```lm2
   int:
-      observed := code\test\sdl\SDLTest_AssertSummaryToTestResult()
+      observed := code.test\sdl\SDLTest_AssertSummaryToTestResult()
       matches := observed = expected
   ```
 
@@ -121,14 +121,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3525)
+- [`code.test\SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3525)
 
   Сводка журналов всех утверждений (всего, успешно, неудачно) с момента последнего сброса как INFO или ERROR.
 
   **Форма вызова [`SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3525):**
 
   ```lm2
-  code\test\sdl\SDLTest_LogAssertSummary()
+  code.test\sdl\SDLTest_LogAssertSummary()
   ```
 
   <details>
@@ -148,14 +148,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3537)
+- [`code.test\SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3537)
 
   Сбрасывает счетчики сводки утверждений в ноль.
 
   **Форма вызова [`SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3537):**
 
   ```lm2
-  code\test\sdl\SDLTest_ResetAssertSummary()
+  code.test\sdl\SDLTest_ResetAssertSummary()
   ```
 
   **Реализация C:** [SDL_test_assert.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=ru#line-120)
@@ -184,14 +184,14 @@ Runner связывает подготовку, отдельные провер�
 | `c`, `s`, `text`, `len` | Символ или текст для вывода; `len` ограничивает число читаемых байт. |
 | `fmt`, `varargs` | Строка формата и подставляемые значения. |
 
-- [`code\test\SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3513)
+- [`code.test\SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3513)
 
   Очистка texture, используемых function рисования шрифтов.
 
   **Форма вызова [`SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3513):**
 
   ```lm2
-  code\test\sdl\SDLTest_CleanupTextDrawing()
+  code.test\sdl\SDLTest_CleanupTextDrawing()
   ```
 
   **Реализация C:** [SDL_test_font.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-157)
@@ -204,14 +204,14 @@ Runner связывает подготовку, отдельные провер�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3310)
+- [`code.test\SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3310)
 
   Отрисовывает различную информацию об окне (положение, размер и т. д.) в средство визуализации.
 
   **Форма вызова [`SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3310):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonDrawWindowInfo(input_renderer input_window input_usedHeight)
+  code.test\sdl\SDLTest_CommonDrawWindowInfo(input_renderer input_window input_usedHeight)
   ```
 
   **Реализация C:** [SDL_test_common.c:2792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-2792)
@@ -224,7 +224,7 @@ Runner связывает подготовку, отдельные провер�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3279)
+- [`code.test\SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3279)
 
   Нарисуйте string текущим установленным шрифтом.
 
@@ -233,7 +233,7 @@ Runner связывает подготовку, отдельные провер�
   **Форма вызова [`SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3279):**
 
   ```lm2
-  code\test\sdl\SDLTest_DrawCharacter(input_renderer input_x input_y input_c)
+  code.test\sdl\SDLTest_DrawCharacter(input_renderer input_x input_y input_c)
   ```
 
   **Реализация C:** [SDL_test_font.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-27)
@@ -246,7 +246,7 @@ Runner связывает подготовку, отдельные провер�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3296)
+- [`code.test\SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3296)
 
   Нарисуйте string UTF-8  с использованием текущего установленного шрифта.
 
@@ -255,7 +255,7 @@ Runner связывает подготовку, отдельные провер�
   **Форма вызова [`SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3296):**
 
   ```lm2
-  code\test\sdl\SDLTest_DrawString(input_renderer input_x input_y input_s)
+  code.test\sdl\SDLTest_DrawString(input_renderer input_x input_y input_s)
   ```
 
   <a id="worked-capi_052cd529e09f7567"></a>
@@ -265,7 +265,7 @@ Runner связывает подготовку, отдельные провер�
 
   ```lm2
   matches :int 0
-  flag :native_bool code\test\sdl\SDLTest_DrawString(renderer x y s)
+  flag :native_bool code.test\sdl\SDLTest_DrawString(renderer x y s)
   if: flag
       matches += 1
   ```
@@ -289,7 +289,7 @@ Runner связывает подготовку, отдельные провер�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_TextWindowAddText`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_534eff25bb3d12b2)
+- [`code.test\SDLTest_TextWindowAddText`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_534eff25bb3d12b2)
 
   Добавить текст в окно вывода многострочного текста
 
@@ -316,14 +316,14 @@ Runner связывает подготовку, отдельные провер�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3250)
+- [`code.test\SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3250)
 
   Добавить текст в окно вывода многострочного текста
 
   **Форма вызова [`SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3250):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowAddTextWithLength(input_textwin input_text input_len)
+  code.test\sdl\SDLTest_TextWindowAddTextWithLength(input_textwin input_text input_len)
   ```
 
   <details>
@@ -345,14 +345,14 @@ Runner связывает подготовку, отдельные провер�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3640)
+- [`code.test\SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3640)
 
   Очистить текст в окне вывода многострочного текста
 
   **Форма вызова [`SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3640):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowClear(input_textwin)
+  code.test\sdl\SDLTest_TextWindowClear(input_textwin)
   ```
 
   <details>
@@ -372,7 +372,7 @@ Runner связывает подготовку, отдельные провер�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2889)
+- [`code.test\SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2889)
 
   Создать окно вывода многострочного текста
 
@@ -381,7 +381,7 @@ Runner связывает подготовку, отдельные провер�
   **Форма вызова [`SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2889):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowCreate(input_x input_y input_w input_h)
+  code.test\sdl\SDLTest_TextWindowCreate(input_x input_y input_w input_h)
   ```
 
   <details>
@@ -401,14 +401,14 @@ Runner связывает подготовку, отдельные провер�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3646)
+- [`code.test\SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3646)
 
   Освободите память, связанную с окном вывода многострочного текста.
 
   **Форма вызова [`SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3646):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowDestroy(input_textwin)
+  code.test\sdl\SDLTest_TextWindowDestroy(input_textwin)
   ```
 
   <details>
@@ -428,14 +428,14 @@ Runner связывает подготовку, отдельные провер�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3262)
+- [`code.test\SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3262)
 
   Отображение окна вывода многострочного текста
 
   **Форма вызова [`SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3262):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowDisplay(input_textwin input_renderer)
+  code.test\sdl\SDLTest_TextWindowDisplay(input_textwin input_renderer)
   ```
 
   <details>
@@ -470,7 +470,7 @@ Runner задаёт начало, выполнение и завершение �
 | `crcContext`, `mdContext`, `inBuf`, `inLen`, `crc32` | Состояние `crc32` или MD5, очередная порция из `inLen` байт и выход `crc32`. `Md5Final` записывает итог в поле digest контекста. |
 | `fmt`, `varargs`, `priority`, `prefix`, `buffer`, `size`, `length` | Формат и значения для журнала, важность сообщения, префикс и исходный буфер. `LogEscapedString` читает `size` байт; `GenerateRunSeed` получает требуемую длину `length`. |
 
-- [`code\test\SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3127)
+- [`code.test\SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3127)
 
   Обработайте один общий argument.
 
@@ -479,7 +479,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3127):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonArg(input_state input_index)
+  code.test\sdl\SDLTest_CommonArg(input_state input_index)
   ```
 
   **Реализация C:** [SDL_test_common.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-784)
@@ -492,7 +492,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3366)
+- [`code.test\SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3366)
 
   Анализ parameter командной строки и создание общего состояния.
 
@@ -501,7 +501,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3366):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonCreateState(input_argv input_flags)
+  code.test\sdl\SDLTest_CommonCreateState(input_argv input_flags)
   ```
 
   **Реализация C:** [SDL_test_common.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-701)
@@ -514,7 +514,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3143)
+- [`code.test\SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3143)
 
   Простая обработка argument, когда тестовому приложению не нужны специальные argument.
 
@@ -523,7 +523,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3143):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonDefaultArgs(input_state input_argc input_argv)
+  code.test\sdl\SDLTest_CommonDefaultArgs(input_state input_argc input_argv)
   ```
 
   **Реализация C:** [SDL_test_common.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-826)
@@ -536,14 +536,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3564)
+- [`code.test\SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3564)
 
   Освободите общий object состояния.
 
   **Форма вызова [`SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3564):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonDestroyState(input_state)
+  code.test\sdl\SDLTest_CommonDestroyState(input_state)
   ```
 
   <details>
@@ -563,14 +563,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3157)
+- [`code.test\SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3157)
 
   Общий event handler для тестовых окон, если вы используете стандартный SDL_main.
 
   **Форма вызова [`SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3157):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonEvent(input_state input_event input_done)
+  code.test\sdl\SDLTest_CommonEvent(input_state input_event input_done)
   ```
 
   **Реализация C:** [SDL_test_common.c:2749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-2749)
@@ -583,7 +583,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3171)
+- [`code.test\SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3171)
 
   Общий event handler для тестовых окон, если вы используете SDL_AppEvent.
 
@@ -592,7 +592,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3171):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonEventMainCallbacks(input_state input_event)
+  code.test\sdl\SDLTest_CommonEventMainCallbacks(input_state input_event)
   ```
 
   <details>
@@ -612,7 +612,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3555)
+- [`code.test\SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3555)
 
   Открыть тестовое окно.
 
@@ -621,7 +621,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3555):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonInit(input_state)
+  code.test\sdl\SDLTest_CommonInit(input_state)
   ```
 
   **Реализация C:** [SDL_test_common.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-1224)
@@ -634,14 +634,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3113)
+- [`code.test\SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3113)
 
   Регистрирует информацию об использовании командной строки.
 
   **Форма вызова [`SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3113):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonLogUsage(input_state input_argv0 input_options)
+  code.test\sdl\SDLTest_CommonLogUsage(input_state input_argv0 input_options)
   ```
 
   <details>
@@ -662,14 +662,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3570)
+- [`code.test\SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3570)
 
   Закройте тестовое окно.
 
   **Форма вызова [`SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3570):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonQuit(input_state)
+  code.test\sdl\SDLTest_CommonQuit(input_state)
   ```
 
   **Реализация C:** [SDL_test_common.c:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-2756)
@@ -682,7 +682,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3083)
+- [`code.test\SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3083)
 
   Сравнивает блоки memory 2 на равенство.
 
@@ -691,7 +691,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3083):**
 
   ```lm2
-  code\test\sdl\SDLTest_CompareMemory(input_actual input_size_actual input_reference input_size_reference)
+  code.test\sdl\SDLTest_CompareMemory(input_actual input_size_actual input_reference input_size_reference)
   ```
 
   <details>
@@ -711,7 +711,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3327)
+- [`code.test\SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3327)
 
   Сравнивает поверхность и данные эталонного изображения на предмет равенства.
 
@@ -720,7 +720,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3327):**
 
   ```lm2
-  code\test\sdl\SDLTest_CompareSurfaces(input_surface input_referenceSurface input_allowable_error)
+  code.test\sdl\SDLTest_CompareSurfaces(input_surface input_referenceSurface input_allowable_error)
   ```
 
   <details>
@@ -740,12 +740,12 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3336)
+- [`code.test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3336)
 
   **Форма вызова [`SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3336):**
 
   ```lm2
-  code\test\sdl\SDLTest_CompareSurfacesIgnoreTransparentPixels(input_surface input_referenceSurface input_allowable_error)
+  code.test\sdl\SDLTest_CompareSurfacesIgnoreTransparentPixels(input_surface input_referenceSurface input_allowable_error)
   ```
 
   **Реализация C:** [SDL_test_compare.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_compare.c&lang=ru#line-142)
@@ -758,7 +758,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3211)
+- [`code.test\SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3211)
 
   вычислить crc32 из блока данных
 
@@ -767,7 +767,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3211):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32Calc(input_crcContext input_inBuf input_inLen input_crc32)
+  code.test\sdl\SDLTest_Crc32Calc(input_crcContext input_inBuf input_inLen input_crc32)
   ```
 
   <details>
@@ -787,14 +787,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3220)
+- [`code.test\SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3220)
 
   Включить блок memory в crc
 
   **Форма вызова [`SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3220):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32CalcBuffer(input_crcContext input_inBuf input_inLen input_crc32)
+  code.test\sdl\SDLTest_Crc32CalcBuffer(input_crcContext input_inBuf input_inLen input_crc32)
   ```
 
   **Реализация C:** [SDL_test_crc32.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-123)
@@ -807,14 +807,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3185)
+- [`code.test\SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3185)
 
   Завершить расчет CRC
 
   **Форма вызова [`SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3185):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32CalcEnd(input_crcContext input_crc32)
+  code.test\sdl\SDLTest_Crc32CalcEnd(input_crcContext input_crc32)
   ```
 
   **Реализация C:** [SDL_test_crc32.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-105)
@@ -827,14 +827,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3193)
+- [`code.test\SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3193)
 
   Та же процедура, разбитая на три этапа
 
   **Форма вызова [`SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3193):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32CalcStart(input_crcContext input_crc32)
+  code.test\sdl\SDLTest_Crc32CalcStart(input_crcContext input_crc32)
   ```
 
   <details>
@@ -854,7 +854,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3582)
+- [`code.test\SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3582)
 
   очистить context CRC
 
@@ -863,7 +863,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3582):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32Done(input_crcContext)
+  code.test\sdl\SDLTest_Crc32Done(input_crcContext)
   ```
 
   <a id="worked-capi_b7e4be03eb413e17"></a>
@@ -873,7 +873,7 @@ Runner задаёт начало, выполнение и завершение �
 
   ```lm2
   matches :int 0
-  flag :native_bool code\test\sdl\SDLTest_Crc32Done(crcContext)
+  flag :native_bool code.test\sdl\SDLTest_Crc32Done(crcContext)
   if: flag
       matches += 1
   ```
@@ -890,7 +890,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3589)
+- [`code.test\SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3589)
 
   Инициализируйте context CRC.
 
@@ -899,7 +899,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3589):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32Init(input_crcContext)
+  code.test\sdl\SDLTest_Crc32Init(input_crcContext)
   ```
 
   <details>
@@ -922,7 +922,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3098)
+- [`code.test\SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3098)
 
   Создайте новый исполнитель набора тестов, который будет выполнять заданные наборы тестов. Он зарегистрирует argument интерфейса жгута в общем состоянии SDL.
 
@@ -931,7 +931,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3098):**
 
   ```lm2
-  code\test\sdl\SDLTest_CreateTestSuiteRunner(input_state input_testSuites)
+  code.test\sdl\SDLTest_CreateTestSuiteRunner(input_state input_testSuites)
   ```
 
   **Реализация C:** [SDL_test_harness.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=ru#line-821)
@@ -944,14 +944,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3630)
+- [`code.test\SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3630)
 
   Уничтожьте средство запуска набора тестов. Он отменит регистрацию argument командной строки в общем состоянии SDL.
 
   **Форма вызова [`SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3630):**
 
   ```lm2
-  code\test\sdl\SDLTest_DestroyTestSuiteRunner(input_runner)
+  code.test\sdl\SDLTest_DestroyTestSuiteRunner(input_runner)
   ```
 
   **Реализация C:** [SDL_test_harness.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=ru#line-856)
@@ -964,7 +964,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3621)
+- [`code.test\SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3621)
 
   Выполните набор тестов, используя настроенное начальное число запуска, ключ выполнения, фильтр и т. д.
 
@@ -975,7 +975,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3621):**
 
   ```lm2
-  code\test\sdl\SDLTest_ExecuteTestSuiteRunner(input_runner)
+  code.test\sdl\SDLTest_ExecuteTestSuiteRunner(input_runner)
   ```
 
   <details>
@@ -997,7 +997,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3352)
+- [`code.test\SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3352)
 
   Генерирует исходную string случайного запуска для жгута. Сгенерированное начальное число будет содержать буквенно-цифровые символы (0-9A-Z).
 
@@ -1006,7 +1006,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3352):**
 
   ```lm2
-  code\test\sdl\SDLTest_GenerateRunSeed(input_buffer input_length)
+  code.test\sdl\SDLTest_GenerateRunSeed(input_buffer input_length)
   ```
 
   **Реализация C:** [SDL_test_harness.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=ru#line-68)
@@ -1019,7 +1019,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_Log`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87075ec1a955b8e4)
+- [`code.test\SDLTest_Log`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87075ec1a955b8e4)
 
   Печатает данное сообщение с отметкой времени в категории TEST и приоритетом INFO.
 
@@ -1035,14 +1035,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3519)
+- [`code.test\SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3519)
 
   Распечатайте журнал всех невыполненных ассигнований
 
   **Форма вызова [`SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3519):**
 
   ```lm2
-  code\test\sdl\SDLTest_LogAllocations()
+  code.test\sdl\SDLTest_LogAllocations()
   ```
 
   <details>
@@ -1062,7 +1062,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_LogError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b0fb5171c651842)
+- [`code.test\SDLTest_LogError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b0fb5171c651842)
 
   Печатает данное сообщение с отметкой времени в категории TEST и приоритетом ERROR.
 
@@ -1078,14 +1078,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3065)
+- [`code.test\SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3065)
 
   Печатает заданный префикс и buffer. Непечатаемые символы в необработанных данных заменяются печатными альтернативами.
 
   **Форма вызова [`SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3065):**
 
   ```lm2
-  code\test\sdl\SDLTest_LogEscapedString(input_prefix input_buffer input_size)
+  code.test\sdl\SDLTest_LogEscapedString(input_prefix input_buffer input_size)
   ```
 
   **Реализация C:** [SDL_test_log.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_log.c&lang=ru#line-139)
@@ -1098,7 +1098,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_LogMessage`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0125dc42f7663f47)
+- [`code.test\SDLTest_LogMessage`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0125dc42f7663f47)
 
   Печатает данное сообщение с отметкой времени в категории TEST и заданным приоритетом.
 
@@ -1114,14 +1114,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3601)
+- [`code.test\SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3601)
 
   полное вычисление дайджеста
 
   **Форма вызова [`SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3601):**
 
   ```lm2
-  code\test\sdl\SDLTest_Md5Final(input_mdContext)
+  code.test\sdl\SDLTest_Md5Final(input_mdContext)
   ```
 
   <details>
@@ -1141,14 +1141,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3608)
+- [`code.test\SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3608)
 
   инициализировать context
 
   **Форма вызова [`SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3608):**
 
   ```lm2
-  code\test\sdl\SDLTest_Md5Init(input_mdContext)
+  code.test\sdl\SDLTest_Md5Init(input_mdContext)
   ```
 
   <details>
@@ -1168,14 +1168,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3236)
+- [`code.test\SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3236)
 
   обновить дайджест из данных переменной длины
 
   **Форма вызова [`SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3236):**
 
   ```lm2
-  code\test\sdl\SDLTest_Md5Update(input_mdContext input_inBuf input_inLen)
+  code.test\sdl\SDLTest_Md5Update(input_mdContext input_inBuf input_inLen)
   ```
 
   <details>
@@ -1196,14 +1196,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3656)
+- [`code.test\SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3656)
 
   Распечатайте подробную информацию о событии.
 
   **Форма вызова [`SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3656):**
 
   ```lm2
-  code\test\sdl\SDLTest_PrintEvent(input_event)
+  code.test\sdl\SDLTest_PrintEvent(input_event)
   ```
 
   <details>
@@ -1223,14 +1223,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3531)
+- [`code.test\SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3531)
 
   Заполните распределения случайными данными
 
   **Форма вызова [`SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3531):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandFillAllocations()
+  code.test\sdl\SDLTest_RandFillAllocations()
   ```
 
   <details>
@@ -1250,14 +1250,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3543)
+- [`code.test\SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3543)
 
   Начните отслеживать распределение memory SDL
 
   **Форма вызова [`SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3543):**
 
   ```lm2
-  code\test\sdl\SDLTest_TrackAllocations()
+  code.test\sdl\SDLTest_TrackAllocations()
   ```
 
   <details>
@@ -1287,14 +1287,14 @@ Runner задаёт начало, выполнение и завершение �
 | `size`, `maxLength` | Точная или предельная длина создаваемой ASCII-строки. |
 | `min`, `max`, `boundary1`, `boundary2`, `validDomain` | Границы числового диапазона. `validDomain` выбирает граничные значения внутри интервала либо рядом с ним снаружи. |
 
-- [`code\test\SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2874)
+- [`code.test\SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2874)
 
   Инициализирует фаззер для теста
 
   **Форма вызова [`SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2874):**
 
   ```lm2
-  code\test\sdl\SDLTest_FuzzerInit(input_execKey)
+  code.test\sdl\SDLTest_FuzzerInit(input_execKey)
   ```
 
   <details>
@@ -1314,7 +1314,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3494)
+- [`code.test\SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3494)
 
   Получите количество вызовов фаззера с момента последнего ...FuzzerInit.
 
@@ -1323,7 +1323,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3494):**
 
   ```lm2
-  code\test\sdl\SDLTest_GetFuzzerInvocationCount()
+  code.test\sdl\SDLTest_GetFuzzerInvocationCount()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-52)
@@ -1336,7 +1336,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3505)
+- [`code.test\SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3505)
 
   Генерирует случайную string с нулевым завершением. Минимальная длина string — символ 1, максимальная длина string — символы 255, и она может содержать символы ASCII от 32 до 126.
 
@@ -1345,7 +1345,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3505):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomAsciiString()
+  code.test\sdl\SDLTest_RandomAsciiString()
   ```
 
   <details>
@@ -1365,7 +1365,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2914)
+- [`code.test\SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2914)
 
   Генерирует случайную string с нулевым завершением. Длина string определяется parameter size. string может содержать символы ASCII от 32 до 126.
 
@@ -1374,7 +1374,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2914):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomAsciiStringOfSize(input_size)
+  code.test\sdl\SDLTest_RandomAsciiStringOfSize(input_size)
   ```
 
   <a id="worked-capi_95221ea3ce7337ef"></a>
@@ -1383,7 +1383,7 @@ Runner задаёт начало, выполнение и завершение �
   Сохраним адрес, возвращённый `SDLTest_RandomAsciiStringOfSize`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@char code\test\sdl\SDLTest_RandomAsciiStringOfSize(size)
+  address :@char code.test\sdl\SDLTest_RandomAsciiStringOfSize(size)
   hasAddress :int (address != 0)
   ```
 
@@ -1406,7 +1406,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2902)
+- [`code.test\SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2902)
 
   Генерирует случайную string с нулевым завершением. Максимальная длина string определяется parameter maxLength. string может содержать символы ASCII от 32 до 126.
 
@@ -1415,7 +1415,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2902):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(input_maxLength)
+  code.test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(input_maxLength)
   ```
 
   <details>
@@ -1435,14 +1435,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3456)
+- [`code.test\SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3456)
 
   **Результат:** случайный double.
 
   **Форма вызова [`SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3456):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomDouble()
+  code.test\sdl\SDLTest_RandomDouble()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-434)
@@ -1455,14 +1455,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3471)
+- [`code.test\SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3471)
 
   **Результат:** случайный float.
 
   **Форма вызова [`SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3471):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomFloat()
+  code.test\sdl\SDLTest_RandomFloat()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-414)
@@ -1475,7 +1475,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2864)
+- [`code.test\SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2864)
 
   Возвращает integer в диапазоне [мин, максимум] (включительно). Минимальные и максимальные значения могут быть отрицательными. Если Max меньше min, значения меняются местами. Минимальное и максимальное значения — одно и то же, это значение будет возвращено.
 
@@ -1484,7 +1484,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2864):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomIntegerInRange(input_min input_max)
+  code.test\sdl\SDLTest_RandomIntegerInRange(input_min input_max)
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-131)
@@ -1497,7 +1497,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3377)
+- [`code.test\SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3377)
 
   Возвращает случайный Sint16
 
@@ -1506,7 +1506,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3377):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint16()
+  code.test\sdl\SDLTest_RandomSint16()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-78)
@@ -1519,7 +1519,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2931)
+- [`code.test\SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2931)
 
   Возвращает случайное граничное значение для Sint16 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
@@ -1528,7 +1528,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2931):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomSint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1549,7 +1549,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3387)
+- [`code.test\SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3387)
 
   Возвращает случайное integer
 
@@ -1558,7 +1558,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3387):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint32()
+  code.test\sdl\SDLTest_RandomSint32()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-92)
@@ -1571,7 +1571,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2948)
+- [`code.test\SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2948)
 
   Возвращает случайное граничное значение для Sint32 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
@@ -1580,7 +1580,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2948):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomSint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1601,7 +1601,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3397)
+- [`code.test\SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3397)
 
   Возвращает случайный Sint64.
 
@@ -1610,7 +1610,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3397):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint64()
+  code.test\sdl\SDLTest_RandomSint64()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-115)
@@ -1623,7 +1623,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2965)
+- [`code.test\SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2965)
 
   Возвращает случайное граничное значение для Sint64 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
@@ -1632,7 +1632,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2965):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomSint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1653,7 +1653,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3407)
+- [`code.test\SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3407)
 
   Возвращает случайный Sint8
 
@@ -1662,7 +1662,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3407):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint8()
+  code.test\sdl\SDLTest_RandomSint8()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-64)
@@ -1675,7 +1675,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2982)
+- [`code.test\SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2982)
 
   Возвращает случайное граничное значение для Sint8 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
@@ -1684,7 +1684,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2982):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomSint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1705,7 +1705,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3417)
+- [`code.test\SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3417)
 
   Возвращает случайный Uint16
 
@@ -1714,7 +1714,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3417):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint16()
+  code.test\sdl\SDLTest_RandomUint16()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-71)
@@ -1727,7 +1727,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2999)
+- [`code.test\SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2999)
 
   Возвращает случайное граничное значение для Uint16 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
@@ -1736,7 +1736,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2999):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomUint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1757,7 +1757,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3427)
+- [`code.test\SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3427)
 
   Возвращает случайное положительное integer
 
@@ -1766,7 +1766,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3427):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint32()
+  code.test\sdl\SDLTest_RandomUint32()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-85)
@@ -1779,7 +1779,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3016)
+- [`code.test\SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3016)
 
   Возвращает случайное граничное значение для Uint32 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
@@ -1788,7 +1788,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3016):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomUint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1809,7 +1809,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3437)
+- [`code.test\SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3437)
 
   Возвращает случайный Uint64.
 
@@ -1818,7 +1818,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3437):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint64()
+  code.test\sdl\SDLTest_RandomUint64()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-99)
@@ -1831,7 +1831,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3033)
+- [`code.test\SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3033)
 
   Возвращает случайное граничное значение для Uint64 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
@@ -1840,7 +1840,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3033):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomUint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1861,7 +1861,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3447)
+- [`code.test\SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3447)
 
   Возвращает случайный Uint8
 
@@ -1870,7 +1870,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3447):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint8()
+  code.test\sdl\SDLTest_RandomUint8()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-57)
@@ -1883,7 +1883,7 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3050)
+- [`code.test\SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3050)
 
   Возвращает случайное граничное значение для Uint8 в заданных границах. Границы являются инклюзивными, см. примеры использования ниже. Если validDomain имеет значение true, function вернет только действительные границы, в противном случае возможны и недопустимые границы. Если boundary1 > boundary2, значения меняются местами.
 
@@ -1892,7 +1892,7 @@ Runner задаёт начало, выполнение и завершение �
   **Форма вызова [`SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3050):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomUint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1913,14 +1913,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3462)
+- [`code.test\SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3462)
 
   **Результат:** случайный double в диапазоне [0.0 - 1.0]
 
   **Форма вызова [`SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3462):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUnitDouble()
+  code.test\sdl\SDLTest_RandomUnitDouble()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-429)
@@ -1933,14 +1933,14 @@ Runner задаёт начало, выполнение и завершение �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`code\test\SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3477)
+- [`code.test\SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3477)
 
   **Результат:** случайный float в диапазоне [0.0 - 1.0]
 
   **Форма вызова [`SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3477):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUnitFloat()
+  code.test\sdl\SDLTest_RandomUnitFloat()
   ```
 
   **Реализация C:** [SDL_test_fuzzer.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-409)

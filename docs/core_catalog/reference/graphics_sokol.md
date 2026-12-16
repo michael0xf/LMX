@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/graphics_sokol.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\gpu](../bindings/image.lm2#L54036).
+Адаптеры: [image.gpu](../bindings/image.lm2#L54036).
 
 Версия: `09558a100857`.
 Записей: **2293**; кандидатов вызова: **448**; scalar prototypes: **4**.
 
-Пакеты: `image\gpu`.
+Пакеты: `image.gpu`.
 CMake: `LMX::sokol`.
 
 | Категория | Записи |

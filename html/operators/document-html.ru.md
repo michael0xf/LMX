@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\html`.
+Группа: `document.html`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ HTML разбирают целиком или порциями через кон
 | `filename`, `size`, `enc`, `options`, `buffer`, `chunk`, `encoding` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `sax`, `user_data`, `userData` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 
-- [`document\html\htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61866)
+- [`document.html\htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61866)
 
   Создайте context синтаксического анализатора для чтения из файла.
 
@@ -41,7 +41,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61866):**
 
   ```lm2
-  document\html\libxml2\htmlCreateFileParserCtxt(input_filename input_encoding)
+  document.html\libxml2\htmlCreateFileParserCtxt(input_filename input_encoding)
   ```
 
   <details>
@@ -65,7 +65,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61940)
+- [`document.html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61940)
 
   Создайте context синтаксического анализатора для документа HTML, находящегося в memory. input buffer не должен содержать null terminator.
 
@@ -74,7 +74,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61940):**
 
   ```lm2
-  document\html\libxml2\htmlCreateMemoryParserCtxt(input_buffer input_size)
+  document.html\libxml2\htmlCreateMemoryParserCtxt(input_buffer input_size)
   ```
 
   <details>
@@ -94,7 +94,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62257)
+- [`document.html\htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62257)
 
   Интерфейсы для режима Push.
 
@@ -103,7 +103,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62257):**
 
   ```lm2
-  document\html\libxml2\htmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename input_enc)
+  document.html\libxml2\htmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename input_enc)
   ```
 
   <details>
@@ -123,14 +123,14 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L62732)
+- [`document.html\htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L62732)
 
   Сбросить context parser
 
   **Форма вызова [`htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L62732):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReset(input_ctxt)
+  document.html\libxml2\htmlCtxtReset(input_ctxt)
   ```
 
   <details>
@@ -150,7 +150,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L62200)
+- [`document.html\htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L62200)
 
   Применяет параметры к context синтаксического анализатора. Неустановленные параметры удаляются.
 
@@ -159,7 +159,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L62200):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtSetOptions(input_ctxt input_options)
+  document.html\libxml2\htmlCtxtSetOptions(input_ctxt input_options)
   ```
 
   <details>
@@ -181,7 +181,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L62208)
+- [`document.html\htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L62208)
 
   Применяет параметры к context синтаксического анализатора. Следующие параметры никогда не сбрасываются и могут быть только включены:
 
@@ -190,7 +190,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L62208):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtUseOptions(input_ctxt input_options)
+  document.html\libxml2\htmlCtxtUseOptions(input_ctxt input_options)
   ```
 
   <details>
@@ -219,14 +219,14 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62738)
+- [`document.html\htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62738)
 
   Освободите всю memory, используемую context анализатора. Однако проанализированный документ в `ctxt->myDoc` не освобождается.
 
   **Форма вызова [`htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62738):**
 
   ```lm2
-  document\html\libxml2\htmlFreeParserCtxt(input_ctxt)
+  document.html\libxml2\htmlFreeParserCtxt(input_ctxt)
   ```
 
   **Реализация C:** [HTMLparser.c:4583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4583)
@@ -239,7 +239,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62616)
+- [`document.html\htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62616)
 
   Выделите и инициализируйте новый context анализатора HTML.
 
@@ -248,7 +248,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62616):**
 
   ```lm2
-  document\html\libxml2\htmlNewParserCtxt()
+  document.html\libxml2\htmlNewParserCtxt()
   ```
 
   <details>
@@ -274,7 +274,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62119)
+- [`document.html\htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62119)
 
   Выделите и инициализируйте новый context анализатора HTML SAX . Если `userData` — NULL, context анализатора будет передан как пользовательские данные.
 
@@ -283,7 +283,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62119):**
 
   ```lm2
-  document\html\libxml2\htmlNewSAXParserCtxt(input_sax input_userData)
+  document.html\libxml2\htmlNewSAXParserCtxt(input_sax input_userData)
   ```
 
   <details>
@@ -308,7 +308,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L61653)
+- [`document.html\hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L61653)
 
   Создать анализатор шума
 
@@ -317,7 +317,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L61653):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
+  document.html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
   ```
 
   **Реализация C:** [parser.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-41)
@@ -330,7 +330,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L61727)
+- [`document.html\hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L61727)
 
   Уничтожить parser гомона
 
@@ -339,7 +339,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L61727):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_destroy(input_parser)
+  document.html\libhubbub\hubbub_parser_destroy(input_parser)
   ```
 
   <a id="worked-capi_8d1840bcbefef2a3"></a>
@@ -349,10 +349,10 @@ HTML разбирают целиком или порциями через кон
 
   ```lm2
   ReadHubbubParserDestroy:
-      parser :@document\html\libhubbub\hubbub_parser
-      return: document\html\libhubbub\hubbub_error
+      parser :@document.html\libhubbub\hubbub_parser
+      return: document.html\libhubbub\hubbub_error
       run:
-          return: document\html\libhubbub\hubbub_parser_destroy(parser)
+          return: document.html\libhubbub\hubbub_parser_destroy(parser)
   ```
 
   При вызове `run` получим значение типа `hubbub_error`. Его можно передать следующему методу с таким же типом входа.
@@ -367,7 +367,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L61708)
+- [`document.html\hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L61708)
 
   Прочитать кодировку документа
 
@@ -376,7 +376,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L61708):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
+  document.html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
   ```
 
   **Реализация C:** [parser.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-305)
@@ -389,7 +389,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L61694)
+- [`document.html\hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L61694)
 
   Настройка parser хаба
 
@@ -398,7 +398,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L61694):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)
+  document.html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)
   ```
 
   **Реализация C:** [parser.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-126)
@@ -419,7 +419,7 @@ HTML разбирают целиком или порциями через кон
 | `encoding`, `options`, `URL`, `filename`, `size`, `fd`, `buffer`, `len` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `sax`, `ioread`, `ioclose`, `ioctx`, `userData` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 
-- [`document\html\htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62235)
+- [`document.html\htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62235)
 
   Разберите документ HTML и верните результирующее дерево документа.
 
@@ -428,7 +428,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62235):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtParseDocument(input_ctxt input_input)
+  document.html\libxml2\htmlCtxtParseDocument(input_ctxt input_input)
   ```
 
   <details>
@@ -448,7 +448,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62547)
+- [`document.html\htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62547)
 
   Разберите документ HTML в memory и постройте дерево.
 
@@ -457,7 +457,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62547):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
+  document.html\libxml2\htmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
   ```
 
   <details>
@@ -477,7 +477,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L62528)
+- [`document.html\htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L62528)
 
   Проанализируйте HTML из file descriptor и постройте дерево.
 
@@ -486,7 +486,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L62528):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
+  document.html\libxml2\htmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
   ```
 
   <details>
@@ -508,7 +508,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L62488)
+- [`document.html\htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L62488)
 
   Анализируйте файл HTML из файловой системы, сети или пользовательского loader ресурсов.
 
@@ -517,7 +517,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L62488):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
+  document.html\libxml2\htmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
   ```
 
   <details>
@@ -537,7 +537,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L62570)
+- [`document.html\htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L62570)
 
   Разберите документ HTML на основе function ввода-вывода, исходного кода и постройте дерево.
 
@@ -546,7 +546,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L62570):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+  document.html\libxml2\htmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   <details>
@@ -566,7 +566,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L62509)
+- [`document.html\htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L62509)
 
   Разберите документ HTML в memory и постройте дерево. input buffer не должен содержать null terminator.
 
@@ -575,7 +575,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L62509):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
+  document.html\libxml2\htmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
   ```
 
   <details>
@@ -595,7 +595,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L62186)
+- [`document.html\htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L62186)
 
   Разобрать фрагмент memory в режиме push-parser.
 
@@ -604,7 +604,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L62186):**
 
   ```lm2
-  document\html\libxml2\htmlParseChunk(input_ctxt input_chunk input_size input_terminate)
+  document.html\libxml2\htmlParseChunk(input_ctxt input_chunk input_size input_terminate)
   ```
 
   <details>
@@ -631,7 +631,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62133)
+- [`document.html\htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62133)
 
   Разберите документ HTML в memory и постройте дерево.
 
@@ -640,7 +640,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62133):**
 
   ```lm2
-  document\html\libxml2\htmlParseDoc(input_cur input_encoding)
+  document.html\libxml2\htmlParseDoc(input_cur input_encoding)
   ```
 
   <details>
@@ -662,7 +662,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62723)
+- [`document.html\htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62723)
 
   Разберите документ HTML и вызовите обработчики SAX. Это полезно, если вас интересуют только пользовательские callback SAX. Если вам нужно дерево документов, используйте #htmlCtxtParseDocument.
 
@@ -671,7 +671,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62723):**
 
   ```lm2
-  document\html\libxml2\htmlParseDocument(input_ctxt)
+  document.html\libxml2\htmlParseDocument(input_ctxt)
   ```
 
   **Реализация C:** [HTMLparser.c:4397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4397)
@@ -684,14 +684,14 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L62711)
+- [`document.html\htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L62711)
 
   Это сохранено для совместимости с предыдущими версиями кода.
 
   **Форма вызова [`htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L62711):**
 
   ```lm2
-  document\html\libxml2\htmlParseElement(input_ctxt)
+  document.html\libxml2\htmlParseElement(input_ctxt)
   ```
 
   <details>
@@ -711,7 +711,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L61878)
+- [`document.html\htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L61878)
 
   Разберите файл HTML и постройте дерево.
 
@@ -720,7 +720,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L61878):**
 
   ```lm2
-  document\html\libxml2\htmlParseFile(input_filename input_encoding)
+  document.html\libxml2\htmlParseFile(input_filename input_encoding)
   ```
 
   <a id="worked-capi_63fb2f2c9da20a24"></a>
@@ -729,7 +729,7 @@ HTML разбирают целиком или порциями через кон
   Сохраним адрес, возвращённый `htmlParseFile`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\html\libxml2\xmlDoc document\html\libxml2\htmlParseFile(filename encoding)
+  address :@document.html\libxml2\xmlDoc document.html\libxml2\htmlParseFile(filename encoding)
   hasAddress :int (address != 0)
   ```
 
@@ -745,7 +745,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62150)
+- [`document.html\htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62150)
 
   Удобная function для анализа документа HTML из string с нулевым завершением.
 
@@ -754,7 +754,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62150):**
 
   ```lm2
-  document\html\libxml2\htmlReadDoc(input_cur input_URL input_encoding input_options)
+  document.html\libxml2\htmlReadDoc(input_cur input_URL input_encoding input_options)
   ```
 
   <details>
@@ -774,7 +774,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L62025)
+- [`document.html\htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L62025)
 
   Удобная function для анализа документа HTML по file descriptor.
 
@@ -783,7 +783,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L62025):**
 
   ```lm2
-  document\html\libxml2\htmlReadFd(input_fd input_URL input_encoding input_options)
+  document.html\libxml2\htmlReadFd(input_fd input_URL input_encoding input_options)
   ```
 
   <details>
@@ -805,7 +805,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L61906)
+- [`document.html\htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L61906)
 
   Удобная function для анализа файла HTML из файловой системы, сети или глобального loader ресурсов, определяемых пользователем.
 
@@ -814,7 +814,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L61906):**
 
   ```lm2
-  document\html\libxml2\htmlReadFile(input_URL input_encoding input_options)
+  document.html\libxml2\htmlReadFile(input_URL input_encoding input_options)
   ```
 
   <details>
@@ -834,7 +834,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L62591)
+- [`document.html\htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L62591)
 
   Удобная function для анализа документа HTML на основе function ввода-вывода и context.
 
@@ -843,7 +843,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L62591):**
 
   ```lm2
-  document\html\libxml2\htmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+  document.html\libxml2\htmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   <details>
@@ -863,7 +863,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L61960)
+- [`document.html\htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L61960)
 
   Удобная function анализа документа HTML из memory. input buffer не должен содержать null terminator.
 
@@ -872,7 +872,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L61960):**
 
   ```lm2
-  document\html\libxml2\htmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
+  document.html\libxml2\htmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
 
   <details>
@@ -892,7 +892,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62169)
+- [`document.html\htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62169)
 
   Разберите документ HTML в memory. Если sax не NULL, используйте callback SAX для обработки событий синтаксического анализа. Если sax равен NULL, вернитесь к поведению DOM по умолчанию и верните дерево.
 
@@ -901,7 +901,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62169):**
 
   ```lm2
-  document\html\libxml2\htmlSAXParseDoc(input_cur input_encoding input_sax input_userData)
+  document.html\libxml2\htmlSAXParseDoc(input_cur input_encoding input_sax input_userData)
   ```
 
   <details>
@@ -921,7 +921,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L61925)
+- [`document.html\htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L61925)
 
   проанализировать файл HTML и построить дерево. Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции. Он использует данный функциональный блок SAX для обработки callback синтаксического анализа. Если sax — NULL, вернитесь к процедурам построения дерева по умолчанию DOM.
 
@@ -930,7 +930,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L61925):**
 
   ```lm2
-  document\html\libxml2\htmlSAXParseFile(input_filename input_encoding input_sax input_userData)
+  document.html\libxml2\htmlSAXParseFile(input_filename input_encoding input_sax input_userData)
   ```
 
   <details>
@@ -950,7 +950,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L61720)
+- [`document.html\hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L61720)
 
   Сообщите parser, что последний фрагмент данных был проанализирован.
 
@@ -959,7 +959,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L61720):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_completed(input_parser)
+  document.html\libhubbub\hubbub_parser_completed(input_parser)
   ```
 
   **Реализация C:** [parser.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-279)
@@ -972,7 +972,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L61669)
+- [`document.html\hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L61669)
 
   Вставьте фрагмент данных во input stream parser шума.
 
@@ -981,7 +981,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L61669):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
+  document.html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
   ```
 
   <details>
@@ -1007,7 +1007,7 @@ HTML разбирают целиком или порциями через кон
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L61678)
+- [`document.html\hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L61678)
 
   Эти данные закодированы во входной кодировке
 
@@ -1016,7 +1016,7 @@ HTML разбирают целиком или порциями через кон
   **Форма вызова [`hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L61678):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
+  document.html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
   ```
 
   <details>
@@ -1049,19 +1049,19 @@ HTML разбирают целиком или порциями через кон
   HubbubChunks:
       return: int
       run:
-          parser :@document\html\libhubbub\hubbub_parser
-          options :document\html\libhubbub\hubbub_parser_optparams
+          parser :@document.html\libhubbub\hubbub_parser
+          options :document.html\libhubbub\hubbub_parser_optparams
           HubbubNative\Tokens: output
           Standard\memset(@output, 0, sizeof(output))
-          Standard\assert(document\html\hubbub_parser_create("UTF-8", true, @parser) = HubbubNative\HUBBUB_OK())
+          Standard\assert(document.html\hubbub_parser_create("UTF-8", true, @parser) = HubbubNative\HUBBUB_OK())
           options\token_handler\handler := HubbubNative\tokenCallback()
           options\token_handler\pw := @output
-          Standard\assert(document\html\hubbub_parser_setopt(parser, HubbubNative\HUBBUB_PARSER_TOKEN_HANDLER(), @options) = HubbubNative\HUBBUB_OK())
-          Standard\assert(document\html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "<p>A&am"), 7) = HubbubNative\HUBBUB_OK())
-          Standard\assert(document\html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "p;B</p>"), 7) = HubbubNative\HUBBUB_OK())
-          Standard\assert(document\html\hubbub_parser_completed(parser) = HubbubNative\HUBBUB_OK())
+          Standard\assert(document.html\hubbub_parser_setopt(parser, HubbubNative\HUBBUB_PARSER_TOKEN_HANDLER(), @options) = HubbubNative\HUBBUB_OK())
+          Standard\assert(document.html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "<p>A&am"), 7) = HubbubNative\HUBBUB_OK())
+          Standard\assert(document.html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "p;B</p>"), 7) = HubbubNative\HUBBUB_OK())
+          Standard\assert(document.html\hubbub_parser_completed(parser) = HubbubNative\HUBBUB_OK())
           Standard\assert(output\starts = 1 && output\ends = 1 && Standard\strcmp(@(output\text[0]), "A&B") = 0)
-          Standard\assert(document\html\hubbub_parser_destroy(parser) = HubbubNative\HUBBUB_OK())
+          Standard\assert(document.html\hubbub_parser_destroy(parser) = HubbubNative\HUBBUB_OK())
           Standard\puts("HTML tokens: 1 start, 1 end, text A&B")
           return: 0
   ```
@@ -1077,10 +1077,10 @@ HTML разбирают целиком или порциями через кон
 
 ```lm2
 FinishParagraph:
-    parser :@document\html\libhubbub\hubbub_parser
-    return: document\html\libhubbub\hubbub_error
+    parser :@document.html\libhubbub\hubbub_parser
+    return: document.html\libhubbub\hubbub_error
     run:
-        return: document\html\libhubbub\hubbub_parser_completed(parser)
+        return: document.html\libhubbub\hubbub_parser_completed(parser)
 ```
 
 Функция возвращает 0, обработчик получает одно событие конца файла. Теперь можно завершить обработку документа.
@@ -1098,14 +1098,14 @@ FinishParagraph:
 | `ctxt`, `doc`, `elem` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `arg1`, `arg2`, `name`, `elem`, `doc`, `out`, `outlen`, `in` | Имена элемента/атрибута для проверки HTML-модели либо текст для преобразования сущностей. Inlen/outlen ограничивают вход/выход и возвращают обработанные размеры в конвертерах. |
 
-- [`document\html\htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L62104)
+- [`document.html\htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L62104)
 
   Здесь используется htmlElemDesc вместо имени, чтобы подчеркнуть тот факт, что в противном случае возникнут накладные расходы на поиск.
 
   **Форма вызова [`htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L62104):**
 
   ```lm2
-  document\html\libxml2\htmlAttrAllowed(input_arg1 input_arg2 input_arg3)
+  document.html\libxml2\htmlAttrAllowed(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [HTMLparser.c:5457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5457)
@@ -1118,7 +1118,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L62347)
+- [`document.html\htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L62347)
 
   HTML DTD  позволяет тегу неявно закрывать другие теги. Список хранится в array htmlStartClose. Эта function проверяет, будет ли элемент или один из его дочерних элементов автоматически закрывать данный тег.
 
@@ -1127,7 +1127,7 @@ FinishParagraph:
   **Форма вызова [`htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L62347):**
 
   ```lm2
-  document\html\libxml2\htmlAutoCloseTag(input_doc input_name input_elem)
+  document.html\libxml2\htmlAutoCloseTag(input_doc input_name input_elem)
   ```
 
   <details>
@@ -1147,12 +1147,12 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62086)
+- [`document.html\htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62086)
 
   **Форма вызова [`htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62086):**
 
   ```lm2
-  document\html\libxml2\htmlElementAllowedHere(input_arg1 input_arg2)
+  document.html\libxml2\htmlElementAllowedHere(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [HTMLparser.c:5430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5430)
@@ -1165,12 +1165,12 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L62629)
+- [`document.html\htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L62629)
 
   **Форма вызова [`htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L62629):**
 
   ```lm2
-  document\html\libxml2\htmlElementStatusHere(input_arg1 input_arg2)
+  document.html\libxml2\htmlElementStatusHere(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [HTMLparser.c:5443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5443)
@@ -1183,7 +1183,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L62299)
+- [`document.html\htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L62299)
 
   Возьмите блок символов UTF-8  и попытайтесь преобразовать его в блок символов ASCII плюс HTML.
 
@@ -1193,7 +1193,7 @@ FinishParagraph:
   **Форма вызова [`htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L62299):**
 
   ```lm2
-  document\html\libxml2\htmlEncodeEntities(input_out input_outlen input_in input_inlen input_quoteChar)
+  document.html\libxml2\htmlEncodeEntities(input_out input_outlen input_in input_inlen input_quoteChar)
   ```
 
   <details>
@@ -1213,7 +1213,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L62679)
+- [`document.html\htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L62679)
 
   Найдите данную сущность в EntitiesTable
 
@@ -1222,7 +1222,7 @@ FinishParagraph:
   **Форма вызова [`htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L62679):**
 
   ```lm2
-  document\html\libxml2\htmlEntityLookup(input_name)
+  document.html\libxml2\htmlEntityLookup(input_name)
   ```
 
   <details>
@@ -1244,7 +1244,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L62762)
+- [`document.html\htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L62762)
 
   Найдите данную сущность в EntitiesTable
 
@@ -1253,7 +1253,7 @@ FinishParagraph:
   **Форма вызова [`htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L62762):**
 
   ```lm2
-  document\html\libxml2\htmlEntityValueLookup(input_value)
+  document.html\libxml2\htmlEntityValueLookup(input_value)
   ```
 
   <a id="worked-capi_2e79d9d41fda12bb"></a>
@@ -1262,7 +1262,7 @@ FinishParagraph:
   Сохраним адрес, возвращённый `htmlEntityValueLookup`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\html\libxml2\XML_DEPRECATED_const_htmlEntityDesc document\html\libxml2\htmlEntityValueLookup(givenValue)
+  address :@document.html\libxml2\XML_DEPRECATED_const_htmlEntityDesc document.html\libxml2\htmlEntityValueLookup(givenValue)
   hasAddress :int (address != 0)
   ```
 
@@ -1287,7 +1287,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L61890)
+- [`document.html\htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L61890)
 
   Установите и верните предыдущее значение для обработки пропущенных тегов HTML.
 
@@ -1296,7 +1296,7 @@ FinishParagraph:
   **Форма вызова [`htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L61890):**
 
   ```lm2
-  document\html\libxml2\htmlHandleOmittedElem(input_val)
+  document.html\libxml2\htmlHandleOmittedElem(input_val)
   ```
 
   <details>
@@ -1316,14 +1316,14 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L62606)
+- [`document.html\htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L62606)
 
   Общественных function всего несколько.
 
   **Форма вызова [`htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L62606):**
 
   ```lm2
-  document\html\libxml2\htmlInitAutoClose()
+  document.html\libxml2\htmlInitAutoClose()
   ```
 
   <details>
@@ -1343,7 +1343,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L62394)
+- [`document.html\htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L62394)
 
   HTML DTD  позволяет тегу неявно закрывать другие теги. Список хранится в array htmlStartClose. Эта function проверяет, закрывается ли тег автоматически одним из его дочерних элементов.
 
@@ -1352,7 +1352,7 @@ FinishParagraph:
   **Форма вызова [`htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L62394):**
 
   ```lm2
-  document\html\libxml2\htmlIsAutoClosed(input_doc input_elem)
+  document.html\libxml2\htmlIsAutoClosed(input_doc input_elem)
   ```
 
   <details>
@@ -1372,7 +1372,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L62668)
+- [`document.html\htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L62668)
 
   Проверьте, имеет ли атрибут type контента «Скрипт».
 
@@ -1381,7 +1381,7 @@ FinishParagraph:
   **Форма вызова [`htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L62668):**
 
   ```lm2
-  document\html\libxml2\htmlIsScriptAttribute(input_name)
+  document.html\libxml2\htmlIsScriptAttribute(input_name)
   ```
 
   <details>
@@ -1401,12 +1401,12 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62407)
+- [`document.html\htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62407)
 
   **Форма вызова [`htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62407):**
 
   ```lm2
-  document\html\libxml2\htmlNodeStatus(input_arg1 input_arg2)
+  document.html\libxml2\htmlNodeStatus(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [HTMLparser.c:5472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5472)
@@ -1419,12 +1419,12 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L62701)
+- [`document.html\htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L62701)
 
   **Форма вызова [`htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L62701):**
 
   ```lm2
-  document\html\libxml2\htmlParseCharRef(input_ctxt)
+  document.html\libxml2\htmlParseCharRef(input_ctxt)
   ```
 
   **Реализация C:** [HTMLparser.c:3414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-3414)
@@ -1437,12 +1437,12 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62221)
+- [`document.html\htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62221)
 
   **Форма вызова [`htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62221):**
 
   ```lm2
-  document\html\libxml2\htmlParseEntityRef(input_ctxt input_str)
+  document.html\libxml2\htmlParseEntityRef(input_ctxt input_str)
   ```
 
   **Реализация C:** [HTMLparser.c:2858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2858)
@@ -1455,7 +1455,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L62690)
+- [`document.html\htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L62690)
 
   Найдите тег HTML в ElementTable.
 
@@ -1464,7 +1464,7 @@ FinishParagraph:
   **Форма вызова [`htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L62690):**
 
   ```lm2
-  document\html\libxml2\htmlTagLookup(input_tag)
+  document.html\libxml2\htmlTagLookup(input_tag)
   ```
 
   <details>
@@ -1484,7 +1484,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L62277)
+- [`document.html\htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L62277)
 
   Возьмите блок символов UTF-8  и попытайтесь преобразовать его в блок символов ASCII плюс HTML.
 
@@ -1494,7 +1494,7 @@ FinishParagraph:
   **Форма вызова [`htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L62277):**
 
   ```lm2
-  document\html\libxml2\htmlUTF8ToHtml(input_out input_outlen input_in input_inlen)
+  document.html\libxml2\htmlUTF8ToHtml(input_out input_outlen input_in input_inlen)
   ```
 
   <details>
@@ -1524,12 +1524,12 @@ FinishParagraph:
 | `cur`, `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `encoding`, `buf`, `format`, `filename`, `mem`, `size`, `f` | Назначение сериализации: файл, поток или получаемый буфер с длиной. Encoding/format/options задают запись, depth — начальный уровень вывода узла. |
 
-- [`document\html\htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62437)
+- [`document.html\htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62437)
 
   **Форма вызова [`htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62437):**
 
   ```lm2
-  document\html\libxml2\htmlDocContentDumpFormatOutput(input_buf input_cur input_encoding input_format)
+  document.html\libxml2\htmlDocContentDumpFormatOutput(input_buf input_cur input_encoding input_format)
   ```
 
   **Реализация C:** [HTMLtree.c:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1159)
@@ -1542,12 +1542,12 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62421)
+- [`document.html\htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62421)
 
   **Форма вызова [`htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62421):**
 
   ```lm2
-  document\html\libxml2\htmlDocContentDumpOutput(input_buf input_cur input_encoding)
+  document.html\libxml2\htmlDocContentDumpOutput(input_buf input_cur input_encoding)
   ```
 
   **Реализация C:** [HTMLtree.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1175)
@@ -1560,7 +1560,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L62039)
+- [`document.html\htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L62039)
 
   Сериализуйте документ HTML в открытый документ `FILE`.
 
@@ -1569,7 +1569,7 @@ FinishParagraph:
   **Форма вызова [`htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L62039):**
 
   ```lm2
-  document\html\libxml2\htmlDocDump(input_f input_cur)
+  document.html\libxml2\htmlDocDump(input_f input_cur)
   ```
 
   <details>
@@ -1594,14 +1594,14 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L62362)
+- [`document.html\htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L62362)
 
   То же, что #htmlDocDumpMemoryFormat с `format`, установленным на 1, что обычно нежелательно. Также посмотрите предупреждения там. Использование этой function — DISCOURAGED в пользу #htmlDocContentDumpFormatOutput.
 
   **Форма вызова [`htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L62362):**
 
   ```lm2
-  document\html\libxml2\htmlDocDumpMemory(input_cur input_mem input_size)
+  document.html\libxml2\htmlDocDumpMemory(input_cur input_mem input_size)
   ```
 
   **Реализация C:** [HTMLtree.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-651)
@@ -1614,14 +1614,14 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L62379)
+- [`document.html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L62379)
 
   Сериализуйте узел HTML в memory, также возвращая размер результата. Освобождение memory зависит от вызывающего абонента.
 
   **Форма вызова [`htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L62379):**
 
   ```lm2
-  document\html\libxml2\htmlDocDumpMemoryFormat(input_cur input_mem input_size input_format)
+  document.html\libxml2\htmlDocDumpMemoryFormat(input_cur input_mem input_size input_format)
   ```
 
   <details>
@@ -1641,7 +1641,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L62315)
+- [`document.html\htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L62315)
 
   Сериализуйте узел HTML в узел xmlBuffer. Всегда использует UTF-8.
 
@@ -1650,7 +1650,7 @@ FinishParagraph:
   **Форма вызова [`htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L62315):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDump(input_buf input_doc input_cur)
+  document.html\libxml2\htmlNodeDump(input_buf input_doc input_cur)
   ```
 
   **Реализация C:** [HTMLtree.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-511)
@@ -1663,14 +1663,14 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L62054)
+- [`document.html\htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L62054)
 
   То же, что #htmlNodeDumpFileFormat с `format`, установленным на 1, что обычно нежелательно. Использование этой function — DISCOURAGED в пользу #htmlNodeDumpFileFormat.
 
   **Форма вызова [`htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L62054):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDumpFile(input_out input_doc input_cur)
+  document.html\libxml2\htmlNodeDumpFile(input_out input_doc input_cur)
   ```
 
   **Реализация C:** [HTMLtree.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-583)
@@ -1683,12 +1683,12 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62072)
+- [`document.html\htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62072)
 
   **Форма вызова [`htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62072):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDumpFileFormat(input_out input_doc input_cur input_encoding input_format)
+  document.html\libxml2\htmlNodeDumpFileFormat(input_out input_doc input_cur input_encoding input_format)
   ```
 
   **Реализация C:** [HTMLtree.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-548)
@@ -1701,12 +1701,12 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62471)
+- [`document.html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62471)
 
   **Форма вызова [`htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62471):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDumpFormatOutput(input_buf input_doc input_cur input_encoding input_format)
+  document.html\libxml2\htmlNodeDumpFormatOutput(input_buf input_doc input_cur input_encoding input_format)
   ```
 
   **Реализация C:** [HTMLtree.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1128)
@@ -1719,12 +1719,12 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62453)
+- [`document.html\htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62453)
 
   **Форма вызова [`htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62453):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDumpOutput(input_buf input_doc input_cur input_encoding)
+  document.html\libxml2\htmlNodeDumpOutput(input_buf input_doc input_cur input_encoding)
   ```
 
   **Реализация C:** [HTMLtree.c:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1145)
@@ -1737,7 +1737,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L61974)
+- [`document.html\htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L61974)
 
   Сериализуйте документ HTML в файл.
 
@@ -1746,7 +1746,7 @@ FinishParagraph:
   **Форма вызова [`htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L61974):**
 
   ```lm2
-  document\html\libxml2\htmlSaveFile(input_filename input_cur)
+  document.html\libxml2\htmlSaveFile(input_filename input_cur)
   ```
 
   <a id="worked-capi_ed6778065df8e8b0"></a>
@@ -1756,7 +1756,7 @@ FinishParagraph:
 
   ```lm2
   int:
-      observed := document\html\libxml2\htmlSaveFile(filename cur)
+      observed := document.html\libxml2\htmlSaveFile(filename cur)
       matches := observed = expected
   ```
 
@@ -1782,7 +1782,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L61990)
+- [`document.html\htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L61990)
 
   Сериализуйте документ HTML в файл.
 
@@ -1791,7 +1791,7 @@ FinishParagraph:
   **Форма вызова [`htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L61990):**
 
   ```lm2
-  document\html\libxml2\htmlSaveFileEnc(input_filename input_cur input_encoding)
+  document.html\libxml2\htmlSaveFileEnc(input_filename input_cur input_encoding)
   ```
 
   <details>
@@ -1811,7 +1811,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62008)
+- [`document.html\htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62008)
 
   Сериализуйте документ HTML в файл, используя заданную кодировку.
 
@@ -1820,7 +1820,7 @@ FinishParagraph:
   **Форма вызова [`htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62008):**
 
   ```lm2
-  document\html\libxml2\htmlSaveFileFormat(input_filename input_cur input_encoding input_format)
+  document.html\libxml2\htmlSaveFileFormat(input_filename input_cur input_encoding input_format)
   ```
 
   <details>
@@ -1854,12 +1854,12 @@ FinishParagraph:
 | `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `URI`, `ExternalID`, `name`, `encoding`, `error` | Идентификаторы документа/DTD, кодировка и код HTML-ошибки для диагностического текста. |
 
-- [`document\html\htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L62600)
+- [`document.html\htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L62600)
 
   **Форма вызова [`htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L62600):**
 
   ```lm2
-  document\html\libxml2\htmlDefaultSAXHandlerInit()
+  document.html\libxml2\htmlDefaultSAXHandlerInit()
   ```
 
   <details>
@@ -1879,7 +1879,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62750)
+- [`document.html\htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62750)
 
   Найдите объявление и кодировку в метатегах.
 
@@ -1888,7 +1888,7 @@ FinishParagraph:
   **Форма вызова [`htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62750):**
 
   ```lm2
-  document\html\libxml2\htmlGetMetaEncoding(input_doc)
+  document.html\libxml2\htmlGetMetaEncoding(input_doc)
   ```
 
   <a id="worked-capi_988e44ca2edb0836"></a>
@@ -1897,7 +1897,7 @@ FinishParagraph:
   Сохраним адрес, возвращённый `htmlGetMetaEncoding`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@document\html\libxml2\xmlChar document\html\libxml2\htmlGetMetaEncoding(doc)
+  const: address :@document.html\libxml2\xmlChar document.html\libxml2\htmlGetMetaEncoding(doc)
   hasAddress :int (address != 0)
   ```
 
@@ -1920,7 +1920,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L62661)
+- [`document.html\htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L62661)
 
   Определите, является ли данный атрибут boolean атрибутом. Это не обрабатывает HTML5.
 
@@ -1929,7 +1929,7 @@ FinishParagraph:
   **Форма вызова [`htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L62661):**
 
   ```lm2
-  document\html\libxml2\htmlIsBooleanAttr(input_name)
+  document.html\libxml2\htmlIsBooleanAttr(input_name)
   ```
 
   <details>
@@ -1949,7 +1949,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L62642)
+- [`document.html\htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L62642)
 
   Создает новый документ HTML.
 
@@ -1958,7 +1958,7 @@ FinishParagraph:
   **Форма вызова [`htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L62642):**
 
   ```lm2
-  document\html\libxml2\htmlNewDoc(input_URI input_ExternalID)
+  document.html\libxml2\htmlNewDoc(input_URI input_ExternalID)
   ```
 
   **Реализация C:** [HTMLparser.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2279)
@@ -1971,7 +1971,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L62650)
+- [`document.html\htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L62650)
 
   Создает новый документ HTML без узла DTD, если `URI` и `publicId` — это NULL.
 
@@ -1980,7 +1980,7 @@ FinishParagraph:
   **Форма вызова [`htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L62650):**
 
   ```lm2
-  document\html\libxml2\htmlNewDocNoDtD(input_URI input_ExternalID)
+  document.html\libxml2\htmlNewDocNoDtD(input_URI input_ExternalID)
   ```
 
   **Реализация C:** [HTMLparser.c:2229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2229)
@@ -1993,7 +1993,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62330)
+- [`document.html\htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62330)
 
   Создает или обновляет метатег с объявлением кодировки.
 
@@ -2002,7 +2002,7 @@ FinishParagraph:
   **Форма вызова [`htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62330):**
 
   ```lm2
-  document\html\libxml2\htmlSetMetaEncoding(input_doc input_encoding)
+  document.html\libxml2\htmlSetMetaEncoding(input_doc input_encoding)
   ```
 
   <details>
@@ -2022,7 +2022,7 @@ FinishParagraph:
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\html\hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L61636)
+- [`document.html\hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L61636)
 
   Преобразование значения ошибки гомона в string
 
@@ -2031,7 +2031,7 @@ FinishParagraph:
   **Форма вызова [`hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L61636):**
 
   ```lm2
-  document\html\libhubbub\hubbub_error_to_string(input_error)
+  document.html\libhubbub\hubbub_error_to_string(input_error)
   ```
 
   <details>

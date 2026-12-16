@@ -33,8 +33,8 @@ C99Help_numeric_extra_libfixmath:
     ---
     Fixture:
         entry :[]char "capi_1dd2bf772f44f74d"
-        adapter :[]char "number\\fixed\\fix16_to_float"
-        call :[]char "number\\fixed\\fix16_to_float"
+        adapter :[]char "number.fixed\\fix16_to_float"
+        call :[]char "number.fixed\\fix16_to_float"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "a"
@@ -43,10 +43,10 @@ C99Help_numeric_extra_libfixmath:
     ---
     Examples:
         usage:
-            a :number\fixed\libfixmath\fix16_t
+            a :number.fixed\libfixmath\fix16_t
             return: float
             run:
-                return: number\fixed\fix16_to_float(a)
+                return: number.fixed\fix16_to_float(a)
     ---
     Tests:
         file :[]char "numeric_extra_libfixmath.help.lm2"
@@ -56,10 +56,10 @@ C99Help_numeric_extra_libfixmath:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Convert the fixed-point encoding 98304 to the exactly representable float 1.5."
         behavior:
-            a :number\fixed\libfixmath\fix16_t
+            a :number.fixed\libfixmath\fix16_t
             return: int
             check:
-                input00_00 :number\fixed\libfixmath\fix16_t a
+                input00_00 :number.fixed\libfixmath\fix16_t a
                 actual00 :float C99Help_numeric_extra_libfixmath\Examples\usage\run(input00_00)
                 if: actual00 != (1.5)
                     return: 0

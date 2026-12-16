@@ -9,14 +9,14 @@
 
 ```lm2
 ReadJsonObject:
-    parser :@document\json\jsmn\jsmn_parser
+    parser :@document.json\jsmn\jsmn_parser
     const: json :@char
-    tokens :@document\json\jsmn\jsmntok_t
+    tokens :@document.json\jsmn\jsmntok_t
     return: int
     run:
         const: length :size_t 7
         const: capacity :uint 3
-        return: document\json\jsmn\jsmn_parse(parser json length tokens capacity)
+        return: document.json\jsmn\jsmn_parse(parser json length tokens capacity)
 ```
 
 Результат 3 показывает, что места хватило для самого объекта, ключа `a` и числа 1. Границы частей указывают на исходный текст, поэтому сохраним его до конца чтения.
@@ -55,10 +55,10 @@ JSMN_API void jsmn_init ( jsmn_parser * parser )
 **Форма вызова [`jsmn_init`](../document.lm2#L65400):**
 
 ```lm2
-document\json\jsmn\jsmn_init(input_parser)
+document.json\jsmn\jsmn_init(input_parser)
 ```
 
-**Реализация в заголовке:** [jsmn.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-456) · [Адаптер LMX: document.lm2:65395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65395)
+**Реализация в заголовке:** [jsmn.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-456) · [LMX adapter: document.lm2:65395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65395)
 
 Источник: [jsmn.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-89) · [LMX adapter: document.lm2:65395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65395) · [jsmn.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-92) · [LMX adapter: document.lm2:65395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65395)
 
@@ -91,10 +91,10 @@ JSMN_API int jsmn_parse ( jsmn_parser * parser , const char * js , const size_t 
 **Форма вызова [`jsmn_parse`](../document.lm2#L65390):**
 
 ```lm2
-document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
+document.json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
 ```
 
-**Реализация в заголовке:** [jsmn.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-265) · [Адаптер LMX: document.lm2:65376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65376)
+**Реализация в заголовке:** [jsmn.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-265) · [LMX adapter: document.lm2:65376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65376)
 
 Источник: [jsmn.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-94) · [LMX adapter: document.lm2:65376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65376) · [jsmn.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-99) · [LMX adapter: document.lm2:65376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65376)
 
@@ -115,12 +115,12 @@ JsmnIncremental:
     run:
         inputBytes :[]char "{\"ok\":true,\"n\":7}\0"
         const: input :@char @inputBytes[0]
-        parser :document\json\jsmn\jsmn_parser
-        tokens :@document\json\jsmn\jsmntok_t Standard\malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
+        parser :document.json\jsmn\jsmn_parser
+        tokens :@document.json\jsmn\jsmntok_t Standard\malloc(8 * sizeof(document.json\jsmn\jsmntok_t))
         Standard\assert(tokens != 0)
-        document\json\jsmn_init(@parser)
-        Standard\assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative\JSMN_ERROR_PART())
-        count :int document\json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
+        document.json\jsmn_init(@parser)
+        Standard\assert(document.json\jsmn_parse(@parser, input, 10, tokens, 8) = JsmnNative\JSMN_ERROR_PART())
+        count :int document.json\jsmn_parse(@parser, input, Standard\strlen(input), tokens, 8)
         Standard\assert(count = 5)
         Standard\free(tokens)
         Standard\assert(count = 5)

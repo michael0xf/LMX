@@ -9,11 +9,11 @@ Encode counter 150 as a Protocol Buffers variable-length integer. Create `stream
 
 ```lm2
 WriteCounter:
-    stream :@document\binary\nanopb\pb_ostream_t
+    stream :@document.binary\nanopb\pb_ostream_t
     return: native_bool
     run:
         counter :uint64_t 150
-        return: document\binary\nanopb\pb_encode_varint(stream counter)
+        return: document.binary\nanopb\pb_encode_varint(stream counter)
 ```
 
 On success the buffer contains hexadecimal `96 01`. The high bit of the first byte signals that another byte follows.
@@ -57,7 +57,7 @@ bool pb_close_string_substream ( pb_istream_t * stream , pb_istream_t * substrea
 **Call shape [`pb_close_string_substream`](../document.lm2#L8344):**
 
 ```lm2
-document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
+document.binary\nanopb\pb_close_string_substream(input_stream input_substream)
 ```
 
 **C implementation:** [pb_decode.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-386)
@@ -91,7 +91,7 @@ bool pb_decode ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * de
 **Call shape [`pb_decode`](../document.lm2#L7972):**
 
 ```lm2
-document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
+document.binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
 ```
 
 <details>
@@ -139,7 +139,7 @@ bool pb_decode_bool ( pb_istream_t * stream , bool * dest )
 **Call shape [`pb_decode_bool`](../document.lm2#L8035):**
 
 ```lm2
-document\binary\nanopb\pb_decode_bool(input_stream input_dest)
+document.binary\nanopb\pb_decode_bool(input_stream input_dest)
 ```
 
 <a id="worked-capi_d09f8c7bad46bb3c"></a>
@@ -149,7 +149,7 @@ Record the answer from `pb_decode_bool` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\nanopb\pb_decode_bool(stream dest)
+flag :native_bool document.binary\nanopb\pb_decode_bool(stream dest)
 if: flag
     matches += 1
 ```
@@ -193,7 +193,7 @@ bool pb_decode_double_as_float ( pb_istream_t * stream , float * dest )
 **Call shape [`pb_decode_double_as_float`](../document.lm2#L8007):**
 
 ```lm2
-document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
+document.binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
 ```
 
 **C implementation:** [pb_decode.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1767)
@@ -228,7 +228,7 @@ bool pb_decode_ex ( pb_istream_t * stream , const pb_msgdesc_t * fields , void *
 **Call shape [`pb_decode_ex`](../document.lm2#L7993):**
 
 ```lm2
-document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
+document.binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
 ```
 
 <details>
@@ -286,7 +286,7 @@ bool pb_decode_fixed32 ( pb_istream_t * stream , void * dest )
 **Call shape [`pb_decode_fixed32`](../document.lm2#L7944):**
 
 ```lm2
-document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
+document.binary\nanopb\pb_decode_fixed32(input_stream input_dest)
 ```
 
 **C implementation:** [pb_decode.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1474)
@@ -319,7 +319,7 @@ bool pb_decode_fixed64 ( pb_istream_t * stream , void * dest )
 **Call shape [`pb_decode_fixed64`](../document.lm2#L7952):**
 
 ```lm2
-document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
+document.binary\nanopb\pb_decode_fixed64(input_stream input_dest)
 ```
 
 **C implementation:** [pb_decode.c:1497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1497)
@@ -352,7 +352,7 @@ bool pb_decode_svarint ( pb_istream_t * stream , int64_t * dest )
 **Call shape [`pb_decode_svarint`](../document.lm2#L8021):**
 
 ```lm2
-document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
+document.binary\nanopb\pb_decode_svarint(input_stream input_dest)
 ```
 
 **C implementation:** [pb_decode.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1460)
@@ -387,7 +387,7 @@ bool pb_decode_tag ( pb_istream_t * stream , pb_wire_type_t * wire_type , uint32
 **Call shape [`pb_decode_tag`](../document.lm2#L8085):**
 
 ```lm2
-document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
+document.binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
 ```
 
 **C implementation:** [pb_decode.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-294)
@@ -420,7 +420,7 @@ bool pb_decode_varint ( pb_istream_t * stream , uint64_t * dest )
 **Call shape [`pb_decode_varint`](../document.lm2#L8113):**
 
 ```lm2
-document\binary\nanopb\pb_decode_varint(input_stream input_dest)
+document.binary\nanopb\pb_decode_varint(input_stream input_dest)
 ```
 
 **C implementation:** [pb_decode.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-246)
@@ -453,7 +453,7 @@ bool pb_decode_varint32 ( pb_istream_t * stream , uint32_t * dest )
 **Call shape [`pb_decode_varint32`](../document.lm2#L8099):**
 
 ```lm2
-document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
+document.binary\nanopb\pb_decode_varint32(input_stream input_dest)
 ```
 
 **C implementation:** [pb_decode.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-240)
@@ -485,7 +485,7 @@ extern bool pb_default_field_callback ( pb_istream_t * istream , pb_ostream_t * 
 **Call shape [`pb_default_field_callback`](../document.lm2#L8066):**
 
 ```lm2
-document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
+document.binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
 ```
 
 **C implementation:** [pb_common.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-300)
@@ -519,7 +519,7 @@ bool pb_encode ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const voi
 **Call shape [`pb_encode`](../document.lm2#L8247):**
 
 ```lm2
-document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
+document.binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
 ```
 
 <details>
@@ -572,7 +572,7 @@ bool pb_encode_ex ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const 
 **Call shape [`pb_encode_ex`](../document.lm2#L8280):**
 
 ```lm2
-document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
+document.binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
 ```
 
 <details>
@@ -619,7 +619,7 @@ bool pb_encode_fixed32 ( pb_ostream_t * stream , const void * value )
 **Call shape [`pb_encode_fixed32`](../document.lm2#L8127):**
 
 ```lm2
-document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
+document.binary\nanopb\pb_encode_fixed32(input_stream input_value)
 ```
 
 **C implementation:** [pb_encode.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-646)
@@ -652,7 +652,7 @@ bool pb_encode_fixed64 ( pb_ostream_t * stream , const void * value )
 **Call shape [`pb_encode_fixed64`](../document.lm2#L8135):**
 
 ```lm2
-document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
+document.binary\nanopb\pb_encode_fixed64(input_stream input_value)
 ```
 
 **C implementation:** [pb_encode.c:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-663)
@@ -685,7 +685,7 @@ bool pb_encode_float_as_double ( pb_ostream_t * stream , float value )
 **Call shape [`pb_encode_float_as_double`](../document.lm2#L8149):**
 
 ```lm2
-document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
+document.binary\nanopb\pb_encode_float_as_double(input_stream input_value)
 ```
 
 **C implementation:** [pb_encode.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-964)
@@ -719,7 +719,7 @@ bool pb_encode_string ( pb_ostream_t * stream , const pb_byte_t * buffer , size_
 **Call shape [`pb_encode_string`](../document.lm2#L8212):**
 
 ```lm2
-document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
+document.binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
 ```
 
 **C implementation:** [pb_encode.c:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-725)
@@ -753,7 +753,7 @@ bool pb_encode_submessage ( pb_ostream_t * stream , const pb_msgdesc_t * fields 
 **Call shape [`pb_encode_submessage`](../document.lm2#L8260):**
 
 ```lm2
-document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
+document.binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
 ```
 
 **C implementation:** [pb_encode.c:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-733)
@@ -786,7 +786,7 @@ bool pb_encode_svarint ( pb_ostream_t * stream , int64_t value )
 **Call shape [`pb_encode_svarint`](../document.lm2#L8163):**
 
 ```lm2
-document\binary\nanopb\pb_encode_svarint(input_stream input_value)
+document.binary\nanopb\pb_encode_svarint(input_stream input_value)
 ```
 
 **C implementation:** [pb_encode.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-634)
@@ -820,7 +820,7 @@ bool pb_encode_tag ( pb_ostream_t * stream , pb_wire_type_t wiretype , uint32_t 
 **Call shape [`pb_encode_tag`](../document.lm2#L8180):**
 
 ```lm2
-document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
+document.binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
 ```
 
 **C implementation:** [pb_encode.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-684)
@@ -843,19 +843,19 @@ NanopbVarint:
     return: int
     run:
         bytes :[16]uint8_t
-        output :document\binary\nanopb\pb_ostream_t document\binary\pb_ostream_from_buffer(@bytes[0], 16)
-        input :document\binary\nanopb\pb_istream_t
-        wire :document\binary\nanopb\pb_wire_type_t
+        output :document.binary\nanopb\pb_ostream_t document.binary\pb_ostream_from_buffer(@bytes[0], 16)
+        input :document.binary\nanopb\pb_istream_t
+        wire :document.binary\nanopb\pb_wire_type_t
         field :uint32_t
         value :uint64_t
         eof :native_bool
-        Standard\assert(document\binary\pb_encode_tag(@output, NanopbNative\PB_WT_VARINT(), 1))
-        Standard\assert(document\binary\pb_encode_varint(@output, 150))
+        Standard\assert(document.binary\pb_encode_tag(@output, NanopbNative\PB_WT_VARINT(), 1))
+        Standard\assert(document.binary\pb_encode_varint(@output, 150))
         Standard\assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
-        input := document\binary\pb_istream_from_buffer(@bytes[0], output\bytes_written)
-        Standard\assert(document\binary\pb_decode_tag(@input, @wire, @field, @eof))
+        input := document.binary\pb_istream_from_buffer(@bytes[0], output\bytes_written)
+        Standard\assert(document.binary\pb_decode_tag(@input, @wire, @field, @eof))
         Standard\assert(!eof && wire = NanopbNative\PB_WT_VARINT() && field = 1)
-        Standard\assert(document\binary\pb_decode_varint(@input, @value))
+        Standard\assert(document.binary\pb_decode_varint(@input, @value))
         Standard\assert(value = 150 && input\bytes_left = 0)
         Standard\puts("field 1: 150; encoded bytes: 3")
         return: 0
@@ -889,7 +889,7 @@ bool pb_encode_tag_for_field ( pb_ostream_t * stream , const pb_field_iter_t * f
 **Call shape [`pb_encode_tag_for_field`](../document.lm2#L8227):**
 
 ```lm2
-document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
+document.binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
 ```
 
 **C implementation:** [pb_encode.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-690)
@@ -922,7 +922,7 @@ bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )
 **Call shape [`pb_encode_varint`](../document.lm2#L8294):**
 
 ```lm2
-document\binary\nanopb\pb_encode_varint(input_stream input_value)
+document.binary\nanopb\pb_encode_varint(input_stream input_value)
 ```
 
 **C implementation:** [pb_encode.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-616)
@@ -956,7 +956,7 @@ bool pb_field_iter_begin ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , 
 **Call shape [`pb_field_iter_begin`](../document.lm2#L7887):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
+document.binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
 ```
 
 **C implementation:** [pb_common.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-156)
@@ -990,7 +990,7 @@ bool pb_field_iter_begin_const ( pb_field_iter_t * iter , const pb_msgdesc_t * d
 **Call shape [`pb_field_iter_begin_const`](../document.lm2#L7871):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
+document.binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
 ```
 
 **C implementation:** [pb_common.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-290)
@@ -1023,7 +1023,7 @@ bool pb_field_iter_begin_extension ( pb_field_iter_t * iter , pb_extension_t * e
 **Call shape [`pb_field_iter_begin_extension`](../document.lm2#L7902):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
+document.binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
 ```
 
 **C implementation:** [pb_common.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-166)
@@ -1054,7 +1054,7 @@ bool pb_field_iter_begin_extension_const ( pb_field_iter_t * iter , const pb_ext
 **Call shape [`pb_field_iter_begin_extension_const`](../document.lm2#L7854):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
+document.binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
 ```
 
 **C implementation:** [pb_common.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-295)
@@ -1087,7 +1087,7 @@ bool pb_field_iter_find ( pb_field_iter_t * iter , uint32_t tag )
 **Call shape [`pb_field_iter_find`](../document.lm2#L7916):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
+document.binary\nanopb\pb_field_iter_find(input_iter input_tag)
 ```
 
 **C implementation:** [pb_common.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-195)
@@ -1119,7 +1119,7 @@ bool pb_field_iter_find_extension ( pb_field_iter_t * iter )
 **Call shape [`pb_field_iter_find_extension`](../document.lm2#L8324):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_find_extension(input_iter)
+document.binary\nanopb\pb_field_iter_find_extension(input_iter)
 ```
 
 **C implementation:** [pb_common.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-246)
@@ -1151,7 +1151,7 @@ bool pb_field_iter_next ( pb_field_iter_t * iter )
 **Call shape [`pb_field_iter_next`](../document.lm2#L8331):**
 
 ```lm2
-document\binary\nanopb\pb_field_iter_next(input_iter)
+document.binary\nanopb\pb_field_iter_next(input_iter)
 ```
 
 **C implementation:** [pb_common.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=en#line-188)
@@ -1185,7 +1185,7 @@ bool pb_get_encoded_size ( size_t * size , const pb_msgdesc_t * fields , const v
 **Call shape [`pb_get_encoded_size`](../document.lm2#L8311):**
 
 ```lm2
-document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
+document.binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
 ```
 
 **C implementation:** [pb_encode.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-566)
@@ -1218,7 +1218,7 @@ pb_istream_t pb_istream_from_buffer ( const pb_byte_t * buf , size_t msglen )
 **Call shape [`pb_istream_from_buffer`](../document.lm2#L7811):**
 
 ```lm2
-document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
+document.binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
 ```
 
 <details>
@@ -1262,7 +1262,7 @@ bool pb_make_string_substream ( pb_istream_t * stream , pb_istream_t * substream
 **Call shape [`pb_make_string_substream`](../document.lm2#L8352):**
 
 ```lm2
-document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
+document.binary\nanopb\pb_make_string_substream(input_stream input_substream)
 ```
 
 <details>
@@ -1303,7 +1303,7 @@ pb_ostream_t pb_ostream_from_buffer ( pb_byte_t * buf , size_t bufsize )
 **Call shape [`pb_ostream_from_buffer`](../document.lm2#L7840):**
 
 ```lm2
-document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
+document.binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
 ```
 
 <details>
@@ -1345,7 +1345,7 @@ bool pb_read ( pb_istream_t * stream , pb_byte_t * buf , size_t count )
 **Call shape [`pb_read`](../document.lm2#L8052):**
 
 ```lm2
-document\binary\nanopb\pb_read(input_stream input_buf input_count)
+document.binary\nanopb\pb_read(input_stream input_buf input_count)
 ```
 
 **C implementation:** [pb_decode.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-82)
@@ -1376,7 +1376,7 @@ void pb_release ( const pb_msgdesc_t * fields , void * dest_struct )
 **Call shape [`pb_release`](../document.lm2#L7826):**
 
 ```lm2
-document\binary\nanopb\pb_release(input_fields input_dest_struct)
+document.binary\nanopb\pb_release(input_fields input_dest_struct)
 ```
 
 **C implementation — source variants:** [pb_decode.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1424) · [pb_decode.c:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1440)
@@ -1409,7 +1409,7 @@ bool pb_skip_field ( pb_istream_t * stream , pb_wire_type_t wire_type )
 **Call shape [`pb_skip_field`](../document.lm2#L7930):**
 
 ```lm2
-document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
+document.binary\nanopb\pb_skip_field(input_stream input_wire_type)
 ```
 
 <a id="worked-capi_ce05218773a74065"></a>
@@ -1419,7 +1419,7 @@ Record the answer from `pb_skip_field` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\nanopb\pb_skip_field(stream wire_type)
+flag :native_bool document.binary\nanopb\pb_skip_field(stream wire_type)
 if: flag
     matches += 1
 ```
@@ -1455,7 +1455,7 @@ bool pb_validate_utf8 ( const char * s )
 **Call shape [`pb_validate_utf8`](../document.lm2#L7798):**
 
 ```lm2
-document\binary\nanopb\pb_validate_utf8(input_s)
+document.binary\nanopb\pb_validate_utf8(input_s)
 ```
 
 <a id="worked-capi_a91b7bd7b30e865e"></a>
@@ -1465,7 +1465,7 @@ Record the answer from `pb_validate_utf8` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\nanopb\pb_validate_utf8(s)
+flag :native_bool document.binary\nanopb\pb_validate_utf8(s)
 if: flag
     matches += 1
 ```
@@ -1503,7 +1503,7 @@ bool pb_write ( pb_ostream_t * stream , const pb_byte_t * buf , size_t count )
 **Call shape [`pb_write`](../document.lm2#L8197):**
 
 ```lm2
-document\binary\nanopb\pb_write(input_stream input_buf input_count)
+document.binary\nanopb\pb_write(input_stream input_buf input_count)
 ```
 
 **C implementation:** [pb_encode.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-93)

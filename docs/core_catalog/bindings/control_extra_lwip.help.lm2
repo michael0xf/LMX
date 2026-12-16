@@ -32,8 +32,8 @@ C99Help_control_extra_lwip:
     ---
     Fixture:
         entry :[]char "capi_d07e10ad3700a329"
-        adapter :[]char "net\\ip4_addr_netmask_valid"
-        call :[]char "net\\ip4_addr_netmask_valid"
+        adapter :[]char "net.ip4_addr_netmask_valid"
+        call :[]char "net.ip4_addr_netmask_valid"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "netmask"
@@ -42,10 +42,10 @@ C99Help_control_extra_lwip:
     ---
     Examples:
         usage:
-            netmask :net\lwip\u32_t
-            return: net\lwip\u8_t
+            netmask :net.lwip\u32_t
+            return: net.lwip\u8_t
             run:
-                return: net\ip4_addr_netmask_valid(netmask)
+                return: net.ip4_addr_netmask_valid(netmask)
     ---
     Tests:
         file :[]char "control_extra_lwip.help.lm2"
@@ -55,11 +55,11 @@ C99Help_control_extra_lwip:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Check the full-width IPv4 subnet mask 255.255.255.255."
         behavior:
-            netmask :net\lwip\u32_t
+            netmask :net.lwip\u32_t
             return: int
             check:
-                input00_00 :net\lwip\u32_t netmask
-                actual00 :net\lwip\u8_t C99Help_control_extra_lwip\Examples\usage\run(input00_00)
+                input00_00 :net.lwip\u32_t netmask
+                actual00 :net.lwip\u8_t C99Help_control_extra_lwip\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
                 return: 1

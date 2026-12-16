@@ -67,14 +67,14 @@ C99HandwrittenSignatures:
 целочисленный Sobol, `sqrt`/`atan` SDL через общий DATA и линейную активацию
 Genann с точным `const genann *` и результатом `double`. Для каждого
 подключается соответствующий нативный профиль и файл сигнатур. Внешний
-пример использует тип `@ml\genann\const_genann`: описание `const_genann`
+пример использует тип `@ml.genann\const_genann`: описание `const_genann`
 лежит рядом с адаптерами Genann, а `@` сохраняет уровень нативного указателя.
 Общие типы, например `double`, берутся из [таблицы типов](../types/type_table.lmx)
 без библиотечного префикса.
 
 [Пример ячеек Jansson](examples/callback_cells.lm2) передаёт getter два
-адреса типов `@document\json\jansson\json_malloc_t` и
-`@document\json\jansson\json_free_t`. Полученные значения лежат в нативных
+адреса типов `@document.json\jansson\json_malloc_t` и
+`@document.json\jansson\json_free_t`. Полученные значения лежат в нативных
 ячейках соответствующих библиотечных типов; C-результат getter — `void`.
 [Разбор типов и срока жизни](CALLBACK_STORAGE.ru.md).
 

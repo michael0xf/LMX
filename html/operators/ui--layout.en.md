@@ -33,12 +33,12 @@ Layout rules distribute available space among subsequent widgets.
 | `vec`, `pos`, `size` | The input vector for local/screen-coordinate conversion, or a named window’s new position/size. |
 | `arg1` (`b`), `arg2` (`r`) | Nk_push_scissor appends clipping rectangle r to command buffer b. |
 
-- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L131)
+- [`ui.mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L131)
 
   **Call shape [`mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L131):**
 
   ```lm2
-  ui\microui\mu_begin_panel_ex(input_ctx input_name input_opt)
+  ui.microui\mu_begin_panel_ex(input_ctx input_name input_opt)
   ```
 
   **C implementation:** [microui.c:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-1191)
@@ -51,12 +51,12 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L651)
+- [`ui.mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L651)
 
   **Call shape [`mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L651):**
 
   ```lm2
-  ui\microui\mu_end_panel(input_ctx)
+  ui.microui\mu_end_panel(input_ctx)
   ```
 
   **C implementation:** [microui.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-1205)
@@ -69,12 +69,12 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L676)
+- [`ui.mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L676)
 
   **Call shape [`mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L676):**
 
   ```lm2
-  ui\microui\mu_layout_begin_column(input_ctx)
+  ui.microui\mu_layout_begin_column(input_ctx)
   ```
 
   **C implementation:** [microui.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-530)
@@ -87,12 +87,12 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L681)
+- [`ui.mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L681)
 
   **Call shape [`mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L681):**
 
   ```lm2
-  ui\microui\mu_layout_end_column(input_ctx)
+  ui.microui\mu_layout_end_column(input_ctx)
   ```
 
   **C implementation:** [microui.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-535)
@@ -105,12 +105,12 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L229)
+- [`ui.mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L229)
 
   **Call shape [`mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L229):**
 
   ```lm2
-  ui\microui\mu_layout_height(input_ctx input_height)
+  ui.microui\mu_layout_height(input_ctx input_height)
   ```
 
   **C implementation:** [microui.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-566)
@@ -123,12 +123,12 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L624)
+- [`ui.mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L624)
 
   **Call shape [`mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L624):**
 
   ```lm2
-  ui\microui\mu_layout_next(input_ctx)
+  ui.microui\mu_layout_next(input_ctx)
   ```
 
   **C implementation:** [microui.c:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-578)
@@ -141,12 +141,12 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L270)
+- [`ui.mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L270)
 
   **Call shape [`mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L270):**
 
   ```lm2
-  ui\microui\mu_layout_row(input_ctx input_items input_widths input_height)
+  ui.microui\mu_layout_row(input_ctx input_items input_widths input_height)
   ```
 
   **C implementation:** [microui.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-548)
@@ -159,12 +159,12 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L454)
+- [`ui.mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L454)
 
   **Call shape [`mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L454):**
 
   ```lm2
-  ui\microui\mu_layout_set_next(input_ctx input_r input_relative)
+  ui.microui\mu_layout_set_next(input_ctx input_r input_relative)
   ```
 
   **C implementation:** [microui.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-571)
@@ -177,12 +177,12 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L255)
+- [`ui.mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L255)
 
   **Call shape [`mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L255):**
 
   ```lm2
-  ui\microui\mu_layout_width(input_ctx input_width)
+  ui.microui\mu_layout_width(input_ctx input_width)
   ```
 
   **C implementation:** [microui.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-561)
@@ -195,7 +195,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L1678)
+- [`ui.nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L1678)
 
   Utility functions to calculate window ratio from pixel size
 
@@ -204,7 +204,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L1678):**
 
   ```lm2
-  ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
+  ui.nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
   ```
 
   <details>
@@ -226,14 +226,14 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8037)
+- [`ui.nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8037)
 
   Reset the currently used minimum row height back to `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```
 
   **Call shape [`nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8037):**
 
   ```lm2
-  ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
+  ui.nuklear\nk_layout_reset_min_row_height(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:22274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22274) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -246,7 +246,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L4638)
+- [`ui.nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L4638)
 
   Specifies row columns in array as either window ratio or size
 
@@ -273,7 +273,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L4638):**
 
   ```lm2
-  ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
+  ui.nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
   ```
 
   <details>
@@ -295,7 +295,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4618)
+- [`ui.nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4618)
 
   Starts a new dynamic or fixed row with given height and columns.
 
@@ -322,7 +322,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4618):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
+  ui.nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
   ```
 
   <details>
@@ -344,7 +344,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5216)
+- [`ui.nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5216)
 
   Sets current row layout to share horizontal space between @cols number of widgets evenly. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
 
@@ -371,7 +371,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5216):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
+  ui.nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
   ```
 
   <details>
@@ -393,7 +393,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8044)
+- [`ui.nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8044)
 
   Finished previously started row
 
@@ -420,7 +420,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8044):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_end(input_arg1)
+  ui.nuklear\nk_layout_row_end(input_arg1)
   ```
 
   <details>
@@ -442,7 +442,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5128)
+- [`ui.nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5128)
 
   Specifies either window ratio or width of a single column
 
@@ -469,7 +469,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5128):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_push(input_arg1 input_value)
+  ui.nuklear\nk_layout_row_push(input_arg1 input_value)
   ```
 
   <details>
@@ -491,7 +491,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5233)
+- [`ui.nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5233)
 
   Sets current row layout to fill @cols number of widgets in row with same @item_width horizontal size. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
 
@@ -518,7 +518,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5233):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
+  ui.nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
   ```
 
   <details>
@@ -540,7 +540,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5115)
+- [`ui.nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5115)
 
   # # nk_layout_row_template_begin Begins the row template declaration ```c void nk_layout_row_template_begin(struct nk_context*, float row_height); ```
 
@@ -567,7 +567,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5115):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
+  ui.nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
   ```
 
   <details>
@@ -588,7 +588,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8052)
+- [`ui.nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8052)
 
   # # nk_layout_row_template_end Marks the end of the row template ```c void nk_layout_row_template_end(struct nk_context*); ```
 
@@ -615,7 +615,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8052):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_template_end(input_arg1)
+  ui.nuklear\nk_layout_row_template_end(input_arg1)
   ```
 
   <details>
@@ -636,7 +636,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8060)
+- [`ui.nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8060)
 
   # # nk_layout_row_template_push_dynamic Adds a dynamic column that dynamically grows and can go to zero if not enough space ```c void nk_layout_row_template_push_dynamic(struct nk_context*); ```
 
@@ -663,7 +663,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8060):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
+  ui.nuklear\nk_layout_row_template_push_dynamic(input_arg1)
   ```
 
   <details>
@@ -684,7 +684,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5153)
+- [`ui.nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5153)
 
   # # nk_layout_row_template_push_static Adds a static column that does not grow and will always have the same size ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```
 
@@ -711,7 +711,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5153):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
+  ui.nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
   ```
 
   <details>
@@ -732,7 +732,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5102)
+- [`ui.nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5102)
 
   # # nk_layout_row_template_push_variable Adds a variable column that dynamically grows but does not shrink below specified pixel width ```c void nk_layout_row_template_push_variable(struct nk_context*, float min_width); ```
 
@@ -759,7 +759,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5102):**
 
   ```lm2
-  ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
+  ui.nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
   ```
 
   <details>
@@ -780,14 +780,14 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5089)
+- [`ui.nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5089)
 
   Sets the currently used minimum row height.
 
   **Call shape [`nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5089):**
 
   ```lm2
-  ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
+  ui.nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
   ```
 
   <details>
@@ -812,7 +812,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4602)
+- [`ui.nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4602)
 
   # # nk_layout_space_begin Begins a new layouting space that allows to specify each widgets position and size. ```c void nk_layout_space_begin(struct nk_context*, enum nk_layout_format, float height, int widget_count); ```
 
@@ -839,7 +839,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4602):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
+  ui.nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
   ```
 
   <details>
@@ -860,7 +860,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7727)
+- [`ui.nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7727)
 
   # # nk_layout_space_bounds Utility function to calculate total space allocated for `nk_layout_space` ```c struct nk_rect nk_layout_space_bounds(struct nk_context*); ```
 
@@ -889,7 +889,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7727):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_bounds(input_ctx)
+  ui.nuklear\nk_layout_space_bounds(input_ctx)
   ```
 
   <details>
@@ -910,7 +910,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8067)
+- [`ui.nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8067)
 
   # # nk_layout_space_end Marks the end of the layout space ```c void nk_layout_space_end(struct nk_context*); ```
 
@@ -937,7 +937,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8067):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_end(input_arg1)
+  ui.nuklear\nk_layout_space_end(input_arg1)
   ```
 
   <details>
@@ -958,7 +958,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L6486)
+- [`ui.nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L6486)
 
   # # nk_layout_space_push Pushes position and size of the next widget in own coordinate space either as pixel or ratio ```c void nk_layout_space_push(struct nk_context *ctx, struct nk_rect bounds); ```
 
@@ -985,7 +985,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L6486):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
+  ui.nuklear\nk_layout_space_push(input_arg1 input_bounds)
   ```
 
   <details>
@@ -1006,7 +1006,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L1817)
+- [`ui.nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L1817)
 
   # # nk_layout_space_to_local Converts vector from layout space into screen space ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
 
@@ -1015,7 +1015,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L1817):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
+  ui.nuklear\nk_layout_space_to_local(input_ctx input_vec)
   ```
 
   <details>
@@ -1036,7 +1036,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L1827)
+- [`ui.nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L1827)
 
   # # nk_layout_space_to_screen Converts vector from nk_layout_space coordinate space into screen space ```c struct nk_vec2 nk_layout_space_to_screen(struct nk_context*, struct nk_vec2); ```
 
@@ -1065,7 +1065,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L1827):**
 
   ```lm2
-  ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
+  ui.nuklear\nk_layout_space_to_screen(input_ctx input_vec)
   ```
 
   <details>
@@ -1086,7 +1086,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7735)
+- [`ui.nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7735)
 
   Returns the width of the next row allocate by one of the layouting functions
 
@@ -1095,7 +1095,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7735):**
 
   ```lm2
-  ui\nuklear\nk_layout_widget_bounds(input_ctx)
+  ui.nuklear\nk_layout_widget_bounds(input_ctx)
   ```
 
   <details>
@@ -1117,12 +1117,12 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2626)
+- [`ui.nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2626)
 
   **Call shape [`nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2626):**
 
   ```lm2
-  ui\nuklear\nk_push_scissor(input_arg1 input_arg2)
+  ui.nuklear\nk_push_scissor(input_arg1 input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:9362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9362) · [LMX adapter: ui.lm2:2619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2619)
@@ -1135,14 +1135,14 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8165)
+- [`ui.nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8165)
 
   # # nk_spacer Spacer is a dummy widget that consumes space as usual but doesn't draw anything ```c void nk_spacer(struct nk_context* ); ```
 
   **Call shape [`nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8165):**
 
   ```lm2
-  ui\nuklear\nk_spacer(input_ctx)
+  ui.nuklear\nk_spacer(input_ctx)
   ```
 
   <details>
@@ -1163,7 +1163,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5285)
+- [`ui.nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5285)
 
   **Upstream usage excerpt:**
 
@@ -1188,7 +1188,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5285):**
 
   ```lm2
-  ui\nuklear\nk_spacing(input_arg1 input_cols)
+  ui.nuklear\nk_spacing(input_arg1 input_cols)
   ```
 
   **Implementation in header:** [nuklear.h:23896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23896) · [LMX adapter: ui.lm2:5278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5278)
@@ -1201,7 +1201,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7617)
+- [`ui.nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7617)
 
   **Upstream usage excerpt:**
 
@@ -1226,7 +1226,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7617):**
 
   ```lm2
-  ui\nuklear\nk_widget_bounds(input_arg1)
+  ui.nuklear\nk_widget_bounds(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:23718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23718) · [LMX adapter: ui.lm2:7611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7611)
@@ -1239,12 +1239,12 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L7627)
+- [`ui.nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L7627)
 
   **Call shape [`nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L7627):**
 
   ```lm2
-  ui\nuklear\nk_widget_position(input_arg1)
+  ui.nuklear\nk_widget_position(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:23729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23729) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7621)
@@ -1257,12 +1257,12 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L7633)
+- [`ui.nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L7633)
 
   **Call shape [`nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L7633):**
 
   ```lm2
-  ui\nuklear\nk_widget_size(input_arg1)
+  ui.nuklear\nk_widget_size(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:23741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23741) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7621)
@@ -1275,7 +1275,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7743)
+- [`ui.nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7743)
 
   # # nk_window_get_bounds
 
@@ -1306,7 +1306,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7743):**
 
   ```lm2
-  ui\nuklear\nk_window_get_bounds(input_ctx)
+  ui.nuklear\nk_window_get_bounds(input_ctx)
   ```
 
   <details>
@@ -1333,7 +1333,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L7783)
+- [`ui.nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L7783)
 
   # # nk_window_get_content_region_size
 
@@ -1345,7 +1345,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L7783):**
 
   ```lm2
-  ui\nuklear\nk_window_get_content_region_size(input_ctx)
+  ui.nuklear\nk_window_get_content_region_size(input_ctx)
   ```
 
   <details>
@@ -1372,7 +1372,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L7714)
+- [`ui.nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L7714)
 
   # # nk_window_get_panel
 
@@ -1403,7 +1403,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L7714):**
 
   ```lm2
-  ui\nuklear\nk_window_get_panel(input_ctx)
+  ui.nuklear\nk_window_get_panel(input_ctx)
   ```
 
   <details>
@@ -1432,7 +1432,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L7790)
+- [`ui.nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L7790)
 
   # # nk_window_get_position
 
@@ -1443,7 +1443,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L7790):**
 
   ```lm2
-  ui\nuklear\nk_window_get_position(input_ctx)
+  ui.nuklear\nk_window_get_position(input_ctx)
   ```
 
   <details>
@@ -1470,7 +1470,7 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L7798)
+- [`ui.nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L7798)
 
   # # nk_window_get_size
 
@@ -1481,7 +1481,7 @@ Layout rules distribute available space among subsequent widgets.
   **Call shape [`nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L7798):**
 
   ```lm2
-  ui\nuklear\nk_window_get_size(input_ctx)
+  ui.nuklear\nk_window_get_size(input_ctx)
   ```
 
   <a id="worked-capi_101be88a5c4fdcf0"></a>
@@ -1491,10 +1491,10 @@ Layout rules distribute available space among subsequent widgets.
 
   ```lm2
   ReadNkWindowGetSize:
-      const: ctx :@ui\nuklear\struct_nk_context
-      return: ui\nuklear\struct_nk_vec2
+      const: ctx :@ui.nuklear\struct_nk_context
+      return: ui.nuklear\struct_nk_vec2
       run:
-          return: ui\nuklear\nk_window_get_size(ctx)
+          return: ui.nuklear\nk_window_get_size(ctx)
   ```
 
   Calling `run` yields a `struct_nk_vec2` value that another method of the same input type can receive.
@@ -1523,14 +1523,14 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4274)
+- [`ui.nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4274)
 
   # # nk_window_set_bounds Updates position and size of window with passed in name ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```
 
   **Call shape [`nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4274):**
 
   ```lm2
-  ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
+  ui.nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
   ```
 
   <details>
@@ -1551,14 +1551,14 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4360)
+- [`ui.nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4360)
 
   # # nk_window_set_position Updates position of window with passed name ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```
 
   **Call shape [`nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4360):**
 
   ```lm2
-  ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
+  ui.nuklear\nk_window_set_position(input_ctx input_name input_pos)
   ```
 
   <details>
@@ -1579,14 +1579,14 @@ Layout rules distribute available space among subsequent widgets.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L4374)
+- [`ui.nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L4374)
 
   # # nk_window_set_size Updates size of window with passed in name ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```
 
   **Call shape [`nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L4374):**
 
   ```lm2
-  ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
+  ui.nuklear\nk_window_set_size(input_ctx input_name input_size)
   ```
 
   <details>
@@ -1619,12 +1619,12 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 | `id`, `title`, `arg4` (`flags`), `flags` | Id/title identifies a group; flags sets its properties on begin. |
 | `x_offset`, `y_offset`, `off` (`scroll`), `offset_x`, `offset_y` | Get_* writes the current scroll through output pointers; set_* takes new values. Group_scrolled_begin/offset_begin reads and updates the supplied scroll state. |
 
-- [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L414)
+- [`ui.mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L414)
 
   **Call shape [`mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L414):**
 
   ```lm2
-  ui\microui\mu_check_clip(input_ctx input_r)
+  ui.microui\mu_check_clip(input_ctx input_r)
   ```
 
   **C implementation:** [microui.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-266)
@@ -1637,12 +1637,12 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L305)
+- [`ui.mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L305)
 
   **Call shape [`mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L305):**
 
   ```lm2
-  ui\microui\mu_input_scroll(input_ctx input_x input_y)
+  ui.microui\mu_input_scroll(input_ctx input_x input_y)
   ```
 
   **C implementation:** [microui.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-398)
@@ -1655,12 +1655,12 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L441)
+- [`ui.mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L441)
 
   **Call shape [`mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L441):**
 
   ```lm2
-  ui\microui\mu_set_clip(input_ctx input_rect)
+  ui.microui\mu_set_clip(input_ctx input_rect)
   ```
 
   **C implementation:** [microui.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-459)
@@ -1673,14 +1673,14 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4151)
+- [`ui.nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4151)
 
   # # nk_group_get_scroll Gets the scroll position of the given group. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
 
   **Call shape [`nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4151):**
 
   ```lm2
-  ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
+  ui.nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
   ```
 
   <details>
@@ -1701,7 +1701,7 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6103)
+- [`ui.nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6103)
 
   # # nk_group_scrolled_begin Starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_begin(struct nk_context*, struct nk_scroll *off, const char *title, nk_flags); ```
 
@@ -1710,7 +1710,7 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   **Call shape [`nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6103):**
 
   ```lm2
-  ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
+  ui.nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
   ```
 
   <details>
@@ -1731,14 +1731,14 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8014)
+- [`ui.nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8014)
 
   # # nk_group_scrolled_end Ends a widget group after calling nk_group_scrolled_offset_begin or nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```
 
   **Call shape [`nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8014):**
 
   ```lm2
-  ui\nuklear\nk_group_scrolled_end(input_arg1)
+  ui.nuklear\nk_group_scrolled_end(input_arg1)
   ```
 
   <details>
@@ -1759,7 +1759,7 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L5982)
+- [`ui.nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L5982)
 
   # # nk_group_scrolled_offset_begin starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_offset_begin(struct nk_context*, nk_uint *x_offset, nk_uint *y_offset, const char *title, nk_flags flags); ```
 
@@ -1768,7 +1768,7 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   **Call shape [`nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L5982):**
 
   ```lm2
-  ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
+  ui.nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
   ```
 
   <details>
@@ -1789,14 +1789,14 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4065)
+- [`ui.nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4065)
 
   # # nk_group_set_scroll Sets the scroll position of the given group. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
 
   **Call shape [`nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4065):**
 
   ```lm2
-  ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
+  ui.nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
   ```
 
   <details>
@@ -1817,14 +1817,14 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6498)
+- [`ui.nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6498)
 
   Copies the last mouse scroll value to nuklear.
 
   **Call shape [`nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6498):**
 
   ```lm2
-  ui\nuklear\nk_input_scroll(input_arg1 input_val)
+  ui.nuklear\nk_input_scroll(input_arg1 input_val)
   ```
 
   <a id="worked-capi_a5ea3929d14bdd72"></a>
@@ -1834,7 +1834,7 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   ```lm2
   if: hasItem
-      ui\nuklear\nk_input_scroll(inputStructNkContext1 val)
+      ui.nuklear\nk_input_scroll(inputStructNkContext1 val)
       calls += 1
   ```
 
@@ -1862,12 +1862,12 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1720)
+- [`ui.nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1720)
 
   **Call shape [`nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1720):**
 
   ```lm2
-  ui\nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
+  ui.nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
   ```
 
   **Implementation in header:** [nuklear.h:21692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21692) · [LMX adapter: ui.lm2:1712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1712)
@@ -1880,12 +1880,12 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5573)
+- [`ui.nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5573)
 
   **Call shape [`nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5573):**
 
   ```lm2
-  ui\nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
+  ui.nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
   ```
 
   **Implementation in header:** [nuklear.h:21709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21709) · [LMX adapter: ui.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5565)
@@ -1898,14 +1898,14 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1732)
+- [`ui.nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1732)
 
   # # nk_window_get_scroll Gets the scroll offset for the current window
 
   **Call shape [`nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1732):**
 
   ```lm2
-  ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
+  ui.nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
   ```
 
   <details>
@@ -1932,14 +1932,14 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5585)
+- [`ui.nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5585)
 
   # # nk_window_set_scroll Sets the scroll offset for the current window
 
   **Call shape [`nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5585):**
 
   ```lm2
-  ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
+  ui.nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
   ```
 
   <details>
@@ -1973,11 +1973,11 @@ The clip region starts at (0, 0) and measures 10 × 10. A 2 × 2 rectangle start
 
 ```lm2
 SkipRectangle:
-    context :@ui\microui\mu_Context
-    rectangle :ui\microui\mu_Rect
+    context :@ui.microui\mu_Context
+    rectangle :ui.microui\mu_Rect
     return: int
     run:
-        clipping :int ui\microui\mu_check_clip(context rectangle)
+        clipping :int ui.microui\mu_check_clip(context rectangle)
         return: clipping = 2
 ```
 

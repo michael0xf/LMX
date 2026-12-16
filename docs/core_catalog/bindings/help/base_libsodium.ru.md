@@ -11,7 +11,7 @@
 TaggedSize:
     return: size_t
     run:
-        tagLength :size_t crypto\libsodium\crypto_aead_aegis128l_abytes()
+        tagLength :size_t crypto.libsodium\crypto_aead_aegis128l_abytes()
         return: tagLength + 100
 ```
 
@@ -65,7 +65,7 @@ SODIUM_EXPORT size_t crypto_aead_aegis128l_abytes ( void )
 **Пример LMX:**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis128l_abytes()
+crypto.libsodium\crypto_aead_aegis128l_abytes()
 ```
 
 Ожидаемый результат — `32`.
@@ -73,7 +73,7 @@ crypto\libsodium\crypto_aead_aegis128l_abytes()
 **Форма вызова [`crypto_aead_aegis128l_abytes`](../crypto.lm2#L6439):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis128l_abytes()
+crypto.libsodium\crypto_aead_aegis128l_abytes()
 ```
 
 **Реализация C:** [aead_aegis128l.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-43)
@@ -111,7 +111,7 @@ SODIUM_EXPORT int crypto_aead_aegis128l_decrypt ( unsigned char * m , unsigned l
 **Форма вызова [`crypto_aead_aegis128l_decrypt`](../crypto.lm2#L5386):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis128l_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+crypto.libsodium\crypto_aead_aegis128l_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
 ```
 
 **Реализация C:** [aead_aegis128l.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-84)
@@ -149,7 +149,7 @@ SODIUM_EXPORT int crypto_aead_aegis128l_decrypt_detached ( unsigned char * m , u
 **Форма вызова [`crypto_aead_aegis128l_decrypt_detached`](../crypto.lm2#L4873):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis128l_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+crypto.libsodium\crypto_aead_aegis128l_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
 ```
 
 **Реализация C:** [aead_aegis128l.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-128)
@@ -187,7 +187,7 @@ SODIUM_EXPORT int crypto_aead_aegis128l_encrypt ( unsigned char * c , unsigned l
 **Форма вызова [`crypto_aead_aegis128l_encrypt`](../crypto.lm2#L5131):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+crypto.libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
 ```
 
 **Реализация C:** [aead_aegis128l.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-61)
@@ -226,7 +226,7 @@ SODIUM_EXPORT int crypto_aead_aegis128l_encrypt_detached ( unsigned char * c , u
 **Форма вызова [`crypto_aead_aegis128l_encrypt_detached`](../crypto.lm2#L4983):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis128l_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+crypto.libsodium\crypto_aead_aegis128l_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
 ```
 
 **Реализация C:** [aead_aegis128l.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-107)
@@ -254,7 +254,7 @@ SODIUM_EXPORT size_t crypto_aead_aegis128l_keybytes ( void )
 **Форма вызова [`crypto_aead_aegis128l_keybytes`](../crypto.lm2#L6444):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis128l_keybytes()
+crypto.libsodium\crypto_aead_aegis128l_keybytes()
 ```
 
 <a id="worked-capi_2154608646f83f89"></a>
@@ -263,7 +263,7 @@ crypto\libsodium\crypto_aead_aegis128l_keybytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_aead_aegis128l_keybytes()` байтов?
 
 ```lm2
-size_t: bytes := crypto\libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2
+size_t: bytes := crypto.libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -293,7 +293,7 @@ SODIUM_EXPORT void crypto_aead_aegis128l_keygen ( unsigned char k [ crypto_aead_
 **Форма вызова [`crypto_aead_aegis128l_keygen`](../crypto.lm2#L8374):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis128l_keygen(input_k)
+crypto.libsodium\crypto_aead_aegis128l_keygen(input_k)
 ```
 
 **Реализация C:** [aead_aegis128l.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-55)
@@ -321,7 +321,7 @@ SODIUM_EXPORT size_t crypto_aead_aegis128l_messagebytes_max ( void )
 **Форма вызова [`crypto_aead_aegis128l_messagebytes_max`](../crypto.lm2#L6449):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis128l_messagebytes_max()
+crypto.libsodium\crypto_aead_aegis128l_messagebytes_max()
 ```
 
 **Реализация C:** [aead_aegis128l.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-49)
@@ -349,7 +349,7 @@ SODIUM_EXPORT size_t crypto_aead_aegis128l_npubbytes ( void )
 **Форма вызова [`crypto_aead_aegis128l_npubbytes`](../crypto.lm2#L6454):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis128l_npubbytes()
+crypto.libsodium\crypto_aead_aegis128l_npubbytes()
 ```
 
 **Реализация C:** [aead_aegis128l.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-37)
@@ -377,7 +377,7 @@ SODIUM_EXPORT size_t crypto_aead_aegis128l_nsecbytes ( void )
 **Форма вызова [`crypto_aead_aegis128l_nsecbytes`](../crypto.lm2#L6459):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis128l_nsecbytes()
+crypto.libsodium\crypto_aead_aegis128l_nsecbytes()
 ```
 
 **Реализация C:** [aead_aegis128l.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-31)
@@ -405,7 +405,7 @@ SODIUM_EXPORT size_t crypto_aead_aegis256_abytes ( void )
 **Форма вызова [`crypto_aead_aegis256_abytes`](../crypto.lm2#L6464):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis256_abytes()
+crypto.libsodium\crypto_aead_aegis256_abytes()
 ```
 
 <a id="worked-capi_dc13ee77f628a020"></a>
@@ -414,7 +414,7 @@ crypto\libsodium\crypto_aead_aegis256_abytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_aead_aegis256_abytes()` байтов?
 
 ```lm2
-size_t: bytes := crypto\libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2
+size_t: bytes := crypto.libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -454,7 +454,7 @@ SODIUM_EXPORT int crypto_aead_aegis256_decrypt ( unsigned char * m , unsigned lo
 **Форма вызова [`crypto_aead_aegis256_decrypt`](../crypto.lm2#L5401):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis256_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+crypto.libsodium\crypto_aead_aegis256_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
 ```
 
 **Реализация C:** [aead_aegis256.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-84)
@@ -492,7 +492,7 @@ SODIUM_EXPORT int crypto_aead_aegis256_decrypt_detached ( unsigned char * m , un
 **Форма вызова [`crypto_aead_aegis256_decrypt_detached`](../crypto.lm2#L4889):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis256_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+crypto.libsodium\crypto_aead_aegis256_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
 ```
 
 **Реализация C:** [aead_aegis256.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-128)
@@ -530,7 +530,7 @@ SODIUM_EXPORT int crypto_aead_aegis256_encrypt ( unsigned char * c , unsigned lo
 **Форма вызова [`crypto_aead_aegis256_encrypt`](../crypto.lm2#L5147):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+crypto.libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
 ```
 
 **Реализация C:** [aead_aegis256.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-61)
@@ -569,7 +569,7 @@ SODIUM_EXPORT int crypto_aead_aegis256_encrypt_detached ( unsigned char * c , un
 **Форма вызова [`crypto_aead_aegis256_encrypt_detached`](../crypto.lm2#L5002):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis256_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+crypto.libsodium\crypto_aead_aegis256_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
 ```
 
 **Реализация C:** [aead_aegis256.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-107)
@@ -597,7 +597,7 @@ SODIUM_EXPORT size_t crypto_aead_aegis256_keybytes ( void )
 **Форма вызова [`crypto_aead_aegis256_keybytes`](../crypto.lm2#L6469):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis256_keybytes()
+crypto.libsodium\crypto_aead_aegis256_keybytes()
 ```
 
 **Реализация C:** [aead_aegis256.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-25)
@@ -625,7 +625,7 @@ SODIUM_EXPORT void crypto_aead_aegis256_keygen ( unsigned char k [ crypto_aead_a
 **Форма вызова [`crypto_aead_aegis256_keygen`](../crypto.lm2#L8384):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis256_keygen(input_k)
+crypto.libsodium\crypto_aead_aegis256_keygen(input_k)
 ```
 
 **Реализация C:** [aead_aegis256.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-55)
@@ -653,7 +653,7 @@ SODIUM_EXPORT size_t crypto_aead_aegis256_messagebytes_max ( void )
 **Форма вызова [`crypto_aead_aegis256_messagebytes_max`](../crypto.lm2#L6474):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis256_messagebytes_max()
+crypto.libsodium\crypto_aead_aegis256_messagebytes_max()
 ```
 
 **Реализация C:** [aead_aegis256.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-49)
@@ -681,7 +681,7 @@ SODIUM_EXPORT size_t crypto_aead_aegis256_npubbytes ( void )
 **Форма вызова [`crypto_aead_aegis256_npubbytes`](../crypto.lm2#L6479):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis256_npubbytes()
+crypto.libsodium\crypto_aead_aegis256_npubbytes()
 ```
 
 **Реализация C:** [aead_aegis256.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-37)
@@ -709,7 +709,7 @@ SODIUM_EXPORT size_t crypto_aead_aegis256_nsecbytes ( void )
 **Форма вызова [`crypto_aead_aegis256_nsecbytes`](../crypto.lm2#L6484):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aegis256_nsecbytes()
+crypto.libsodium\crypto_aead_aegis256_nsecbytes()
 ```
 
 **Реализация C:** [aead_aegis256.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-31)
@@ -737,7 +737,7 @@ SODIUM_EXPORT size_t crypto_aead_aes256gcm_abytes ( void )
 **Форма вызова [`crypto_aead_aes256gcm_abytes`](../crypto.lm2#L6489):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_abytes()
+crypto.libsodium\crypto_aead_aes256gcm_abytes()
 ```
 
 **Реализация C:** [aead_aes256gcm.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-27)
@@ -770,7 +770,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_beforenm ( crypto_aead_aes256gcm_state *
 **Форма вызова [`crypto_aead_aes256gcm_beforenm`](../crypto.lm2#L2601):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
+crypto.libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
 ```
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-100) · [aead_aes256gcm_aesni.c:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-720) · [aead_aes256gcm_armcrypto.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-772)
@@ -808,7 +808,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt ( unsigned char * m , unsigned l
 **Форма вызова [`crypto_aead_aes256gcm_decrypt`](../crypto.lm2#L5416):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+crypto.libsodium\crypto_aead_aes256gcm_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
 ```
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-90) · [aead_aes256gcm_aesni.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-989) · [aead_aes256gcm_armcrypto.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-1041)
@@ -846,7 +846,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt_afternm ( unsigned char * m , un
 **Форма вызова [`crypto_aead_aes256gcm_decrypt_afternm`](../crypto.lm2#L5359):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_decrypt_afternm(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_ctx_)
+crypto.libsodium\crypto_aead_aes256gcm_decrypt_afternm(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_ctx_)
 ```
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-141) · [aead_aes256gcm_aesni.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-943) · [aead_aes256gcm_armcrypto.c:995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-995)
@@ -884,7 +884,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt_detached ( unsigned char * m , u
 **Форма вызова [`crypto_aead_aes256gcm_decrypt_detached`](../crypto.lm2#L4905):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+crypto.libsodium\crypto_aead_aes256gcm_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
 ```
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-79) · [aead_aes256gcm_aesni.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-966) · [aead_aes256gcm_armcrypto.c:1018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-1018)
@@ -922,7 +922,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt_detached_afternm ( unsigned char
 **Форма вызова [`crypto_aead_aes256gcm_decrypt_detached_afternm`](../crypto.lm2#L4790):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_ctx_)
+crypto.libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_ctx_)
 ```
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-130) · [aead_aes256gcm_aesni.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-898) · [aead_aes256gcm_armcrypto.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-950)
@@ -960,7 +960,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt ( unsigned char * c , unsigned l
 **Форма вызова [`crypto_aead_aes256gcm_encrypt`](../crypto.lm2#L5163):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+crypto.libsodium\crypto_aead_aes256gcm_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
 ```
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-69) · [aead_aes256gcm_aesni.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-779) · [aead_aes256gcm_armcrypto.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-831)
@@ -998,7 +998,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt_afternm ( unsigned char * c , un
 **Форма вызова [`crypto_aead_aes256gcm_encrypt_afternm`](../crypto.lm2#L5236):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_encrypt_afternm(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
+crypto.libsodium\crypto_aead_aes256gcm_encrypt_afternm(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
 ```
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-119) · [aead_aes256gcm_aesni.c:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-819) · [aead_aes256gcm_armcrypto.c:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-871)
@@ -1037,7 +1037,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt_detached ( unsigned char * c , u
 **Форма вызова [`crypto_aead_aes256gcm_encrypt_detached`](../crypto.lm2#L5021):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+crypto.libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
 ```
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-58) · [aead_aes256gcm_aesni.c:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-797) · [aead_aes256gcm_armcrypto.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-849)
@@ -1076,7 +1076,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt_detached_afternm ( unsigned char
 **Форма вызова [`crypto_aead_aes256gcm_encrypt_detached_afternm`](../crypto.lm2#L5104):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
+crypto.libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
 ```
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-107) · [aead_aes256gcm_aesni.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-737) · [aead_aes256gcm_armcrypto.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-789)
@@ -1104,7 +1104,7 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_is_available ( void )
 **Форма вызова [`crypto_aead_aes256gcm_is_available`](../crypto.lm2#L6401):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_is_available()
+crypto.libsodium\crypto_aead_aes256gcm_is_available()
 ```
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-152) · [aead_aes256gcm_aesni.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-1011) · [aead_aes256gcm_armcrypto.c:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-1063)
@@ -1132,7 +1132,7 @@ SODIUM_EXPORT size_t crypto_aead_aes256gcm_keybytes ( void )
 **Форма вызова [`crypto_aead_aes256gcm_keybytes`](../crypto.lm2#L6494):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_keybytes()
+crypto.libsodium\crypto_aead_aes256gcm_keybytes()
 ```
 
 **Реализация C:** [aead_aes256gcm.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-9)
@@ -1160,7 +1160,7 @@ SODIUM_EXPORT void crypto_aead_aes256gcm_keygen ( unsigned char k [ crypto_aead_
 **Форма вызова [`crypto_aead_aes256gcm_keygen`](../crypto.lm2#L8394):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_keygen(input_k)
+crypto.libsodium\crypto_aead_aes256gcm_keygen(input_k)
 ```
 
 **Реализация C:** [aead_aes256gcm.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-45)
@@ -1188,7 +1188,7 @@ SODIUM_EXPORT size_t crypto_aead_aes256gcm_messagebytes_max ( void )
 **Форма вызова [`crypto_aead_aes256gcm_messagebytes_max`](../crypto.lm2#L6499):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_messagebytes_max()
+crypto.libsodium\crypto_aead_aes256gcm_messagebytes_max()
 ```
 
 **Реализация C:** [aead_aes256gcm.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-39)
@@ -1216,7 +1216,7 @@ SODIUM_EXPORT size_t crypto_aead_aes256gcm_npubbytes ( void )
 **Форма вызова [`crypto_aead_aes256gcm_npubbytes`](../crypto.lm2#L6504):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_npubbytes()
+crypto.libsodium\crypto_aead_aes256gcm_npubbytes()
 ```
 
 **Реализация C:** [aead_aes256gcm.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-21)
@@ -1244,7 +1244,7 @@ SODIUM_EXPORT size_t crypto_aead_aes256gcm_nsecbytes ( void )
 **Форма вызова [`crypto_aead_aes256gcm_nsecbytes`](../crypto.lm2#L6509):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_nsecbytes()
+crypto.libsodium\crypto_aead_aes256gcm_nsecbytes()
 ```
 
 **Реализация C:** [aead_aes256gcm.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-15)
@@ -1272,7 +1272,7 @@ SODIUM_EXPORT size_t crypto_aead_aes256gcm_statebytes ( void )
 **Форма вызова [`crypto_aead_aes256gcm_statebytes`](../crypto.lm2#L6514):**
 
 ```lm2
-crypto\libsodium\crypto_aead_aes256gcm_statebytes()
+crypto.libsodium\crypto_aead_aes256gcm_statebytes()
 ```
 
 **Реализация C:** [aead_aes256gcm.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-33)
@@ -1300,7 +1300,7 @@ SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_abytes ( void )
 **Форма вызова [`crypto_aead_chacha20poly1305_abytes`](../crypto.lm2#L6519):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_abytes()
+crypto.libsodium\crypto_aead_chacha20poly1305_abytes()
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-387)
@@ -1338,7 +1338,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_decrypt ( unsigned char * m , uns
 **Форма вызова [`crypto_aead_chacha20poly1305_decrypt`](../crypto.lm2#L5431):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+crypto.libsodium\crypto_aead_chacha20poly1305_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-218)
@@ -1376,7 +1376,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_decrypt_detached ( unsigned char 
 **Форма вызова [`crypto_aead_chacha20poly1305_decrypt_detached`](../crypto.lm2#L4921):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+crypto.libsodium\crypto_aead_chacha20poly1305_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-167)
@@ -1414,7 +1414,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_encrypt ( unsigned char * c , uns
 **Форма вызова [`crypto_aead_chacha20poly1305_encrypt`](../crypto.lm2#L5179):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+crypto.libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-61)
@@ -1453,7 +1453,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_encrypt_detached ( unsigned char 
 **Форма вызова [`crypto_aead_chacha20poly1305_encrypt_detached`](../crypto.lm2#L5040):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+crypto.libsodium\crypto_aead_chacha20poly1305_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-21)
@@ -1481,7 +1481,7 @@ SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_abytes ( void )
 **Форма вызова [`crypto_aead_chacha20poly1305_ietf_abytes`](../crypto.lm2#L6524):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_ietf_abytes()
+crypto.libsodium\crypto_aead_chacha20poly1305_ietf_abytes()
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-351)
@@ -1519,7 +1519,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_decrypt ( unsigned char * m 
 **Форма вызова [`crypto_aead_chacha20poly1305_ietf_decrypt`](../crypto.lm2#L5446):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+crypto.libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-303)
@@ -1557,7 +1557,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_decrypt_detached ( unsigned 
 **Форма вызова [`crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../crypto.lm2#L4937):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+crypto.libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-248)
@@ -1595,7 +1595,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_encrypt ( unsigned char * c 
 **Форма вызова [`crypto_aead_chacha20poly1305_ietf_encrypt`](../crypto.lm2#L5195):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+crypto.libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-136)
@@ -1634,7 +1634,7 @@ SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_encrypt_detached ( unsigned 
 **Форма вызова [`crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../crypto.lm2#L5059):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+crypto.libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-92)
@@ -1664,7 +1664,7 @@ SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_keybytes ( void )
 **Форма вызова [`crypto_aead_chacha20poly1305_ietf_keybytes`](../crypto.lm2#L6530):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keybytes()
+crypto.libsodium\crypto_aead_chacha20poly1305_ietf_keybytes()
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-333)
@@ -1692,7 +1692,7 @@ SODIUM_EXPORT void crypto_aead_chacha20poly1305_ietf_keygen ( unsigned char k [ 
 **Форма вызова [`crypto_aead_chacha20poly1305_ietf_keygen`](../crypto.lm2#L8414):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
+crypto.libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-363)
@@ -1720,7 +1720,7 @@ SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_messagebytes_max ( void )
 **Форма вызова [`crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../crypto.lm2#L6535):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_ietf_messagebytes_max()
+crypto.libsodium\crypto_aead_chacha20poly1305_ietf_messagebytes_max()
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-357)
@@ -1748,7 +1748,7 @@ SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_npubbytes ( void )
 **Форма вызова [`crypto_aead_chacha20poly1305_ietf_npubbytes`](../crypto.lm2#L6540):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_ietf_npubbytes()
+crypto.libsodium\crypto_aead_chacha20poly1305_ietf_npubbytes()
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-339)
@@ -1776,7 +1776,7 @@ SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_nsecbytes ( void )
 **Форма вызова [`crypto_aead_chacha20poly1305_ietf_nsecbytes`](../crypto.lm2#L6545):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
+crypto.libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-345)
@@ -1806,7 +1806,7 @@ SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_keybytes ( void )
 **Форма вызова [`crypto_aead_chacha20poly1305_keybytes`](../crypto.lm2#L6551):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
+crypto.libsodium\crypto_aead_chacha20poly1305_keybytes()
 ```
 
 <a id="worked-capi_aba3d3ddede0c026"></a>
@@ -1816,7 +1816,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
 
 ```lm2
 size_t:
-    bytes := crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
+    bytes := crypto.libsodium\crypto_aead_chacha20poly1305_keybytes()
     hexDigits := bytes * 2
 ```
 
@@ -1847,7 +1847,7 @@ SODIUM_EXPORT void crypto_aead_chacha20poly1305_keygen ( unsigned char k [ crypt
 **Форма вызова [`crypto_aead_chacha20poly1305_keygen`](../crypto.lm2#L8404):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
+crypto.libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-399)
@@ -1875,7 +1875,7 @@ SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_messagebytes_max ( void )
 **Форма вызова [`crypto_aead_chacha20poly1305_messagebytes_max`](../crypto.lm2#L6556):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_messagebytes_max()
+crypto.libsodium\crypto_aead_chacha20poly1305_messagebytes_max()
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-393)
@@ -1903,7 +1903,7 @@ SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_npubbytes ( void )
 **Форма вызова [`crypto_aead_chacha20poly1305_npubbytes`](../crypto.lm2#L6561):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_npubbytes()
+crypto.libsodium\crypto_aead_chacha20poly1305_npubbytes()
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-375)
@@ -1931,7 +1931,7 @@ SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_nsecbytes ( void )
 **Форма вызова [`crypto_aead_chacha20poly1305_nsecbytes`](../crypto.lm2#L6566):**
 
 ```lm2
-crypto\libsodium\crypto_aead_chacha20poly1305_nsecbytes()
+crypto.libsodium\crypto_aead_chacha20poly1305_nsecbytes()
 ```
 
 **Реализация C:** [aead_chacha20poly1305.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-381)
@@ -1959,7 +1959,7 @@ SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_abytes ( void )
 **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_abytes`](../crypto.lm2#L6571):**
 
 ```lm2
-crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_abytes()
+crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_abytes()
 ```
 
 **Реализация C:** [aead_xchacha20poly1305.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-248)
@@ -1997,7 +1997,7 @@ SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_decrypt ( unsigned char * m
 **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_decrypt`](../crypto.lm2#L5461):**
 
 ```lm2
-crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
 ```
 
 **Реализация C:** [aead_xchacha20poly1305.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-200)
@@ -2035,7 +2035,7 @@ SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_decrypt_detached ( unsigned
 **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../crypto.lm2#L4953):**
 
 ```lm2
-crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
 ```
 
 **Реализация C:** [aead_xchacha20poly1305.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-176)
@@ -2073,7 +2073,7 @@ SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_encrypt ( unsigned char * c
 **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_encrypt`](../crypto.lm2#L5211):**
 
 ```lm2
-crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
 ```
 
 **Реализация C:** [aead_xchacha20poly1305.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-148)
@@ -2112,7 +2112,7 @@ SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_encrypt_detached ( unsigned
 **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../crypto.lm2#L5078):**
 
 ```lm2
-crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
 ```
 
 **Реализация C:** [aead_xchacha20poly1305.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-122)
@@ -2140,7 +2140,7 @@ SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_keybytes ( void )
 **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_keybytes`](../crypto.lm2#L6576):**
 
 ```lm2
-crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keybytes()
+crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_keybytes()
 ```
 
 **Реализация C:** [aead_xchacha20poly1305.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-230)
@@ -2168,7 +2168,7 @@ SODIUM_EXPORT void crypto_aead_xchacha20poly1305_ietf_keygen ( unsigned char k [
 **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_keygen`](../crypto.lm2#L8424):**
 
 ```lm2
-crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
+crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
 ```
 
 **Реализация C:** [aead_xchacha20poly1305.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-260)
@@ -2196,7 +2196,7 @@ SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_messagebytes_max ( void 
 **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../crypto.lm2#L6581):**
 
 ```lm2
-crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
+crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
 ```
 
 **Реализация C:** [aead_xchacha20poly1305.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-254)
@@ -2224,7 +2224,7 @@ SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_npubbytes ( void )
 **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_npubbytes`](../crypto.lm2#L6586):**
 
 ```lm2
-crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_npubbytes()
+crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_npubbytes()
 ```
 
 **Реализация C:** [aead_xchacha20poly1305.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-236)
@@ -2252,7 +2252,7 @@ SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_nsecbytes ( void )
 **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../crypto.lm2#L6591):**
 
 ```lm2
-crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_nsecbytes()
+crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_nsecbytes()
 ```
 
 **Реализация C:** [aead_xchacha20poly1305.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-242)
@@ -2285,7 +2285,7 @@ SODIUM_EXPORT int crypto_auth ( unsigned char * out , const unsigned char * in ,
 **Форма вызова [`crypto_auth`](../crypto.lm2#L4082):**
 
 ```lm2
-crypto\libsodium\crypto_auth(input_out input_in input_inlen input_k)
+crypto.libsodium\crypto_auth(input_out input_in input_inlen input_k)
 ```
 
 **Реализация C:** [crypto_auth.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
@@ -2313,7 +2313,7 @@ SODIUM_EXPORT size_t crypto_auth_bytes ( void )
 **Форма вызова [`crypto_auth_bytes`](../crypto.lm2#L6596):**
 
 ```lm2
-crypto\libsodium\crypto_auth_bytes()
+crypto.libsodium\crypto_auth_bytes()
 ```
 
 **Реализация C:** [crypto_auth.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-6)
@@ -2346,7 +2346,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha256 ( unsigned char * out , const unsigned 
 **Форма вызова [`crypto_auth_hmacsha256`](../crypto.lm2#L4092):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha256(input_out input_in input_inlen input_k)
+crypto.libsodium\crypto_auth_hmacsha256(input_out input_in input_inlen input_k)
 ```
 
 **Реализация C:** [auth_hmacsha256.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-101)
@@ -2374,7 +2374,7 @@ SODIUM_EXPORT size_t crypto_auth_hmacsha256_bytes ( void )
 **Форма вызова [`crypto_auth_hmacsha256_bytes`](../crypto.lm2#L6601):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha256_bytes()
+crypto.libsodium\crypto_auth_hmacsha256_bytes()
 ```
 
 **Реализация C:** [auth_hmacsha256.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-14)
@@ -2405,7 +2405,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha256_final ( crypto_auth_hmacsha256_state * 
 **Форма вызова [`crypto_auth_hmacsha256_final`](../crypto.lm2#L2644):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha256_final(input_state input_out)
+crypto.libsodium\crypto_auth_hmacsha256_final(input_state input_out)
 ```
 
 **Реализация C:** [auth_hmacsha256.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-86)
@@ -2437,7 +2437,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha256_init ( crypto_auth_hmacsha256_state * s
 **Форма вызова [`crypto_auth_hmacsha256_init`](../crypto.lm2#L2616):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha256_init(input_state input_key input_keylen)
+crypto.libsodium\crypto_auth_hmacsha256_init(input_state input_key input_keylen)
 ```
 
 **Реализация C:** [auth_hmacsha256.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-38)
@@ -2465,7 +2465,7 @@ SODIUM_EXPORT size_t crypto_auth_hmacsha256_keybytes ( void )
 **Форма вызова [`crypto_auth_hmacsha256_keybytes`](../crypto.lm2#L6606):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha256_keybytes()
+crypto.libsodium\crypto_auth_hmacsha256_keybytes()
 ```
 
 **Реализация C:** [auth_hmacsha256.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-20)
@@ -2493,7 +2493,7 @@ SODIUM_EXPORT void crypto_auth_hmacsha256_keygen ( unsigned char k [ crypto_auth
 **Форма вызова [`crypto_auth_hmacsha256_keygen`](../crypto.lm2#L8444):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha256_keygen(input_k)
+crypto.libsodium\crypto_auth_hmacsha256_keygen(input_k)
 ```
 
 **Реализация C:** [auth_hmacsha256.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-32)
@@ -2521,7 +2521,7 @@ SODIUM_EXPORT size_t crypto_auth_hmacsha256_statebytes ( void )
 **Форма вызова [`crypto_auth_hmacsha256_statebytes`](../crypto.lm2#L6611):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha256_statebytes()
+crypto.libsodium\crypto_auth_hmacsha256_statebytes()
 ```
 
 **Реализация C:** [auth_hmacsha256.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-26)
@@ -2553,7 +2553,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha256_update ( crypto_auth_hmacsha256_state *
 **Форма вызова [`crypto_auth_hmacsha256_update`](../crypto.lm2#L2631):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [auth_hmacsha256.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-77)
@@ -2586,7 +2586,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha256_verify ( const unsigned char * h , cons
 **Форма вызова [`crypto_auth_hmacsha256_verify`](../crypto.lm2#L2449):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha256_verify(input_h input_in input_inlen input_k)
+crypto.libsodium\crypto_auth_hmacsha256_verify(input_h input_in input_inlen input_k)
 ```
 
 **Реализация C:** [auth_hmacsha256.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-114)
@@ -2619,7 +2619,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512 ( unsigned char * out , const unsigned 
 **Форма вызова [`crypto_auth_hmacsha512`](../crypto.lm2#L4102):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
+crypto.libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
 ```
 
 **Реализация C:** [auth_hmacsha512.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-101)
@@ -2652,7 +2652,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512256 ( unsigned char * out , const unsign
 **Форма вызова [`crypto_auth_hmacsha512256`](../crypto.lm2#L4112):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512256(input_out input_in input_inlen input_k)
+crypto.libsodium\crypto_auth_hmacsha512256(input_out input_in input_inlen input_k)
 ```
 
 **Реализация C:** [auth_hmacsha512256.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-69)
@@ -2680,7 +2680,7 @@ SODIUM_EXPORT size_t crypto_auth_hmacsha512256_bytes ( void )
 **Форма вызова [`crypto_auth_hmacsha512256_bytes`](../crypto.lm2#L6616):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512256_bytes()
+crypto.libsodium\crypto_auth_hmacsha512256_bytes()
 ```
 
 **Реализация C:** [auth_hmacsha512256.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-14)
@@ -2711,7 +2711,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512256_final ( crypto_auth_hmacsha512256_st
 **Форма вызова [`crypto_auth_hmacsha512256_final`](../crypto.lm2#L2688):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
+crypto.libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
 ```
 
 **Реализация C:** [auth_hmacsha512256.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-56)
@@ -2743,7 +2743,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512256_init ( crypto_auth_hmacsha512256_sta
 **Форма вызова [`crypto_auth_hmacsha512256_init`](../crypto.lm2#L2659):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512256_init(input_state input_key input_keylen)
+crypto.libsodium\crypto_auth_hmacsha512256_init(input_state input_key input_keylen)
 ```
 
 **Реализация C:** [auth_hmacsha512256.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-39)
@@ -2771,7 +2771,7 @@ SODIUM_EXPORT size_t crypto_auth_hmacsha512256_keybytes ( void )
 **Форма вызова [`crypto_auth_hmacsha512256_keybytes`](../crypto.lm2#L6621):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512256_keybytes()
+crypto.libsodium\crypto_auth_hmacsha512256_keybytes()
 ```
 
 **Реализация C:** [auth_hmacsha512256.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-20)
@@ -2799,7 +2799,7 @@ SODIUM_EXPORT void crypto_auth_hmacsha512256_keygen ( unsigned char k [ crypto_a
 **Форма вызова [`crypto_auth_hmacsha512256_keygen`](../crypto.lm2#L8454):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512256_keygen(input_k)
+crypto.libsodium\crypto_auth_hmacsha512256_keygen(input_k)
 ```
 
 **Реализация C:** [auth_hmacsha512256.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-32)
@@ -2827,7 +2827,7 @@ SODIUM_EXPORT size_t crypto_auth_hmacsha512256_statebytes ( void )
 **Форма вызова [`crypto_auth_hmacsha512256_statebytes`](../crypto.lm2#L6626):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512256_statebytes()
+crypto.libsodium\crypto_auth_hmacsha512256_statebytes()
 ```
 
 **Реализация C:** [auth_hmacsha512256.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-26)
@@ -2859,7 +2859,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512256_update ( crypto_auth_hmacsha512256_s
 **Форма вызова [`crypto_auth_hmacsha512256_update`](../crypto.lm2#L2674):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [auth_hmacsha512256.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-47)
@@ -2892,7 +2892,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512256_verify ( const unsigned char * h , c
 **Форма вызова [`crypto_auth_hmacsha512256_verify`](../crypto.lm2#L2459):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512256_verify(input_h input_in input_inlen input_k)
+crypto.libsodium\crypto_auth_hmacsha512256_verify(input_h input_in input_inlen input_k)
 ```
 
 **Реализация C:** [auth_hmacsha512256.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-83)
@@ -2920,7 +2920,7 @@ SODIUM_EXPORT size_t crypto_auth_hmacsha512_bytes ( void )
 **Форма вызова [`crypto_auth_hmacsha512_bytes`](../crypto.lm2#L6631):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512_bytes()
+crypto.libsodium\crypto_auth_hmacsha512_bytes()
 ```
 
 **Реализация C:** [auth_hmacsha512.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-14)
@@ -2951,7 +2951,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512_final ( crypto_auth_hmacsha512_state * 
 **Форма вызова [`crypto_auth_hmacsha512_final`](../crypto.lm2#L2731):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512_final(input_state input_out)
+crypto.libsodium\crypto_auth_hmacsha512_final(input_state input_out)
 ```
 
 **Реализация C:** [auth_hmacsha512.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-86)
@@ -2983,7 +2983,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512_init ( crypto_auth_hmacsha512_state * s
 **Форма вызова [`crypto_auth_hmacsha512_init`](../crypto.lm2#L2703):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512_init(input_state input_key input_keylen)
+crypto.libsodium\crypto_auth_hmacsha512_init(input_state input_key input_keylen)
 ```
 
 **Реализация C:** [auth_hmacsha512.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-38)
@@ -3011,7 +3011,7 @@ SODIUM_EXPORT size_t crypto_auth_hmacsha512_keybytes ( void )
 **Форма вызова [`crypto_auth_hmacsha512_keybytes`](../crypto.lm2#L6636):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512_keybytes()
+crypto.libsodium\crypto_auth_hmacsha512_keybytes()
 ```
 
 **Реализация C:** [auth_hmacsha512.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-20)
@@ -3039,7 +3039,7 @@ SODIUM_EXPORT void crypto_auth_hmacsha512_keygen ( unsigned char k [ crypto_auth
 **Форма вызова [`crypto_auth_hmacsha512_keygen`](../crypto.lm2#L8464):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512_keygen(input_k)
+crypto.libsodium\crypto_auth_hmacsha512_keygen(input_k)
 ```
 
 **Реализация C:** [auth_hmacsha512.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-32)
@@ -3067,7 +3067,7 @@ SODIUM_EXPORT size_t crypto_auth_hmacsha512_statebytes ( void )
 **Форма вызова [`crypto_auth_hmacsha512_statebytes`](../crypto.lm2#L6641):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512_statebytes()
+crypto.libsodium\crypto_auth_hmacsha512_statebytes()
 ```
 
 **Реализация C:** [auth_hmacsha512.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-26)
@@ -3099,7 +3099,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512_update ( crypto_auth_hmacsha512_state *
 **Форма вызова [`crypto_auth_hmacsha512_update`](../crypto.lm2#L2718):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [auth_hmacsha512.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-77)
@@ -3132,7 +3132,7 @@ SODIUM_EXPORT int crypto_auth_hmacsha512_verify ( const unsigned char * h , cons
 **Форма вызова [`crypto_auth_hmacsha512_verify`](../crypto.lm2#L2469):**
 
 ```lm2
-crypto\libsodium\crypto_auth_hmacsha512_verify(input_h input_in input_inlen input_k)
+crypto.libsodium\crypto_auth_hmacsha512_verify(input_h input_in input_inlen input_k)
 ```
 
 **Реализация C:** [auth_hmacsha512.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-114)
@@ -3160,7 +3160,7 @@ SODIUM_EXPORT size_t crypto_auth_keybytes ( void )
 **Форма вызова [`crypto_auth_keybytes`](../crypto.lm2#L6646):**
 
 ```lm2
-crypto\libsodium\crypto_auth_keybytes()
+crypto.libsodium\crypto_auth_keybytes()
 ```
 
 **Реализация C:** [crypto_auth.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-12)
@@ -3188,7 +3188,7 @@ SODIUM_EXPORT void crypto_auth_keygen ( unsigned char k [ crypto_auth_KEYBYTES ]
 **Форма вызова [`crypto_auth_keygen`](../crypto.lm2#L8434):**
 
 ```lm2
-crypto\libsodium\crypto_auth_keygen(input_k)
+crypto.libsodium\crypto_auth_keygen(input_k)
 ```
 
 **Реализация C:** [crypto_auth.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-38)
@@ -3216,7 +3216,7 @@ SODIUM_EXPORT const char * crypto_auth_primitive ( void )
 **Форма вызова [`crypto_auth_primitive`](../crypto.lm2#L6308):**
 
 ```lm2
-crypto\libsodium\crypto_auth_primitive()
+crypto.libsodium\crypto_auth_primitive()
 ```
 
 **Реализация C:** [crypto_auth.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-18)
@@ -3249,7 +3249,7 @@ SODIUM_EXPORT int crypto_auth_verify ( const unsigned char * h , const unsigned 
 **Форма вызова [`crypto_auth_verify`](../crypto.lm2#L2478):**
 
 ```lm2
-crypto\libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
+crypto.libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
 ```
 
 **Реализация C:** [crypto_auth.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-31)
@@ -3284,7 +3284,7 @@ SODIUM_EXPORT int crypto_box ( unsigned char * c , const unsigned char * m , uns
 **Форма вызова [`crypto_box`](../crypto.lm2#L4177):**
 
 ```lm2
-crypto\libsodium\crypto_box(input_c input_m input_mlen input_n input_pk input_sk)
+crypto.libsodium\crypto_box(input_c input_m input_mlen input_n input_pk input_sk)
 ```
 
 **Реализация C:** [crypto_box.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-101)
@@ -3318,7 +3318,7 @@ SODIUM_EXPORT int crypto_box_afternm ( unsigned char * c , const unsigned char *
 **Форма вызова [`crypto_box_afternm`](../crypto.lm2#L4296):**
 
 ```lm2
-crypto\libsodium\crypto_box_afternm(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_box_afternm(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [crypto_box.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-85)
@@ -3350,7 +3350,7 @@ SODIUM_EXPORT int crypto_box_beforenm ( unsigned char * k , const unsigned char 
 **Форма вызова [`crypto_box_beforenm`](../crypto.lm2#L3704):**
 
 ```lm2
-crypto\libsodium\crypto_box_beforenm(input_k input_pk input_sk)
+crypto.libsodium\crypto_box_beforenm(input_k input_pk input_sk)
 ```
 
 **Реализация C:** [crypto_box.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-78)
@@ -3380,7 +3380,7 @@ SODIUM_EXPORT size_t crypto_box_beforenmbytes ( void )
 **Форма вызова [`crypto_box_beforenmbytes`](../crypto.lm2#L6652):**
 
 ```lm2
-crypto\libsodium\crypto_box_beforenmbytes()
+crypto.libsodium\crypto_box_beforenmbytes()
 ```
 
 **Реализация C:** [crypto_box.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-23)
@@ -3408,7 +3408,7 @@ SODIUM_EXPORT size_t crypto_box_boxzerobytes ( void )
 **Форма вызова [`crypto_box_boxzerobytes`](../crypto.lm2#L6657):**
 
 ```lm2
-crypto\libsodium\crypto_box_boxzerobytes()
+crypto.libsodium\crypto_box_boxzerobytes()
 ```
 
 **Реализация C:** [crypto_box.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-41)
@@ -3442,7 +3442,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_beforenm ( unsigned cha
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_beforenm`](../crypto.lm2#L3715):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(input_k input_pk input_sk)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(input_k input_pk input_sk)
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-41)
@@ -3470,7 +3470,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_beforenmbytes ( void
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../crypto.lm2#L6662):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenmbytes()
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_beforenmbytes()
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-186)
@@ -3506,7 +3506,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_detached ( unsigned cha
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_detached`](../crypto.lm2#L4752):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-66)
@@ -3541,7 +3541,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_detached_afternm ( unsi
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_detached_afternm`](../crypto.lm2#L4811):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-58)
@@ -3576,7 +3576,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_easy ( unsigned char * 
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_easy`](../crypto.lm2#L4190):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy(input_c input_m input_mlen input_n input_pk input_sk)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_easy(input_c input_m input_mlen input_n input_pk input_sk)
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-101)
@@ -3610,7 +3610,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_easy_afternm ( unsigned
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_easy_afternm`](../crypto.lm2#L4307):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-87)
@@ -3641,7 +3641,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_keypair ( unsigned char
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_keypair`](../crypto.lm2#L8287):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_keypair(input_pk input_sk)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_keypair(input_pk input_sk)
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-32)
@@ -3669,7 +3669,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_macbytes ( void )
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_macbytes`](../crypto.lm2#L6667):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_macbytes()
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_macbytes()
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-198)
@@ -3697,7 +3697,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_messagebytes_max ( v
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../crypto.lm2#L6672):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_messagebytes_max()
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_messagebytes_max()
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-204)
@@ -3725,7 +3725,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_noncebytes ( void )
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_noncebytes`](../crypto.lm2#L6677):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_noncebytes()
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_noncebytes()
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-192)
@@ -3761,7 +3761,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_detached ( unsigne
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_open_detached`](../crypto.lm2#L3988):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-123)
@@ -3796,7 +3796,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_detached_afternm (
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../crypto.lm2#L3930):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-114)
@@ -3831,7 +3831,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_easy ( unsigned ch
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_open_easy`](../crypto.lm2#L4237):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_pk input_sk)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_pk input_sk)
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-155)
@@ -3865,7 +3865,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_easy_afternm ( uns
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../crypto.lm2#L4476):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(input_m input_c input_clen input_n input_k)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(input_m input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-142)
@@ -3893,7 +3893,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_publickeybytes ( voi
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_publickeybytes`](../crypto.lm2#L6682):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_publickeybytes()
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_publickeybytes()
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-174)
@@ -3926,7 +3926,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_seal ( unsigned char * 
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_seal`](../crypto.lm2#L4059):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal(input_c input_m input_mlen input_pk)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_seal(input_c input_m input_mlen input_pk)
 ```
 
 **Реализация C:** [box_seal_curve25519xchacha20poly1305.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_seal_curve25519xchacha20poly1305.c&lang=ru#line-30)
@@ -3960,7 +3960,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_seal_open ( unsigned ch
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_seal_open`](../crypto.lm2#L4570):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(input_m input_c input_clen input_pk input_sk)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(input_m input_c input_clen input_pk input_sk)
 ```
 
 **Реализация C:** [box_seal_curve25519xchacha20poly1305.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_seal_curve25519xchacha20poly1305.c&lang=ru#line-56)
@@ -3988,7 +3988,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_sealbytes ( void )
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_sealbytes`](../crypto.lm2#L6687):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_sealbytes()
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_sealbytes()
 ```
 
 **Реализация C:** [box_seal_curve25519xchacha20poly1305.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_seal_curve25519xchacha20poly1305.c&lang=ru#line-78)
@@ -4016,7 +4016,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_secretkeybytes ( voi
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../crypto.lm2#L6692):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_secretkeybytes()
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_secretkeybytes()
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-180)
@@ -4048,7 +4048,7 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_seed_keypair ( unsigned
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_seed_keypair`](../crypto.lm2#L4688):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(input_pk input_sk input_seed)
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(input_pk input_sk input_seed)
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-18)
@@ -4076,7 +4076,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_seedbytes ( void )
 **Форма вызова [`crypto_box_curve25519xchacha20poly1305_seedbytes`](../crypto.lm2#L6697):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seedbytes()
+crypto.libsodium\crypto_box_curve25519xchacha20poly1305_seedbytes()
 ```
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-168)
@@ -4111,7 +4111,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305 ( unsigned char * c , co
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305`](../crypto.lm2#L4204):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305(input_c input_m input_mlen input_n input_pk input_sk)
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305(input_c input_m input_mlen input_n input_pk input_sk)
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-72)
@@ -4145,7 +4145,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_afternm ( unsigned char 
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_afternm`](../crypto.lm2#L4319):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-52)
@@ -4177,7 +4177,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_beforenm ( unsigned char
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_beforenm`](../crypto.lm2#L3725):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(input_k input_pk input_sk)
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(input_k input_pk input_sk)
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-35)
@@ -4205,7 +4205,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_beforenmbytes ( void 
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../crypto.lm2#L6702):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-126)
@@ -4235,7 +4235,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_boxzerobytes ( void )
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../crypto.lm2#L6708):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
 ```
 
 <a id="worked-capi_d6adce4a84795977"></a>
@@ -4244,7 +4244,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
 Сравним результат `crypto_box_curve25519xsalsa20poly1305_boxzerobytes` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
+measured :size_t crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
 atLeast16 :int (measured >= 16)
 ```
 
@@ -4278,7 +4278,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_keypair ( unsigned char 
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_keypair`](../crypto.lm2#L8295):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(input_pk input_sk)
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(input_pk input_sk)
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-26)
@@ -4306,7 +4306,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_macbytes ( void )
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_macbytes`](../crypto.lm2#L6713):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_macbytes()
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_macbytes()
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-150)
@@ -4334,7 +4334,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_messagebytes_max ( vo
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../crypto.lm2#L6718):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_messagebytes_max()
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_messagebytes_max()
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-156)
@@ -4362,7 +4362,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_noncebytes ( void )
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_noncebytes`](../crypto.lm2#L6723):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_noncebytes()
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_noncebytes()
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-132)
@@ -4397,7 +4397,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_open ( unsigned char * m
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_open`](../crypto.lm2#L4251):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open(input_m input_c input_clen input_n input_pk input_sk)
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_open(input_m input_c input_clen input_n input_pk input_sk)
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-91)
@@ -4431,7 +4431,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_open_afternm ( unsigned 
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_open_afternm`](../crypto.lm2#L4488):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(input_m input_c input_clen input_n input_k)
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(input_m input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-62)
@@ -4459,7 +4459,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_publickeybytes ( void
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../crypto.lm2#L6728):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_publickeybytes()
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_publickeybytes()
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-114)
@@ -4487,7 +4487,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_secretkeybytes ( void
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../crypto.lm2#L6733):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_secretkeybytes()
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_secretkeybytes()
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-120)
@@ -4519,7 +4519,7 @@ SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_seed_keypair ( unsigned 
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../crypto.lm2#L4698):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(input_pk input_sk input_seed)
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(input_pk input_sk input_seed)
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-12)
@@ -4547,7 +4547,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_seedbytes ( void )
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_seedbytes`](../crypto.lm2#L6738):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seedbytes()
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_seedbytes()
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-108)
@@ -4575,7 +4575,7 @@ SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_zerobytes ( void )
 **Форма вызова [`crypto_box_curve25519xsalsa20poly1305_zerobytes`](../crypto.lm2#L6743):**
 
 ```lm2
-crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_zerobytes()
+crypto.libsodium\crypto_box_curve25519xsalsa20poly1305_zerobytes()
 ```
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-138)
@@ -4611,7 +4611,7 @@ SODIUM_EXPORT int crypto_box_detached ( unsigned char * c , unsigned char * mac 
 **Форма вызова [`crypto_box_detached`](../crypto.lm2#L4766):**
 
 ```lm2
-crypto\libsodium\crypto_box_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
+crypto.libsodium\crypto_box_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
 ```
 
 **Реализация C:** [crypto_box_easy.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-21)
@@ -4646,7 +4646,7 @@ SODIUM_EXPORT int crypto_box_detached_afternm ( unsigned char * c , unsigned cha
 **Форма вызова [`crypto_box_detached_afternm`](../crypto.lm2#L4823):**
 
 ```lm2
-crypto\libsodium\crypto_box_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_box_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [crypto_box_easy.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-13)
@@ -4681,7 +4681,7 @@ SODIUM_EXPORT int crypto_box_easy ( unsigned char * c , const unsigned char * m 
 **Форма вызова [`crypto_box_easy`](../crypto.lm2#L4216):**
 
 ```lm2
-crypto\libsodium\crypto_box_easy(input_c input_m input_mlen input_n input_pk input_sk)
+crypto.libsodium\crypto_box_easy(input_c input_m input_mlen input_n input_pk input_sk)
 ```
 
 **Реализация C:** [crypto_box_easy.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-52)
@@ -4715,7 +4715,7 @@ SODIUM_EXPORT int crypto_box_easy_afternm ( unsigned char * c , const unsigned c
 **Форма вызова [`crypto_box_easy_afternm`](../crypto.lm2#L4329):**
 
 ```lm2
-crypto\libsodium\crypto_box_easy_afternm(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_box_easy_afternm(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [crypto_box_easy.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-40)
@@ -4746,7 +4746,7 @@ SODIUM_EXPORT int crypto_box_keypair ( unsigned char * pk , unsigned char * sk )
 **Форма вызова [`crypto_box_keypair`](../crypto.lm2#L8303):**
 
 ```lm2
-crypto\libsodium\crypto_box_keypair(input_pk input_sk)
+crypto.libsodium\crypto_box_keypair(input_pk input_sk)
 ```
 
 **Реализация C:** [crypto_box.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-72)
@@ -4774,7 +4774,7 @@ SODIUM_EXPORT size_t crypto_box_macbytes ( void )
 **Форма вызова [`crypto_box_macbytes`](../crypto.lm2#L6748):**
 
 ```lm2
-crypto\libsodium\crypto_box_macbytes()
+crypto.libsodium\crypto_box_macbytes()
 ```
 
 **Реализация C:** [crypto_box.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-47)
@@ -4802,7 +4802,7 @@ SODIUM_EXPORT size_t crypto_box_messagebytes_max ( void )
 **Форма вызова [`crypto_box_messagebytes_max`](../crypto.lm2#L6753):**
 
 ```lm2
-crypto\libsodium\crypto_box_messagebytes_max()
+crypto.libsodium\crypto_box_messagebytes_max()
 ```
 
 **Реализация C:** [crypto_box.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-53)
@@ -4830,7 +4830,7 @@ SODIUM_EXPORT size_t crypto_box_noncebytes ( void )
 **Форма вызова [`crypto_box_noncebytes`](../crypto.lm2#L6758):**
 
 ```lm2
-crypto\libsodium\crypto_box_noncebytes()
+crypto.libsodium\crypto_box_noncebytes()
 ```
 
 **Реализация C:** [crypto_box.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-29)
@@ -4865,7 +4865,7 @@ SODIUM_EXPORT int crypto_box_open ( unsigned char * m , const unsigned char * c 
 **Форма вызова [`crypto_box_open`](../crypto.lm2#L4264):**
 
 ```lm2
-crypto\libsodium\crypto_box_open(input_m input_c input_clen input_n input_pk input_sk)
+crypto.libsodium\crypto_box_open(input_m input_c input_clen input_n input_pk input_sk)
 ```
 
 **Реализация C:** [crypto_box.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-109)
@@ -4899,7 +4899,7 @@ SODIUM_EXPORT int crypto_box_open_afternm ( unsigned char * m , const unsigned c
 **Форма вызова [`crypto_box_open_afternm`](../crypto.lm2#L4499):**
 
 ```lm2
-crypto\libsodium\crypto_box_open_afternm(input_m input_c input_clen input_n input_k)
+crypto.libsodium\crypto_box_open_afternm(input_m input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [crypto_box.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-93)
@@ -4935,7 +4935,7 @@ SODIUM_EXPORT int crypto_box_open_detached ( unsigned char * m , const unsigned 
 **Форма вызова [`crypto_box_open_detached`](../crypto.lm2#L4001):**
 
 ```lm2
-crypto\libsodium\crypto_box_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
+crypto.libsodium\crypto_box_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
 ```
 
 **Реализация C:** [crypto_box_easy.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-74)
@@ -4970,7 +4970,7 @@ SODIUM_EXPORT int crypto_box_open_detached_afternm ( unsigned char * m , const u
 **Форма вызова [`crypto_box_open_detached_afternm`](../crypto.lm2#L3941):**
 
 ```lm2
-crypto\libsodium\crypto_box_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
+crypto.libsodium\crypto_box_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
 ```
 
 **Реализация C:** [crypto_box_easy.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-64)
@@ -5005,7 +5005,7 @@ SODIUM_EXPORT int crypto_box_open_easy ( unsigned char * m , const unsigned char
 **Форма вызова [`crypto_box_open_easy`](../crypto.lm2#L4277):**
 
 ```lm2
-crypto\libsodium\crypto_box_open_easy(input_m input_c input_clen input_n input_pk input_sk)
+crypto.libsodium\crypto_box_open_easy(input_m input_c input_clen input_n input_pk input_sk)
 ```
 
 **Реализация C:** [crypto_box_easy.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-105)
@@ -5039,7 +5039,7 @@ SODIUM_EXPORT int crypto_box_open_easy_afternm ( unsigned char * m , const unsig
 **Форма вызова [`crypto_box_open_easy_afternm`](../crypto.lm2#L4510):**
 
 ```lm2
-crypto\libsodium\crypto_box_open_easy_afternm(input_m input_c input_clen input_n input_k)
+crypto.libsodium\crypto_box_open_easy_afternm(input_m input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [crypto_box_easy.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-92)
@@ -5067,7 +5067,7 @@ SODIUM_EXPORT const char * crypto_box_primitive ( void )
 **Форма вызова [`crypto_box_primitive`](../crypto.lm2#L6313):**
 
 ```lm2
-crypto\libsodium\crypto_box_primitive()
+crypto.libsodium\crypto_box_primitive()
 ```
 
 **Реализация C:** [crypto_box.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-59)
@@ -5095,7 +5095,7 @@ SODIUM_EXPORT size_t crypto_box_publickeybytes ( void )
 **Форма вызова [`crypto_box_publickeybytes`](../crypto.lm2#L6763):**
 
 ```lm2
-crypto\libsodium\crypto_box_publickeybytes()
+crypto.libsodium\crypto_box_publickeybytes()
 ```
 
 **Реализация C:** [crypto_box.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-11)
@@ -5128,7 +5128,7 @@ SODIUM_EXPORT int crypto_box_seal ( unsigned char * c , const unsigned char * m 
 **Форма вызова [`crypto_box_seal`](../crypto.lm2#L4067):**
 
 ```lm2
-crypto\libsodium\crypto_box_seal(input_c input_m input_mlen input_pk)
+crypto.libsodium\crypto_box_seal(input_c input_m input_mlen input_pk)
 ```
 
 **Реализация C:** [crypto_box_seal.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_seal.c&lang=ru#line-25)
@@ -5162,7 +5162,7 @@ SODIUM_EXPORT int crypto_box_seal_open ( unsigned char * m , const unsigned char
 **Форма вызова [`crypto_box_seal_open`](../crypto.lm2#L4579):**
 
 ```lm2
-crypto\libsodium\crypto_box_seal_open(input_m input_c input_clen input_pk input_sk)
+crypto.libsodium\crypto_box_seal_open(input_m input_c input_clen input_pk input_sk)
 ```
 
 **Реализация C:** [crypto_box_seal.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_seal.c&lang=ru#line-49)
@@ -5192,7 +5192,7 @@ SODIUM_EXPORT size_t crypto_box_sealbytes ( void )
 **Форма вызова [`crypto_box_sealbytes`](../crypto.lm2#L6769):**
 
 ```lm2
-crypto\libsodium\crypto_box_sealbytes()
+crypto.libsodium\crypto_box_sealbytes()
 ```
 
 <a id="worked-capi_39d9f51ab3f8ce99"></a>
@@ -5201,7 +5201,7 @@ crypto\libsodium\crypto_box_sealbytes()
 Сравним результат `crypto_box_sealbytes` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t crypto\libsodium\crypto_box_sealbytes()
+measured :size_t crypto.libsodium\crypto_box_sealbytes()
 atLeast16 :int (measured >= 16)
 ```
 
@@ -5232,7 +5232,7 @@ SODIUM_EXPORT size_t crypto_box_secretkeybytes ( void )
 **Форма вызова [`crypto_box_secretkeybytes`](../crypto.lm2#L6774):**
 
 ```lm2
-crypto\libsodium\crypto_box_secretkeybytes()
+crypto.libsodium\crypto_box_secretkeybytes()
 ```
 
 **Реализация C:** [crypto_box.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-17)
@@ -5264,7 +5264,7 @@ SODIUM_EXPORT int crypto_box_seed_keypair ( unsigned char * pk , unsigned char *
 **Форма вызова [`crypto_box_seed_keypair`](../crypto.lm2#L4708):**
 
 ```lm2
-crypto\libsodium\crypto_box_seed_keypair(input_pk input_sk input_seed)
+crypto.libsodium\crypto_box_seed_keypair(input_pk input_sk input_seed)
 ```
 
 **Реализация C:** [crypto_box.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-65)
@@ -5292,7 +5292,7 @@ SODIUM_EXPORT size_t crypto_box_seedbytes ( void )
 **Форма вызова [`crypto_box_seedbytes`](../crypto.lm2#L6779):**
 
 ```lm2
-crypto\libsodium\crypto_box_seedbytes()
+crypto.libsodium\crypto_box_seedbytes()
 ```
 
 **Реализация C:** [crypto_box.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-5)
@@ -5322,7 +5322,7 @@ SODIUM_EXPORT size_t crypto_box_zerobytes ( void )
 **Форма вызова [`crypto_box_zerobytes`](../crypto.lm2#L6785):**
 
 ```lm2
-crypto\libsodium\crypto_box_zerobytes()
+crypto.libsodium\crypto_box_zerobytes()
 ```
 
 **Реализация C:** [crypto_box.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-35)
@@ -5354,7 +5354,7 @@ SODIUM_EXPORT int crypto_core_ed25519_add ( unsigned char * r , const unsigned c
 **Форма вызова [`crypto_core_ed25519_add`](../crypto.lm2#L3781):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_add(input_r input_p input_q)
+crypto.libsodium\crypto_core_ed25519_add(input_r input_p input_q)
 ```
 
 **Реализация C:** [core_ed25519.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-26)
@@ -5382,7 +5382,7 @@ SODIUM_EXPORT size_t crypto_core_ed25519_bytes ( void )
 **Форма вызова [`crypto_core_ed25519_bytes`](../crypto.lm2#L6790):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_bytes()
+crypto.libsodium\crypto_core_ed25519_bytes()
 ```
 
 **Реализация C:** [core_ed25519.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-200)
@@ -5415,7 +5415,7 @@ SODIUM_EXPORT int crypto_core_ed25519_from_hash ( unsigned char * p , const unsi
 **Форма вызова [`crypto_core_ed25519_from_hash`](../crypto.lm2#L3557):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_from_hash(input_p input_h)
+crypto.libsodium\crypto_core_ed25519_from_hash(input_p input_h)
 ```
 
 **Реализация C:** [core_ed25519.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-75)
@@ -5448,7 +5448,7 @@ SODIUM_EXPORT int crypto_core_ed25519_from_uniform ( unsigned char * p , const u
 **Форма вызова [`crypto_core_ed25519_from_uniform`](../crypto.lm2#L3581):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
+crypto.libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
 ```
 
 **Реализация C:** [core_ed25519.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-66)
@@ -5476,7 +5476,7 @@ SODIUM_EXPORT size_t crypto_core_ed25519_hashbytes ( void )
 **Форма вызова [`crypto_core_ed25519_hashbytes`](../crypto.lm2#L6795):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_hashbytes()
+crypto.libsodium\crypto_core_ed25519_hashbytes()
 ```
 
 **Реализация C:** [core_ed25519.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-218)
@@ -5506,7 +5506,7 @@ SODIUM_EXPORT int crypto_core_ed25519_is_valid_point ( const unsigned char * p )
 **Форма вызова [`crypto_core_ed25519_is_valid_point`](../crypto.lm2#L2167):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_is_valid_point(input_p)
+crypto.libsodium\crypto_core_ed25519_is_valid_point(input_p)
 ```
 
 <a id="worked-capi_28b967732bb4b42f"></a>
@@ -5515,7 +5515,7 @@ crypto\libsodium\crypto_core_ed25519_is_valid_point(input_p)
 Сохраним ответ `crypto_core_ed25519_is_valid_point` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := crypto\libsodium\crypto_core_ed25519_is_valid_point(p)
+int: matches := 0, flag := crypto.libsodium\crypto_core_ed25519_is_valid_point(p)
 if: flag
     matches += 1
 ```
@@ -5547,7 +5547,7 @@ SODIUM_EXPORT size_t crypto_core_ed25519_nonreducedscalarbytes ( void )
 **Форма вызова [`crypto_core_ed25519_nonreducedscalarbytes`](../crypto.lm2#L6800):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
+crypto.libsodium\crypto_core_ed25519_nonreducedscalarbytes()
 ```
 
 **Реализация C:** [core_ed25519.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-206)
@@ -5577,7 +5577,7 @@ SODIUM_EXPORT void crypto_core_ed25519_random ( unsigned char * p ) __attribute_
 **Форма вызова [`crypto_core_ed25519_random`](../crypto.lm2#L8270):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_random(input_p)
+crypto.libsodium\crypto_core_ed25519_random(input_p)
 ```
 
 **Реализация C:** [core_ed25519.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-84)
@@ -5607,7 +5607,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_add ( unsigned char * z , const un
 **Форма вызова [`crypto_core_ed25519_scalar_add`](../crypto.lm2#L3826):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
+crypto.libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
 ```
 
 **Реализация C:** [core_ed25519.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-156)
@@ -5636,7 +5636,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_complement ( unsigned char * comp 
 **Форма вызова [`crypto_core_ed25519_scalar_complement`](../crypto.lm2#L3501):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
+crypto.libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
 ```
 
 **Реализация C:** [core_ed25519.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-136)
@@ -5667,7 +5667,7 @@ SODIUM_EXPORT int crypto_core_ed25519_scalar_invert ( unsigned char * recip , co
 **Форма вызова [`crypto_core_ed25519_scalar_invert`](../crypto.lm2#L3633):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
+crypto.libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
 ```
 
 **Реализация C:** [core_ed25519.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-103)
@@ -5697,7 +5697,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_mul ( unsigned char * z , const un
 **Форма вызова [`crypto_core_ed25519_scalar_mul`](../crypto.lm2#L3833):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
+crypto.libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
 ```
 
 **Реализация C:** [core_ed25519.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-181)
@@ -5726,7 +5726,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_negate ( unsigned char * neg , con
 **Форма вызова [`crypto_core_ed25519_scalar_negate`](../crypto.lm2#L3539):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
+crypto.libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
 ```
 
 **Реализация C:** [core_ed25519.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-118)
@@ -5754,7 +5754,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_random ( unsigned char * r ) __att
 **Форма вызова [`crypto_core_ed25519_scalar_random`](../crypto.lm2#L8336):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_scalar_random(input_r)
+crypto.libsodium\crypto_core_ed25519_scalar_random(input_r)
 ```
 
 **Реализация C:** [core_ed25519.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-93)
@@ -5785,7 +5785,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_reduce ( unsigned char * r , const
 **Форма вызова [`crypto_core_ed25519_scalar_reduce`](../crypto.lm2#L3650):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
+crypto.libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
 ```
 
 **Реализация C:** [core_ed25519.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-188)
@@ -5815,7 +5815,7 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_sub ( unsigned char * z , const un
 **Форма вызова [`crypto_core_ed25519_scalar_sub`](../crypto.lm2#L3840):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
+crypto.libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
 ```
 
 **Реализация C:** [core_ed25519.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-171)
@@ -5843,7 +5843,7 @@ SODIUM_EXPORT size_t crypto_core_ed25519_scalarbytes ( void )
 **Форма вызова [`crypto_core_ed25519_scalarbytes`](../crypto.lm2#L6805):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_scalarbytes()
+crypto.libsodium\crypto_core_ed25519_scalarbytes()
 ```
 
 **Реализация C:** [core_ed25519.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-224)
@@ -5875,7 +5875,7 @@ SODIUM_EXPORT int crypto_core_ed25519_sub ( unsigned char * r , const unsigned c
 **Форма вызова [`crypto_core_ed25519_sub`](../crypto.lm2#L3788):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
+crypto.libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
 ```
 
 **Реализация C:** [core_ed25519.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-46)
@@ -5903,7 +5903,7 @@ SODIUM_EXPORT size_t crypto_core_ed25519_uniformbytes ( void )
 **Форма вызова [`crypto_core_ed25519_uniformbytes`](../crypto.lm2#L6810):**
 
 ```lm2
-crypto\libsodium\crypto_core_ed25519_uniformbytes()
+crypto.libsodium\crypto_core_ed25519_uniformbytes()
 ```
 
 **Реализация C:** [core_ed25519.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-212)
@@ -5936,7 +5936,7 @@ SODIUM_EXPORT int crypto_core_hchacha20 ( unsigned char * out , const unsigned c
 **Форма вызова [`crypto_core_hchacha20`](../crypto.lm2#L3875):**
 
 ```lm2
-crypto\libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
+crypto.libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
 ```
 
 **Реализация C:** [core_hchacha20.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-17)
@@ -5964,7 +5964,7 @@ SODIUM_EXPORT size_t crypto_core_hchacha20_constbytes ( void )
 **Форма вызова [`crypto_core_hchacha20_constbytes`](../crypto.lm2#L6815):**
 
 ```lm2
-crypto\libsodium\crypto_core_hchacha20_constbytes()
+crypto.libsodium\crypto_core_hchacha20_constbytes()
 ```
 
 **Реализация C:** [core_hchacha20.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-90)
@@ -5992,7 +5992,7 @@ SODIUM_EXPORT size_t crypto_core_hchacha20_inputbytes ( void )
 **Форма вызова [`crypto_core_hchacha20_inputbytes`](../crypto.lm2#L6820):**
 
 ```lm2
-crypto\libsodium\crypto_core_hchacha20_inputbytes()
+crypto.libsodium\crypto_core_hchacha20_inputbytes()
 ```
 
 **Реализация C:** [core_hchacha20.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-78)
@@ -6020,7 +6020,7 @@ SODIUM_EXPORT size_t crypto_core_hchacha20_keybytes ( void )
 **Форма вызова [`crypto_core_hchacha20_keybytes`](../crypto.lm2#L6825):**
 
 ```lm2
-crypto\libsodium\crypto_core_hchacha20_keybytes()
+crypto.libsodium\crypto_core_hchacha20_keybytes()
 ```
 
 **Реализация C:** [core_hchacha20.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-84)
@@ -6048,7 +6048,7 @@ SODIUM_EXPORT size_t crypto_core_hchacha20_outputbytes ( void )
 **Форма вызова [`crypto_core_hchacha20_outputbytes`](../crypto.lm2#L6830):**
 
 ```lm2
-crypto\libsodium\crypto_core_hchacha20_outputbytes()
+crypto.libsodium\crypto_core_hchacha20_outputbytes()
 ```
 
 **Реализация C:** [core_hchacha20.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-72)
@@ -6083,7 +6083,7 @@ SODIUM_EXPORT int crypto_core_hsalsa20 ( unsigned char * out , const unsigned ch
 **Форма вызова [`crypto_core_hsalsa20`](../crypto.lm2#L3884):**
 
 ```lm2
-crypto\libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
+crypto.libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
 ```
 
 **Реализация C:** [core_hsalsa20_ref2.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fref2%2Fcore_hsalsa20_ref2.c&lang=ru#line-17)
@@ -6111,7 +6111,7 @@ SODIUM_EXPORT size_t crypto_core_hsalsa20_constbytes ( void )
 **Форма вызова [`crypto_core_hsalsa20_constbytes`](../crypto.lm2#L6835):**
 
 ```lm2
-crypto\libsodium\crypto_core_hsalsa20_constbytes()
+crypto.libsodium\crypto_core_hsalsa20_constbytes()
 ```
 
 **Реализация C:** [core_hsalsa20.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=ru#line-19)
@@ -6139,7 +6139,7 @@ SODIUM_EXPORT size_t crypto_core_hsalsa20_inputbytes ( void )
 **Форма вызова [`crypto_core_hsalsa20_inputbytes`](../crypto.lm2#L6840):**
 
 ```lm2
-crypto\libsodium\crypto_core_hsalsa20_inputbytes()
+crypto.libsodium\crypto_core_hsalsa20_inputbytes()
 ```
 
 **Реализация C:** [core_hsalsa20.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=ru#line-9)
@@ -6167,7 +6167,7 @@ SODIUM_EXPORT size_t crypto_core_hsalsa20_keybytes ( void )
 **Форма вызова [`crypto_core_hsalsa20_keybytes`](../crypto.lm2#L6845):**
 
 ```lm2
-crypto\libsodium\crypto_core_hsalsa20_keybytes()
+crypto.libsodium\crypto_core_hsalsa20_keybytes()
 ```
 
 **Реализация C:** [core_hsalsa20.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=ru#line-14)
@@ -6195,7 +6195,7 @@ SODIUM_EXPORT size_t crypto_core_hsalsa20_outputbytes ( void )
 **Форма вызова [`crypto_core_hsalsa20_outputbytes`](../crypto.lm2#L6850):**
 
 ```lm2
-crypto\libsodium\crypto_core_hsalsa20_outputbytes()
+crypto.libsodium\crypto_core_hsalsa20_outputbytes()
 ```
 
 **Реализация C:** [core_hsalsa20.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=ru#line-4)
@@ -6226,7 +6226,7 @@ SODIUM_EXPORT void crypto_core_keccak1600_extract_bytes ( const crypto_core_kecc
 **Форма вызова [`crypto_core_keccak1600_extract_bytes`](../crypto.lm2#L2588):**
 
 ```lm2
-crypto\libsodium\crypto_core_keccak1600_extract_bytes(input_state input_bytes input_offset input_length)
+crypto.libsodium\crypto_core_keccak1600_extract_bytes(input_state input_bytes input_offset input_length)
 ```
 
 **Реализация C:** [keccak1600.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=ru#line-40)
@@ -6254,7 +6254,7 @@ SODIUM_EXPORT void crypto_core_keccak1600_init ( crypto_core_keccak1600_state * 
 **Форма вызова [`crypto_core_keccak1600_init`](../crypto.lm2#L8138):**
 
 ```lm2
-crypto\libsodium\crypto_core_keccak1600_init(input_state)
+crypto.libsodium\crypto_core_keccak1600_init(input_state)
 ```
 
 **Реализация C:** [keccak1600.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=ru#line-26)
@@ -6282,7 +6282,7 @@ SODIUM_EXPORT void crypto_core_keccak1600_permute_12 ( crypto_core_keccak1600_st
 **Форма вызова [`crypto_core_keccak1600_permute_12`](../crypto.lm2#L8143):**
 
 ```lm2
-crypto\libsodium\crypto_core_keccak1600_permute_12(input_state)
+crypto.libsodium\crypto_core_keccak1600_permute_12(input_state)
 ```
 
 **Реализация C:** [keccak1600.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=ru#line-54)
@@ -6310,7 +6310,7 @@ SODIUM_EXPORT void crypto_core_keccak1600_permute_24 ( crypto_core_keccak1600_st
 **Форма вызова [`crypto_core_keccak1600_permute_24`](../crypto.lm2#L8148):**
 
 ```lm2
-crypto\libsodium\crypto_core_keccak1600_permute_24(input_state)
+crypto.libsodium\crypto_core_keccak1600_permute_24(input_state)
 ```
 
 **Реализация C:** [keccak1600.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=ru#line-48)
@@ -6338,7 +6338,7 @@ SODIUM_EXPORT size_t crypto_core_keccak1600_statebytes ( void )
 **Форма вызова [`crypto_core_keccak1600_statebytes`](../crypto.lm2#L6855):**
 
 ```lm2
-crypto\libsodium\crypto_core_keccak1600_statebytes()
+crypto.libsodium\crypto_core_keccak1600_statebytes()
 ```
 
 <a id="worked-capi_6146eb8bcf25c1c2"></a>
@@ -6348,7 +6348,7 @@ crypto\libsodium\crypto_core_keccak1600_statebytes()
 
 ```lm2
 size_t:
-    bytes := crypto\libsodium\crypto_core_keccak1600_statebytes()
+    bytes := crypto.libsodium\crypto_core_keccak1600_statebytes()
     hexDigits := bytes * 2
 ```
 
@@ -6382,7 +6382,7 @@ SODIUM_EXPORT void crypto_core_keccak1600_xor_bytes ( crypto_core_keccak1600_sta
 **Форма вызова [`crypto_core_keccak1600_xor_bytes`](../crypto.lm2#L2745):**
 
 ```lm2
-crypto\libsodium\crypto_core_keccak1600_xor_bytes(input_state input_bytes input_offset input_length)
+crypto.libsodium\crypto_core_keccak1600_xor_bytes(input_state input_bytes input_offset input_length)
 ```
 
 **Реализация C:** [keccak1600.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=ru#line-32)
@@ -6414,7 +6414,7 @@ SODIUM_EXPORT int crypto_core_ristretto255_add ( unsigned char * r , const unsig
 **Форма вызова [`crypto_core_ristretto255_add`](../crypto.lm2#L3795):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
+crypto.libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
 ```
 
 **Реализация C:** [core_ristretto255.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-23)
@@ -6442,7 +6442,7 @@ SODIUM_EXPORT size_t crypto_core_ristretto255_bytes ( void )
 **Форма вызова [`crypto_core_ristretto255_bytes`](../crypto.lm2#L6860):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_bytes()
+crypto.libsodium\crypto_core_ristretto255_bytes()
 ```
 
 **Реализация C:** [core_ristretto255.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-135)
@@ -6473,7 +6473,7 @@ SODIUM_EXPORT int crypto_core_ristretto255_from_hash ( unsigned char * p , const
 **Форма вызова [`crypto_core_ristretto255_from_hash`](../crypto.lm2#L3587):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
+crypto.libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
 ```
 
 **Реализация C:** [core_ristretto255.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-63)
@@ -6501,7 +6501,7 @@ SODIUM_EXPORT size_t crypto_core_ristretto255_hashbytes ( void )
 **Форма вызова [`crypto_core_ristretto255_hashbytes`](../crypto.lm2#L6865):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_hashbytes()
+crypto.libsodium\crypto_core_ristretto255_hashbytes()
 ```
 
 **Реализация C:** [core_ristretto255.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-147)
@@ -6531,7 +6531,7 @@ SODIUM_EXPORT int crypto_core_ristretto255_is_valid_point ( const unsigned char 
 **Форма вызова [`crypto_core_ristretto255_is_valid_point`](../crypto.lm2#L2172):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_is_valid_point(input_p)
+crypto.libsodium\crypto_core_ristretto255_is_valid_point(input_p)
 ```
 
 <a id="worked-capi_a1428480f3d53039"></a>
@@ -6540,7 +6540,7 @@ crypto\libsodium\crypto_core_ristretto255_is_valid_point(input_p)
 Сохраним ответ `crypto_core_ristretto255_is_valid_point` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := crypto\libsodium\crypto_core_ristretto255_is_valid_point(p)
+int: matches := 0, flag := crypto.libsodium\crypto_core_ristretto255_is_valid_point(p)
 if: flag
     matches += 1
 ```
@@ -6572,7 +6572,7 @@ SODIUM_EXPORT size_t crypto_core_ristretto255_nonreducedscalarbytes ( void )
 **Форма вызова [`crypto_core_ristretto255_nonreducedscalarbytes`](../crypto.lm2#L6870):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
+crypto.libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
 ```
 
 **Реализация C:** [core_ristretto255.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-141)
@@ -6600,7 +6600,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_random ( unsigned char * p ) __attri
 **Форма вызова [`crypto_core_ristretto255_random`](../crypto.lm2#L8275):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_random(input_p)
+crypto.libsodium\crypto_core_ristretto255_random(input_p)
 ```
 
 **Реализация C:** [core_ristretto255.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-71)
@@ -6630,7 +6630,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_add ( unsigned char * z , con
 **Форма вызова [`crypto_core_ristretto255_scalar_add`](../crypto.lm2#L3847):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
+crypto.libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
 ```
 
 **Реализация C:** [core_ristretto255.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-107)
@@ -6659,7 +6659,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_complement ( unsigned char * 
 **Форма вызова [`crypto_core_ristretto255_scalar_complement`](../crypto.lm2#L3507):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
+crypto.libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
 ```
 
 **Реализация C:** [core_ristretto255.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-100)
@@ -6690,7 +6690,7 @@ SODIUM_EXPORT int crypto_core_ristretto255_scalar_invert ( unsigned char * recip
 **Форма вызова [`crypto_core_ristretto255_scalar_invert`](../crypto.lm2#L3639):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
+crypto.libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
 ```
 
 **Реализация C:** [core_ristretto255.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-86)
@@ -6720,7 +6720,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_mul ( unsigned char * z , con
 **Форма вызова [`crypto_core_ristretto255_scalar_mul`](../crypto.lm2#L3854):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
+crypto.libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
 ```
 
 **Реализация C:** [core_ristretto255.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-121)
@@ -6749,7 +6749,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_negate ( unsigned char * neg 
 **Форма вызова [`crypto_core_ristretto255_scalar_negate`](../crypto.lm2#L3545):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
+crypto.libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
 ```
 
 **Реализация C:** [core_ristretto255.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-93)
@@ -6777,7 +6777,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_random ( unsigned char * r ) 
 **Форма вызова [`crypto_core_ristretto255_scalar_random`](../crypto.lm2#L8341):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
+crypto.libsodium\crypto_core_ristretto255_scalar_random(input_r)
 ```
 
 **Реализация C:** [core_ristretto255.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-80)
@@ -6808,7 +6808,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_reduce ( unsigned char * r , 
 **Форма вызова [`crypto_core_ristretto255_scalar_reduce`](../crypto.lm2#L3657):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
+crypto.libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
 ```
 
 **Реализация C:** [core_ristretto255.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-128)
@@ -6838,7 +6838,7 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_sub ( unsigned char * z , con
 **Форма вызова [`crypto_core_ristretto255_scalar_sub`](../crypto.lm2#L3861):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
+crypto.libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
 ```
 
 **Реализация C:** [core_ristretto255.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-114)
@@ -6866,7 +6866,7 @@ SODIUM_EXPORT size_t crypto_core_ristretto255_scalarbytes ( void )
 **Форма вызова [`crypto_core_ristretto255_scalarbytes`](../crypto.lm2#L6875):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_scalarbytes()
+crypto.libsodium\crypto_core_ristretto255_scalarbytes()
 ```
 
 **Реализация C:** [core_ristretto255.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-153)
@@ -6898,7 +6898,7 @@ SODIUM_EXPORT int crypto_core_ristretto255_sub ( unsigned char * r , const unsig
 **Форма вызова [`crypto_core_ristretto255_sub`](../crypto.lm2#L3802):**
 
 ```lm2
-crypto\libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
+crypto.libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
 ```
 
 **Реализация C:** [core_ristretto255.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-43)
@@ -6931,7 +6931,7 @@ SODIUM_EXPORT int crypto_core_salsa20 ( unsigned char * out , const unsigned cha
 **Форма вызова [`crypto_core_salsa20`](../crypto.lm2#L3892):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
+crypto.libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
 ```
 
 **Реализация C:** [core_salsa_ref.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-98)
@@ -6966,7 +6966,7 @@ SODIUM_EXPORT int crypto_core_salsa2012 ( unsigned char * out , const unsigned c
 **Форма вызова [`crypto_core_salsa2012`](../crypto.lm2#L3901):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
+crypto.libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
 ```
 
 **Реализация C:** [core_salsa_ref.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-132)
@@ -6994,7 +6994,7 @@ SODIUM_EXPORT size_t crypto_core_salsa2012_constbytes ( void )
 **Форма вызова [`crypto_core_salsa2012_constbytes`](../crypto.lm2#L6880):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa2012_constbytes()
+crypto.libsodium\crypto_core_salsa2012_constbytes()
 ```
 
 **Реализация C:** [core_salsa_ref.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-158)
@@ -7022,7 +7022,7 @@ SODIUM_EXPORT size_t crypto_core_salsa2012_inputbytes ( void )
 **Форма вызова [`crypto_core_salsa2012_inputbytes`](../crypto.lm2#L6885):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa2012_inputbytes()
+crypto.libsodium\crypto_core_salsa2012_inputbytes()
 ```
 
 **Реализация C:** [core_salsa_ref.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-146)
@@ -7050,7 +7050,7 @@ SODIUM_EXPORT size_t crypto_core_salsa2012_keybytes ( void )
 **Форма вызова [`crypto_core_salsa2012_keybytes`](../crypto.lm2#L6890):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa2012_keybytes()
+crypto.libsodium\crypto_core_salsa2012_keybytes()
 ```
 
 **Реализация C:** [core_salsa_ref.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-152)
@@ -7078,7 +7078,7 @@ SODIUM_EXPORT size_t crypto_core_salsa2012_outputbytes ( void )
 **Форма вызова [`crypto_core_salsa2012_outputbytes`](../crypto.lm2#L6895):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa2012_outputbytes()
+crypto.libsodium\crypto_core_salsa2012_outputbytes()
 ```
 
 **Реализация C:** [core_salsa_ref.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-140)
@@ -7111,7 +7111,7 @@ SODIUM_EXPORT int crypto_core_salsa208 ( unsigned char * out , const unsigned ch
 **Форма вызова [`crypto_core_salsa208`](../crypto.lm2#L3909):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
+crypto.libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
 ```
 
 **Реализация C:** [core_salsa_ref.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-164)
@@ -7139,7 +7139,7 @@ SODIUM_EXPORT size_t crypto_core_salsa208_constbytes ( void ) __attribute__ ( ( 
 **Форма вызова [`crypto_core_salsa208_constbytes`](../crypto.lm2#L6900):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa208_constbytes()
+crypto.libsodium\crypto_core_salsa208_constbytes()
 ```
 
 **Реализация C:** [core_salsa_ref.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-190)
@@ -7167,7 +7167,7 @@ SODIUM_EXPORT size_t crypto_core_salsa208_inputbytes ( void ) __attribute__ ( ( 
 **Форма вызова [`crypto_core_salsa208_inputbytes`](../crypto.lm2#L6905):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa208_inputbytes()
+crypto.libsodium\crypto_core_salsa208_inputbytes()
 ```
 
 **Реализация C:** [core_salsa_ref.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-178)
@@ -7195,7 +7195,7 @@ SODIUM_EXPORT size_t crypto_core_salsa208_keybytes ( void ) __attribute__ ( ( de
 **Форма вызова [`crypto_core_salsa208_keybytes`](../crypto.lm2#L6910):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa208_keybytes()
+crypto.libsodium\crypto_core_salsa208_keybytes()
 ```
 
 **Реализация C:** [core_salsa_ref.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-184)
@@ -7223,7 +7223,7 @@ SODIUM_EXPORT size_t crypto_core_salsa208_outputbytes ( void ) __attribute__ ( (
 **Форма вызова [`crypto_core_salsa208_outputbytes`](../crypto.lm2#L6915):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa208_outputbytes()
+crypto.libsodium\crypto_core_salsa208_outputbytes()
 ```
 
 **Реализация C:** [core_salsa_ref.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-172)
@@ -7251,7 +7251,7 @@ SODIUM_EXPORT size_t crypto_core_salsa20_constbytes ( void )
 **Форма вызова [`crypto_core_salsa20_constbytes`](../crypto.lm2#L6920):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa20_constbytes()
+crypto.libsodium\crypto_core_salsa20_constbytes()
 ```
 
 **Реализация C:** [core_salsa_ref.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-124)
@@ -7279,7 +7279,7 @@ SODIUM_EXPORT size_t crypto_core_salsa20_inputbytes ( void )
 **Форма вызова [`crypto_core_salsa20_inputbytes`](../crypto.lm2#L6925):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa20_inputbytes()
+crypto.libsodium\crypto_core_salsa20_inputbytes()
 ```
 
 **Реализация C:** [core_salsa_ref.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-112)
@@ -7307,7 +7307,7 @@ SODIUM_EXPORT size_t crypto_core_salsa20_keybytes ( void )
 **Форма вызова [`crypto_core_salsa20_keybytes`](../crypto.lm2#L6930):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa20_keybytes()
+crypto.libsodium\crypto_core_salsa20_keybytes()
 ```
 
 **Реализация C:** [core_salsa_ref.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-118)
@@ -7335,7 +7335,7 @@ SODIUM_EXPORT size_t crypto_core_salsa20_outputbytes ( void )
 **Форма вызова [`crypto_core_salsa20_outputbytes`](../crypto.lm2#L6935):**
 
 ```lm2
-crypto\libsodium\crypto_core_salsa20_outputbytes()
+crypto.libsodium\crypto_core_salsa20_outputbytes()
 ```
 
 **Реализация C:** [core_salsa_ref.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-106)
@@ -7370,7 +7370,7 @@ SODIUM_EXPORT int crypto_generichash ( unsigned char * out , size_t outlen , con
 **Форма вызова [`crypto_generichash`](../crypto.lm2#L5585):**
 
 ```lm2
-crypto\libsodium\crypto_generichash(input_out input_outlen input_in input_inlen input_key input_keylen)
+crypto.libsodium\crypto_generichash(input_out input_outlen input_in input_inlen input_key input_keylen)
 ```
 
 **Реализация C:** [crypto_generichash.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-54)
@@ -7405,7 +7405,7 @@ SODIUM_EXPORT int crypto_generichash_blake2b ( unsigned char * out , size_t outl
 **Форма вызова [`crypto_generichash_blake2b`](../crypto.lm2#L5595):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b(input_out input_outlen input_in input_inlen input_key input_keylen)
+crypto.libsodium\crypto_generichash_blake2b(input_out input_outlen input_in input_inlen input_key input_keylen)
 ```
 
 **Реализация C:** [generichash_blake2b.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=ru#line-12)
@@ -7433,7 +7433,7 @@ SODIUM_EXPORT size_t crypto_generichash_blake2b_bytes ( void )
 **Форма вызова [`crypto_generichash_blake2b_bytes`](../crypto.lm2#L6940):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_bytes()
+crypto.libsodium\crypto_generichash_blake2b_bytes()
 ```
 
 **Реализация C:** [generichash_blake2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-15)
@@ -7461,7 +7461,7 @@ SODIUM_EXPORT size_t crypto_generichash_blake2b_bytes_max ( void )
 **Форма вызова [`crypto_generichash_blake2b_bytes_max`](../crypto.lm2#L6945):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_bytes_max()
+crypto.libsodium\crypto_generichash_blake2b_bytes_max()
 ```
 
 **Реализация C:** [generichash_blake2.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-10)
@@ -7489,7 +7489,7 @@ SODIUM_EXPORT size_t crypto_generichash_blake2b_bytes_min ( void )
 **Форма вызова [`crypto_generichash_blake2b_bytes_min`](../crypto.lm2#L6950):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_bytes_min()
+crypto.libsodium\crypto_generichash_blake2b_bytes_min()
 ```
 
 **Реализация C:** [generichash_blake2.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-5)
@@ -7521,7 +7521,7 @@ SODIUM_EXPORT int crypto_generichash_blake2b_final ( crypto_generichash_blake2b_
 **Форма вызова [`crypto_generichash_blake2b_final`](../crypto.lm2#L2806):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_final(input_state input_out input_outlen)
+crypto.libsodium\crypto_generichash_blake2b_final(input_state input_out input_outlen)
 ```
 
 **Реализация C:** [generichash_blake2b.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=ru#line-104)
@@ -7554,7 +7554,7 @@ SODIUM_EXPORT int crypto_generichash_blake2b_init ( crypto_generichash_blake2b_s
 **Форма вызова [`crypto_generichash_blake2b_init`](../crypto.lm2#L2778):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_init(input_state input_key input_keylen input_outlen)
+crypto.libsodium\crypto_generichash_blake2b_init(input_state input_key input_keylen input_outlen)
 ```
 
 **Реализация C:** [generichash_blake2b.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=ru#line-46)
@@ -7589,7 +7589,7 @@ SODIUM_EXPORT int crypto_generichash_blake2b_init_salt_personal ( crypto_generic
 **Форма вызова [`crypto_generichash_blake2b_init_salt_personal`](../crypto.lm2#L2763):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_init_salt_personal(input_state input_key input_keylen input_outlen input_salt input_personal)
+crypto.libsodium\crypto_generichash_blake2b_init_salt_personal(input_state input_key input_keylen input_outlen input_salt input_personal)
 ```
 
 **Реализация C:** [generichash_blake2b.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=ru#line-69)
@@ -7617,7 +7617,7 @@ SODIUM_EXPORT size_t crypto_generichash_blake2b_keybytes ( void )
 **Форма вызова [`crypto_generichash_blake2b_keybytes`](../crypto.lm2#L6955):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_keybytes()
+crypto.libsodium\crypto_generichash_blake2b_keybytes()
 ```
 
 **Реализация C:** [generichash_blake2.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-30)
@@ -7645,7 +7645,7 @@ SODIUM_EXPORT size_t crypto_generichash_blake2b_keybytes_max ( void )
 **Форма вызова [`crypto_generichash_blake2b_keybytes_max`](../crypto.lm2#L6960):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_keybytes_max()
+crypto.libsodium\crypto_generichash_blake2b_keybytes_max()
 ```
 
 **Реализация C:** [generichash_blake2.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-25)
@@ -7673,7 +7673,7 @@ SODIUM_EXPORT size_t crypto_generichash_blake2b_keybytes_min ( void )
 **Форма вызова [`crypto_generichash_blake2b_keybytes_min`](../crypto.lm2#L6965):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_keybytes_min()
+crypto.libsodium\crypto_generichash_blake2b_keybytes_min()
 ```
 
 **Реализация C:** [generichash_blake2.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-20)
@@ -7701,7 +7701,7 @@ SODIUM_EXPORT void crypto_generichash_blake2b_keygen ( unsigned char k [ crypto_
 **Форма вызова [`crypto_generichash_blake2b_keygen`](../crypto.lm2#L8482):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_keygen(input_k)
+crypto.libsodium\crypto_generichash_blake2b_keygen(input_k)
 ```
 
 **Реализация C:** [generichash_blake2.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-52)
@@ -7729,7 +7729,7 @@ SODIUM_EXPORT size_t crypto_generichash_blake2b_personalbytes ( void )
 **Форма вызова [`crypto_generichash_blake2b_personalbytes`](../crypto.lm2#L6970):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_personalbytes()
+crypto.libsodium\crypto_generichash_blake2b_personalbytes()
 ```
 
 **Реализация C:** [generichash_blake2.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-40)
@@ -7766,7 +7766,7 @@ SODIUM_EXPORT int crypto_generichash_blake2b_salt_personal ( unsigned char * out
 **Форма вызова [`crypto_generichash_blake2b_salt_personal`](../crypto.lm2#L5565):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_salt_personal(input_out input_outlen input_in input_inlen input_key input_keylen input_salt input_personal)
+crypto.libsodium\crypto_generichash_blake2b_salt_personal(input_out input_outlen input_in input_inlen input_key input_keylen input_salt input_personal)
 ```
 
 **Реализация C:** [generichash_blake2b.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=ru#line-28)
@@ -7794,7 +7794,7 @@ SODIUM_EXPORT size_t crypto_generichash_blake2b_saltbytes ( void )
 **Форма вызова [`crypto_generichash_blake2b_saltbytes`](../crypto.lm2#L6975):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_saltbytes()
+crypto.libsodium\crypto_generichash_blake2b_saltbytes()
 ```
 
 **Реализация C:** [generichash_blake2.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-35)
@@ -7822,7 +7822,7 @@ SODIUM_EXPORT size_t crypto_generichash_blake2b_statebytes ( void )
 **Форма вызова [`crypto_generichash_blake2b_statebytes`](../crypto.lm2#L6980):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_statebytes()
+crypto.libsodium\crypto_generichash_blake2b_statebytes()
 ```
 
 **Реализация C:** [generichash_blake2.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-45)
@@ -7854,7 +7854,7 @@ SODIUM_EXPORT int crypto_generichash_blake2b_update ( crypto_generichash_blake2b
 **Форма вызова [`crypto_generichash_blake2b_update`](../crypto.lm2#L2792):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_blake2b_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_generichash_blake2b_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [generichash_blake2b.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=ru#line-95)
@@ -7882,7 +7882,7 @@ SODIUM_EXPORT size_t crypto_generichash_bytes ( void )
 **Форма вызова [`crypto_generichash_bytes`](../crypto.lm2#L6985):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_bytes()
+crypto.libsodium\crypto_generichash_bytes()
 ```
 
 <a id="worked-capi_28e5aa1bee01d7ed"></a>
@@ -7891,7 +7891,7 @@ crypto\libsodium\crypto_generichash_bytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_generichash_bytes()` байтов?
 
 ```lm2
-size_t: bytes := crypto\libsodium\crypto_generichash_bytes(), hexDigits := bytes * 2
+size_t: bytes := crypto.libsodium\crypto_generichash_bytes(), hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -7921,7 +7921,7 @@ SODIUM_EXPORT size_t crypto_generichash_bytes_max ( void )
 **Форма вызова [`crypto_generichash_bytes_max`](../crypto.lm2#L6990):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_bytes_max()
+crypto.libsodium\crypto_generichash_bytes_max()
 ```
 
 **Реализация C:** [crypto_generichash.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-12)
@@ -7949,7 +7949,7 @@ SODIUM_EXPORT size_t crypto_generichash_bytes_min ( void )
 **Форма вызова [`crypto_generichash_bytes_min`](../crypto.lm2#L6995):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_bytes_min()
+crypto.libsodium\crypto_generichash_bytes_min()
 ```
 
 **Реализация C:** [crypto_generichash.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-6)
@@ -7981,7 +7981,7 @@ SODIUM_EXPORT int crypto_generichash_final ( crypto_generichash_state * state , 
 **Форма вызова [`crypto_generichash_final`](../crypto.lm2#L2849):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_final(input_state input_out input_outlen)
+crypto.libsodium\crypto_generichash_final(input_state input_out input_outlen)
 ```
 
 **Реализация C:** [crypto_generichash.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-80)
@@ -8014,7 +8014,7 @@ SODIUM_EXPORT int crypto_generichash_init ( crypto_generichash_state * state , c
 **Форма вызова [`crypto_generichash_init`](../crypto.lm2#L2821):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_init(input_state input_key input_keylen input_outlen)
+crypto.libsodium\crypto_generichash_init(input_state input_key input_keylen input_outlen)
 ```
 
 **Реализация C:** [crypto_generichash.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-62)
@@ -8042,7 +8042,7 @@ SODIUM_EXPORT size_t crypto_generichash_keybytes ( void )
 **Форма вызова [`crypto_generichash_keybytes`](../crypto.lm2#L7000):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_keybytes()
+crypto.libsodium\crypto_generichash_keybytes()
 ```
 
 **Реализация C:** [crypto_generichash.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-36)
@@ -8070,7 +8070,7 @@ SODIUM_EXPORT size_t crypto_generichash_keybytes_max ( void )
 **Форма вызова [`crypto_generichash_keybytes_max`](../crypto.lm2#L7005):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_keybytes_max()
+crypto.libsodium\crypto_generichash_keybytes_max()
 ```
 
 **Реализация C:** [crypto_generichash.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-30)
@@ -8098,7 +8098,7 @@ SODIUM_EXPORT size_t crypto_generichash_keybytes_min ( void )
 **Форма вызова [`crypto_generichash_keybytes_min`](../crypto.lm2#L7010):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_keybytes_min()
+crypto.libsodium\crypto_generichash_keybytes_min()
 ```
 
 **Реализация C:** [crypto_generichash.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-24)
@@ -8126,7 +8126,7 @@ SODIUM_EXPORT void crypto_generichash_keygen ( unsigned char k [ crypto_generich
 **Форма вызова [`crypto_generichash_keygen`](../crypto.lm2#L8473):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_keygen(input_k)
+crypto.libsodium\crypto_generichash_keygen(input_k)
 ```
 
 **Реализация C:** [crypto_generichash.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-88)
@@ -8154,7 +8154,7 @@ SODIUM_EXPORT const char * crypto_generichash_primitive ( void )
 **Форма вызова [`crypto_generichash_primitive`](../crypto.lm2#L6318):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_primitive()
+crypto.libsodium\crypto_generichash_primitive()
 ```
 
 **Реализация C:** [crypto_generichash.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-42)
@@ -8182,7 +8182,7 @@ SODIUM_EXPORT size_t crypto_generichash_statebytes ( void )
 **Форма вызова [`crypto_generichash_statebytes`](../crypto.lm2#L7015):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_statebytes()
+crypto.libsodium\crypto_generichash_statebytes()
 ```
 
 **Реализация C:** [crypto_generichash.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-48)
@@ -8214,7 +8214,7 @@ SODIUM_EXPORT int crypto_generichash_update ( crypto_generichash_state * state ,
 **Форма вызова [`crypto_generichash_update`](../crypto.lm2#L2835):**
 
 ```lm2
-crypto\libsodium\crypto_generichash_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_generichash_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [crypto_generichash.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-71)
@@ -8246,7 +8246,7 @@ SODIUM_EXPORT int crypto_hash ( unsigned char * out , const unsigned char * in ,
 **Форма вызова [`crypto_hash`](../crypto.lm2#L4015):**
 
 ```lm2
-crypto\libsodium\crypto_hash(input_out input_in input_inlen)
+crypto.libsodium\crypto_hash(input_out input_in input_inlen)
 ```
 
 **Реализация C:** [crypto_hash.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fcrypto_hash.c&lang=ru#line-11)
@@ -8274,7 +8274,7 @@ SODIUM_EXPORT size_t crypto_hash_bytes ( void )
 **Форма вызова [`crypto_hash_bytes`](../crypto.lm2#L7020):**
 
 ```lm2
-crypto\libsodium\crypto_hash_bytes()
+crypto.libsodium\crypto_hash_bytes()
 ```
 
 **Реализация C:** [crypto_hash.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fcrypto_hash.c&lang=ru#line-5)
@@ -8302,7 +8302,7 @@ SODIUM_EXPORT const char * crypto_hash_primitive ( void ) __attribute__ ( ( warn
 **Форма вызова [`crypto_hash_primitive`](../crypto.lm2#L6323):**
 
 ```lm2
-crypto\libsodium\crypto_hash_primitive()
+crypto.libsodium\crypto_hash_primitive()
 ```
 
 **Реализация C:** [crypto_hash.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fcrypto_hash.c&lang=ru#line-18)
@@ -8334,7 +8334,7 @@ SODIUM_EXPORT int crypto_hash_sha256 ( unsigned char * out , const unsigned char
 **Форма вызова [`crypto_hash_sha256`](../crypto.lm2#L4022):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha256(input_out input_in input_inlen)
+crypto.libsodium\crypto_hash_sha256(input_out input_in input_inlen)
 ```
 
 **Реализация C:** [hash_sha256_cp.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-246)
@@ -8362,7 +8362,7 @@ SODIUM_EXPORT size_t crypto_hash_sha256_bytes ( void )
 **Форма вызова [`crypto_hash_sha256_bytes`](../crypto.lm2#L7025):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha256_bytes()
+crypto.libsodium\crypto_hash_sha256_bytes()
 ```
 
 <a id="worked-capi_b69266aa468fc95e"></a>
@@ -8371,7 +8371,7 @@ crypto\libsodium\crypto_hash_sha256_bytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_hash_sha256_bytes()` байтов?
 
 ```lm2
-size_t: bytes := crypto\libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes * 2
+size_t: bytes := crypto.libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -8404,7 +8404,7 @@ SODIUM_EXPORT int crypto_hash_sha256_final ( crypto_hash_sha256_state * state , 
 **Форма вызова [`crypto_hash_sha256_final`](../crypto.lm2#L2875):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha256_final(input_state input_out)
+crypto.libsodium\crypto_hash_sha256_final(input_state input_out)
 ```
 
 **Реализация C:** [hash_sha256_cp.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-233)
@@ -8434,7 +8434,7 @@ SODIUM_EXPORT int crypto_hash_sha256_init ( crypto_hash_sha256_state * state ) _
 **Форма вызова [`crypto_hash_sha256_init`](../crypto.lm2#L8158):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha256_init(input_state)
+crypto.libsodium\crypto_hash_sha256_init(input_state)
 ```
 
 **Реализация C:** [hash_sha256_cp.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-177)
@@ -8462,7 +8462,7 @@ SODIUM_EXPORT size_t crypto_hash_sha256_statebytes ( void )
 **Форма вызова [`crypto_hash_sha256_statebytes`](../crypto.lm2#L7030):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha256_statebytes()
+crypto.libsodium\crypto_hash_sha256_statebytes()
 ```
 
 **Реализация C:** [hash_sha256.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fhash_sha256.c&lang=ru#line-10)
@@ -8494,7 +8494,7 @@ SODIUM_EXPORT int crypto_hash_sha256_update ( crypto_hash_sha256_state * state ,
 **Форма вызова [`crypto_hash_sha256_update`](../crypto.lm2#L2863):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha256_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_hash_sha256_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [hash_sha256_cp.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-191)
@@ -8526,7 +8526,7 @@ SODIUM_EXPORT int crypto_hash_sha3256 ( unsigned char * out , const unsigned cha
 **Форма вызова [`crypto_hash_sha3256`](../crypto.lm2#L4029):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha3256(input_out input_in input_inlen)
+crypto.libsodium\crypto_hash_sha3256(input_out input_in input_inlen)
 ```
 
 **Реализация C:** [hash_sha3.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-153)
@@ -8554,7 +8554,7 @@ SODIUM_EXPORT size_t crypto_hash_sha3256_bytes ( void )
 **Форма вызова [`crypto_hash_sha3256_bytes`](../crypto.lm2#L7035):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha3256_bytes()
+crypto.libsodium\crypto_hash_sha3256_bytes()
 ```
 
 <a id="worked-capi_1170f6d3d2021fea"></a>
@@ -8563,7 +8563,7 @@ crypto\libsodium\crypto_hash_sha3256_bytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_hash_sha3256_bytes()` байтов?
 
 ```lm2
-size_t: bytes := crypto\libsodium\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2
+size_t: bytes := crypto.libsodium\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -8596,7 +8596,7 @@ SODIUM_EXPORT int crypto_hash_sha3256_final ( crypto_hash_sha3256_state * state 
 **Форма вызова [`crypto_hash_sha3256_final`](../crypto.lm2#L2902):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha3256_final(input_state input_out)
+crypto.libsodium\crypto_hash_sha3256_final(input_state input_out)
 ```
 
 **Реализация C:** [hash_sha3.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-147)
@@ -8626,7 +8626,7 @@ SODIUM_EXPORT int crypto_hash_sha3256_init ( crypto_hash_sha3256_state * state )
 **Форма вызова [`crypto_hash_sha3256_init`](../crypto.lm2#L8168):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha3256_init(input_state)
+crypto.libsodium\crypto_hash_sha3256_init(input_state)
 ```
 
 **Реализация C:** [hash_sha3.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-132)
@@ -8654,7 +8654,7 @@ SODIUM_EXPORT size_t crypto_hash_sha3256_statebytes ( void )
 **Форма вызова [`crypto_hash_sha3256_statebytes`](../crypto.lm2#L7040):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha3256_statebytes()
+crypto.libsodium\crypto_hash_sha3256_statebytes()
 ```
 
 **Реализация C:** [hash_sha3.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-126)
@@ -8686,7 +8686,7 @@ SODIUM_EXPORT int crypto_hash_sha3256_update ( crypto_hash_sha3256_state * state
 **Форма вызова [`crypto_hash_sha3256_update`](../crypto.lm2#L2890):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha3256_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_hash_sha3256_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [hash_sha3.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-140)
@@ -8718,7 +8718,7 @@ SODIUM_EXPORT int crypto_hash_sha3512 ( unsigned char * out , const unsigned cha
 **Форма вызова [`crypto_hash_sha3512`](../crypto.lm2#L4036):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha3512(input_out input_in input_inlen)
+crypto.libsodium\crypto_hash_sha3512(input_out input_in input_inlen)
 ```
 
 **Реализация C:** [hash_sha3.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-199)
@@ -8746,7 +8746,7 @@ SODIUM_EXPORT size_t crypto_hash_sha3512_bytes ( void )
 **Форма вызова [`crypto_hash_sha3512_bytes`](../crypto.lm2#L7045):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha3512_bytes()
+crypto.libsodium\crypto_hash_sha3512_bytes()
 ```
 
 **Реализация C:** [hash_sha3.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-166)
@@ -8777,7 +8777,7 @@ SODIUM_EXPORT int crypto_hash_sha3512_final ( crypto_hash_sha3512_state * state 
 **Форма вызова [`crypto_hash_sha3512_final`](../crypto.lm2#L2929):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha3512_final(input_state input_out)
+crypto.libsodium\crypto_hash_sha3512_final(input_state input_out)
 ```
 
 **Реализация C:** [hash_sha3.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-193)
@@ -8807,7 +8807,7 @@ SODIUM_EXPORT int crypto_hash_sha3512_init ( crypto_hash_sha3512_state * state )
 **Форма вызова [`crypto_hash_sha3512_init`](../crypto.lm2#L8178):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha3512_init(input_state)
+crypto.libsodium\crypto_hash_sha3512_init(input_state)
 ```
 
 **Реализация C:** [hash_sha3.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-178)
@@ -8835,7 +8835,7 @@ SODIUM_EXPORT size_t crypto_hash_sha3512_statebytes ( void )
 **Форма вызова [`crypto_hash_sha3512_statebytes`](../crypto.lm2#L7050):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha3512_statebytes()
+crypto.libsodium\crypto_hash_sha3512_statebytes()
 ```
 
 **Реализация C:** [hash_sha3.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-172)
@@ -8867,7 +8867,7 @@ SODIUM_EXPORT int crypto_hash_sha3512_update ( crypto_hash_sha3512_state * state
 **Форма вызова [`crypto_hash_sha3512_update`](../crypto.lm2#L2917):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha3512_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_hash_sha3512_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [hash_sha3.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-186)
@@ -8899,7 +8899,7 @@ SODIUM_EXPORT int crypto_hash_sha512 ( unsigned char * out , const unsigned char
 **Форма вызова [`crypto_hash_sha512`](../crypto.lm2#L4043):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha512(input_out input_in input_inlen)
+crypto.libsodium\crypto_hash_sha512(input_out input_in input_inlen)
 ```
 
 **Реализация C:** [hash_sha512_cp.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-274)
@@ -8927,7 +8927,7 @@ SODIUM_EXPORT size_t crypto_hash_sha512_bytes ( void )
 **Форма вызова [`crypto_hash_sha512_bytes`](../crypto.lm2#L7055):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha512_bytes()
+crypto.libsodium\crypto_hash_sha512_bytes()
 ```
 
 **Реализация C:** [hash_sha512.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fhash_sha512.c&lang=ru#line-4)
@@ -8958,7 +8958,7 @@ SODIUM_EXPORT int crypto_hash_sha512_final ( crypto_hash_sha512_state * state , 
 **Форма вызова [`crypto_hash_sha512_final`](../crypto.lm2#L2955):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha512_final(input_state input_out)
+crypto.libsodium\crypto_hash_sha512_final(input_state input_out)
 ```
 
 **Реализация C:** [hash_sha512_cp.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-261)
@@ -8988,7 +8988,7 @@ SODIUM_EXPORT int crypto_hash_sha512_init ( crypto_hash_sha512_state * state ) _
 **Форма вызова [`crypto_hash_sha512_init`](../crypto.lm2#L8188):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha512_init(input_state)
+crypto.libsodium\crypto_hash_sha512_init(input_state)
 ```
 
 **Реализация C:** [hash_sha512_cp.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-196)
@@ -9016,7 +9016,7 @@ SODIUM_EXPORT size_t crypto_hash_sha512_statebytes ( void )
 **Форма вызова [`crypto_hash_sha512_statebytes`](../crypto.lm2#L7060):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha512_statebytes()
+crypto.libsodium\crypto_hash_sha512_statebytes()
 ```
 
 **Реализация C:** [hash_sha512.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fhash_sha512.c&lang=ru#line-10)
@@ -9048,7 +9048,7 @@ SODIUM_EXPORT int crypto_hash_sha512_update ( crypto_hash_sha512_state * state ,
 **Форма вызова [`crypto_hash_sha512_update`](../crypto.lm2#L2943):**
 
 ```lm2
-crypto\libsodium\crypto_hash_sha512_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_hash_sha512_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [hash_sha512_cp.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-211)
@@ -9076,7 +9076,7 @@ SODIUM_EXPORT size_t crypto_ipcrypt_bytes ( void )
 **Форма вызова [`crypto_ipcrypt_bytes`](../crypto.lm2#L7065):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_bytes()
+crypto.libsodium\crypto_ipcrypt_bytes()
 ```
 
 <a id="worked-capi_b591a47b11475341"></a>
@@ -9085,7 +9085,7 @@ crypto\libsodium\crypto_ipcrypt_bytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_ipcrypt_bytes()` байтов?
 
 ```lm2
-size_t: bytes := crypto\libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
+size_t: bytes := crypto.libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -9117,7 +9117,7 @@ SODIUM_EXPORT void crypto_ipcrypt_decrypt ( unsigned char out [ crypto_ipcrypt_B
 **Форма вызова [`crypto_ipcrypt_decrypt`](../crypto.lm2#L5866):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
+crypto.libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-128)
@@ -9147,7 +9147,7 @@ SODIUM_EXPORT void crypto_ipcrypt_encrypt ( unsigned char out [ crypto_ipcrypt_B
 **Форма вызова [`crypto_ipcrypt_encrypt`](../crypto.lm2#L5874):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
+crypto.libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-120)
@@ -9175,7 +9175,7 @@ SODIUM_EXPORT size_t crypto_ipcrypt_keybytes ( void )
 **Форма вызова [`crypto_ipcrypt_keybytes`](../crypto.lm2#L7070):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_keybytes()
+crypto.libsodium\crypto_ipcrypt_keybytes()
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-30)
@@ -9203,7 +9203,7 @@ SODIUM_EXPORT void crypto_ipcrypt_keygen ( unsigned char k [ crypto_ipcrypt_KEYB
 **Форма вызова [`crypto_ipcrypt_keygen`](../crypto.lm2#L8491):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_keygen(input_k)
+crypto.libsodium\crypto_ipcrypt_keygen(input_k)
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-96)
@@ -9233,7 +9233,7 @@ SODIUM_EXPORT void crypto_ipcrypt_nd_decrypt ( unsigned char out [ crypto_ipcryp
 **Форма вызова [`crypto_ipcrypt_nd_decrypt`](../crypto.lm2#L5918):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
+crypto.libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-145)
@@ -9264,7 +9264,7 @@ SODIUM_EXPORT void crypto_ipcrypt_nd_encrypt ( unsigned char out [ crypto_ipcryp
 **Форма вызова [`crypto_ipcrypt_nd_encrypt`](../crypto.lm2#L5934):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
+crypto.libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-136)
@@ -9292,7 +9292,7 @@ SODIUM_EXPORT size_t crypto_ipcrypt_nd_inputbytes ( void )
 **Форма вызова [`crypto_ipcrypt_nd_inputbytes`](../crypto.lm2#L7075):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_nd_inputbytes()
+crypto.libsodium\crypto_ipcrypt_nd_inputbytes()
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-48)
@@ -9320,7 +9320,7 @@ SODIUM_EXPORT size_t crypto_ipcrypt_nd_keybytes ( void )
 **Форма вызова [`crypto_ipcrypt_nd_keybytes`](../crypto.lm2#L7080):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_nd_keybytes()
+crypto.libsodium\crypto_ipcrypt_nd_keybytes()
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-36)
@@ -9348,7 +9348,7 @@ SODIUM_EXPORT void crypto_ipcrypt_nd_keygen ( unsigned char k [ crypto_ipcrypt_N
 **Форма вызова [`crypto_ipcrypt_nd_keygen`](../crypto.lm2#L8509):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_nd_keygen(input_k)
+crypto.libsodium\crypto_ipcrypt_nd_keygen(input_k)
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-102)
@@ -9376,7 +9376,7 @@ SODIUM_EXPORT size_t crypto_ipcrypt_nd_outputbytes ( void )
 **Форма вызова [`crypto_ipcrypt_nd_outputbytes`](../crypto.lm2#L7085):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_nd_outputbytes()
+crypto.libsodium\crypto_ipcrypt_nd_outputbytes()
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-54)
@@ -9404,7 +9404,7 @@ SODIUM_EXPORT size_t crypto_ipcrypt_nd_tweakbytes ( void )
 **Форма вызова [`crypto_ipcrypt_nd_tweakbytes`](../crypto.lm2#L7090):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_nd_tweakbytes()
+crypto.libsodium\crypto_ipcrypt_nd_tweakbytes()
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-42)
@@ -9434,7 +9434,7 @@ SODIUM_EXPORT void crypto_ipcrypt_ndx_decrypt ( unsigned char out [ crypto_ipcry
 **Форма вызова [`crypto_ipcrypt_ndx_decrypt`](../crypto.lm2#L5888):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
+crypto.libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-162)
@@ -9465,7 +9465,7 @@ SODIUM_EXPORT void crypto_ipcrypt_ndx_encrypt ( unsigned char out [ crypto_ipcry
 **Форма вызова [`crypto_ipcrypt_ndx_encrypt`](../crypto.lm2#L5904):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
+crypto.libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-153)
@@ -9493,7 +9493,7 @@ SODIUM_EXPORT size_t crypto_ipcrypt_ndx_inputbytes ( void )
 **Форма вызова [`crypto_ipcrypt_ndx_inputbytes`](../crypto.lm2#L7095):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_ndx_inputbytes()
+crypto.libsodium\crypto_ipcrypt_ndx_inputbytes()
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-72)
@@ -9521,7 +9521,7 @@ SODIUM_EXPORT size_t crypto_ipcrypt_ndx_keybytes ( void )
 **Форма вызова [`crypto_ipcrypt_ndx_keybytes`](../crypto.lm2#L7100):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_ndx_keybytes()
+crypto.libsodium\crypto_ipcrypt_ndx_keybytes()
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-60)
@@ -9549,7 +9549,7 @@ SODIUM_EXPORT void crypto_ipcrypt_ndx_keygen ( unsigned char k [ crypto_ipcrypt_
 **Форма вызова [`crypto_ipcrypt_ndx_keygen`](../crypto.lm2#L8500):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_ndx_keygen(input_k)
+crypto.libsodium\crypto_ipcrypt_ndx_keygen(input_k)
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-108)
@@ -9577,7 +9577,7 @@ SODIUM_EXPORT size_t crypto_ipcrypt_ndx_outputbytes ( void )
 **Форма вызова [`crypto_ipcrypt_ndx_outputbytes`](../crypto.lm2#L7105):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_ndx_outputbytes()
+crypto.libsodium\crypto_ipcrypt_ndx_outputbytes()
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-78)
@@ -9605,7 +9605,7 @@ SODIUM_EXPORT size_t crypto_ipcrypt_ndx_tweakbytes ( void )
 **Форма вызова [`crypto_ipcrypt_ndx_tweakbytes`](../crypto.lm2#L7110):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_ndx_tweakbytes()
+crypto.libsodium\crypto_ipcrypt_ndx_tweakbytes()
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-66)
@@ -9633,7 +9633,7 @@ SODIUM_EXPORT size_t crypto_ipcrypt_pfx_bytes ( void )
 **Форма вызова [`crypto_ipcrypt_pfx_bytes`](../crypto.lm2#L7115):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_pfx_bytes()
+crypto.libsodium\crypto_ipcrypt_pfx_bytes()
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-90)
@@ -9663,7 +9663,7 @@ SODIUM_EXPORT void crypto_ipcrypt_pfx_decrypt ( unsigned char out [ crypto_ipcry
 **Форма вызова [`crypto_ipcrypt_pfx_decrypt`](../crypto.lm2#L5948):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
+crypto.libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-178)
@@ -9693,7 +9693,7 @@ SODIUM_EXPORT void crypto_ipcrypt_pfx_encrypt ( unsigned char out [ crypto_ipcry
 **Форма вызова [`crypto_ipcrypt_pfx_encrypt`](../crypto.lm2#L5957):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
+crypto.libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-170)
@@ -9721,7 +9721,7 @@ SODIUM_EXPORT size_t crypto_ipcrypt_pfx_keybytes ( void )
 **Форма вызова [`crypto_ipcrypt_pfx_keybytes`](../crypto.lm2#L7120):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_pfx_keybytes()
+crypto.libsodium\crypto_ipcrypt_pfx_keybytes()
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-84)
@@ -9749,7 +9749,7 @@ SODIUM_EXPORT void crypto_ipcrypt_pfx_keygen ( unsigned char k [ crypto_ipcrypt_
 **Форма вызова [`crypto_ipcrypt_pfx_keygen`](../crypto.lm2#L8518):**
 
 ```lm2
-crypto\libsodium\crypto_ipcrypt_pfx_keygen(input_k)
+crypto.libsodium\crypto_ipcrypt_pfx_keygen(input_k)
 ```
 
 **Реализация C:** [crypto_ipcrypt.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-114)
@@ -9777,7 +9777,7 @@ SODIUM_EXPORT size_t crypto_kdf_blake2b_bytes_max ( void )
 **Форма вызова [`crypto_kdf_blake2b_bytes_max`](../crypto.lm2#L7125):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_blake2b_bytes_max()
+crypto.libsodium\crypto_kdf_blake2b_bytes_max()
 ```
 
 **Реализация C:** [kdf_blake2b.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-14)
@@ -9805,7 +9805,7 @@ SODIUM_EXPORT size_t crypto_kdf_blake2b_bytes_min ( void )
 **Форма вызова [`crypto_kdf_blake2b_bytes_min`](../crypto.lm2#L7130):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_blake2b_bytes_min()
+crypto.libsodium\crypto_kdf_blake2b_bytes_min()
 ```
 
 **Реализация C:** [kdf_blake2b.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-8)
@@ -9833,7 +9833,7 @@ SODIUM_EXPORT size_t crypto_kdf_blake2b_contextbytes ( void )
 **Форма вызова [`crypto_kdf_blake2b_contextbytes`](../crypto.lm2#L7135):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_blake2b_contextbytes()
+crypto.libsodium\crypto_kdf_blake2b_contextbytes()
 ```
 
 **Реализация C:** [kdf_blake2b.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-20)
@@ -9867,7 +9867,7 @@ SODIUM_EXPORT int crypto_kdf_blake2b_derive_from_key ( unsigned char * subkey , 
 **Форма вызова [`crypto_kdf_blake2b_derive_from_key`](../crypto.lm2#L5633):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
+crypto.libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
 ```
 
 **Реализация C:** [kdf_blake2b.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-31)
@@ -9895,7 +9895,7 @@ SODIUM_EXPORT size_t crypto_kdf_blake2b_keybytes ( void )
 **Форма вызова [`crypto_kdf_blake2b_keybytes`](../crypto.lm2#L7140):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_blake2b_keybytes()
+crypto.libsodium\crypto_kdf_blake2b_keybytes()
 ```
 
 **Реализация C:** [kdf_blake2b.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-26)
@@ -9923,7 +9923,7 @@ SODIUM_EXPORT size_t crypto_kdf_bytes_max ( void )
 **Форма вызова [`crypto_kdf_bytes_max`](../crypto.lm2#L7145):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_bytes_max()
+crypto.libsodium\crypto_kdf_bytes_max()
 ```
 
 **Реализация C:** [crypto_kdf.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-18)
@@ -9951,7 +9951,7 @@ SODIUM_EXPORT size_t crypto_kdf_bytes_min ( void )
 **Форма вызова [`crypto_kdf_bytes_min`](../crypto.lm2#L7150):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_bytes_min()
+crypto.libsodium\crypto_kdf_bytes_min()
 ```
 
 **Реализация C:** [crypto_kdf.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-12)
@@ -9979,7 +9979,7 @@ SODIUM_EXPORT size_t crypto_kdf_contextbytes ( void )
 **Форма вызова [`crypto_kdf_contextbytes`](../crypto.lm2#L7155):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_contextbytes()
+crypto.libsodium\crypto_kdf_contextbytes()
 ```
 
 **Реализация C:** [crypto_kdf.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-24)
@@ -10013,7 +10013,7 @@ SODIUM_EXPORT int crypto_kdf_derive_from_key ( unsigned char * subkey , size_t s
 **Форма вызова [`crypto_kdf_derive_from_key`](../crypto.lm2#L5614):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
+crypto.libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
 ```
 
 **Реализация C:** [crypto_kdf.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-36)
@@ -10041,7 +10041,7 @@ SODIUM_EXPORT size_t crypto_kdf_hkdf_sha256_bytes_max ( void )
 **Форма вызова [`crypto_kdf_hkdf_sha256_bytes_max`](../crypto.lm2#L7160):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_max()
+crypto.libsodium\crypto_kdf_hkdf_sha256_bytes_max()
 ```
 
 **Реализация C:** [kdf_hkdf_sha256.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-115)
@@ -10069,7 +10069,7 @@ SODIUM_EXPORT size_t crypto_kdf_hkdf_sha256_bytes_min ( void )
 **Форма вызова [`crypto_kdf_hkdf_sha256_bytes_min`](../crypto.lm2#L7165):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
+crypto.libsodium\crypto_kdf_hkdf_sha256_bytes_min()
 ```
 
 **Реализация C:** [kdf_hkdf_sha256.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-109)
@@ -10103,7 +10103,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha256_expand ( unsigned char * out , size_t o
 **Форма вызова [`crypto_kdf_hkdf_sha256_expand`](../crypto.lm2#L5480):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
+crypto.libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
 ```
 
 **Реализация C:** [kdf_hkdf_sha256.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-55)
@@ -10137,7 +10137,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract ( unsigned char prk [ crypto_kd
 **Форма вызова [`crypto_kdf_hkdf_sha256_extract`](../crypto.lm2#L5976):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
+crypto.libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
 ```
 
 **Реализация C:** [kdf_hkdf_sha256.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-35)
@@ -10168,7 +10168,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract_final ( crypto_kdf_hkdf_sha256_
 **Форма вызова [`crypto_kdf_hkdf_sha256_extract_final`](../crypto.lm2#L2995):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
+crypto.libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
 ```
 
 **Реализация C:** [kdf_hkdf_sha256.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-25)
@@ -10200,7 +10200,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract_init ( crypto_kdf_hkdf_sha256_s
 **Форма вызова [`crypto_kdf_hkdf_sha256_extract_init`](../crypto.lm2#L2982):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt input_salt_len)
+crypto.libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt input_salt_len)
 ```
 
 **Реализация C:** [kdf_hkdf_sha256.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-11)
@@ -10232,7 +10232,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract_update ( crypto_kdf_hkdf_sha256
 **Форма вызова [`crypto_kdf_hkdf_sha256_extract_update`](../crypto.lm2#L2969):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm input_ikm_len)
+crypto.libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm input_ikm_len)
 ```
 
 **Реализация C:** [kdf_hkdf_sha256.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-18)
@@ -10260,7 +10260,7 @@ SODIUM_EXPORT size_t crypto_kdf_hkdf_sha256_keybytes ( void )
 **Форма вызова [`crypto_kdf_hkdf_sha256_keybytes`](../crypto.lm2#L7170):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
+crypto.libsodium\crypto_kdf_hkdf_sha256_keybytes()
 ```
 
 <a id="worked-capi_9a9c67a15c857a86"></a>
@@ -10270,7 +10270,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
 
 ```lm2
 size_t:
-    bytes := crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
+    bytes := crypto.libsodium\crypto_kdf_hkdf_sha256_keybytes()
     hexDigits := bytes * 2
 ```
 
@@ -10301,7 +10301,7 @@ SODIUM_EXPORT void crypto_kdf_hkdf_sha256_keygen ( unsigned char prk [ crypto_kd
 **Форма вызова [`crypto_kdf_hkdf_sha256_keygen`](../crypto.lm2#L8537):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
+crypto.libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
 ```
 
 **Реализация C:** [kdf_hkdf_sha256.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-49)
@@ -10329,7 +10329,7 @@ SODIUM_EXPORT size_t crypto_kdf_hkdf_sha256_statebytes ( void )
 **Форма вызова [`crypto_kdf_hkdf_sha256_statebytes`](../crypto.lm2#L7175):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha256_statebytes()
+crypto.libsodium\crypto_kdf_hkdf_sha256_statebytes()
 ```
 
 **Реализация C:** [kdf_hkdf_sha256.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-120)
@@ -10357,7 +10357,7 @@ SODIUM_EXPORT size_t crypto_kdf_hkdf_sha512_bytes_max ( void )
 **Форма вызова [`crypto_kdf_hkdf_sha512_bytes_max`](../crypto.lm2#L7180):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_max()
+crypto.libsodium\crypto_kdf_hkdf_sha512_bytes_max()
 ```
 
 **Реализация C:** [kdf_hkdf_sha512.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-115)
@@ -10385,7 +10385,7 @@ SODIUM_EXPORT size_t crypto_kdf_hkdf_sha512_bytes_min ( void )
 **Форма вызова [`crypto_kdf_hkdf_sha512_bytes_min`](../crypto.lm2#L7185):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
+crypto.libsodium\crypto_kdf_hkdf_sha512_bytes_min()
 ```
 
 **Реализация C:** [kdf_hkdf_sha512.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-109)
@@ -10419,7 +10419,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha512_expand ( unsigned char * out , size_t o
 **Форма вызова [`crypto_kdf_hkdf_sha512_expand`](../crypto.lm2#L5499):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
+crypto.libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
 ```
 
 **Реализация C:** [kdf_hkdf_sha512.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-55)
@@ -10453,7 +10453,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract ( unsigned char prk [ crypto_kd
 **Форма вызова [`crypto_kdf_hkdf_sha512_extract`](../crypto.lm2#L5995):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
+crypto.libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
 ```
 
 **Реализация C:** [kdf_hkdf_sha512.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-35)
@@ -10484,7 +10484,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract_final ( crypto_kdf_hkdf_sha512_
 **Форма вызова [`crypto_kdf_hkdf_sha512_extract_final`](../crypto.lm2#L3035):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
+crypto.libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
 ```
 
 **Реализация C:** [kdf_hkdf_sha512.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-25)
@@ -10516,7 +10516,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract_init ( crypto_kdf_hkdf_sha512_s
 **Форма вызова [`crypto_kdf_hkdf_sha512_extract_init`](../crypto.lm2#L3022):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt input_salt_len)
+crypto.libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt input_salt_len)
 ```
 
 **Реализация C:** [kdf_hkdf_sha512.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-11)
@@ -10548,7 +10548,7 @@ SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract_update ( crypto_kdf_hkdf_sha512
 **Форма вызова [`crypto_kdf_hkdf_sha512_extract_update`](../crypto.lm2#L3009):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm input_ikm_len)
+crypto.libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm input_ikm_len)
 ```
 
 **Реализация C:** [kdf_hkdf_sha512.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-18)
@@ -10576,7 +10576,7 @@ SODIUM_EXPORT size_t crypto_kdf_hkdf_sha512_keybytes ( void )
 **Форма вызова [`crypto_kdf_hkdf_sha512_keybytes`](../crypto.lm2#L7190):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
+crypto.libsodium\crypto_kdf_hkdf_sha512_keybytes()
 ```
 
 **Реализация C:** [kdf_hkdf_sha512.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-103)
@@ -10604,7 +10604,7 @@ SODIUM_EXPORT void crypto_kdf_hkdf_sha512_keygen ( unsigned char prk [ crypto_kd
 **Форма вызова [`crypto_kdf_hkdf_sha512_keygen`](../crypto.lm2#L8547):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
+crypto.libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
 ```
 
 **Реализация C:** [kdf_hkdf_sha512.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-49)
@@ -10632,7 +10632,7 @@ SODIUM_EXPORT size_t crypto_kdf_hkdf_sha512_statebytes ( void )
 **Форма вызова [`crypto_kdf_hkdf_sha512_statebytes`](../crypto.lm2#L7195):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_hkdf_sha512_statebytes()
+crypto.libsodium\crypto_kdf_hkdf_sha512_statebytes()
 ```
 
 **Реализация C:** [kdf_hkdf_sha512.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-120)
@@ -10660,7 +10660,7 @@ SODIUM_EXPORT size_t crypto_kdf_keybytes ( void )
 **Форма вызова [`crypto_kdf_keybytes`](../crypto.lm2#L7200):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_keybytes()
+crypto.libsodium\crypto_kdf_keybytes()
 ```
 
 **Реализация C:** [crypto_kdf.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-30)
@@ -10688,7 +10688,7 @@ SODIUM_EXPORT void crypto_kdf_keygen ( unsigned char k [ crypto_kdf_KEYBYTES ] )
 **Форма вызова [`crypto_kdf_keygen`](../crypto.lm2#L8527):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_keygen(input_k)
+crypto.libsodium\crypto_kdf_keygen(input_k)
 ```
 
 **Реализация C:** [crypto_kdf.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-46)
@@ -10716,7 +10716,7 @@ SODIUM_EXPORT const char * crypto_kdf_primitive ( void ) __attribute__ ( ( warn_
 **Форма вызова [`crypto_kdf_primitive`](../crypto.lm2#L6328):**
 
 ```lm2
-crypto\libsodium\crypto_kdf_primitive()
+crypto.libsodium\crypto_kdf_primitive()
 ```
 
 **Реализация C:** [crypto_kdf.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-6)
@@ -10744,7 +10744,7 @@ SODIUM_EXPORT size_t crypto_kem_ciphertextbytes ( void )
 **Форма вызова [`crypto_kem_ciphertextbytes`](../crypto.lm2#L7205):**
 
 ```lm2
-crypto\libsodium\crypto_kem_ciphertextbytes()
+crypto.libsodium\crypto_kem_ciphertextbytes()
 ```
 
 **Реализация C:** [crypto_kem.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-16)
@@ -10776,7 +10776,7 @@ SODIUM_EXPORT int crypto_kem_dec ( unsigned char * ss , const unsigned char * ct
 **Форма вызова [`crypto_kem_dec`](../crypto.lm2#L3815):**
 
 ```lm2
-crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
+crypto.libsodium\crypto_kem_dec(input_ss input_ct input_sk)
 ```
 
 **Реализация C:** [crypto_kem.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-59)
@@ -10808,7 +10808,7 @@ SODIUM_EXPORT int crypto_kem_enc ( unsigned char * ct , unsigned char * ss , con
 **Форма вызова [`crypto_kem_enc`](../crypto.lm2#L4673):**
 
 ```lm2
-crypto\libsodium\crypto_kem_enc(input_ct input_ss input_pk)
+crypto.libsodium\crypto_kem_enc(input_ct input_ss input_pk)
 ```
 
 **Реализация C:** [crypto_kem.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-53)
@@ -10839,7 +10839,7 @@ SODIUM_EXPORT int crypto_kem_keypair ( unsigned char * pk , unsigned char * sk )
 **Форма вызова [`crypto_kem_keypair`](../crypto.lm2#L8309):**
 
 ```lm2
-crypto\libsodium\crypto_kem_keypair(input_pk input_sk)
+crypto.libsodium\crypto_kem_keypair(input_pk input_sk)
 ```
 
 **Реализация C:** [crypto_kem.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-47)
@@ -10867,7 +10867,7 @@ SODIUM_EXPORT size_t crypto_kem_mlkem768_ciphertextbytes ( void )
 **Форма вызова [`crypto_kem_mlkem768_ciphertextbytes`](../crypto.lm2#L7210):**
 
 ```lm2
-crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
+crypto.libsodium\crypto_kem_mlkem768_ciphertextbytes()
 ```
 
 **Реализация C:** [kem_mlkem768.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-17)
@@ -10899,7 +10899,7 @@ SODIUM_EXPORT int crypto_kem_mlkem768_dec ( unsigned char ss [ crypto_kem_mlkem7
 **Форма вызова [`crypto_kem_mlkem768_dec`](../crypto.lm2#L6071):**
 
 ```lm2
-crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
+crypto.libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
 ```
 
 **Реализация C:** [kem_mlkem768.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-60)
@@ -10931,7 +10931,7 @@ SODIUM_EXPORT int crypto_kem_mlkem768_enc ( unsigned char ct [ crypto_kem_mlkem7
 **Форма вызова [`crypto_kem_mlkem768_enc`](../crypto.lm2#L6011):**
 
 ```lm2
-crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
+crypto.libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
 ```
 
 **Реализация C:** [kem_mlkem768.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-47)
@@ -10964,7 +10964,7 @@ SODIUM_EXPORT int crypto_kem_mlkem768_enc_deterministic ( unsigned char ct [ cry
 **Форма вызова [`crypto_kem_mlkem768_enc_deterministic`](../crypto.lm2#L6028):**
 
 ```lm2
-crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_pk input_seed)
+crypto.libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_pk input_seed)
 ```
 
 **Реализация C:** [kem_mlkem768.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-53)
@@ -10995,7 +10995,7 @@ SODIUM_EXPORT int crypto_kem_mlkem768_keypair ( unsigned char pk [ crypto_kem_ml
 **Форма вызова [`crypto_kem_mlkem768_keypair`](../crypto.lm2#L6055):**
 
 ```lm2
-crypto\libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
+crypto.libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
 ```
 
 **Реализация C:** [kem_mlkem768.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-41)
@@ -11023,7 +11023,7 @@ SODIUM_EXPORT size_t crypto_kem_mlkem768_publickeybytes ( void )
 **Форма вызова [`crypto_kem_mlkem768_publickeybytes`](../crypto.lm2#L7215):**
 
 ```lm2
-crypto\libsodium\crypto_kem_mlkem768_publickeybytes()
+crypto.libsodium\crypto_kem_mlkem768_publickeybytes()
 ```
 
 **Реализация C:** [kem_mlkem768.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-5)
@@ -11051,7 +11051,7 @@ SODIUM_EXPORT size_t crypto_kem_mlkem768_secretkeybytes ( void )
 **Форма вызова [`crypto_kem_mlkem768_secretkeybytes`](../crypto.lm2#L7220):**
 
 ```lm2
-crypto\libsodium\crypto_kem_mlkem768_secretkeybytes()
+crypto.libsodium\crypto_kem_mlkem768_secretkeybytes()
 ```
 
 **Реализация C:** [kem_mlkem768.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-11)
@@ -11083,7 +11083,7 @@ SODIUM_EXPORT int crypto_kem_mlkem768_seed_keypair ( unsigned char pk [ crypto_k
 **Форма вызова [`crypto_kem_mlkem768_seed_keypair`](../crypto.lm2#L6043):**
 
 ```lm2
-crypto\libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
+crypto.libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
 ```
 
 **Реализация C:** [kem_mlkem768.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-35)
@@ -11111,7 +11111,7 @@ SODIUM_EXPORT size_t crypto_kem_mlkem768_seedbytes ( void )
 **Форма вызова [`crypto_kem_mlkem768_seedbytes`](../crypto.lm2#L7225):**
 
 ```lm2
-crypto\libsodium\crypto_kem_mlkem768_seedbytes()
+crypto.libsodium\crypto_kem_mlkem768_seedbytes()
 ```
 
 **Реализация C:** [kem_mlkem768.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-29)
@@ -11139,7 +11139,7 @@ SODIUM_EXPORT size_t crypto_kem_mlkem768_sharedsecretbytes ( void )
 **Форма вызова [`crypto_kem_mlkem768_sharedsecretbytes`](../crypto.lm2#L7230):**
 
 ```lm2
-crypto\libsodium\crypto_kem_mlkem768_sharedsecretbytes()
+crypto.libsodium\crypto_kem_mlkem768_sharedsecretbytes()
 ```
 
 **Реализация C:** [kem_mlkem768.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-23)
@@ -11167,7 +11167,7 @@ SODIUM_EXPORT const char * crypto_kem_primitive ( void )
 **Форма вызова [`crypto_kem_primitive`](../crypto.lm2#L6333):**
 
 ```lm2
-crypto\libsodium\crypto_kem_primitive()
+crypto.libsodium\crypto_kem_primitive()
 ```
 
 **Реализация C:** [crypto_kem.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-34)
@@ -11195,7 +11195,7 @@ SODIUM_EXPORT size_t crypto_kem_publickeybytes ( void )
 **Форма вызова [`crypto_kem_publickeybytes`](../crypto.lm2#L7235):**
 
 ```lm2
-crypto\libsodium\crypto_kem_publickeybytes()
+crypto.libsodium\crypto_kem_publickeybytes()
 ```
 
 **Реализация C:** [crypto_kem.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-4)
@@ -11223,7 +11223,7 @@ SODIUM_EXPORT size_t crypto_kem_secretkeybytes ( void )
 **Форма вызова [`crypto_kem_secretkeybytes`](../crypto.lm2#L7240):**
 
 ```lm2
-crypto\libsodium\crypto_kem_secretkeybytes()
+crypto.libsodium\crypto_kem_secretkeybytes()
 ```
 
 **Реализация C:** [crypto_kem.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-10)
@@ -11255,7 +11255,7 @@ SODIUM_EXPORT int crypto_kem_seed_keypair ( unsigned char * pk , unsigned char *
 **Форма вызова [`crypto_kem_seed_keypair`](../crypto.lm2#L4715):**
 
 ```lm2
-crypto\libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
+crypto.libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
 ```
 
 **Реализация C:** [crypto_kem.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-40)
@@ -11283,7 +11283,7 @@ SODIUM_EXPORT size_t crypto_kem_seedbytes ( void )
 **Форма вызова [`crypto_kem_seedbytes`](../crypto.lm2#L7245):**
 
 ```lm2
-crypto\libsodium\crypto_kem_seedbytes()
+crypto.libsodium\crypto_kem_seedbytes()
 ```
 
 <a id="worked-capi_baa304d239a9b5b6"></a>
@@ -11292,7 +11292,7 @@ crypto\libsodium\crypto_kem_seedbytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_kem_seedbytes()` байтов?
 
 ```lm2
-size_t: bytes := crypto\libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
+size_t: bytes := crypto.libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -11322,7 +11322,7 @@ SODIUM_EXPORT size_t crypto_kem_sharedsecretbytes ( void )
 **Форма вызова [`crypto_kem_sharedsecretbytes`](../crypto.lm2#L7250):**
 
 ```lm2
-crypto\libsodium\crypto_kem_sharedsecretbytes()
+crypto.libsodium\crypto_kem_sharedsecretbytes()
 ```
 
 **Реализация C:** [crypto_kem.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-22)
@@ -11350,7 +11350,7 @@ SODIUM_EXPORT size_t crypto_kem_xwing_ciphertextbytes ( void )
 **Форма вызова [`crypto_kem_xwing_ciphertextbytes`](../crypto.lm2#L7255):**
 
 ```lm2
-crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
+crypto.libsodium\crypto_kem_xwing_ciphertextbytes()
 ```
 
 **Реализация C:** [kem_xwing.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-66)
@@ -11382,7 +11382,7 @@ SODIUM_EXPORT int crypto_kem_xwing_dec ( unsigned char ss [ crypto_kem_xwing_SHA
 **Форма вызова [`crypto_kem_xwing_dec`](../crypto.lm2#L6145):**
 
 ```lm2
-crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
+crypto.libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
 ```
 
 **Реализация C:** [kem_xwing.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-170)
@@ -11414,7 +11414,7 @@ SODIUM_EXPORT int crypto_kem_xwing_enc ( unsigned char ct [ crypto_kem_xwing_CIP
 **Форма вызова [`crypto_kem_xwing_enc`](../crypto.lm2#L6086):**
 
 ```lm2
-crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
+crypto.libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
 ```
 
 **Реализация C:** [kem_xwing.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-155)
@@ -11447,7 +11447,7 @@ SODIUM_EXPORT int crypto_kem_xwing_enc_deterministic ( unsigned char ct [ crypto
 **Форма вызова [`crypto_kem_xwing_enc_deterministic`](../crypto.lm2#L6102):**
 
 ```lm2
-crypto\libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk input_seed)
+crypto.libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk input_seed)
 ```
 
 **Реализация C:** [kem_xwing.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-118)
@@ -11478,7 +11478,7 @@ SODIUM_EXPORT int crypto_kem_xwing_keypair ( unsigned char pk [ crypto_kem_xwing
 **Форма вызова [`crypto_kem_xwing_keypair`](../crypto.lm2#L6129):**
 
 ```lm2
-crypto\libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
+crypto.libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
 ```
 
 **Реализация C:** [kem_xwing.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-105)
@@ -11506,7 +11506,7 @@ SODIUM_EXPORT size_t crypto_kem_xwing_publickeybytes ( void )
 **Форма вызова [`crypto_kem_xwing_publickeybytes`](../crypto.lm2#L7260):**
 
 ```lm2
-crypto\libsodium\crypto_kem_xwing_publickeybytes()
+crypto.libsodium\crypto_kem_xwing_publickeybytes()
 ```
 
 **Реализация C:** [kem_xwing.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-54)
@@ -11534,7 +11534,7 @@ SODIUM_EXPORT size_t crypto_kem_xwing_secretkeybytes ( void )
 **Форма вызова [`crypto_kem_xwing_secretkeybytes`](../crypto.lm2#L7265):**
 
 ```lm2
-crypto\libsodium\crypto_kem_xwing_secretkeybytes()
+crypto.libsodium\crypto_kem_xwing_secretkeybytes()
 ```
 
 **Реализация C:** [kem_xwing.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-60)
@@ -11566,7 +11566,7 @@ SODIUM_EXPORT int crypto_kem_xwing_seed_keypair ( unsigned char pk [ crypto_kem_
 **Форма вызова [`crypto_kem_xwing_seed_keypair`](../crypto.lm2#L6117):**
 
 ```lm2
-crypto\libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
+crypto.libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
 ```
 
 **Реализация C:** [kem_xwing.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-84)
@@ -11594,7 +11594,7 @@ SODIUM_EXPORT size_t crypto_kem_xwing_seedbytes ( void )
 **Форма вызова [`crypto_kem_xwing_seedbytes`](../crypto.lm2#L7270):**
 
 ```lm2
-crypto\libsodium\crypto_kem_xwing_seedbytes()
+crypto.libsodium\crypto_kem_xwing_seedbytes()
 ```
 
 **Реализация C:** [kem_xwing.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-78)
@@ -11622,7 +11622,7 @@ SODIUM_EXPORT size_t crypto_kem_xwing_sharedsecretbytes ( void )
 **Форма вызова [`crypto_kem_xwing_sharedsecretbytes`](../crypto.lm2#L7275):**
 
 ```lm2
-crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
+crypto.libsodium\crypto_kem_xwing_sharedsecretbytes()
 ```
 
 **Реализация C:** [kem_xwing.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-72)
@@ -11656,7 +11656,7 @@ SODIUM_EXPORT int crypto_kx_client_session_keys ( unsigned char rx [ crypto_kx_S
 **Форма вызова [`crypto_kx_client_session_keys`](../crypto.lm2#L6189):**
 
 ```lm2
-crypto\libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk input_client_sk input_server_pk)
+crypto.libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk input_client_sk input_server_pk)
 ```
 
 **Реализация C:** [crypto_kx.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-34)
@@ -11687,7 +11687,7 @@ SODIUM_EXPORT int crypto_kx_keypair ( unsigned char pk [ crypto_kx_PUBLICKEYBYTE
 **Форма вызова [`crypto_kx_keypair`](../crypto.lm2#L6156):**
 
 ```lm2
-crypto\libsodium\crypto_kx_keypair(input_pk input_sk)
+crypto.libsodium\crypto_kx_keypair(input_pk input_sk)
 ```
 
 **Реализация C:** [crypto_kx.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-23)
@@ -11715,7 +11715,7 @@ SODIUM_EXPORT const char * crypto_kx_primitive ( void )
 **Форма вызова [`crypto_kx_primitive`](../crypto.lm2#L6338):**
 
 ```lm2
-crypto\libsodium\crypto_kx_primitive()
+crypto.libsodium\crypto_kx_primitive()
 ```
 
 **Реализация C:** [crypto_kx.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-140)
@@ -11743,7 +11743,7 @@ SODIUM_EXPORT size_t crypto_kx_publickeybytes ( void )
 **Форма вызова [`crypto_kx_publickeybytes`](../crypto.lm2#L7280):**
 
 ```lm2
-crypto\libsodium\crypto_kx_publickeybytes()
+crypto.libsodium\crypto_kx_publickeybytes()
 ```
 
 **Реализация C:** [crypto_kx.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-116)
@@ -11771,7 +11771,7 @@ SODIUM_EXPORT size_t crypto_kx_secretkeybytes ( void )
 **Форма вызова [`crypto_kx_secretkeybytes`](../crypto.lm2#L7285):**
 
 ```lm2
-crypto\libsodium\crypto_kx_secretkeybytes()
+crypto.libsodium\crypto_kx_secretkeybytes()
 ```
 
 **Реализация C:** [crypto_kx.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-122)
@@ -11803,7 +11803,7 @@ SODIUM_EXPORT int crypto_kx_seed_keypair ( unsigned char pk [ crypto_kx_PUBLICKE
 **Форма вызова [`crypto_kx_seed_keypair`](../crypto.lm2#L6170):**
 
 ```lm2
-crypto\libsodium\crypto_kx_seed_keypair(input_pk input_sk input_seed)
+crypto.libsodium\crypto_kx_seed_keypair(input_pk input_sk input_seed)
 ```
 
 **Реализация C:** [crypto_kx.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-13)
@@ -11831,7 +11831,7 @@ SODIUM_EXPORT size_t crypto_kx_seedbytes ( void )
 **Форма вызова [`crypto_kx_seedbytes`](../crypto.lm2#L7290):**
 
 ```lm2
-crypto\libsodium\crypto_kx_seedbytes()
+crypto.libsodium\crypto_kx_seedbytes()
 ```
 
 <a id="worked-capi_2e9791bb3578b8af"></a>
@@ -11840,7 +11840,7 @@ crypto\libsodium\crypto_kx_seedbytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_kx_seedbytes()` байтов?
 
 ```lm2
-size_t: bytes := crypto\libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2
+size_t: bytes := crypto.libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -11876,7 +11876,7 @@ SODIUM_EXPORT int crypto_kx_server_session_keys ( unsigned char rx [ crypto_kx_S
 **Форма вызова [`crypto_kx_server_session_keys`](../crypto.lm2#L6207):**
 
 ```lm2
-crypto\libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk input_server_sk input_client_pk)
+crypto.libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk input_server_sk input_client_pk)
 ```
 
 **Реализация C:** [crypto_kx.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-75)
@@ -11904,7 +11904,7 @@ SODIUM_EXPORT size_t crypto_kx_sessionkeybytes ( void )
 **Форма вызова [`crypto_kx_sessionkeybytes`](../crypto.lm2#L7295):**
 
 ```lm2
-crypto\libsodium\crypto_kx_sessionkeybytes()
+crypto.libsodium\crypto_kx_sessionkeybytes()
 ```
 
 **Реализация C:** [crypto_kx.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-134)
@@ -11937,7 +11937,7 @@ SODIUM_EXPORT int crypto_onetimeauth ( unsigned char * out , const unsigned char
 **Форма вызова [`crypto_onetimeauth`](../crypto.lm2#L4122):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth(input_out input_in input_inlen input_k)
+crypto.libsodium\crypto_onetimeauth(input_out input_in input_inlen input_k)
 ```
 
 **Реализация C:** [crypto_onetimeauth.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-24)
@@ -11965,7 +11965,7 @@ SODIUM_EXPORT size_t crypto_onetimeauth_bytes ( void )
 **Форма вызова [`crypto_onetimeauth_bytes`](../crypto.lm2#L7300):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_bytes()
+crypto.libsodium\crypto_onetimeauth_bytes()
 ```
 
 **Реализация C:** [crypto_onetimeauth.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-12)
@@ -11996,7 +11996,7 @@ SODIUM_EXPORT int crypto_onetimeauth_final ( crypto_onetimeauth_state * state , 
 **Форма вызова [`crypto_onetimeauth_final`](../crypto.lm2#L3119):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_final(input_state input_out)
+crypto.libsodium\crypto_onetimeauth_final(input_state input_out)
 ```
 
 **Реализация C:** [crypto_onetimeauth.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-55)
@@ -12027,7 +12027,7 @@ SODIUM_EXPORT int crypto_onetimeauth_init ( crypto_onetimeauth_state * state , c
 **Форма вызова [`crypto_onetimeauth_init`](../crypto.lm2#L3092):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_init(input_state input_key)
+crypto.libsodium\crypto_onetimeauth_init(input_state input_key)
 ```
 
 **Реализация C:** [crypto_onetimeauth.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-38)
@@ -12055,7 +12055,7 @@ SODIUM_EXPORT size_t crypto_onetimeauth_keybytes ( void )
 **Форма вызова [`crypto_onetimeauth_keybytes`](../crypto.lm2#L7305):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_keybytes()
+crypto.libsodium\crypto_onetimeauth_keybytes()
 ```
 
 **Реализация C:** [crypto_onetimeauth.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-18)
@@ -12083,7 +12083,7 @@ SODIUM_EXPORT void crypto_onetimeauth_keygen ( unsigned char k [ crypto_onetimea
 **Форма вызова [`crypto_onetimeauth_keygen`](../crypto.lm2#L8557):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_keygen(input_k)
+crypto.libsodium\crypto_onetimeauth_keygen(input_k)
 ```
 
 **Реализация C:** [crypto_onetimeauth.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-68)
@@ -12116,7 +12116,7 @@ SODIUM_EXPORT int crypto_onetimeauth_poly1305 ( unsigned char * out , const unsi
 **Форма вызова [`crypto_onetimeauth_poly1305`](../crypto.lm2#L4132):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_poly1305(input_out input_in input_inlen input_k)
+crypto.libsodium\crypto_onetimeauth_poly1305(input_out input_in input_inlen input_k)
 ```
 
 **Реализация C:** [onetimeauth_poly1305.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-18)
@@ -12144,7 +12144,7 @@ SODIUM_EXPORT size_t crypto_onetimeauth_poly1305_bytes ( void )
 **Форма вызова [`crypto_onetimeauth_poly1305_bytes`](../crypto.lm2#L7310):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_poly1305_bytes()
+crypto.libsodium\crypto_onetimeauth_poly1305_bytes()
 ```
 
 **Реализация C:** [onetimeauth_poly1305.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-56)
@@ -12175,7 +12175,7 @@ SODIUM_EXPORT int crypto_onetimeauth_poly1305_final ( crypto_onetimeauth_poly130
 **Форма вызова [`crypto_onetimeauth_poly1305_final`](../crypto.lm2#L3078):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_poly1305_final(input_state input_out)
+crypto.libsodium\crypto_onetimeauth_poly1305_final(input_state input_out)
 ```
 
 **Реализация C:** [onetimeauth_poly1305.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-49)
@@ -12206,7 +12206,7 @@ SODIUM_EXPORT int crypto_onetimeauth_poly1305_init ( crypto_onetimeauth_poly1305
 **Форма вызова [`crypto_onetimeauth_poly1305_init`](../crypto.lm2#L3049):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_poly1305_init(input_state input_key)
+crypto.libsodium\crypto_onetimeauth_poly1305_init(input_state input_key)
 ```
 
 **Реализация C:** [onetimeauth_poly1305.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-34)
@@ -12234,7 +12234,7 @@ SODIUM_EXPORT size_t crypto_onetimeauth_poly1305_keybytes ( void )
 **Форма вызова [`crypto_onetimeauth_poly1305_keybytes`](../crypto.lm2#L7315):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_poly1305_keybytes()
+crypto.libsodium\crypto_onetimeauth_poly1305_keybytes()
 ```
 
 **Реализация C:** [onetimeauth_poly1305.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-62)
@@ -12262,7 +12262,7 @@ SODIUM_EXPORT void crypto_onetimeauth_poly1305_keygen ( unsigned char k [ crypto
 **Форма вызова [`crypto_onetimeauth_poly1305_keygen`](../crypto.lm2#L8567):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
+crypto.libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
 ```
 
 **Реализация C:** [onetimeauth_poly1305.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-74)
@@ -12290,7 +12290,7 @@ SODIUM_EXPORT size_t crypto_onetimeauth_poly1305_statebytes ( void )
 **Форма вызова [`crypto_onetimeauth_poly1305_statebytes`](../crypto.lm2#L7320):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_poly1305_statebytes()
+crypto.libsodium\crypto_onetimeauth_poly1305_statebytes()
 ```
 
 **Реализация C:** [onetimeauth_poly1305.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-68)
@@ -12322,7 +12322,7 @@ SODIUM_EXPORT int crypto_onetimeauth_poly1305_update ( crypto_onetimeauth_poly13
 **Форма вызова [`crypto_onetimeauth_poly1305_update`](../crypto.lm2#L3064):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [onetimeauth_poly1305.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-41)
@@ -12355,7 +12355,7 @@ SODIUM_EXPORT int crypto_onetimeauth_poly1305_verify ( const unsigned char * h ,
 **Форма вызова [`crypto_onetimeauth_poly1305_verify`](../crypto.lm2#L2488):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_poly1305_verify(input_h input_in input_inlen input_k)
+crypto.libsodium\crypto_onetimeauth_poly1305_verify(input_h input_in input_inlen input_k)
 ```
 
 **Реализация C:** [onetimeauth_poly1305.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-25)
@@ -12383,7 +12383,7 @@ SODIUM_EXPORT const char * crypto_onetimeauth_primitive ( void )
 **Форма вызова [`crypto_onetimeauth_primitive`](../crypto.lm2#L6343):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_primitive()
+crypto.libsodium\crypto_onetimeauth_primitive()
 ```
 
 **Реализация C:** [crypto_onetimeauth.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-63)
@@ -12411,7 +12411,7 @@ SODIUM_EXPORT size_t crypto_onetimeauth_statebytes ( void )
 **Форма вызова [`crypto_onetimeauth_statebytes`](../crypto.lm2#L7325):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_statebytes()
+crypto.libsodium\crypto_onetimeauth_statebytes()
 ```
 
 **Реализация C:** [crypto_onetimeauth.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-6)
@@ -12443,7 +12443,7 @@ SODIUM_EXPORT int crypto_onetimeauth_update ( crypto_onetimeauth_state * state ,
 **Форма вызова [`crypto_onetimeauth_update`](../crypto.lm2#L3106):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [crypto_onetimeauth.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-46)
@@ -12476,7 +12476,7 @@ SODIUM_EXPORT int crypto_onetimeauth_verify ( const unsigned char * h , const un
 **Форма вызова [`crypto_onetimeauth_verify`](../crypto.lm2#L2498):**
 
 ```lm2
-crypto\libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
+crypto.libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
 ```
 
 **Реализация C:** [crypto_onetimeauth.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-31)
@@ -12515,7 +12515,7 @@ SODIUM_EXPORT int crypto_pwhash ( unsigned char * const out , unsigned long long
 **Форма вызова [`crypto_pwhash`](../crypto.lm2#L5829):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
+crypto.libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
 ```
 
 **Реализация C:** [crypto_pwhash.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-129)
@@ -12543,7 +12543,7 @@ SODIUM_EXPORT int crypto_pwhash_alg_argon2i13 ( void )
 **Форма вызова [`crypto_pwhash_alg_argon2i13`](../crypto.lm2#L6406):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_alg_argon2i13()
+crypto.libsodium\crypto_pwhash_alg_argon2i13()
 ```
 
 **Реализация C:** [crypto_pwhash.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-9)
@@ -12571,7 +12571,7 @@ SODIUM_EXPORT int crypto_pwhash_alg_argon2id13 ( void )
 **Форма вызова [`crypto_pwhash_alg_argon2id13`](../crypto.lm2#L6411):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_alg_argon2id13()
+crypto.libsodium\crypto_pwhash_alg_argon2id13()
 ```
 
 **Реализация C:** [crypto_pwhash.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-15)
@@ -12599,7 +12599,7 @@ SODIUM_EXPORT int crypto_pwhash_alg_default ( void )
 **Форма вызова [`crypto_pwhash_alg_default`](../crypto.lm2#L6416):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_alg_default()
+crypto.libsodium\crypto_pwhash_alg_default()
 ```
 
 **Реализация C:** [crypto_pwhash.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-21)
@@ -12636,7 +12636,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2i ( unsigned char * const out , unsigned l
 **Форма вызова [`crypto_pwhash_argon2i`](../crypto.lm2#L5841):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
+crypto.libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
 ```
 
 **Реализация C:** [pwhash_argon2i.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-140)
@@ -12664,7 +12664,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2i_alg_argon2i13 ( void )
 **Форма вызова [`crypto_pwhash_argon2i_alg_argon2i13`](../crypto.lm2#L6421):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_alg_argon2i13()
+crypto.libsodium\crypto_pwhash_argon2i_alg_argon2i13()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-22)
@@ -12692,7 +12692,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_bytes_max ( void )
 **Форма вызова [`crypto_pwhash_argon2i_bytes_max`](../crypto.lm2#L7330):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_bytes_max()
+crypto.libsodium\crypto_pwhash_argon2i_bytes_max()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-35)
@@ -12720,7 +12720,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_bytes_min ( void )
 **Форма вызова [`crypto_pwhash_argon2i_bytes_min`](../crypto.lm2#L7335):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_bytes_min()
+crypto.libsodium\crypto_pwhash_argon2i_bytes_min()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-28)
@@ -12748,7 +12748,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_interactive ( void )
 **Форма вызова [`crypto_pwhash_argon2i_memlimit_interactive`](../crypto.lm2#L7340):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_memlimit_interactive()
+crypto.libsodium\crypto_pwhash_argon2i_memlimit_interactive()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-110)
@@ -12776,7 +12776,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_max ( void )
 **Форма вызова [`crypto_pwhash_argon2i_memlimit_max`](../crypto.lm2#L7345):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_memlimit_max()
+crypto.libsodium\crypto_pwhash_argon2i_memlimit_max()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-97)
@@ -12804,7 +12804,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_min ( void )
 **Форма вызова [`crypto_pwhash_argon2i_memlimit_min`](../crypto.lm2#L7350):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_memlimit_min()
+crypto.libsodium\crypto_pwhash_argon2i_memlimit_min()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-90)
@@ -12832,7 +12832,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_moderate ( void )
 **Форма вызова [`crypto_pwhash_argon2i_memlimit_moderate`](../crypto.lm2#L7355):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_memlimit_moderate()
+crypto.libsodium\crypto_pwhash_argon2i_memlimit_moderate()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-122)
@@ -12860,7 +12860,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_sensitive ( void )
 **Форма вызова [`crypto_pwhash_argon2i_memlimit_sensitive`](../crypto.lm2#L7360):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
+crypto.libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-134)
@@ -12888,7 +12888,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_interactive ( void )
 **Форма вызова [`crypto_pwhash_argon2i_opslimit_interactive`](../crypto.lm2#L7365):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_opslimit_interactive()
+crypto.libsodium\crypto_pwhash_argon2i_opslimit_interactive()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-104)
@@ -12916,7 +12916,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_max ( void )
 **Форма вызова [`crypto_pwhash_argon2i_opslimit_max`](../crypto.lm2#L7370):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_opslimit_max()
+crypto.libsodium\crypto_pwhash_argon2i_opslimit_max()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-83)
@@ -12944,7 +12944,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_min ( void )
 **Форма вызова [`crypto_pwhash_argon2i_opslimit_min`](../crypto.lm2#L7375):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_opslimit_min()
+crypto.libsodium\crypto_pwhash_argon2i_opslimit_min()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-76)
@@ -12972,7 +12972,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_moderate ( void )
 **Форма вызова [`crypto_pwhash_argon2i_opslimit_moderate`](../crypto.lm2#L7380):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_opslimit_moderate()
+crypto.libsodium\crypto_pwhash_argon2i_opslimit_moderate()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-116)
@@ -13000,7 +13000,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_sensitive ( void )
 **Форма вызова [`crypto_pwhash_argon2i_opslimit_sensitive`](../crypto.lm2#L7385):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
+crypto.libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-128)
@@ -13028,7 +13028,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_passwd_max ( void )
 **Форма вызова [`crypto_pwhash_argon2i_passwd_max`](../crypto.lm2#L7390):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_passwd_max()
+crypto.libsodium\crypto_pwhash_argon2i_passwd_max()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-49)
@@ -13056,7 +13056,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_passwd_min ( void )
 **Форма вызова [`crypto_pwhash_argon2i_passwd_min`](../crypto.lm2#L7395):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_passwd_min()
+crypto.libsodium\crypto_pwhash_argon2i_passwd_min()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-42)
@@ -13084,7 +13084,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_saltbytes ( void )
 **Форма вызова [`crypto_pwhash_argon2i_saltbytes`](../crypto.lm2#L7400):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
+crypto.libsodium\crypto_pwhash_argon2i_saltbytes()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-56)
@@ -13118,7 +13118,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2i_str ( char out [ crypto_pwhash_argon2i_S
 **Форма вызова [`crypto_pwhash_argon2i_str`](../crypto.lm2#L2252):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
+crypto.libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
 ```
 
 **Реализация C:** [pwhash_argon2i.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-186)
@@ -13150,7 +13150,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2i_str_needs_rehash ( const char * str , un
 **Форма вызова [`crypto_pwhash_argon2i_str_needs_rehash`](../crypto.lm2#L2371):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit input_memlimit)
+crypto.libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit input_memlimit)
 ```
 
 **Реализация C:** [pwhash_argon2i.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-283)
@@ -13182,7 +13182,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2i_str_verify ( const char * str , const ch
 **Форма вызова [`crypto_pwhash_argon2i_str_verify`](../crypto.lm2#L2336):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_passwdlen)
+crypto.libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_passwdlen)
 ```
 
 **Реализация C:** [pwhash_argon2i.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-217)
@@ -13210,7 +13210,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2i_strbytes ( void )
 **Форма вызова [`crypto_pwhash_argon2i_strbytes`](../crypto.lm2#L7405):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_strbytes()
+crypto.libsodium\crypto_pwhash_argon2i_strbytes()
 ```
 
 <a id="worked-capi_df799ca12c52ef72"></a>
@@ -13219,7 +13219,7 @@ crypto\libsodium\crypto_pwhash_argon2i_strbytes()
 Сравним результат `crypto_pwhash_argon2i_strbytes` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t crypto\libsodium\crypto_pwhash_argon2i_strbytes()
+measured :size_t crypto.libsodium\crypto_pwhash_argon2i_strbytes()
 atLeast16 :int (measured >= 16)
 ```
 
@@ -13250,7 +13250,7 @@ SODIUM_EXPORT const char * crypto_pwhash_argon2i_strprefix ( void )
 **Форма вызова [`crypto_pwhash_argon2i_strprefix`](../crypto.lm2#L6348):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2i_strprefix()
+crypto.libsodium\crypto_pwhash_argon2i_strprefix()
 ```
 
 **Реализация C:** [pwhash_argon2i.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-70)
@@ -13287,7 +13287,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2id ( unsigned char * const out , unsigned 
 **Форма вызова [`crypto_pwhash_argon2id`](../crypto.lm2#L5853):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
+crypto.libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
 ```
 
 **Реализация C:** [pwhash_argon2id.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-136)
@@ -13315,7 +13315,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2id_alg_argon2id13 ( void )
 **Форма вызова [`crypto_pwhash_argon2id_alg_argon2id13`](../crypto.lm2#L6426):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_alg_argon2id13()
+crypto.libsodium\crypto_pwhash_argon2id_alg_argon2id13()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-18)
@@ -13343,7 +13343,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_bytes_max ( void )
 **Форма вызова [`crypto_pwhash_argon2id_bytes_max`](../crypto.lm2#L7410):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_bytes_max()
+crypto.libsodium\crypto_pwhash_argon2id_bytes_max()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-31)
@@ -13371,7 +13371,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_bytes_min ( void )
 **Форма вызова [`crypto_pwhash_argon2id_bytes_min`](../crypto.lm2#L7415):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_bytes_min()
+crypto.libsodium\crypto_pwhash_argon2id_bytes_min()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-24)
@@ -13399,7 +13399,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_interactive ( void )
 **Форма вызова [`crypto_pwhash_argon2id_memlimit_interactive`](../crypto.lm2#L7420):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_memlimit_interactive()
+crypto.libsodium\crypto_pwhash_argon2id_memlimit_interactive()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-106)
@@ -13427,7 +13427,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_max ( void )
 **Форма вызова [`crypto_pwhash_argon2id_memlimit_max`](../crypto.lm2#L7425):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_memlimit_max()
+crypto.libsodium\crypto_pwhash_argon2id_memlimit_max()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-93)
@@ -13455,7 +13455,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_min ( void )
 **Форма вызова [`crypto_pwhash_argon2id_memlimit_min`](../crypto.lm2#L7430):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_memlimit_min()
+crypto.libsodium\crypto_pwhash_argon2id_memlimit_min()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-86)
@@ -13483,7 +13483,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_moderate ( void )
 **Форма вызова [`crypto_pwhash_argon2id_memlimit_moderate`](../crypto.lm2#L7435):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_memlimit_moderate()
+crypto.libsodium\crypto_pwhash_argon2id_memlimit_moderate()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-118)
@@ -13511,7 +13511,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_sensitive ( void )
 **Форма вызова [`crypto_pwhash_argon2id_memlimit_sensitive`](../crypto.lm2#L7440):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
+crypto.libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-130)
@@ -13539,7 +13539,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_interactive ( void )
 **Форма вызова [`crypto_pwhash_argon2id_opslimit_interactive`](../crypto.lm2#L7445):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_opslimit_interactive()
+crypto.libsodium\crypto_pwhash_argon2id_opslimit_interactive()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-100)
@@ -13567,7 +13567,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_max ( void )
 **Форма вызова [`crypto_pwhash_argon2id_opslimit_max`](../crypto.lm2#L7450):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_opslimit_max()
+crypto.libsodium\crypto_pwhash_argon2id_opslimit_max()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-79)
@@ -13595,7 +13595,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_min ( void )
 **Форма вызова [`crypto_pwhash_argon2id_opslimit_min`](../crypto.lm2#L7455):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_opslimit_min()
+crypto.libsodium\crypto_pwhash_argon2id_opslimit_min()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-72)
@@ -13623,7 +13623,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_moderate ( void )
 **Форма вызова [`crypto_pwhash_argon2id_opslimit_moderate`](../crypto.lm2#L7460):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_opslimit_moderate()
+crypto.libsodium\crypto_pwhash_argon2id_opslimit_moderate()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-112)
@@ -13651,7 +13651,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_sensitive ( void )
 **Форма вызова [`crypto_pwhash_argon2id_opslimit_sensitive`](../crypto.lm2#L7465):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
+crypto.libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-124)
@@ -13679,7 +13679,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_passwd_max ( void )
 **Форма вызова [`crypto_pwhash_argon2id_passwd_max`](../crypto.lm2#L7470):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_passwd_max()
+crypto.libsodium\crypto_pwhash_argon2id_passwd_max()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-45)
@@ -13707,7 +13707,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_passwd_min ( void )
 **Форма вызова [`crypto_pwhash_argon2id_passwd_min`](../crypto.lm2#L7475):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_passwd_min()
+crypto.libsodium\crypto_pwhash_argon2id_passwd_min()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-38)
@@ -13735,7 +13735,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_saltbytes ( void )
 **Форма вызова [`crypto_pwhash_argon2id_saltbytes`](../crypto.lm2#L7480):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
+crypto.libsodium\crypto_pwhash_argon2id_saltbytes()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-52)
@@ -13769,7 +13769,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2id_str ( char out [ crypto_pwhash_argon2id
 **Форма вызова [`crypto_pwhash_argon2id_str`](../crypto.lm2#L2270):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
+crypto.libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
 ```
 
 **Реализация C:** [pwhash_argon2id.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-182)
@@ -13801,7 +13801,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2id_str_needs_rehash ( const char * str , u
 **Форма вызова [`crypto_pwhash_argon2id_str_needs_rehash`](../crypto.lm2#L2378):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimit input_memlimit)
+crypto.libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimit input_memlimit)
 ```
 
 **Реализация C:** [pwhash_argon2i.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-290)
@@ -13833,7 +13833,7 @@ SODIUM_EXPORT int crypto_pwhash_argon2id_str_verify ( const char * str , const c
 **Форма вызова [`crypto_pwhash_argon2id_str_verify`](../crypto.lm2#L2343):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_passwdlen)
+crypto.libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_passwdlen)
 ```
 
 **Реализация C:** [pwhash_argon2id.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-213)
@@ -13861,7 +13861,7 @@ SODIUM_EXPORT size_t crypto_pwhash_argon2id_strbytes ( void )
 **Форма вызова [`crypto_pwhash_argon2id_strbytes`](../crypto.lm2#L7485):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_strbytes()
+crypto.libsodium\crypto_pwhash_argon2id_strbytes()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-60)
@@ -13889,7 +13889,7 @@ SODIUM_EXPORT const char * crypto_pwhash_argon2id_strprefix ( void )
 **Форма вызова [`crypto_pwhash_argon2id_strprefix`](../crypto.lm2#L6353):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_argon2id_strprefix()
+crypto.libsodium\crypto_pwhash_argon2id_strprefix()
 ```
 
 **Реализация C:** [pwhash_argon2id.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-66)
@@ -13917,7 +13917,7 @@ SODIUM_EXPORT size_t crypto_pwhash_bytes_max ( void )
 **Форма вызова [`crypto_pwhash_bytes_max`](../crypto.lm2#L7490):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_bytes_max()
+crypto.libsodium\crypto_pwhash_bytes_max()
 ```
 
 **Реализация C:** [crypto_pwhash.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-33)
@@ -13945,7 +13945,7 @@ SODIUM_EXPORT size_t crypto_pwhash_bytes_min ( void )
 **Форма вызова [`crypto_pwhash_bytes_min`](../crypto.lm2#L7495):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_bytes_min()
+crypto.libsodium\crypto_pwhash_bytes_min()
 ```
 
 **Реализация C:** [crypto_pwhash.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-27)
@@ -13973,7 +13973,7 @@ SODIUM_EXPORT size_t crypto_pwhash_memlimit_interactive ( void )
 **Форма вызова [`crypto_pwhash_memlimit_interactive`](../crypto.lm2#L7500):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_memlimit_interactive()
+crypto.libsodium\crypto_pwhash_memlimit_interactive()
 ```
 
 **Реализация C:** [crypto_pwhash.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-99)
@@ -14001,7 +14001,7 @@ SODIUM_EXPORT size_t crypto_pwhash_memlimit_max ( void )
 **Форма вызова [`crypto_pwhash_memlimit_max`](../crypto.lm2#L7505):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_memlimit_max()
+crypto.libsodium\crypto_pwhash_memlimit_max()
 ```
 
 **Реализация C:** [crypto_pwhash.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-87)
@@ -14029,7 +14029,7 @@ SODIUM_EXPORT size_t crypto_pwhash_memlimit_min ( void )
 **Форма вызова [`crypto_pwhash_memlimit_min`](../crypto.lm2#L7510):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_memlimit_min()
+crypto.libsodium\crypto_pwhash_memlimit_min()
 ```
 
 **Реализация C:** [crypto_pwhash.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-81)
@@ -14057,7 +14057,7 @@ SODIUM_EXPORT size_t crypto_pwhash_memlimit_moderate ( void )
 **Форма вызова [`crypto_pwhash_memlimit_moderate`](../crypto.lm2#L7515):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_memlimit_moderate()
+crypto.libsodium\crypto_pwhash_memlimit_moderate()
 ```
 
 **Реализация C:** [crypto_pwhash.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-111)
@@ -14085,7 +14085,7 @@ SODIUM_EXPORT size_t crypto_pwhash_memlimit_sensitive ( void )
 **Форма вызова [`crypto_pwhash_memlimit_sensitive`](../crypto.lm2#L7520):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_memlimit_sensitive()
+crypto.libsodium\crypto_pwhash_memlimit_sensitive()
 ```
 
 **Реализация C:** [crypto_pwhash.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-123)
@@ -14113,7 +14113,7 @@ SODIUM_EXPORT size_t crypto_pwhash_opslimit_interactive ( void )
 **Форма вызова [`crypto_pwhash_opslimit_interactive`](../crypto.lm2#L7525):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_opslimit_interactive()
+crypto.libsodium\crypto_pwhash_opslimit_interactive()
 ```
 
 **Реализация C:** [crypto_pwhash.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-93)
@@ -14141,7 +14141,7 @@ SODIUM_EXPORT size_t crypto_pwhash_opslimit_max ( void )
 **Форма вызова [`crypto_pwhash_opslimit_max`](../crypto.lm2#L7530):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_opslimit_max()
+crypto.libsodium\crypto_pwhash_opslimit_max()
 ```
 
 **Реализация C:** [crypto_pwhash.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-75)
@@ -14169,7 +14169,7 @@ SODIUM_EXPORT size_t crypto_pwhash_opslimit_min ( void )
 **Форма вызова [`crypto_pwhash_opslimit_min`](../crypto.lm2#L7535):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_opslimit_min()
+crypto.libsodium\crypto_pwhash_opslimit_min()
 ```
 
 **Реализация C:** [crypto_pwhash.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-69)
@@ -14197,7 +14197,7 @@ SODIUM_EXPORT size_t crypto_pwhash_opslimit_moderate ( void )
 **Форма вызова [`crypto_pwhash_opslimit_moderate`](../crypto.lm2#L7540):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_opslimit_moderate()
+crypto.libsodium\crypto_pwhash_opslimit_moderate()
 ```
 
 **Реализация C:** [crypto_pwhash.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-105)
@@ -14225,7 +14225,7 @@ SODIUM_EXPORT size_t crypto_pwhash_opslimit_sensitive ( void )
 **Форма вызова [`crypto_pwhash_opslimit_sensitive`](../crypto.lm2#L7545):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_opslimit_sensitive()
+crypto.libsodium\crypto_pwhash_opslimit_sensitive()
 ```
 
 **Реализация C:** [crypto_pwhash.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-117)
@@ -14253,7 +14253,7 @@ SODIUM_EXPORT size_t crypto_pwhash_passwd_max ( void )
 **Форма вызова [`crypto_pwhash_passwd_max`](../crypto.lm2#L7550):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_passwd_max()
+crypto.libsodium\crypto_pwhash_passwd_max()
 ```
 
 **Реализация C:** [crypto_pwhash.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-45)
@@ -14281,7 +14281,7 @@ SODIUM_EXPORT size_t crypto_pwhash_passwd_min ( void )
 **Форма вызова [`crypto_pwhash_passwd_min`](../crypto.lm2#L7555):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_passwd_min()
+crypto.libsodium\crypto_pwhash_passwd_min()
 ```
 
 **Реализация C:** [crypto_pwhash.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-39)
@@ -14309,7 +14309,7 @@ SODIUM_EXPORT const char * crypto_pwhash_primitive ( void ) __attribute__ ( ( wa
 **Форма вызова [`crypto_pwhash_primitive`](../crypto.lm2#L6358):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_primitive()
+crypto.libsodium\crypto_pwhash_primitive()
 ```
 
 **Реализация C:** [crypto_pwhash.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-210)
@@ -14337,7 +14337,7 @@ SODIUM_EXPORT size_t crypto_pwhash_saltbytes ( void )
 **Форма вызова [`crypto_pwhash_saltbytes`](../crypto.lm2#L7560):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_saltbytes()
+crypto.libsodium\crypto_pwhash_saltbytes()
 ```
 
 **Реализация C:** [crypto_pwhash.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-51)
@@ -14373,7 +14373,7 @@ SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256 ( unsigned char * const out
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256`](../crypto.lm2#L5803):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit)
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit)
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-158)
@@ -14401,7 +14401,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_bytes_max ( void )
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../crypto.lm2#L7565):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-74)
@@ -14429,7 +14429,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_bytes_min ( void )
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../crypto.lm2#L7570):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-68)
@@ -14467,7 +14467,7 @@ SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_ll ( const uint8_t * passwd
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_ll`](../crypto.lm2#L2545):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwdlen input_salt input_saltlen input_N input_r input_p input_buf input_buflen)
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwdlen input_salt input_saltlen input_N input_r input_p input_buf input_buflen)
 ```
 
 **Реализация C:** [crypto_scrypt-common.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fcrypto_scrypt-common.c&lang=ru#line-244)
@@ -14495,7 +14495,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_memlimit_interactive ( v
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../crypto.lm2#L7575):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-140)
@@ -14523,7 +14523,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_memlimit_max ( void )
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../crypto.lm2#L7580):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-128)
@@ -14551,7 +14551,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_memlimit_min ( void )
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../crypto.lm2#L7585):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-122)
@@ -14579,7 +14579,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive ( voi
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../crypto.lm2#L7590):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-152)
@@ -14607,7 +14607,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_opslimit_interactive ( v
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../crypto.lm2#L7595):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-134)
@@ -14635,7 +14635,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_opslimit_max ( void )
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../crypto.lm2#L7600):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-116)
@@ -14663,7 +14663,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_opslimit_min ( void )
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../crypto.lm2#L7605):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-110)
@@ -14691,7 +14691,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive ( voi
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../crypto.lm2#L7610):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-146)
@@ -14719,7 +14719,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_passwd_max ( void )
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../crypto.lm2#L7615):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-86)
@@ -14747,7 +14747,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_passwd_min ( void )
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../crypto.lm2#L7620):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-80)
@@ -14775,7 +14775,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_saltbytes ( void )
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../crypto.lm2#L7625):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-92)
@@ -14809,7 +14809,7 @@ SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_str ( char out [ crypto_pwh
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str`](../crypto.lm2#L2288):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-191)
@@ -14841,7 +14841,7 @@ SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_str_needs_rehash ( const ch
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../crypto.lm2#L2385):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str input_opslimit input_memlimit)
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str input_opslimit input_memlimit)
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-275)
@@ -14873,7 +14873,7 @@ SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_str_verify ( const char * s
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../crypto.lm2#L2350):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_passwd input_passwdlen)
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_passwd input_passwdlen)
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-245)
@@ -14901,7 +14901,7 @@ SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_strbytes ( void )
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../crypto.lm2#L7630):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
 ```
 
 <a id="worked-capi_d24a59b115457b86"></a>
@@ -14910,7 +14910,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
 Сравним результат `crypto_pwhash_scryptsalsa208sha256_strbytes` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
+measured :size_t crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
 atLeast16 :int (measured >= 16)
 ```
 
@@ -14941,7 +14941,7 @@ SODIUM_EXPORT const char * crypto_pwhash_scryptsalsa208sha256_strprefix ( void )
 **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../crypto.lm2#L6363):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
+crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
 ```
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-104)
@@ -14977,7 +14977,7 @@ SODIUM_EXPORT int crypto_pwhash_str ( char out [ crypto_pwhash_STRBYTES ] , cons
 **Форма вызова [`crypto_pwhash_str`](../crypto.lm2#L2234):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
+crypto.libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
 ```
 
 **Реализация C:** [crypto_pwhash.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-148)
@@ -15012,7 +15012,7 @@ SODIUM_EXPORT int crypto_pwhash_str_alg ( char out [ crypto_pwhash_STRBYTES ] , 
 **Форма вызова [`crypto_pwhash_str_alg`](../crypto.lm2#L2214):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen input_opslimit input_memlimit input_alg)
+crypto.libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen input_opslimit input_memlimit input_alg)
 ```
 
 **Реализация C:** [crypto_pwhash.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-157)
@@ -15044,7 +15044,7 @@ SODIUM_EXPORT int crypto_pwhash_str_needs_rehash ( const char * str , unsigned l
 **Форма вызова [`crypto_pwhash_str_needs_rehash`](../crypto.lm2#L2392):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_memlimit)
+crypto.libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_memlimit)
 ```
 
 **Реализация C:** [crypto_pwhash.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-193)
@@ -15076,7 +15076,7 @@ SODIUM_EXPORT int crypto_pwhash_str_verify ( const char * str , const char * con
 **Форма вызова [`crypto_pwhash_str_verify`](../crypto.lm2#L2357):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen)
+crypto.libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen)
 ```
 
 **Реализация C:** [crypto_pwhash.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-175)
@@ -15104,7 +15104,7 @@ SODIUM_EXPORT size_t crypto_pwhash_strbytes ( void )
 **Форма вызова [`crypto_pwhash_strbytes`](../crypto.lm2#L7635):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_strbytes()
+crypto.libsodium\crypto_pwhash_strbytes()
 ```
 
 <a id="worked-capi_efefb980a5ccbc1a"></a>
@@ -15113,7 +15113,7 @@ crypto\libsodium\crypto_pwhash_strbytes()
 Сравним результат `crypto_pwhash_strbytes` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t crypto\libsodium\crypto_pwhash_strbytes()
+measured :size_t crypto.libsodium\crypto_pwhash_strbytes()
 atLeast16 :int (measured >= 16)
 ```
 
@@ -15144,7 +15144,7 @@ SODIUM_EXPORT const char * crypto_pwhash_strprefix ( void )
 **Форма вызова [`crypto_pwhash_strprefix`](../crypto.lm2#L6368):**
 
 ```lm2
-crypto\libsodium\crypto_pwhash_strprefix()
+crypto.libsodium\crypto_pwhash_strprefix()
 ```
 
 **Реализация C:** [crypto_pwhash.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-63)
@@ -15178,7 +15178,7 @@ SODIUM_EXPORT int crypto_scalarmult ( unsigned char * q , const unsigned char * 
 **Форма вызова [`crypto_scalarmult`](../crypto.lm2#L3738):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
+crypto.libsodium\crypto_scalarmult(input_q input_n input_p)
 ```
 
 <details>
@@ -15218,7 +15218,7 @@ SODIUM_EXPORT int crypto_scalarmult_base ( unsigned char * q , const unsigned ch
 **Форма вызова [`crypto_scalarmult_base`](../crypto.lm2#L3598):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_base(input_q input_n)
+crypto.libsodium\crypto_scalarmult_base(input_q input_n)
 ```
 
 **Реализация C:** [crypto_scalarmult.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=ru#line-11)
@@ -15246,7 +15246,7 @@ SODIUM_EXPORT size_t crypto_scalarmult_bytes ( void )
 **Форма вызова [`crypto_scalarmult_bytes`](../crypto.lm2#L7640):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_bytes()
+crypto.libsodium\crypto_scalarmult_bytes()
 ```
 
 **Реализация C:** [crypto_scalarmult.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=ru#line-24)
@@ -15280,7 +15280,7 @@ SODIUM_EXPORT int crypto_scalarmult_curve25519 ( unsigned char * q , const unsig
 **Форма вызова [`crypto_scalarmult_curve25519`](../crypto.lm2#L3746):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
+crypto.libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
 ```
 
 <details>
@@ -15320,7 +15320,7 @@ SODIUM_EXPORT int crypto_scalarmult_curve25519_base ( unsigned char * q , const 
 **Форма вызова [`crypto_scalarmult_curve25519_base`](../crypto.lm2#L3604):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
+crypto.libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
 ```
 
 **Реализация C:** [scalarmult_curve25519.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=ru#line-31)
@@ -15348,7 +15348,7 @@ SODIUM_EXPORT size_t crypto_scalarmult_curve25519_bytes ( void )
 **Форма вызова [`crypto_scalarmult_curve25519_bytes`](../crypto.lm2#L7645):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_curve25519_bytes()
+crypto.libsodium\crypto_scalarmult_curve25519_bytes()
 ```
 
 **Реализация C:** [scalarmult_curve25519.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=ru#line-38)
@@ -15376,7 +15376,7 @@ SODIUM_EXPORT size_t crypto_scalarmult_curve25519_scalarbytes ( void )
 **Форма вызова [`crypto_scalarmult_curve25519_scalarbytes`](../crypto.lm2#L7650):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
+crypto.libsodium\crypto_scalarmult_curve25519_scalarbytes()
 ```
 
 **Реализация C:** [scalarmult_curve25519.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=ru#line-44)
@@ -15410,7 +15410,7 @@ SODIUM_EXPORT int crypto_scalarmult_ed25519 ( unsigned char * q , const unsigned
 **Форма вызова [`crypto_scalarmult_ed25519`](../crypto.lm2#L3754):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
+crypto.libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
 ```
 
 <details>
@@ -15450,7 +15450,7 @@ SODIUM_EXPORT int crypto_scalarmult_ed25519_base ( unsigned char * q , const uns
 **Форма вызова [`crypto_scalarmult_ed25519_base`](../crypto.lm2#L3610):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
+crypto.libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
 ```
 
 **Реализация C:** [scalarmult_ed25519_ref10.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-98)
@@ -15481,7 +15481,7 @@ SODIUM_EXPORT int crypto_scalarmult_ed25519_base_noclamp ( unsigned char * q , c
 **Форма вызова [`crypto_scalarmult_ed25519_base_noclamp`](../crypto.lm2#L3616):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
+crypto.libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
 ```
 
 **Реализация C:** [scalarmult_ed25519_ref10.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-105)
@@ -15509,7 +15509,7 @@ SODIUM_EXPORT size_t crypto_scalarmult_ed25519_bytes ( void )
 **Форма вызова [`crypto_scalarmult_ed25519_bytes`](../crypto.lm2#L7655):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_ed25519_bytes()
+crypto.libsodium\crypto_scalarmult_ed25519_bytes()
 ```
 
 <a id="worked-capi_775d9a54866f5668"></a>
@@ -15519,7 +15519,7 @@ crypto\libsodium\crypto_scalarmult_ed25519_bytes()
 
 ```lm2
 size_t:
-    bytes := crypto\libsodium\crypto_scalarmult_ed25519_bytes()
+    bytes := crypto.libsodium\crypto_scalarmult_ed25519_bytes()
     hexDigits := bytes * 2
 ```
 
@@ -15554,7 +15554,7 @@ SODIUM_EXPORT int crypto_scalarmult_ed25519_noclamp ( unsigned char * q , const 
 **Форма вызова [`crypto_scalarmult_ed25519_noclamp`](../crypto.lm2#L3761):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
+crypto.libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
 ```
 
 **Реализация C:** [scalarmult_ed25519_ref10.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-67)
@@ -15582,7 +15582,7 @@ SODIUM_EXPORT size_t crypto_scalarmult_ed25519_scalarbytes ( void )
 **Форма вызова [`crypto_scalarmult_ed25519_scalarbytes`](../crypto.lm2#L7660):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_ed25519_scalarbytes()
+crypto.libsodium\crypto_scalarmult_ed25519_scalarbytes()
 ```
 
 **Реализация C:** [scalarmult_ed25519_ref10.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-118)
@@ -15610,7 +15610,7 @@ SODIUM_EXPORT const char * crypto_scalarmult_primitive ( void )
 **Форма вызова [`crypto_scalarmult_primitive`](../crypto.lm2#L6373):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_primitive()
+crypto.libsodium\crypto_scalarmult_primitive()
 ```
 
 **Реализация C:** [crypto_scalarmult.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=ru#line-5)
@@ -15644,7 +15644,7 @@ SODIUM_EXPORT int crypto_scalarmult_ristretto255 ( unsigned char * q , const uns
 **Форма вызова [`crypto_scalarmult_ristretto255`](../crypto.lm2#L3769):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
+crypto.libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
 ```
 
 <details>
@@ -15684,7 +15684,7 @@ SODIUM_EXPORT int crypto_scalarmult_ristretto255_base ( unsigned char * q , cons
 **Форма вызова [`crypto_scalarmult_ristretto255_base`](../crypto.lm2#L3622):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
+crypto.libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
 ```
 
 **Реализация C:** [scalarmult_ristretto255_ref10.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=ru#line-34)
@@ -15712,7 +15712,7 @@ SODIUM_EXPORT size_t crypto_scalarmult_ristretto255_bytes ( void )
 **Форма вызова [`crypto_scalarmult_ristretto255_bytes`](../crypto.lm2#L7665):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_ristretto255_bytes()
+crypto.libsodium\crypto_scalarmult_ristretto255_bytes()
 ```
 
 **Реализация C:** [scalarmult_ristretto255_ref10.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=ru#line-54)
@@ -15740,7 +15740,7 @@ SODIUM_EXPORT size_t crypto_scalarmult_ristretto255_scalarbytes ( void )
 **Форма вызова [`crypto_scalarmult_ristretto255_scalarbytes`](../crypto.lm2#L7670):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_ristretto255_scalarbytes()
+crypto.libsodium\crypto_scalarmult_ristretto255_scalarbytes()
 ```
 
 **Реализация C:** [scalarmult_ristretto255_ref10.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=ru#line-60)
@@ -15768,7 +15768,7 @@ SODIUM_EXPORT size_t crypto_scalarmult_scalarbytes ( void )
 **Форма вызова [`crypto_scalarmult_scalarbytes`](../crypto.lm2#L7675):**
 
 ```lm2
-crypto\libsodium\crypto_scalarmult_scalarbytes()
+crypto.libsodium\crypto_scalarmult_scalarbytes()
 ```
 
 **Реализация C:** [crypto_scalarmult.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=ru#line-30)
@@ -15802,7 +15802,7 @@ SODIUM_EXPORT int crypto_secretbox ( unsigned char * c , const unsigned char * m
 **Форма вызова [`crypto_secretbox`](../crypto.lm2#L4339):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_secretbox(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [crypto_secretbox.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-48)
@@ -15830,7 +15830,7 @@ SODIUM_EXPORT size_t crypto_secretbox_boxzerobytes ( void )
 **Форма вызова [`crypto_secretbox_boxzerobytes`](../crypto.lm2#L7680):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_boxzerobytes()
+crypto.libsodium\crypto_secretbox_boxzerobytes()
 ```
 
 **Реализация C:** [crypto_secretbox.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-24)
@@ -15865,7 +15865,7 @@ SODIUM_EXPORT int crypto_secretbox_detached ( unsigned char * c , unsigned char 
 **Форма вызова [`crypto_secretbox_detached`](../crypto.lm2#L4834):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_detached(input_c input_mac input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_secretbox_detached(input_c input_mac input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [crypto_secretbox_easy.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-17)
@@ -15899,7 +15899,7 @@ SODIUM_EXPORT int crypto_secretbox_easy ( unsigned char * c , const unsigned cha
 **Форма вызова [`crypto_secretbox_easy`](../crypto.lm2#L4348):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_easy(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_secretbox_easy(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [crypto_secretbox_easy.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-71)
@@ -15927,7 +15927,7 @@ SODIUM_EXPORT size_t crypto_secretbox_keybytes ( void )
 **Форма вызова [`crypto_secretbox_keybytes`](../crypto.lm2#L7685):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_keybytes()
+crypto.libsodium\crypto_secretbox_keybytes()
 ```
 
 **Реализация C:** [crypto_secretbox.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-6)
@@ -15955,7 +15955,7 @@ SODIUM_EXPORT void crypto_secretbox_keygen ( unsigned char k [ crypto_secretbox_
 **Форма вызова [`crypto_secretbox_keygen`](../crypto.lm2#L8577):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_keygen(input_k)
+crypto.libsodium\crypto_secretbox_keygen(input_k)
 ```
 
 **Реализация C:** [crypto_secretbox.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-64)
@@ -15983,7 +15983,7 @@ SODIUM_EXPORT size_t crypto_secretbox_macbytes ( void )
 **Форма вызова [`crypto_secretbox_macbytes`](../crypto.lm2#L7690):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_macbytes()
+crypto.libsodium\crypto_secretbox_macbytes()
 ```
 
 **Реализация C:** [crypto_secretbox.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-30)
@@ -16011,7 +16011,7 @@ SODIUM_EXPORT size_t crypto_secretbox_messagebytes_max ( void )
 **Форма вызова [`crypto_secretbox_messagebytes_max`](../crypto.lm2#L7695):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_messagebytes_max()
+crypto.libsodium\crypto_secretbox_messagebytes_max()
 ```
 
 **Реализация C:** [crypto_secretbox.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-36)
@@ -16039,7 +16039,7 @@ SODIUM_EXPORT size_t crypto_secretbox_noncebytes ( void )
 **Форма вызова [`crypto_secretbox_noncebytes`](../crypto.lm2#L7700):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_noncebytes()
+crypto.libsodium\crypto_secretbox_noncebytes()
 ```
 
 **Реализация C:** [crypto_secretbox.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-12)
@@ -16073,7 +16073,7 @@ SODIUM_EXPORT int crypto_secretbox_open ( unsigned char * m , const unsigned cha
 **Форма вызова [`crypto_secretbox_open`](../crypto.lm2#L4520):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_k)
+crypto.libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [crypto_secretbox.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-56)
@@ -16108,7 +16108,7 @@ SODIUM_EXPORT int crypto_secretbox_open_detached ( unsigned char * m , const uns
 **Форма вызова [`crypto_secretbox_open_detached`](../crypto.lm2#L3952):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_open_detached(input_m input_c input_mac input_clen input_n input_k)
+crypto.libsodium\crypto_secretbox_open_detached(input_m input_c input_mac input_clen input_n input_k)
 ```
 
 **Реализация C:** [crypto_secretbox_easy.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-83)
@@ -16142,7 +16142,7 @@ SODIUM_EXPORT int crypto_secretbox_open_easy ( unsigned char * m , const unsigne
 **Форма вызова [`crypto_secretbox_open_easy`](../crypto.lm2#L4530):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_open_easy(input_m input_c input_clen input_n input_k)
+crypto.libsodium\crypto_secretbox_open_easy(input_m input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [crypto_secretbox_easy.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-138)
@@ -16170,7 +16170,7 @@ SODIUM_EXPORT const char * crypto_secretbox_primitive ( void )
 **Форма вызова [`crypto_secretbox_primitive`](../crypto.lm2#L6378):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_primitive()
+crypto.libsodium\crypto_secretbox_primitive()
 ```
 
 **Реализация C:** [crypto_secretbox.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-42)
@@ -16205,7 +16205,7 @@ SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_detached ( unsigned char * 
 **Форма вызова [`crypto_secretbox_xchacha20poly1305_detached`](../crypto.lm2#L4847):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_secretbox_xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-19)
@@ -16239,7 +16239,7 @@ SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_easy ( unsigned char * c , 
 **Форма вызова [`crypto_secretbox_xchacha20poly1305_easy`](../crypto.lm2#L4359):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xchacha20poly1305_easy(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_secretbox_xchacha20poly1305_easy(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-75)
@@ -16267,7 +16267,7 @@ SODIUM_EXPORT size_t crypto_secretbox_xchacha20poly1305_keybytes ( void )
 **Форма вызова [`crypto_secretbox_xchacha20poly1305_keybytes`](../crypto.lm2#L7705):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xchacha20poly1305_keybytes()
+crypto.libsodium\crypto_secretbox_xchacha20poly1305_keybytes()
 ```
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-159)
@@ -16295,7 +16295,7 @@ SODIUM_EXPORT size_t crypto_secretbox_xchacha20poly1305_macbytes ( void )
 **Форма вызова [`crypto_secretbox_xchacha20poly1305_macbytes`](../crypto.lm2#L7710):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xchacha20poly1305_macbytes()
+crypto.libsodium\crypto_secretbox_xchacha20poly1305_macbytes()
 ```
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-171)
@@ -16323,7 +16323,7 @@ SODIUM_EXPORT size_t crypto_secretbox_xchacha20poly1305_messagebytes_max ( void 
 **Форма вызова [`crypto_secretbox_xchacha20poly1305_messagebytes_max`](../crypto.lm2#L7715):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xchacha20poly1305_messagebytes_max()
+crypto.libsodium\crypto_secretbox_xchacha20poly1305_messagebytes_max()
 ```
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-177)
@@ -16351,7 +16351,7 @@ SODIUM_EXPORT size_t crypto_secretbox_xchacha20poly1305_noncebytes ( void )
 **Форма вызова [`crypto_secretbox_xchacha20poly1305_noncebytes`](../crypto.lm2#L7720):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xchacha20poly1305_noncebytes()
+crypto.libsodium\crypto_secretbox_xchacha20poly1305_noncebytes()
 ```
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-165)
@@ -16386,7 +16386,7 @@ SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_open_detached ( unsigned ch
 **Форма вызова [`crypto_secretbox_xchacha20poly1305_open_detached`](../crypto.lm2#L3965):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_k)
+crypto.libsodium\crypto_secretbox_xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_k)
 ```
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-89)
@@ -16420,7 +16420,7 @@ SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_open_easy ( unsigned char *
 **Форма вызова [`crypto_secretbox_xchacha20poly1305_open_easy`](../crypto.lm2#L4542):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_k)
+crypto.libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-144)
@@ -16454,7 +16454,7 @@ SODIUM_EXPORT int crypto_secretbox_xsalsa20poly1305 ( unsigned char * c , const 
 **Форма вызова [`crypto_secretbox_xsalsa20poly1305`](../crypto.lm2#L4371):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-8)
@@ -16484,7 +16484,7 @@ SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_boxzerobytes ( void )
 **Форма вызова [`crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../crypto.lm2#L7726):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
+crypto.libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
 ```
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-70)
@@ -16512,7 +16512,7 @@ SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_keybytes ( void )
 **Форма вызова [`crypto_secretbox_xsalsa20poly1305_keybytes`](../crypto.lm2#L7731):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keybytes()
+crypto.libsodium\crypto_secretbox_xsalsa20poly1305_keybytes()
 ```
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-52)
@@ -16540,7 +16540,7 @@ SODIUM_EXPORT void crypto_secretbox_xsalsa20poly1305_keygen ( unsigned char k [ 
 **Форма вызова [`crypto_secretbox_xsalsa20poly1305_keygen`](../crypto.lm2#L8587):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
+crypto.libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
 ```
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-88)
@@ -16568,7 +16568,7 @@ SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_macbytes ( void )
 **Форма вызова [`crypto_secretbox_xsalsa20poly1305_macbytes`](../crypto.lm2#L7736):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xsalsa20poly1305_macbytes()
+crypto.libsodium\crypto_secretbox_xsalsa20poly1305_macbytes()
 ```
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-76)
@@ -16596,7 +16596,7 @@ SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_messagebytes_max ( void )
 **Форма вызова [`crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../crypto.lm2#L7741):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xsalsa20poly1305_messagebytes_max()
+crypto.libsodium\crypto_secretbox_xsalsa20poly1305_messagebytes_max()
 ```
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-82)
@@ -16624,7 +16624,7 @@ SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_noncebytes ( void )
 **Форма вызова [`crypto_secretbox_xsalsa20poly1305_noncebytes`](../crypto.lm2#L7746):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xsalsa20poly1305_noncebytes()
+crypto.libsodium\crypto_secretbox_xsalsa20poly1305_noncebytes()
 ```
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-58)
@@ -16658,7 +16658,7 @@ SODIUM_EXPORT int crypto_secretbox_xsalsa20poly1305_open ( unsigned char * m , c
 **Форма вызова [`crypto_secretbox_xsalsa20poly1305_open`](../crypto.lm2#L4554):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xsalsa20poly1305_open(input_m input_c input_clen input_n input_k)
+crypto.libsodium\crypto_secretbox_xsalsa20poly1305_open(input_m input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-27)
@@ -16686,7 +16686,7 @@ SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_zerobytes ( void )
 **Форма вызова [`crypto_secretbox_xsalsa20poly1305_zerobytes`](../crypto.lm2#L7751):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
+crypto.libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
 ```
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-64)
@@ -16716,7 +16716,7 @@ SODIUM_EXPORT size_t crypto_secretbox_zerobytes ( void )
 **Форма вызова [`crypto_secretbox_zerobytes`](../crypto.lm2#L7757):**
 
 ```lm2
-crypto\libsodium\crypto_secretbox_zerobytes()
+crypto.libsodium\crypto_secretbox_zerobytes()
 ```
 
 **Реализация C:** [crypto_secretbox.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-18)
@@ -16744,7 +16744,7 @@ SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_abytes ( void )
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_abytes`](../crypto.lm2#L7762):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_abytes()
 ```
 
 <a id="worked-capi_129ebac4408885bd"></a>
@@ -16754,7 +16754,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
 
 ```lm2
 size_t:
-    bytes := crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
+    bytes := crypto.libsodium\crypto_secretstream_xchacha20poly1305_abytes()
     hexDigits := bytes * 2
 ```
 
@@ -16785,7 +16785,7 @@ SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_headerbytes ( void )
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_headerbytes`](../crypto.lm2#L7767):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-277)
@@ -16817,7 +16817,7 @@ SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_init_pull ( crypto_secre
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_init_pull`](../crypto.lm2#L3134):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state input_header input_k)
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state input_header input_k)
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-68)
@@ -16849,7 +16849,7 @@ SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_init_push ( crypto_secre
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_init_push`](../crypto.lm2#L3199):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_push(input_state input_header input_k)
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_init_push(input_state input_header input_k)
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-43)
@@ -16877,7 +16877,7 @@ SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_keybytes ( void )
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_keybytes`](../crypto.lm2#L7772):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_keybytes()
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_keybytes()
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-283)
@@ -16905,7 +16905,7 @@ SODIUM_EXPORT void crypto_secretstream_xchacha20poly1305_keygen ( unsigned char 
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_keygen`](../crypto.lm2#L8597):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_keygen(input_k)
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_keygen(input_k)
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-36)
@@ -16933,7 +16933,7 @@ SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_messagebytes_max ( vo
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_messagebytes_max`](../crypto.lm2#L7777):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-289)
@@ -16970,7 +16970,7 @@ SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_pull ( crypto_secretstre
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_pull`](../crypto.lm2#L3159):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m input_mlen_p input_tag_p input_c input_clen input_ad input_adlen)
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m input_mlen_p input_tag_p input_c input_clen input_ad input_adlen)
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-180)
@@ -17007,7 +17007,7 @@ SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_push ( crypto_secretstre
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_push`](../crypto.lm2#L3183):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_push(input_state input_c input_clen_p input_m input_mlen input_ad input_adlen input_tag)
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_push(input_state input_c input_clen_p input_m input_mlen input_ad input_adlen input_tag)
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-111)
@@ -17035,7 +17035,7 @@ SODIUM_EXPORT void crypto_secretstream_xchacha20poly1305_rekey ( crypto_secretst
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_rekey`](../crypto.lm2#L8197):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_rekey(input_state)
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_rekey(input_state)
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-83)
@@ -17063,7 +17063,7 @@ SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_statebytes ( void )
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_statebytes`](../crypto.lm2#L7782):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_statebytes()
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_statebytes()
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-265)
@@ -17091,7 +17091,7 @@ SODIUM_EXPORT unsigned char crypto_secretstream_xchacha20poly1305_tag_final ( vo
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_final`](../crypto.lm2#L8059):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_final()
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_tag_final()
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-313)
@@ -17119,7 +17119,7 @@ SODIUM_EXPORT unsigned char crypto_secretstream_xchacha20poly1305_tag_message ( 
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_message`](../crypto.lm2#L8064):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_message()
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_tag_message()
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-295)
@@ -17147,7 +17147,7 @@ SODIUM_EXPORT unsigned char crypto_secretstream_xchacha20poly1305_tag_push ( voi
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_push`](../crypto.lm2#L8069):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_push()
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_tag_push()
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-301)
@@ -17175,7 +17175,7 @@ SODIUM_EXPORT unsigned char crypto_secretstream_xchacha20poly1305_tag_rekey ( vo
 **Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_rekey`](../crypto.lm2#L8074):**
 
 ```lm2
-crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_rekey()
+crypto.libsodium\crypto_secretstream_xchacha20poly1305_tag_rekey()
 ```
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-307)
@@ -17208,7 +17208,7 @@ SODIUM_EXPORT int crypto_shorthash ( unsigned char * out , const unsigned char *
 **Форма вызова [`crypto_shorthash`](../crypto.lm2#L4140):**
 
 ```lm2
-crypto\libsodium\crypto_shorthash(input_out input_in input_inlen input_k)
+crypto.libsodium\crypto_shorthash(input_out input_in input_inlen input_k)
 ```
 
 **Реализация C:** [crypto_shorthash.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=ru#line-24)
@@ -17236,7 +17236,7 @@ SODIUM_EXPORT size_t crypto_shorthash_bytes ( void )
 **Форма вызова [`crypto_shorthash_bytes`](../crypto.lm2#L7787):**
 
 ```lm2
-crypto\libsodium\crypto_shorthash_bytes()
+crypto.libsodium\crypto_shorthash_bytes()
 ```
 
 **Реализация C:** [crypto_shorthash.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=ru#line-6)
@@ -17264,7 +17264,7 @@ SODIUM_EXPORT size_t crypto_shorthash_keybytes ( void )
 **Форма вызова [`crypto_shorthash_keybytes`](../crypto.lm2#L7792):**
 
 ```lm2
-crypto\libsodium\crypto_shorthash_keybytes()
+crypto.libsodium\crypto_shorthash_keybytes()
 ```
 
 **Реализация C:** [crypto_shorthash.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=ru#line-12)
@@ -17292,7 +17292,7 @@ SODIUM_EXPORT void crypto_shorthash_keygen ( unsigned char k [ crypto_shorthash_
 **Форма вызова [`crypto_shorthash_keygen`](../crypto.lm2#L8606):**
 
 ```lm2
-crypto\libsodium\crypto_shorthash_keygen(input_k)
+crypto.libsodium\crypto_shorthash_keygen(input_k)
 ```
 
 **Реализация C:** [crypto_shorthash.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=ru#line-31)
@@ -17320,7 +17320,7 @@ SODIUM_EXPORT const char * crypto_shorthash_primitive ( void )
 **Форма вызова [`crypto_shorthash_primitive`](../crypto.lm2#L6383):**
 
 ```lm2
-crypto\libsodium\crypto_shorthash_primitive()
+crypto.libsodium\crypto_shorthash_primitive()
 ```
 
 **Реализация C:** [crypto_shorthash.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=ru#line-18)
@@ -17353,7 +17353,7 @@ SODIUM_EXPORT int crypto_shorthash_siphash24 ( unsigned char * out , const unsig
 **Форма вызова [`crypto_shorthash_siphash24`](../crypto.lm2#L4148):**
 
 ```lm2
-crypto\libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input_k)
+crypto.libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input_k)
 ```
 
 **Реализация C:** [shorthash_siphash24_ref.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fref%2Fshorthash_siphash24_ref.c&lang=ru#line-6)
@@ -17383,7 +17383,7 @@ SODIUM_EXPORT size_t crypto_shorthash_siphash24_bytes ( void )
 **Форма вызова [`crypto_shorthash_siphash24_bytes`](../crypto.lm2#L7798):**
 
 ```lm2
-crypto\libsodium\crypto_shorthash_siphash24_bytes()
+crypto.libsodium\crypto_shorthash_siphash24_bytes()
 ```
 
 <a id="worked-capi_22acf1124dc20a15"></a>
@@ -17393,7 +17393,7 @@ crypto\libsodium\crypto_shorthash_siphash24_bytes()
 
 ```lm2
 size_t:
-    bytes := crypto\libsodium\crypto_shorthash_siphash24_bytes()
+    bytes := crypto.libsodium\crypto_shorthash_siphash24_bytes()
     hexDigits := bytes * 2
 ```
 
@@ -17424,7 +17424,7 @@ SODIUM_EXPORT size_t crypto_shorthash_siphash24_keybytes ( void )
 **Форма вызова [`crypto_shorthash_siphash24_keybytes`](../crypto.lm2#L7803):**
 
 ```lm2
-crypto\libsodium\crypto_shorthash_siphash24_keybytes()
+crypto.libsodium\crypto_shorthash_siphash24_keybytes()
 ```
 
 **Реализация C:** [shorthash_siphash24.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fshorthash_siphash24.c&lang=ru#line-9)
@@ -17457,7 +17457,7 @@ SODIUM_EXPORT int crypto_shorthash_siphashx24 ( unsigned char * out , const unsi
 **Форма вызова [`crypto_shorthash_siphashx24`](../crypto.lm2#L4156):**
 
 ```lm2
-crypto\libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen input_k)
+crypto.libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen input_k)
 ```
 
 **Реализация C:** [shorthash_siphashx24_ref.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fref%2Fshorthash_siphashx24_ref.c&lang=ru#line-6)
@@ -17487,7 +17487,7 @@ SODIUM_EXPORT size_t crypto_shorthash_siphashx24_bytes ( void )
 **Форма вызова [`crypto_shorthash_siphashx24_bytes`](../crypto.lm2#L7809):**
 
 ```lm2
-crypto\libsodium\crypto_shorthash_siphashx24_bytes()
+crypto.libsodium\crypto_shorthash_siphashx24_bytes()
 ```
 
 **Реализация C:** [shorthash_siphashx24.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fshorthash_siphashx24.c&lang=ru#line-4)
@@ -17515,7 +17515,7 @@ SODIUM_EXPORT size_t crypto_shorthash_siphashx24_keybytes ( void )
 **Форма вызова [`crypto_shorthash_siphashx24_keybytes`](../crypto.lm2#L7814):**
 
 ```lm2
-crypto\libsodium\crypto_shorthash_siphashx24_keybytes()
+crypto.libsodium\crypto_shorthash_siphashx24_keybytes()
 ```
 
 **Реализация C:** [shorthash_siphashx24.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fshorthash_siphashx24.c&lang=ru#line-9)
@@ -17549,7 +17549,7 @@ SODIUM_EXPORT int crypto_sign ( unsigned char * sm , unsigned long long * smlen_
 **Форма вызова [`crypto_sign`](../crypto.lm2#L5315):**
 
 ```lm2
-crypto\libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
+crypto.libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
 ```
 
 **Реализация C:** [crypto_sign.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-60)
@@ -17577,7 +17577,7 @@ SODIUM_EXPORT size_t crypto_sign_bytes ( void )
 **Форма вызова [`crypto_sign_bytes`](../crypto.lm2#L7819):**
 
 ```lm2
-crypto\libsodium\crypto_sign_bytes()
+crypto.libsodium\crypto_sign_bytes()
 ```
 
 <a id="worked-capi_8a501c1cdc87c9eb"></a>
@@ -17586,7 +17586,7 @@ crypto\libsodium\crypto_sign_bytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_sign_bytes()` байтов?
 
 ```lm2
-size_t: bytes := crypto\libsodium\crypto_sign_bytes(), hexDigits := bytes * 2
+size_t: bytes := crypto.libsodium\crypto_sign_bytes(), hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -17622,7 +17622,7 @@ SODIUM_EXPORT int crypto_sign_detached ( unsigned char * sig , unsigned long lon
 **Форма вызова [`crypto_sign_detached`](../crypto.lm2#L5289):**
 
 ```lm2
-crypto\libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mlen input_sk)
+crypto.libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mlen input_sk)
 ```
 
 **Реализация C:** [crypto_sign.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-76)
@@ -17656,7 +17656,7 @@ SODIUM_EXPORT int crypto_sign_ed25519 ( unsigned char * sm , unsigned long long 
 **Форма вызова [`crypto_sign_ed25519`](../crypto.lm2#L5324):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen input_sk)
+crypto.libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen input_sk)
 ```
 
 **Реализация C:** [sign.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fsign.c&lang=ru#line-105)
@@ -17684,7 +17684,7 @@ SODIUM_EXPORT size_t crypto_sign_ed25519_bytes ( void )
 **Форма вызова [`crypto_sign_ed25519_bytes`](../crypto.lm2#L7824):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_bytes()
+crypto.libsodium\crypto_sign_ed25519_bytes()
 ```
 
 **Реализация C:** [sign_ed25519.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-15)
@@ -17718,7 +17718,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_detached ( unsigned char * sig , unsigned 
 **Форма вызова [`crypto_sign_ed25519_detached`](../crypto.lm2#L5298):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m input_mlen input_sk)
+crypto.libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m input_mlen input_sk)
 ```
 
 **Реализация C:** [sign.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fsign.c&lang=ru#line-97)
@@ -17749,7 +17749,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_keypair ( unsigned char * pk , unsigned ch
 **Форма вызова [`crypto_sign_ed25519_keypair`](../crypto.lm2#L8315):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
+crypto.libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
 ```
 
 **Реализация C:** [keypair.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=ru#line-33)
@@ -17777,7 +17777,7 @@ SODIUM_EXPORT size_t crypto_sign_ed25519_messagebytes_max ( void )
 **Форма вызова [`crypto_sign_ed25519_messagebytes_max`](../crypto.lm2#L7829):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_messagebytes_max()
+crypto.libsodium\crypto_sign_ed25519_messagebytes_max()
 ```
 
 **Реализация C:** [sign_ed25519.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-39)
@@ -17811,7 +17811,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_open ( unsigned char * m , unsigned long l
 **Форма вызова [`crypto_sign_ed25519_open`](../crypto.lm2#L5254):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_smlen input_pk)
+crypto.libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_smlen input_pk)
 ```
 
 **Реализация C:** [open.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fopen.c&lang=ru#line-69)
@@ -17842,7 +17842,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_pk_to_curve25519 ( unsigned char * curve25
 **Форма вызова [`crypto_sign_ed25519_pk_to_curve25519`](../crypto.lm2#L3518):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_ed25519_pk)
+crypto.libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_ed25519_pk)
 ```
 
 **Реализация C:** [keypair.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=ru#line-46)
@@ -17870,7 +17870,7 @@ SODIUM_EXPORT size_t crypto_sign_ed25519_publickeybytes ( void )
 **Форма вызова [`crypto_sign_ed25519_publickeybytes`](../crypto.lm2#L7834):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_publickeybytes()
+crypto.libsodium\crypto_sign_ed25519_publickeybytes()
 ```
 
 **Реализация C:** [sign_ed25519.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-27)
@@ -17898,7 +17898,7 @@ SODIUM_EXPORT size_t crypto_sign_ed25519_secretkeybytes ( void )
 **Форма вызова [`crypto_sign_ed25519_secretkeybytes`](../crypto.lm2#L7839):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_secretkeybytes()
+crypto.libsodium\crypto_sign_ed25519_secretkeybytes()
 ```
 
 **Реализация C:** [sign_ed25519.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-33)
@@ -17930,7 +17930,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_seed_keypair ( unsigned char * pk , unsign
 **Форма вызова [`crypto_sign_ed25519_seed_keypair`](../crypto.lm2#L4722):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
+crypto.libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
 ```
 
 **Реализация C:** [keypair.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=ru#line-13)
@@ -17958,7 +17958,7 @@ SODIUM_EXPORT size_t crypto_sign_ed25519_seedbytes ( void )
 **Форма вызова [`crypto_sign_ed25519_seedbytes`](../crypto.lm2#L7844):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_seedbytes()
+crypto.libsodium\crypto_sign_ed25519_seedbytes()
 ```
 
 **Реализация C:** [sign_ed25519.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-21)
@@ -17989,7 +17989,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_sk_to_curve25519 ( unsigned char * curve25
 **Форма вызова [`crypto_sign_ed25519_sk_to_curve25519`](../crypto.lm2#L3529):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_ed25519_sk)
+crypto.libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_ed25519_sk)
 ```
 
 **Реализация C:** [keypair.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=ru#line-71)
@@ -18020,7 +18020,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_sk_to_pk ( unsigned char * pk , const unsi
 **Форма вызова [`crypto_sign_ed25519_sk_to_pk`](../crypto.lm2#L3568):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
+crypto.libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
 ```
 
 **Реализация C:** [sign_ed25519.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-53)
@@ -18051,7 +18051,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_sk_to_seed ( unsigned char * seed , const 
 **Форма вызова [`crypto_sign_ed25519_sk_to_seed`](../crypto.lm2#L3668):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
+crypto.libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
 ```
 
 **Реализация C:** [sign_ed25519.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-45)
@@ -18084,7 +18084,7 @@ SODIUM_EXPORT int crypto_sign_ed25519_verify_detached ( const unsigned char * si
 **Форма вызова [`crypto_sign_ed25519_verify_detached`](../crypto.lm2#L2512):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mlen input_pk)
+crypto.libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mlen input_pk)
 ```
 
 **Реализация C:** [open.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fopen.c&lang=ru#line-60)
@@ -18117,7 +18117,7 @@ SODIUM_EXPORT int crypto_sign_ed25519ph_final_create ( crypto_sign_ed25519ph_sta
 **Форма вызова [`crypto_sign_ed25519ph_final_create`](../crypto.lm2#L3242):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_siglen_p input_sk)
+crypto.libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_siglen_p input_sk)
 ```
 
 **Реализация C:** [sign_ed25519.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-75)
@@ -18149,7 +18149,7 @@ SODIUM_EXPORT int crypto_sign_ed25519ph_final_verify ( crypto_sign_ed25519ph_sta
 **Форма вызова [`crypto_sign_ed25519ph_final_verify`](../crypto.lm2#L3212):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_pk)
+crypto.libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_pk)
 ```
 
 **Реализация C:** [sign_ed25519.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-88)
@@ -18179,7 +18179,7 @@ SODIUM_EXPORT int crypto_sign_ed25519ph_init ( crypto_sign_ed25519ph_state * sta
 **Форма вызова [`crypto_sign_ed25519ph_init`](../crypto.lm2#L8207):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519ph_init(input_state)
+crypto.libsodium\crypto_sign_ed25519ph_init(input_state)
 ```
 
 **Реализация C:** [sign_ed25519.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-61)
@@ -18207,7 +18207,7 @@ SODIUM_EXPORT size_t crypto_sign_ed25519ph_statebytes ( void )
 **Форма вызова [`crypto_sign_ed25519ph_statebytes`](../crypto.lm2#L7849):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519ph_statebytes()
+crypto.libsodium\crypto_sign_ed25519ph_statebytes()
 ```
 
 **Реализация C:** [sign_ed25519.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-9)
@@ -18239,7 +18239,7 @@ SODIUM_EXPORT int crypto_sign_ed25519ph_update ( crypto_sign_ed25519ph_state * s
 **Форма вызова [`crypto_sign_ed25519ph_update`](../crypto.lm2#L3226):**
 
 ```lm2
-crypto\libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
+crypto.libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
 ```
 
 **Реализация C:** [sign_ed25519.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-68)
@@ -18273,7 +18273,7 @@ SODIUM_EXPORT int crypto_sign_edwards25519sha512batch ( unsigned char * sm , uns
 **Форма вызова [`crypto_sign_edwards25519sha512batch`](../crypto.lm2#L5333):**
 
 ```lm2
-crypto\libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p input_m input_mlen input_sk)
+crypto.libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p input_m input_mlen input_sk)
 ```
 
 **Реализация C:** [obsolete.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=ru#line-32)
@@ -18306,7 +18306,7 @@ SODIUM_EXPORT int crypto_sign_edwards25519sha512batch_keypair ( unsigned char * 
 **Форма вызова [`crypto_sign_edwards25519sha512batch_keypair`](../crypto.lm2#L8322):**
 
 ```lm2
-crypto\libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
+crypto.libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
 ```
 
 **Реализация C:** [obsolete.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=ru#line-15)
@@ -18340,7 +18340,7 @@ SODIUM_EXPORT int crypto_sign_edwards25519sha512batch_open ( unsigned char * m ,
 **Форма вызова [`crypto_sign_edwards25519sha512batch_open`](../crypto.lm2#L5263):**
 
 ```lm2
-crypto\libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p input_sm input_smlen input_pk)
+crypto.libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p input_sm input_smlen input_pk)
 ```
 
 **Реализация C:** [obsolete.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=ru#line-70)
@@ -18373,7 +18373,7 @@ SODIUM_EXPORT int crypto_sign_final_create ( crypto_sign_state * state , unsigne
 **Форма вызова [`crypto_sign_final_create`](../crypto.lm2#L3285):**
 
 ```lm2
-crypto\libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p input_sk)
+crypto.libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p input_sk)
 ```
 
 **Реализация C:** [crypto_sign.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-104)
@@ -18405,7 +18405,7 @@ SODIUM_EXPORT int crypto_sign_final_verify ( crypto_sign_state * state , const u
 **Форма вызова [`crypto_sign_final_verify`](../crypto.lm2#L3255):**
 
 ```lm2
-crypto\libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
+crypto.libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
 ```
 
 **Реализация C:** [crypto_sign.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-111)
@@ -18435,7 +18435,7 @@ SODIUM_EXPORT int crypto_sign_init ( crypto_sign_state * state )
 **Форма вызова [`crypto_sign_init`](../crypto.lm2#L8217):**
 
 ```lm2
-crypto\libsodium\crypto_sign_init(input_state)
+crypto.libsodium\crypto_sign_init(input_state)
 ```
 
 **Реализация C:** [crypto_sign.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-91)
@@ -18466,7 +18466,7 @@ SODIUM_EXPORT int crypto_sign_keypair ( unsigned char * pk , unsigned char * sk 
 **Форма вызова [`crypto_sign_keypair`](../crypto.lm2#L8328):**
 
 ```lm2
-crypto\libsodium\crypto_sign_keypair(input_pk input_sk)
+crypto.libsodium\crypto_sign_keypair(input_pk input_sk)
 ```
 
 **Реализация C:** [crypto_sign.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-54)
@@ -18494,7 +18494,7 @@ SODIUM_EXPORT size_t crypto_sign_messagebytes_max ( void )
 **Форма вызова [`crypto_sign_messagebytes_max`](../crypto.lm2#L7854):**
 
 ```lm2
-crypto\libsodium\crypto_sign_messagebytes_max()
+crypto.libsodium\crypto_sign_messagebytes_max()
 ```
 
 **Реализация C:** [crypto_sign.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-35)
@@ -18528,7 +18528,7 @@ SODIUM_EXPORT int crypto_sign_open ( unsigned char * m , unsigned long long * ml
 **Форма вызова [`crypto_sign_open`](../crypto.lm2#L5272):**
 
 ```lm2
-crypto\libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen input_pk)
+crypto.libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen input_pk)
 ```
 
 **Реализация C:** [crypto_sign.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-68)
@@ -18556,7 +18556,7 @@ SODIUM_EXPORT const char * crypto_sign_primitive ( void )
 **Форма вызова [`crypto_sign_primitive`](../crypto.lm2#L6388):**
 
 ```lm2
-crypto\libsodium\crypto_sign_primitive()
+crypto.libsodium\crypto_sign_primitive()
 ```
 
 **Реализация C:** [crypto_sign.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-41)
@@ -18584,7 +18584,7 @@ SODIUM_EXPORT size_t crypto_sign_publickeybytes ( void )
 **Форма вызова [`crypto_sign_publickeybytes`](../crypto.lm2#L7859):**
 
 ```lm2
-crypto\libsodium\crypto_sign_publickeybytes()
+crypto.libsodium\crypto_sign_publickeybytes()
 ```
 
 **Реализация C:** [crypto_sign.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-23)
@@ -18612,7 +18612,7 @@ SODIUM_EXPORT size_t crypto_sign_secretkeybytes ( void )
 **Форма вызова [`crypto_sign_secretkeybytes`](../crypto.lm2#L7864):**
 
 ```lm2
-crypto\libsodium\crypto_sign_secretkeybytes()
+crypto.libsodium\crypto_sign_secretkeybytes()
 ```
 
 **Реализация C:** [crypto_sign.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-29)
@@ -18644,7 +18644,7 @@ SODIUM_EXPORT int crypto_sign_seed_keypair ( unsigned char * pk , unsigned char 
 **Форма вызова [`crypto_sign_seed_keypair`](../crypto.lm2#L4729):**
 
 ```lm2
-crypto\libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
+crypto.libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
 ```
 
 **Реализация C:** [crypto_sign.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-47)
@@ -18672,7 +18672,7 @@ SODIUM_EXPORT size_t crypto_sign_seedbytes ( void )
 **Форма вызова [`crypto_sign_seedbytes`](../crypto.lm2#L7869):**
 
 ```lm2
-crypto\libsodium\crypto_sign_seedbytes()
+crypto.libsodium\crypto_sign_seedbytes()
 ```
 
 **Реализация C:** [crypto_sign.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-17)
@@ -18700,7 +18700,7 @@ SODIUM_EXPORT size_t crypto_sign_statebytes ( void )
 **Форма вызова [`crypto_sign_statebytes`](../crypto.lm2#L7874):**
 
 ```lm2
-crypto\libsodium\crypto_sign_statebytes()
+crypto.libsodium\crypto_sign_statebytes()
 ```
 
 **Реализация C:** [crypto_sign.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-5)
@@ -18732,7 +18732,7 @@ SODIUM_EXPORT int crypto_sign_update ( crypto_sign_state * state , const unsigne
 **Форма вызова [`crypto_sign_update`](../crypto.lm2#L3269):**
 
 ```lm2
-crypto\libsodium\crypto_sign_update(input_state input_m input_mlen)
+crypto.libsodium\crypto_sign_update(input_state input_m input_mlen)
 ```
 
 **Реализация C:** [crypto_sign.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-97)
@@ -18765,7 +18765,7 @@ SODIUM_EXPORT int crypto_sign_verify_detached ( const unsigned char * sig , cons
 **Форма вызова [`crypto_sign_verify_detached`](../crypto.lm2#L2520):**
 
 ```lm2
-crypto\libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_pk)
+crypto.libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_pk)
 ```
 
 **Реализация C:** [crypto_sign.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-84)
@@ -18798,7 +18798,7 @@ SODIUM_EXPORT int crypto_stream ( unsigned char * c , unsigned long long clen , 
 **Форма вызова [`crypto_stream`](../crypto.lm2#L5648):**
 
 ```lm2
-crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
+crypto.libsodium\crypto_stream(input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [crypto_stream.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-30)
@@ -18833,7 +18833,7 @@ SODIUM_EXPORT int crypto_stream_chacha20 ( unsigned char * c , unsigned long lon
 **Форма вызова [`crypto_stream_chacha20`](../crypto.lm2#L5659):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
+crypto.libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [stream_chacha20.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-60)
@@ -18866,7 +18866,7 @@ SODIUM_EXPORT int crypto_stream_chacha20_ietf ( unsigned char * c , unsigned lon
 **Форма вызова [`crypto_stream_chacha20_ietf`](../crypto.lm2#L5669):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
+crypto.libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [stream_chacha20.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-126)
@@ -18896,7 +18896,7 @@ SODIUM_EXPORT size_t crypto_stream_chacha20_ietf_keybytes ( void )
 **Форма вызова [`crypto_stream_chacha20_ietf_keybytes`](../crypto.lm2#L7880):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
+crypto.libsodium\crypto_stream_chacha20_ietf_keybytes()
 ```
 
 <a id="worked-capi_04fb3d65982a0ea6"></a>
@@ -18906,7 +18906,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
 
 ```lm2
 size_t:
-    bytes := crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
+    bytes := crypto.libsodium\crypto_stream_chacha20_ietf_keybytes()
     hexDigits := bytes * 2
 ```
 
@@ -18937,7 +18937,7 @@ SODIUM_EXPORT void crypto_stream_chacha20_ietf_keygen ( unsigned char k [ crypto
 **Форма вызова [`crypto_stream_chacha20_ietf_keygen`](../crypto.lm2#L8636):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
+crypto.libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
 ```
 
 **Реализация C:** [stream_chacha20.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-160)
@@ -18965,7 +18965,7 @@ SODIUM_EXPORT size_t crypto_stream_chacha20_ietf_messagebytes_max ( void )
 **Форма вызова [`crypto_stream_chacha20_ietf_messagebytes_max`](../crypto.lm2#L7885):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
+crypto.libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
 ```
 
 **Реализация C:** [stream_chacha20.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-54)
@@ -18993,7 +18993,7 @@ SODIUM_EXPORT size_t crypto_stream_chacha20_ietf_noncebytes ( void )
 **Форма вызова [`crypto_stream_chacha20_ietf_noncebytes`](../crypto.lm2#L7890):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_ietf_noncebytes()
+crypto.libsodium\crypto_stream_chacha20_ietf_noncebytes()
 ```
 
 **Реализация C:** [stream_chacha20.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-49)
@@ -19027,7 +19027,7 @@ SODIUM_EXPORT int crypto_stream_chacha20_ietf_xor ( unsigned char * c , const un
 **Форма вызова [`crypto_stream_chacha20_ietf_xor`](../crypto.lm2#L4382):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [stream_chacha20.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-149)
@@ -19062,7 +19062,7 @@ SODIUM_EXPORT int crypto_stream_chacha20_ietf_xor_ic ( unsigned char * c , const
 **Форма вызова [`crypto_stream_chacha20_ietf_xor_ic`](../crypto.lm2#L4601):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+crypto.libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
 ```
 
 **Реализация C:** [stream_chacha20.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-136)
@@ -19090,7 +19090,7 @@ SODIUM_EXPORT size_t crypto_stream_chacha20_keybytes ( void )
 **Форма вызова [`crypto_stream_chacha20_keybytes`](../crypto.lm2#L7895):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_keybytes()
+crypto.libsodium\crypto_stream_chacha20_keybytes()
 ```
 
 **Реализация C:** [stream_chacha20.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-28)
@@ -19118,7 +19118,7 @@ SODIUM_EXPORT void crypto_stream_chacha20_keygen ( unsigned char k [ crypto_stre
 **Форма вызова [`crypto_stream_chacha20_keygen`](../crypto.lm2#L8626):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_keygen(input_k)
+crypto.libsodium\crypto_stream_chacha20_keygen(input_k)
 ```
 
 **Реализация C:** [stream_chacha20.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-166)
@@ -19146,7 +19146,7 @@ SODIUM_EXPORT size_t crypto_stream_chacha20_messagebytes_max ( void )
 **Форма вызова [`crypto_stream_chacha20_messagebytes_max`](../crypto.lm2#L7900):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_messagebytes_max()
+crypto.libsodium\crypto_stream_chacha20_messagebytes_max()
 ```
 
 **Реализация C:** [stream_chacha20.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-38)
@@ -19174,7 +19174,7 @@ SODIUM_EXPORT size_t crypto_stream_chacha20_noncebytes ( void )
 **Форма вызова [`crypto_stream_chacha20_noncebytes`](../crypto.lm2#L7905):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_noncebytes()
+crypto.libsodium\crypto_stream_chacha20_noncebytes()
 ```
 
 **Реализация C:** [stream_chacha20.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-33)
@@ -19208,7 +19208,7 @@ SODIUM_EXPORT int crypto_stream_chacha20_xor ( unsigned char * c , const unsigne
 **Форма вызова [`crypto_stream_chacha20_xor`](../crypto.lm2#L4393):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [stream_chacha20.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-82)
@@ -19243,7 +19243,7 @@ SODIUM_EXPORT int crypto_stream_chacha20_xor_ic ( unsigned char * c , const unsi
 **Форма вызова [`crypto_stream_chacha20_xor_ic`](../crypto.lm2#L4623):**
 
 ```lm2
-crypto\libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+crypto.libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
 ```
 
 **Реализация C:** [stream_chacha20.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-70)
@@ -19271,7 +19271,7 @@ SODIUM_EXPORT size_t crypto_stream_keybytes ( void )
 **Форма вызова [`crypto_stream_keybytes`](../crypto.lm2#L7910):**
 
 ```lm2
-crypto\libsodium\crypto_stream_keybytes()
+crypto.libsodium\crypto_stream_keybytes()
 ```
 
 <a id="worked-capi_f293857cdcc5cce1"></a>
@@ -19280,7 +19280,7 @@ crypto\libsodium\crypto_stream_keybytes()
 Сколько знаков займёт шестнадцатеричная запись блока из `crypto_stream_keybytes()` байтов?
 
 ```lm2
-size_t: bytes := crypto\libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2
+size_t: bytes := crypto.libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2
 ```
 
 Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -19310,7 +19310,7 @@ SODIUM_EXPORT void crypto_stream_keygen ( unsigned char k [ crypto_stream_KEYBYT
 **Форма вызова [`crypto_stream_keygen`](../crypto.lm2#L8616):**
 
 ```lm2
-crypto\libsodium\crypto_stream_keygen(input_k)
+crypto.libsodium\crypto_stream_keygen(input_k)
 ```
 
 **Реализация C:** [crypto_stream.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-46)
@@ -19338,7 +19338,7 @@ SODIUM_EXPORT size_t crypto_stream_messagebytes_max ( void )
 **Форма вызова [`crypto_stream_messagebytes_max`](../crypto.lm2#L7915):**
 
 ```lm2
-crypto\libsodium\crypto_stream_messagebytes_max()
+crypto.libsodium\crypto_stream_messagebytes_max()
 ```
 
 **Реализация C:** [crypto_stream.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-18)
@@ -19366,7 +19366,7 @@ SODIUM_EXPORT size_t crypto_stream_noncebytes ( void )
 **Форма вызова [`crypto_stream_noncebytes`](../crypto.lm2#L7920):**
 
 ```lm2
-crypto\libsodium\crypto_stream_noncebytes()
+crypto.libsodium\crypto_stream_noncebytes()
 ```
 
 **Реализация C:** [crypto_stream.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-12)
@@ -19394,7 +19394,7 @@ SODIUM_EXPORT const char * crypto_stream_primitive ( void )
 **Форма вызова [`crypto_stream_primitive`](../crypto.lm2#L6393):**
 
 ```lm2
-crypto\libsodium\crypto_stream_primitive()
+crypto.libsodium\crypto_stream_primitive()
 ```
 
 **Реализация C:** [crypto_stream.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-24)
@@ -19427,7 +19427,7 @@ SODIUM_EXPORT int crypto_stream_salsa20 ( unsigned char * c , unsigned long long
 **Форма вызова [`crypto_stream_salsa20`](../crypto.lm2#L5679):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
+crypto.libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [stream_salsa20.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-53)
@@ -19462,7 +19462,7 @@ SODIUM_EXPORT int crypto_stream_salsa2012 ( unsigned char * c , unsigned long lo
 **Форма вызова [`crypto_stream_salsa2012`](../crypto.lm2#L5690):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
+crypto.libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [stream_salsa2012_ref.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-14)
@@ -19490,7 +19490,7 @@ SODIUM_EXPORT size_t crypto_stream_salsa2012_keybytes ( void )
 **Форма вызова [`crypto_stream_salsa2012_keybytes`](../crypto.lm2#L7925):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa2012_keybytes()
+crypto.libsodium\crypto_stream_salsa2012_keybytes()
 ```
 
 **Реализация C:** [stream_salsa2012.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-5)
@@ -19518,7 +19518,7 @@ SODIUM_EXPORT void crypto_stream_salsa2012_keygen ( unsigned char k [ crypto_str
 **Форма вызова [`crypto_stream_salsa2012_keygen`](../crypto.lm2#L8646):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa2012_keygen(input_k)
+crypto.libsodium\crypto_stream_salsa2012_keygen(input_k)
 ```
 
 **Реализация C:** [stream_salsa2012.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-23)
@@ -19546,7 +19546,7 @@ SODIUM_EXPORT size_t crypto_stream_salsa2012_messagebytes_max ( void )
 **Форма вызова [`crypto_stream_salsa2012_messagebytes_max`](../crypto.lm2#L7930):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa2012_messagebytes_max()
+crypto.libsodium\crypto_stream_salsa2012_messagebytes_max()
 ```
 
 **Реализация C:** [stream_salsa2012.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-17)
@@ -19574,7 +19574,7 @@ SODIUM_EXPORT size_t crypto_stream_salsa2012_noncebytes ( void )
 **Форма вызова [`crypto_stream_salsa2012_noncebytes`](../crypto.lm2#L7935):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa2012_noncebytes()
+crypto.libsodium\crypto_stream_salsa2012_noncebytes()
 ```
 
 **Реализация C:** [stream_salsa2012.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-11)
@@ -19608,7 +19608,7 @@ SODIUM_EXPORT int crypto_stream_salsa2012_xor ( unsigned char * c , const unsign
 **Форма вызова [`crypto_stream_salsa2012_xor`](../crypto.lm2#L4404):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [stream_salsa2012_ref.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-59)
@@ -19643,7 +19643,7 @@ SODIUM_EXPORT int crypto_stream_salsa208 ( unsigned char * c , unsigned long lon
 **Форма вызова [`crypto_stream_salsa208`](../crypto.lm2#L5701):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
+crypto.libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [stream_salsa208_ref.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-16)
@@ -19673,7 +19673,7 @@ SODIUM_EXPORT size_t crypto_stream_salsa208_keybytes ( void ) __attribute__ ( ( 
 **Форма вызова [`crypto_stream_salsa208_keybytes`](../crypto.lm2#L7941):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa208_keybytes()
+crypto.libsodium\crypto_stream_salsa208_keybytes()
 ```
 
 <a id="worked-capi_47edd2f31d67d4c3"></a>
@@ -19683,7 +19683,7 @@ crypto\libsodium\crypto_stream_salsa208_keybytes()
 
 ```lm2
 size_t:
-    bytes := crypto\libsodium\crypto_stream_salsa208_keybytes()
+    bytes := crypto.libsodium\crypto_stream_salsa208_keybytes()
     hexDigits := bytes * 2
 ```
 
@@ -19714,7 +19714,7 @@ SODIUM_EXPORT void crypto_stream_salsa208_keygen ( unsigned char k [ crypto_stre
 **Форма вызова [`crypto_stream_salsa208_keygen`](../crypto.lm2#L8656):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa208_keygen(input_k)
+crypto.libsodium\crypto_stream_salsa208_keygen(input_k)
 ```
 
 **Реализация C:** [stream_salsa208.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-25)
@@ -19742,7 +19742,7 @@ SODIUM_EXPORT size_t crypto_stream_salsa208_messagebytes_max ( void ) __attribut
 **Форма вызова [`crypto_stream_salsa208_messagebytes_max`](../crypto.lm2#L7946):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa208_messagebytes_max()
+crypto.libsodium\crypto_stream_salsa208_messagebytes_max()
 ```
 
 **Реализация C:** [stream_salsa208.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-19)
@@ -19770,7 +19770,7 @@ SODIUM_EXPORT size_t crypto_stream_salsa208_noncebytes ( void ) __attribute__ ( 
 **Форма вызова [`crypto_stream_salsa208_noncebytes`](../crypto.lm2#L7951):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa208_noncebytes()
+crypto.libsodium\crypto_stream_salsa208_noncebytes()
 ```
 
 **Реализация C:** [stream_salsa208.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-13)
@@ -19804,7 +19804,7 @@ SODIUM_EXPORT int crypto_stream_salsa208_xor ( unsigned char * c , const unsigne
 **Форма вызова [`crypto_stream_salsa208_xor`](../crypto.lm2#L4415):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [stream_salsa208_ref.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-61)
@@ -19832,7 +19832,7 @@ SODIUM_EXPORT size_t crypto_stream_salsa20_keybytes ( void )
 **Форма вызова [`crypto_stream_salsa20_keybytes`](../crypto.lm2#L7956):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa20_keybytes()
+crypto.libsodium\crypto_stream_salsa20_keybytes()
 ```
 
 **Реализация C:** [stream_salsa20.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-35)
@@ -19860,7 +19860,7 @@ SODIUM_EXPORT void crypto_stream_salsa20_keygen ( unsigned char k [ crypto_strea
 **Форма вызова [`crypto_stream_salsa20_keygen`](../crypto.lm2#L8666):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa20_keygen(input_k)
+crypto.libsodium\crypto_stream_salsa20_keygen(input_k)
 ```
 
 **Реализация C:** [stream_salsa20.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-77)
@@ -19888,7 +19888,7 @@ SODIUM_EXPORT size_t crypto_stream_salsa20_messagebytes_max ( void )
 **Форма вызова [`crypto_stream_salsa20_messagebytes_max`](../crypto.lm2#L7961):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa20_messagebytes_max()
+crypto.libsodium\crypto_stream_salsa20_messagebytes_max()
 ```
 
 **Реализация C:** [stream_salsa20.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-47)
@@ -19916,7 +19916,7 @@ SODIUM_EXPORT size_t crypto_stream_salsa20_noncebytes ( void )
 **Форма вызова [`crypto_stream_salsa20_noncebytes`](../crypto.lm2#L7966):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa20_noncebytes()
+crypto.libsodium\crypto_stream_salsa20_noncebytes()
 ```
 
 **Реализация C:** [stream_salsa20.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-41)
@@ -19950,7 +19950,7 @@ SODIUM_EXPORT int crypto_stream_salsa20_xor ( unsigned char * c , const unsigned
 **Форма вызова [`crypto_stream_salsa20_xor`](../crypto.lm2#L4426):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [stream_salsa20.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-69)
@@ -19985,7 +19985,7 @@ SODIUM_EXPORT int crypto_stream_salsa20_xor_ic ( unsigned char * c , const unsig
 **Форма вызова [`crypto_stream_salsa20_xor_ic`](../crypto.lm2#L4635):**
 
 ```lm2
-crypto\libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+crypto.libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
 ```
 
 **Реализация C:** [stream_salsa20.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-60)
@@ -20018,7 +20018,7 @@ SODIUM_EXPORT int crypto_stream_xchacha20 ( unsigned char * c , unsigned long lo
 **Форма вызова [`crypto_stream_xchacha20`](../crypto.lm2#L5711):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
+crypto.libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [stream_xchacha20.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-29)
@@ -20046,7 +20046,7 @@ SODIUM_EXPORT size_t crypto_stream_xchacha20_keybytes ( void )
 **Форма вызова [`crypto_stream_xchacha20_keybytes`](../crypto.lm2#L7971):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xchacha20_keybytes()
+crypto.libsodium\crypto_stream_xchacha20_keybytes()
 ```
 
 **Реализация C:** [stream_xchacha20.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-11)
@@ -20074,7 +20074,7 @@ SODIUM_EXPORT void crypto_stream_xchacha20_keygen ( unsigned char k [ crypto_str
 **Форма вызова [`crypto_stream_xchacha20_keygen`](../crypto.lm2#L8676):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xchacha20_keygen(input_k)
+crypto.libsodium\crypto_stream_xchacha20_keygen(input_k)
 ```
 
 **Реализация C:** [stream_xchacha20.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-65)
@@ -20102,7 +20102,7 @@ SODIUM_EXPORT size_t crypto_stream_xchacha20_messagebytes_max ( void )
 **Форма вызова [`crypto_stream_xchacha20_messagebytes_max`](../crypto.lm2#L7976):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xchacha20_messagebytes_max()
+crypto.libsodium\crypto_stream_xchacha20_messagebytes_max()
 ```
 
 **Реализация C:** [stream_xchacha20.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-23)
@@ -20130,7 +20130,7 @@ SODIUM_EXPORT size_t crypto_stream_xchacha20_noncebytes ( void )
 **Форма вызова [`crypto_stream_xchacha20_noncebytes`](../crypto.lm2#L7981):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xchacha20_noncebytes()
+crypto.libsodium\crypto_stream_xchacha20_noncebytes()
 ```
 
 **Реализация C:** [stream_xchacha20.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-17)
@@ -20164,7 +20164,7 @@ SODIUM_EXPORT int crypto_stream_xchacha20_xor ( unsigned char * c , const unsign
 **Форма вызова [`crypto_stream_xchacha20_xor`](../crypto.lm2#L4437):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [stream_xchacha20.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-57)
@@ -20199,7 +20199,7 @@ SODIUM_EXPORT int crypto_stream_xchacha20_xor_ic ( unsigned char * c , const uns
 **Форма вызова [`crypto_stream_xchacha20_xor_ic`](../crypto.lm2#L4647):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+crypto.libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
 ```
 
 **Реализация C:** [stream_xchacha20.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-45)
@@ -20233,7 +20233,7 @@ SODIUM_EXPORT int crypto_stream_xor ( unsigned char * c , const unsigned char * 
 **Форма вызова [`crypto_stream_xor`](../crypto.lm2#L4446):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [crypto_stream.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-38)
@@ -20266,7 +20266,7 @@ SODIUM_EXPORT int crypto_stream_xsalsa20 ( unsigned char * c , unsigned long lon
 **Форма вызова [`crypto_stream_xsalsa20`](../crypto.lm2#L5721):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
+crypto.libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
 ```
 
 **Реализация C:** [stream_xsalsa20.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-8)
@@ -20294,7 +20294,7 @@ SODIUM_EXPORT size_t crypto_stream_xsalsa20_keybytes ( void )
 **Форма вызова [`crypto_stream_xsalsa20_keybytes`](../crypto.lm2#L7986):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xsalsa20_keybytes()
+crypto.libsodium\crypto_stream_xsalsa20_keybytes()
 ```
 
 **Реализация C:** [stream_xsalsa20.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-45)
@@ -20322,7 +20322,7 @@ SODIUM_EXPORT void crypto_stream_xsalsa20_keygen ( unsigned char k [ crypto_stre
 **Форма вызова [`crypto_stream_xsalsa20_keygen`](../crypto.lm2#L8686):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xsalsa20_keygen(input_k)
+crypto.libsodium\crypto_stream_xsalsa20_keygen(input_k)
 ```
 
 **Реализация C:** [stream_xsalsa20.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-63)
@@ -20350,7 +20350,7 @@ SODIUM_EXPORT size_t crypto_stream_xsalsa20_messagebytes_max ( void )
 **Форма вызова [`crypto_stream_xsalsa20_messagebytes_max`](../crypto.lm2#L7991):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xsalsa20_messagebytes_max()
+crypto.libsodium\crypto_stream_xsalsa20_messagebytes_max()
 ```
 
 **Реализация C:** [stream_xsalsa20.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-57)
@@ -20378,7 +20378,7 @@ SODIUM_EXPORT size_t crypto_stream_xsalsa20_noncebytes ( void )
 **Форма вызова [`crypto_stream_xsalsa20_noncebytes`](../crypto.lm2#L7996):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xsalsa20_noncebytes()
+crypto.libsodium\crypto_stream_xsalsa20_noncebytes()
 ```
 
 **Реализация C:** [stream_xsalsa20.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-51)
@@ -20412,7 +20412,7 @@ SODIUM_EXPORT int crypto_stream_xsalsa20_xor ( unsigned char * c , const unsigne
 **Форма вызова [`crypto_stream_xsalsa20_xor`](../crypto.lm2#L4457):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n input_k)
+crypto.libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n input_k)
 ```
 
 **Реализация C:** [stream_xsalsa20.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-37)
@@ -20447,7 +20447,7 @@ SODIUM_EXPORT int crypto_stream_xsalsa20_xor_ic ( unsigned char * c , const unsi
 **Форма вызова [`crypto_stream_xsalsa20_xor_ic`](../crypto.lm2#L4659):**
 
 ```lm2
-crypto\libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
+crypto.libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
 ```
 
 **Реализация C:** [stream_xsalsa20.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-22)
@@ -20478,7 +20478,7 @@ SODIUM_EXPORT int crypto_verify_16 ( const unsigned char * x , const unsigned ch
 **Форма вызова [`crypto_verify_16`](../crypto.lm2#L2182):**
 
 ```lm2
-crypto\libsodium\crypto_verify_16(input_x input_y)
+crypto.libsodium\crypto_verify_16(input_x input_y)
 ```
 
 **Реализация C:** [verify.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-88)
@@ -20506,7 +20506,7 @@ SODIUM_EXPORT size_t crypto_verify_16_bytes ( void )
 **Форма вызова [`crypto_verify_16_bytes`](../crypto.lm2#L8001):**
 
 ```lm2
-crypto\libsodium\crypto_verify_16_bytes()
+crypto.libsodium\crypto_verify_16_bytes()
 ```
 
 **Реализация C:** [verify.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-10)
@@ -20537,7 +20537,7 @@ SODIUM_EXPORT int crypto_verify_32 ( const unsigned char * x , const unsigned ch
 **Форма вызова [`crypto_verify_32`](../crypto.lm2#L2188):**
 
 ```lm2
-crypto\libsodium\crypto_verify_32(input_x input_y)
+crypto.libsodium\crypto_verify_32(input_x input_y)
 ```
 
 **Реализация C:** [verify.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-94)
@@ -20565,7 +20565,7 @@ SODIUM_EXPORT size_t crypto_verify_32_bytes ( void )
 **Форма вызова [`crypto_verify_32_bytes`](../crypto.lm2#L8006):**
 
 ```lm2
-crypto\libsodium\crypto_verify_32_bytes()
+crypto.libsodium\crypto_verify_32_bytes()
 ```
 
 **Реализация C:** [verify.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-16)
@@ -20596,7 +20596,7 @@ SODIUM_EXPORT int crypto_verify_64 ( const unsigned char * x , const unsigned ch
 **Форма вызова [`crypto_verify_64`](../crypto.lm2#L2194):**
 
 ```lm2
-crypto\libsodium\crypto_verify_64(input_x input_y)
+crypto.libsodium\crypto_verify_64(input_x input_y)
 ```
 
 **Реализация C:** [verify.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-100)
@@ -20624,7 +20624,7 @@ SODIUM_EXPORT size_t crypto_verify_64_bytes ( void )
 **Форма вызова [`crypto_verify_64_bytes`](../crypto.lm2#L8011):**
 
 ```lm2
-crypto\libsodium\crypto_verify_64_bytes()
+crypto.libsodium\crypto_verify_64_bytes()
 ```
 
 **Реализация C:** [verify.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-22)
@@ -20657,7 +20657,7 @@ SODIUM_EXPORT int crypto_xof_shake128 ( unsigned char * out , size_t outlen , co
 **Форма вызова [`crypto_xof_shake128`](../crypto.lm2#L5515):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake128(input_out input_outlen input_in input_inlen)
+crypto.libsodium\crypto_xof_shake128(input_out input_outlen input_in input_inlen)
 ```
 
 **Реализация C:** [xof_shake128.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-24)
@@ -20685,7 +20685,7 @@ SODIUM_EXPORT size_t crypto_xof_shake128_blockbytes ( void )
 **Форма вызова [`crypto_xof_shake128_blockbytes`](../crypto.lm2#L8016):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake128_blockbytes()
+crypto.libsodium\crypto_xof_shake128_blockbytes()
 ```
 
 <a id="worked-capi_e644f993f2530e0d"></a>
@@ -20694,7 +20694,7 @@ crypto\libsodium\crypto_xof_shake128_blockbytes()
 Сравним результат `crypto_xof_shake128_blockbytes` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t crypto\libsodium\crypto_xof_shake128_blockbytes()
+measured :size_t crypto.libsodium\crypto_xof_shake128_blockbytes()
 atLeast16 :int (measured >= 16)
 ```
 
@@ -20725,7 +20725,7 @@ SODIUM_EXPORT unsigned char crypto_xof_shake128_domain_standard ( void )
 **Форма вызова [`crypto_xof_shake128_domain_standard`](../crypto.lm2#L8079):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake128_domain_standard()
+crypto.libsodium\crypto_xof_shake128_domain_standard()
 ```
 
 **Реализация C:** [xof_shake128.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-18)
@@ -20755,7 +20755,7 @@ SODIUM_EXPORT int crypto_xof_shake128_init ( crypto_xof_shake128_state * state )
 **Форма вызова [`crypto_xof_shake128_init`](../crypto.lm2#L8227):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake128_init(input_state)
+crypto.libsodium\crypto_xof_shake128_init(input_state)
 ```
 
 **Реализация C:** [xof_shake128.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-33)
@@ -20786,7 +20786,7 @@ SODIUM_EXPORT int crypto_xof_shake128_init_with_domain ( crypto_xof_shake128_sta
 **Форма вызова [`crypto_xof_shake128_init_with_domain`](../crypto.lm2#L3325):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake128_init_with_domain(input_state input_domain)
+crypto.libsodium\crypto_xof_shake128_init_with_domain(input_state input_domain)
 ```
 
 **Реализация C:** [xof_shake128.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-43)
@@ -20818,7 +20818,7 @@ SODIUM_EXPORT int crypto_xof_shake128_squeeze ( crypto_xof_shake128_state * stat
 **Форма вызова [`crypto_xof_shake128_squeeze`](../crypto.lm2#L3313):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake128_squeeze(input_state input_out input_outlen)
+crypto.libsodium\crypto_xof_shake128_squeeze(input_state input_out input_outlen)
 ```
 
 **Реализация C:** [xof_shake128.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-63)
@@ -20846,7 +20846,7 @@ SODIUM_EXPORT size_t crypto_xof_shake128_statebytes ( void )
 **Форма вызова [`crypto_xof_shake128_statebytes`](../crypto.lm2#L8021):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake128_statebytes()
+crypto.libsodium\crypto_xof_shake128_statebytes()
 ```
 
 **Реализация C:** [xof_shake128.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-12)
@@ -20878,7 +20878,7 @@ SODIUM_EXPORT int crypto_xof_shake128_update ( crypto_xof_shake128_state * state
 **Форма вызова [`crypto_xof_shake128_update`](../crypto.lm2#L3299):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [xof_shake128.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-53)
@@ -20913,7 +20913,7 @@ SODIUM_EXPORT int crypto_xof_shake256 ( unsigned char * out , size_t outlen , co
 **Форма вызова [`crypto_xof_shake256`](../crypto.lm2#L5524):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake256(input_out input_outlen input_in input_inlen)
+crypto.libsodium\crypto_xof_shake256(input_out input_outlen input_in input_inlen)
 ```
 
 **Реализация C:** [xof_shake256.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-24)
@@ -20941,7 +20941,7 @@ SODIUM_EXPORT size_t crypto_xof_shake256_blockbytes ( void )
 **Форма вызова [`crypto_xof_shake256_blockbytes`](../crypto.lm2#L8026):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake256_blockbytes()
+crypto.libsodium\crypto_xof_shake256_blockbytes()
 ```
 
 **Реализация C:** [xof_shake256.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-6)
@@ -20969,7 +20969,7 @@ SODIUM_EXPORT unsigned char crypto_xof_shake256_domain_standard ( void )
 **Форма вызова [`crypto_xof_shake256_domain_standard`](../crypto.lm2#L8084):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake256_domain_standard()
+crypto.libsodium\crypto_xof_shake256_domain_standard()
 ```
 
 **Реализация C:** [xof_shake256.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-18)
@@ -21001,7 +21001,7 @@ SODIUM_EXPORT int crypto_xof_shake256_init ( crypto_xof_shake256_state * state )
 **Форма вызова [`crypto_xof_shake256_init`](../crypto.lm2#L8238):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake256_init(input_state)
+crypto.libsodium\crypto_xof_shake256_init(input_state)
 ```
 
 **Реализация C:** [xof_shake256.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-33)
@@ -21034,7 +21034,7 @@ SODIUM_EXPORT int crypto_xof_shake256_init_with_domain ( crypto_xof_shake256_sta
 **Форма вызова [`crypto_xof_shake256_init_with_domain`](../crypto.lm2#L3366):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake256_init_with_domain(input_state input_domain)
+crypto.libsodium\crypto_xof_shake256_init_with_domain(input_state input_domain)
 ```
 
 **Реализация C:** [xof_shake256.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-43)
@@ -21066,7 +21066,7 @@ SODIUM_EXPORT int crypto_xof_shake256_squeeze ( crypto_xof_shake256_state * stat
 **Форма вызова [`crypto_xof_shake256_squeeze`](../crypto.lm2#L3353):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake256_squeeze(input_state input_out input_outlen)
+crypto.libsodium\crypto_xof_shake256_squeeze(input_state input_out input_outlen)
 ```
 
 **Реализация C:** [xof_shake256.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-63)
@@ -21094,7 +21094,7 @@ SODIUM_EXPORT size_t crypto_xof_shake256_statebytes ( void )
 **Форма вызова [`crypto_xof_shake256_statebytes`](../crypto.lm2#L8031):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake256_statebytes()
+crypto.libsodium\crypto_xof_shake256_statebytes()
 ```
 
 **Реализация C:** [xof_shake256.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-12)
@@ -21126,7 +21126,7 @@ SODIUM_EXPORT int crypto_xof_shake256_update ( crypto_xof_shake256_state * state
 **Форма вызова [`crypto_xof_shake256_update`](../crypto.lm2#L3339):**
 
 ```lm2
-crypto\libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [xof_shake256.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-53)
@@ -21161,7 +21161,7 @@ SODIUM_EXPORT int crypto_xof_turboshake128 ( unsigned char * out , size_t outlen
 **Форма вызова [`crypto_xof_turboshake128`](../crypto.lm2#L5533):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake128(input_out input_outlen input_in input_inlen)
+crypto.libsodium\crypto_xof_turboshake128(input_out input_outlen input_in input_inlen)
 ```
 
 **Реализация C:** [xof_turboshake128.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-24)
@@ -21189,7 +21189,7 @@ SODIUM_EXPORT size_t crypto_xof_turboshake128_blockbytes ( void )
 **Форма вызова [`crypto_xof_turboshake128_blockbytes`](../crypto.lm2#L8036):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake128_blockbytes()
+crypto.libsodium\crypto_xof_turboshake128_blockbytes()
 ```
 
 **Реализация C:** [xof_turboshake128.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-6)
@@ -21217,7 +21217,7 @@ SODIUM_EXPORT unsigned char crypto_xof_turboshake128_domain_standard ( void )
 **Форма вызова [`crypto_xof_turboshake128_domain_standard`](../crypto.lm2#L8089):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake128_domain_standard()
+crypto.libsodium\crypto_xof_turboshake128_domain_standard()
 ```
 
 **Реализация C:** [xof_turboshake128.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-18)
@@ -21249,7 +21249,7 @@ SODIUM_EXPORT int crypto_xof_turboshake128_init ( crypto_xof_turboshake128_state
 **Форма вызова [`crypto_xof_turboshake128_init`](../crypto.lm2#L8249):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake128_init(input_state)
+crypto.libsodium\crypto_xof_turboshake128_init(input_state)
 ```
 
 **Реализация C:** [xof_turboshake128.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-33)
@@ -21282,7 +21282,7 @@ SODIUM_EXPORT int crypto_xof_turboshake128_init_with_domain ( crypto_xof_turbosh
 **Форма вызова [`crypto_xof_turboshake128_init_with_domain`](../crypto.lm2#L3407):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake128_init_with_domain(input_state input_domain)
+crypto.libsodium\crypto_xof_turboshake128_init_with_domain(input_state input_domain)
 ```
 
 **Реализация C:** [xof_turboshake128.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-43)
@@ -21314,7 +21314,7 @@ SODIUM_EXPORT int crypto_xof_turboshake128_squeeze ( crypto_xof_turboshake128_st
 **Форма вызова [`crypto_xof_turboshake128_squeeze`](../crypto.lm2#L3394):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake128_squeeze(input_state input_out input_outlen)
+crypto.libsodium\crypto_xof_turboshake128_squeeze(input_state input_out input_outlen)
 ```
 
 **Реализация C:** [xof_turboshake128.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-64)
@@ -21342,7 +21342,7 @@ SODIUM_EXPORT size_t crypto_xof_turboshake128_statebytes ( void )
 **Форма вызова [`crypto_xof_turboshake128_statebytes`](../crypto.lm2#L8041):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake128_statebytes()
+crypto.libsodium\crypto_xof_turboshake128_statebytes()
 ```
 
 **Реализация C:** [xof_turboshake128.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-12)
@@ -21374,7 +21374,7 @@ SODIUM_EXPORT int crypto_xof_turboshake128_update ( crypto_xof_turboshake128_sta
 **Форма вызова [`crypto_xof_turboshake128_update`](../crypto.lm2#L3380):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake128_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_xof_turboshake128_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [xof_turboshake128.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-54)
@@ -21409,7 +21409,7 @@ SODIUM_EXPORT int crypto_xof_turboshake256 ( unsigned char * out , size_t outlen
 **Форма вызова [`crypto_xof_turboshake256`](../crypto.lm2#L5542):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake256(input_out input_outlen input_in input_inlen)
+crypto.libsodium\crypto_xof_turboshake256(input_out input_outlen input_in input_inlen)
 ```
 
 **Реализация C:** [xof_turboshake256.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-24)
@@ -21437,7 +21437,7 @@ SODIUM_EXPORT size_t crypto_xof_turboshake256_blockbytes ( void )
 **Форма вызова [`crypto_xof_turboshake256_blockbytes`](../crypto.lm2#L8046):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake256_blockbytes()
+crypto.libsodium\crypto_xof_turboshake256_blockbytes()
 ```
 
 **Реализация C:** [xof_turboshake256.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-6)
@@ -21465,7 +21465,7 @@ SODIUM_EXPORT unsigned char crypto_xof_turboshake256_domain_standard ( void )
 **Форма вызова [`crypto_xof_turboshake256_domain_standard`](../crypto.lm2#L8094):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake256_domain_standard()
+crypto.libsodium\crypto_xof_turboshake256_domain_standard()
 ```
 
 **Реализация C:** [xof_turboshake256.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-18)
@@ -21497,7 +21497,7 @@ SODIUM_EXPORT int crypto_xof_turboshake256_init ( crypto_xof_turboshake256_state
 **Форма вызова [`crypto_xof_turboshake256_init`](../crypto.lm2#L8260):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake256_init(input_state)
+crypto.libsodium\crypto_xof_turboshake256_init(input_state)
 ```
 
 **Реализация C:** [xof_turboshake256.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-33)
@@ -21530,7 +21530,7 @@ SODIUM_EXPORT int crypto_xof_turboshake256_init_with_domain ( crypto_xof_turbosh
 **Форма вызова [`crypto_xof_turboshake256_init_with_domain`](../crypto.lm2#L3448):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake256_init_with_domain(input_state input_domain)
+crypto.libsodium\crypto_xof_turboshake256_init_with_domain(input_state input_domain)
 ```
 
 **Реализация C:** [xof_turboshake256.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-43)
@@ -21562,7 +21562,7 @@ SODIUM_EXPORT int crypto_xof_turboshake256_squeeze ( crypto_xof_turboshake256_st
 **Форма вызова [`crypto_xof_turboshake256_squeeze`](../crypto.lm2#L3435):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake256_squeeze(input_state input_out input_outlen)
+crypto.libsodium\crypto_xof_turboshake256_squeeze(input_state input_out input_outlen)
 ```
 
 **Реализация C:** [xof_turboshake256.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-64)
@@ -21590,7 +21590,7 @@ SODIUM_EXPORT size_t crypto_xof_turboshake256_statebytes ( void )
 **Форма вызова [`crypto_xof_turboshake256_statebytes`](../crypto.lm2#L8051):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake256_statebytes()
+crypto.libsodium\crypto_xof_turboshake256_statebytes()
 ```
 
 **Реализация C:** [xof_turboshake256.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-12)
@@ -21622,7 +21622,7 @@ SODIUM_EXPORT int crypto_xof_turboshake256_update ( crypto_xof_turboshake256_sta
 **Форма вызова [`crypto_xof_turboshake256_update`](../crypto.lm2#L3421):**
 
 ```lm2
-crypto\libsodium\crypto_xof_turboshake256_update(input_state input_in input_inlen)
+crypto.libsodium\crypto_xof_turboshake256_update(input_state input_in input_inlen)
 ```
 
 **Реализация C:** [xof_turboshake256.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-54)
@@ -21653,7 +21653,7 @@ SODIUM_EXPORT void randombytes ( unsigned char * const buf , const unsigned long
 **Форма вызова [`randombytes`](../random.lm2#L485):**
 
 ```lm2
-random\libsodium\randombytes(input_buf input_buf_len)
+random.libsodium\randombytes(input_buf input_buf_len)
 ```
 
 **Реализация C:** [randombytes.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-194)
@@ -21682,7 +21682,7 @@ SODIUM_EXPORT void randombytes_buf ( void * const buf , const size_t size ) __at
 **Форма вызова [`randombytes_buf`](../random.lm2#L496):**
 
 ```lm2
-random\libsodium\randombytes_buf(input_buf input_size)
+random.libsodium\randombytes_buf(input_buf input_size)
 ```
 
 **Реализация C:** [randombytes.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-151)
@@ -21712,7 +21712,7 @@ SODIUM_EXPORT void randombytes_buf_deterministic ( void * const buf , const size
 **Форма вызова [`randombytes_buf_deterministic`](../random.lm2#L510):**
 
 ```lm2
-random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
+random.libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
 ```
 
 **Реализация C:** [randombytes.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-160)
@@ -21740,7 +21740,7 @@ SODIUM_EXPORT int randombytes_close ( void )
 **Форма вызова [`randombytes_close`](../random.lm2#L527):**
 
 ```lm2
-random\libsodium\randombytes_close()
+random.libsodium\randombytes_close()
 ```
 
 **Реализация C:** [randombytes.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-185)
@@ -21768,7 +21768,7 @@ SODIUM_EXPORT const char * randombytes_implementation_name ( void )
 **Форма вызова [`randombytes_implementation_name`](../random.lm2#L519):**
 
 ```lm2
-random\libsodium\randombytes_implementation_name()
+random.libsodium\randombytes_implementation_name()
 ```
 
 **Реализация C:** [randombytes.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-105)
@@ -21796,7 +21796,7 @@ SODIUM_EXPORT uint32_t randombytes_random ( void )
 **Форма вызова [`randombytes_random`](../random.lm2#L543):**
 
 ```lm2
-random\libsodium\randombytes_random()
+random.libsodium\randombytes_random()
 ```
 
 **Реализация C:** [randombytes.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-112)
@@ -21824,7 +21824,7 @@ SODIUM_EXPORT size_t randombytes_seedbytes ( void )
 **Форма вызова [`randombytes_seedbytes`](../random.lm2#L535):**
 
 ```lm2
-random\libsodium\randombytes_seedbytes()
+random.libsodium\randombytes_seedbytes()
 ```
 
 **Реализация C:** [randombytes.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-179)
@@ -21854,7 +21854,7 @@ SODIUM_EXPORT int randombytes_set_implementation ( const randombytes_implementat
 **Форма вызова [`randombytes_set_implementation`](../random.lm2#L561):**
 
 ```lm2
-random\libsodium\randombytes_set_implementation(input_impl)
+random.libsodium\randombytes_set_implementation(input_impl)
 ```
 
 **Реализация C:** [randombytes.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-98)
@@ -21880,7 +21880,7 @@ SODIUM_EXPORT void randombytes_stir ( void )
 **Форма вызова [`randombytes_stir`](../random.lm2#L550):**
 
 ```lm2
-random\libsodium\randombytes_stir()
+random.libsodium\randombytes_stir()
 ```
 
 **Реализация C:** [randombytes.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-119)
@@ -21910,7 +21910,7 @@ SODIUM_EXPORT uint32_t randombytes_uniform ( const uint32_t upper_bound )
 **Форма вызова [`randombytes_uniform`](../random.lm2#L473):**
 
 ```lm2
-random\libsodium\randombytes_uniform(input_upper_bound)
+random.libsodium\randombytes_uniform(input_upper_bound)
 ```
 
 <a id="worked-capi_3e4b0ab1000ae1ad"></a>
@@ -21921,7 +21921,7 @@ random\libsodium\randombytes_uniform(input_upper_bound)
 ```lm2
 uint32_t:
     seats := 12
-    index := random\libsodium\randombytes_uniform(seats)
+    index := random.libsodium\randombytes_uniform(seats)
     seat := index + 1
 ```
 
@@ -21954,7 +21954,7 @@ SODIUM_EXPORT void sodium_add ( unsigned char * a , const unsigned char * b , co
 **Форма вызова [`sodium_add`](../crypto.lm2#L3681):**
 
 ```lm2
-crypto\libsodium\add(input_a input_b input_len)
+crypto.libsodium\add(input_a input_b input_len)
 ```
 
 **Реализация C:** [utils.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-324)
@@ -21985,7 +21985,7 @@ SODIUM_EXPORT void * sodium_allocarray ( size_t count , size_t size ) __attribut
 **Форма вызова [`sodium_allocarray`](../crypto.lm2#L8352):**
 
 ```lm2
-crypto\libsodium\allocarray(input_count input_size)
+crypto.libsodium\allocarray(input_count input_size)
 ```
 
 **Реализация C:** [utils.c:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-660)
@@ -22022,7 +22022,7 @@ SODIUM_EXPORT int sodium_base642bin ( unsigned char * const bin , const size_t b
 **Форма вызова [`sodium_base642bin`](../crypto.lm2#L5781):**
 
 ```lm2
-crypto\libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len input_ignore input_bin_len input_b64_end input_variant)
+crypto.libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len input_ignore input_bin_len input_b64_end input_variant)
 ```
 
 **Реализация C:** [codecs.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-276)
@@ -22053,7 +22053,7 @@ SODIUM_EXPORT size_t sodium_base64_encoded_len ( const size_t bin_len , const in
 **Форма вызова [`sodium_base64_encoded_len`](../crypto.lm2#L2404):**
 
 ```lm2
-crypto\libsodium\base64_encoded_len(input_bin_len input_variant)
+crypto.libsodium\base64_encoded_len(input_bin_len input_variant)
 ```
 
 **Реализация C:** [codecs.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-174)
@@ -22087,7 +22087,7 @@ SODIUM_EXPORT char * sodium_bin2base64 ( char * const b64 , const size_t b64_max
 **Форма вызова [`sodium_bin2base64`](../crypto.lm2#L2323):**
 
 ```lm2
-crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len input_variant)
+crypto.libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len input_variant)
 ```
 
 **Реализация C:** [codecs.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-185)
@@ -22122,7 +22122,7 @@ SODIUM_EXPORT char * sodium_bin2hex ( char * const hex , const size_t hex_maxlen
 **Форма вызова [`sodium_bin2hex`](../crypto.lm2#L2305):**
 
 ```lm2
-crypto\libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
+crypto.libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
 ```
 
 **Реализация C:** [codecs.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-15)
@@ -22154,7 +22154,7 @@ SODIUM_EXPORT char * sodium_bin2ip ( char * ip , size_t ip_maxlen , const unsign
 **Форма вызова [`sodium_bin2ip`](../crypto.lm2#L2574):**
 
 ```lm2
-crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
+crypto.libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
 ```
 
 **Реализация C:** [codecs.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-551)
@@ -22188,7 +22188,7 @@ SODIUM_EXPORT int sodium_compare ( const unsigned char * b1_ , const unsigned ch
 **Форма вызова [`sodium_compare`](../crypto.lm2#L2432):**
 
 ```lm2
-crypto\libsodium\compare(input_b1_ input_b2_ input_len)
+crypto.libsodium\compare(input_b1_ input_b2_ input_len)
 ```
 
 **Реализация C:** [utils.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-229)
@@ -22216,7 +22216,7 @@ SODIUM_EXPORT void sodium_free ( void * ptr )
 **Форма вызова [`sodium_free`](../crypto.lm2#L8129):**
 
 ```lm2
-crypto\libsodium\free(input_ptr)
+crypto.libsodium\free(input_ptr)
 ```
 
 **Реализация C — варианты исходников:** [utils.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-671) · [utils.c:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-677)
@@ -22252,7 +22252,7 @@ SODIUM_EXPORT int sodium_hex2bin ( unsigned char * const bin , const size_t bin_
 **Форма вызова [`sodium_hex2bin`](../crypto.lm2#L5757):**
 
 ```lm2
-crypto\libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len input_ignore input_bin_len input_hex_end)
+crypto.libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len input_ignore input_bin_len input_hex_end)
 ```
 
 **Реализация C:** [codecs.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-42)
@@ -22281,7 +22281,7 @@ SODIUM_EXPORT void sodium_increment ( unsigned char * n , const size_t nlen )
 **Форма вызова [`sodium_increment`](../crypto.lm2#L3490):**
 
 ```lm2
-crypto\libsodium\increment(input_n input_nlen)
+crypto.libsodium\increment(input_n input_nlen)
 ```
 
 **Реализация C:** [utils.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-277)
@@ -22309,7 +22309,7 @@ SODIUM_EXPORT int sodium_init ( void ) __attribute__ ( ( warn_unused_result ) )
 **Форма вызова [`sodium_init`](../crypto.lm2#L6431):**
 
 ```lm2
-crypto\libsodium\init()
+crypto.libsodium\init()
 ```
 
 **Реализация C:** [core.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-28)
@@ -22334,16 +22334,16 @@ MoreSystemsSodiumAuthentication:
         key :[SodiumNative\crypto_auth_hmacsha256_KEYBYTES()]uchar
         tag :[SodiumNative\crypto_auth_hmacsha256_BYTES()]uchar
         message :[]uchar [97 109 111 117 110 116 61 49 48 0]
-        Standard\assert(crypto\libsodium\init() >= 0)
+        Standard\assert(crypto.libsodium\init() >= 0)
         i :uint 0
         while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
             key[i] := i
             i += 1
-        Standard\assert(crypto\libsodium\crypto_auth_hmacsha256(@tag[0] @message[0] 9 @key[0]) = 0)
-        Standard\assert(crypto\libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) = 0)
+        Standard\assert(crypto.libsodium\crypto_auth_hmacsha256(@tag[0] @message[0] 9 @key[0]) = 0)
+        Standard\assert(crypto.libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) = 0)
         message[8] := 57
-        Standard\assert(crypto\libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) != 0)
-        crypto\libsodium\memzero(@key[0] SodiumNative\crypto_auth_hmacsha256_KEYBYTES())
+        Standard\assert(crypto.libsodium\crypto_auth_hmacsha256_verify(@tag[0] @message[0] 9 @key[0]) != 0)
+        crypto.libsodium\memzero(@key[0] SodiumNative\crypto_auth_hmacsha256_KEYBYTES())
         i := 0
         while: i < SodiumNative\crypto_auth_hmacsha256_KEYBYTES()
             Standard\assert(key[i] = 0)
@@ -22379,7 +22379,7 @@ SODIUM_EXPORT int sodium_ip2bin ( unsigned char bin [ 16 ] , const char * ip , s
 **Форма вызова [`sodium_ip2bin`](../crypto.lm2#L5735):**
 
 ```lm2
-crypto\libsodium\ip2bin(input_bin input_ip input_ip_len_)
+crypto.libsodium\ip2bin(input_bin input_ip input_ip_len_)
 ```
 
 **Реализация C:** [codecs.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-485)
@@ -22410,7 +22410,7 @@ SODIUM_EXPORT int sodium_is_zero ( const unsigned char * n , const size_t nlen )
 **Форма вызова [`sodium_is_zero`](../crypto.lm2#L2416):**
 
 ```lm2
-crypto\libsodium\is_zero(input_n input_nlen)
+crypto.libsodium\is_zero(input_n input_nlen)
 ```
 
 **Реализация C:** [utils.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-260)
@@ -22442,7 +22442,7 @@ SODIUM_EXPORT void * sodium_malloc ( const size_t size ) __attribute__ ( ( mallo
 **Форма вызова [`sodium_malloc`](../crypto.lm2#L2157):**
 
 ```lm2
-crypto\libsodium\malloc(input_size)
+crypto.libsodium\malloc(input_size)
 ```
 
 <details>
@@ -22502,7 +22502,7 @@ SODIUM_EXPORT int sodium_memcmp ( const void * const b1_ , const void * const b2
 **Форма вызова [`sodium_memcmp`](../crypto.lm2#L2560):**
 
 ```lm2
-crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
+crypto.libsodium\memcmp(input_b1_ input_b2_ input_len)
 ```
 
 **Реализация C:** [utils.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-184)
@@ -22533,7 +22533,7 @@ SODIUM_EXPORT void sodium_memzero ( void * const pnt , const size_t len )
 **Форма вызова [`sodium_memzero`](../crypto.lm2#L6236):**
 
 ```lm2
-crypto\libsodium\memzero(input_pnt input_len)
+crypto.libsodium\memzero(input_pnt input_len)
 ```
 
 <a id="worked-capi_389c19e5a11ae6ca"></a>
@@ -22543,7 +22543,7 @@ crypto\libsodium\memzero(input_pnt input_len)
 
 ```lm2
 if: hasItem
-    crypto\libsodium\memzero(pnt len)
+    crypto.libsodium\memzero(pnt len)
     calls += 1
 ```
 
@@ -22572,7 +22572,7 @@ SODIUM_EXPORT void sodium_misuse ( void ) __attribute__ ( ( noreturn ) )
 **Форма вызова [`sodium_misuse`](../crypto.lm2#L8101):**
 
 ```lm2
-crypto\libsodium\misuse()
+crypto.libsodium\misuse()
 ```
 
 **Реализация C:** [core.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-192)
@@ -22603,7 +22603,7 @@ SODIUM_EXPORT int sodium_mlock ( void * const addr , const size_t len ) __attrib
 **Форма вызова [`sodium_mlock`](../crypto.lm2#L6219):**
 
 ```lm2
-crypto\libsodium\mlock(input_addr input_len)
+crypto.libsodium\mlock(input_addr input_len)
 ```
 
 **Реализация C:** [utils.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-440)
@@ -22633,7 +22633,7 @@ SODIUM_EXPORT int sodium_mprotect_noaccess ( void * ptr ) __attribute__ ( ( nonn
 **Форма вызова [`sodium_mprotect_noaccess`](../crypto.lm2#L8111):**
 
 ```lm2
-crypto\libsodium\mprotect_noaccess(input_ptr)
+crypto.libsodium\mprotect_noaccess(input_ptr)
 ```
 
 **Реализация C:** [utils.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-734)
@@ -22663,7 +22663,7 @@ SODIUM_EXPORT int sodium_mprotect_readonly ( void * ptr ) __attribute__ ( ( nonn
 **Форма вызова [`sodium_mprotect_readonly`](../crypto.lm2#L8116):**
 
 ```lm2
-crypto\libsodium\mprotect_readonly(input_ptr)
+crypto.libsodium\mprotect_readonly(input_ptr)
 ```
 
 **Реализация C:** [utils.c:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-740)
@@ -22693,7 +22693,7 @@ SODIUM_EXPORT int sodium_mprotect_readwrite ( void * ptr ) __attribute__ ( ( non
 **Форма вызова [`sodium_mprotect_readwrite`](../crypto.lm2#L8121):**
 
 ```lm2
-crypto\libsodium\mprotect_readwrite(input_ptr)
+crypto.libsodium\mprotect_readwrite(input_ptr)
 ```
 
 **Реализация C:** [utils.c:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-746)
@@ -22724,7 +22724,7 @@ SODIUM_EXPORT int sodium_munlock ( void * const addr , const size_t len ) __attr
 **Форма вызова [`sodium_munlock`](../crypto.lm2#L6225):**
 
 ```lm2
-crypto\libsodium\munlock(input_addr input_len)
+crypto.libsodium\munlock(input_addr input_len)
 ```
 
 **Реализация C:** [utils.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-456)
@@ -22758,7 +22758,7 @@ SODIUM_EXPORT int sodium_pad ( size_t * padded_buflen_p , unsigned char * buf , 
 **Форма вызова [`sodium_pad`](../crypto.lm2#L3479):**
 
 ```lm2
-crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input_blocksize input_max_buflen)
+crypto.libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input_blocksize input_max_buflen)
 ```
 
 **Реализация C:** [utils.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-752)
@@ -22786,7 +22786,7 @@ SODIUM_EXPORT_WEAK int sodium_runtime_has_aesni ( void )
 **Форма вызова [`sodium_runtime_has_aesni`](../crypto.lm2#L6245):**
 
 ```lm2
-crypto\libsodium\runtime_has_aesni()
+crypto.libsodium\runtime_has_aesni()
 ```
 
 **Реализация C:** [runtime.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-391)
@@ -22814,7 +22814,7 @@ SODIUM_EXPORT_WEAK int sodium_runtime_has_armcrypto ( void )
 **Форма вызова [`sodium_runtime_has_armcrypto`](../crypto.lm2#L6250):**
 
 ```lm2
-crypto\libsodium\runtime_has_armcrypto()
+crypto.libsodium\runtime_has_armcrypto()
 ```
 
 **Реализация C:** [runtime.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-337)
@@ -22842,7 +22842,7 @@ SODIUM_EXPORT_WEAK int sodium_runtime_has_avx ( void )
 **Форма вызова [`sodium_runtime_has_avx`](../crypto.lm2#L6255):**
 
 ```lm2
-crypto\libsodium\runtime_has_avx()
+crypto.libsodium\runtime_has_avx()
 ```
 
 **Реализация C:** [runtime.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-367)
@@ -22870,7 +22870,7 @@ SODIUM_EXPORT_WEAK int sodium_runtime_has_avx2 ( void )
 **Форма вызова [`sodium_runtime_has_avx2`](../crypto.lm2#L6260):**
 
 ```lm2
-crypto\libsodium\runtime_has_avx2()
+crypto.libsodium\runtime_has_avx2()
 ```
 
 **Реализация C:** [runtime.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-373)
@@ -22898,7 +22898,7 @@ SODIUM_EXPORT_WEAK int sodium_runtime_has_avx512f ( void )
 **Форма вызова [`sodium_runtime_has_avx512f`](../crypto.lm2#L6265):**
 
 ```lm2
-crypto\libsodium\runtime_has_avx512f()
+crypto.libsodium\runtime_has_avx512f()
 ```
 
 **Реализация C:** [runtime.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-379)
@@ -22926,7 +22926,7 @@ SODIUM_EXPORT_WEAK int sodium_runtime_has_neon ( void )
 **Форма вызова [`sodium_runtime_has_neon`](../crypto.lm2#L6270):**
 
 ```lm2
-crypto\libsodium\runtime_has_neon()
+crypto.libsodium\runtime_has_neon()
 ```
 
 **Реализация C:** [runtime.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-331)
@@ -22954,7 +22954,7 @@ SODIUM_EXPORT_WEAK int sodium_runtime_has_pclmul ( void )
 **Форма вызова [`sodium_runtime_has_pclmul`](../crypto.lm2#L6275):**
 
 ```lm2
-crypto\libsodium\runtime_has_pclmul()
+crypto.libsodium\runtime_has_pclmul()
 ```
 
 **Реализация C:** [runtime.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-385)
@@ -22982,7 +22982,7 @@ SODIUM_EXPORT_WEAK int sodium_runtime_has_rdrand ( void )
 **Форма вызова [`sodium_runtime_has_rdrand`](../crypto.lm2#L6280):**
 
 ```lm2
-crypto\libsodium\runtime_has_rdrand()
+crypto.libsodium\runtime_has_rdrand()
 ```
 
 **Реализация C:** [runtime.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-397)
@@ -23010,7 +23010,7 @@ SODIUM_EXPORT_WEAK int sodium_runtime_has_sse2 ( void )
 **Форма вызова [`sodium_runtime_has_sse2`](../crypto.lm2#L6285):**
 
 ```lm2
-crypto\libsodium\runtime_has_sse2()
+crypto.libsodium\runtime_has_sse2()
 ```
 
 **Реализация C:** [runtime.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-343)
@@ -23038,7 +23038,7 @@ SODIUM_EXPORT_WEAK int sodium_runtime_has_sse3 ( void )
 **Форма вызова [`sodium_runtime_has_sse3`](../crypto.lm2#L6290):**
 
 ```lm2
-crypto\libsodium\runtime_has_sse3()
+crypto.libsodium\runtime_has_sse3()
 ```
 
 **Реализация C:** [runtime.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-349)
@@ -23066,7 +23066,7 @@ SODIUM_EXPORT_WEAK int sodium_runtime_has_sse41 ( void )
 **Форма вызова [`sodium_runtime_has_sse41`](../crypto.lm2#L6295):**
 
 ```lm2
-crypto\libsodium\runtime_has_sse41()
+crypto.libsodium\runtime_has_sse41()
 ```
 
 **Реализация C:** [runtime.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-361)
@@ -23094,7 +23094,7 @@ SODIUM_EXPORT_WEAK int sodium_runtime_has_ssse3 ( void )
 **Форма вызова [`sodium_runtime_has_ssse3`](../crypto.lm2#L6300):**
 
 ```lm2
-crypto\libsodium\runtime_has_ssse3()
+crypto.libsodium\runtime_has_ssse3()
 ```
 
 **Реализация C:** [runtime.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-355)
@@ -23126,7 +23126,7 @@ SODIUM_EXPORT int sodium_set_misuse_handler ( void ( * handler ) ( void ) )
 **Форма вызова [`sodium_set_misuse_handler`](../crypto.lm2#L8364):**
 
 ```lm2
-crypto\libsodium\set_misuse_handler(input_handler)
+crypto.libsodium\set_misuse_handler(input_handler)
 ```
 
 **Реализация C:** [core.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-209)
@@ -23154,7 +23154,7 @@ SODIUM_EXPORT void sodium_stackzero ( const size_t len )
 **Форма вызова [`sodium_stackzero`](../crypto.lm2#L2147):**
 
 ```lm2
-crypto\libsodium\stackzero(input_len)
+crypto.libsodium\stackzero(input_len)
 ```
 
 **Реализация C:** [utils.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-157)
@@ -23184,7 +23184,7 @@ SODIUM_EXPORT void sodium_sub ( unsigned char * a , const unsigned char * b , co
 **Форма вызова [`sodium_sub`](../crypto.lm2#L3688):**
 
 ```lm2
-crypto\libsodium\sub(input_a input_b input_len)
+crypto.libsodium\sub(input_a input_b input_len)
 ```
 
 **Реализация C:** [utils.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-373)
@@ -23217,7 +23217,7 @@ SODIUM_EXPORT int sodium_unpad ( size_t * unpadded_buflen_p , const unsigned cha
 **Форма вызова [`sodium_unpad`](../crypto.lm2#L3463):**
 
 ```lm2
-crypto\libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen input_blocksize)
+crypto.libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen input_blocksize)
 ```
 
 **Реализация C:** [utils.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-795)

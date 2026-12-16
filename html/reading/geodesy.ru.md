@@ -1,47 +1,6 @@
 <details>
-<summary>Связанные материалы (129)</summary>
+<summary>Связанные материалы (88)</summary>
 
-- [LMX adapter: geo.lm2:2006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2006)
-- [LMX adapter: geo.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2025)
-- [LMX adapter: geo.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2044)
-- [LMX adapter: geo.lm2:2064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2064)
-- [LMX adapter: geo.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2089)
-- [LMX adapter: geo.lm2:2120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2120)
-- [LMX adapter: geo.lm2:2147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2147)
-- [LMX adapter: geo.lm2:2176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2176)
-- [LMX adapter: geo.lm2:2203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2203)
-- [LMX adapter: geo.lm2:2218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2218)
-- [LMX adapter: geo.lm2:2234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2234)
-- [LMX adapter: geo.lm2:2253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2253)
-- [LMX adapter: geo.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2288)
-- [LMX adapter: geo.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2302)
-- [LMX adapter: geo.lm2:2317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2317)
-- [LMX adapter: geo.lm2:2340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2340)
-- [LMX adapter: geo.lm2:2364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2364)
-- [LMX adapter: geo.lm2:2393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2393)
-- [LMX adapter: geo.lm2:2414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2414)
-- [LMX adapter: geo.lm2:2433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2433)
-- [LMX adapter: geo.lm2:2453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2453)
-- [LMX adapter: geo.lm2:3642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3642)
-- [LMX adapter: geo.lm2:3653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3653)
-- [LMX adapter: geo.lm2:3665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3665)
-- [LMX adapter: geo.lm2:3676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3676)
-- [LMX adapter: geo.lm2:3690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3690)
-- [LMX adapter: geo.lm2:3704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3704)
-- [LMX adapter: geo.lm2:3719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3719)
-- [LMX adapter: geo.lm2:3733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3733)
-- [LMX adapter: geo.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3748)
-- [LMX adapter: geo.lm2:3762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3762)
-- [LMX adapter: geo.lm2:3776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3776)
-- [LMX adapter: geo.lm2:3790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3790)
-- [LMX adapter: geo.lm2:3804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3804)
-- [LMX adapter: geo.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3818)
-- [LMX adapter: geo.lm2:3832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3832)
-- [LMX adapter: geo.lm2:3846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3846)
-- [LMX adapter: geo.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3860)
-- [LMX adapter: geo.lm2:3875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3875)
-- [LMX adapter: geo.lm2:3890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890)
-- [Описание LMX: geospatial\_minmea.lmx:56](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=ru#line-56)
 - [Исходник C: geodesic.h:145 (geodesic: geod\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-145)
 - [Исходник C: geodesic.h:183 (geodesic: geod\_direct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-183)
 - [Исходник C: geodesic.h:225 (geodesic: geod\_gendirect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-225)
@@ -202,15 +161,15 @@ Datum задаёт привязку системы координат к Зем�
 earth и output doubles объявлены; coordinates задаются в degrees.
 
 ```lmx
-geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
-geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
-Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
+geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
+geo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
+Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
+Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
 ```
 
 На экваторе получается около 111 319.491 m и azimuth 90°.
 
-Пример и операции: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-15) · [geo\\geod\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2297) · [geo\\geod\_inverse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2059) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711).
+Полный пример: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-15).
 
 <a id="reading-figure-4"></a>
 
@@ -236,14 +195,14 @@ Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
 Используются distance и bearing предыдущего inverse call.
 
 ```lmx
-geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
-Standard\assert(math\fabs(latitude) < 1e-12)
-Standard\assert(math\fabs(longitude - 1.0) < 1e-12)
+geo.geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
+Standard\assert(math.fabs(latitude) < 1e-12)
+Standard\assert(math.fabs(longitude - 1.0) < 1e-12)
 ```
 
 Direct calculation восстанавливает latitude 0°, longitude 1°.
 
-Пример и операции: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-19) · [geo\\geod\_direct](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2040) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711).
+Полный пример: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-19).
 
 <a id="reading-figure-5"></a>
 
@@ -262,17 +221,17 @@ NMEA sentence — строка обмена навигационными дан�
 sentence — RMC fixture со временем 12:35:19 и valid fix.
 
 ```lmx
-fix :geo\minmea\struct_minmea_sentence_rmc
-Standard\assert(geo\minmea_check(sentence 1))
-Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
-Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
-Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
+fix :geo.minmea\struct_minmea_sentence_rmc
+Standard\assert(geo.minmea_check(sentence 1))
+Standard\assert(geo.minmea_parse_rmc(@fix sentence) && fix\valid)
+Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
+Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
 Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
 ```
 
 tocoord переводит degrees/minutes в decimal degrees.
 
-Пример и операции: [more\_science\_gps\_position.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=ru#line-9) · [geo\\minmea\_check](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3714) · [geo\\minmea\_parse\_rmc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3827) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711) · [geo\\minmea\_tocoord](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3897).
+Полный пример: [more\_science\_gps\_position.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=ru#line-9).
 
 <a id="reading-figure-6"></a>
 
@@ -399,49 +358,8 @@ tocoord переводит degrees/minutes в decimal degrees.
 3. GeographicLib C: geod\_inverse — перевод [Решить inverse geodesic problem…](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
 
 <details>
-<summary>Связанные материалы (129)</summary>
+<summary>Связанные материалы (88)</summary>
 
-- [LMX adapter: geo.lm2:2006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2006)
-- [LMX adapter: geo.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2025)
-- [LMX adapter: geo.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2044)
-- [LMX adapter: geo.lm2:2064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2064)
-- [LMX adapter: geo.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2089)
-- [LMX adapter: geo.lm2:2120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2120)
-- [LMX adapter: geo.lm2:2147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2147)
-- [LMX adapter: geo.lm2:2176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2176)
-- [LMX adapter: geo.lm2:2203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2203)
-- [LMX adapter: geo.lm2:2218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2218)
-- [LMX adapter: geo.lm2:2234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2234)
-- [LMX adapter: geo.lm2:2253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2253)
-- [LMX adapter: geo.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2288)
-- [LMX adapter: geo.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2302)
-- [LMX adapter: geo.lm2:2317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2317)
-- [LMX adapter: geo.lm2:2340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2340)
-- [LMX adapter: geo.lm2:2364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2364)
-- [LMX adapter: geo.lm2:2393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2393)
-- [LMX adapter: geo.lm2:2414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2414)
-- [LMX adapter: geo.lm2:2433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2433)
-- [LMX adapter: geo.lm2:2453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2453)
-- [LMX adapter: geo.lm2:3642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3642)
-- [LMX adapter: geo.lm2:3653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3653)
-- [LMX adapter: geo.lm2:3665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3665)
-- [LMX adapter: geo.lm2:3676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3676)
-- [LMX adapter: geo.lm2:3690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3690)
-- [LMX adapter: geo.lm2:3704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3704)
-- [LMX adapter: geo.lm2:3719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3719)
-- [LMX adapter: geo.lm2:3733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3733)
-- [LMX adapter: geo.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3748)
-- [LMX adapter: geo.lm2:3762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3762)
-- [LMX adapter: geo.lm2:3776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3776)
-- [LMX adapter: geo.lm2:3790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3790)
-- [LMX adapter: geo.lm2:3804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3804)
-- [LMX adapter: geo.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3818)
-- [LMX adapter: geo.lm2:3832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3832)
-- [LMX adapter: geo.lm2:3846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3846)
-- [LMX adapter: geo.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3860)
-- [LMX adapter: geo.lm2:3875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3875)
-- [LMX adapter: geo.lm2:3890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890)
-- [Описание LMX: geospatial\_minmea.lmx:56](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=ru#line-56)
 - [Исходник C: geodesic.h:145 (geodesic: geod\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-145)
 - [Исходник C: geodesic.h:183 (geodesic: geod\_direct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-183)
 - [Исходник C: geodesic.h:225 (geodesic: geod\_gendirect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=ru#line-225)

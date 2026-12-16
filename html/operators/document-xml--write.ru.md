@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\xml`.
+Группа: `document.xml`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -24,14 +24,14 @@ Writer последовательно открывает и закрывает �
 | `writer`, `doc`, `ctxt`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `format`, `name`, `content`, `varargs`, `argptr`, `prefix`, `namespaceURI`, `len` | Имя/namespace элемента или атрибута, текст и его длина; format получает значения форматирования. Indent/quotechar/standalone задают форму XML-вывода. |
 
-- [`document\xml\xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L117739)
+- [`document.xml\xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L117739)
 
   Освободить все ресурсы, связанные с автором
 
   **Форма вызова [`xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L117739):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeTextWriter(input_writer)
+  document.xml\libxml2\xmlFreeTextWriter(input_writer)
   ```
 
   **Реализация C:** [xmlwriter.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-447)
@@ -44,7 +44,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L116465)
+- [`document.xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L116465)
 
   Конструкторы и деструктор
 
@@ -53,7 +53,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L116465):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriter(input_out)
+  document.xml\libxml2\xmlNewTextWriter(input_out)
   ```
 
   <details>
@@ -74,7 +74,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L108048)
+- [`document.xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L108048)
 
   Создайте новую structure xmlTextWriter с `doc` в качестве вывода.
 
@@ -83,7 +83,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L108048):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterDoc(input_doc input_compression)
+  document.xml\libxml2\xmlNewTextWriterDoc(input_doc input_compression)
   ```
 
   **Реализация C:** [xmlwriter.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-337)
@@ -96,7 +96,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L106137)
+- [`document.xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L106137)
 
   Создайте новую structure xmlTextWriter с `uri` в качестве вывода.
 
@@ -105,7 +105,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L106137):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
+  document.xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
   ```
 
   <a id="worked-capi_f300d6ea54c56519"></a>
@@ -114,7 +114,7 @@ Writer последовательно открывает и закрывает �
   Сохраним адрес, возвращённый `xmlNewTextWriterFilename`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xml\libxml2\xmlTextWriter document\xml\libxml2\xmlNewTextWriterFilename(uri compression)
+  address :@document.xml\libxml2\xmlTextWriter document.xml\libxml2\xmlNewTextWriterFilename(uri compression)
   hasAddress :int (address != 0)
   ```
 
@@ -130,12 +130,12 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L108417)
+- [`document.xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L108417)
 
   **Форма вызова [`xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L108417):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterMemory(input_buf input_compression)
+  document.xml\libxml2\xmlNewTextWriterMemory(input_buf input_compression)
   ```
 
   **Реализация C:** [xmlwriter.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-259)
@@ -148,12 +148,12 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L111191)
+- [`document.xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L111191)
 
   **Форма вызова [`xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L111191):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterPushParser(input_ctxt input_compression)
+  document.xml\libxml2\xmlNewTextWriterPushParser(input_ctxt input_compression)
   ```
 
   **Реализация C:** [xmlwriter.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-295)
@@ -166,7 +166,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L109638)
+- [`document.xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L109638)
 
   Создайте новую structure xmlTextWriter с `doc` в качестве выходных данных, начиная с `node`.
 
@@ -175,7 +175,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L109638):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterTree(input_doc input_node input_compression)
+  document.xml\libxml2\xmlNewTextWriterTree(input_doc input_node input_compression)
   ```
 
   **Реализация C:** [xmlwriter.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-396)
@@ -188,7 +188,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L117632)
+- [`document.xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L117632)
 
   Очищает и закрывает output buffer.
 
@@ -197,7 +197,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L117632):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterClose(input_writer)
+  document.xml\libxml2\xmlTextWriterClose(input_writer)
   ```
 
   <details>
@@ -217,7 +217,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L117639)
+- [`document.xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L117639)
 
   Завершите текущий элемент XML.
 
@@ -226,7 +226,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L117639):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndAttribute(input_writer)
+  document.xml\libxml2\xmlTextWriterEndAttribute(input_writer)
   ```
 
   **Реализация C:** [xmlwriter.c:1854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1854)
@@ -239,7 +239,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L117646)
+- [`document.xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L117646)
 
   Завершите раздел xml CDATA.
 
@@ -248,7 +248,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L117646):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndCDATA(input_writer)
+  document.xml\libxml2\xmlTextWriterEndCDATA(input_writer)
   ```
 
   **Реализация C:** [xmlwriter.c:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2593)
@@ -261,7 +261,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L117653)
+- [`document.xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L117653)
 
   Завершить текущий комментарий XML.
 
@@ -270,7 +270,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L117653):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndComment(input_writer)
+  document.xml\libxml2\xmlTextWriterEndComment(input_writer)
   ```
 
   **Реализация C:** [xmlwriter.c:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-775)
@@ -283,7 +283,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L117688)
+- [`document.xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L117688)
 
   Завершить XML-документ. Все открытые элементы закрываются, а содержимое сбрасывается на выход.
 
@@ -292,7 +292,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L117688):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDocument(input_writer)
+  document.xml\libxml2\xmlTextWriterEndDocument(input_writer)
   ```
 
   **Реализация C:** [xmlwriter.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-605)
@@ -305,7 +305,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L117695)
+- [`document.xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L117695)
 
   Завершите текущий элемент XML.
 
@@ -314,7 +314,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L117695):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndElement(input_writer)
+  document.xml\libxml2\xmlTextWriterEndElement(input_writer)
   ```
 
   **Реализация C:** [xmlwriter.c:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1073)
@@ -327,7 +327,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L117702)
+- [`document.xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L117702)
 
   Завершите текущий XML PI.
 
@@ -336,7 +336,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L117702):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndPI(input_writer)
+  document.xml\libxml2\xmlTextWriterEndPI(input_writer)
   ```
 
   **Реализация C:** [xmlwriter.c:2379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2379)
@@ -349,7 +349,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L117709)
+- [`document.xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L117709)
 
   разное
 
@@ -358,7 +358,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L117709):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterFlush(input_writer)
+  document.xml\libxml2\xmlTextWriterFlush(input_writer)
   ```
 
   <details>
@@ -378,7 +378,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L117716)
+- [`document.xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L117716)
 
   Завершите текущий элемент XML. Записывает закрывающий тег, даже если элемент пуст.
 
@@ -387,7 +387,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L117716):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterFullEndElement(input_writer)
+  document.xml\libxml2\xmlTextWriterFullEndElement(input_writer)
   ```
 
   **Реализация C:** [xmlwriter.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1163)
@@ -400,7 +400,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L113094)
+- [`document.xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L113094)
 
   Отступ
 
@@ -409,7 +409,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L113094):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterSetIndent(input_writer input_indent)
+  document.xml\libxml2\xmlTextWriterSetIndent(input_writer input_indent)
   ```
 
   <details>
@@ -429,7 +429,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L113274)
+- [`document.xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L113274)
 
   Установить отступ string.
 
@@ -438,7 +438,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L113274):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterSetIndentString(input_writer input_str)
+  document.xml\libxml2\xmlTextWriterSetIndentString(input_writer input_str)
   ```
 
   **Реализация C:** [xmlwriter.c:4444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-4444)
@@ -451,7 +451,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L113599)
+- [`document.xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L113599)
 
   Установите символ, используемый для цитирования атрибутов.
 
@@ -460,7 +460,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L113599):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterSetQuoteChar(input_writer input_quotechar)
+  document.xml\libxml2\xmlTextWriterSetQuoteChar(input_writer input_quotechar)
   ```
 
   **Реализация C:** [xmlwriter.c:4467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-4467)
@@ -473,7 +473,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L113237)
+- [`document.xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L113237)
 
   Атрибуты
 
@@ -482,7 +482,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L113237):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartAttribute(input_writer input_name)
+  document.xml\libxml2\xmlTextWriterStartAttribute(input_writer input_name)
   ```
 
   <details>
@@ -502,7 +502,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L113560)
+- [`document.xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L113560)
 
   Запустите атрибут xml с поддержкой namespace.
 
@@ -511,7 +511,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L113560):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartAttributeNS(input_writer input_prefix input_name input_namespaceURI)
+  document.xml\libxml2\xmlTextWriterStartAttributeNS(input_writer input_prefix input_name input_namespaceURI)
   ```
 
   **Реализация C:** [xmlwriter.c:1758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1758)
@@ -524,7 +524,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L117723)
+- [`document.xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L117723)
 
   CDATA
 
@@ -533,7 +533,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L117723):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartCDATA(input_writer)
+  document.xml\libxml2\xmlTextWriterStartCDATA(input_writer)
   ```
 
   <details>
@@ -553,7 +553,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L117730)
+- [`document.xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L117730)
 
   Комментарии
 
@@ -562,7 +562,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L117730):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartComment(input_writer)
+  document.xml\libxml2\xmlTextWriterStartComment(input_writer)
   ```
 
   <details>
@@ -582,7 +582,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L113008)
+- [`document.xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L113008)
 
   Документ
 
@@ -591,7 +591,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L113008):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDocument(input_writer input_version input_encoding input_standalone)
+  document.xml\libxml2\xmlTextWriterStartDocument(input_writer input_version input_encoding input_standalone)
   ```
 
   <details>
@@ -611,7 +611,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L113261)
+- [`document.xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L113261)
 
   Элементы
 
@@ -620,7 +620,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L113261):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartElement(input_writer input_name)
+  document.xml\libxml2\xmlTextWriterStartElement(input_writer input_name)
   ```
 
   <details>
@@ -640,7 +640,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L113570)
+- [`document.xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L113570)
 
   Запустите элемент xml с поддержкой namespace.
 
@@ -649,7 +649,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L113570):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartElementNS(input_writer input_prefix input_name input_namespaceURI)
+  document.xml\libxml2\xmlTextWriterStartElementNS(input_writer input_prefix input_name input_namespaceURI)
   ```
 
   **Реализация C:** [xmlwriter.c:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1009)
@@ -662,7 +662,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L113287)
+- [`document.xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L113287)
 
   PI's
 
@@ -671,7 +671,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L113287):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartPI(input_writer input_target)
+  document.xml\libxml2\xmlTextWriterStartPI(input_writer input_target)
   ```
 
   <details>
@@ -691,7 +691,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L113383)
+- [`document.xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L113383)
 
   Напишите атрибут xml.
 
@@ -700,7 +700,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L113383):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteAttribute(input_writer input_name input_content)
+  document.xml\libxml2\xmlTextWriterWriteAttribute(input_writer input_name input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1956)
@@ -713,7 +713,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L113508)
+- [`document.xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L113508)
 
   Напишите атрибут xml.
 
@@ -722,7 +722,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L113508):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteAttributeNS(input_writer input_prefix input_name input_namespaceURI input_content)
+  document.xml\libxml2\xmlTextWriterWriteAttributeNS(input_writer input_prefix input_name input_namespaceURI input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2055)
@@ -735,7 +735,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L113027)
+- [`document.xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L113027)
 
   Напишите XML-текст в кодировке base64.
 
@@ -746,7 +746,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L113027):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteBase64(input_writer input_data input_start input_len)
+  document.xml\libxml2\xmlTextWriterWriteBase64(input_writer input_data input_start input_len)
   ```
 
   **Реализация C:** [xmlwriter.c:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1562)
@@ -759,7 +759,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L113037)
+- [`document.xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L113037)
 
   Напишите XML-текст в кодировке BinHex.
 
@@ -768,7 +768,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L113037):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteBinHex(input_writer input_data input_start input_len)
+  document.xml\libxml2\xmlTextWriterWriteBinHex(input_writer input_data input_start input_len)
   ```
 
   **Реализация C:** [xmlwriter.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1650)
@@ -781,7 +781,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L113200)
+- [`document.xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L113200)
 
   Напишите XML CDATA.
 
@@ -790,7 +790,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L113200):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteCDATA(input_writer input_content)
+  document.xml\libxml2\xmlTextWriterWriteCDATA(input_writer input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:2686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2686)
@@ -803,7 +803,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L113208)
+- [`document.xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L113208)
 
   Напишите комментарий в формате XML.
 
@@ -812,7 +812,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L113208):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteComment(input_writer input_content)
+  document.xml\libxml2\xmlTextWriterWriteComment(input_writer input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-884)
@@ -825,7 +825,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L113410)
+- [`document.xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L113410)
 
   Напишите элемент XML.
 
@@ -834,7 +834,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L113410):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteElement(input_writer input_name input_content)
+  document.xml\libxml2\xmlTextWriterWriteElement(input_writer input_name input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:2147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2147)
@@ -847,7 +847,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L113519)
+- [`document.xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L113519)
 
   Напишите элемент xml с поддержкой namespace.
 
@@ -856,7 +856,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L113519):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteElementNS(input_writer input_prefix input_name input_namespaceURI input_content)
+  document.xml\libxml2\xmlTextWriterWriteElementNS(input_writer input_prefix input_name input_namespaceURI input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2248)
@@ -869,7 +869,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatAttribute`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4209693626ab5d74)
+- [`document.xml\xmlTextWriterWriteFormatAttribute`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4209693626ab5d74)
 
   Атрибуты удобных function
 
@@ -885,7 +885,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatAttributeNS`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4bb53c15b801076)
+- [`document.xml\xmlTextWriterWriteFormatAttributeNS`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4bb53c15b801076)
 
   **Форма вызова `xmlTextWriterWriteFormatAttributeNS`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -899,7 +899,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatCDATA`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f810a9ca559ef992)
+- [`document.xml\xmlTextWriterWriteFormatCDATA`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f810a9ca559ef992)
 
   CDATA удобные function
 
@@ -915,7 +915,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatComment`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2766b5505befa70)
+- [`document.xml\xmlTextWriterWriteFormatComment`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2766b5505befa70)
 
   **Форма вызова `xmlTextWriterWriteFormatComment`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -929,7 +929,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatElement`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d643f76b34902ffc)
+- [`document.xml\xmlTextWriterWriteFormatElement`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d643f76b34902ffc)
 
   Удобные function элементов
 
@@ -945,7 +945,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatElementNS`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b81ec6489c863e6f)
+- [`document.xml\xmlTextWriterWriteFormatElementNS`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b81ec6489c863e6f)
 
   **Форма вызова `xmlTextWriterWriteFormatElementNS`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -959,7 +959,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatPI`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_081eaaf6ea14dce5)
+- [`document.xml\xmlTextWriterWriteFormatPI`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_081eaaf6ea14dce5)
 
   PI удобные function
 
@@ -975,7 +975,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatRaw`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f85729d097a805b)
+- [`document.xml\xmlTextWriterWriteFormatRaw`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f85729d097a805b)
 
   Текст
 
@@ -991,7 +991,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteFormatString`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d658fc9a698e6d2c)
+- [`document.xml\xmlTextWriterWriteFormatString`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d658fc9a698e6d2c)
 
   **Форма вызова `xmlTextWriterWriteFormatString`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1005,7 +1005,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L113424)
+- [`document.xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L113424)
 
   Напишите XML PI.
 
@@ -1014,7 +1014,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L113424):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWritePI(input_writer input_target input_content)
+  document.xml\libxml2\xmlTextWriterWritePI(input_writer input_target input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2484)
@@ -1027,7 +1027,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L113216)
+- [`document.xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L113216)
 
   Напишите необработанный текст XML.
 
@@ -1036,7 +1036,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L113216):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteRaw(input_writer input_content)
+  document.xml\libxml2\xmlTextWriterWriteRaw(input_writer input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:1350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1350)
@@ -1049,7 +1049,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L113368)
+- [`document.xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L113368)
 
   Напишите XML-текст. TODO: а как насчет сущностей и специальных символов??
 
@@ -1058,7 +1058,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L113368):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteRawLen(input_writer input_content input_len)
+  document.xml\libxml2\xmlTextWriterWriteRawLen(input_writer input_content input_len)
   ```
 
   **Реализация C:** [xmlwriter.c:1298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1298)
@@ -1071,7 +1071,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L113224)
+- [`document.xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L113224)
 
   Напишите XML-текст.
 
@@ -1080,7 +1080,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L113224):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteString(input_writer input_content)
+  document.xml\libxml2\xmlTextWriterWriteString(input_writer input_content)
   ```
 
   **Реализация C:** [xmlwriter.c:1417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1417)
@@ -1093,7 +1093,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L113305)
+- [`document.xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L113305)
 
   Напишите форматированный атрибут xml.
 
@@ -1102,7 +1102,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L113305):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatAttribute(input_writer input_name input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatAttribute(input_writer input_name input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1927)
@@ -1115,7 +1115,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L113463)
+- [`document.xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L113463)
 
   Напишите отформатированный атрибут xml с поддержкой namespace.
 
@@ -1124,7 +1124,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L113463):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatAttributeNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatAttributeNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:2021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2021)
@@ -1137,7 +1137,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L113053)
+- [`document.xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L113053)
 
   Напишите XML-файл в формате CDATA.
 
@@ -1146,7 +1146,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L113053):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatCDATA(input_writer input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatCDATA(input_writer input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:2659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2659)
@@ -1159,7 +1159,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L113062)
+- [`document.xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L113062)
 
   Напишите комментарий в формате XML.
 
@@ -1168,7 +1168,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L113062):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatComment(input_writer input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatComment(input_writer input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-854)
@@ -1181,7 +1181,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L113335)
+- [`document.xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L113335)
 
   Напишите отформатированный элемент XML.
 
@@ -1190,7 +1190,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L113335):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatElement(input_writer input_name input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatElement(input_writer input_name input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2118)
@@ -1203,7 +1203,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L113475)
+- [`document.xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L113475)
 
   Напишите отформатированный элемент XML с поддержкой namespace.
 
@@ -1212,7 +1212,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L113475):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatElementNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatElementNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:2214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2214)
@@ -1225,7 +1225,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L113352)
+- [`document.xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L113352)
 
   Напишите XML-файл в формате PI.
 
@@ -1234,7 +1234,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L113352):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatPI(input_writer input_target input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatPI(input_writer input_target input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:2455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2455)
@@ -1247,7 +1247,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L113071)
+- [`document.xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L113071)
 
   Напишите форматированный необработанный текст XML.
 
@@ -1256,7 +1256,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L113071):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatRaw(input_writer input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatRaw(input_writer input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1269)
@@ -1269,7 +1269,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L113080)
+- [`document.xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L113080)
 
   Напишите форматированный текст XML.
 
@@ -1278,7 +1278,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L113080):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatString(input_writer input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatString(input_writer input_format input_argptr)
   ```
 
   **Реализация C:** [xmlwriter.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1390)
@@ -1298,7 +1298,7 @@ Writer последовательно открывает и закрывает �
 | `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `mode`, `inclusive_ns_prefixes`, `with_comments`, `nodes`, `buf`, `is_visible_callback`, `user_data`, `doc_txt_ptr` | Режим канонизации, список включаемых namespace-префиксов и признак комментариев. Nodes/callback выбирают видимые узлы; buf/doc_txt_ptr получает результат. |
 
-- [`document\xml\xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L109596)
+- [`document.xml\xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L109596)
 
   Сбрасывает канонизированное изображение данного документа XML в memory. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
 
@@ -1307,7 +1307,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L109596):**
 
   ```lm2
-  document\xml\libxml2\xmlC14NDocDumpMemory(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_doc_txt_ptr)
+  document.xml\libxml2\xmlC14NDocDumpMemory(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_doc_txt_ptr)
   ```
 
   **Реализация C:** [c14n.c:1949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=ru#line-1949)
@@ -1320,7 +1320,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L109570)
+- [`document.xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L109570)
 
   Сбрасывает канонизированное изображение данного документа XML в файл. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
 
@@ -1329,7 +1329,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L109570):**
 
   ```lm2
-  document\xml\libxml2\xmlC14NDocSave(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_filename input_compression)
+  document.xml\libxml2\xmlC14NDocSave(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_filename input_compression)
   ```
 
   **Реализация C:** [c14n.c:2017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=ru#line-2017)
@@ -1342,7 +1342,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L109622)
+- [`document.xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L109622)
 
   Сбрасывает канонизированное изображение данного документа XML в предоставленный buffer. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
 
@@ -1351,7 +1351,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L109622):**
 
   ```lm2
-  document\xml\libxml2\xmlC14NDocSaveTo(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
+  document.xml\libxml2\xmlC14NDocSaveTo(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
   ```
 
   <a id="worked-capi_dea37c9eaf9b2cb1"></a>
@@ -1361,7 +1361,7 @@ Writer последовательно открывает и закрывает �
 
   ```lm2
   int:
-      observed := document\xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
+      observed := document.xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
       matches := observed = expected
   ```
 
@@ -1377,7 +1377,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L109875)
+- [`document.xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L109875)
 
   Сбрасывает канонизированное изображение данного документа XML в предоставленный buffer. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
 
@@ -1386,7 +1386,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L109875):**
 
   ```lm2
-  document\xml\libxml2\xmlC14NExecute(input_doc input_is_visible_callback input_user_data input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
+  document.xml\libxml2\xmlC14NExecute(input_doc input_is_visible_callback input_user_data input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
   ```
 
   **Реализация C:** [c14n.c:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=ru#line-1817)
@@ -1406,7 +1406,7 @@ Writer последовательно открывает и закрывает �
 | `cur`, `ctxt`, `doc`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `encoding`, `format`, `output`, `buf`, `filename`, `depth`, `options`, `f` | Назначение сериализации: файл, поток или получаемый буфер с длиной. Encoding/format/options задают запись, depth — начальный уровень вывода узла. |
 
-- [`document\xml\xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L108350)
+- [`document.xml\xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L108350)
 
   Сериализуйте узел XML в узел xmlBuf.
 
@@ -1415,7 +1415,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L108350):**
 
   ```lm2
-  document\xml\libxml2\xmlBufNodeDump(input_buf input_doc input_cur input_level input_format)
+  document.xml\libxml2\xmlBufNodeDump(input_buf input_doc input_cur input_level input_format)
   ```
 
   <details>
@@ -1437,7 +1437,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L106691)
+- [`document.xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L106691)
 
   Дамп buffer в `FILE`.
 
@@ -1446,7 +1446,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L106691):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferDump(input_file input_buf)
+  document.xml\libxml2\xmlBufferDump(input_file input_buf)
   ```
 
   **Реализация C:** [buf.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-918)
@@ -1459,14 +1459,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L106669)
+- [`document.xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L106669)
 
   Выводит отладочную информацию для атрибута.
 
   **Форма вызова [`xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L106669):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpAttr(input_output input_attr input_depth)
+  document.xml\libxml2\xmlDebugDumpAttr(input_output input_attr input_depth)
   ```
 
   **Реализация C:** [debugXML.c:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1322)
@@ -1479,14 +1479,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L106677)
+- [`document.xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L106677)
 
   Выводит отладочную информацию для списка атрибутов.
 
   **Форма вызова [`xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L106677):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpAttrList(input_output input_attr input_depth)
+  document.xml\libxml2\xmlDebugDumpAttrList(input_output input_attr input_depth)
   ```
 
   **Реализация C:** [debugXML.c:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1360)
@@ -1499,14 +1499,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L106744)
+- [`document.xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L106744)
 
   Сбрасывает отладочную информацию для документа, она рекурсивная.
 
   **Форма вызова [`xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L106744):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpDocument(input_output input_doc)
+  document.xml\libxml2\xmlDebugDumpDocument(input_output input_doc)
   ```
 
   **Реализация C:** [debugXML.c:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1461)
@@ -1519,14 +1519,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L106751)
+- [`document.xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L106751)
 
   Сбрасывает отладочную информацию, касающуюся документа, не рекурсивно.
 
   **Форма вызова [`xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L106751):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpDocumentHead(input_output input_doc)
+  document.xml\libxml2\xmlDebugDumpDocumentHead(input_output input_doc)
   ```
 
   **Реализация C:** [debugXML.c:1441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1441)
@@ -1539,14 +1539,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L106814)
+- [`document.xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L106814)
 
   Сбрасывает отладочную информацию для узла элемента, это рекурсивно.
 
   **Форма вызова [`xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L106814):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpNode(input_output input_node input_depth)
+  document.xml\libxml2\xmlDebugDumpNode(input_output input_node input_depth)
   ```
 
   **Реализация C:** [debugXML.c:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1400)
@@ -1559,14 +1559,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L106822)
+- [`document.xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L106822)
 
   Сбрасывает отладочную информацию для списка узлов элемента, это рекурсивно
 
   **Форма вызова [`xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L106822):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpNodeList(input_output input_node input_depth)
+  document.xml\libxml2\xmlDebugDumpNodeList(input_output input_node input_depth)
   ```
 
   **Реализация C:** [debugXML.c:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1421)
@@ -1579,14 +1579,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L106830)
+- [`document.xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L106830)
 
   Сбрасывает отладочную информацию для узла элемента, она не является рекурсивной.
 
   **Форма вызова [`xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L106830):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpOneNode(input_output input_node input_depth)
+  document.xml\libxml2\xmlDebugDumpOneNode(input_output input_node input_depth)
   ```
 
   **Реализация C:** [debugXML.c:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1380)
@@ -1599,14 +1599,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L106655)
+- [`document.xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L106655)
 
   Стандартные процедуры дампа.
 
   **Форма вызова [`xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L106655):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpString(input_output input_str)
+  document.xml\libxml2\xmlDebugDumpString(input_output input_str)
   ```
 
   <details>
@@ -1626,7 +1626,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L106719)
+- [`document.xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L106719)
 
   Сериализуйте документ XML в `FILE`.
 
@@ -1635,7 +1635,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L106719):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDump(input_f input_cur)
+  document.xml\libxml2\xmlDocDump(input_f input_cur)
   ```
 
   <details>
@@ -1655,14 +1655,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L109435)
+- [`document.xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L109435)
 
   Экономия.
 
   **Форма вызова [`xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L109435):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDumpFormatMemory(input_cur input_mem input_size input_format)
+  document.xml\libxml2\xmlDocDumpFormatMemory(input_cur input_mem input_size input_format)
   ```
 
   <details>
@@ -1682,14 +1682,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L109419)
+- [`document.xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L109419)
 
   Сериализуйте документ XML в memory.
 
   **Форма вызова [`xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L109419):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDumpFormatMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding input_format)
+  document.xml\libxml2\xmlDocDumpFormatMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding input_format)
   ```
 
   <details>
@@ -1713,14 +1713,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L109385)
+- [`document.xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L109385)
 
   То же, что #xmlDocDumpFormatMemoryEnc, где для `encoding` установлено значение NULL, а для `format` установлено значение 0.
 
   **Форма вызова [`xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L109385):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDumpMemory(input_cur input_mem input_size)
+  document.xml\libxml2\xmlDocDumpMemory(input_cur input_mem input_size)
   ```
 
   **Реализация C:** [xmlsave.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2470)
@@ -1733,14 +1733,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L109401)
+- [`document.xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L109401)
 
   То же, что #xmlDocDumpFormatMemoryEnc с `format`, установленным на 0.
 
   **Форма вызова [`xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L109401):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDumpMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding)
+  document.xml\libxml2\xmlDocDumpMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding)
   ```
 
   **Реализация C:** [xmlsave.c:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2498)
@@ -1753,7 +1753,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L106774)
+- [`document.xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L106774)
 
   Сериализуйте документ XML в `FILE`.
 
@@ -1762,7 +1762,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L106774):**
 
   ```lm2
-  document\xml\libxml2\xmlDocFormatDump(input_f input_cur input_format)
+  document.xml\libxml2\xmlDocFormatDump(input_f input_cur input_format)
   ```
 
   <details>
@@ -1784,14 +1784,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L106788)
+- [`document.xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L106788)
 
   Сериализуйте узел XML в узел `FILE`.
 
   **Форма вызова [`xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L106788):**
 
   ```lm2
-  document\xml\libxml2\xmlElemDump(input_f input_doc input_cur)
+  document.xml\libxml2\xmlElemDump(input_f input_doc input_cur)
   ```
 
   <details>
@@ -1811,12 +1811,12 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L114394)
+- [`document.xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L114394)
 
   **Форма вызова [`xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L114394):**
 
   ```lm2
-  document\xml\libxml2\xmlMemoryDump()
+  document.xml\libxml2\xmlMemoryDump()
   ```
 
   <details>
@@ -1836,7 +1836,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L108563)
+- [`document.xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L108563)
 
   Сериализуйте узел XML в узел xmlBuffer.
 
@@ -1845,7 +1845,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L108563):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeDump(input_buf input_doc input_cur input_level input_format)
+  document.xml\libxml2\xmlNodeDump(input_buf input_doc input_cur input_level input_format)
   ```
 
   <details>
@@ -1869,14 +1869,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L111065)
+- [`document.xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L111065)
 
   Сериализуйте узел XML в output buffer.
 
   **Форма вызова [`xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L111065):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeDumpOutput(input_buf input_doc input_cur input_level input_format input_encoding)
+  document.xml\libxml2\xmlNodeDumpOutput(input_buf input_doc input_cur input_level input_format input_encoding)
   ```
 
   <details>
@@ -1898,7 +1898,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L117170)
+- [`document.xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L117170)
 
   Закройте context сохранения документа, т. е. убедитесь, что весь буферизованный ввод обработан, и освободите структуру context.
 
@@ -1907,7 +1907,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L117170):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveClose(input_ctxt)
+  document.xml\libxml2\xmlSaveClose(input_ctxt)
   ```
 
   **Реализация C:** [xmlsave.c:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2053)
@@ -1920,7 +1920,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L112450)
+- [`document.xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L112450)
 
   Сериализовать документ.
 
@@ -1929,7 +1929,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L112450):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveDoc(input_ctxt input_doc)
+  document.xml\libxml2\xmlSaveDoc(input_ctxt input_doc)
   ```
 
   <details>
@@ -1949,7 +1949,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L106322)
+- [`document.xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L106322)
 
   То же, что #xmlSaveFormatFileEnc, где для `encoding` установлено значение NULL, а для `format` установлено значение 0.
 
@@ -1958,7 +1958,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L106322):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFile(input_filename input_cur)
+  document.xml\libxml2\xmlSaveFile(input_filename input_cur)
   ```
 
   **Реализация C:** [xmlsave.c:2676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2676)
@@ -1971,7 +1971,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L106338)
+- [`document.xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L106338)
 
   То же, что #xmlSaveFormatFileEnc с `format`, установленным на 0.
 
@@ -1980,7 +1980,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L106338):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFileEnc(input_filename input_cur input_encoding)
+  document.xml\libxml2\xmlSaveFileEnc(input_filename input_cur input_encoding)
   ```
 
   **Реализация C:** [xmlsave.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2650)
@@ -1993,7 +1993,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L111028)
+- [`document.xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L111028)
 
   То же, что #xmlSaveFormatFileTo с `format`, установленным на 0.
 
@@ -2002,7 +2002,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L111028):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFileTo(input_buf input_cur input_encoding)
+  document.xml\libxml2\xmlSaveFileTo(input_buf input_cur input_encoding)
   ```
 
   <details>
@@ -2022,7 +2022,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L117189)
+- [`document.xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L117189)
 
   Закройте context сохранения документа, т. е. убедитесь, что весь буферизованный ввод обработан, и освободите структуру context.
 
@@ -2031,7 +2031,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L117189):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFinish(input_ctxt)
+  document.xml\libxml2\xmlSaveFinish(input_ctxt)
   ```
 
   <details>
@@ -2051,7 +2051,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L117177)
+- [`document.xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L117177)
 
   Очистите context сохранения документа, т. е. убедитесь, что весь буферизованный ввод был обработан.
 
@@ -2060,7 +2060,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L117177):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFlush(input_ctxt)
+  document.xml\libxml2\xmlSaveFlush(input_ctxt)
   ```
 
   **Реализация C:** [xmlsave.c:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2038)
@@ -2073,7 +2073,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L106373)
+- [`document.xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L106373)
 
   То же, что #xmlSaveFormatFileEnc с `encoding`, установленным на NULL.
 
@@ -2082,7 +2082,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L106373):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFormatFile(input_filename input_cur input_format)
+  document.xml\libxml2\xmlSaveFormatFile(input_filename input_cur input_format)
   ```
 
   **Реализация C:** [xmlsave.c:2663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2663)
@@ -2095,7 +2095,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L106357)
+- [`document.xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L106357)
 
   Сериализуйте документ XML в файл, используя заданную кодировку. Если `filename` равен `"-"`, используется стандартный вывод. Это потенциально небезопасно и может быть изменено в будущей версии.
 
@@ -2104,7 +2104,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L106357):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFormatFileEnc(input_filename input_cur input_encoding input_format)
+  document.xml\libxml2\xmlSaveFormatFileEnc(input_filename input_cur input_encoding input_format)
   ```
 
   <details>
@@ -2126,7 +2126,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L111046)
+- [`document.xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L111046)
 
   Сериализуйте документ XML в output buffer.
 
@@ -2135,7 +2135,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L111046):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFormatFileTo(input_buf input_cur input_encoding input_format)
+  document.xml\libxml2\xmlSaveFormatFileTo(input_buf input_cur input_encoding input_format)
   ```
 
   <details>
@@ -2159,12 +2159,12 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L112476)
+- [`document.xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L112476)
 
   **Форма вызова [`xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L112476):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveSetAttrEscape(input_ctxt input_escape)
+  document.xml\libxml2\xmlSaveSetAttrEscape(input_ctxt input_escape)
   ```
 
   **Реализация C:** [xmlsave.c:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2119)
@@ -2177,7 +2177,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L112484)
+- [`document.xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L112484)
 
   Установите пользовательскую function экранирования, которая будет использоваться для текста в содержимом элемента.
 
@@ -2186,7 +2186,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L112484):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveSetEscape(input_ctxt input_escape)
+  document.xml\libxml2\xmlSaveSetEscape(input_ctxt input_escape)
   ```
 
   <details>
@@ -2206,7 +2206,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L112436)
+- [`document.xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L112436)
 
   Устанавливает string отступа.
 
@@ -2215,7 +2215,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L112436):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveSetIndentString(input_ctxt input_indent)
+  document.xml\libxml2\xmlSaveSetIndentString(input_ctxt input_indent)
   ```
 
   <details>
@@ -2235,7 +2235,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L108405)
+- [`document.xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L108405)
 
   Создайте документ, сохраняющий context, сериализуемый в buffer с заданной кодировкой и параметрами.
 
@@ -2244,7 +2244,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L108405):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveToBuffer(input_buffer input_encoding input_options)
+  document.xml\libxml2\xmlSaveToBuffer(input_buffer input_encoding input_options)
   ```
 
   <details>
@@ -2266,7 +2266,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L106562)
+- [`document.xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L106562)
 
   Создайте документ, сохраняя context, сериализуя его в file descriptor с заданной кодировкой и параметрами.
 
@@ -2275,7 +2275,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L106562):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveToFd(input_fd input_encoding input_options)
+  document.xml\libxml2\xmlSaveToFd(input_fd input_encoding input_options)
   ```
 
   <details>
@@ -2297,7 +2297,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L105912)
+- [`document.xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L105912)
 
   Создайте документ, сохраняющий context, сериализующий имя файла с указанной кодировкой и параметрами.
 
@@ -2306,7 +2306,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L105912):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveToFilename(input_filename input_encoding input_options)
+  document.xml\libxml2\xmlSaveToFilename(input_filename input_encoding input_options)
   ```
 
   <a id="worked-capi_a38d72ab1a75df72"></a>
@@ -2315,7 +2315,7 @@ Writer последовательно открывает и закрывает �
   Сохраним адрес, возвращённый `xmlSaveToFilename`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xml\libxml2\xmlSaveCtxt document\xml\libxml2\xmlSaveToFilename(filename encoding options)
+  address :@document.xml\libxml2\xmlSaveCtxt document.xml\libxml2\xmlSaveToFilename(filename encoding options)
   hasAddress :int (address != 0)
   ```
 
@@ -2340,7 +2340,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L114278)
+- [`document.xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L114278)
 
   Создайте документ, сохраняющий context, сериализуемый в file descriptor с заданной кодировкой и параметрами.
 
@@ -2349,7 +2349,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L114278):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveToIO(input_iowrite input_ioclose input_ioctx input_encoding input_options)
+  document.xml\libxml2\xmlSaveToIO(input_iowrite input_ioclose input_ioctx input_encoding input_options)
   ```
 
   <details>
@@ -2371,7 +2371,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L112464)
+- [`document.xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L112464)
 
   Сериализация поддерева начинается.
 
@@ -2380,7 +2380,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L112464):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveTree(input_ctxt input_node)
+  document.xml\libxml2\xmlSaveTree(input_ctxt input_node)
   ```
 
   <details>
@@ -2400,7 +2400,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L117751)
+- [`document.xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L117751)
 
   Сохраните URI как экранированную string.
 
@@ -2409,7 +2409,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L117751):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveUri(input_uri)
+  document.xml\libxml2\xmlSaveUri(input_uri)
   ```
 
   **Реализация C:** [uri.c:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1095)
@@ -2429,7 +2429,7 @@ Writer последовательно открывает и закрывает �
 | `ioctx`, `URI`, `fd`, `file`, `buffer`, `len`, `matchFunc`, `openFunc` | Ресурс ввода-вывода и callbacks его открытия, чтения/записи и закрытия. Буфер сопровождается длиной, context/ioctx связывает вызовы одного ресурса. |
 | `out`, `encoder`, `str`, `func`, `buf`, `compression`, `escaping` | Выходной XML-буфер, преобразователь кодировки и текст; escaping/func выбирает обработку специальных символов, compression — уровень сжатия файлового вывода. |
 
-- [`document\xml\xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L115754)
+- [`document.xml\xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L115754)
 
   Создайте буферизованный вывод синтаксического анализатора
 
@@ -2438,7 +2438,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L115754):**
 
   ```lm2
-  document\xml\libxml2\xmlAllocOutputBuffer(input_encoder)
+  document.xml\libxml2\xmlAllocOutputBuffer(input_encoder)
   ```
 
   <details>
@@ -2458,14 +2458,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114609)
+- [`document.xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114609)
 
   Интерфейсы вывода
 
   **Форма вызова [`xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114609):**
 
   ```lm2
-  document\xml\libxml2\xmlCleanupOutputCallbacks()
+  document.xml\libxml2\xmlCleanupOutputCallbacks()
   ```
 
   <details>
@@ -2485,7 +2485,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L116436)
+- [`document.xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L116436)
 
   очищает и закрывает выходной канал ввода-вывода и освобождает все связанные ресурсы
 
@@ -2494,7 +2494,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L116436):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferClose(input_out)
+  document.xml\libxml2\xmlOutputBufferClose(input_out)
   ```
 
   **Реализация C:** [xmlIO.c:1442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1442)
@@ -2507,7 +2507,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L108529)
+- [`document.xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L108529)
 
   Создайте буферизованный вывод для постепенного сохранения в xmlBuffer.
 
@@ -2516,7 +2516,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L108529):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateBuffer(input_buffer input_encoder)
+  document.xml\libxml2\xmlOutputBufferCreateBuffer(input_buffer input_encoder)
   ```
 
   <details>
@@ -2536,7 +2536,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L106576)
+- [`document.xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L106576)
 
   Создайте буферизованный вывод для постепенного сохранения в file descriptor.
 
@@ -2545,7 +2545,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L106576):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateFd(input_fd input_encoder)
+  document.xml\libxml2\xmlOutputBufferCreateFd(input_fd input_encoder)
   ```
 
   <details>
@@ -2565,7 +2565,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L106705)
+- [`document.xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L106705)
 
   Создайте буферизованный вывод для постепенного сохранения в буферизованный ввод-вывод C `FILE *`.
 
@@ -2574,7 +2574,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L106705):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateFile(input_file input_encoder)
+  document.xml\libxml2\xmlOutputBufferCreateFile(input_file input_encoder)
   ```
 
   <details>
@@ -2594,12 +2594,12 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L106308)
+- [`document.xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L106308)
 
   **Форма вызова [`xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L106308):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateFilename(input_URI input_encoder input_compression)
+  document.xml\libxml2\xmlOutputBufferCreateFilename(input_URI input_encoder input_compression)
   ```
 
   **Реализация C:** [xmlIO.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1726)
@@ -2612,7 +2612,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L117998)
+- [`document.xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L117998)
 
   Регистрирует callback для обработки выходного файла URI.
 
@@ -2621,7 +2621,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L117998):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateFilenameDefault(input_func)
+  document.xml\libxml2\xmlOutputBufferCreateFilenameDefault(input_func)
   ```
 
   **Реализация C:** [xmlIO.c:2196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2196)
@@ -2634,7 +2634,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L114296)
+- [`document.xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L114296)
 
   Создайте буферизованный вывод для постепенного сохранения в обработчике ввода-вывода.
 
@@ -2643,7 +2643,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L114296):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateIO(input_iowrite input_ioclose input_ioctx input_encoder)
+  document.xml\libxml2\xmlOutputBufferCreateIO(input_iowrite input_ioclose input_ioctx input_encoder)
   ```
 
   <details>
@@ -2663,7 +2663,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L116443)
+- [`document.xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L116443)
 
   очищает выходной канал ввода-вывода
 
@@ -2672,7 +2672,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L116443):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferFlush(input_out)
+  document.xml\libxml2\xmlOutputBufferFlush(input_out)
   ```
 
   **Реализация C:** [xmlIO.c:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2647)
@@ -2685,7 +2685,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L116454)
+- [`document.xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L116454)
 
   Пара API для получения результатов, не копаясь в buffer
 
@@ -2694,7 +2694,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L116454):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferGetContent(input_out)
+  document.xml\libxml2\xmlOutputBufferGetContent(input_out)
   ```
 
   <details>
@@ -2714,7 +2714,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L116476)
+- [`document.xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L116476)
 
   Возвращает длину данных, которые в данный момент хранятся в output buffer.
 
@@ -2723,7 +2723,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L116476):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferGetSize(input_out)
+  document.xml\libxml2\xmlOutputBufferGetSize(input_out)
   ```
 
   <a id="worked-capi_b0acfb2bbc0c99d1"></a>
@@ -2732,7 +2732,7 @@ Writer последовательно открывает и закрывает �
   Сравним результат `xmlOutputBufferGetSize` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\xml\libxml2\xmlOutputBufferGetSize(givenOut)
+  measured :size_t document.xml\libxml2\xmlOutputBufferGetSize(givenOut)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2748,7 +2748,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L110994)
+- [`document.xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L110994)
 
   Запись содержимого array в выходной buffer ввода-вывода. Эта процедура обрабатывает перекодирование I18N из внутреннего UTF-8 . buffer работает без потерь, т. е. будет сохраняться в случае частичной или отложенной записи.
 
@@ -2757,7 +2757,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L110994):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferWrite(input_out input_len input_buf)
+  document.xml\libxml2\xmlOutputBufferWrite(input_out input_len input_buf)
   ```
 
   **Реализация C:** [xmlIO.c:2395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2395)
@@ -2770,7 +2770,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L111012)
+- [`document.xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L111012)
 
   Запись содержимого string в выходной buffer ввода-вывода. Эта процедура экранирует символы, а затем обрабатывает транскодирование I18N из внутреннего UTF-8 . buffer работает без потерь, т. е. будет сохраняться в случае частичной или отложенной записи.
 
@@ -2779,7 +2779,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L111012):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferWriteEscape(input_out input_str input_escaping)
+  document.xml\libxml2\xmlOutputBufferWriteEscape(input_out input_str input_escaping)
   ```
 
   **Реализация C:** [xmlIO.c:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2500)
@@ -2792,7 +2792,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L110977)
+- [`document.xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L110977)
 
   Запись содержимого string в выходной buffer ввода-вывода. Эта процедура обрабатывает перекодирование I18N из внутреннего UTF-8 . buffer работает без потерь, т. е. будет сохраняться в случае частичной или отложенной записи.
 
@@ -2801,7 +2801,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L110977):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferWriteString(input_out input_str)
+  document.xml\libxml2\xmlOutputBufferWriteString(input_out input_str)
   ```
 
   **Реализация C:** [xmlIO.c:2572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2572)
@@ -2814,7 +2814,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114468)
+- [`document.xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114468)
 
   Удалите верхние выходные callback из выходного stack. Это включает в себя скомпилированный ввод-вывод.
 
@@ -2823,7 +2823,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114468):**
 
   ```lm2
-  document\xml\libxml2\xmlPopOutputCallbacks()
+  document.xml\libxml2\xmlPopOutputCallbacks()
   ```
 
   **Реализация C:** [xmlIO.c:2899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2899)
@@ -2836,14 +2836,14 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114645)
+- [`document.xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114645)
 
   Регистрирует скомпилированные обработчики ввода-вывода по умолчанию.
 
   **Форма вызова [`xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114645):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterDefaultOutputCallbacks()
+  document.xml\libxml2\xmlRegisterDefaultOutputCallbacks()
   ```
 
   **Реализация C:** [xmlIO.c:2888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2888)
@@ -2856,7 +2856,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114258)
+- [`document.xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114258)
 
   Зарегистрируйте новый набор callback ввода-вывода для обработки вывода.
 
@@ -2865,7 +2865,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114258):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterOutputCallbacks(input_matchFunc input_openFunc input_writeFunc input_closeFunc)
+  document.xml\libxml2\xmlRegisterOutputCallbacks(input_matchFunc input_openFunc input_writeFunc input_closeFunc)
   ```
 
   **Реализация C:** [xmlIO.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2869)
@@ -2878,7 +2878,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L105739)
+- [`document.xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L105739)
 
   Установите значение по умолчанию для каждого thread.
 
@@ -2887,7 +2887,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L105739):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefIndentTreeOutput(input_v)
+  document.xml\libxml2\xmlThrDefIndentTreeOutput(input_v)
   ```
 
   <details>
@@ -2907,7 +2907,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118009)
+- [`document.xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118009)
 
   Установите значение по умолчанию для каждого thread.
 
@@ -2916,7 +2916,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118009):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(input_func)
+  document.xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(input_func)
   ```
 
   <details>
@@ -2936,7 +2936,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L105772)
+- [`document.xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L105772)
 
   Установите значение по умолчанию для каждого thread.
 
@@ -2945,7 +2945,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L105772):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefSaveNoEmptyTags(input_v)
+  document.xml\libxml2\xmlThrDefSaveNoEmptyTags(input_v)
   ```
 
   <details>
@@ -2965,7 +2965,7 @@ Writer последовательно открывает и закрывает �
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L105644)
+- [`document.xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L105644)
 
   Установите значение по умолчанию для каждого thread.
 
@@ -2974,7 +2974,7 @@ Writer последовательно открывает и закрывает �
   **Форма вызова [`xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L105644):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefTreeIndentString(input_v)
+  document.xml\libxml2\xmlThrDefTreeIndentString(input_v)
   ```
 
   <details>
